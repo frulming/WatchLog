@@ -1,0 +1,74 @@
+name: Add movie from issue
+
+on:
+  issues:
+    types: [opened, edited]
+
+# One movie at a time, so two quick submissions never collide on the CSV.
+concurrency:
+  group: movies-csv
+  cancel-in-progress: false
+
+jobs:
+  add:
+    # Only issues from the Add-a-movie form, only while open, and only from the repo owner
+    # (so strangers can't add rows if the repo is public).
+    if: >-
+      contains(github.event.issue.labels.*.name, 'add-movie') &&
+      github.event.issue.state == 'open' &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Append movie to CSV
+        id: append
+        env:
+          RESULT_FILE: ${{ runner.temp }}/result.txt
+        run: python scripts/add_movie.py
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/movies.csv
+          git commit -m "Add movie from #${{ github.event.issue.number }}"
+          git pull --rebase
+          git push
+
+      - name: Comment and close
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT_FILE: ${{ runner.temp }}/result.txt
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE"
+          gh issue close   ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY"
+
+      - name: Report problem
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT_FILE: ${{ runner.temp }}/result.txt
+        run: |
+          [ -f "$RESULT_FILE" ] || echo "❌ Something went wrong adding this movie. Check the Actions tab for details." > "$RESULT_FILE"
+          gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE"
+
+  # Pushes made by the workflow token don't trigger other workflows,
+  # so redeploy the dashboard directly.
+  deploy:
+    needs: add
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

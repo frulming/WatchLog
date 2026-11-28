@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Log 2026</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0: #f6f6f4;
+    --surface-1: #ffffff;
+    --border: #e4e4e0;
+    --grid: #ececea;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --series-1: #257de0;
+    --series-1-hover: #1a63b8;
+    --accent-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-0: #111111;
+      --surface-1: #191919;
+      --border: #2c2c2c;
+      --grid: #262626;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --series-1: #338ced;
+      --series-1-hover: #5aa3f2;
+      --accent-ink: #0b0b0b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface-0); color: var(--text-primary);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--text-secondary); margin: 4px 0 0; font-size: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px;
+    background: var(--series-1); color: var(--accent-ink); font-weight: 600; text-decoration: none; border: 0; cursor: pointer;
+  }
+  .btn:hover { background: var(--series-1-hover); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; }
+  .kpi { padding: 16px 18px; }
+  .kpi .label { color: var(--text-secondary); font-size: 13px; }
+  .kpi .value { font-size: 32px; font-weight: 650; letter-spacing: -0.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .card { padding: 18px 20px 20px; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 8px; }
+  .card h2 { font-size: 16px; margin: 0; }
+  .card .note { color: var(--text-secondary); font-size: 12.5px; margin: 2px 0 0; }
+  .toggle { background: none; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 6px; padding: 3px 9px; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+  .toggle:hover { color: var(--text-primary); }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+
+  /* Horizontal bar chart */
+  .bars { display: grid; grid-template-columns: max-content 1fr; column-gap: 12px; row-gap: 2px; }
+  .bar-row { display: contents; }
+  .bar-label { color: var(--text-secondary); font-size: 13px; text-align: right; align-self: center; padding: 3px 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bar-track { position: relative; display: flex; align-items: center; min-height: 26px; cursor: default; outline: none; border-radius: 4px; }
+  .bar-track:focus-visible { box-shadow: 0 0 0 2px var(--series-1); }
+  .bar-track::before { content: ""; position: absolute; inset: 0; border-radius: 4px; background: var(--grid); opacity: 0; }
+  .bar-track:hover::before, .bar-track:focus-visible::before { opacity: .6; }
+  .bar { position: relative; height: 18px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bar-track:hover .bar { background: var(--series-1-hover); }
+  .bar-val { position: relative; margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+  /* Table view */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-secondary); font-weight: 600; font-size: 12.5px; }
+  td.num, th.num { text-align: right; }
+  tr.total td { font-weight: 700; border-top: 2px solid var(--text-secondary); border-bottom: 0; }
+
+  /* Full movie list */
+  .list-card { margin-top: 16px; }
+  .list-tools { display: flex; gap: 10px; margin-bottom: 10px; }
+  .list-tools input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; }
+  .list-scroll { max-height: 460px; overflow: auto; }
+  .list-scroll th { position: sticky; top: 0; background: var(--surface-1); cursor: pointer; user-select: none; }
+  .list-scroll th[aria-sort]::after { content: " ▾"; }
+  .list-scroll th[aria-sort="ascending"]::after { content: " ▴"; }
+
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12); opacity: 0; transition: opacity .08s; white-space: nowrap;
+  }
+  .tooltip strong { display: block; }
+  .tooltip span { color: var(--text-secondary); }
+  .error { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 760px) {
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Movie Log 2026</h1>
+      <p class="sub" id="updated">Loading…</p>
+    </div>
+    <a class="btn" id="add-btn" href="#" hidden>+ Add a movie</a>
+  </header>
+
+  <div id="error" class="error" hidden></div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <div class="stack">
+      <section class="card" id="card-status"></section>
+      <section class="card" id="card-decade"></section>
+      <section class="card" id="card-country"></section>
+    </div>
+    <section class="card" id="card-rating"></section>
+  </div>
+
+  <section class="card list-card">
+    <div class="card-head"><div><h2>All movies</h2><p class="note" id="list-note"></p></div></div>
+    <div class="list-tools"><input id="search" type="search" placeholder="Search by name, country, status…" aria-label="Search movies"></div>
+    <div class="list-scroll"><table id="movie-table"></table></div>
+  </section>
+</div>
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<script>
+// ---------- Config ----------
+// If the "Add a movie" button can't work out your repo (e.g. custom domain),
+// set it here, like "karl/movie-tracker".
+const REPO_OVERRIDE = "";
+
+// ---------- CSV ----------
+function parseCSV(text) {
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') q = false;
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); rows.push(row); row = []; field = "";
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(v => v.trim() !== ""));
+}
+
+function toMovies(rows) {
+  const [hdr, ...body] = rows;
+  const idx = n => hdr.findIndex(h => h.trim().toLowerCase() === n);
+  const iName = idx("movie name"), iYear = idx("year"), iRating = idx("rating"),
+        iCountry = idx("country of origin"), iNotes = idx("notes");
+  return body.map(r => {
+    const year = parseInt(r[iYear], 10);
+    return {
+      name: (r[iName] || "").trim(),
+      year,
+      decade: Number.isFinite(year) ? Math.floor(year / 10) * 10 : null, // computed from Year, not trusted from the sheet
+      rating: parseFloat(r[iRating]),
+      country: (r[iCountry] || "").trim(),
+      status: (r[iNotes] || "").trim().replace(/\s+/g, " ") || "(blank)",
+    };
+  });
+}
+
+// ---------- Helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = n => n.toLocaleString();
+function countBy(items, key) {
+  const m = new Map();
+  for (const it of items) m.set(key(it), (m.get(key(it)) || 0) + 1);
+  return m;
+}
+
+const tip = $("#tooltip");
+function showTip(el, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = el.getBoundingClientRect();
+  const left = Math.min(window.innerWidth - tip.offsetWidth - 8, r.left + 8);
+  tip.style.left = Math.max(8, left) + "px";
+  tip.style.top = Math.max(8, r.top - tip.offsetHeight - 6) + "px";
+}
+function hideTip() { tip.style.opacity = 0; }
+
+// ---------- Panels ----------
+function renderPanel(el, { title, note, header, entries, total }) {
+  const max = Math.max(1, ...entries.map(e => e.count));
+  const bars = entries.map(e => {
+    const pct = total ? (e.count / total * 100) : 0;
+    const label = `${e.label}: ${e.count} movie${e.count === 1 ? "" : "s"} (${pct.toFixed(1)}%)`;
+    return `<div class="bar-row">
+      <div class="bar-label">${esc(e.label)}</div>
+      <div class="bar-track" tabindex="0" aria-label="${esc(label)}"
+           data-tip="<strong>${esc(esc(e.label))}</strong><span>${e.count} movie${e.count === 1 ? "" : "s"} · ${pct.toFixed(1)}%</span>">
+        <div class="bar" style="width:${(e.count / max * 85).toFixed(2)}%"></div>
+        <span class="bar-val">${fmt(e.count)}</span>
+      </div></div>`;
+  }).join("");
+  const table = `<table><thead><tr><th>${esc(header)}</th><th class="num">Count</th></tr></thead><tbody>
+    ${entries.map(e => `<tr><td>${esc(e.label)}</td><td class="num">${fmt(e.count)}</td></tr>`).join("")}
+    <tr class="total"><td>Grand Total</td><td class="num">${fmt(total)}</td></tr></tbody></table>`;
+
+  el.innerHTML = `<div class="card-head"><div><h2>${esc(title)}</h2>${note ? `<p class="note">${esc(note)}</p>` : ""}</div>
+      <button class="toggle" type="button" aria-pressed="false">Table</button></div>
+    <div class="bars" role="list">${bars}</div><div class="tbl" hidden>${table}</div>`;
+
+  const btn = el.querySelector(".toggle"), barsEl = el.querySelector(".bars"), tbl = el.querySelector(".tbl");
+  btn.onclick = () => {
+    const showTable = tbl.hidden;
+    tbl.hidden = !showTable; barsEl.hidden = showTable;
+    btn.textContent = showTable ? "Chart" : "Table";
+    btn.setAttribute("aria-pressed", String(showTable));
+  };
+  el.querySelectorAll(".bar-track").forEach(t => {
+    t.addEventListener("mouseenter", () => showTip(t, t.dataset.tip));
+    t.addEventListener("focus", () => showTip(t, t.dataset.tip));
+    t.addEventListener("mouseleave", hideTip);
+    t.addEventListener("blur", hideTip);
+  });
+}
+
+function renderKPIs(movies) {
+  const rated = movies.filter(m => Number.isFinite(m.rating));
+  const avg = rated.reduce((s, m) => s + m.rating, 0) / (rated.length || 1);
+  const by = countBy(movies, m => m.status);
+  const kpis = [
+    ["Movies watched", fmt(movies.length)],
+    ["Average rating", rated.length ? avg.toFixed(1) : "–"],
+    [by.get("New ?") ? `New <span style="opacity:.75">(+${by.get("New ?")} unsure)</span>` : "New", fmt(by.get("New") || 0)],
+    ["Rewatches", fmt(by.get("Rewatch") || 0)],
+  ];
+  $("#kpis").innerHTML = kpis.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
+}
+
+function renderAll(movies) {
+  const total = movies.length;
+  renderKPIs(movies);
+
+  const statusOrder = ["New", "New ?", "Rewatch"];
+  const st = countBy(movies, m => m.status);
+  renderPanel($("#card-status"), {
+    title: "Watch status", note: "“New ?” = not sure if seen before", header: "Watch Status", total,
+    entries: [...st].map(([label, count]) => ({ label, count }))
+      .sort((a, b) => (statusOrder.indexOf(a.label) + 1 || 99) - (statusOrder.indexOf(b.label) + 1 || 99)),
+  });
+
+  const dc = countBy(movies.filter(m => m.decade !== null), m => m.decade);
+  renderPanel($("#card-decade"), {
+    title: "Release decade", note: "Worked out from each movie’s release year", header: "Decade", total,
+    entries: [...dc].sort((a, b) => a[0] - b[0]).map(([d, count]) => ({ label: `${d}s`, count })),
+  });
+
+  const rc = countBy(movies.filter(m => Number.isFinite(m.rating)), m => m.rating);
+  renderPanel($("#card-rating"), {
+    title: "Ratings", note: "Highest first", header: "Rating", total,
+    entries: [...rc].sort((a, b) => b[0] - a[0]).map(([r, count]) => ({ label: String(r), count })),
+  });
+
+  const cc = countBy(movies, m => m.country || "Not set yet");
+  renderPanel($("#card-country"), {
+    title: "Country of origin", header: "Country of Origin", total,
+    note: cc.has("Not set yet") ? `${cc.get("Not set yet")} movies still need a country` : "",
+    entries: [...cc].map(([label, count]) => ({ label, count }))
+      .sort((a, b) => (a.label === "Not set yet") - (b.label === "Not set yet") || b.count - a.count || a.label.localeCompare(b.label)),
+  });
+
+  setupList(movies);
+}
+
+// ---------- Movie list ----------
+function setupList(movies) {
+  const cols = [["name", "Movie"], ["year", "Year"], ["rating", "Rating"], ["country", "Country"], ["status", "Status"]];
+  let sortKey = null, asc = true;
+  const table = $("#movie-table"), search = $("#search");
+  function draw() {
+    const q = search.value.trim().toLowerCase();
+    let rows = movies.map((m, i) => ({ ...m, order: i + 1 }))
+      .filter(m => !q || [m.name, m.country, m.status, m.year].join(" ").toLowerCase().includes(q));
+    if (sortKey) rows.sort((a, b) => {
+      const x = a[sortKey], y = b[sortKey];
+      const r = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
+      return asc ? r : -r;
+    });
+    table.innerHTML = `<thead><tr><th class="num" data-k="order">#</th>${cols.map(([k, l]) =>
+        `<th data-k="${k}" class="${k === "year" || k === "rating" ? "num" : ""}"${sortKey === k ? ` aria-sort="${asc ? "ascending" : "descending"}"` : ""}>${l}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(m => `<tr><td class="num">${m.order}</td><td>${esc(m.name)}</td><td class="num">${m.year || ""}</td>
+        <td class="num">${Number.isFinite(m.rating) ? m.rating : ""}</td><td>${esc(m.country || "—")}</td><td>${esc(m.status)}</td></tr>`).join("")}</tbody>`;
+    $("#list-note").textContent = q ? `${rows.length} of ${movies.length} shown` : "In the order you logged them · click a column to sort";
+    table.querySelectorAll("th").forEach(th => th.onclick = () => {
+      const k = th.dataset.k;
+      if (sortKey === k) asc = !asc; else { sortKey = k; asc = k === "name" || k === "country" || k === "status" || k === "order"; }
+      draw();
+    });
+  }
+  search.oninput = draw;
+  draw();
+}
+
+// ---------- Add button ----------
+function repoSlug() {
+  if (REPO_OVERRIDE) return REPO_OVERRIDE;
+  const h = location.hostname;
+  if (!h.endsWith(".github.io")) return null;
+  const owner = h.split(".")[0];
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  return `${owner}/${seg && !seg.includes(".") ? seg : h}`;
+}
+const slug = repoSlug();
+if (slug) {
+  const a = $("#add-btn");
+  a.href = `https://github.com/${slug}/issues/new?template=add-movie.yml`;
+  a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+}
+
+// ---------- Load ----------
+fetch(`data/movies.csv?t=${Date.now()}`, { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); })
+  .then(text => {
+    const movies = toMovies(parseCSV(text.replace(/^﻿/, "")));
+    $("#updated").textContent = `${movies.length} movies logged · refreshed ${new Date().toLocaleString()}`;
+    renderAll(movies);
+  })
+  .catch(err => {
+    $("#updated").textContent = "";
+    const e = $("#error"); e.hidden = false;
+    e.innerHTML = `<strong>Couldn't load data/movies.csv</strong> (${esc(err.message)}).<br>
+      If you opened this file directly from your computer, browsers block that — view it on GitHub Pages,
+      or run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>.`;
+  });
+</script>
+</body>
+</html>
