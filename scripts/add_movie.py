@@ -63,28 +63,59 @@ def omdb(params):
     return data
 
 
+ROMAN = {"1": "I", "2": "II", "3": "III", "4": "IV", "5": "V", "6": "VI", "7": "VII", "8": "VIII"}
+
+
+def title_variants(title):
+    """Spellings to try, most faithful first. The saved name is never changed."""
+    t = " ".join(title.split())
+    out = [t, re.sub(r"\s*:\s*", ": ", t)]
+    out.append(re.sub(r"\bpart (\d)\b", lambda m: "Part " + ROMAN.get(m.group(1), m.group(1)), out[-1], flags=re.I))
+    out.append(re.sub(r"\bvolume (\d)\b", r"Vol. \1", out[-1], flags=re.I))
+    out.append(re.sub(r"\s*(?:vol\.?|volume|part)?\s*\b1$", "", out[-1], flags=re.I))   # "Guardians … volume 1" -> "Guardians …"
+    out.append(re.sub(r"\s*:\s*", " ", t))                                                 # drop colons
+    words = t.split()
+    if len(words) == 2 and all(len(w) <= 6 for w in words):
+        out.append("".join(words))                                                         # "Gold finger" -> "Goldfinger"
+    out.append(t.replace("7", "e"))                                                        # "S7ven" -> "Seven"
+    out.append(re.sub(r"[^\w\s:'&-]", "", t))                                              # drop stray punctuation
+    return [v for v in dict.fromkeys(x.strip() for x in out) if v]
+
+
+def year_ok(omdb_year, year):
+    m = re.match(r"\d{4}", omdb_year or "")
+    return m and abs(int(m.group()) - year) <= 1
+
+
 def lookup(title="", year=None, imdb_id=""):
     """Best match as {imdb, title, year, country, poster}, or None."""
     data = None
     if imdb_id:
         data = omdb({"i": imdb_id})
     else:
-        clean = re.sub(r"\s*:\s*", ": ", title).strip()
-        tries = []
-        for t in dict.fromkeys([title.strip(), clean]):
-            if year:
-                tries += [{"t": t, "y": year, "type": "movie"}, {"t": t, "y": year}]
-            tries += [{"t": t, "type": "movie"}] if not year else []
-        for p in tries:
-            data = omdb(p)
+        variants = title_variants(title)
+        # 1) Exact title lookups (with the year if we have one).
+        for t in variants:
+            for p in ([{"t": t, "y": year, "type": "movie"}, {"t": t, "y": year}] if year else [{"t": t, "type": "movie"}]):
+                data = omdb(p)
+                if data:
+                    break
             if data:
                 break
+        # 2) Exact title, no year filter, accept if within a year (festival vs. release dates).
         if not data and year:
-            # Fuzzy search, then take the first hit from the right year.
-            for t in dict.fromkeys([title.strip(), clean]):
-                s = omdb({"s": t, "y": year})
-                if s and s.get("Search"):
-                    data = omdb({"i": s["Search"][0]["imdbID"]})
+            for t in variants:
+                d = omdb({"t": t})
+                if d and year_ok(d.get("Year"), year):
+                    data = d
+                    break
+        # 3) Fuzzy search; take the first hit within a year of ours.
+        if not data and year:
+            for t in variants:
+                s = omdb({"s": t})
+                hit = next((h for h in (s or {}).get("Search", []) if year_ok(h.get("Year"), year)), None)
+                if hit:
+                    data = omdb({"i": hit["imdbID"]})
                     break
     if not data:
         return None
@@ -200,18 +231,24 @@ def backfill():
     rows = read_rows()
     found, missed, countries = 0, [], 0
     for r in rows:
-        if r[6]:
-            continue
+        has_id = bool(re.fullmatch(r"tt\d+", r[6].strip()))
+        if has_id and r[7] and r[4]:
+            continue                      # already complete
+        if has_id and r[7] == "-":
+            continue                      # looked up before; OMDb has no poster
         try:
             year = int(r[1])
         except ValueError:
             year = None
-        m = lookup(r[0], year)
+        # An ID you typed in by hand wins; otherwise search by title + year.
+        m = lookup(imdb_id=r[6].strip()) if has_id else lookup(r[0], year)
         time.sleep(0.15)
         if not m:
-            missed.append(f"{r[0]} ({r[1]})")
+            if not has_id:
+                missed.append(f"{r[0]} ({r[1]})")
             continue
-        r[6], r[7] = m["imdb"], m["poster"]
+        r[6] = m["imdb"]
+        r[7] = m["poster"] or "-"         # "-" = checked, no poster available
         if not r[4] and m["country"]:
             r[4] = m["country"]
             countries += 1
