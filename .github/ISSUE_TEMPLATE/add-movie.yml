@@ -41,7 +41,7 @@ body:
       options:
         - New
         - Rewatch
-        - New ?
+        - Unsure
       default: 0
     validations:
       required: true
