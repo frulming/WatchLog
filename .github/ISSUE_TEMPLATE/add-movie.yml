@@ -14,10 +14,10 @@ body:
     id: year
     attributes:
       label: Year
-      description: Year the movie was released (the decade is filled in for you).
+      description: Optional. Leave blank to look it up. Type it for remakes or shared titles so the right version is matched.
       placeholder: e.g. 2026
     validations:
-      required: true
+      required: false
   - type: input
     id: rating
     attributes:
@@ -30,7 +30,7 @@ body:
     id: country
     attributes:
       label: Country of Origin
-      description: Optional.
+      description: Optional. Leave blank to look it up.
       placeholder: e.g. South Korea
     validations:
       required: false
@@ -45,3 +45,11 @@ body:
       default: 0
     validations:
       required: true
+  - type: input
+    id: imdb
+    attributes:
+      label: IMDb Link
+      description: Optional. Only needed if the lookup picks the wrong movie.
+      placeholder: e.g. https://www.imdb.com/title/tt0111161/
+    validations:
+      required: false
