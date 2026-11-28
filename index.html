@@ -87,6 +87,12 @@
   .list-scroll th[aria-sort]::after { content: " ▾"; }
   .list-scroll th[aria-sort="ascending"]::after { content: " ▴"; }
 
+  .mv { display: flex; align-items: center; gap: 10px; }
+  .thumb { width: 30px; height: 45px; border-radius: 3px; object-fit: cover; flex: none; background: var(--grid); display: inline-block; }
+  .mv a { color: var(--text-primary); text-decoration: none; border-bottom: 1px solid var(--border); }
+  .mv a:hover { color: var(--series-1); border-color: var(--series-1); }
+  .msg .mposter { float: left; width: 46px; border-radius: 4px; margin: 0 10px 4px 0; }
+  .msg::after { content: ""; display: block; clear: both; }
   .tooltip {
     position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
     border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px;
@@ -193,8 +199,8 @@
     </div>
     <div class="row2">
       <div class="field">
-        <label for="f-year">Year <span class="hint">released</span></label>
-        <input id="f-year" required inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="e.g. 2026">
+        <label for="f-year">Year <span class="hint">optional</span></label>
+        <input id="f-year" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="looked up if blank">
       </div>
       <div class="field">
         <label for="f-rating">Rating <span class="hint">1–10</span></label>
@@ -204,7 +210,7 @@
     <div class="row2">
       <div class="field">
         <label for="f-country">Country <span class="hint">optional</span></label>
-        <input id="f-country" maxlength="80" placeholder="e.g. South Korea" list="country-list">
+        <input id="f-country" maxlength="80" placeholder="looked up if blank" list="country-list">
         <datalist id="country-list"></datalist>
       </div>
       <div class="field">
@@ -212,6 +218,11 @@
         <select id="f-status"><option>New</option><option>Rewatch</option><option>Unsure</option></select>
       </div>
     </div>
+    <div class="field">
+      <label for="f-imdb">IMDb link <span class="hint">optional, only if the lookup picks the wrong movie</span></label>
+      <input id="f-imdb" maxlength="200" autocomplete="off" placeholder="https://www.imdb.com/title/tt…">
+    </div>
+    <p style="font-size:12.5px;color:var(--text-secondary);margin:0">Tip: for remakes or shared titles, type the year so the right version is matched.</p>
     <div class="dlg-actions">
       <button class="link" type="button" id="forget-tok">Forget token on this device</button>
       <button class="btn" type="submit" id="save-movie">Add movie</button>
@@ -250,7 +261,8 @@ function toMovies(rows) {
   const [hdr, ...body] = rows;
   const idx = n => hdr.findIndex(h => h.trim().toLowerCase() === n);
   const iName = idx("movie name"), iYear = idx("year"), iRating = idx("rating"),
-        iCountry = idx("country of origin"), iNotes = idx("notes");
+        iCountry = idx("country of origin"), iNotes = idx("notes"),
+        iImdb = idx("imdb id"), iPoster = idx("poster");
   return body.map(r => {
     const year = parseInt(r[iYear], 10);
     return {
@@ -260,6 +272,8 @@ function toMovies(rows) {
       rating: parseFloat(r[iRating]),
       country: (r[iCountry] || "").trim(),
       status: normStatus(r[iNotes]),
+      imdb: iImdb >= 0 ? (r[iImdb] || "").trim() : "",
+      poster: iPoster >= 0 ? (r[iPoster] || "").trim() : "",
     };
   });
 }
@@ -392,7 +406,9 @@ function setupList(movies) {
     });
     table.innerHTML = `<thead><tr><th class="num" data-k="order">#</th>${cols.map(([k, l]) =>
         `<th data-k="${k}" class="${k === "year" || k === "rating" ? "num" : ""}"${sortKey === k ? ` aria-sort="${asc ? "ascending" : "descending"}"` : ""}>${l}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(m => `<tr><td class="num">${m.order}</td><td>${esc(m.name)}</td><td class="num">${m.year || ""}</td>
+      <tbody>${rows.map(m => `<tr><td class="num">${m.order}</td><td><div class="mv">${
+          /^https:\/\//.test(m.poster) ? `<img class="thumb" src="${esc(m.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">` : `<span class="thumb"></span>`}${
+          /^tt\d+$/.test(m.imdb) ? `<a href="https://www.imdb.com/title/${m.imdb}/" target="_blank" rel="noopener">${esc(m.name)}</a>` : esc(m.name)}</div></td><td class="num">${m.year || ""}</td>
         <td class="num">${Number.isFinite(m.rating) ? m.rating : ""}</td><td>${esc(m.country || "—")}</td><td>${esc(m.status)}</td></tr>`).join("")}</tbody>`;
     $("#list-note").textContent = q ? `${rows.length} of ${movies.length} shown` : "In the order you logged them · click a column to sort";
     table.querySelectorAll("th").forEach(th => th.onclick = () => {
@@ -489,15 +505,18 @@ movieForm.onsubmit = async e => {
   const msg = $("#movie-msg"), btn = $("#save-movie");
   const clean = v => v.replace(/[\r\n#]+/g, " ").replace(/\s+/g, " ").trim();
   const name = clean($("#f-name").value), year = clean($("#f-year").value),
-        rating = clean($("#f-rating").value), country = clean($("#f-country").value), status = $("#f-status").value;
+        rating = clean($("#f-rating").value), country = clean($("#f-country").value), status = $("#f-status").value,
+        imdb = clean($("#f-imdb").value);
   const maxYear = new Date().getFullYear() + 1;
   if (!name) return setMsg(msg, "Enter a movie name.", "err");
-  if (!/^\d{4}$/.test(year) || +year < 1888 || +year > maxYear) return setMsg(msg, `Year should be 4 digits, 1888–${maxYear}.`, "err");
+  if (year && (!/^\d{4}$/.test(year) || +year < 1888 || +year > maxYear)) return setMsg(msg, `Year should be 4 digits, 1888–${maxYear}, or blank.`, "err");
+  if (imdb && !/tt\d{5,}/.test(imdb)) return setMsg(msg, "That IMDb link should contain an ID like tt0111161.", "err");
   if (rating === "" || isNaN(+rating) || +rating < 0 || +rating > 10) return setMsg(msg, "Rating should be a number from 0 to 10.", "err");
 
   // Same layout GitHub's issue form produces, so the existing automation reads it unchanged.
-  const body = [["Movie Name", name], ["Year", year], ["Rating", rating],
-                ["Country of Origin", country || "_No response_"], ["Watch Status", status]]
+  const body = [["Movie Name", name], ["Year", year || "_No response_"], ["Rating", rating],
+                ["Country of Origin", country || "_No response_"], ["Watch Status", status],
+                ["IMDb Link", imdb || "_No response_"]]
     .map(([k, v]) => `### ${k}\n\n${v}`).join("\n\n");
 
   btn.disabled = true; setMsg(msg, "Sending…");
@@ -523,6 +542,7 @@ movieForm.onsubmit = async e => {
 async function watchIssue(num, name, countBefore) {
   const msg = $("#movie-msg"), link = `https://github.com/${slug}/issues/${num}`;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let done = "";
   for (let i = 0; i < 36; i++) {                     // up to ~3 min
     await sleep(5000);
     try {
@@ -532,14 +552,21 @@ async function watchIssue(num, name, countBefore) {
         setMsg(msg, `<b>${esc(name)}</b> wasn't added: ${esc(last.replace(/^❌\s*Couldn't add this movie:\s*/, "").split("\n")[0])} <a href="${link}" target="_blank" rel="noopener">Open it on GitHub</a>`, "err");
         return;
       }
-      if (last.startsWith("✅")) break;
+      if (last.startsWith("✅")) { done = last; break; }
     } catch { /* keep trying */ }
     if (i === 35) { setMsg(msg, `Still working on <b>${esc(name)}</b>. <a href="${link}" target="_blank" rel="noopener">Check it on GitHub</a>.`); return; }
   }
-  setMsg(msg, `✅ <b>${esc(name)}</b> saved. Updating the dashboard…`, "ok");
+  const first = done.split("\n")[0].replace(/^✅\s*/, "").replace(/\*\*/g, "");
+  const mt = done.match(/Matched on IMDb: \[(.*?)\]\((https:\/\/www\.imdb\.com\/title\/tt\d+\/)\)/);
+  const pm = done.match(/<img src="(https:\/\/[^"]+)"/);
+  const detail = (pm ? `<img class="mposter" src="${esc(pm[1])}" alt="" referrerpolicy="no-referrer">` : "") +
+    `✅ ${esc(first)}` +
+    (mt ? `<br>Matched: <a href="${esc(mt[2])}" target="_blank" rel="noopener">${esc(mt[1])}</a>` :
+      done.includes("No IMDb match") ? "<br>No IMDb match found." : "");
+  setMsg(msg, `${detail}<br><span style="color:var(--text-secondary)">Updating the dashboard…</span>`, "ok");
   for (let i = 0; i < 24; i++) {                     // redeploy usually ~1 min
     await sleep(10000);
-    try { if ((await loadData()) > (countBefore ?? 0)) { setMsg(msg, `✅ <b>${esc(name)}</b> is on the dashboard.`, "ok"); return; } } catch {}
+    try { if ((await loadData()) > (countBefore ?? 0)) { setMsg(msg, `${detail}<br><span style="color:var(--text-secondary)">It's on the dashboard.</span>`, "ok"); return; } } catch {}
   }
 }
 
