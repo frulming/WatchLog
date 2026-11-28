@@ -12,7 +12,7 @@ import re
 import sys
 
 CSV_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "movies.csv")
-STATUSES = {"New", "Rewatch", "New ?"}
+STATUSES = {"New", "Rewatch", "Unsure"}
 NO_RESPONSE = "_No response_"
 
 
