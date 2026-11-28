@@ -97,6 +97,36 @@
   .error { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
   [hidden] { display: none !important; }
 
+  /* Add-movie dialog */
+  dialog {
+    width: min(460px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border); border-radius: 14px;
+    background: var(--surface-1); color: var(--text-primary); box-shadow: 0 20px 50px rgba(0,0,0,.3);
+  }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  .dlg { padding: 22px 22px 20px; }
+  .dlg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .dlg-head h2 { font-size: 18px; margin: 0; }
+  .x { background: none; border: 0; color: var(--text-secondary); font-size: 22px; line-height: 1; cursor: pointer; padding: 2px 6px; }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .field label { font-size: 13px; font-weight: 600; }
+  .field .hint { font-weight: 400; color: var(--text-secondary); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field input, .field select {
+    padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0);
+    color: var(--text-primary); font: inherit; width: 100%;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--series-1); outline-offset: -1px; }
+  .dlg-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; }
+  .link { background: none; border: 0; padding: 0; color: var(--text-secondary); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+  .msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; background: var(--surface-0); border: 1px solid var(--border); }
+  .msg.err { border-color: #d64545; }
+  .msg.ok { border-color: #0aac23; }
+  .steps { margin: 0 0 14px; padding-left: 20px; font-size: 13.5px; color: var(--text-secondary); }
+  .steps li { margin-bottom: 4px; }
+  .steps a { color: var(--series-1); }
+  .steps b { color: var(--text-primary); }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+
   @media (max-width: 760px) {
     .kpis { grid-template-columns: 1fr 1fr; }
     .grid { grid-template-columns: 1fr; }
@@ -110,7 +140,7 @@
       <h1>Movie Log 2026</h1>
       <p class="sub" id="updated">Loading…</p>
     </div>
-    <a class="btn" id="add-btn" href="#" hidden>+ Add a movie</a>
+    <button class="btn" id="add-btn" type="button" hidden>+ Add a movie</button>
   </header>
 
   <div id="error" class="error" hidden></div>
@@ -133,6 +163,62 @@
   </section>
 </div>
 <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<dialog id="add-dlg" aria-labelledby="dlg-title">
+  <!-- One-time token setup (shown until a token is saved in this browser) -->
+  <form class="dlg" id="token-form" method="dialog" hidden>
+    <div class="dlg-head"><h2 id="dlg-title">One-time setup</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <ol class="steps">
+      <li>Open <a id="pat-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+      <li>Name it anything (e.g. <b>Movie Log</b>) and set an expiration you're comfortable with.</li>
+      <li><b>Repository access:</b> Only select repositories → <b id="repo-name">this repo</b>.</li>
+      <li><b>Permissions → Repository → Issues:</b> Read and write. Nothing else.</li>
+      <li>Click <b>Generate token</b>, copy it, and paste it here.</li>
+    </ol>
+    <div class="field">
+      <label for="tok">Token</label>
+      <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" required>
+    </div>
+    <p class="note" style="font-size:12.5px;color:var(--text-secondary);margin:0">Saved only in this browser on this device. It can only create issues in this one repo.</p>
+    <div class="dlg-actions"><span></span><button class="btn" type="submit">Save token</button></div>
+    <div class="msg err" id="tok-msg" hidden></div>
+  </form>
+
+  <!-- The movie form -->
+  <form class="dlg" id="movie-form" method="dialog" hidden>
+    <div class="dlg-head"><h2>Add a movie</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="field">
+      <label for="f-name">Movie Name</label>
+      <input id="f-name" required maxlength="200" autocomplete="off" placeholder="e.g. Project Hail Mary">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="f-year">Year <span class="hint">released</span></label>
+        <input id="f-year" required inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="e.g. 2026">
+      </div>
+      <div class="field">
+        <label for="f-rating">Rating <span class="hint">1–10</span></label>
+        <input id="f-rating" required type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 7.5">
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="f-country">Country <span class="hint">optional</span></label>
+        <input id="f-country" maxlength="80" placeholder="e.g. South Korea" list="country-list">
+        <datalist id="country-list"></datalist>
+      </div>
+      <div class="field">
+        <label for="f-status">Watch Status</label>
+        <select id="f-status"><option>New</option><option>Rewatch</option><option>Unsure</option></select>
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <button class="link" type="button" id="forget-tok">Forget token on this device</button>
+      <button class="btn" type="submit" id="save-movie">Add movie</button>
+    </div>
+    <div class="msg" id="movie-msg" hidden></div>
+  </form>
+</dialog>
 
 <script>
 // ---------- Config ----------
@@ -319,7 +405,7 @@ function setupList(movies) {
   draw();
 }
 
-// ---------- Add button ----------
+// ---------- Repo ----------
 function repoSlug() {
   if (REPO_OVERRIDE) return REPO_OVERRIDE;
   const h = location.hostname;
@@ -329,27 +415,142 @@ function repoSlug() {
   return `${owner}/${seg && !seg.includes(".") ? seg : h}`;
 }
 const slug = repoSlug();
-if (slug) {
-  const a = $("#add-btn");
-  a.href = `https://github.com/${slug}/issues/new?template=add-movie.yml`;
-  a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+
+// ---------- Data load (re-runnable) ----------
+let currentCount = null;
+async function loadData() {
+  const r = await fetch(`data/movies.csv?t=${Date.now()}`, { cache: "no-store" });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const movies = toMovies(parseCSV((await r.text()).replace(/^﻿/, "")));
+  currentCount = movies.length;
+  $("#updated").textContent = `${movies.length} movies logged · refreshed ${new Date().toLocaleString()}`;
+  renderAll(movies);
+  const countries = [...new Set(movies.map(m => m.country).filter(Boolean))].sort();
+  $("#country-list").innerHTML = countries.map(c => `<option value="${esc(c)}">`).join("");
+  return movies.length;
 }
 
-// ---------- Load ----------
-fetch(`data/movies.csv?t=${Date.now()}`, { cache: "no-store" })
-  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); })
-  .then(text => {
-    const movies = toMovies(parseCSV(text.replace(/^﻿/, "")));
-    $("#updated").textContent = `${movies.length} movies logged · refreshed ${new Date().toLocaleString()}`;
-    renderAll(movies);
-  })
-  .catch(err => {
-    $("#updated").textContent = "";
-    const e = $("#error"); e.hidden = false;
-    e.innerHTML = `<strong>Couldn't load data/movies.csv</strong> (${esc(err.message)}).<br>
-      If you opened this file directly from your computer, browsers block that — view it on GitHub Pages,
-      or run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>.`;
+// ---------- Token storage (this browser only) ----------
+const TOKEN_KEY = "movie-log-token:" + (slug || "local");
+const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
+const setToken = t => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch {} };
+
+async function gh(path, opts = {}) {
+  const r = await fetch(`https://api.github.com/repos/${slug}${path}`, {
+    ...opts,
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": `Bearer ${getToken()}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(opts.body ? { "Content-Type": "application/json" } : {}),
+    },
   });
+  const data = r.status === 204 ? null : await r.json().catch(() => null);
+  if (!r.ok) {
+    const e = new Error((data && data.message) || `GitHub error ${r.status}`); e.status = r.status; throw e;
+  }
+  return data;
+}
+
+// ---------- Dialog ----------
+const dlg = $("#add-dlg"), tokenForm = $("#token-form"), movieForm = $("#movie-form");
+function showView() {
+  const has = !!getToken();
+  tokenForm.hidden = has; movieForm.hidden = !has;
+  setTimeout(() => (has ? $("#f-name") : $("#tok")).focus(), 0);
+}
+function setMsg(el, text, kind) { el.hidden = !text; el.className = "msg" + (kind ? " " + kind : ""); el.innerHTML = text || ""; }
+
+if (slug) {
+  $("#add-btn").hidden = false;
+  $("#repo-name").textContent = slug.split("/")[1];
+}
+$("#add-btn").onclick = () => { setMsg($("#movie-msg"), ""); setMsg($("#tok-msg"), ""); showView(); dlg.showModal(); };
+dlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+tokenForm.onsubmit = async e => {
+  e.preventDefault();
+  const t = $("#tok").value.trim();
+  if (!t) return;
+  setToken(t);
+  try {
+    await gh("/issues?per_page=1");      // quick check that the token can see this repo's issues
+    $("#tok").value = ""; setMsg($("#tok-msg"), ""); showView();
+  } catch (err) {
+    setToken("");
+    setMsg($("#tok-msg"), `That token didn't work: ${esc(err.message)}. Check it's for <b>${esc(slug)}</b> with Issues: Read and write.`, "err");
+  }
+};
+$("#forget-tok").onclick = () => { setToken(""); showView(); };
+
+movieForm.onsubmit = async e => {
+  e.preventDefault();
+  const msg = $("#movie-msg"), btn = $("#save-movie");
+  const clean = v => v.replace(/[\r\n#]+/g, " ").replace(/\s+/g, " ").trim();
+  const name = clean($("#f-name").value), year = clean($("#f-year").value),
+        rating = clean($("#f-rating").value), country = clean($("#f-country").value), status = $("#f-status").value;
+  const maxYear = new Date().getFullYear() + 1;
+  if (!name) return setMsg(msg, "Enter a movie name.", "err");
+  if (!/^\d{4}$/.test(year) || +year < 1888 || +year > maxYear) return setMsg(msg, `Year should be 4 digits, 1888–${maxYear}.`, "err");
+  if (rating === "" || isNaN(+rating) || +rating < 0 || +rating > 10) return setMsg(msg, "Rating should be a number from 0 to 10.", "err");
+
+  // Same layout GitHub's issue form produces, so the existing automation reads it unchanged.
+  const body = [["Movie Name", name], ["Year", year], ["Rating", rating],
+                ["Country of Origin", country || "_No response_"], ["Watch Status", status]]
+    .map(([k, v]) => `### ${k}\n\n${v}`).join("\n\n");
+
+  btn.disabled = true; setMsg(msg, "Sending…");
+  let issue;
+  try {
+    issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title: `Add movie: ${name}`, body, labels: ["add-movie"] }) });
+    if (!(issue.labels || []).some(l => (l.name || l) === "add-movie")) {
+      await gh(`/issues/${issue.number}/labels`, { method: "POST", body: JSON.stringify({ labels: ["add-movie"] }) });
+    }
+  } catch (err) {
+    btn.disabled = false;
+    if (err.status === 401) { setToken(""); setMsg(msg, "Your token expired or was revoked. Close this and set up a new one.", "err"); }
+    else setMsg(msg, `Couldn't send it: ${esc(err.message)}`, "err");
+    return;
+  }
+
+  movieForm.reset(); btn.disabled = false;
+  setMsg(msg, `Saving <b>${esc(name)}</b>… this takes about a minute. You can add another meanwhile.`);
+  watchIssue(issue.number, name, currentCount);
+};
+
+// Follow the automation: wait for its comment, then wait for the dashboard to redeploy.
+async function watchIssue(num, name, countBefore) {
+  const msg = $("#movie-msg"), link = `https://github.com/${slug}/issues/${num}`;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  for (let i = 0; i < 36; i++) {                     // up to ~3 min
+    await sleep(5000);
+    try {
+      const comments = await gh(`/issues/${num}/comments`);
+      const last = comments.length ? comments[comments.length - 1].body : "";
+      if (last.startsWith("❌")) {
+        setMsg(msg, `<b>${esc(name)}</b> wasn't added: ${esc(last.replace(/^❌\s*Couldn't add this movie:\s*/, "").split("\n")[0])} <a href="${link}" target="_blank" rel="noopener">Open it on GitHub</a>`, "err");
+        return;
+      }
+      if (last.startsWith("✅")) break;
+    } catch { /* keep trying */ }
+    if (i === 35) { setMsg(msg, `Still working on <b>${esc(name)}</b>. <a href="${link}" target="_blank" rel="noopener">Check it on GitHub</a>.`); return; }
+  }
+  setMsg(msg, `✅ <b>${esc(name)}</b> saved. Updating the dashboard…`, "ok");
+  for (let i = 0; i < 24; i++) {                     // redeploy usually ~1 min
+    await sleep(10000);
+    try { if ((await loadData()) > (countBefore ?? 0)) { setMsg(msg, `✅ <b>${esc(name)}</b> is on the dashboard.`, "ok"); return; } } catch {}
+  }
+}
+
+// ---------- Initial load ----------
+loadData().catch(err => {
+  $("#updated").textContent = "";
+  const e = $("#error"); e.hidden = false;
+  e.innerHTML = `<strong>Couldn't load data/movies.csv</strong> (${esc(err.message)}).<br>
+    If you opened this file directly from your computer, browsers block that — view it on GitHub Pages,
+    or run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>.`;
+});
 </script>
 </body>
 </html>
