@@ -173,9 +173,16 @@ function toMovies(rows) {
       decade: Number.isFinite(year) ? Math.floor(year / 10) * 10 : null, // computed from Year, not trusted from the sheet
       rating: parseFloat(r[iRating]),
       country: (r[iCountry] || "").trim(),
-      status: (r[iNotes] || "").trim().replace(/\s+/g, " ") || "(blank)",
+      status: normStatus(r[iNotes]),
     };
   });
+}
+
+// Older rows say "New ?"; show them as "Unsure".
+function normStatus(v) {
+  const s = (v || "").trim().replace(/\s+/g, " ");
+  if (!s) return "(blank)";
+  return s === "New ?" ? "Unsure" : s;
 }
 
 // ---------- Helpers ----------
@@ -242,7 +249,7 @@ function renderKPIs(movies) {
   const kpis = [
     ["Movies watched", fmt(movies.length)],
     ["Average rating", rated.length ? avg.toFixed(1) : "–"],
-    [by.get("New ?") ? `New <span style="opacity:.75">(+${by.get("New ?")} unsure)</span>` : "New", fmt(by.get("New") || 0)],
+    [by.get("Unsure") ? `New <span style="opacity:.75">(+${by.get("Unsure")} unsure)</span>` : "New", fmt(by.get("New") || 0)],
     ["Rewatches", fmt(by.get("Rewatch") || 0)],
   ];
   $("#kpis").innerHTML = kpis.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
@@ -252,10 +259,10 @@ function renderAll(movies) {
   const total = movies.length;
   renderKPIs(movies);
 
-  const statusOrder = ["New", "New ?", "Rewatch"];
+  const statusOrder = ["New", "Unsure", "Rewatch"];
   const st = countBy(movies, m => m.status);
   renderPanel($("#card-status"), {
-    title: "Watch status", note: "“New ?” = not sure if seen before", header: "Watch Status", total,
+    title: "Watch status", note: "Unsure = not sure if seen before", header: "Watch Status", total,
     entries: [...st].map(([label, count]) => ({ label, count }))
       .sort((a, b) => (statusOrder.indexOf(a.label) + 1 || 99) - (statusOrder.indexOf(b.label) + 1 || 99)),
   });
