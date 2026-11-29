@@ -1,8 +1,9 @@
 """WatchLog helper: movies and TV seasons, stored as CSV in data/.
 
   python scripts/watchlog.py             Handle the issue that triggered the workflow:
-                                         "Add movie", "Add TV" (start or log a season) or
-                                         "Finish TV" (finish/drop a season you're watching).
+                                         "Add movie", "Add TV" (start or log a season),
+                                         "Finish TV" (finish/drop a season you're watching), or
+                                         "Edit/Delete movie", "Edit/Delete TV" (from the dashboard).
   python scripts/watchlog.py --backfill  Look up IMDb ID, poster and missing countries for
                                          movies and TV shows that don't have them yet.
 
@@ -247,6 +248,10 @@ def parse_form(body: str) -> dict:
 def kind_of(issue):
     labels = {(l.get("name") if isinstance(l, dict) else l) for l in issue.get("labels", [])}
     title = (issue.get("title") or "").lower()
+    for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
+                         ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv")):
+        if title.startswith(prefix):
+            return kind
     if "finish-tv" in labels or title.startswith("finish tv:"):
         return "finish-tv"
     if "add-tv" in labels or title.startswith("add tv:"):
@@ -377,6 +382,148 @@ def finish_tv(form):
             + (f" — rating {rating}" if rating else "") + f". Took {days} day{'s' if days != 1 else ''}.")
 
 
+# ---------- Edit / delete ----------
+# The dashboard sends the row number it saw plus a few of the row's original values.
+# We only touch a row whose values still match, so a stale page can't edit the wrong entry.
+MOVIE_KEYS = {"Movie Name": 0, "Year": 1, "Rating": 3, "Notes": 5, "Date Watched": 8}
+TV_KEYS = {"Show": 0, "Season": 1, "Start Date": 2, "Finish Date": 3, "State": 4}
+norm = lambda v: " ".join(str(v or "").split()).casefold()
+
+
+def find_row(rows, form, keys, what):
+    try:
+        orig = json.loads(form.get("Original", "") or "{}")
+    except ValueError:
+        raise Problem("The edit request is missing the original entry. Refresh the dashboard and try again.")
+    if not orig:
+        raise Problem("The edit request is missing the original entry. Refresh the dashboard and try again.")
+    same = lambda r: all(norm(r[i]) == norm(orig.get(k, "")) for k, i in keys.items())
+    try:
+        hint = int(form.get("Row", ""))
+    except ValueError:
+        hint = -1
+    if 0 <= hint < len(rows) and same(rows[hint]):
+        return hint
+    hits = [i for i, r in enumerate(rows) if same(r)]
+    if len(hits) == 1:
+        return hits[0]
+    if not hits:
+        raise Problem(f"I couldn't find that {what}. It may have been changed since the page loaded. Refresh the dashboard and try again.")
+    raise Problem(f"There are {len(hits)} identical {what} entries, so I can't tell which one you meant. Edit the CSV directly.")
+
+
+def edit_movie(form):
+    rows = read_csv(MOVIES_CSV, MOVIE_HEADER)
+    i = find_row(rows, form, MOVIE_KEYS, "movie")
+    old = rows[i]
+    name = form.get("Movie Name", "")
+    if not name:
+        raise Problem("Movie Name is empty.")
+    year_raw = form.get("Year", "")
+    max_year = today().year + 1
+    year = None
+    if year_raw:
+        if not re.fullmatch(r"\d{4}", year_raw) or not 1888 <= int(year_raw) <= max_year:
+            raise Problem(f"Year must be a 4-digit year between 1888 and {max_year} (got '{year_raw}').")
+        year = int(year_raw)
+    rating = parse_rating(form.get("Rating", ""))
+    status = parse_status(form.get("Watch Status", ""))
+    watched = parse_date(form.get("Date Watched", ""), "Date Watched")   # blank stays blank (undated 2026 movies)
+    country = form.get("Country of Origin", "")
+    imdb_id = parse_imdb(form.get("IMDb Link", ""))
+
+    imdb, poster, match = old[6], old[7], None
+    year_changed = year is not None and str(year) != old[1].strip()
+    researched = False
+    if imdb_id and imdb_id != old[6]:                     # new IMDb ID typed in
+        match = lookup(imdb_id=imdb_id) or {"imdb": imdb_id, "title": "", "year": None, "years": "", "country": "", "poster": ""}
+    elif not imdb_id and (old[6] or year is None):        # ID cleared (or year missing): look it up again
+        match, researched = lookup(name, year, kind="movie"), True
+    elif imdb_id and year_changed:                        # same ID but a corrected year: the match was likely wrong
+        match, researched = lookup(name, year, kind="movie"), True
+        if not match:
+            imdb_id = ""                                  # old ID was for another year's movie; drop it
+    if match:
+        imdb, poster = match["imdb"], (match["poster"] or "-")
+    elif not imdb_id:
+        imdb, poster = "", ""
+    if year is None:
+        if match and match["year"]:
+            year = match["year"]
+        else:
+            raise Problem("Release year is empty and I couldn't look it up. Add the release year.")
+    if match and (not country or (researched and norm(country) == norm(old[4]))):
+        country = match["country"] or country             # country you left as-is follows the new match
+
+    rows[i] = [name, year, decade_of(year), rating, country, status, imdb, poster, watched.isoformat() if watched else ""]
+    write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
+    changes = [MOVIE_HEADER[j] for j in range(len(MOVIE_HEADER)) if norm(old[j]) != norm(rows[i][j]) and MOVIE_HEADER[j] != "Decade"]
+    msg = f"✅ Updated **{name}** ({year})" + (f": changed {', '.join(changes)}." if changes else ". Nothing changed.")
+    if researched and not match:
+        msg += f"\n\nI searched IMDb again for “{name}” ({year}) but found no match, so the old IMDb link was removed. Paste the right IMDb link to add one."
+    return msg + (matched_note(match, "data/movies.csv") if match else "")
+
+
+def delete_movie(form):
+    rows = read_csv(MOVIES_CSV, MOVIE_HEADER)
+    i = find_row(rows, form, MOVIE_KEYS, "movie")
+    gone = rows.pop(i)
+    write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
+    return f"✅ Deleted **{gone[0]}** ({gone[1]})" + (f", watched {gone[8]}" if gone[8] else "") + "."
+
+
+def edit_tv(form):
+    rows = read_csv(TV_CSV, TV_HEADER)
+    i = find_row(rows, form, TV_KEYS, "TV season")
+    old = rows[i]
+    show = form.get("Show", "")
+    if not show:
+        raise Problem("Show is empty.")
+    season = parse_season(form.get("Season", ""))
+    status = parse_status(form.get("Watch Status", ""))
+    state = (form.get("Progress", "") or "Watching").strip()
+    if state not in STATES:
+        raise Problem(f"Progress must be Watching, Finished or Dropped (got '{state}').")
+    start = parse_date(form.get("Start Date", ""), "Start Date", default=today())
+    finish, rating = None, ""
+    if state != "Watching":
+        finish = parse_date(form.get("Finish Date", ""), "Finish Date", default=today())
+        if finish < start:
+            raise Problem(f"Finish Date ({finish}) is before Start Date ({start}).")
+        rating = parse_rating(form.get("Rating", ""), required=(state == "Finished"))
+    country = form.get("Country of Origin", "")
+    imdb_id = parse_imdb(form.get("IMDb Link", ""))
+    if state == "Watching" and any(j != i and same_show(r[0], show) and r[1] == str(season) and r[4] == "Watching" for j, r in enumerate(rows)):
+        raise Problem(f"You're already watching {show} season {season} in another entry.")
+
+    aired, imdb, poster, match = old[8], old[9], old[10], None
+    if imdb_id and imdb_id != old[9]:
+        match = lookup(imdb_id=imdb_id) or {"imdb": imdb_id, "title": "", "year": None, "years": "", "country": "", "poster": ""}
+    elif not imdb_id and old[9]:
+        match = lookup(show, kind="series")
+    if match:
+        aired, imdb, poster = match["years"] or aired, match["imdb"], (match["poster"] or "-")
+    elif not imdb_id:
+        imdb, poster = "", ""
+    if not country and match:
+        country = match["country"]
+
+    rows[i] = [show, season, start.isoformat(), finish.isoformat() if finish else "", state, rating,
+               country, status, aired, imdb, poster]
+    write_csv(TV_CSV, TV_HEADER, rows)
+    changes = [TV_HEADER[j] for j in range(len(TV_HEADER)) if norm(old[j]) != norm(rows[i][j])]
+    msg = f"✅ Updated **{show}** season {season}" + (f": changed {', '.join(changes)}." if changes else ". Nothing changed.")
+    return msg + (matched_note(match, "data/tv.csv") if match else "")
+
+
+def delete_tv(form):
+    rows = read_csv(TV_CSV, TV_HEADER)
+    i = find_row(rows, form, TV_KEYS, "TV season")
+    gone = rows.pop(i)
+    write_csv(TV_CSV, TV_HEADER, rows)
+    return f"✅ Deleted **{gone[0]}** season {gone[1]}."
+
+
 # ---------- Entry point for issues ----------
 def result(text):
     with open(os.environ.get("RESULT_FILE", "/tmp/result.txt"), "w", encoding="utf-8") as f:
@@ -388,10 +535,12 @@ def from_issue():
         issue = json.load(f)["issue"]
     kind = kind_of(issue)
     form = parse_form(issue.get("body") or "")
-    handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv}.get(kind)
+    handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv,
+               "edit-movie": edit_movie, "delete-movie": delete_movie,
+               "edit-tv": edit_tv, "delete-tv": delete_tv}.get(kind)
     try:
         if not handler:
-            raise Problem("This issue isn't an Add movie, Add TV or Finish TV form.")
+            raise Problem("This issue isn't a WatchLog form (Add, Finish, Edit or Delete).")
         msg = handler(form)
     except Problem as e:
         print(e, file=sys.stderr)
