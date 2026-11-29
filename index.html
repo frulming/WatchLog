@@ -53,8 +53,11 @@
   .note { color: var(--text-secondary); font-size: 12.5px; margin: 2px 0 0; }
   .toggle { background: none; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 6px; padding: 3px 9px; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
   .toggle:hover { color: var(--text-primary); }
-  .panels { columns: 2 380px; column-gap: 16px; }
-  .panels > .card { break-inside: avoid; margin-bottom: 16px; }
+  .charts { margin-bottom: 16px; padding: 20px 22px 4px; }
+  .panels { columns: 2 340px; column-gap: 44px; column-rule: 1px solid var(--border); }
+  .panels > .chart { break-inside: avoid; margin-bottom: 26px; }
+  .chart .card-head { margin-bottom: 10px; }
+  .chart h2 { font-size: 15px; margin: 0; }
   .empty { color: var(--text-secondary); text-align: center; padding: 36px 20px; }
 
   /* Activity (saving progress) */
@@ -200,7 +203,7 @@
     <div class="kpis" id="kpis"></div>
     <div class="watching" id="watching" hidden></div>
   </section>
-  <div class="panels" id="panels"></div>
+  <section class="card charts"><div class="panels" id="panels"></div></section>
 
   <section class="card">
     <div class="card-head"><div><h2 id="list-title">All</h2><p class="note" id="list-note"></p></div></div>
@@ -390,7 +393,6 @@ function toSeasons(text) {
 let movies = [], seasons = [], lastText = "";
 const state = { year: new Date().getFullYear(), view: "all" };
 const filters = { all: new Map(), movies: new Map(), tv: new Map() };
-const tableView = {};
 const sortState = { all: {}, movies: {}, tv: {} };
 try { const h = new URLSearchParams(location.hash.slice(1)); if (["all", "movies", "tv"].includes(h.get("view"))) state.view = h.get("view"); if (+h.get("year")) state.year = +h.get("year"); } catch {}
 
@@ -524,11 +526,11 @@ function render() {
 
   const panels = $("#panels");
   if (!all.length) {
-    panels.innerHTML = `<div class="card empty">Nothing ${state.view === "tv" ? "finished" : "logged"} for ${state.year} yet.${slug ? " Click <b>+ Add</b> to log something." : ""}</div>`;
+    panels.innerHTML = `<div class="empty">Nothing ${state.view === "tv" ? "finished" : "logged"} for ${state.year} yet.${slug ? " Click <b>+ Add</b> to log something." : ""}</div>`;
   } else {
     panels.innerHTML = "";
     for (const p of view.panels(all)) {
-      const el = document.createElement("section"); el.className = "card"; panels.appendChild(el);
+      const el = document.createElement("div"); el.className = "chart"; panels.appendChild(el);
       renderPanel(el, p, all);
     }
   }
@@ -602,16 +604,10 @@ function renderPanel(el, { dim, title, note }, items) {
         <span class="bar-val">${fmt(e.count)}</span>
       </div></div>`;
   }).join("");
-  const tbl = `<table><thead><tr><th>${esc(DIMS[dim].name)}</th><th class="num">Count</th></tr></thead><tbody>
-    ${entries.map((e, i) => `<tr class="pick${isSel(e) ? " sel" : ""}" data-i="${i}" tabindex="0"><td>${esc(e.label)}</td><td class="num">${fmt(e.count)}</td></tr>`).join("")}
-    <tr class="total"><td>Grand Total</td><td class="num">${fmt(entries.reduce((s, e) => s + e.count, 0))}</td></tr></tbody></table>`;
-  const tkey = state.view + ":" + dim, showTable = !!tableView[tkey];
-  el.innerHTML = `<div class="card-head"><div><h2>${esc(title)}</h2>${note ? `<p class="note">${esc(note)}</p>` : ""}</div>
-      <button class="toggle" type="button" aria-pressed="${showTable}">${showTable ? "Chart" : "Table"}</button></div>
-    <div class="bars" role="list"${showTable ? " hidden" : ""}>${bars}</div><div${showTable ? "" : " hidden"}>${tbl}</div>`;
-  el.querySelector(".toggle").onclick = () => { tableView[tkey] = !showTable; render(); };
+  el.innerHTML = `<div class="card-head"><div><h2>${esc(title)}</h2>${note ? `<p class="note">${esc(note)}</p>` : ""}</div></div>
+    <div class="bars" role="list">${bars}</div>`;
   const pick = n => { hideTip(); const e = entries[+n.dataset.i]; toggleFilter(dim, e.value, e.label); };
-  el.querySelectorAll(".bar-track, tr.pick").forEach(t => {
+  el.querySelectorAll(".bar-track").forEach(t => {
     t.addEventListener("click", () => pick(t));
     t.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(t); } });
   });
