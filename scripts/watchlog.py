@@ -1,0 +1,475 @@
+"""WatchLog helper: movies and TV seasons, stored as CSV in data/.
+
+  python scripts/watchlog.py             Handle the issue that triggered the workflow:
+                                         "Add movie", "Add TV" (start or log a season) or
+                                         "Finish TV" (finish/drop a season you're watching).
+  python scripts/watchlog.py --backfill  Look up IMDb ID, poster and missing countries for
+                                         movies and TV shows that don't have them yet.
+
+Lookups use OMDb (https://www.omdbapi.com) with the OMDB_API_KEY secret. If the key is
+missing or OMDb is down, entries are still saved, just without the extra details.
+"""
+import csv
+import datetime
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+
+DATA = os.path.join(os.path.dirname(__file__), "..", "data")
+MOVIES_CSV = os.path.join(DATA, "movies.csv")
+TV_CSV = os.path.join(DATA, "tv.csv")
+MOVIE_HEADER = ["Movie Name", "Year", "Decade", "Rating", "Country of Origin", "Notes",
+                "IMDb ID", "Poster", "Date Watched"]
+TV_HEADER = ["Show", "Season", "Start Date", "Finish Date", "State", "Rating",
+             "Country of Origin", "Notes", "Years Aired", "IMDb ID", "Poster"]
+STATUSES = {"New", "Rewatch", "Unsure"}
+STATES = {"Watching", "Finished", "Dropped"}
+NO_RESPONSE = "_No response_"
+OMDB_KEY = os.environ.get("OMDB_API_KEY", "").strip()
+TZ = ZoneInfo(os.environ.get("WATCHLOG_TZ", "America/Chicago"))
+
+
+class Problem(Exception):
+    """Bad input; the message is shown on the issue."""
+
+
+def today():
+    return datetime.datetime.now(TZ).date()
+
+
+# ---------- CSV ----------
+def read_csv(path, header):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = [r for r in csv.reader(f) if any(c.strip() for c in r)]
+    # Older files have fewer columns; pad every row out to the full header.
+    return [r[:len(header)] + [""] * (len(header) - len(r)) for r in rows[1:]]
+
+
+def write_csv(path, header, rows):
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(header)
+        w.writerows(rows)
+
+
+def decade_of(year: int) -> int:
+    return (year // 10 * 10) % 100  # sheet convention: 2020s -> 20, 2000s -> 0
+
+
+# ---------- Parsing helpers ----------
+def parse_date(raw, label, default=None):
+    raw = (raw or "").strip()
+    if not raw:
+        return default
+    d = None
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", raw)
+    if m:
+        y, mo, dd = map(int, m.groups())
+    else:
+        m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", raw)
+        if m:
+            mo, dd, y = map(int, m.groups())
+    if m:
+        try:
+            d = datetime.date(y, mo, dd)
+        except ValueError:
+            d = None
+    if d is None:
+        raise Problem(f"{label} should look like 2027-01-31 (got '{raw}').")
+    if d > today() + datetime.timedelta(days=1):
+        raise Problem(f"{label} is in the future ({d}).")
+    if d.year < 1950:
+        raise Problem(f"{label} looks too early ({d}).")
+    return d
+
+
+def parse_rating(raw, required=True):
+    raw = (raw or "").strip()
+    if not raw:
+        if required:
+            raise Problem("Rating is required.")
+        return ""
+    try:
+        r = float(raw)
+    except ValueError:
+        raise Problem(f"Rating must be a number (got '{raw}').")
+    if not 0 <= r <= 10:
+        raise Problem(f"Rating must be between 0 and 10 (got '{raw}').")
+    return f"{r:g}"
+
+
+def parse_status(raw):
+    s = (raw or "New").strip()
+    if s == "New ?":
+        s = "Unsure"
+    if s not in STATUSES:
+        raise Problem(f"Watch Status must be one of {sorted(STATUSES)} (got '{s}').")
+    return s
+
+
+def parse_imdb(raw):
+    raw = (raw or "").strip()
+    if not raw:
+        return ""
+    m = re.search(r"tt\d{5,}", raw)
+    if not m:
+        raise Problem(f"That IMDb link doesn't look right (got '{raw}'). It should contain an ID like tt0111161.")
+    return m.group()
+
+
+def parse_season(raw):
+    raw = (raw or "").strip() or "1"
+    m = re.fullmatch(r"(?:s(?:eason)?\s*)?(\d{1,3})", raw, flags=re.I)
+    if not m or int(m.group(1)) < 1:
+        raise Problem(f"Season should be a number like 1 or 2 (got '{raw}').")
+    return int(m.group(1))
+
+
+# ---------- OMDb ----------
+def omdb(params):
+    if not OMDB_KEY:
+        return None
+    url = "https://www.omdbapi.com/?" + urllib.parse.urlencode({**params, "apikey": OMDB_KEY})
+    try:
+        with urllib.request.urlopen(url, timeout=15) as r:
+            data = json.load(r)
+    except Exception as e:  # network trouble shouldn't block saving an entry
+        print(f"OMDb request failed: {e}", file=sys.stderr)
+        return None
+    if data.get("Response") == "False":
+        if "limit" in (data.get("Error") or "").lower():
+            print("OMDb daily limit reached.", file=sys.stderr)
+        return None
+    return data
+
+
+ROMAN = {"1": "I", "2": "II", "3": "III", "4": "IV", "5": "V", "6": "VI", "7": "VII", "8": "VIII"}
+
+
+def title_variants(title):
+    """Spellings to try, most faithful first. The saved name is never changed."""
+    t = " ".join(title.split())
+    out = [t, re.sub(r"\s*:\s*", ": ", t)]
+    out.append(re.sub(r"\bpart (\d)\b", lambda m: "Part " + ROMAN.get(m.group(1), m.group(1)), out[-1], flags=re.I))
+    out.append(re.sub(r"\bvolume (\d)\b", r"Vol. \1", out[-1], flags=re.I))
+    out.append(re.sub(r"\s*(?:vol\.?|volume|part)?\s*\b1$", "", out[-1], flags=re.I))
+    out.append(re.sub(r"\s*:\s*", " ", t))
+    words = t.split()
+    if len(words) == 2 and all(len(w) <= 6 for w in words):
+        out.append("".join(words))
+    out.append(t.replace("7", "e"))
+    out.append(re.sub(r"[^\w\s:'&-]", "", t))
+    return [v for v in dict.fromkeys(x.strip() for x in out) if v]
+
+
+def year_ok(omdb_year, year):
+    m = re.match(r"\d{4}", omdb_year or "")
+    return m and abs(int(m.group()) - year) <= 1
+
+
+def lookup(title="", year=None, imdb_id="", kind="movie"):
+    """Best match as {imdb, title, year, years, country, poster}, or None."""
+    data = None
+    if imdb_id:
+        data = omdb({"i": imdb_id})
+    else:
+        variants = title_variants(title)
+        for t in variants:
+            for p in ([{"t": t, "y": year, "type": kind}, {"t": t, "y": year}] if year else [{"t": t, "type": kind}]):
+                data = omdb(p)
+                if data:
+                    break
+            if data:
+                break
+        if not data and year:
+            for t in variants:
+                d = omdb({"t": t})
+                if d and year_ok(d.get("Year"), year):
+                    data = d
+                    break
+        if not data:
+            for t in variants:
+                s = omdb({"s": t, "type": kind})
+                hits = (s or {}).get("Search", [])
+                hit = next((h for h in hits if not year or year_ok(h.get("Year"), year)), None)
+                if hit:
+                    data = omdb({"i": hit["imdbID"]})
+                    break
+    if not data:
+        return None
+    m = re.match(r"\d{4}", data.get("Year", ""))
+    na = lambda v: "" if (v or "N/A") == "N/A" else v
+    return {
+        "imdb": data.get("imdbID", ""),
+        "title": data.get("Title", ""),
+        "year": int(m.group()) if m else None,
+        "years": na(data.get("Year", "")).replace("–", "-").strip(),
+        "country": na(data.get("Country", "")).split(",")[0].strip(),  # first-listed country
+        "poster": na(data.get("Poster", "")),
+    }
+
+
+def matched_note(match, where):
+    if match and match["imdb"]:
+        shown = f"{match['title']} ({match['years'] or match['year']})" if match["title"] else match["imdb"]
+        msg = f"\n\nMatched on IMDb: [{shown}](https://www.imdb.com/title/{match['imdb']}/)"
+        msg += f"\n\nIf that's the wrong title, fix the IMDb ID in `{where}`."
+        if match["poster"]:
+            msg += f"\n\n<img src=\"{match['poster']}\" width=\"120\">"
+        return msg
+    return "\n\nNo IMDb match found, so there's no link or poster for this one." if OMDB_KEY else ""
+
+
+# ---------- Issue form ----------
+def parse_form(body: str) -> dict:
+    """Issue forms render as '### Label' followed by the answer."""
+    fields, label, lines = {}, None, []
+    for line in body.replace("\r\n", "\n").split("\n"):
+        m = re.match(r"^###\s+(.*)$", line)
+        if m:
+            if label is not None:
+                fields[label] = "\n".join(lines).strip()
+            label, lines = m.group(1).strip(), []
+        elif label is not None:
+            lines.append(line)
+    if label is not None:
+        fields[label] = "\n".join(lines).strip()
+    return {k: ("" if v == NO_RESPONSE else " ".join(v.split())) for k, v in fields.items()}
+
+
+def kind_of(issue):
+    labels = {(l.get("name") if isinstance(l, dict) else l) for l in issue.get("labels", [])}
+    title = (issue.get("title") or "").lower()
+    if "finish-tv" in labels or title.startswith("finish tv:"):
+        return "finish-tv"
+    if "add-tv" in labels or title.startswith("add tv:"):
+        return "add-tv"
+    if "add-movie" in labels or title.startswith("add movie:"):
+        return "add-movie"
+    return None
+
+
+# ---------- Movies ----------
+def add_movie(form):
+    name = form.get("Movie Name", "")
+    if not name:
+        raise Problem("Movie Name is empty.")
+    year_raw = form.get("Year", "")
+    max_year = today().year + 1
+    year = None
+    if year_raw:
+        if not re.fullmatch(r"\d{4}", year_raw) or not 1888 <= int(year_raw) <= max_year:
+            raise Problem(f"Year must be a 4-digit year between 1888 and {max_year} (got '{year_raw}').")
+        year = int(year_raw)
+    rating = parse_rating(form.get("Rating", ""))
+    status = parse_status(form.get("Watch Status", ""))
+    watched = parse_date(form.get("Date Watched", ""), "Date Watched", default=today())
+    country = form.get("Country of Origin", "")
+    imdb_id = parse_imdb(form.get("IMDb Link", ""))
+
+    match = lookup(name, year, imdb_id, "movie")
+    if imdb_id and not match:
+        match = {"imdb": imdb_id, "title": "", "year": None, "years": "", "country": "", "poster": ""}
+    if year is None:
+        if match and match["year"]:
+            year = match["year"]
+        else:
+            why = "the OMDb key isn't set up" if not OMDB_KEY else f"I couldn't find “{name}” on OMDb"
+            raise Problem(f"No release year was given and {why}. Add the release year (or an IMDb link).")
+    if not country and match:
+        country = match["country"]
+
+    rows = read_csv(MOVIES_CSV, MOVIE_HEADER)
+    rows.append([name, year, decade_of(year), rating, country, status,
+                 match["imdb"] if match else "", (match["poster"] or "-") if match and match["imdb"] else "",
+                 watched.isoformat()])
+    write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
+
+    msg = (f"✅ Added **{name}** ({year}), watched {watched:%b %-d, %Y} — rating {rating}, {status}"
+           + (f", {country}" if country else "") + ".")
+    return msg + matched_note(match, "data/movies.csv")
+
+
+# ---------- TV ----------
+def same_show(a, b):
+    return " ".join(a.split()).casefold() == " ".join(b.split()).casefold()
+
+
+def add_tv(form):
+    show = form.get("Show", "")
+    if not show:
+        raise Problem("Show is empty.")
+    season = parse_season(form.get("Season", ""))
+    status = parse_status(form.get("Watch Status", ""))
+    state = (form.get("Progress", "") or "Watching").strip()
+    if state not in STATES:
+        raise Problem(f"Progress must be Watching, Finished or Dropped (got '{state}').")
+    start = parse_date(form.get("Start Date", ""), "Start Date", default=today())
+    finish, rating = None, ""
+    if state != "Watching":
+        finish = parse_date(form.get("Finish Date", ""), "Finish Date", default=today())
+        if finish < start:
+            raise Problem(f"Finish Date ({finish}) is before Start Date ({start}).")
+        rating = parse_rating(form.get("Rating", ""), required=(state == "Finished"))
+    country = form.get("Country of Origin", "")
+    imdb_id = parse_imdb(form.get("IMDb Link", ""))
+
+    rows = read_csv(TV_CSV, TV_HEADER)
+    for r in rows:
+        if same_show(r[0], show) and r[1] == str(season) and r[4] == "Watching":
+            raise Problem(f"You're already watching {r[0]} season {season}. Use Finish on the dashboard instead.")
+
+    # Reuse what we already know about this show from earlier seasons.
+    known = next((r for r in reversed(rows) if same_show(r[0], show) and r[9]), None)
+    if known and not imdb_id:
+        match = {"imdb": known[9], "title": "", "year": None, "years": known[8], "country": known[6], "poster": known[10]}
+        show = known[0]  # keep one spelling per show
+    else:
+        match = lookup(show, None, imdb_id, "series")
+        if imdb_id and not match:
+            match = {"imdb": imdb_id, "title": "", "year": None, "years": "", "country": "", "poster": ""}
+    if not country and match:
+        country = match["country"]
+
+    rows.append([show, season, start.isoformat(), finish.isoformat() if finish else "", state, rating,
+                 country, status, match["years"] if match else "", match["imdb"] if match else "",
+                 (match["poster"] or "-") if match and match["imdb"] else ""])
+    write_csv(TV_CSV, TV_HEADER, rows)
+
+    if state == "Watching":
+        msg = f"✅ Started **{show}** season {season} on {start:%b %-d, %Y}. Mark it finished from the dashboard when you're done."
+    else:
+        msg = (f"✅ Logged **{show}** season {season} — {state.lower()} {finish:%b %-d, %Y}"
+               + (f", rating {rating}" if rating else "") + (f", {country}" if country else "") + ".")
+    return msg + (matched_note(match, "data/tv.csv") if not known or imdb_id else "")
+
+
+def finish_tv(form):
+    show = form.get("Show", "")
+    season = parse_season(form.get("Season", ""))
+    outcome = (form.get("Outcome", "") or "Finished").strip()
+    if outcome not in ("Finished", "Dropped"):
+        raise Problem(f"Outcome must be Finished or Dropped (got '{outcome}').")
+    finish = parse_date(form.get("Finish Date", ""), "Finish Date", default=today())
+    rating = parse_rating(form.get("Rating", ""), required=(outcome == "Finished"))
+
+    rows = read_csv(TV_CSV, TV_HEADER)
+    row = next((r for r in rows if same_show(r[0], show) and r[1] == str(season) and r[4] == "Watching"), None)
+    if not row:
+        watching = [f"{r[0]} season {r[1]}" for r in rows if r[4] == "Watching"]
+        raise Problem(f"I couldn't find {show} season {season} in what you're watching."
+                      + (f" Currently watching: {', '.join(watching)}." if watching else " Nothing is marked as watching."))
+    start = datetime.date.fromisoformat(row[2]) if row[2] else finish
+    if finish < start:
+        raise Problem(f"Finish Date ({finish}) is before the Start Date ({start}).")
+    row[3], row[4], row[5] = finish.isoformat(), outcome, rating
+    write_csv(TV_CSV, TV_HEADER, rows)
+
+    days = (finish - start).days + 1
+    return (f"✅ {'Finished' if outcome == 'Finished' else 'Dropped'} **{row[0]}** season {season} on {finish:%b %-d, %Y}"
+            + (f" — rating {rating}" if rating else "") + f". Took {days} day{'s' if days != 1 else ''}.")
+
+
+# ---------- Entry point for issues ----------
+def result(text):
+    with open(os.environ.get("RESULT_FILE", "/tmp/result.txt"), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def from_issue():
+    with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+        issue = json.load(f)["issue"]
+    kind = kind_of(issue)
+    form = parse_form(issue.get("body") or "")
+    handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv}.get(kind)
+    try:
+        if not handler:
+            raise Problem("This issue isn't an Add movie, Add TV or Finish TV form.")
+        msg = handler(form)
+    except Problem as e:
+        print(e, file=sys.stderr)
+        result(f"❌ Couldn't save this: {e}\n\nEdit the issue to fix it and it will be retried.")
+        sys.exit(1)
+    result(msg)
+    print(msg.split("\n")[0])
+
+
+# ---------- Backfill ----------
+def backfill():
+    if not OMDB_KEY:
+        sys.exit("OMDB_API_KEY secret is not set.")
+    report = []
+
+    rows = read_csv(MOVIES_CSV, MOVIE_HEADER)
+    found, missed, countries = 0, [], 0
+    for r in rows:
+        has_id = bool(re.fullmatch(r"tt\d+", r[6].strip()))
+        if has_id and r[7] and r[4]:
+            continue
+        if has_id and r[7] == "-":
+            continue
+        try:
+            year = int(r[1])
+        except ValueError:
+            year = None
+        m = lookup(imdb_id=r[6].strip()) if has_id else lookup(r[0], year, kind="movie")
+        time.sleep(0.15)
+        if not m:
+            if not has_id:
+                missed.append(f"{r[0]} ({r[1]})")
+            continue
+        r[6] = m["imdb"]
+        r[7] = m["poster"] or "-"
+        if not r[4] and m["country"]:
+            r[4] = m["country"]
+            countries += 1
+        found += 1
+    write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
+    report.append(f"### Movies: matched {found}, filled {countries} countries, {len(missed)} not found")
+    report += [f"- {t}" for t in missed]
+
+    tv = read_csv(TV_CSV, TV_HEADER)
+    tfound, tmissed = 0, []
+    cache = {}
+    for r in tv:
+        has_id = bool(re.fullmatch(r"tt\d+", r[9].strip()))
+        if has_id and r[10] and r[6]:
+            continue
+        key = r[9].strip() if has_id else r[0].casefold()
+        if key not in cache:
+            cache[key] = lookup(imdb_id=r[9].strip()) if has_id else lookup(r[0], kind="series")
+            time.sleep(0.15)
+        m = cache[key]
+        if not m:
+            if not has_id:
+                tmissed.append(r[0])
+            continue
+        r[9], r[10] = m["imdb"], m["poster"] or "-"
+        r[8] = r[8] or m["years"]
+        r[6] = r[6] or m["country"]
+        tfound += 1
+    if tv:
+        write_csv(TV_CSV, TV_HEADER, tv)
+    report.append("")
+    report.append(f"### TV seasons: matched {tfound}, {len(tmissed)} not found")
+    report += [f"- {t}" for t in dict.fromkeys(tmissed)]
+    if missed or tmissed:
+        report += ["", "For anything not found, add the IMDb ID (tt…) to the CSV by hand and run this again."]
+
+    text = "\n".join(report)
+    print(text)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(text + "\n")
+
+
+if __name__ == "__main__":
+    backfill() if "--backfill" in sys.argv else from_issue()
