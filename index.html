@@ -67,7 +67,14 @@
   .x { background: none; border: 0; color: var(--text-secondary); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; }
 
   /* Watching now */
-  .watching { margin-bottom: 16px; }
+  /* Summary: stats + watching now in one panel */
+  .summary { margin-bottom: 16px; padding: 18px 20px; }
+  .summary .kpis { margin: 0; gap: 0; }
+  .summary .kpi { background: none; border: 0; border-radius: 0; padding: 2px 18px; border-left: 1px solid var(--border); }
+  .summary .kpi:first-child { border-left: 0; padding-left: 0; }
+  .watching { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px; }
+  .w-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .w-head h2 { font-size: 15px; margin: 0; }
   .wrows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
   .wrow { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--border); border-radius: 10px; }
   .wrow .meta { flex: 1; min-width: 0; }
@@ -161,7 +168,11 @@
   .steps li { margin-bottom: 4px; } .steps a { color: var(--series-1); } .steps b { color: var(--text-primary); }
   .tiny { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
 
-  @media (max-width: 760px) { .kpis { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .summary .kpis { row-gap: 14px; }
+    .summary .kpi:nth-child(odd) { border-left: 0; padding-left: 0; }
+  }
 </style>
 </head>
 <body>
@@ -185,8 +196,10 @@
 
   <div id="error" class="error" hidden></div>
   <div class="activity" id="activity"></div>
-  <section class="kpis" id="kpis"></section>
-  <section class="card watching" id="watching" hidden></section>
+  <section class="card summary">
+    <div class="kpis" id="kpis"></div>
+    <div class="watching" id="watching" hidden></div>
+  </section>
   <div class="panels" id="panels"></div>
 
   <section class="card">
@@ -547,7 +560,7 @@ function renderWatching() {
   el.hidden = !list.length || state.view === "movies";
   if (el.hidden) return;
   const today = parseISO(todayISO());
-  el.innerHTML = `<div class="card-head"><div><h2>Watching now</h2><p class="note">Finish or drop a season when you're done; it counts toward the year you finish it.</p></div></div>
+  el.innerHTML = `<div class="w-head"><h2>Watching now</h2><span class="note">Finish or drop a season when you're done; it counts toward the year you finish it.</span></div>
     <div class="wrows">${list.map(i => `<div class="wrow">
       ${posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}
       <div class="meta"><div class="t">${/^tt\d+$/.test(i.imdb) ? `<a href="https://www.imdb.com/title/${i.imdb}/" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title)}</div>
