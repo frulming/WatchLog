@@ -1,12 +1,12 @@
 name: Backfill IMDb details
 
 # Run once from the Actions tab to add IMDb links, posters and missing countries
-# to movies that don't have them yet. Safe to re-run; it skips movies already done.
+# to movies and TV shows that don't have them yet. Safe to re-run; it skips movies already done.
 on:
   workflow_dispatch:
 
 concurrency:
-  group: movies-csv
+  group: watchlog-data
   cancel-in-progress: false
 
 jobs:
@@ -24,13 +24,13 @@ jobs:
       - name: Look up movies on OMDb
         env:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
-        run: python scripts/add_movie.py --backfill
+        run: python scripts/watchlog.py --backfill
 
       - name: Commit and push
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add data/movies.csv
+          git add data/
           git diff --cached --quiet && { echo "Nothing to update."; exit 0; }
           git commit -m "Backfill IMDb details"
           git pull --rebase

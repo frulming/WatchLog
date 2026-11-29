@@ -1,22 +1,28 @@
-name: Add movie from issue
+name: Save entry from issue
 
+# Runs when you submit "Add movie", "Add TV" or "Finish TV" (from the dashboard or
+# the GitHub issue forms). Saves it to data/*.csv, comments, closes the issue, redeploys.
 on:
   issues:
     types: [opened, edited]
 
-# One movie at a time, so two quick submissions never collide on the CSV.
 concurrency:
-  group: movies-csv
+  group: watchlog-data
   cancel-in-progress: false
 
 jobs:
-  add:
-    # Only issues from the Add-a-movie form, only while open, and only from the repo owner
-    # (so strangers can't add rows if the repo is public).
+  save:
+    # Only open issues from the repo owner, and only the three WatchLog forms
+    # (matched by label or by title, so a missing label never blocks anything).
     if: >-
-      contains(github.event.issue.labels.*.name, 'add-movie') &&
       github.event.issue.state == 'open' &&
-      github.event.issue.user.login == github.repository_owner
+      github.event.issue.user.login == github.repository_owner && (
+        contains(github.event.issue.labels.*.name, 'add-movie') ||
+        contains(github.event.issue.labels.*.name, 'add-tv') ||
+        contains(github.event.issue.labels.*.name, 'finish-tv') ||
+        startsWith(github.event.issue.title, 'Add movie:') ||
+        startsWith(github.event.issue.title, 'Add TV:') ||
+        startsWith(github.event.issue.title, 'Finish TV:') )
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -30,19 +36,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Append movie to CSV
-        id: append
+      - name: Save to CSV
         env:
           RESULT_FILE: ${{ runner.temp }}/result.txt
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
-        run: python scripts/add_movie.py
+          WATCHLOG_TZ: America/Chicago   # "today" for blank dates
+        run: python scripts/watchlog.py
 
       - name: Commit and push
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add data/movies.csv
-          git commit -m "Add movie from #${{ github.event.issue.number }}"
+          git add data/
+          git commit -m "Save entry from #${{ github.event.issue.number }}"
           git pull --rebase
           git push
 
@@ -61,13 +67,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RESULT_FILE: ${{ runner.temp }}/result.txt
         run: |
-          [ -f "$RESULT_FILE" ] || echo "❌ Something went wrong adding this movie. Check the Actions tab for details." > "$RESULT_FILE"
+          [ -f "$RESULT_FILE" ] || echo "❌ Something went wrong saving this. Check the Actions tab for details." > "$RESULT_FILE"
           gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE"
 
-  # Pushes made by the workflow token don't trigger other workflows,
-  # so redeploy the dashboard directly.
   deploy:
-    needs: add
+    needs: save
     uses: ./.github/workflows/deploy.yml
     permissions:
       contents: read
