@@ -37,7 +37,7 @@
   .btn.ghost:hover { border-color: var(--series-1); }
   .btn[disabled] { opacity: .6; cursor: progress; }
 
-  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface-1); border: 1px solid var(--border); margin-bottom: 16px; }
+  .tabs { max-width: 100%; overflow-x: auto; display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface-1); border: 1px solid var(--border); margin-bottom: 16px; }
   .tab { border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-weight: 600; padding: 7px 16px; border-radius: 7px; cursor: pointer; }
   .tab[aria-selected="true"] { background: var(--series-1); color: var(--accent-ink); }
   .tab:not([aria-selected="true"]):hover { color: var(--text-primary); }
@@ -54,6 +54,9 @@
   .toggle { background: none; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 6px; padding: 3px 9px; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
   .toggle:hover { color: var(--text-primary); }
   .charts { margin-bottom: 16px; padding: 20px 22px 4px; }
+  .charts-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tabs.mini { margin: 0; padding: 3px; }
+  .tabs.mini .tab { padding: 5px 13px; font-size: 13.5px; }
   .panels { columns: 2 340px; column-gap: 44px; column-rule: 1px solid var(--border); }
   .panels > .chart { break-inside: avoid; margin-bottom: 26px; }
   .chart .card-head { margin-bottom: 10px; }
@@ -172,6 +175,8 @@
   .tiny { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
 
   @media (max-width: 760px) {
+    .tabs:not(.mini) { gap: 2px; padding: 3px; }
+    .tabs:not(.mini) .tab { padding: 7px 9px; font-size: 14px; }
     .kpis { grid-template-columns: 1fr 1fr; }
     .summary .kpis { row-gap: 14px; }
     .summary .kpi:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -195,17 +200,29 @@
     <button class="tab" role="tab" data-view="all">All</button>
     <button class="tab" role="tab" data-view="movies">Movies</button>
     <button class="tab" role="tab" data-view="tv">TV</button>
+    <button class="tab" role="tab" data-view="overview">Overview</button>
+    <button class="tab" role="tab" data-view="breakdown">Breakdown</button>
   </div>
 
   <div id="error" class="error" hidden></div>
   <div class="activity" id="activity"></div>
-  <section class="card summary">
+  <section class="card summary" id="summary">
     <div class="kpis" id="kpis"></div>
     <div class="watching" id="watching" hidden></div>
   </section>
-  <section class="card charts"><div class="panels" id="panels"></div></section>
+  <section class="card charts" id="charts">
+    <div class="charts-head">
+      <div class="tabs mini" role="tablist" aria-label="Breakdown of">
+        <button class="tab" role="tab" data-scope="all">All</button>
+        <button class="tab" role="tab" data-scope="movies">Movies</button>
+        <button class="tab" role="tab" data-scope="tv">TV</button>
+      </div>
+      <span class="note">Click any bar to see those titles in the list.</span>
+    </div>
+    <div class="panels" id="panels"></div>
+  </section>
 
-  <section class="card">
+  <section class="card" id="listcard">
     <div class="card-head"><div><h2 id="list-title">All</h2><p class="note" id="list-note"></p></div></div>
     <div class="chips" id="chips" hidden></div>
     <div class="list-tools"><input id="search" type="search" placeholder="Search…" aria-label="Search"></div>
@@ -391,10 +408,18 @@ function toSeasons(text) {
 
 // ---------- State ----------
 let movies = [], seasons = [], lastText = "";
-const state = { year: new Date().getFullYear(), view: "all" };
+const state = { year: new Date().getFullYear(), view: "all", chartScope: "all" };
+const LIST_VIEWS = ["all", "movies", "tv"];
+// The data a tab is about: a list tab's own type, or the Breakdown tab's All/Movies/TV switch.
+const curScope = () => LIST_VIEWS.includes(state.view) ? state.view : state.chartScope;
 const filters = { all: new Map(), movies: new Map(), tv: new Map() };
 const sortState = { all: {}, movies: {}, tv: {} };
-try { const h = new URLSearchParams(location.hash.slice(1)); if (["all", "movies", "tv"].includes(h.get("view"))) state.view = h.get("view"); if (+h.get("year")) state.year = +h.get("year"); } catch {}
+try {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if ([...LIST_VIEWS, "overview", "breakdown"].includes(h.get("view"))) state.view = h.get("view");
+  if (LIST_VIEWS.includes(h.get("scope"))) state.chartScope = h.get("scope");
+  if (+h.get("year")) state.year = +h.get("year");
+} catch {}
 
 // ---------- Dimensions (what a chart counts by) ----------
 const DIMS = {
@@ -503,7 +528,7 @@ function titleCell(i) {
     ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">`
     : `<span class="thumb"></span>`;
   const name = /^tt\d+$/.test(i.imdb) ? `<a href="https://www.imdb.com/title/${i.imdb}/" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title);
-  const extra = i.kind === "season" && state.view === "all" ? ` <small>· Season ${i.season}</small>` : "";
+  const extra = i.kind === "season" && curScope() === "all" ? ` <small>· Season ${i.season}</small>` : "";
   return `<div class="mv">${img}<span>${name}${extra}</span></div>`;
 }
 
@@ -519,22 +544,30 @@ const hideTip = () => { tip.style.opacity = 0; };
 
 // ---------- Rendering ----------
 function render() {
-  const view = VIEWS[state.view], all = view.items(), items = all.filter(matches(state.view));
-  try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}`); } catch {}
-  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === state.view)));
-  renderYears(); renderKPIs(); renderWatching();
+  const scope = curScope(), view = VIEWS[scope], all = view.items(), items = all.filter(matches(scope));
+  const isList = LIST_VIEWS.includes(state.view);
+  try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}${state.view === "breakdown" ? "&scope=" + scope : ""}`); } catch {}
+  document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === state.view)));
+  document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
+  $("#summary").hidden = state.view !== "overview";
+  $("#charts").hidden = state.view !== "breakdown";
+  $("#listcard").hidden = !isList;
+  renderYears();
 
-  const panels = $("#panels");
-  if (!all.length) {
-    panels.innerHTML = `<div class="empty">Nothing ${state.view === "tv" ? "finished" : "logged"} for ${state.year} yet.${slug ? " Click <b>+ Add</b> to log something." : ""}</div>`;
-  } else {
-    panels.innerHTML = "";
-    for (const p of view.panels(all)) {
-      const el = document.createElement("div"); el.className = "chart"; panels.appendChild(el);
-      renderPanel(el, p, all);
+  if (state.view === "overview") { renderKPIs(); renderWatching(); }
+  if (state.view === "breakdown") {
+    const panels = $("#panels");
+    if (!all.length) {
+      panels.innerHTML = `<div class="empty">Nothing ${scope === "tv" ? "finished" : "logged"} for ${state.year} yet.${slug ? " Click <b>+ Add</b> to log something." : ""}</div>`;
+    } else {
+      panels.innerHTML = "";
+      for (const p of view.panels(all)) {
+        const el = document.createElement("div"); el.className = "chart"; panels.appendChild(el);
+        renderPanel(el, p, all);
+      }
     }
   }
-  renderList(view, all, items);
+  if (isList) renderList(view, all, items);
 }
 
 function renderYears() {
@@ -559,7 +592,7 @@ function renderKPIs() {
 
 function renderWatching() {
   const el = $("#watching"), list = seasons.filter(i => i.state === "Watching").sort((a, b) => (a.start || 0) - (b.start || 0));
-  el.hidden = !list.length || state.view === "movies";
+  el.hidden = !list.length;
   if (el.hidden) return;
   const today = parseISO(todayISO());
   el.innerHTML = `<div class="w-head"><h2>Watching now</h2><span class="note">Finish or drop a season when you're done; it counts toward the year you finish it.</span></div>
@@ -577,19 +610,21 @@ function renderWatching() {
 }
 
 function toggleFilter(dim, value, label) {
-  const f = filters[state.view], cur = f.get(dim);
-  if (cur && cur.value === value) f.delete(dim); else f.set(dim, { value, label });
+  const scope = curScope(), f = filters[scope], cur = f.get(dim);
+  if (cur && cur.value === value) { f.delete(dim); render(); return; }   // clicking the selected bar clears it
+  f.set(dim, { value, label });
+  state.view = scope; $("#search").value = "";
   render();
-  if (f.size) $("#list-title").closest(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("#listcard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderPanel(el, { dim, title, note }, items) {
   const entries = entriesFor(dim, items), total = items.length;
   const max = Math.max(1, ...entries.map(e => e.count));
-  const sel = filters[state.view].get(dim), isSel = e => !!sel && sel.value === e.value;
-  const word = state.view === "movies" ? "movie" : state.view === "tv" ? "season" : "title";
+  const sel = filters[curScope()].get(dim), isSel = e => !!sel && sel.value === e.value;
+  const word = curScope() === "movies" ? "movie" : curScope() === "tv" ? "season" : "title";
   const breakdown = e => {
-    if (state.view !== "all") return "";
+    if (curScope() !== "all") return "";
     const m = items.filter(i => i.kind === "movie" && DIMS[dim].get(i) === e.value).length;
     return e.count && dim !== "type" ? `<br>${plural(m, "movie")}, ${plural(e.count - m, "season")}` : "";
   };
@@ -619,12 +654,12 @@ function renderPanel(el, { dim, title, note }, items) {
 }
 
 function renderList(view, all, items) {
-  const ss = sortState[state.view], q = $("#search").value.trim().toLowerCase();
+  const ss = sortState[curScope()], q = $("#search").value.trim().toLowerCase();
   let rows = items.map((i, n) => ({ ...i, order: all.indexOf(i) + 1 }))
     .filter(i => !q || view.search(i).join(" ").toLowerCase().includes(q));
   const col = view.cols.find(c => c.k === ss.key);
   if (col) rows.sort((a, b) => { const x = col.v(a), y = col.v(b); const r = typeof x === "number" ? x - y : String(x).localeCompare(String(y)); return ss.asc ? r : -r; });
-  else if (state.view !== "movies") rows.sort((a, b) => (b.date || 0) - (a.date || 0));   // newest first
+  else if (curScope() !== "movies") rows.sort((a, b) => (b.date || 0) - (a.date || 0));   // newest first
   const t = $("#list-table");
   const editable = !!slug;
   t.innerHTML = `<thead><tr>${view.cols.map(c => `<th data-k="${c.k}" class="${c.num ? "num" : ""}"${ss.key === c.k ? ` aria-sort="${ss.asc ? "ascending" : "descending"}"` : ""}>${c.h}</th>`).join("")}${editable ? `<th class="noclick"><span class="sr">Edit</span></th>` : ""}</tr></thead>
@@ -637,7 +672,7 @@ function renderList(view, all, items) {
     render();
   });
 
-  const f = filters[state.view], chips = $("#chips");
+  const f = filters[curScope()], chips = $("#chips");
   chips.innerHTML = [...f].map(([d, x]) => `<button class="chip" type="button" data-d="${d}" aria-label="Remove ${esc(DIMS[d].name)} filter">${esc(DIMS[d].name)}: <b>${esc(x.label)}</b> <span aria-hidden="true">×</span></button>`).join("")
     + (f.size > 1 ? `<button class="link" type="button" data-clear>Clear all</button>` : "");
   chips.hidden = !f.size;
@@ -646,12 +681,13 @@ function renderList(view, all, items) {
 
   $("#list-title").textContent = `${f.size ? "Matching " + view.title.toLowerCase() : view.title} · ${state.year}`;
   $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${all.length} shown`
-    : `${state.view === "movies" ? "In the order you logged them" : "Newest first"} · click a column to sort · click any bar above to filter`;
+    : `${curScope() === "movies" ? "In the order you logged them" : "Newest first"} · click a column to sort · use Breakdown to filter`;
   $("#search").placeholder = `Search ${view.title.toLowerCase()}…`;
 }
 
 // ---------- Controls ----------
-document.querySelectorAll(".tab").forEach(t => t.onclick = () => { state.view = t.dataset.view; $("#search").value = ""; render(); });
+document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => { state.view = t.dataset.view; $("#search").value = ""; render(); });
+document.querySelectorAll(".tab[data-scope]").forEach(t => t.onclick = () => { state.chartScope = t.dataset.scope; render(); });
 $("#year").onchange = e => { state.year = +e.target.value; Object.values(filters).forEach(f => f.clear()); render(); };
 $("#search").oninput = () => render();
 
@@ -817,7 +853,7 @@ $("#add-btn").onclick = () => {
   addForm.reset(); seasonTouched = false; setMode(null);
   const t = todayISO();
   ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
-  addForm.querySelector(`input[name=kind][value=${state.view === "tv" ? "tv" : "movie"}]`).checked = true;
+  addForm.querySelector(`input[name=kind][value=${curScope() === "tv" ? "tv" : "movie"}]`).checked = true;
   syncAdd(); openDlg(addForm);
 };
 const badRating = (v, required) => v === "" ? required : (isNaN(+v) || +v < 0 || +v > 10);
