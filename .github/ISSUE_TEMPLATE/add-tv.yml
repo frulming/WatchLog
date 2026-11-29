@@ -1,0 +1,71 @@
+name: Add a TV season
+description: Start a season you're watching, or log one you've already finished.
+title: "Add TV: "
+labels: ["add-tv"]
+body:
+  - type: input
+    id: show
+    attributes:
+      label: Show
+      placeholder: e.g. Severance
+    validations:
+      required: true
+  - type: input
+    id: season
+    attributes:
+      label: Season
+      placeholder: e.g. 2
+    validations:
+      required: true
+  - type: dropdown
+    id: progress
+    attributes:
+      label: Progress
+      description: Watching = started, not finished yet. You can finish it from the dashboard later.
+      options: [Watching, Finished, Dropped]
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: start
+    attributes:
+      label: Start Date
+      description: Optional. Leave blank for today. Format 2027-01-31.
+    validations:
+      required: false
+  - type: input
+    id: finish
+    attributes:
+      label: Finish Date
+      description: Only for Finished or Dropped. Leave blank for today.
+    validations:
+      required: false
+  - type: input
+    id: rating
+    attributes:
+      label: Rating
+      description: Required if Finished. 1–10, decimals allowed.
+    validations:
+      required: false
+  - type: dropdown
+    id: status
+    attributes:
+      label: Watch Status
+      options: [New, Rewatch, Unsure]
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country of Origin
+      description: Optional. Leave blank to look it up.
+    validations:
+      required: false
+  - type: input
+    id: imdb
+    attributes:
+      label: IMDb Link
+      description: Optional. Only needed if the lookup picks the wrong show.
+    validations:
+      required: false

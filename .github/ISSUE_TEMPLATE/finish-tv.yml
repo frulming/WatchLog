@@ -1,0 +1,40 @@
+name: Finish a TV season
+description: Mark a season you're watching as finished (or dropped). Easier from the dashboard's Finish button.
+title: "Finish TV: "
+labels: ["finish-tv"]
+body:
+  - type: input
+    id: show
+    attributes:
+      label: Show
+      description: Spelled the same as when you started it.
+    validations:
+      required: true
+  - type: input
+    id: season
+    attributes:
+      label: Season
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options: [Finished, Dropped]
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: finish
+    attributes:
+      label: Finish Date
+      description: Optional. Leave blank for today. Format 2027-01-31.
+    validations:
+      required: false
+  - type: input
+    id: rating
+    attributes:
+      label: Rating
+      description: Required if Finished. 1–10, decimals allowed.
+    validations:
+      required: false

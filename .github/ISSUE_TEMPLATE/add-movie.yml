@@ -1,5 +1,5 @@
 name: Add a movie
-description: Log a movie you watched. It gets added to data/movies.csv automatically.
+description: Log a movie you watched.
 title: "Add movie: "
 labels: ["add-movie"]
 body:
@@ -11,37 +11,38 @@ body:
     validations:
       required: true
   - type: input
-    id: year
-    attributes:
-      label: Year
-      description: Optional. Leave blank to look it up. Type it for remakes or shared titles so the right version is matched.
-      placeholder: e.g. 2026
-    validations:
-      required: false
-  - type: input
     id: rating
     attributes:
       label: Rating
       description: 1–10, decimals allowed (e.g. 7.5).
-      placeholder: e.g. 8
     validations:
       required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date Watched
+      description: Optional. Leave blank for today. Format 2027-01-31.
+    validations:
+      required: false
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      description: Optional release year. Leave blank to look it up; type it for remakes or shared titles.
+    validations:
+      required: false
   - type: input
     id: country
     attributes:
       label: Country of Origin
       description: Optional. Leave blank to look it up.
-      placeholder: e.g. South Korea
     validations:
       required: false
   - type: dropdown
     id: status
     attributes:
       label: Watch Status
-      options:
-        - New
-        - Rewatch
-        - Unsure
+      options: [New, Rewatch, Unsure]
       default: 0
     validations:
       required: true
@@ -50,6 +51,5 @@ body:
     attributes:
       label: IMDb Link
       description: Optional. Only needed if the lookup picks the wrong movie.
-      placeholder: e.g. https://www.imdb.com/title/tt0111161/
     validations:
       required: false
