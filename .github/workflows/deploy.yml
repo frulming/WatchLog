@@ -11,20 +11,18 @@ permissions:
   pages: write
   id-token: write
 
+# Let a running deploy finish; a newer one waits its turn instead of colliding.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
-          # When called after a movie is added, grab the commit that was just pushed.
+          # When called after an entry is saved, grab the commit that was just pushed.
           ref: ${{ github.event.repository.default_branch }}
 
       - name: Build site
@@ -37,5 +35,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  # Separate job, so the site package is fully registered before it's published.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
