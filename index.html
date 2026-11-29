@@ -141,7 +141,7 @@
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .field input, .field select { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); width: 100%; }
   .field input:focus, .field select:focus { outline: 2px solid var(--series-1); outline-offset: -1px; }
-  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg { align-self: flex-start; display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
   .seg label { padding: 7px 14px; cursor: pointer; font-weight: 500; font-size: 13.5px; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
   .seg input:checked + span { color: var(--accent-ink); }
@@ -400,7 +400,7 @@ const VIEWS = {
     items: () => [...movies, ...seasons].filter(i => i.countYear === state.year),
     panels: items => [
       { dim: "type", title: "Movies vs TV seasons" },
-      { dim: "month", title: "By month", note: undatedNote(items) },
+      ...(items.some(i => i.date) ? [{ dim: "month", title: "By month", note: undatedNote(items) }] : []),
       { dim: "rating", title: "Ratings", note: "Highest first" },
       { dim: "country", title: "Country of origin" },
     ],
@@ -691,7 +691,7 @@ function follow(num, what) {
   box.innerHTML = `<div class="txt">Saving <b>${esc(what)}</b>… <span class="dim">about a minute</span></div><button class="x" type="button" aria-label="Dismiss">×</button>`;
   box.querySelector(".x").onclick = () => box.remove();
   $("#activity").prepend(box);
-  const set = (html, cls) => { box.className = "act" + (cls ? " " + cls : ""); box.firstElementChild.outerHTML; box.querySelector(".txt").innerHTML = html; };
+  const set = (html, cls) => { box.className = "act" + (cls ? " " + cls : ""); box.querySelector(".txt").innerHTML = html; };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   (async () => {
     let done = "";
