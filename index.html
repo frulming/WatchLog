@@ -3,254 +3,310 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Movie Log 2026</title>
+<title>WatchLog</title>
 <style>
   :root {
     color-scheme: light;
-    --surface-0: #f6f6f4;
-    --surface-1: #ffffff;
-    --border: #e4e4e0;
-    --grid: #ececea;
-    --text-primary: #191919;
-    --text-secondary: #666666;
-    --series-1: #257de0;
-    --series-1-hover: #1a63b8;
-    --accent-ink: #ffffff;
+    --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0; --grid: #ececea;
+    --text-primary: #191919; --text-secondary: #666666;
+    --series-1: #257de0; --series-1-hover: #1a63b8; --accent-ink: #ffffff;
+    --good: #0aac23; --bad: #d64545;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --surface-0: #111111;
-      --surface-1: #191919;
-      --border: #2c2c2c;
-      --grid: #262626;
-      --text-primary: #efefef;
-      --text-secondary: #9c9c9c;
-      --series-1: #338ced;
-      --series-1-hover: #5aa3f2;
-      --accent-ink: #0b0b0b;
+      --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c; --grid: #262626;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --series-1: #338ced; --series-1-hover: #5aa3f2; --accent-ink: #0b0b0b;
     }
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--surface-0); color: var(--text-primary);
-    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
   h1 { font-size: 26px; margin: 0; letter-spacing: -0.01em; }
   .sub { color: var(--text-secondary); margin: 4px 0 0; font-size: 14px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px;
-    background: var(--series-1); color: var(--accent-ink); font-weight: 600; text-decoration: none; border: 0; cursor: pointer;
-  }
+  .head-tools { display: flex; align-items: center; gap: 10px; }
+  select, input { font: inherit; }
+  .yearsel { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px;
+         background: var(--series-1); color: var(--accent-ink); font-weight: 600; text-decoration: none; border: 0; cursor: pointer; }
   .btn:hover { background: var(--series-1-hover); }
+  .btn.ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--border); font-weight: 500; padding: 5px 11px; font-size: 13px; }
+  .btn.ghost:hover { border-color: var(--series-1); }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface-1); border: 1px solid var(--border); margin-bottom: 16px; }
+  .tab { border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-weight: 600; padding: 7px 16px; border-radius: 7px; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--series-1); color: var(--accent-ink); }
+  .tab:not([aria-selected="true"]):hover { color: var(--text-primary); }
+
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
   .kpi, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; }
   .kpi { padding: 16px 18px; }
   .kpi .label { color: var(--text-secondary); font-size: 13px; }
   .kpi .value { font-size: 32px; font-weight: 650; letter-spacing: -0.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .card { padding: 18px 20px 20px; }
   .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 8px; }
   .card h2 { font-size: 16px; margin: 0; }
-  .card .note { color: var(--text-secondary); font-size: 12.5px; margin: 2px 0 0; }
+  .note { color: var(--text-secondary); font-size: 12.5px; margin: 2px 0 0; }
   .toggle { background: none; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 6px; padding: 3px 9px; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
   .toggle:hover { color: var(--text-primary); }
-  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .panels { columns: 2 380px; column-gap: 16px; }
+  .panels > .card { break-inside: avoid; margin-bottom: 16px; }
+  .empty { color: var(--text-secondary); text-align: center; padding: 36px 20px; }
 
-  /* Horizontal bar chart */
+  /* Activity (saving progress) */
+  .activity { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .act { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--surface-1); border: 1px solid var(--border); font-size: 13.5px; }
+  .act.ok { border-color: var(--good); } .act.err { border-color: var(--bad); }
+  .act img { width: 40px; border-radius: 4px; flex: none; }
+  .act .txt { flex: 1; } .act .txt a { color: var(--series-1); }
+  .act .dim { color: var(--text-secondary); }
+  .x { background: none; border: 0; color: var(--text-secondary); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; }
+
+  /* Watching now */
+  .watching { margin-bottom: 16px; }
+  .wrows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .wrow { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--border); border-radius: 10px; }
+  .wrow .meta { flex: 1; min-width: 0; }
+  .wrow .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wrow .t a { color: inherit; text-decoration: none; } .wrow .t a:hover { color: var(--series-1); }
+  .wrow .s { color: var(--text-secondary); font-size: 12.5px; }
+  .wrow .acts { display: flex; flex-direction: column; gap: 6px; }
+
+  /* Bars */
   .bars { display: grid; grid-template-columns: max-content 1fr; column-gap: 12px; row-gap: 2px; }
   .bar-row { display: contents; }
   .bar-label { color: var(--text-secondary); font-size: 13px; text-align: right; align-self: center; padding: 3px 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .bar-track { position: relative; display: flex; align-items: center; min-height: 26px; cursor: default; outline: none; border-radius: 4px; }
+  .bar-track { position: relative; display: flex; align-items: center; min-height: 26px; cursor: pointer; outline: none; border-radius: 4px; }
   .bar-track:focus-visible { box-shadow: 0 0 0 2px var(--series-1); }
   .bar-track::before { content: ""; position: absolute; inset: 0; border-radius: 4px; background: var(--grid); opacity: 0; }
   .bar-track:hover::before, .bar-track:focus-visible::before { opacity: .6; }
   .bar { position: relative; height: 18px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bar.zero { min-width: 0; width: 0 !important; }
   .bar-track:hover .bar { background: var(--series-1-hover); }
-  .bar-track { cursor: pointer; }
+  .bar-val { position: relative; margin-left: 8px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .bar-row.dim .bar { opacity: .35; }
   .bar-row.sel .bar-label { color: var(--text-primary); font-weight: 650; }
   .bar-row.sel .bar-track::before { opacity: .6; }
-  tr.pick { cursor: pointer; }
-  tr.pick:hover td, tr.pick:focus-visible td { background: var(--grid); }
-  tr.pick.sel td { font-weight: 650; background: var(--grid); }
-  tr.pick:focus-visible { outline: 2px solid var(--series-1); outline-offset: -2px; }
-  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font: inherit; font-size: 13px;
-          border: 1px solid var(--series-1); background: transparent; color: var(--text-primary); cursor: pointer; }
-  .chip b { font-weight: 650; }
-  .chip span { color: var(--text-secondary); font-size: 15px; line-height: 1; }
-  .chip:hover span { color: var(--text-primary); }
-  .bar-val { position: relative; margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 
-  /* Table view */
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
   th { color: var(--text-secondary); font-weight: 600; font-size: 12.5px; }
   td.num, th.num { text-align: right; }
   tr.total td { font-weight: 700; border-top: 2px solid var(--text-secondary); border-bottom: 0; }
+  tr.pick { cursor: pointer; }
+  tr.pick:hover td, tr.pick:focus-visible td { background: var(--grid); }
+  tr.pick.sel td { font-weight: 650; background: var(--grid); }
 
-  /* Full movie list */
-  .list-card { margin-top: 16px; }
+  /* List */
   .list-tools { display: flex; gap: 10px; margin-bottom: 10px; }
-  .list-tools input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; }
-  .list-scroll { max-height: 460px; overflow: auto; }
-  .list-scroll th { position: sticky; top: 0; background: var(--surface-1); cursor: pointer; user-select: none; }
+  .list-tools input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
+  .list-scroll { max-height: 520px; overflow: auto; }
+  .list-scroll th { position: sticky; top: 0; background: var(--surface-1); cursor: pointer; user-select: none; z-index: 1; }
   .list-scroll th[aria-sort]::after { content: " ▾"; }
   .list-scroll th[aria-sort="ascending"]::after { content: " ▴"; }
-
   .mv { display: flex; align-items: center; gap: 10px; }
   .thumb { width: 30px; height: 45px; border-radius: 3px; object-fit: cover; flex: none; background: var(--grid); display: inline-block; }
+  .wrow .thumb { width: 36px; height: 54px; }
   .mv a { color: var(--text-primary); text-decoration: none; border-bottom: 1px solid var(--border); }
   .mv a:hover { color: var(--series-1); border-color: var(--series-1); }
-  .msg .mposter { float: left; width: 46px; border-radius: 4px; margin: 0 10px 4px 0; }
-  .msg::after { content: ""; display: block; clear: both; }
-  .tooltip {
-    position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+  .mv small { color: var(--text-secondary); }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font: inherit; font-size: 13px;
+          border: 1px solid var(--series-1); background: transparent; color: var(--text-primary); cursor: pointer; }
+  .chip b { font-weight: 650; } .chip span { color: var(--text-secondary); font-size: 15px; line-height: 1; }
+  .link { background: none; border: 0; padding: 0; color: var(--text-secondary); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+
+  .tooltip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
     border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px;
-    box-shadow: 0 4px 14px rgba(0,0,0,.12); opacity: 0; transition: opacity .08s; white-space: nowrap;
-  }
-  .tooltip strong { display: block; }
-  .tooltip span { color: var(--text-secondary); }
-  .error { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    box-shadow: 0 4px 14px rgba(0,0,0,.12); opacity: 0; transition: opacity .08s; white-space: nowrap; }
+  .tooltip strong { display: block; } .tooltip span { color: var(--text-secondary); }
+  .error { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
   [hidden] { display: none !important; }
 
-  /* Add-movie dialog */
-  dialog {
-    width: min(460px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border); border-radius: 14px;
-    background: var(--surface-1); color: var(--text-primary); box-shadow: 0 20px 50px rgba(0,0,0,.3);
-  }
+  /* Dialog */
+  dialog { width: min(480px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border); border-radius: 14px;
+           background: var(--surface-1); color: var(--text-primary); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
   dialog::backdrop { background: rgba(0,0,0,.45); }
   .dlg { padding: 22px 22px 20px; }
-  .dlg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .dlg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .dlg-head h2 { font-size: 18px; margin: 0; }
-  .x { background: none; border: 0; color: var(--text-secondary); font-size: 22px; line-height: 1; cursor: pointer; padding: 2px 6px; }
   .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-  .field label { font-size: 13px; font-weight: 600; }
-  .field .hint { font-weight: 400; color: var(--text-secondary); }
+  .field label, .field .lbl { font-size: 13px; font-weight: 600; }
+  .hint { font-weight: 400; color: var(--text-secondary); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .field input, .field select {
-    padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0);
-    color: var(--text-primary); font: inherit; width: 100%;
-  }
+  .field input, .field select { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); width: 100%; }
   .field input:focus, .field select:focus { outline: 2px solid var(--series-1); outline-offset: -1px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg label { padding: 7px 14px; cursor: pointer; font-weight: 500; font-size: 13.5px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg input:checked + span { color: var(--accent-ink); }
+  .seg label:has(input:checked) { background: var(--series-1); color: var(--accent-ink); }
   .dlg-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; }
-  .link { background: none; border: 0; padding: 0; color: var(--text-secondary); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
-  .msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; background: var(--surface-0); border: 1px solid var(--border); }
-  .msg.err { border-color: #d64545; }
-  .msg.ok { border-color: #0aac23; }
+  .msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; background: var(--surface-0); border: 1px solid var(--bad); }
   .steps { margin: 0 0 14px; padding-left: 20px; font-size: 13.5px; color: var(--text-secondary); }
-  .steps li { margin-bottom: 4px; }
-  .steps a { color: var(--series-1); }
-  .steps b { color: var(--text-primary); }
-  .btn[disabled] { opacity: .6; cursor: progress; }
+  .steps li { margin-bottom: 4px; } .steps a { color: var(--series-1); } .steps b { color: var(--text-primary); }
+  .tiny { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
 
-  @media (max-width: 760px) {
-    .kpis { grid-template-columns: 1fr 1fr; }
-    .grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 760px) { .kpis { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>Movie Log 2026</h1>
+      <h1>WatchLog</h1>
       <p class="sub" id="updated">Loading…</p>
     </div>
-    <button class="btn" id="add-btn" type="button" hidden>+ Add a movie</button>
+    <div class="head-tools">
+      <select class="yearsel" id="year" aria-label="Year"></select>
+      <button class="btn" id="add-btn" type="button" hidden>+ Add</button>
+    </div>
   </header>
 
-  <div id="error" class="error" hidden></div>
-
-  <section class="kpis" id="kpis"></section>
-
-  <div class="grid">
-    <div class="stack">
-      <section class="card" id="card-status"></section>
-      <section class="card" id="card-decade"></section>
-      <section class="card" id="card-country"></section>
-    </div>
-    <section class="card" id="card-rating"></section>
+  <div class="tabs" role="tablist" aria-label="View">
+    <button class="tab" role="tab" data-view="all">All</button>
+    <button class="tab" role="tab" data-view="movies">Movies</button>
+    <button class="tab" role="tab" data-view="tv">TV</button>
   </div>
 
-  <section class="card list-card">
-    <div class="card-head"><div><h2 id="list-title">All movies</h2><p class="note" id="list-note"></p></div></div>
+  <div id="error" class="error" hidden></div>
+  <div class="activity" id="activity"></div>
+  <section class="kpis" id="kpis"></section>
+  <section class="card watching" id="watching" hidden></section>
+  <div class="panels" id="panels"></div>
+
+  <section class="card">
+    <div class="card-head"><div><h2 id="list-title">All</h2><p class="note" id="list-note"></p></div></div>
     <div class="chips" id="chips" hidden></div>
-    <div class="list-tools"><input id="search" type="search" placeholder="Search by name, country, status…" aria-label="Search movies"></div>
-    <div class="list-scroll"><table id="movie-table"></table></div>
+    <div class="list-tools"><input id="search" type="search" placeholder="Search…" aria-label="Search"></div>
+    <div class="list-scroll"><table id="list-table"></table></div>
   </section>
 </div>
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 
-<dialog id="add-dlg" aria-labelledby="dlg-title">
-  <!-- One-time token setup (shown until a token is saved in this browser) -->
-  <form class="dlg" id="token-form" method="dialog" hidden>
-    <div class="dlg-head"><h2 id="dlg-title">One-time setup</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+<dialog id="dlg">
+  <!-- One-time token setup -->
+  <form class="dlg" id="token-form" hidden>
+    <div class="dlg-head"><h2>One-time setup</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
     <ol class="steps">
-      <li>Open <a id="pat-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
-      <li>Name it anything (e.g. <b>Movie Log</b>) and set an expiration you're comfortable with.</li>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+      <li>Name it anything (e.g. <b>WatchLog</b>) and pick an expiration.</li>
       <li><b>Repository access:</b> Only select repositories → <b id="repo-name">this repo</b>.</li>
       <li><b>Permissions → Repository → Issues:</b> Read and write. Nothing else.</li>
-      <li>Click <b>Generate token</b>, copy it, and paste it here.</li>
+      <li>Generate it, copy it, and paste it here.</li>
     </ol>
-    <div class="field">
-      <label for="tok">Token</label>
-      <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" required>
-    </div>
-    <p class="note" style="font-size:12.5px;color:var(--text-secondary);margin:0">Saved only in this browser on this device. It can only create issues in this one repo.</p>
+    <div class="field"><label for="tok">Token</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" required></div>
+    <p class="tiny">Saved only in this browser on this device. It can only create issues in this one repo.</p>
     <div class="dlg-actions"><span></span><button class="btn" type="submit">Save token</button></div>
-    <div class="msg err" id="tok-msg" hidden></div>
+    <div class="msg" id="tok-msg" hidden></div>
   </form>
 
-  <!-- The movie form -->
-  <form class="dlg" id="movie-form" method="dialog" hidden>
-    <div class="dlg-head"><h2>Add a movie</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <!-- Add: movie or TV season -->
+  <form class="dlg" id="add-form" hidden novalidate>
+    <div class="dlg-head"><h2>Add</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
     <div class="field">
-      <label for="f-name">Movie Name</label>
-      <input id="f-name" required maxlength="200" autocomplete="off" placeholder="e.g. Project Hail Mary">
-    </div>
-    <div class="row2">
-      <div class="field">
-        <label for="f-year">Year <span class="hint">optional</span></label>
-        <input id="f-year" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="looked up if blank">
-      </div>
-      <div class="field">
-        <label for="f-rating">Rating <span class="hint">1–10</span></label>
-        <input id="f-rating" required type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 7.5">
+      <div class="seg" role="radiogroup" aria-label="What are you adding?">
+        <label><input type="radio" name="kind" value="movie" checked><span>Movie</span></label>
+        <label><input type="radio" name="kind" value="tv"><span>TV season</span></label>
       </div>
     </div>
-    <div class="row2">
-      <div class="field">
-        <label for="f-country">Country <span class="hint">optional</span></label>
-        <input id="f-country" maxlength="80" placeholder="looked up if blank" list="country-list">
-        <datalist id="country-list"></datalist>
+
+    <div id="movie-fields">
+      <div class="field"><label for="m-name">Movie name</label><input id="m-name" maxlength="200" autocomplete="off" placeholder="e.g. Project Hail Mary"></div>
+      <div class="row2">
+        <div class="field"><label for="m-rating">Rating <span class="hint">1–10</span></label><input id="m-rating" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 7.5"></div>
+        <div class="field"><label for="m-date">Date watched</label><input id="m-date" type="date"></div>
       </div>
-      <div class="field">
-        <label for="f-status">Watch Status</label>
-        <select id="f-status"><option>New</option><option>Rewatch</option><option>Unsure</option></select>
+      <div class="row2">
+        <div class="field"><label for="m-year">Release year <span class="hint">optional</span></label><input id="m-year" inputmode="numeric" maxlength="4" placeholder="looked up if blank"></div>
+        <div class="field"><label for="m-status">Watch status</label><select id="m-status"><option>New</option><option>Rewatch</option><option>Unsure</option></select></div>
       </div>
+      <div class="row2">
+        <div class="field"><label for="m-country">Country <span class="hint">optional</span></label><input id="m-country" maxlength="80" placeholder="looked up if blank" list="country-list"></div>
+        <div class="field"><label for="m-imdb">IMDb link <span class="hint">optional</span></label><input id="m-imdb" maxlength="200" autocomplete="off" placeholder="if lookup is wrong"></div>
+      </div>
+      <p class="tiny">Tip: for remakes or shared titles, type the release year so the right version is matched.</p>
     </div>
-    <div class="field">
-      <label for="f-imdb">IMDb link <span class="hint">optional, only if the lookup picks the wrong movie</span></label>
-      <input id="f-imdb" maxlength="200" autocomplete="off" placeholder="https://www.imdb.com/title/tt…">
+
+    <div id="tv-fields" hidden>
+      <div class="row2" style="grid-template-columns: 1fr 90px">
+        <div class="field"><label for="t-show">Show</label><input id="t-show" maxlength="200" autocomplete="off" placeholder="e.g. Severance" list="show-list"></div>
+        <div class="field"><label for="t-season">Season</label><input id="t-season" type="number" min="1" step="1" value="1"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="t-progress">Progress</label>
+          <select id="t-progress"><option value="Watching">Watching (just started)</option><option value="Finished">Finished</option><option value="Dropped">Dropped</option></select></div>
+        <div class="field"><label for="t-start">Started</label><input id="t-start" type="date"></div>
+      </div>
+      <div class="row2" id="t-done">
+        <div class="field"><label for="t-finish">Finished</label><input id="t-finish" type="date"></div>
+        <div class="field"><label for="t-rating">Rating <span class="hint" id="t-rating-hint">1–10</span></label><input id="t-rating" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 8"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="t-status">Watch status</label><select id="t-status"><option>New</option><option>Rewatch</option><option>Unsure</option></select></div>
+        <div class="field"><label for="t-country">Country <span class="hint">optional</span></label><input id="t-country" maxlength="80" placeholder="looked up if blank" list="country-list"></div>
+      </div>
+      <div class="field"><label for="t-imdb">IMDb link <span class="hint">optional, only if the lookup picks the wrong show</span></label><input id="t-imdb" maxlength="200" autocomplete="off" placeholder="https://www.imdb.com/title/tt…"></div>
+      <p class="tiny">Seasons count toward the year you finish them.</p>
     </div>
-    <p style="font-size:12.5px;color:var(--text-secondary);margin:0">Tip: for remakes or shared titles, type the year so the right version is matched.</p>
+
     <div class="dlg-actions">
-      <button class="link" type="button" id="forget-tok">Forget token on this device</button>
-      <button class="btn" type="submit" id="save-movie">Add movie</button>
+      <button class="link" type="button" data-forget>Forget token on this device</button>
+      <button class="btn" type="submit" id="add-submit">Save</button>
     </div>
-    <div class="msg" id="movie-msg" hidden></div>
+    <div class="msg" id="add-msg" hidden></div>
+    <datalist id="country-list"></datalist><datalist id="show-list"></datalist>
+  </form>
+
+  <!-- Finish / drop a season -->
+  <form class="dlg" id="finish-form" hidden novalidate>
+    <div class="dlg-head"><h2 id="f-title">Finish season</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="field">
+      <div class="seg" role="radiogroup" aria-label="Outcome">
+        <label><input type="radio" name="outcome" value="Finished" checked><span>Finished</span></label>
+        <label><input type="radio" name="outcome" value="Dropped"><span>Dropped</span></label>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="f-date">Date</label><input id="f-date" type="date"></div>
+      <div class="field"><label for="f-rating">Rating <span class="hint" id="f-rating-hint">1–10</span></label><input id="f-rating" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 8.5"></div>
+    </div>
+    <p class="tiny" id="f-note"></p>
+    <div class="dlg-actions"><span></span><button class="btn" type="submit">Save</button></div>
+    <div class="msg" id="finish-msg" hidden></div>
   </form>
 </dialog>
 
 <script>
 // ---------- Config ----------
-// If the "Add a movie" button can't work out your repo (e.g. custom domain),
-// set it here, like "karl/movie-tracker".
-const REPO_OVERRIDE = "";
+const REPO_OVERRIDE = "";      // e.g. "frulming/WatchLog" if the Add button can't find your repo
+const LEGACY_YEAR = 2026;      // movies logged before dates were tracked count toward this year
+
+// ---------- Small helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = n => n.toLocaleString();
+const plural = (n, w) => `${fmt(n)} ${w}${n === 1 ? "" : "s"}`;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const pad = n => String(n).padStart(2, "0");
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+function parseISO(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((s || "").trim());
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+}
+const fmtDate = (d, withYear) => d ? `${MONTHS[d.getMonth()]} ${d.getDate()}${withYear ? ", " + d.getFullYear() : ""}` : "";
+const daysBetween = (a, b) => Math.round((b - a) / 86400000) + 1;
+function countBy(items, key) {
+  const m = new Map();
+  for (const it of items) { const k = key(it); if (k === null || k === undefined) continue; m.set(k, (m.get(k) || 0) + 1); }
+  return m;
+}
 
 // ---------- CSV ----------
 function parseCSV(text) {
@@ -263,111 +319,267 @@ function parseCSV(text) {
       else field += c;
     } else if (c === '"') q = true;
     else if (c === ",") { row.push(field); field = ""; }
-    else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(field); rows.push(row); row = []; field = "";
-    } else field += c;
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(field); rows.push(row); row = []; field = ""; }
+    else field += c;
   }
   if (field !== "" || row.length) { row.push(field); rows.push(row); }
   return rows.filter(r => r.some(v => v.trim() !== ""));
 }
+function table(text) {
+  const [hdr = [], ...body] = parseCSV(text.replace(/^﻿/, ""));
+  const ix = {}; hdr.forEach((h, i) => ix[h.trim().toLowerCase()] = i);
+  return body.map(r => name => ix[name] === undefined ? "" : (r[ix[name]] || "").trim());
+}
+const normStatus = s => { s = (s || "").replace(/\s+/g, " ").trim(); return !s ? "New" : s === "New ?" ? "Unsure" : s; };
+const posterOk = p => /^https:\/\//.test(p || "");
 
-function toMovies(rows) {
-  const [hdr, ...body] = rows;
-  const idx = n => hdr.findIndex(h => h.trim().toLowerCase() === n);
-  const iName = idx("movie name"), iYear = idx("year"), iRating = idx("rating"),
-        iCountry = idx("country of origin"), iNotes = idx("notes"),
-        iImdb = idx("imdb id"), iPoster = idx("poster");
-  return body.map(r => {
-    const year = parseInt(r[iYear], 10);
+function toMovies(text) {
+  return table(text).map(get => {
+    const year = parseInt(get("year"), 10), date = parseISO(get("date watched"));
     return {
-      name: (r[iName] || "").trim(),
-      year,
-      decade: Number.isFinite(year) ? Math.floor(year / 10) * 10 : null, // computed from Year, not trusted from the sheet
-      rating: parseFloat(r[iRating]),
-      country: (r[iCountry] || "").trim(),
-      status: normStatus(r[iNotes]),
-      imdb: iImdb >= 0 ? (r[iImdb] || "").trim() : "",
-      poster: iPoster >= 0 ? (r[iPoster] || "").trim() : "",
+      kind: "movie", title: get("movie name"), year, decade: Number.isFinite(year) ? Math.floor(year / 10) * 10 : null,
+      rating: parseFloat(get("rating")), country: get("country of origin"), status: normStatus(get("notes")),
+      imdb: get("imdb id"), poster: get("poster"), date,
+      countYear: date ? date.getFullYear() : LEGACY_YEAR,
+    };
+  });
+}
+function toSeasons(text) {
+  return table(text).map(get => {
+    const start = parseISO(get("start date")), finish = parseISO(get("finish date")), state = get("state") || "Watching";
+    return {
+      kind: "season", title: get("show"), season: parseInt(get("season"), 10) || 1, start, finish, date: finish, state,
+      rating: parseFloat(get("rating")), country: get("country of origin"), status: normStatus(get("notes")),
+      aired: get("years aired"), imdb: get("imdb id"), poster: get("poster"),
+      days: start && finish ? daysBetween(start, finish) : null,
+      countYear: state !== "Watching" && finish ? finish.getFullYear() : null,
     };
   });
 }
 
-// Older rows say "New ?"; show them as "Unsure".
-function normStatus(v) {
-  const s = (v || "").trim().replace(/\s+/g, " ");
-  if (!s) return "(blank)";
-  return s === "New ?" ? "Unsure" : s;
+// ---------- State ----------
+let movies = [], seasons = [], lastText = "";
+const state = { year: new Date().getFullYear(), view: "all" };
+const filters = { all: new Map(), movies: new Map(), tv: new Map() };
+const tableView = {};
+const sortState = { all: {}, movies: {}, tv: {} };
+try { const h = new URLSearchParams(location.hash.slice(1)); if (["all", "movies", "tv"].includes(h.get("view"))) state.view = h.get("view"); if (+h.get("year")) state.year = +h.get("year"); } catch {}
+
+// ---------- Dimensions (what a chart counts by) ----------
+const DIMS = {
+  type:    { name: "Type",    get: i => i.kind === "movie" ? "Movie" : "TV season", order: ["Movie", "TV season"] },
+  status:  { name: "Status",  get: i => i.status, order: ["New", "Unsure", "Rewatch"] },
+  outcome: { name: "Outcome", get: i => i.state, order: ["Finished", "Dropped"] },
+  decade:  { name: "Decade",  get: i => i.decade, label: v => `${v}s`, sort: (a, b) => a - b },
+  rating:  { name: "Rating",  get: i => Number.isFinite(i.rating) ? i.rating : null, sort: (a, b) => b - a },
+  country: { name: "Country", get: i => i.country || "Not set yet", byCount: true, last: "Not set yet" },
+  month:   { name: "Month",   get: i => i.date ? i.date.getMonth() : null, label: v => MONTHS[v], fill: () => monthsFor(state.year) },
+  weekday: { name: "Day",     get: i => i.date ? (i.date.getDay() + 6) % 7 : null, label: v => WEEKDAYS[v], fill: () => [0, 1, 2, 3, 4, 5, 6] },
+};
+function monthsFor(year) {
+  const now = new Date(), last = year === now.getFullYear() ? now.getMonth() : 11;
+  return Array.from({ length: last + 1 }, (_, i) => i);
+}
+const matches = view => i => [...filters[view]].every(([d, f]) => DIMS[d].get(i) === f.value);
+
+function entriesFor(dimKey, items) {
+  const d = DIMS[dimKey], counts = countBy(items, d.get);
+  let values = [...counts.keys()];
+  if (d.fill) values = [...new Set([...d.fill(), ...values])];
+  let list = values.map(v => ({ value: v, count: counts.get(v) || 0, label: d.label ? d.label(v) : String(v) }));
+  if (d.order) list.sort((a, b) => (d.order.indexOf(a.value) + 1 || 99) - (d.order.indexOf(b.value) + 1 || 99));
+  else if (d.byCount) list.sort((a, b) => (a.value === d.last) - (b.value === d.last) || b.count - a.count || a.label.localeCompare(b.label));
+  else list.sort((a, b) => (d.sort || ((x, y) => x - y))(a.value, b.value));
+  return list;
 }
 
-// ---------- Helpers ----------
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fmt = n => n.toLocaleString();
-function countBy(items, key) {
-  const m = new Map();
-  for (const it of items) m.set(key(it), (m.get(key(it)) || 0) + 1);
-  return m;
+// ---------- Views ----------
+const VIEWS = {
+  all: {
+    title: "Everything",
+    items: () => [...movies, ...seasons].filter(i => i.countYear === state.year),
+    panels: items => [
+      { dim: "type", title: "Movies vs TV seasons" },
+      { dim: "month", title: "By month", note: undatedNote(items) },
+      { dim: "rating", title: "Ratings", note: "Highest first" },
+      { dim: "country", title: "Country of origin" },
+    ],
+    cols: [
+      { k: "kind", h: "Type", v: i => i.kind === "movie" ? "Movie" : "TV", html: i => `<span class="pill">${i.kind === "movie" ? "Movie" : "TV"}</span>` },
+      { k: "title", h: "Title", v: i => i.title, html: titleCell },
+      { k: "date", h: "Date", v: i => i.date ? +i.date : 0, html: i => i.date ? fmtDate(i.date) : "—" },
+      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => Number.isFinite(i.rating) ? i.rating : "" },
+      { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
+      { k: "status", h: "Status", v: i => i.kind === "season" && i.state === "Dropped" ? "Dropped" : i.status,
+        html: i => esc(i.kind === "season" && i.state === "Dropped" ? `${i.status} · Dropped` : i.status) },
+    ],
+    search: i => [i.title, i.country, i.status, i.state],
+  },
+  movies: {
+    title: "Movies",
+    items: () => movies.filter(i => i.countYear === state.year),
+    panels: items => {
+      const dated = items.some(i => i.date);
+      return [
+        { dim: "status", title: "Watch status", note: "Unsure = not sure if seen before" },
+        ...(dated ? [{ dim: "month", title: "By month watched", note: undatedNote(items) }] : []),
+        { dim: "decade", title: "Release decade" },
+        { dim: "rating", title: "Ratings", note: "Highest first" },
+        { dim: "country", title: "Country of origin" },
+        ...(dated ? [{ dim: "weekday", title: "Day of the week" }] : []),
+      ];
+    },
+    cols: [
+      { k: "order", h: "#", num: true, v: i => i.order, html: i => i.order },
+      { k: "title", h: "Movie", v: i => i.title, html: titleCell },
+      { k: "year", h: "Released", num: true, v: i => i.year || 0, html: i => i.year || "" },
+      { k: "date", h: "Watched", v: i => i.date ? +i.date : 0, html: i => i.date ? fmtDate(i.date) : "—" },
+      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => Number.isFinite(i.rating) ? i.rating : "" },
+      { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
+      { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
+    ],
+    search: i => [i.title, i.country, i.status, i.year],
+  },
+  tv: {
+    title: "TV seasons",
+    items: () => seasons.filter(i => i.countYear === state.year),
+    panels: () => [
+      { dim: "outcome", title: "Finished vs dropped" },
+      { dim: "month", title: "By month finished" },
+      { dim: "rating", title: "Season ratings", note: "Highest first" },
+      { dim: "status", title: "Watch status", note: "Unsure = not sure if seen before" },
+      { dim: "country", title: "Country of origin" },
+    ],
+    cols: [
+      { k: "title", h: "Show", v: i => i.title, html: titleCell },
+      { k: "season", h: "Season", num: true, v: i => i.season, html: i => i.season },
+      { k: "start", h: "Started", v: i => i.start ? +i.start : 0, html: i => i.start ? fmtDate(i.start, i.start.getFullYear() !== state.year) : "—" },
+      { k: "date", h: "Finished", v: i => i.date ? +i.date : 0, html: i => i.date ? fmtDate(i.date) + (i.state === "Dropped" ? ` <span class="pill">Dropped</span>` : "") : "—" },
+      { k: "days", h: "Days", num: true, v: i => i.days || 0, html: i => i.days || "" },
+      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => Number.isFinite(i.rating) ? i.rating : "" },
+      { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
+      { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
+    ],
+    search: i => [i.title, i.country, i.status, i.state, "season " + i.season],
+  },
+};
+function undatedNote(items) {
+  const n = items.filter(i => i.kind === "movie" && !i.date).length;
+  return n ? `${plural(n, "movie")} logged before dates were tracked ${n === 1 ? "isn't" : "aren't"} shown here` : "";
+}
+function titleCell(i) {
+  const img = posterOk(i.poster)
+    ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">`
+    : `<span class="thumb"></span>`;
+  const name = /^tt\d+$/.test(i.imdb) ? `<a href="https://www.imdb.com/title/${i.imdb}/" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title);
+  const extra = i.kind === "season" && state.view === "all" ? ` <small>· Season ${i.season}</small>` : "";
+  return `<div class="mv">${img}<span>${name}${extra}</span></div>`;
 }
 
+// ---------- Tooltip ----------
 const tip = $("#tooltip");
 function showTip(el, html) {
   tip.innerHTML = html; tip.style.opacity = 1;
   const r = el.getBoundingClientRect();
-  const left = Math.min(window.innerWidth - tip.offsetWidth - 8, r.left + 8);
-  tip.style.left = Math.max(8, left) + "px";
+  tip.style.left = Math.max(8, Math.min(window.innerWidth - tip.offsetWidth - 8, r.left + 8)) + "px";
   tip.style.top = Math.max(8, r.top - tip.offsetHeight - 6) + "px";
 }
-function hideTip() { tip.style.opacity = 0; }
+const hideTip = () => { tip.style.opacity = 0; };
 
-// ---------- Drill-down filters ----------
-// Click a bar (or a row in Table view) to filter "All movies" to those records.
-// Filters on different charts combine; clicking the same bar again removes it.
-const DIMS = {
-  status:  { name: "Status",  get: m => m.status },
-  decade:  { name: "Decade",  get: m => m.decade },
-  rating:  { name: "Rating",  get: m => m.rating },
-  country: { name: "Country", get: m => m.country || "Not set yet" },
-};
-const filters = new Map();          // dim -> { value, label }
-let allMovies = [];
-const tableView = {};               // remembers Chart/Table toggle per card
-const matches = m => [...filters].every(([d, f]) => DIMS[d].get(m) === f.value);
+// ---------- Rendering ----------
+function render() {
+  const view = VIEWS[state.view], all = view.items(), items = all.filter(matches(state.view));
+  try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}`); } catch {}
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === state.view)));
+  renderYears(); renderKPIs(); renderWatching();
 
-function toggleFilter(dim, value, label) {
-  const cur = filters.get(dim);
-  if (cur && cur.value === value) filters.delete(dim); else filters.set(dim, { value, label });
-  renderAll(allMovies);
-  if (filters.size) $(".list-card").scrollIntoView({ behavior: "smooth", block: "start" });
+  const panels = $("#panels");
+  if (!all.length) {
+    panels.innerHTML = `<div class="card empty">Nothing ${state.view === "tv" ? "finished" : "logged"} for ${state.year} yet.${slug ? " Click <b>+ Add</b> to log something." : ""}</div>`;
+  } else {
+    panels.innerHTML = "";
+    for (const p of view.panels(all)) {
+      const el = document.createElement("section"); el.className = "card"; panels.appendChild(el);
+      renderPanel(el, p, all);
+    }
+  }
+  renderList(view, all, items);
 }
 
-// ---------- Panels ----------
-function renderPanel(el, { id, dim, title, note, header, entries, total }) {
+function renderYears() {
+  const years = new Set([new Date().getFullYear(), state.year]);
+  for (const i of [...movies, ...seasons]) if (i.countYear) years.add(i.countYear);
+  $("#year").innerHTML = [...years].sort((a, b) => b - a).map(y => `<option${y === state.year ? " selected" : ""}>${y}</option>`).join("");
+}
+
+function renderKPIs() {
+  const ym = movies.filter(i => i.countYear === state.year), ys = seasons.filter(i => i.countYear === state.year);
+  const rated = [...ym, ...ys].filter(i => Number.isFinite(i.rating));
+  const avg = rated.reduce((s, i) => s + i.rating, 0) / (rated.length || 1);
+  const done = ys.filter(i => i.state === "Finished").length, dropped = ys.length - done;
+  const k = [
+    ["Movies", fmt(ym.length)],
+    [`TV seasons finished${dropped ? ` <span style="opacity:.75">(+${dropped} dropped)</span>` : ""}`, fmt(done)],
+    ["Watching now", fmt(seasons.filter(i => i.state === "Watching").length)],
+    ["Average rating", rated.length ? avg.toFixed(1) : "–"],
+  ];
+  $("#kpis").innerHTML = k.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
+}
+
+function renderWatching() {
+  const el = $("#watching"), list = seasons.filter(i => i.state === "Watching").sort((a, b) => (a.start || 0) - (b.start || 0));
+  el.hidden = !list.length || state.view === "movies";
+  if (el.hidden) return;
+  const today = parseISO(todayISO());
+  el.innerHTML = `<div class="card-head"><div><h2>Watching now</h2><p class="note">Finish or drop a season when you're done; it counts toward the year you finish it.</p></div></div>
+    <div class="wrows">${list.map(i => `<div class="wrow">
+      ${posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}
+      <div class="meta"><div class="t">${/^tt\d+$/.test(i.imdb) ? `<a href="https://www.imdb.com/title/${i.imdb}/" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title)}</div>
+        <div class="s">Season ${i.season} · started ${fmtDate(i.start, i.start && i.start.getFullYear() !== today.getFullYear())}${i.start ? ` · day ${daysBetween(i.start, today)}` : ""}</div></div>
+      ${slug ? `<div class="acts"><button class="btn ghost" type="button" data-finish="${esc(i.title)}" data-season="${i.season}">Finish</button>
+        <button class="btn ghost" type="button" data-drop="${esc(i.title)}" data-season="${i.season}">Drop</button></div>` : ""}
+    </div>`).join("")}</div>`;
+  el.querySelectorAll("[data-finish]").forEach(b => b.onclick = () => openFinish(b.dataset.finish, +b.dataset.season, "Finished"));
+  el.querySelectorAll("[data-drop]").forEach(b => b.onclick = () => openFinish(b.dataset.drop, +b.dataset.season, "Dropped"));
+}
+
+function toggleFilter(dim, value, label) {
+  const f = filters[state.view], cur = f.get(dim);
+  if (cur && cur.value === value) f.delete(dim); else f.set(dim, { value, label });
+  render();
+  if (f.size) $("#list-title").closest(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderPanel(el, { dim, title, note }, items) {
+  const entries = entriesFor(dim, items), total = items.length;
   const max = Math.max(1, ...entries.map(e => e.count));
-  const sel = filters.get(dim);
-  const isSel = e => sel && sel.value === e.value;
+  const sel = filters[state.view].get(dim), isSel = e => !!sel && sel.value === e.value;
+  const word = state.view === "movies" ? "movie" : state.view === "tv" ? "season" : "title";
+  const breakdown = e => {
+    if (state.view !== "all") return "";
+    const m = items.filter(i => i.kind === "movie" && DIMS[dim].get(i) === e.value).length;
+    return e.count && dim !== "type" ? `<br>${plural(m, "movie")}, ${plural(e.count - m, "season")}` : "";
+  };
   const bars = entries.map((e, i) => {
-    const pct = total ? (e.count / total * 100) : 0;
-    const label = `${e.label}: ${e.count} movie${e.count === 1 ? "" : "s"} (${pct.toFixed(1)}%). ${isSel(e) ? "Selected, click to clear" : "Click to see these movies"}`;
+    const pct = total ? e.count / total * 100 : 0;
     return `<div class="bar-row${sel ? (isSel(e) ? " sel" : " dim") : ""}">
       <div class="bar-label">${esc(e.label)}</div>
-      <div class="bar-track" tabindex="0" role="button" aria-pressed="${isSel(e)}" data-i="${i}" aria-label="${esc(label)}"
-           data-tip="<strong>${esc(esc(e.label))}</strong><span>${e.count} movie${e.count === 1 ? "" : "s"} · ${pct.toFixed(1)}%<br>${isSel(e) ? "Click to clear" : "Click to see them"}</span>">
-        <div class="bar" style="width:${(e.count / max * 85).toFixed(2)}%"></div>
+      <div class="bar-track" tabindex="0" role="button" aria-pressed="${isSel(e)}" data-i="${i}"
+           aria-label="${esc(`${e.label}: ${plural(e.count, word)}. ${isSel(e) ? "Selected, click to clear" : "Click to list them"}`)}"
+           data-tip="<strong>${esc(esc(e.label))}</strong><span>${plural(e.count, word)} · ${pct.toFixed(1)}%${breakdown(e)}<br>${isSel(e) ? "Click to clear" : "Click to list them"}</span>">
+        <div class="bar${e.count ? "" : " zero"}" style="width:${(e.count / max * 85).toFixed(2)}%"></div>
         <span class="bar-val">${fmt(e.count)}</span>
       </div></div>`;
   }).join("");
-  const table = `<table><thead><tr><th>${esc(header)}</th><th class="num">Count</th></tr></thead><tbody>
+  const tbl = `<table><thead><tr><th>${esc(DIMS[dim].name)}</th><th class="num">Count</th></tr></thead><tbody>
     ${entries.map((e, i) => `<tr class="pick${isSel(e) ? " sel" : ""}" data-i="${i}" tabindex="0"><td>${esc(e.label)}</td><td class="num">${fmt(e.count)}</td></tr>`).join("")}
-    <tr class="total"><td>Grand Total</td><td class="num">${fmt(total)}</td></tr></tbody></table>`;
-
-  const showTable = !!tableView[id];
+    <tr class="total"><td>Grand Total</td><td class="num">${fmt(entries.reduce((s, e) => s + e.count, 0))}</td></tr></tbody></table>`;
+  const tkey = state.view + ":" + dim, showTable = !!tableView[tkey];
   el.innerHTML = `<div class="card-head"><div><h2>${esc(title)}</h2>${note ? `<p class="note">${esc(note)}</p>` : ""}</div>
       <button class="toggle" type="button" aria-pressed="${showTable}">${showTable ? "Chart" : "Table"}</button></div>
-    <div class="bars" role="list"${showTable ? " hidden" : ""}>${bars}</div><div class="tbl"${showTable ? "" : " hidden"}>${table}</div>`;
-
-  el.querySelector(".toggle").onclick = () => { tableView[id] = !tableView[id]; renderAll(allMovies); };
-  const pick = node => { hideTip(); const e = entries[+node.dataset.i]; toggleFilter(dim, e.value, e.label); };
+    <div class="bars" role="list"${showTable ? " hidden" : ""}>${bars}</div><div${showTable ? "" : " hidden"}>${tbl}</div>`;
+  el.querySelector(".toggle").onclick = () => { tableView[tkey] = !showTable; render(); };
+  const pick = n => { hideTip(); const e = entries[+n.dataset.i]; toggleFilter(dim, e.value, e.label); };
   el.querySelectorAll(".bar-track, tr.pick").forEach(t => {
     t.addEventListener("click", () => pick(t));
     t.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(t); } });
@@ -375,258 +587,285 @@ function renderPanel(el, { id, dim, title, note, header, entries, total }) {
   el.querySelectorAll(".bar-track").forEach(t => {
     t.addEventListener("mouseenter", () => showTip(t, t.dataset.tip));
     t.addEventListener("focus", () => showTip(t, t.dataset.tip));
-    t.addEventListener("mouseleave", hideTip);
-    t.addEventListener("blur", hideTip);
+    t.addEventListener("mouseleave", hideTip); t.addEventListener("blur", hideTip);
   });
 }
 
-function renderKPIs(movies) {
-  const rated = movies.filter(m => Number.isFinite(m.rating));
-  const avg = rated.reduce((s, m) => s + m.rating, 0) / (rated.length || 1);
-  const by = countBy(movies, m => m.status);
-  const kpis = [
-    ["Movies watched", fmt(movies.length)],
-    ["Average rating", rated.length ? avg.toFixed(1) : "–"],
-    [by.get("Unsure") ? `New <span style="opacity:.75">(+${by.get("Unsure")} unsure)</span>` : "New", fmt(by.get("New") || 0)],
-    ["Rewatches", fmt(by.get("Rewatch") || 0)],
-  ];
-  $("#kpis").innerHTML = kpis.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
+function renderList(view, all, items) {
+  const ss = sortState[state.view], q = $("#search").value.trim().toLowerCase();
+  let rows = items.map((i, n) => ({ ...i, order: all.indexOf(i) + 1 }))
+    .filter(i => !q || view.search(i).join(" ").toLowerCase().includes(q));
+  const col = view.cols.find(c => c.k === ss.key);
+  if (col) rows.sort((a, b) => { const x = col.v(a), y = col.v(b); const r = typeof x === "number" ? x - y : String(x).localeCompare(String(y)); return ss.asc ? r : -r; });
+  else if (state.view !== "movies") rows.sort((a, b) => (b.date || 0) - (a.date || 0));   // newest first
+  const t = $("#list-table");
+  t.innerHTML = `<thead><tr>${view.cols.map(c => `<th data-k="${c.k}" class="${c.num ? "num" : ""}"${ss.key === c.k ? ` aria-sort="${ss.asc ? "ascending" : "descending"}"` : ""}>${c.h}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(i => `<tr>${view.cols.map(c => `<td class="${c.num ? "num" : ""}">${c.html(i)}</td>`).join("")}</tr>`).join("") ||
+      `<tr><td colspan="${view.cols.length}" style="color:var(--text-secondary);padding:16px 8px">Nothing matches.</td></tr>`}</tbody>`;
+  t.querySelectorAll("th").forEach(th => th.onclick = () => {
+    if (ss.key === th.dataset.k) ss.asc = !ss.asc; else { ss.key = th.dataset.k; ss.asc = ["title", "country", "status", "kind", "order"].includes(ss.key); }
+    render();
+  });
+
+  const f = filters[state.view], chips = $("#chips");
+  chips.innerHTML = [...f].map(([d, x]) => `<button class="chip" type="button" data-d="${d}" aria-label="Remove ${esc(DIMS[d].name)} filter">${esc(DIMS[d].name)}: <b>${esc(x.label)}</b> <span aria-hidden="true">×</span></button>`).join("")
+    + (f.size > 1 ? `<button class="link" type="button" data-clear>Clear all</button>` : "");
+  chips.hidden = !f.size;
+  chips.querySelectorAll(".chip").forEach(c => c.onclick = () => { f.delete(c.dataset.d); render(); });
+  const ca = chips.querySelector("[data-clear]"); if (ca) ca.onclick = () => { f.clear(); render(); };
+
+  $("#list-title").textContent = `${f.size ? "Matching " + view.title.toLowerCase() : view.title} · ${state.year}`;
+  $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${all.length} shown`
+    : `${state.view === "movies" ? "In the order you logged them" : "Newest first"} · click a column to sort · click any bar above to filter`;
+  $("#search").placeholder = `Search ${view.title.toLowerCase()}…`;
 }
 
-function renderAll(movies) {
-  allMovies = movies;
-  const total = movies.length;
-  renderKPIs(movies);
-  const entriesFor = (dim, list) => [...countBy(list, DIMS[dim].get)].map(([value, count]) => ({ value, count }));
+// ---------- Controls ----------
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => { state.view = t.dataset.view; $("#search").value = ""; render(); });
+$("#year").onchange = e => { state.year = +e.target.value; Object.values(filters).forEach(f => f.clear()); render(); };
+$("#search").oninput = () => render();
 
-  const statusOrder = ["New", "Unsure", "Rewatch"];
-  renderPanel($("#card-status"), {
-    id: "status", dim: "status", title: "Watch status", note: "Unsure = not sure if seen before", header: "Watch Status", total,
-    entries: entriesFor("status", movies).map(e => ({ ...e, label: e.value }))
-      .sort((a, b) => (statusOrder.indexOf(a.label) + 1 || 99) - (statusOrder.indexOf(b.label) + 1 || 99)),
-  });
-
-  renderPanel($("#card-decade"), {
-    id: "decade", dim: "decade", title: "Release decade", note: "Worked out from each movie’s release year", header: "Decade", total,
-    entries: entriesFor("decade", movies.filter(m => m.decade !== null)).sort((a, b) => a.value - b.value).map(e => ({ ...e, label: `${e.value}s` })),
-  });
-
-  renderPanel($("#card-rating"), {
-    id: "rating", dim: "rating", title: "Ratings", note: "Highest first", header: "Rating", total,
-    entries: entriesFor("rating", movies.filter(m => Number.isFinite(m.rating))).sort((a, b) => b.value - a.value).map(e => ({ ...e, label: String(e.value) })),
-  });
-
-  const cc = entriesFor("country", movies).map(e => ({ ...e, label: e.value }));
-  const unset = cc.find(e => e.value === "Not set yet");
-  renderPanel($("#card-country"), {
-    id: "country", dim: "country", title: "Country of origin", header: "Country of Origin", total,
-    note: unset ? `${unset.count} movie${unset.count === 1 ? "" : "s"} still need a country` : "",
-    entries: cc.sort((a, b) => (a.label === "Not set yet") - (b.label === "Not set yet") || b.count - a.count || a.label.localeCompare(b.label)),
-  });
-
-  drawList();
+// ---------- Data ----------
+async function fetchText(path) {
+  const r = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" });
+  if (r.status === 404) return "";
+  if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+  return r.text();
+}
+async function loadData() {
+  const [mt, tt] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv")]);
+  lastText = mt + "\u0000" + tt;
+  movies = toMovies(mt); seasons = toSeasons(tt);
+  $("#updated").textContent = `${plural(movies.length, "movie")} · ${plural(seasons.length, "TV season")} logged · refreshed ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+  const uniq = a => [...new Set(a.filter(Boolean))].sort();
+  $("#country-list").innerHTML = uniq([...movies, ...seasons].map(i => i.country)).map(c => `<option value="${esc(c)}">`).join("");
+  $("#show-list").innerHTML = uniq(seasons.map(i => i.title)).map(c => `<option value="${esc(c)}">`).join("");
+  render();
+  return lastText;
 }
 
-// ---------- Movie list ----------
-const listState = { sortKey: null, asc: true };
-function drawList() {
-  const movies = allMovies;
-  const cols = [["name", "Movie"], ["year", "Year"], ["rating", "Rating"], ["country", "Country"], ["status", "Status"]];
-  const table = $("#movie-table"), search = $("#search");
-  const { sortKey, asc } = listState;
-  const q = search.value.trim().toLowerCase();
-  let rows = movies.map((m, i) => ({ ...m, order: i + 1 }))
-    .filter(matches)
-    .filter(m => !q || [m.name, m.country, m.status, m.year].join(" ").toLowerCase().includes(q));
-  if (sortKey) rows.sort((a, b) => {
-    const x = a[sortKey], y = b[sortKey];
-    const r = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
-    return asc ? r : -r;
-  });
-  table.innerHTML = `<thead><tr><th class="num" data-k="order">#</th>${cols.map(([k, l]) =>
-      `<th data-k="${k}" class="${k === "year" || k === "rating" ? "num" : ""}"${sortKey === k ? ` aria-sort="${asc ? "ascending" : "descending"}"` : ""}>${l}</th>`).join("")}</tr></thead>
-    <tbody>${rows.map(m => `<tr><td class="num">${m.order}</td><td><div class="mv">${
-        /^https:\/\//.test(m.poster) ? `<img class="thumb" src="${esc(m.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">` : `<span class="thumb"></span>`}${
-        /^tt\d+$/.test(m.imdb) ? `<a href="https://www.imdb.com/title/${m.imdb}/" target="_blank" rel="noopener">${esc(m.name)}</a>` : esc(m.name)}</div></td><td class="num">${m.year || ""}</td>
-      <td class="num">${Number.isFinite(m.rating) ? m.rating : ""}</td><td>${esc(m.country || "—")}</td><td>${esc(m.status)}</td></tr>`).join("") ||
-      `<tr><td colspan="6" style="color:var(--text-secondary);padding:16px 8px">No movies match.</td></tr>`}</tbody>`;
-
-  // Filter chips
-  const chips = $("#chips");
-  chips.innerHTML = [...filters].map(([d, f]) =>
-      `<button class="chip" type="button" data-d="${d}" aria-label="Remove ${esc(DIMS[d].name)} filter">${esc(DIMS[d].name)}: <b>${esc(f.label)}</b> <span aria-hidden="true">×</span></button>`).join("") +
-    (filters.size > 1 ? `<button class="link" type="button" id="clear-filters">Clear all</button>` : "");
-  chips.hidden = !filters.size;
-  chips.querySelectorAll(".chip").forEach(c => c.onclick = () => { filters.delete(c.dataset.d); renderAll(allMovies); });
-  const ca = $("#clear-filters"); if (ca) ca.onclick = () => { filters.clear(); renderAll(allMovies); };
-
-  const narrowed = q || filters.size;
-  $("#list-note").textContent = narrowed ? `${rows.length} of ${movies.length} shown` : "In the order you logged them · click a column to sort · click any bar above to filter";
-  $("#list-title").textContent = filters.size ? "Matching movies" : "All movies";
-  table.querySelectorAll("th").forEach(th => th.onclick = () => {
-    const k = th.dataset.k;
-    if (listState.sortKey === k) listState.asc = !listState.asc;
-    else { listState.sortKey = k; listState.asc = k === "name" || k === "country" || k === "status" || k === "order"; }
-    drawList();
-  });
-}
-$("#search").oninput = drawList;
-
-// ---------- Repo ----------
+// ---------- GitHub (saving) ----------
 function repoSlug() {
   if (REPO_OVERRIDE) return REPO_OVERRIDE;
   const h = location.hostname;
   if (!h.endsWith(".github.io")) return null;
-  const owner = h.split(".")[0];
   const seg = location.pathname.split("/").filter(Boolean)[0];
-  return `${owner}/${seg && !seg.includes(".") ? seg : h}`;
+  return `${h.split(".")[0]}/${seg && !seg.includes(".") ? seg : h}`;
 }
 const slug = repoSlug();
-
-// ---------- Data load (re-runnable) ----------
-let currentCount = null;
-async function loadData() {
-  const r = await fetch(`data/movies.csv?t=${Date.now()}`, { cache: "no-store" });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const movies = toMovies(parseCSV((await r.text()).replace(/^﻿/, "")));
-  currentCount = movies.length;
-  $("#updated").textContent = `${movies.length} movies logged · refreshed ${new Date().toLocaleString()}`;
-  renderAll(movies);
-  const countries = [...new Set(movies.map(m => m.country).filter(Boolean))].sort();
-  $("#country-list").innerHTML = countries.map(c => `<option value="${esc(c)}">`).join("");
-  return movies.length;
+const TOKEN_KEY = "watchlog-token";
+function getToken() {
+  try {
+    let t = localStorage.getItem(TOKEN_KEY);
+    if (!t) {   // carry over a token saved by the older MovieTracker page
+      const old = Object.keys(localStorage).find(k => k.startsWith("movie-log-token:"));
+      if (old) { t = localStorage.getItem(old); localStorage.setItem(TOKEN_KEY, t); }
+    }
+    return t || "";
+  } catch { return ""; }
 }
-
-// ---------- Token storage (this browser only) ----------
-const TOKEN_KEY = "movie-log-token:" + (slug || "local");
-const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
 const setToken = t => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch {} };
 
 async function gh(path, opts = {}) {
   const r = await fetch(`https://api.github.com/repos/${slug}${path}`, {
     ...opts,
-    headers: {
-      "Accept": "application/vnd.github+json",
-      "Authorization": `Bearer ${getToken()}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-      ...(opts.body ? { "Content-Type": "application/json" } : {}),
-    },
+    headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${getToken()}`, "X-GitHub-Api-Version": "2022-11-28",
+               ...(opts.body ? { "Content-Type": "application/json" } : {}) },
   });
   const data = r.status === 204 ? null : await r.json().catch(() => null);
-  if (!r.ok) {
-    const e = new Error((data && data.message) || `GitHub error ${r.status}`); e.status = r.status; throw e;
-  }
+  if (!r.ok) { const e = new Error((data && data.message) || `GitHub error ${r.status}`); e.status = r.status; throw e; }
   return data;
 }
+const formBody = fields => fields.map(([k, v]) => `### ${k}\n\n${(v ?? "") === "" ? "_No response_" : v}`).join("\n\n");
+const clean = v => String(v ?? "").replace(/[\r\n#]+/g, " ").replace(/\s+/g, " ").trim();
 
-// ---------- Dialog ----------
-const dlg = $("#add-dlg"), tokenForm = $("#token-form"), movieForm = $("#movie-form");
-function showView() {
-  const has = !!getToken();
-  tokenForm.hidden = has; movieForm.hidden = !has;
-  setTimeout(() => (has ? $("#f-name") : $("#tok")).focus(), 0);
+async function submitIssue(title, label, fields, describe) {
+  const issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title, body: formBody(fields), labels: [label] }) });
+  follow(issue.number, describe);
 }
-function setMsg(el, text, kind) { el.hidden = !text; el.className = "msg" + (kind ? " " + kind : ""); el.innerHTML = text || ""; }
 
-if (slug) {
-  $("#add-btn").hidden = false;
-  $("#repo-name").textContent = slug.split("/")[1];
+// Activity feed: follow the automation's comment, then wait for the redeploy.
+function follow(num, what) {
+  const box = document.createElement("div"); box.className = "act";
+  const link = `https://github.com/${slug}/issues/${num}`;
+  box.innerHTML = `<div class="txt">Saving <b>${esc(what)}</b>… <span class="dim">about a minute</span></div><button class="x" type="button" aria-label="Dismiss">×</button>`;
+  box.querySelector(".x").onclick = () => box.remove();
+  $("#activity").prepend(box);
+  const set = (html, cls) => { box.className = "act" + (cls ? " " + cls : ""); box.firstElementChild.outerHTML; box.querySelector(".txt").innerHTML = html; };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  (async () => {
+    let done = "";
+    for (let i = 0; i < 40 && !done; i++) {
+      await sleep(5000);
+      try {
+        const c = await gh(`/issues/${num}/comments`), last = c.length ? c[c.length - 1].body : "";
+        if (last.startsWith("❌")) {
+          set(`<b>${esc(what)}</b> wasn't saved: ${esc(last.replace(/^❌\s*Couldn't save this:\s*/, "").split("\n")[0])} <a href="${link}" target="_blank" rel="noopener">Open on GitHub</a>`, "err");
+          return;
+        }
+        if (last.startsWith("✅")) done = last;
+      } catch {}
+    }
+    if (!done) { set(`Still working on <b>${esc(what)}</b>. <a href="${link}" target="_blank" rel="noopener">Check on GitHub</a>`); return; }
+    const first = done.split("\n")[0].replace(/^✅\s*/, "").replace(/\*\*/g, "");
+    const mt = done.match(/Matched on IMDb: \[(.*?)\]\((https:\/\/www\.imdb\.com\/title\/tt\d+\/)\)/);
+    const pm = done.match(/<img src="(https:\/\/[^"]+)"/);
+    if (pm) { const img = document.createElement("img"); img.src = pm[1]; img.alt = ""; img.referrerPolicy = "no-referrer"; box.prepend(img); }
+    const detail = `✅ ${esc(first)}` + (mt ? `<br>Matched: <a href="${esc(mt[2])}" target="_blank" rel="noopener">${esc(mt[1])}</a>` : "");
+    set(`${detail}<br><span class="dim">Updating the dashboard…</span>`, "ok");
+    const before = lastText;
+    for (let i = 0; i < 30; i++) {
+      await sleep(10000);
+      try { if ((await loadData()) !== before) { set(`${detail}<br><span class="dim">It's on the dashboard.</span>`, "ok"); return; } } catch {}
+    }
+    set(`${detail}<br><span class="dim">Saved. Refresh the page in a minute to see it.</span>`, "ok");
+  })();
 }
-$("#add-btn").onclick = () => { setMsg($("#movie-msg"), ""); setMsg($("#tok-msg"), ""); showView(); dlg.showModal(); };
+
+// ---------- Dialogs ----------
+const dlg = $("#dlg"), tokenForm = $("#token-form"), addForm = $("#add-form"), finishForm = $("#finish-form");
+let pending = null;  // which form to show once a token exists
+function openDlg(which) {
+  pending = which;
+  [tokenForm, addForm, finishForm].forEach(f => f.hidden = true);
+  document.querySelectorAll(".msg").forEach(m => m.hidden = true);
+  const form = getToken() ? which : tokenForm;
+  form.hidden = false;
+  if (!dlg.open) dlg.showModal();
+  setTimeout(() => { const f = form.querySelector("input:not([type=radio]):not([hidden])"); f && f.focus(); }, 0);
+}
 dlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.querySelectorAll("[data-forget]").forEach(b => b.onclick = () => { setToken(""); openDlg(pending); });
+const err = (el, text) => { el.hidden = !text; el.innerHTML = text || ""; return false; };
+function handleGhError(e, el) {
+  if (e.status === 401) { setToken(""); return err(el, "Your token expired or was revoked. Close this and set up a new one."); }
+  return err(el, `Couldn't send it: ${esc(e.message)}`);
+}
+
+if (slug) { $("#add-btn").hidden = false; $("#repo-name").textContent = slug.split("/")[1]; }
 
 tokenForm.onsubmit = async e => {
   e.preventDefault();
-  const t = $("#tok").value.trim();
-  if (!t) return;
+  const t = $("#tok").value.trim(); if (!t) return;
   setToken(t);
-  try {
-    await gh("/issues?per_page=1");      // quick check that the token can see this repo's issues
-    $("#tok").value = ""; setMsg($("#tok-msg"), ""); showView();
-  } catch (err) {
-    setToken("");
-    setMsg($("#tok-msg"), `That token didn't work: ${esc(err.message)}. Check it's for <b>${esc(slug)}</b> with Issues: Read and write.`, "err");
-  }
-};
-$("#forget-tok").onclick = () => { setToken(""); showView(); };
-
-movieForm.onsubmit = async e => {
-  e.preventDefault();
-  const msg = $("#movie-msg"), btn = $("#save-movie");
-  const clean = v => v.replace(/[\r\n#]+/g, " ").replace(/\s+/g, " ").trim();
-  const name = clean($("#f-name").value), year = clean($("#f-year").value),
-        rating = clean($("#f-rating").value), country = clean($("#f-country").value), status = $("#f-status").value,
-        imdb = clean($("#f-imdb").value);
-  const maxYear = new Date().getFullYear() + 1;
-  if (!name) return setMsg(msg, "Enter a movie name.", "err");
-  if (year && (!/^\d{4}$/.test(year) || +year < 1888 || +year > maxYear)) return setMsg(msg, `Year should be 4 digits, 1888–${maxYear}, or blank.`, "err");
-  if (imdb && !/tt\d{5,}/.test(imdb)) return setMsg(msg, "That IMDb link should contain an ID like tt0111161.", "err");
-  if (rating === "" || isNaN(+rating) || +rating < 0 || +rating > 10) return setMsg(msg, "Rating should be a number from 0 to 10.", "err");
-
-  // Same layout GitHub's issue form produces, so the existing automation reads it unchanged.
-  const body = [["Movie Name", name], ["Year", year || "_No response_"], ["Rating", rating],
-                ["Country of Origin", country || "_No response_"], ["Watch Status", status],
-                ["IMDb Link", imdb || "_No response_"]]
-    .map(([k, v]) => `### ${k}\n\n${v}`).join("\n\n");
-
-  btn.disabled = true; setMsg(msg, "Sending…");
-  let issue;
-  try {
-    issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title: `Add movie: ${name}`, body, labels: ["add-movie"] }) });
-    if (!(issue.labels || []).some(l => (l.name || l) === "add-movie")) {
-      await gh(`/issues/${issue.number}/labels`, { method: "POST", body: JSON.stringify({ labels: ["add-movie"] }) });
-    }
-  } catch (err) {
-    btn.disabled = false;
-    if (err.status === 401) { setToken(""); setMsg(msg, "Your token expired or was revoked. Close this and set up a new one.", "err"); }
-    else setMsg(msg, `Couldn't send it: ${esc(err.message)}`, "err");
-    return;
-  }
-
-  movieForm.reset(); btn.disabled = false;
-  setMsg(msg, `Saving <b>${esc(name)}</b>… this takes about a minute. You can add another meanwhile.`);
-  watchIssue(issue.number, name, currentCount);
+  try { await gh("/issues?per_page=1"); $("#tok").value = ""; openDlg(pending); }
+  catch (ex) { setToken(""); err($("#tok-msg"), `That token didn't work: ${esc(ex.message)}. Check it's for <b>${esc(slug)}</b> with Issues: Read and write.`); }
 };
 
-// Follow the automation: wait for its comment, then wait for the dashboard to redeploy.
-async function watchIssue(num, name, countBefore) {
-  const msg = $("#movie-msg"), link = `https://github.com/${slug}/issues/${num}`;
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  let done = "";
-  for (let i = 0; i < 36; i++) {                     // up to ~3 min
-    await sleep(5000);
-    try {
-      const comments = await gh(`/issues/${num}/comments`);
-      const last = comments.length ? comments[comments.length - 1].body : "";
-      if (last.startsWith("❌")) {
-        setMsg(msg, `<b>${esc(name)}</b> wasn't added: ${esc(last.replace(/^❌\s*Couldn't add this movie:\s*/, "").split("\n")[0])} <a href="${link}" target="_blank" rel="noopener">Open it on GitHub</a>`, "err");
-        return;
-      }
-      if (last.startsWith("✅")) { done = last; break; }
-    } catch { /* keep trying */ }
-    if (i === 35) { setMsg(msg, `Still working on <b>${esc(name)}</b>. <a href="${link}" target="_blank" rel="noopener">Check it on GitHub</a>.`); return; }
-  }
-  const first = done.split("\n")[0].replace(/^✅\s*/, "").replace(/\*\*/g, "");
-  const mt = done.match(/Matched on IMDb: \[(.*?)\]\((https:\/\/www\.imdb\.com\/title\/tt\d+\/)\)/);
-  const pm = done.match(/<img src="(https:\/\/[^"]+)"/);
-  const detail = (pm ? `<img class="mposter" src="${esc(pm[1])}" alt="" referrerpolicy="no-referrer">` : "") +
-    `✅ ${esc(first)}` +
-    (mt ? `<br>Matched: <a href="${esc(mt[2])}" target="_blank" rel="noopener">${esc(mt[1])}</a>` :
-      done.includes("No IMDb match") ? "<br>No IMDb match found." : "");
-  setMsg(msg, `${detail}<br><span style="color:var(--text-secondary)">Updating the dashboard…</span>`, "ok");
-  for (let i = 0; i < 24; i++) {                     // redeploy usually ~1 min
-    await sleep(10000);
-    try { if ((await loadData()) > (countBefore ?? 0)) { setMsg(msg, `${detail}<br><span style="color:var(--text-secondary)">It's on the dashboard.</span>`, "ok"); return; } } catch {}
-  }
+// Add form
+const kindRadios = addForm.querySelectorAll("input[name=kind]");
+const addKind = () => addForm.querySelector("input[name=kind]:checked").value;
+function syncAdd() {
+  $("#movie-fields").hidden = addKind() !== "movie"; $("#tv-fields").hidden = addKind() !== "tv";
+  const p = $("#t-progress").value;
+  $("#t-done").hidden = p === "Watching";
+  $("#t-rating-hint").textContent = p === "Dropped" ? "optional" : "1–10";
 }
+kindRadios.forEach(r => r.onchange = syncAdd);
+$("#t-progress").onchange = syncAdd;
+let seasonTouched = false;
+$("#t-season").oninput = () => { seasonTouched = true; };
+$("#t-show").oninput = () => {   // known show → suggest the next season
+  if (seasonTouched) return;
+  const s = $("#t-show").value.trim().toLowerCase();
+  const nums = seasons.filter(i => i.title.toLowerCase() === s).map(i => i.season);
+  $("#t-season").value = nums.length ? Math.max(...nums) + 1 : 1;
+};
+$("#add-btn").onclick = () => {
+  addForm.reset(); seasonTouched = false;
+  const t = todayISO();
+  ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
+  addForm.querySelector(`input[name=kind][value=${state.view === "tv" ? "tv" : "movie"}]`).checked = true;
+  syncAdd(); openDlg(addForm);
+};
+const badRating = (v, required) => v === "" ? required : (isNaN(+v) || +v < 0 || +v > 10);
 
-// ---------- Initial load ----------
-loadData().catch(err => {
+addForm.onsubmit = async e => {
+  e.preventDefault();
+  const msg = $("#add-msg"), btn = $("#add-submit"), today = todayISO();
+  let title, label, fields, what;
+  if (addKind() === "movie") {
+    const name = clean($("#m-name").value), rating = clean($("#m-rating").value), date = $("#m-date").value || today,
+          year = clean($("#m-year").value), imdb = clean($("#m-imdb").value);
+    if (!name) return err(msg, "Enter a movie name.");
+    if (badRating(rating, true)) return err(msg, "Rating should be a number from 0 to 10.");
+    if (date > today) return err(msg, "Date watched can't be in the future.");
+    if (year && !/^\d{4}$/.test(year)) return err(msg, "Release year should be 4 digits, or blank.");
+    if (imdb && !/tt\d{5,}/.test(imdb)) return err(msg, "That IMDb link should contain an ID like tt0111161.");
+    title = `Add movie: ${name}`; label = "add-movie"; what = name;
+    fields = [["Movie Name", name], ["Rating", rating], ["Date Watched", date], ["Year", year],
+              ["Country of Origin", clean($("#m-country").value)], ["Watch Status", $("#m-status").value], ["IMDb Link", imdb]];
+  } else {
+    const show = clean($("#t-show").value), season = clean($("#t-season").value), progress = $("#t-progress").value,
+          start = $("#t-start").value || today, finish = $("#t-finish").value || today, rating = clean($("#t-rating").value), imdb = clean($("#t-imdb").value);
+    if (!show) return err(msg, "Enter the show's name.");
+    if (!/^\d{1,3}$/.test(season) || +season < 1) return err(msg, "Season should be a number like 1 or 2.");
+    if (start > today) return err(msg, "Start date can't be in the future.");
+    if (progress === "Watching" && seasons.some(i => i.state === "Watching" && i.title.toLowerCase() === show.toLowerCase() && i.season === +season))
+      return err(msg, `You're already watching ${esc(show)} season ${season}. Use Finish under Watching now.`);
+    if (progress !== "Watching") {
+      if (finish > today) return err(msg, "Finish date can't be in the future.");
+      if (finish < start) return err(msg, "Finish date is before the start date.");
+      if (badRating(rating, progress === "Finished")) return err(msg, progress === "Finished" ? "Add a rating from 0 to 10." : "Rating should be a number from 0 to 10, or blank.");
+    }
+    if (imdb && !/tt\d{5,}/.test(imdb)) return err(msg, "That IMDb link should contain an ID like tt0111161.");
+    title = `Add TV: ${show} S${+season}`; label = "add-tv"; what = `${show} season ${+season}`;
+    fields = [["Show", show], ["Season", String(+season)], ["Progress", progress], ["Start Date", start],
+              ["Finish Date", progress === "Watching" ? "" : finish], ["Rating", progress === "Watching" ? "" : rating],
+              ["Watch Status", $("#t-status").value], ["Country of Origin", clean($("#t-country").value)], ["IMDb Link", imdb]];
+  }
+  btn.disabled = true; err(msg, "");
+  try { await submitIssue(title, label, fields, what); dlg.close(); }
+  catch (ex) { handleGhError(ex, msg); }
+  finally { btn.disabled = false; }
+};
+
+// Finish form
+let finishing = null;
+function syncFinish() {
+  const o = finishForm.querySelector("input[name=outcome]:checked").value;
+  $("#f-rating-hint").textContent = o === "Dropped" ? "optional" : "1–10";
+  const s = finishing && seasons.find(i => i.state === "Watching" && i.title === finishing.show && i.season === finishing.season);
+  const d = parseISO($("#f-date").value);
+  $("#f-note").textContent = s && s.start && d ? `Started ${fmtDate(s.start, true)} · ${plural(Math.max(1, daysBetween(s.start, d)), "day")}. Counts toward ${d.getFullYear()}.` : "";
+}
+finishForm.querySelectorAll("input[name=outcome]").forEach(r => r.onchange = syncFinish);
+$("#f-date").oninput = syncFinish;
+function openFinish(show, season, outcome) {
+  finishing = { show, season };
+  finishForm.reset();
+  $("#f-title").textContent = `${show} · Season ${season}`;
+  finishForm.querySelector(`input[name=outcome][value=${outcome}]`).checked = true;
+  const t = todayISO(); $("#f-date").value = t; $("#f-date").max = t;
+  const s = seasons.find(i => i.state === "Watching" && i.title === show && i.season === season);
+  if (s && s.start) $("#f-date").min = `${s.start.getFullYear()}-${pad(s.start.getMonth() + 1)}-${pad(s.start.getDate())}`;
+  syncFinish(); openDlg(finishForm);
+}
+finishForm.onsubmit = async e => {
+  e.preventDefault();
+  const msg = $("#finish-msg"), btn = finishForm.querySelector("button[type=submit]");
+  const outcome = finishForm.querySelector("input[name=outcome]:checked").value, date = $("#f-date").value || todayISO(), rating = clean($("#f-rating").value);
+  if (date > todayISO()) return err(msg, "The date can't be in the future.");
+  if ($("#f-date").min && date < $("#f-date").min) return err(msg, "That's before you started this season.");
+  if (badRating(rating, outcome === "Finished")) return err(msg, outcome === "Finished" ? "Add a rating from 0 to 10." : "Rating should be a number from 0 to 10, or blank.");
+  const { show, season } = finishing;
+  btn.disabled = true; err(msg, "");
+  try {
+    await submitIssue(`Finish TV: ${show} S${season}`, "finish-tv",
+      [["Show", show], ["Season", String(season)], ["Outcome", outcome], ["Finish Date", date], ["Rating", rating]],
+      `${show} season ${season}`);
+    dlg.close();
+  } catch (ex) { handleGhError(ex, msg); }
+  finally { btn.disabled = false; }
+};
+
+// ---------- Start ----------
+loadData().catch(e => {
   $("#updated").textContent = "";
-  const e = $("#error"); e.hidden = false;
-  e.innerHTML = `<strong>Couldn't load data/movies.csv</strong> (${esc(err.message)}).<br>
-    If you opened this file directly from your computer, browsers block that — view it on GitHub Pages,
+  const box = $("#error"); box.hidden = false;
+  box.innerHTML = `<strong>Couldn't load the data</strong> (${esc(e.message)}).<br>
+    If you opened this file directly from your computer, browsers block that. View it on GitHub Pages,
     or run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>.`;
 });
 </script>

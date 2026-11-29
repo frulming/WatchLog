@@ -1,30 +1,29 @@
-# Movie Log 2026
+# WatchLog
 
-Tracks every movie I watch this year, with a dashboard on GitHub Pages.
+Movies and TV seasons I watch, by year, with a dashboard on GitHub Pages:
+**https://frulming.github.io/WatchLog/**
 
-- **Data:** [`data/movies.csv`](data/movies.csv). It has the same columns as my spreadsheet: Movie Name, Year, Decade, Rating, Country of Origin, Notes.
-- **Add a movie:** open a new issue with the **Add a movie** form. A GitHub Action checks it, adds a row to the CSV, comments, and closes the issue.
-- **Dashboard:** `index.html`, published to GitHub Pages. It shows counts by watch status, decade, rating and country, plus a searchable list.
+## Data
+- [`data/movies.csv`](data/movies.csv): one row per movie. Columns: Movie Name, Year (released), Decade, Rating, Country of Origin, Notes (New / Rewatch / Unsure), IMDb ID, Poster, Date Watched.
+  Movies with no Date Watched were logged in 2026, before dates were tracked, and count toward 2026.
+- [`data/tv.csv`](data/tv.csv): one row per season. Columns: Show, Season, Start Date, Finish Date, State (Watching / Finished / Dropped), Rating, Country of Origin, Notes, Years Aired, IMDb ID, Poster.
+  A season counts toward the year it was **finished or dropped**. Seasons still being watched appear under *Watching now*.
 
-## One-time setup
-
-1. Create a new repository on GitHub, for example `movie-tracker`. It can be public or private (Pages on a private repo needs a paid plan).
-2. Upload everything in this folder, including the hidden `.github` folder. You can drag and drop it on the repo's **Add file → Upload files** page, or use `git push`.
-3. **Settings → Pages → Build and deployment → Source:** choose **GitHub Actions**.
-4. **Settings → Actions → General → Workflow permissions:** choose **Read and write permissions**, then click Save.
-5. Go to **Actions → Deploy dashboard → Run workflow** once. The dashboard will be at
-   `https://<your-username>.github.io/movie-tracker/`.
+Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, and uploaded back (keep the names lowercase and the columns as they are).
 
 ## Day to day
-
 | I want to… | Do this |
 |---|---|
-| Log a movie | Click **+ Add a movie** on the dashboard, or go to **Issues → New issue → Add a movie** |
-| Fix a typo or a bad entry | Edit `data/movies.csv` on GitHub (pencil icon) and commit. The dashboard redeploys on its own |
-| Fill in countries in bulk | Edit `data/movies.csv` on GitHub, or edit it in your spreadsheet, export as CSV and upload over the old file |
-| A submission was rejected | The bot comments why. Edit the issue to fix it, and the movie is retried |
+| Log a movie | Dashboard → **+ Add** → Movie. Only name and rating are needed; the date defaults to today |
+| Start a TV season | **+ Add** → TV season → Progress: Watching |
+| Finish or drop a season | **Finish** / **Drop** under *Watching now* on the dashboard |
+| Log a season I already finished | **+ Add** → TV season → Progress: Finished, with start and finish dates |
+| See another year | Year menu at the top right |
+| Fix a wrong IMDb match | Edit the `tt…` ID in the CSV, then run **Actions → Backfill IMDb details** |
 
-Notes
-- Only issues opened by the repo owner are processed, so strangers can't add movies to a public repo.
-- The dashboard works out the decade from **Year**, so a wrong Decade cell can't skew the counts. The Action also fills in Decade using the spreadsheet's convention (2020s → `20`, 2000s → `0`).
-- Watch Status values are `New`, `Rewatch` and `New ?` (not sure whether I've seen it before).
+The GitHub issue forms (**Issues → New issue**) do the same as the dashboard buttons and work as a backup.
+
+## How it works
+- The dashboard creates a GitHub issue; **Save entry from issue** (`.github/workflows/add-movie.yml`) runs `scripts/watchlog.py`, which checks it, looks the title up on OMDb, updates the CSV, comments, closes the issue, and redeploys the dashboard.
+- Only issues opened by the repo owner are processed.
+- The OMDb key is the `OMDB_API_KEY` repository secret. The dashboard's GitHub token is a fine-grained token (this repo only, Issues: read and write) saved in each browser.
