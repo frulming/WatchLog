@@ -26,7 +26,7 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Keep something at the top of To Watch | ☆ on its row (★ = Next up) |
 | Find something short | To Watch → **Under 100 min** / **Under 2 hrs** |
 | See the year's highlights | **Overview** → year in review (top rated, favourite genre/director, you vs. IMDb) |
-| Put it on my phone's home screen | Open the dashboard in Safari → Share → **Add to Home Screen** (Chrome on Android: ⋮ → Add to Home screen) |
+| Install it as an app | Tap **Install** on the banner (phones) or **📲 Install app** at the bottom of the page. On iPhone it shows the steps: **Share → Add to Home Screen**. Chrome and Android install with one tap; Mac Safari uses **File → Add to Dock**. The installed app works offline with the last data it loaded, refreshes itself when you come back to it, and has a **↻** button. It keeps its own storage, so it asks for the GitHub token once more |
 | Log something from my To Watch list | **To Watch** tab → **Watched it** (it's then removed from the list) |
 | Decide what to watch tonight | **To Watch → 🎲 Pick for me**. Picks at random from your list (on your services by default; Next up titles come up 3× as often). Filter by type, length or Next up and hit **Pick again** |
 | See what's new on my services | **Suggested → New this week**: titles that newly showed up on your services (and what was added to Jellyfin), most popular first. Filter by service; **+ To Watch** or **Not interested** |
