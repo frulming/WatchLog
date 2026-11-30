@@ -42,11 +42,33 @@ The GitHub issue forms (**Issues → New issue**) do the same as the dashboard b
 - [`data/settings.json`](data/settings.json) holds the streaming services you use (set from the dashboard's **My services**).
 - **Refresh streaming info** runs daily. When a To Watch title becomes available on one of your services, it gets a **NEW** badge for a week and the workflow opens (and closes) an issue that mentions you, so GitHub emails you.
 
+## Jellyfin
+The Jellyfin server is only reachable on the home Wi-Fi, so GitHub can't see it. Instead, a small script on the Mac
+checks it **once a week** and uploads `data/jellyfin.json`: just the titles from the **To Watch** list and **Suggested** picks
+that are on the server. Neither the server's address nor its full library goes to GitHub. The dashboard then:
+- shows a **▶ Jellyfin** badge on those titles (To Watch, Suggested, the detail panel and the picker), which opens the title on the server.
+  The first click asks for the server address and saves it in that browser only.
+- counts Jellyfin as one of **My services**, for sorting, **On my services** and **🎲 Pick for me**.
+- emails you (**Actions → Jellyfin update**) when something on your To Watch list newly shows up on the server.
+
+**Setup (once, on the Mac):**
+1. Make a GitHub token for uploading: GitHub → your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   Repository access: **Only select repositories → WatchLog**. Permissions: **Contents → Read and write**. Copy the token.
+2. Open **Terminal**, type `bash ` (with a space), drag `mac/install.sh` into the window, press Return, and answer the questions
+   (Jellyfin address, username, password, the token). The password and token go into the Mac's **Keychain**.
+3. It runs the first sync right away (be on the home Wi-Fi).
+
+After that it tries every evening at 7:30 and syncs if it's been a week. If the Mac is asleep or away, it tries again the next evening.
+Sync by hand any time: `bash ~/Library/Application\ Support/WatchLog/watchlog-jellyfin.sh --now`.
+The log is `~/Library/Application Support/WatchLog/jellyfin.log`. The weekly **Health check** emails you if it hasn't synced in 3 weeks.
+To remove it: `bash mac/uninstall.sh`.
+
 ## Automatic jobs
 | Workflow | When | What it does |
 |---|---|---|
 | **Refresh streaming info** | Daily (~4 AM Chicago) | Updates where each To Watch title streams; emails you when one lands on your services; fills in missing plots, cast and trailers. Once a week it also refreshes **Suggested for you** |
 | **Monthly recap** | 1st of each month (~7 AM) | Emails last month's highlights: what you watched, top rated, still watching, what's on your services, suggestions |
+| **Jellyfin update** | When the Mac uploads (weekly) | Emails you when a To Watch title is newly on Jellyfin |
 | **Health check** | Mondays (~8 AM) | Checks the OMDb and TMDB keys, that streaming info is fresh, the data files, failed runs and that the dashboard loads. **Emails only if something is wrong** |
 
 Every job can also be run by hand from the **Actions** tab. Suggestions come from TMDB's recommendations for movies you rated 8 or higher and shows you finished with an 8+ or are watching now, limited to your services: up to 12 movies and 8 TV shows, shown in separate sections on the **Suggested** tab; **Not interested** hides one for good (stored as `dismissed` in `data/settings.json`).

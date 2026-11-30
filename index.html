@@ -220,6 +220,7 @@
   .sg-a .btn, .sg-a .link { white-space: nowrap; }
   .sg-a .btn { padding: 5px 10px; }
   .svc.mine { background: var(--series-1); color: var(--accent-ink); border-color: var(--series-1); }
+  .svc.jf.mine, .svc.jf:not(.other) { background: linear-gradient(135deg, #aa5cc3, #00a4dc); border-color: transparent; color: #fff; }
   .svc.other { background: transparent; color: var(--text-secondary); border-color: var(--border); font-weight: 500; }
   .svc .new { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 800; letter-spacing: .04em;
               background: #e0a030; color: #1a1205; vertical-align: 1px; }
@@ -780,9 +781,41 @@ function toSeasons(text) {
 }
 
 // ---------- State ----------
-let movies = [], seasons = [], towatch = [], suggestions = [], settings = { services: [] }, details = {}, lastText = "";
+let movies = [], seasons = [], towatch = [], suggestions = [], settings = { services: [] }, details = {}, jellyfin = {}, lastText = "";
 const handledSuggestions = new Set();   // added or dismissed on this page, hidden until the data catches up
-const myServices = () => new Set((settings.services || []).map(s => canonService(s).toLowerCase()));
+// Jellyfin: data/jellyfin.json (uploaded weekly by the Mac) lists which of YOUR titles are on the server.
+// It's treated as one of your services. The server address is kept in this browser only, never in the repo.
+const JF = "Jellyfin";
+const hasJellyfin = () => !!(jellyfin.items && Object.keys(jellyfin.items).length);
+const jfKey = i => /^tt\d+$/.test(i.imdb || "") ? i.imdb : `t:${(i.title || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "")}:${i.year || ""}`;
+function addJellyfin(i) {
+  const hit = (jellyfin.items || {})[jfKey(i)];
+  i.jf = hit ? hit.id : "";
+  i.streaming = i.streaming.filter(sv => sv !== JF);
+  if (i.jf) i.streaming.unshift(JF);
+}
+const myServices = () => new Set([...(settings.services || []).map(s => canonService(s).toLowerCase()), ...(hasJellyfin() ? ["jellyfin"] : [])]);
+// One service badge. Jellyfin opens the title on the server; everything else goes to JustWatch.
+function svcBadge(i, sv, cls = "", extra = "", linkOk = true) {
+  if (sv === JF && i.jf && linkOk) return `<a class="svc${cls} jf" href="#" data-jf="${esc(i.jf)}" title="Open in Jellyfin (home Wi-Fi only)">▶ ${esc(sv)}${extra}</a>`;
+  if (sv === JF) return `<span class="svc${cls} jf">▶ ${esc(sv)}${extra}</span>`;
+  return i.link && linkOk ? `<a class="svc${cls}" href="${esc(i.link)}" target="_blank" rel="noopener" title="Where to watch (JustWatch)">${esc(sv)}${extra}</a>`
+    : `<span class="svc${cls}">${esc(sv)}${extra}</span>`;
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-jf]"); if (!a) return;
+  e.preventDefault();
+  let base = "";
+  try { base = localStorage.getItem("watchlog-jellyfin-url") || ""; } catch {}
+  if (!base) {
+    base = (prompt("What's the Jellyfin address you use at home? (for example https://jf.example.com)\nIt's saved in this browser only.") || "").trim();
+    if (!base) return;
+    if (!/^https?:\/\//.test(base)) base = "https://" + base;
+    base = base.replace(/\/+$/, "").replace(/\/web.*$/, "");
+    try { localStorage.setItem("watchlog-jellyfin-url", base); } catch {}
+  }
+  window.open(`${base}/web/#/details?id=${encodeURIComponent(a.dataset.jf)}`, "_blank", "noopener");
+});
 const NEW_DAYS = 7;
 const state = { year: new Date().getFullYear(), view: "all", chartScope: "all" };
 const LIST_VIEWS = ["all", "movies", "tv"];
@@ -1105,7 +1138,7 @@ function renderSuggestions() {
       <button class="pbtn" type="button" ${openAttrs(x)} tabindex="-1" aria-hidden="true">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(x)}>${esc(x.title)}</button>
         <small>${esc(x.year)}${x.runtime && x.type === "Movie" ? ` · ${fmtRuntime(x)}` : ""}</small></div>
-      <div>${x.streaming.map(sv => x.link ? `<a class="svc${mine.size ? " mine" : ""}" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(sv)}</a>` : `<span class="svc${mine.size ? " mine" : ""}">${esc(sv)}</span>`).join("")}</div>
+      <div>${x.streaming.map(sv => svcBadge(x, sv, mine.size ? " mine" : "")).join("")}</div>
       ${x.because.length ? `<div class="sg-b">Because you liked ${x.because.map(esc).join(", ")}</div>` : ""}
       ${slug ? `<div class="sg-a"><button class="btn ghost" type="button" data-sgadd="${esc(x.tmdb)}">+ To Watch</button>
         <button class="link" type="button" data-sgno="${esc(x.tmdb)}">Not interested</button></div>` : ""}
@@ -1164,6 +1197,7 @@ function renderToWatch() {
       : `${fmt(streamingN)} of ${fmt(ofType.length)} streaming now`)
     + (freshN ? ` · ${fmt(freshN)} newly available` : "")
     + (last ? ` · checked ${fmtDate(last, true)}` : " · streaming info not checked yet")
+    + (jellyfin.checked ? ` · Jellyfin ${fmtDate(parseISO(jellyfin.checked), true)}` : "")
     + (rows.length !== ofType.length ? ` · ${rows.length} shown` : "");
 
   const t = $("#tw-table"), editable = !!slug;
@@ -1174,7 +1208,7 @@ function renderToWatch() {
       const badge = s => {
         const cls = !hasMine ? "" : onMine.includes(s) ? " mine" : " other";
         const isNew = fresh.includes(s) ? `<span class="new" title="Newly available">NEW</span>` : "";
-        return i.link ? `<a class="svc${cls}" href="${esc(i.link)}" target="_blank" rel="noopener" title="Where to watch (JustWatch)">${esc(s)}${isNew}</a>` : `<span class="svc${cls}">${esc(s)}${isNew}</span>`;
+        return svcBadge(i, s, cls, isNew);
       };
       const ordered = [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a));
       return `<tr class="${dim ? "dimmed" : ""}">
@@ -1353,9 +1387,10 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st, gt, dt] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
-    fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => "")]);
+    fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => "")]);
+  try { jellyfin = JSON.parse(jt || "{}") || {}; } catch { jellyfin = {}; }
   try { details = JSON.parse(dt || "{}") || {}; } catch { details = {}; }
   suggestions = table(gt).map(get => ({
     kind: "suggest", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
@@ -1364,8 +1399,9 @@ async function loadData() {
     because: get("because").split(";").map(x => x.trim()).filter(Boolean), generated: parseISO(get("generated")),
   }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
-  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt;
+  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt;
   movies = toMovies(mt); seasons = toSeasons(tt); towatch = toToWatch(wt); buildHistory();
+  towatch.forEach(addJellyfin); suggestions.forEach(addJellyfin);
   $("#updated").textContent = `${plural(movies.length, "movie")} · ${plural(seasons.length, "TV season")} logged · refreshed ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
   const uniq = a => [...new Set(a.filter(Boolean))].sort();
   $("#country-list").innerHTML = uniq([...movies, ...seasons].map(i => i.country)).map(c => `<option value="${esc(c)}">`).join("");
@@ -1659,7 +1695,7 @@ const COMMON_SERVICES = ["Netflix", "Hulu", "HBO Max", "Amazon Prime Video", "Di
   "AMC+", "Shudder", "Criterion Channel", "MUBI", "Starz", "MGM+", "Tubi", "Pluto TV", "The Roku Channel", "Plex", "Kanopy", "Hoopla", "YouTube Free"];
 $("#my-services-btn").onclick = () => {
   const chosen = myServices();
-  const all = [...new Set([...COMMON_SERVICES, ...towatch.flatMap(i => i.streaming), ...(settings.services || []).map(canonService)])]
+  const all = [...new Set([...COMMON_SERVICES, ...towatch.flatMap(i => i.streaming), ...(settings.services || []).map(canonService)])].filter(sv => sv !== JF)
     .sort((a, b) => a.localeCompare(b));
   $("#svc-grid").innerHTML = all.map((s, n) => `<label><input type="checkbox" value="${esc(s)}" ${chosen.has(s.toLowerCase()) ? "checked" : ""}> ${esc(s)}</label>`).join("");
   $("#svc-other").value = "";
@@ -1796,7 +1832,7 @@ function openDetail(i) {
   const services = !stream ? [] : stream === sugg && mine.size ? stream.streaming.filter(sv => mine.has(sv.toLowerCase())) : stream.streaming;
   const badges = services.length ? [...services].sort((a, b) => mine.has(b.toLowerCase()) - mine.has(a.toLowerCase()))
     .map(sv => { const cls = !mine.size ? "" : mine.has(sv.toLowerCase()) ? " mine" : " other";
-      return link ? `<a class="svc${cls}" href="${esc(link)}" target="_blank" rel="noopener">${esc(sv)}</a>` : `<span class="svc${cls}">${esc(sv)}</span>`; }).join("") : "";
+      return svcBadge(stream, sv, cls); }).join("") : "";
 
   const acts = [];
   if (editable && listed) acts.push(`<button class="btn" type="button" data-dwatched="${listed.row}">Watched it</button>`);
@@ -2031,7 +2067,7 @@ function stageHTML(i, final) {
   const mine = myServices(), d = detailOf(i);
   const on = [...i.streaming].sort((a, b) => mine.has(b.toLowerCase()) - mine.has(a.toLowerCase()));
   const badge = sv => { const cls = !mine.size ? "" : mine.has(sv.toLowerCase()) ? " mine" : " other";
-    return i.link && final ? `<a class="svc${cls}" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(sv)}</a>` : `<span class="svc${cls}">${esc(sv)}</span>`; };
+    return svcBadge(i, sv, cls, "", final); };
   return `${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}
     <div><h3>${esc(i.title)}${i.year ? ` <small>(${esc(i.year)})</small>` : ""}</h3>
       <p class="dt-meta">${[i.type === "TV" ? "TV" : "Movie", fmtRuntime(i), i.next ? "★ Next up" : ""].filter(Boolean).map(esc).join(" · ")}</p>
