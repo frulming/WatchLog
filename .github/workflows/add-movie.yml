@@ -29,7 +29,8 @@ jobs:
         startsWith(github.event.issue.title, 'Delete TV:') ||
         startsWith(github.event.issue.title, 'Add to watch:') ||
         startsWith(github.event.issue.title, 'Edit to watch:') ||
-        startsWith(github.event.issue.title, 'Delete to watch:') )
+        startsWith(github.event.issue.title, 'Delete to watch:') ||
+        startsWith(github.event.issue.title, 'Update settings:') )
     runs-on: ubuntu-latest
     permissions:
       contents: write

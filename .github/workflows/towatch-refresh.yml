@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
 
@@ -27,6 +28,7 @@ jobs:
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           WATCHLOG_TZ: America/Chicago
+          NOTIFY_FILE: ${{ runner.temp }}/new-on-streaming.md
         run: python scripts/watchlog.py --refresh-streaming
 
       - name: Commit and push
@@ -38,6 +40,18 @@ jobs:
           git commit -m "Refresh streaming info"
           git pull --rebase
           git push
+
+      # When something on your list lands on one of your services, open (and close) an issue
+      # that mentions you, so GitHub emails you about it.
+      - name: Email me what's newly streaming
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTIFY_FILE: ${{ runner.temp }}/new-on-streaming.md
+        run: |
+          [ -f "$NOTIFY_FILE" ] || { echo "Nothing new on your services."; exit 0; }
+          printf '\n@%s\n' "${{ github.repository_owner }}" >> "$NOTIFY_FILE"
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "New on streaming: $(TZ=America/Chicago date '+%b %-d')" --body-file "$NOTIFY_FILE")
+          gh issue close "$url" --repo "$GITHUB_REPOSITORY"
 
   deploy:
     needs: refresh
