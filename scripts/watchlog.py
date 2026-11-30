@@ -739,7 +739,8 @@ def add_towatch(form):
     rows = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
     if any(norm(r[0]) == norm(title) and r[1] == typ and (not year or not r[2] or r[2] == year) for r in rows):
         raise Problem(f"{title} is already on your To Watch list.")
-    r = [title, typ, year, form.get("Notes", ""), today().isoformat(), imdb_id, "", "", "", "", "",
+    tmdb_id = form.get("TMDB ID", "").strip()
+    r = [title, typ, year, form.get("Notes", ""), today().isoformat(), imdb_id, tmdb_id if tmdb_id.isdigit() else "", "", "", "", "",
          "", parse_priority(form.get("Priority", "")), "", ""]
     info = refresh_row(r)
     rows.append(r)
@@ -968,6 +969,11 @@ def drop_suggestion(tmdb_id="", imdb_id="", title=""):
                                     or (title and norm(r[0]) == norm(title)))]
     if len(keep) != len(rows):
         write_csv(SUGGEST_CSV, SUGGEST_HEADER, keep)
+    rows = read_csv(ARRIVALS_CSV, ARRIVALS_HEADER)          # and from "New this week"
+    keep = [r for r in rows if not ((tmdb_id and r[4] == str(tmdb_id)) or (imdb_id and r[3] == imdb_id)
+                                    or (title and norm(r[0]) == norm(title)))]
+    if len(keep) != len(rows):
+        write_csv(ARRIVALS_CSV, ARRIVALS_HEADER, keep)
 
 
 def dismiss_suggestion(form):
@@ -1267,6 +1273,8 @@ def details(limit=DETAILS_PER_RUN):
         want("tv" if r[1] == "TV" else "movie", r[5], r[6])
     for r in read_csv(SUGGEST_CSV, SUGGEST_HEADER):
         want("tv" if r[1] == "TV" else "movie", r[3], r[4])
+    for r in read_csv(ARRIVALS_CSV, ARRIVALS_HEADER):
+        want("tv" if r[1] == "TV" else "movie", r[3], r[4])
 
     now = today()
     def stale(entry):
@@ -1294,6 +1302,148 @@ def details(limit=DETAILS_PER_RUN):
         f.write("\n")
     left = max(0, len(todo) - limit)
     print(f"Details: {added} added, {missed} not found, {left} left for next run, {len(store)} total.")
+
+
+# ---------- New this week (titles newly showing up on your services) ----------
+ARRIVALS_CSV = os.path.join(DATA, "new-arrivals.csv")
+ARRIVALS_HEADER = ["Title", "Type", "Year", "IMDb ID", "TMDB ID", "Poster", "Services", "New On", "Watch Link",
+                   "Runtime", "TMDB Rating", "Votes", "Popularity", "Week", "Jellyfin ID"]
+SEEN_JSON = os.path.join(DATA, "arrivals-seen.json")
+ARRIVAL_PAGES = 20          # 20 pages x 20 = the 400 most popular titles per service, movies and TV each
+ARRIVAL_MAX = 80            # keep the 80 most popular new arrivals
+ARRIVAL_MIN_VOTES = 20      # skip obscure filler
+SEEN_FORGET_DAYS = 120      # a title gone from a service this long counts as new if it comes back
+
+
+def provider_ids(mine):
+    """TMDB watch-provider IDs for your services, e.g. {"Netflix": [8, 1796], ...} (ad tiers fold into one name)."""
+    out = {}
+    for kind in ("movie", "tv"):
+        for p in (tmdb(f"/watch/providers/{kind}", watch_region=WATCH_REGION) or {}).get("results") or []:
+            name = canon_service(p.get("provider_name", ""))
+            if norm(name) in mine:
+                out.setdefault(name, set()).add(p["provider_id"])
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def new_arrivals(force=False):
+    """Weekly: compare each service's catalogue with last week's snapshot; whatever appeared is 'new this week'.
+    Streaming services don't publish what they added, so this works from TMDB/JustWatch's catalogue data:
+    the first run only takes a snapshot, and after that each week lists what wasn't there before."""
+    if not TMDB_KEY:
+        sys.exit("TMDB_API_KEY secret is not set.")
+    old = read_csv(ARRIVALS_CSV, ARRIVALS_HEADER)
+    seen = load_json(SEEN_JSON)
+    last = seen.get("_week", "")
+    if last and not force:
+        try:
+            age = (today() - datetime.date.fromisoformat(last)).days
+        except ValueError:
+            age = 99
+        if age < 7:
+            print(f"New arrivals were checked {age} days ago; this runs weekly. (Use --new-arrivals --force to redo now.)")
+            return
+    settings = load_settings()
+    mine = {norm(x) for x in settings.get("services", [])}
+    providers = provider_ids(mine)
+    if not providers:
+        print("None of your services were found on TMDB; nothing to check.")
+        return
+    week = today().isoformat()
+    key = lambda t: re.sub(r"[^a-z0-9]", "", re.sub(r"^the\s+", "", (t or "").casefold()))
+    known_titles = {key(r[0]) for r in read_csv(MOVIES_CSV, MOVIE_HEADER)} | {key(r[0]) for r in read_csv(TV_CSV, TV_HEADER)} \
+        | {key(r[0]) for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER)}
+    known_ids = {r[6] for r in read_csv(MOVIES_CSV, MOVIE_HEADER)} | {r[9] for r in read_csv(TV_CSV, TV_HEADER)} \
+        | {r[5] for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER)} | {r[6] for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER)}
+    dismissed = {str(x) for x in settings.get("dismissed", [])}
+
+    cands, newly = {}, {}
+    for svc, ids in providers.items():
+        prev = seen.get(svc) or {}
+        baseline = not prev
+        now_ids = set()
+        for kind in ("movie", "tv"):
+            for page in range(1, ARRIVAL_PAGES + 1):
+                res = tmdb(f"/discover/{kind}", watch_region=WATCH_REGION, with_watch_providers="|".join(map(str, ids)),
+                           with_watch_monetization_types="flatrate|free|ads", sort_by="popularity.desc", page=page,
+                           include_adult="false") or {}
+                for c in res.get("results") or []:
+                    tid = f"{kind}:{c['id']}"
+                    now_ids.add(tid)
+                    cands[tid] = c
+                    if not baseline and tid not in prev:
+                        newly.setdefault(tid, []).append(svc)
+                time.sleep(0.03)
+                if page >= (res.get("total_pages") or 0):
+                    break
+        for tid in now_ids:
+            prev[tid] = week                         # last seen on this service
+        cutoff = (today() - datetime.timedelta(days=SEEN_FORGET_DAYS)).isoformat()
+        seen[svc] = {t: d for t, d in prev.items() if d >= cutoff}
+        print(f"{svc}: {len(now_ids)} titles checked" + (" (first snapshot; new arrivals start next week)" if baseline else
+                                                       f", {sum(svc in v for v in newly.values())} new"))
+    seen["_week"] = week
+    with open(SEEN_JSON, "w", encoding="utf-8") as f:
+        json.dump(seen, f, sort_keys=True, separators=(",", ":"))
+        f.write("\n")
+
+    picks = []
+    for tid, svcs in newly.items():
+        c = cands[tid]
+        title = c.get("title") or c.get("name") or ""
+        if (c.get("vote_count") or 0) < ARRIVAL_MIN_VOTES or key(title) in known_titles or str(c["id"]) in dismissed:
+            continue
+        picks.append((c.get("popularity") or 0, tid, svcs))
+    picks.sort(reverse=True)
+    rows = []
+    for pop, tid, svcs in picks[:ARRIVAL_MAX]:
+        kind, cid = tid.split(":")
+        c = cands[tid]
+        info = tmdb_details(kind, cid) or {}
+        time.sleep(0.03)
+        if info.get("imdb") and info["imdb"] in known_ids:
+            continue
+        on = [x for x in (info.get("streaming") or "").split("; ") if x and norm(x) in mine] or svcs
+        date = c.get("release_date") or c.get("first_air_date") or ""
+        rows.append([c.get("title") or c.get("name") or "", "TV" if kind == "tv" else "Movie", date[:4], info.get("imdb", ""), cid,
+                     info.get("poster") or (f"https://image.tmdb.org/t/p/w342{c['poster_path']}" if c.get("poster_path") else ""),
+                     "; ".join(on), "; ".join(sorted(set(svcs))), info.get("link", ""), info.get("runtime", ""),
+                     f"{c.get('vote_average') or 0:.1f}", str(c.get("vote_count") or 0), f"{pop:.1f}", week, ""])
+    # Jellyfin arrivals (from the Mac's weekly upload) are kept; streaming ones are replaced each week.
+    rows += [r for r in old if r[7] == "Jellyfin"]
+    write_csv(ARRIVALS_CSV, ARRIVALS_HEADER, rows)
+    print(f"New this week: {len(rows)} titles on your services.")
+
+
+def jellyfin_arrivals():
+    """After the Mac uploads data/jellyfin.json: add what was added to the server this week to new-arrivals.csv,
+    with posters and ratings from TMDB."""
+    recent = load_json(JELLYFIN_JSON).get("recent") or []
+    rows = [r for r in read_csv(ARRIVALS_CSV, ARRIVALS_HEADER) if r[7] != "Jellyfin"]
+    old = {r[14]: r for r in read_csv(ARRIVALS_CSV, ARRIVALS_HEADER) if r[7] == "Jellyfin"}
+    out = []
+    for it in recent:
+        jid = it.get("id", "")
+        if jid in old:                                   # already looked up
+            out.append(old[jid]); continue
+        kind = "tv" if it.get("type") == "TV" else "movie"
+        imdb_id = it.get("imdb") or ""
+        info, cid = {}, it.get("tmdb") or ""
+        if TMDB_KEY:
+            k, cid = tmdb_find(it.get("title", ""), it.get("type", "Movie"), it.get("year") or None, imdb_id, cid)
+            info = tmdb_details(k, cid) if cid else {}
+            time.sleep(0.03)
+        rating = votes = pop = ""
+        if cid and TMDB_KEY:
+            d = tmdb(f"/{kind}/{cid}") or {}
+            rating, votes, pop = f"{d.get('vote_average') or 0:.1f}", str(d.get("vote_count") or 0), f"{d.get('popularity') or 0:.1f}"
+        mine = {norm(x) for x in load_settings().get("services", [])}
+        on = ["Jellyfin"] + [x for x in ((info or {}).get("streaming") or "").split("; ") if x and norm(x) in mine]
+        out.append([it.get("title", ""), it.get("type", "Movie"), str(it.get("year") or ""), (info or {}).get("imdb") or imdb_id, cid or "",
+                    (info or {}).get("poster", ""), "; ".join(on), "Jellyfin", (info or {}).get("link", ""), (info or {}).get("runtime", ""),
+                    rating, votes, pop, (it.get("added") or "")[:10], jid])
+    write_csv(ARRIVALS_CSV, ARRIVALS_HEADER, rows + out)
+    print(f"Jellyfin: {len(out)} titles added to the server recently.")
 
 
 # ---------- Jellyfin ----------
@@ -1414,6 +1564,9 @@ if __name__ == "__main__":
         health()
     elif "--jellyfin-news" in sys.argv:
         jellyfin_news()
+        jellyfin_arrivals()
+    elif "--new-arrivals" in sys.argv:
+        new_arrivals(force="--force" in sys.argv)
     elif "--details" in sys.argv:
         details()
     elif "--refresh-streaming" in sys.argv:
