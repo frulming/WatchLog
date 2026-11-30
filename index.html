@@ -209,13 +209,9 @@
   .tab[aria-selected="true"] .tab-n { background: rgba(255,255,255,.25); color: var(--accent-ink); }
   .tab-n:empty { display: none; }
   .sg-empty { color: var(--text-secondary); padding: 8px 0 16px; font-size: 13.5px; }
-  .sg-new { padding-bottom: 6px; }
   .nw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
   .sg-b.nw { color: var(--good); font-weight: 600; }
   .nw-more { margin-top: 14px; }
-  .sg-picks-head { display: flex; align-items: baseline; gap: 10px; margin: 30px 0 4px; padding-top: 18px; border-top: 2px solid var(--border); }
-  .sg-picks-head h3 { font-size: 17px; margin: 0; }
-  .sg-picks-head + .sg-sec { border-top: 0; margin-top: 8px; padding-top: 0; }
   .sg-sec + .sg-sec { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
   .sg-sec h3 { font-size: 15px; margin: 0 0 12px; }
   .sg-sec h3 small { font-weight: 500; color: var(--text-secondary); font-size: 13px; }
@@ -293,7 +289,7 @@
     .rv-tile:nth-child(odd) { border-left: 0; padding-left: 0; }
     .rv-cols { grid-template-columns: 1fr; gap: 20px; }
     .suggest-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 12px; }
-    #suggested .card-head { flex-direction: column; align-items: flex-start; }
+    #suggested .card-head, #newweek .card-head { flex-direction: column; align-items: flex-start; }
   }
 
   /* ---------- Search everything ---------- */
@@ -442,6 +438,7 @@
     <button class="tab" role="tab" data-view="tv">TV</button>
     <button class="tab" role="tab" data-view="towatch">To Watch</button>
     <button class="tab" role="tab" data-view="suggested">Suggested<span class="tab-n" id="sg-count"></span></button>
+    <button class="tab" role="tab" data-view="newweek">New this week<span class="tab-n" id="nw-count"></span></button>
     <button class="tab" role="tab" data-view="overview">Overview</button>
   </div>
 
@@ -476,6 +473,18 @@
     <div id="sg-grid"></div>
     <p class="credit">Suggestions come from TMDB recommendations for titles you rated 8 or higher, and only include titles on your services.
       Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>.</p>
+  </section>
+
+  <section class="card" id="newweek" hidden>
+    <div class="card-head"><div><h2 id="nw-title">New this week</h2><p class="note" id="nw-note"></p></div>
+      <div class="tabs mini" role="tablist" aria-label="Show">
+        <button class="tab" role="tab" data-nwtype="all">All</button>
+        <button class="tab" role="tab" data-nwtype="Movie">Movies</button>
+        <button class="tab" role="tab" data-nwtype="TV">TV shows</button>
+      </div></div>
+    <div id="nw-grid"></div>
+    <p class="credit">New arrivals are found by comparing each service's catalogue week to week (data from <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>
+      via TMDB); Jellyfin additions come from your Mac's weekly sync.</p>
   </section>
 
   <section class="card" id="towatch" hidden>
@@ -832,7 +841,7 @@ const filters = { all: new Map(), movies: new Map(), tv: new Map() };
 const sortState = { all: {}, movies: {}, tv: {} };
 try {
   const h = new URLSearchParams(location.hash.slice(1));
-  if ([...LIST_VIEWS, "overview", "towatch", "suggested"].includes(h.get("view"))) state.view = h.get("view");
+  if ([...LIST_VIEWS, "overview", "towatch", "suggested", "newweek"].includes(h.get("view"))) state.view = h.get("view");
   if (h.get("view") === "breakdown") state.view = "overview";      // old links: Breakdown now lives inside Overview
   if (LIST_VIEWS.includes(h.get("scope"))) state.chartScope = h.get("scope");
   if (+h.get("year")) state.year = +h.get("year");
@@ -1010,10 +1019,12 @@ function render() {
   $("#listcard").hidden = !isList;
   $("#towatch").hidden = state.view !== "towatch";
   $("#suggested").hidden = state.view !== "suggested";
-  $("#year").hidden = state.view === "towatch" || state.view === "suggested";     // these lists aren't tied to a year
+  $("#newweek").hidden = state.view !== "newweek";
+  $("#year").hidden = ["towatch", "suggested", "newweek"].includes(state.view);     // these lists aren't tied to a year
   renderSuggestCount();
   if (state.view === "towatch") { renderToWatch(); return; }
   if (state.view === "suggested") { renderSuggestions(); return; }
+  if (state.view === "newweek") { renderNew(); return; }
   renderYears();
 
   if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); }
@@ -1143,32 +1154,49 @@ function visibleArrivals() {
     .filter(x => x.week && (today - x.week) / 86400000 <= NEW_MAX_AGE && !handledArrivals.has(x.key) && !known(x))
     .sort((a, b) => b.popularity - a.popularity);
 }
-function arrivalsSection(typeFilter, mine) {
-  const all = visibleArrivals().filter(x => typeFilter === "all" || x.type === typeFilter);
-  if (!arrivals.length) return "";
+const nwf = { type: "all" };
+function renderNew() {
+  renderSuggestCount();
+  if (state.view !== "newweek") return;
+  const mine = myServices(), every = visibleArrivals();
+  document.querySelectorAll(".tab[data-nwtype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.nwtype === nwf.type)));
   const counts = new Map();
-  all.forEach(x => x.newOn.forEach(sv => counts.set(sv, (counts.get(sv) || 0) + 1)));
+  every.forEach(x => x.newOn.forEach(sv => counts.set(sv, (counts.get(sv) || 0) + 1)));
   if (arf.svc !== "all" && !counts.has(arf.svc)) arf.svc = "all";
-  const list = all.filter(x => arf.svc === "all" || x.newOn.includes(arf.svc));
-  const shown = arf.all ? list : list.slice(0, NEW_SHOW);
+  const bySvc = every.filter(x => arf.svc === "all" || x.newOn.includes(arf.svc));
   const weeks = arrivals.filter(x => !x.newOn.includes(JF)).map(x => x.week).filter(Boolean).sort((a, b) => b - a);
-  const chips = [["all", `All · ${all.length}`], ...[...counts].sort((a, b) => b[1] - a[1]).map(([sv, n]) => [sv, `${sv} · ${n}`])];
+  $("#nw-title").textContent = `New this week · ${plural(every.length, "title")}`;
+  $("#nw-note").textContent = `Newly on your services, most popular first${weeks[0] ? ` · checked ${fmtDate(weeks[0], true)}` : ""} · refreshed weekly`;
   const card = x => `<div class="sg">
       <button class="pbtn" type="button" ${openAttrs(x)} tabindex="-1" aria-hidden="true">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(x)}>${esc(x.title)}</button>
-        <small>${[x.year, x.type === "TV" ? "TV" : x.runtime ? fmtRuntime(x) : "", x.votes && Number.isFinite(x.tmdbRating) ? `★ ${x.tmdbRating.toFixed(1)}` : ""].filter(Boolean).map(esc).join(" · ")}</small></div>
+        <small>${[x.year, x.type === "Movie" && x.runtime ? fmtRuntime(x) : "", x.votes && Number.isFinite(x.tmdbRating) ? `★ ${x.tmdbRating.toFixed(1)}` : ""].filter(Boolean).map(esc).join(" · ")}</small></div>
       <div>${x.streaming.map(sv => svcBadge(x, sv, mine.size ? " mine" : "")).join("")}</div>
       <div class="sg-b nw">New on ${x.newOn.map(esc).join(", ")}${x.newOn.includes(JF) && x.week ? ` · added ${fmtDate(x.week)}` : ""}</div>
       ${slug ? `<div class="sg-a"><button class="btn ghost" type="button" data-aradd="${esc(x.key)}">+ To Watch</button>
         ${x.tmdb ? `<button class="link" type="button" data-arno="${esc(x.key)}">Not interested</button>` : ""}</div>` : ""}
     </div>`;
-  return `<section class="sg-sec sg-new"><h3>New this week <small>· ${all.length}${weeks[0] ? ` · checked ${fmtDate(weeks[0], true)}` : ""}</small></h3>
-    ${all.length ? `<div class="chips nw-chips">${chips.map(([v, label]) => `<button class="chip ${arf.svc === v ? "on" : "off"}" type="button" data-arsvc="${esc(v)}" aria-pressed="${arf.svc === v}">${esc(label)}</button>`).join("")}</div>
-      <div class="suggest-grid">${shown.map(card).join("")}</div>
-      ${list.length > NEW_SHOW ? `<button class="link nw-more" type="button" data-armore>${arf.all ? "Show fewer" : `Show all ${list.length}`}</button>` : ""}`
-    : `<div class="sg-empty">Nothing new on your services yet. This is checked once a week; the first week only takes a snapshot of each service, so new arrivals start showing the week after.</div>`}
-  </section>`;
+  const section = (type, name) => {
+    const items = bySvc.filter(x => x.type === type);
+    const limited = nwf.type === "all" && !arf.all, shown = limited ? items.slice(0, NEW_SHOW) : items;
+    const more = nwf.type === "all" && items.length > NEW_SHOW;
+    return `<section class="sg-sec"><h3>${name} <small>· ${items.length}</small></h3>
+      ${items.length ? `<div class="suggest-grid">${shown.map(card).join("")}</div>
+        ${more ? `<button class="link nw-more" type="button" data-armore>${arf.all ? "Show fewer" : `Show all ${items.length}`}</button>` : ""}`
+        : `<div class="sg-empty">No new ${type === "TV" ? "TV shows" : "movies"}${arf.svc !== "all" ? ` on ${esc(arf.svc)}` : ""} this week.</div>`}</section>`;
+  };
+  const chips = [["all", `All · ${every.length}`], ...[...counts].sort((a, b) => b[1] - a[1]).map(([sv, n]) => [sv, `${sv} · ${n}`])];
+  $("#nw-grid").innerHTML = !arrivals.length || !every.length
+    ? `<div class="sg-empty">Nothing new on your services yet. This is checked once a week; the first check only takes a snapshot of each service, so new arrivals start showing the week after.</div>`
+    : `<div class="chips nw-chips">${chips.map(([v, label]) => `<button class="chip ${arf.svc === v ? "on" : "off"}" type="button" data-arsvc="${esc(v)}" aria-pressed="${arf.svc === v}">${esc(label)}</button>`).join("")}</div>`
+      + (nwf.type === "all" ? section("Movie", "Movies") + section("TV", "TV shows") : nwf.type === "Movie" ? section("Movie", "Movies") : section("TV", "TV shows"));
+  const g = $("#nw-grid");
+  g.querySelectorAll("[data-aradd]").forEach(b => b.onclick = () => actOnArrival(b.dataset.aradd, "add", b));
+  g.querySelectorAll("[data-arno]").forEach(b => b.onclick = () => actOnArrival(b.dataset.arno, "no", b));
+  g.querySelectorAll("[data-arsvc]").forEach(b => b.onclick = () => { arf.svc = b.dataset.arsvc; arf.all = false; renderNew(); });
+  g.querySelectorAll("[data-armore]").forEach(b => b.onclick = () => { arf.all = !arf.all; renderNew(); });
 }
+document.querySelectorAll(".tab[data-nwtype]").forEach(b => b.onclick = () => { nwf.type = b.dataset.nwtype; renderNew(); });
 async function actOnArrival(key, action, btn) {
   const x = arrivals.find(a => a.key === key); if (!x) return;
   if (!getToken()) { openDlg(addForm); return; }
@@ -1181,10 +1209,13 @@ async function actOnArrival(key, action, btn) {
     } else {
       await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb]], `hiding ${x.title}`);
     }
-    handledArrivals.add(key); renderSuggestions();
+    handledArrivals.add(key); renderSuggestCount(); renderNew();
   } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
 }
-function renderSuggestCount() { const n = visibleSuggestions().length + visibleArrivals().length; $("#sg-count").textContent = n ? String(n) : ""; }
+function renderSuggestCount() {
+  const n = visibleSuggestions().length, a = visibleArrivals().length;
+  $("#sg-count").textContent = n ? String(n) : ""; $("#nw-count").textContent = a ? String(a) : "";
+}
 function renderSuggestions() {
   renderSuggestCount();
   if (state.view !== "suggested") return;
@@ -1192,8 +1223,8 @@ function renderSuggestions() {
   const list = all.filter(x => sgf.type === "all" || x.type === sgf.type);
   document.querySelectorAll(".tab[data-sgtype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.sgtype === sgf.type)));
   const gen = suggestions.map(x => x.generated).filter(Boolean).sort((a, b) => b - a)[0];
-  $("#sg-title").textContent = "Suggested";
-  $("#sg-note").textContent = `New on your services, plus picks based on titles you rated highly${gen ? ` · picks updated ${fmtDate(gen, true)}` : ""} · both refresh weekly`;
+  $("#sg-title").textContent = `Suggested for you · ${plural(all.length, "title")}`;
+  $("#sg-note").textContent = `Picks on your services, based on titles you rated highly${gen ? ` · updated ${fmtDate(gen, true)}` : ""} · refreshed weekly`;
   const grid = $("#sg-grid");
   const card = x => `<div class="sg">
       <button class="pbtn" type="button" ${openAttrs(x)} tabindex="-1" aria-hidden="true">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
@@ -1213,13 +1244,8 @@ function renderSuggestions() {
     return `<section class="sg-sec"><h3>${name} <small>· ${items.length}</small></h3>
       ${items.length ? `<div class="suggest-grid">${items.map(card).join("")}</div>` : `<div class="sg-empty">${EMPTY[type]}</div>`}</section>`;
   };
-  grid.innerHTML = arrivalsSection(sgf.type, mine) + `<div class="sg-picks-head"><h3>Picked for you</h3><span class="note">Based on titles you rated highly</span></div>`
-    + (sgf.type === "all" ? section("Movie", "Movies") + section("TV", "TV shows")
-      : sgf.type === "Movie" ? section("Movie", "Movies") : section("TV", "TV shows"));
-  grid.querySelectorAll("[data-aradd]").forEach(b => b.onclick = () => actOnArrival(b.dataset.aradd, "add", b));
-  grid.querySelectorAll("[data-arno]").forEach(b => b.onclick = () => actOnArrival(b.dataset.arno, "no", b));
-  grid.querySelectorAll("[data-arsvc]").forEach(b => b.onclick = () => { arf.svc = b.dataset.arsvc; arf.all = false; renderSuggestions(); });
-  grid.querySelectorAll("[data-armore]").forEach(b => b.onclick = () => { arf.all = !arf.all; renderSuggestions(); });
+  grid.innerHTML = sgf.type === "all" ? section("Movie", "Movies") + section("TV", "TV shows")
+    : sgf.type === "Movie" ? section("Movie", "Movies") : section("TV", "TV shows");
   grid.querySelectorAll("[data-sgadd]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgadd, "add", b));
   grid.querySelectorAll("[data-sgno]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgno, "no", b));
 }
@@ -1641,7 +1667,7 @@ $("#add-btn").onclick = () => {
   addForm.reset(); seasonTouched = false; statusTouched = false; setMode(null); $("#m-history").hidden = true;
   const t = todayISO();
   ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
-  addForm.querySelector(`input[name=kind][value=${state.view === "towatch" || state.view === "suggested" ? "towatch" : curScope() === "tv" ? "tv" : "movie"}]`).checked = true;
+  addForm.querySelector(`input[name=kind][value=${["towatch", "suggested", "newweek"].includes(state.view) ? "towatch" : curScope() === "tv" ? "tv" : "movie"}]`).checked = true;
   syncAdd(); openDlg(addForm);
 };
 function openWatched(item) {
@@ -1928,7 +1954,7 @@ function openDetail(i) {
         ${cast.length ? `<dt>Cast</dt><dd>${who(cast.slice(0, 8))}</dd>` : ""}
         ${rated.length || imdbRating ? `<dt>Ratings</dt><dd>${rated.length ? `You: ${rated.map(x => x.rating).join(", ")}` : ""}${rated.length && imdbRating ? " · " : ""}${imdbRating ? `IMDb: ${imdbRating}` : ""}</dd>` : ""}
       </dl>
-      ${history.length ? `<div class="dt-sec"><h3>Your history</h3><ul>${history.join("")}</ul></div>` : ""}
+      ${history.length ? `<div class="dt-sec"><h3>${logs.length || listed ? "Your history" : "Why it's here"}</h3><ul>${history.join("")}</ul></div>` : ""}
       ${badges ? `<div class="dt-sec"><h3>Streaming on</h3>${badges}</div>` : ""}
       <div class="dt-links">
         ${d.trailer ? `<a class="btn ghost" href="${esc(d.trailer)}" target="_blank" rel="noopener">▶ Trailer</a>` : ""}
