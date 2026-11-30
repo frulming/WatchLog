@@ -28,14 +28,27 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | See the year's highlights | **Overview** → year in review (top rated, favourite genre/director, you vs. IMDb) |
 | Put it on my phone's home screen | Open the dashboard in Safari → Share → **Add to Home Screen** (Chrome on Android: ⋮ → Add to Home screen) |
 | Log something from my To Watch list | **To Watch** tab → **Watched it** (it's then removed from the list) |
+| Decide what to watch tonight | **To Watch → 🎲 Pick for me**. Picks at random from your list (on your services by default; Next up titles come up 3× as often). Filter by type, length or Next up and hit **Pick again** |
+| Find anything | The **search box** at the top (or press **/**): searches every year, TV, To Watch and suggestions, by title, director, cast, genre, country, notes or service |
+| See more about a title | Click its **poster or title** anywhere: plot, cast, trailer, your ratings and every time you watched it, plus where it streams |
 | Fix a wrong IMDb match | Edit the `tt…` ID in the CSV, then run **Actions → Backfill IMDb details** |
 
 The GitHub issue forms (**Issues → New issue**) do the same as the dashboard buttons and work as a backup.
 
 ## Extra details
 - Movies also store **Genre, Director, Actors, Runtime and IMDb Rating** from OMDb (filled in when you add a movie, or by **Actions → Backfill IMDb details** for older ones). TV seasons store Genre and IMDb Rating.
+- [`data/details.json`](data/details.json) holds the **plot, tagline, cast, director/creator and trailer** for each title, from TMDB (OMDb as a fallback). New titles get theirs when you add them; anything missing is filled in by the daily refresh and by **Backfill IMDb details**.
 - [`data/settings.json`](data/settings.json) holds the streaming services you use (set from the dashboard's **My services**).
 - **Refresh streaming info** runs daily. When a To Watch title becomes available on one of your services, it gets a **NEW** badge for a week and the workflow opens (and closes) an issue that mentions you, so GitHub emails you.
+
+## Automatic jobs
+| Workflow | When | What it does |
+|---|---|---|
+| **Refresh streaming info** | Daily (~4 AM Chicago) | Updates where each To Watch title streams; emails you when one lands on your services; fills in missing plots, cast and trailers. Once a week it also refreshes **Suggested for you** |
+| **Monthly recap** | 1st of each month (~7 AM) | Emails last month's highlights: what you watched, top rated, still watching, what's on your services, suggestions |
+| **Health check** | Mondays (~8 AM) | Checks the OMDb and TMDB keys, that streaming info is fresh, the data files, failed runs and that the dashboard loads. **Emails only if something is wrong** |
+
+Every job can also be run by hand from the **Actions** tab. Suggestions come from TMDB's recommendations for titles you rated 8 or higher, limited to your services; **Not interested** hides one for good (stored as `dismissed` in `data/settings.json`).
 
 ## How it works
 - The dashboard creates a GitHub issue; **Save entry from issue** (`.github/workflows/add-movie.yml`) runs `scripts/watchlog.py`, which checks it, looks the title up on OMDb, updates the CSV, comments, closes the issue, and redeploys the dashboard.
