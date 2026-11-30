@@ -6,6 +6,9 @@
                                          "Edit/Delete movie", "Edit/Delete TV" (from the dashboard).
   python scripts/watchlog.py --backfill  Look up IMDb ID, poster and missing countries for
                                          movies and TV shows that don't have them yet.
+  python scripts/watchlog.py --refresh-streaming
+                                         Re-check which streaming services each To Watch title
+                                         is on (JustWatch data via TMDB; needs TMDB_API_KEY).
 
 Lookups use OMDb (https://www.omdbapi.com) with the OMDB_API_KEY secret. If the key is
 missing or OMDb is down, entries are still saved, just without the extra details.
@@ -32,6 +35,11 @@ STATUSES = {"New", "Rewatch", "Unsure"}
 STATES = {"Watching", "Finished", "Dropped"}
 NO_RESPONSE = "_No response_"
 OMDB_KEY = os.environ.get("OMDB_API_KEY", "").strip()
+TMDB_KEY = os.environ.get("TMDB_API_KEY", "").strip()
+WATCH_REGION = os.environ.get("WATCH_REGION", "US")
+TOWATCH_CSV = os.path.join(DATA, "towatch.csv")
+TOWATCH_HEADER = ["Title", "Type", "Year", "Notes", "Added", "IMDb ID", "TMDB ID", "Poster",
+                  "Streaming", "Watch Link", "Checked"]
 TZ = ZoneInfo(os.environ.get("WATCHLOG_TZ", "America/Chicago"))
 
 
@@ -249,7 +257,9 @@ def kind_of(issue):
     labels = {(l.get("name") if isinstance(l, dict) else l) for l in issue.get("labels", [])}
     title = (issue.get("title") or "").lower()
     for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
-                         ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv")):
+                         ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
+                         ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
+                         ("delete to watch:", "delete-towatch")):
         if title.startswith(prefix):
             return kind
     if "finish-tv" in labels or title.startswith("finish tv:"):
@@ -524,6 +534,204 @@ def delete_tv(form):
     return f"✅ Deleted **{gone[0]}** season {gone[1]}."
 
 
+# ---------- To Watch + streaming availability ----------
+# Streaming data is JustWatch's, read through TMDB's watch-providers API (the licensed route;
+# JustWatch requires attribution, which the dashboard shows). Only subscription and free
+# streaming count; rent/buy offers are ignored.
+TOWATCH_KEYS = {"Title": 0, "Type": 1, "Year": 2}
+
+
+def tmdb(path, **params):
+    if not TMDB_KEY:
+        return None
+    headers = {"Accept": "application/json"}
+    if TMDB_KEY.startswith("eyJ"):                      # v4 "read access token"
+        headers["Authorization"] = f"Bearer {TMDB_KEY}"
+    else:                                               # v3 "API key"
+        params["api_key"] = TMDB_KEY
+    url = f"https://api.themoviedb.org/3{path}?" + urllib.parse.urlencode(params)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=15) as r:
+            return json.load(r)
+    except Exception as e:
+        print(f"TMDB request failed ({path}): {e}", file=sys.stderr)
+        return None
+
+
+def tmdb_find(title, typ, year=None, imdb_id="", tmdb_id=""):
+    """Return (kind, tmdb id) for a title, or (kind, None)."""
+    kind = "tv" if typ == "TV" else "movie"
+    if tmdb_id:
+        return kind, tmdb_id
+    if imdb_id:
+        hit = tmdb(f"/find/{imdb_id}", external_source="imdb_id") or {}
+        for k, key in (("movie", "movie_results"), ("tv", "tv_results")):
+            if hit.get(key):
+                return k, str(hit[key][0]["id"])
+    for t in title_variants(title):
+        params = {"query": t, "include_adult": "false"}
+        if year:
+            params["year" if kind == "movie" else "first_air_date_year"] = year
+        res = (tmdb(f"/search/{kind}", **params) or {}).get("results") or []
+        if not res and year:                             # years differ between sources; retry without
+            params.pop("year", None); params.pop("first_air_date_year", None)
+            res = (tmdb(f"/search/{kind}", **params) or {}).get("results") or []
+        if res:
+            return kind, str(res[0]["id"])
+    return kind, None
+
+
+def tmdb_details(kind, tid):
+    """Title, year, IMDb ID, poster and streaming services for one TMDB title."""
+    d = tmdb(f"/{kind}/{tid}", append_to_response="external_ids,watch/providers") or {}
+    if not d:
+        return None
+    date = d.get("release_date") or d.get("first_air_date") or ""
+    region = ((d.get("watch/providers") or {}).get("results") or {}).get(WATCH_REGION) or {}
+    services = []
+    for group in ("flatrate", "free", "ads"):
+        for p in sorted(region.get(group) or [], key=lambda p: p.get("display_priority", 99)):
+            name = p.get("provider_name", "").strip()
+            if name and name not in services:
+                services.append(name)
+    return {
+        "title": d.get("title") or d.get("name") or "",
+        "year": date[:4],
+        "imdb": d.get("imdb_id") or (d.get("external_ids") or {}).get("imdb_id") or "",
+        "poster": f"https://image.tmdb.org/t/p/w342{d['poster_path']}" if d.get("poster_path") else "",
+        "streaming": "; ".join(services),
+        "link": region.get("link", ""),
+    }
+
+
+def refresh_row(r):
+    """Fill in IDs/poster and today's streaming services for one To Watch row. Returns True if found."""
+    kind, tid = tmdb_find(r[0], r[1], r[2] or None, r[5], r[6])
+    info = tmdb_details(kind, tid) if tid else None
+    if not info:
+        return False
+    r[2] = r[2] or info["year"]
+    r[5] = r[5] or info["imdb"]
+    r[6] = tid
+    r[7] = info["poster"] or r[7]
+    r[8], r[9] = info["streaming"], info["link"]
+    r[10] = today().isoformat()
+    return info
+
+
+def parse_type(raw):
+    t = (raw or "Movie").strip()
+    t = {"movie": "Movie", "tv": "TV", "tv show": "TV", "show": "TV", "series": "TV"}.get(t.casefold(), t)
+    if t not in ("Movie", "TV"):
+        raise Problem(f"Type must be Movie or TV (got '{raw}').")
+    return t
+
+
+def towatch_note(r, info):
+    if not TMDB_KEY:
+        return "\n\nStreaming lookup isn't set up yet (no TMDB key), so streaming services will be filled in once it is."
+    if not info:
+        return "\n\nI couldn't find this title on TMDB, so there's no streaming info. Add the year or an IMDb link with ✎."
+    where = f"Streaming on: {r[8]}." if r[8] else "Not streaming on any service right now."
+    shown = f"{info['title']} ({info['year']})" if info["title"] else r[0]
+    return f"\n\nMatched: {shown}. {where}" + (f"\n\n<img src=\"{r[7]}\" width=\"120\">" if r[7] else "")
+
+
+def add_towatch(form):
+    title = form.get("Title", "")
+    if not title:
+        raise Problem("Title is empty.")
+    typ = parse_type(form.get("Type", ""))
+    year = form.get("Year", "")
+    if year and not re.fullmatch(r"\d{4}", year):
+        raise Problem(f"Year should be 4 digits (got '{year}').")
+    imdb_id = parse_imdb(form.get("IMDb Link", ""))
+    rows = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    if any(norm(r[0]) == norm(title) and r[1] == typ and (not year or not r[2] or r[2] == year) for r in rows):
+        raise Problem(f"{title} is already on your To Watch list.")
+    r = [title, typ, year, form.get("Notes", ""), today().isoformat(), imdb_id, "", "", "", "", ""]
+    info = refresh_row(r)
+    rows.append(r)
+    write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
+    return f"✅ Added **{title}** to To Watch." + towatch_note(r, info)
+
+
+def edit_towatch(form):
+    rows = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    i = find_row(rows, form, TOWATCH_KEYS, "To Watch title")
+    old = rows[i]
+    title = form.get("Title", "")
+    if not title:
+        raise Problem("Title is empty.")
+    typ = parse_type(form.get("Type", ""))
+    year = form.get("Year", "")
+    if year and not re.fullmatch(r"\d{4}", year):
+        raise Problem(f"Year should be 4 digits (got '{year}').")
+    imdb_id = parse_imdb(form.get("IMDb Link", ""))
+    r = [title, typ, year, form.get("Notes", ""), old[4], imdb_id, old[6], old[7], old[8], old[9], old[10]]
+    # A different title, type, year or IMDb link means a different match: look it up from scratch.
+    if (norm(title) != norm(old[0]) or typ != old[1] or year != old[2] or imdb_id != old[5]):
+        r[6] = r[7] = r[8] = r[9] = ""
+        info = refresh_row(r)
+        note = towatch_note(r, info)
+    else:
+        note = ""
+    rows[i] = r
+    write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
+    return f"✅ Updated **{title}** on To Watch." + note
+
+
+def delete_towatch(form):
+    rows = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    i = find_row(rows, form, TOWATCH_KEYS, "To Watch title")
+    gone = rows.pop(i)
+    write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
+    return f"✅ Removed **{gone[0]}** from To Watch."
+
+
+def clear_from_towatch(form):
+    """After logging something you watched from the To Watch tab, take it off the list."""
+    if not form.get("From To Watch"):
+        return ""
+    rows = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    try:
+        i = find_row(rows, {"Original": form["From To Watch"], "Row": form.get("To Watch Row", "")},
+                     TOWATCH_KEYS, "To Watch title")
+    except Problem:
+        return "\n\n(It wasn't on your To Watch list anymore, so nothing was removed there.)"
+    gone = rows.pop(i)
+    write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
+    return f"\n\nRemoved **{gone[0]}** from To Watch."
+
+
+def refresh_streaming():
+    if not TMDB_KEY:
+        sys.exit("TMDB_API_KEY secret is not set.")
+    rows = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    found, missed, changed = 0, [], []
+    for r in rows:
+        before = r[8]
+        if refresh_row(r):
+            found += 1
+            if r[8] != before:
+                changed.append(f"- {r[0]}: {before or 'nothing'} → {r[8] or 'nothing'}")
+        else:
+            missed.append(f"- {r[0]}" + (f" ({r[2]})" if r[2] else ""))
+        time.sleep(0.05)
+    write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
+    streaming = sum(1 for r in rows if r[8])
+    report = [f"### To Watch: {found} of {len(rows)} found on TMDB, {streaming} streaming right now ({WATCH_REGION})"]
+    if changed:
+        report += ["", "Changes since the last check:"] + changed
+    if missed:
+        report += ["", "Not found (add the year or an IMDb link with ✎ on the dashboard):"] + missed
+    text = "\n".join(report)
+    print(text)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(text + "\n")
+
+
 # ---------- Entry point for issues ----------
 def result(text):
     with open(os.environ.get("RESULT_FILE", "/tmp/result.txt"), "w", encoding="utf-8") as f:
@@ -537,11 +745,14 @@ def from_issue():
     form = parse_form(issue.get("body") or "")
     handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
-               "edit-tv": edit_tv, "delete-tv": delete_tv}.get(kind)
+               "edit-tv": edit_tv, "delete-tv": delete_tv,
+               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch}.get(kind)
     try:
         if not handler:
             raise Problem("This issue isn't a WatchLog form (Add, Finish, Edit or Delete).")
         msg = handler(form)
+        if kind in ("add-movie", "add-tv"):
+            msg += clear_from_towatch(form)
     except Problem as e:
         print(e, file=sys.stderr)
         result(f"❌ Couldn't save this: {e}\n\nEdit the issue to fix it and it will be retried.")
@@ -621,4 +832,9 @@ def backfill():
 
 
 if __name__ == "__main__":
-    backfill() if "--backfill" in sys.argv else from_issue()
+    if "--backfill" in sys.argv:
+        backfill()
+    elif "--refresh-streaming" in sys.argv:
+        refresh_streaming()
+    else:
+        from_issue()
