@@ -1,14 +1,15 @@
 {
   "services": [
-    "Netflix",
     "Amazon Prime Video",
-    "HBO Max",
+    "Apple TV+",
     "Disney+",
+    "HBO Max",
+    "Hulu",
+    "MUBI",
+    "Netflix",
     "Paramount+",
     "Peacock",
-    "Hulu",
-    "Tubi",
-    "MUBI",
-    "Crunchyroll"
+    "Plex",
+    "Tubi"
   ]
 }
