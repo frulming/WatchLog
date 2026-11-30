@@ -1,7 +1,8 @@
 #!/bin/bash
 # WatchLog ↔ Jellyfin sync. Runs on your Mac (the server is only reachable on your home Wi-Fi).
-# Checks which titles on your To Watch list and Suggested picks are on the Jellyfin server and uploads
-# just those matches to data/jellyfin.json in your repo. It never uploads the server's address or its full library.
+# Checks which titles on your To Watch list and Suggested picks are on the Jellyfin server, plus what was added
+# to the server since the last sync, and uploads that to data/jellyfin.json in your repo.
+# It never uploads the server's address or its full library.
 #
 # launchd starts it every evening; it only does the work once a week (or whenever you run it with --now).
 #   Run by hand:  bash ~/Library/Application\ Support/WatchLog/watchlog-jellyfin.sh --now
@@ -47,7 +48,7 @@ TOKEN=$(jx get "$TMP/login.json" AccessToken); JF_UID=$(jx get "$TMP/login.json"
 printf 'Authorization: %s, Token="%s"\n' "$AUTH" "$TOKEN" > "$TMP/h-jf"
 
 # 2. Read the library (movies and shows only, just the fields needed to match).
-Q="Recursive=true&IncludeItemTypes=Movie,Series&Fields=ProviderIds,ProductionYear&EnableImages=false&EnableUserData=false"
+Q="Recursive=true&IncludeItemTypes=Movie,Series&Fields=ProviderIds,ProductionYear,DateCreated&EnableImages=false&EnableUserData=false"
 code=$(curl -sS -m 180 -o "$TMP/items.json" -w '%{http_code}' -H @"$TMP/h-jf" "$JF_URL/Items?userId=$JF_UID&$Q") || code=000
 if [ "$code" != 200 ]; then   # older servers
   code=$(curl -sS -m 180 -o "$TMP/items.json" -w '%{http_code}' -H @"$TMP/h-jf" "$JF_URL/Users/$JF_UID/Items?$Q") || code=000
@@ -60,8 +61,12 @@ RAW="${WATCHLOG_RAW:-https://raw.githubusercontent.com}/$REPO/main/data"
 curl -sSf -m 30 -o "$TMP/towatch.csv" "$RAW/towatch.csv" || { log "Couldn't download your To Watch list."; exit 1; }
 curl -sSf -m 30 -o "$TMP/suggestions.csv" "$RAW/suggestions.csv" || : > "$TMP/suggestions.csv"
 
-# 4. Match (only your titles that are on the server).
-summary=$(jx match "$TMP/items.json" "$TMP/towatch.csv" "$TMP/suggestions.csv" "$TMP/jellyfin.json" "$(date +%F)") \
+# 4. Match your titles, and list what was added to the server in the last 7 days
+#    (or since the last sync, if that was longer ago because the Mac missed a week).
+since_epoch=$((now - 7 * 86400))
+if [ -f "$STATE" ] && [ "$(cat "$STATE")" -lt "$since_epoch" ]; then since_epoch=$(cat "$STATE"); fi
+since=$(date -u -r "$since_epoch" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -d "@$since_epoch" +%Y-%m-%dT%H:%M:%SZ)
+summary=$(jx match "$TMP/items.json" "$TMP/towatch.csv" "$TMP/suggestions.csv" "$TMP/jellyfin.json" "$(date +%F)" "$since") \
   || { log "Matching failed."; exit 1; }
 
 # 5. Upload data/jellyfin.json.

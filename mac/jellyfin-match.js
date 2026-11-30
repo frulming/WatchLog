@@ -2,8 +2,9 @@
 // Modes:
 //   authbody                      -> login JSON for Jellyfin (reads JF_USER / JF_PW from the environment)
 //   get <file.json> <a.b.c>       -> prints one value from a JSON file ("" if missing)
-//   match <items.json> <towatch.csv> <suggestions.csv> <out.json> <YYYY-MM-DD>
-//                                 -> writes only the titles from YOUR lists that are on the server (never the whole library)
+//   match <items.json> <towatch.csv> <suggestions.csv> <out.json> <YYYY-MM-DD> [since ISO time]
+//                                 -> writes the titles from YOUR lists that are on the server, plus what was
+//                                    added to the server since the last sync (never the whole library)
 //   putbody <b64file> <message> [sha] -> GitHub "update file" JSON
 "use strict";
 var IO = (typeof ObjC !== "undefined") ? (function () {
@@ -41,7 +42,8 @@ function parseCSV(text) {
 // The key the dashboard uses for a title: its IMDb ID, or title + year when there isn't one.
 function keyOf(imdb, title, year) { return /^tt\d+$/.test(imdb || "") ? imdb : "t:" + normTitle(title) + ":" + (year || ""); }
 
-function match(itemsJSON, towatchCSV, suggestCSV, date) {
+var RECENT_MAX = 60;
+function match(itemsJSON, towatchCSV, suggestCSV, date, since) {
   var data = JSON.parse(itemsJSON || "{}"), items = data.Items || [];
   var byImdb = {}, byTmdb = {}, byTitle = {};
   items.forEach(function (it) {
@@ -66,7 +68,18 @@ function match(itemsJSON, towatchCSV, suggestCSV, date) {
   }
   parseCSV(towatchCSV).forEach(look);
   parseCSV(suggestCSV).forEach(look);
-  return { json: JSON.stringify({ checked: date, items: out }, null, 1) + "\n", summary: matched + " of your titles are on Jellyfin (library: " + items.length + ")" };
+  // Added to the server since the last sync (or the last 7 days), newest first.
+  var from = Date.parse(since || "") || (Date.parse(date + "T00:00:00Z") - 7 * 86400000);
+  var recent = items.filter(function (it) { var t = Date.parse(it.DateCreated || ""); return t && t >= from; })
+    .sort(function (a, b) { return Date.parse(b.DateCreated) - Date.parse(a.DateCreated); })
+    .slice(0, RECENT_MAX)
+    .map(function (it) {
+      var p = it.ProviderIds || {};
+      return { id: it.Id, title: it.Name, year: it.ProductionYear || "", type: it.Type === "Series" ? "TV" : "Movie",
+               imdb: String(p.Imdb || p.IMDB || "").toLowerCase(), tmdb: String(p.Tmdb || p.TMDB || ""), added: it.DateCreated };
+    });
+  return { json: JSON.stringify({ checked: date, items: out, recent: recent }, null, 1) + "\n",
+           summary: matched + " of your titles are on Jellyfin, " + recent.length + " newly added (library: " + items.length + ")" };
 }
 
 function getPath(obj, path) {
@@ -81,7 +94,7 @@ function main(argv, io) {
     return v == null ? "" : String(v);
   }
   if (mode === "match") {
-    var r = match(io.read(argv[1]), io.read(argv[2]), io.read(argv[3]), argv[5]);
+    var r = match(io.read(argv[1]), io.read(argv[2]), io.read(argv[3]), argv[5], argv[6]);
     io.write(argv[4], r.json);
     return r.summary;
   }
