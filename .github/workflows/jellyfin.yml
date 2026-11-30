@@ -1,7 +1,8 @@
 name: Jellyfin update
 
 # Runs when your Mac uploads data/jellyfin.json (once a week, from your home Wi-Fi).
-# Emails you when something on your To Watch list is newly on Jellyfin. The dashboard redeploys on its own.
+# Emails you when something on your To Watch list is newly on Jellyfin, and adds what was added to the server
+# this week to "New this week" (with posters and ratings from TMDB).
 on:
   push:
     branches: [main]
@@ -15,7 +16,7 @@ jobs:
   news:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       issues: write
     steps:
       - uses: actions/checkout@v4
@@ -30,10 +31,29 @@ jobs:
         env:
           NOTIFY_FILE: ${{ runner.temp }}/jellyfin-news.md
           PREV_JELLYFIN: ${{ runner.temp }}/jellyfin-before.json
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           WATCHLOG_TZ: America/Chicago
         run: |
           git show HEAD~1:data/jellyfin.json > "$PREV_JELLYFIN" 2>/dev/null || echo '{}' > "$PREV_JELLYFIN"
           python scripts/watchlog.py --jellyfin-news
+
+      - name: Plot, cast and trailers
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+          WATCHLOG_TZ: America/Chicago
+        run: python scripts/watchlog.py --details
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && { echo "No changes."; exit 0; }
+          git commit -m "New this week on Jellyfin"
+          git pull --rebase
+          git push
 
       - name: Email me
         env:
@@ -44,3 +64,11 @@ jobs:
           printf '\n@%s\n' "${{ github.repository_owner }}" >> "$NOTIFY_FILE"
           url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "New on Jellyfin: $(TZ=America/Chicago date '+%b %-d')" --body-file "$NOTIFY_FILE")
           gh issue close "$url" --repo "$GITHUB_REPOSITORY"
+
+  deploy:
+    needs: news
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

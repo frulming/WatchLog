@@ -38,6 +38,13 @@ jobs:
           WATCHLOG_TZ: America/Chicago
         run: python scripts/watchlog.py --suggest
 
+      - name: New this week on your services (weekly)
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          WATCHLOG_TZ: America/Chicago
+        run: python scripts/watchlog.py --new-arrivals
+
       - name: Plot, cast and trailers for new titles
         continue-on-error: true
         env:
