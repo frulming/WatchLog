@@ -70,6 +70,8 @@
   .toggle { background: none; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 6px; padding: 3px 9px; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
   .toggle:hover { color: var(--text-primary); }
   .charts { margin-bottom: 16px; padding: 20px 22px 4px; }
+  .charts-title { font-size: 16px; margin: 0; }
+  .charts-head .tabs { margin-bottom: 0; }
   .charts-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
   .tabs.mini { margin: 0; padding: 3px; }
   .tabs.mini .tab { padding: 5px 13px; font-size: 13.5px; }
@@ -393,10 +395,9 @@
     <button class="tab" role="tab" data-view="all">All</button>
     <button class="tab" role="tab" data-view="movies">Movies</button>
     <button class="tab" role="tab" data-view="tv">TV</button>
+    <button class="tab" role="tab" data-view="towatch">To Watch</button>
     <button class="tab" role="tab" data-view="suggested">Suggested<span class="tab-n" id="sg-count"></span></button>
     <button class="tab" role="tab" data-view="overview">Overview</button>
-    <button class="tab" role="tab" data-view="breakdown">Breakdown</button>
-    <button class="tab" role="tab" data-view="towatch">To Watch</button>
   </div>
 
   <div id="error" class="error" hidden></div>
@@ -409,6 +410,7 @@
 
   <section class="card charts" id="charts">
     <div class="charts-head">
+      <h2 class="charts-title">Breakdown</h2>
       <div class="tabs mini" role="tablist" aria-label="Breakdown of">
         <button class="tab" role="tab" data-scope="all">All</button>
         <button class="tab" role="tab" data-scope="movies">Movies</button>
@@ -736,13 +738,14 @@ const myServices = () => new Set((settings.services || []).map(s => canonService
 const NEW_DAYS = 7;
 const state = { year: new Date().getFullYear(), view: "all", chartScope: "all" };
 const LIST_VIEWS = ["all", "movies", "tv"];
-// The data a tab is about: a list tab's own type, or the Breakdown tab's All/Movies/TV switch.
+// The data a tab is about: a list tab's own type, or the Overview breakdown's All/Movies/TV switch.
 const curScope = () => LIST_VIEWS.includes(state.view) ? state.view : state.chartScope;
 const filters = { all: new Map(), movies: new Map(), tv: new Map() };
 const sortState = { all: {}, movies: {}, tv: {} };
 try {
   const h = new URLSearchParams(location.hash.slice(1));
-  if ([...LIST_VIEWS, "overview", "breakdown", "towatch", "suggested"].includes(h.get("view"))) state.view = h.get("view");
+  if ([...LIST_VIEWS, "overview", "towatch", "suggested"].includes(h.get("view"))) state.view = h.get("view");
+  if (h.get("view") === "breakdown") state.view = "overview";      // old links: Breakdown now lives inside Overview
   if (LIST_VIEWS.includes(h.get("scope"))) state.chartScope = h.get("scope");
   if (+h.get("year")) state.year = +h.get("year");
 } catch {}
@@ -910,12 +913,12 @@ const hideTip = () => { tip.style.opacity = 0; };
 function render() {
   const scope = curScope(), view = VIEWS[scope], all = view.items(), items = all.filter(matches(scope));
   const isList = LIST_VIEWS.includes(state.view);
-  try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}${state.view === "breakdown" ? "&scope=" + scope : ""}`); } catch {}
+  try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}${state.view === "overview" ? "&scope=" + scope : ""}`); } catch {}
   document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === state.view)));
   document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
   $("#summary").hidden = state.view !== "overview";
   $("#review").hidden = state.view !== "overview";
-  $("#charts").hidden = state.view !== "breakdown";
+  $("#charts").hidden = state.view !== "overview";
   $("#listcard").hidden = !isList;
   $("#towatch").hidden = state.view !== "towatch";
   $("#suggested").hidden = state.view !== "suggested";
@@ -926,7 +929,7 @@ function render() {
   renderYears();
 
   if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); }
-  if (state.view === "breakdown") {
+  if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
       panels.innerHTML = `<div class="empty">Nothing ${scope === "tv" ? "finished" : "logged"} for ${state.year} yet.${slug ? " Click the tape at the top right to log something." : ""}</div>`;
@@ -1262,7 +1265,7 @@ function renderList(view, all, items) {
 
   $("#list-title").textContent = `${f.size ? "Matching " + view.title.toLowerCase() : view.title} · ${state.year}`;
   $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${all.length} shown`
-    : `${curScope() === "movies" ? "In the order you logged them" : curScope() === "tv" ? "What you're watching, then newest finished" : "Newest first"} · click a column to sort · use Breakdown to filter`;
+    : `${curScope() === "movies" ? "In the order you logged them" : curScope() === "tv" ? "What you're watching, then newest finished" : "Newest first"} · click a column to sort · click a bar in Overview to filter`;
   $("#search").placeholder = `Search ${view.title.toLowerCase()}…`;
 }
 
