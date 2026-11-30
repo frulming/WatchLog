@@ -15,6 +15,7 @@ missing or OMDb is down, entries are still saved, just without the extra details
 """
 import csv
 import datetime
+import urllib.error
 import json
 import os
 import re
@@ -43,6 +44,10 @@ TOWATCH_CSV = os.path.join(DATA, "towatch.csv")
 TOWATCH_HEADER = ["Title", "Type", "Year", "Notes", "Added", "IMDb ID", "TMDB ID", "Poster",
                   "Streaming", "Watch Link", "Checked", "Runtime", "Priority", "New On", "New Since"]
 SETTINGS_JSON = os.path.join(DATA, "settings.json")
+SUGGEST_CSV = os.path.join(DATA, "suggestions.csv")
+SUGGEST_HEADER = ["Title", "Type", "Year", "IMDb ID", "TMDB ID", "Poster", "Streaming", "Watch Link", "Runtime",
+                  "Because", "Score", "Generated"]
+SUGGEST_COUNT = 12
 NEW_DAYS = 7            # how long a "New on …" badge stays
 TZ = ZoneInfo(os.environ.get("WATCHLOG_TZ", "America/Chicago"))
 
@@ -282,7 +287,8 @@ def kind_of(issue):
     for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
-                         ("delete to watch:", "delete-towatch"), ("update settings:", "settings")):
+                         ("delete to watch:", "delete-towatch"), ("update settings:", "settings"),
+                         ("dismiss suggestion:", "dismiss-suggestion")):
         if title.startswith(prefix):
             return kind
     if "finish-tv" in labels or title.startswith("finish tv:"):
@@ -616,6 +622,9 @@ SERVICE_ALIASES = {
     "max": "HBO Max", "hbo max": "HBO Max", "netflix basic with ads": "Netflix", "netflix standard with ads": "Netflix",
     "amazon prime video with ads": "Amazon Prime Video", "peacock premium": "Peacock", "peacock premium plus": "Peacock",
     "shout! factory": "Shout! Factory TV", "fubotv": "fuboTV", "tubi tv": "Tubi",
+    "prime video": "Amazon Prime Video", "amazon prime": "Amazon Prime Video", "amazon video": "Amazon Prime Video", "prime": "Amazon Prime Video",
+    "hbo": "HBO Max", "disney": "Disney+", "paramount": "Paramount+", "apple tv": "Apple TV+", "peacock tv": "Peacock",
+    "the criterion channel": "Criterion Channel", "roku channel": "The Roku Channel",
 }
 
 
@@ -684,9 +693,17 @@ def update_settings(form):
     settings = load_settings()
     services = [canon_service(x) for x in re.split(r"[;\n]", form.get("Services", "")) if x.strip()]
     settings["services"] = list(dict.fromkeys(services))
-    with open(SETTINGS_JSON, "w", encoding="utf-8") as f:
-        json.dump(settings, f, indent=2)
-        f.write("\n")
+    save_settings(settings)
+    # Suggestions only ever show services you have: trim them to the new list right away.
+    mine = {norm(x) for x in settings["services"]}
+    rows = read_csv(SUGGEST_CSV, SUGGEST_HEADER)
+    if rows and mine:
+        kept = []
+        for r in rows:
+            r[6] = "; ".join(x for x in r[6].split("; ") if x and norm(x) in mine)
+            if r[6]:
+                kept.append(r)
+        write_csv(SUGGEST_CSV, SUGGEST_HEADER, kept)
     n = len(settings["services"])
     return f"✅ Saved your services ({n}): {', '.join(settings['services']) or 'none'}."
 
@@ -726,6 +743,7 @@ def add_towatch(form):
     info = refresh_row(r)
     rows.append(r)
     write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
+    drop_suggestion(tmdb_id=r[6], imdb_id=r[5], title=title)
     return f"✅ Added **{title}** to To Watch." + towatch_note(r, info)
 
 
@@ -835,6 +853,290 @@ def refresh_streaming():
             f.write("\n\nSee the To Watch tab on your dashboard.\n")
 
 
+# ---------- Suggested for you ----------
+# Weekly: take your highest-rated movies and TV seasons, ask TMDB what it recommends for each,
+# drop anything you've logged, listed or dismissed, and keep what's on your services.
+def save_settings(settings):
+    with open(SETTINGS_JSON, "w", encoding="utf-8") as f:
+        json.dump(settings, f, indent=2)
+        f.write("\n")
+
+
+def suggest(force=False):
+    if not TMDB_KEY:
+        sys.exit("TMDB_API_KEY secret is not set.")
+    old = read_csv(SUGGEST_CSV, SUGGEST_HEADER)
+    if old and not force:
+        try:
+            age = (today() - datetime.date.fromisoformat(old[0][11])).days
+        except ValueError:
+            age = 99
+        if age < 7:
+            print(f"Suggestions are {age} days old; refreshing weekly. (Use --suggest --force to redo now.)")
+            return
+    settings = load_settings()
+    mine = {norm(x) for x in settings.get("services", [])}
+    dismissed = {str(x) for x in settings.get("dismissed", [])}
+    movies = read_csv(MOVIES_CSV, MOVIE_HEADER)
+    tv = read_csv(TV_CSV, TV_HEADER)
+    towatch = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    key = lambda t: re.sub(r"[^a-z0-9]", "", re.sub(r"^the\s+", "", (t or "").casefold()))
+    known_imdb = {r[6] for r in movies if r[6].startswith("tt")} | {r[9] for r in tv if r[9].startswith("tt")} \
+        | {r[5] for r in towatch if r[5].startswith("tt")}
+    known_titles = {key(r[0]) for r in movies} | {key(r[0]) for r in tv} | {key(r[0]) for r in towatch}
+    known_tmdb = {r[6] for r in towatch if r[6]} | dismissed
+
+    def rating(v):
+        try:
+            return float(v)
+        except ValueError:
+            return 0.0
+    # Seeds: your favourites, most recent first among equals.
+    mseeds = sorted((r for r in movies if r[6].startswith("tt") and rating(r[3]) >= 8),
+                    key=lambda r: (rating(r[3]), r[8] or "0"), reverse=True)[:12]
+    seen_shows, tseeds = set(), []
+    for r in sorted((r for r in tv if r[9].startswith("tt") and r[4] == "Finished" and rating(r[5]) >= 8),
+                    key=lambda r: (rating(r[5]), r[3]), reverse=True):
+        if r[9] not in seen_shows:
+            seen_shows.add(r[9]); tseeds.append(r)
+    tseeds = tseeds[:5]
+
+    scores, because, meta = {}, {}, {}
+    for kind, seeds, ti, ii, ri in (("movie", mseeds, 0, 6, 3), ("tv", tseeds, 0, 9, 5)):
+        for r in seeds:
+            hit = tmdb(f"/find/{r[ii]}", external_source="imdb_id") or {}
+            res = hit.get("movie_results" if kind == "movie" else "tv_results") or []
+            if not res:
+                continue
+            recs = (tmdb(f"/{kind}/{res[0]['id']}/recommendations") or {}).get("results") or []
+            weight = rating(r[ri]) / 10
+            for pos, c in enumerate(recs[:20]):
+                tid = f"{kind}:{c.get('id')}"
+                title = c.get("title") or c.get("name") or ""
+                date = c.get("release_date") or c.get("first_air_date") or ""
+                if (str(c.get("id")) in known_tmdb or key(title) in known_titles or (c.get("vote_count") or 0) < 100
+                        or not date or date > today().isoformat()):
+                    continue
+                scores[tid] = scores.get(tid, 0) + weight * (20 - pos) / 20
+                because.setdefault(tid, [])
+                if r[ti] not in because[tid]:
+                    because[tid].append(r[ti])
+                meta[tid] = (kind, c.get("id"), title, date[:4])
+            time.sleep(0.05)
+
+    out = []
+    for tid in sorted(scores, key=lambda t: (-scores[t], meta[t][2]))[:60]:
+        kind, cid, title, year = meta[tid]
+        info = tmdb_details(kind, cid)
+        time.sleep(0.05)
+        if not info or (info["imdb"] and info["imdb"] in known_imdb):
+            continue
+        services = [x for x in info["streaming"].split("; ") if x]
+        if mine:
+            services = [x for x in services if norm(x) in mine]
+        if not services:
+            continue
+        out.append([info["title"] or title, "TV" if kind == "tv" else "Movie", info["year"] or year, info["imdb"], str(cid),
+                    info["poster"], "; ".join(services), info["link"], info["runtime"],
+                    "; ".join(because[tid][:3]), f"{scores[tid]:.2f}", today().isoformat()])
+        if len(out) >= SUGGEST_COUNT:
+            break
+    write_csv(SUGGEST_CSV, SUGGEST_HEADER, out)
+    text = (f"### Suggestions: {len(out)} picks on your services, from {len(mseeds)} favourite movies and {len(tseeds)} shows\n"
+            + "\n".join(f"- {r[0]} ({r[2]}) on {r[6].replace('; ', ', ')}, because you liked {r[9].replace('; ', ', ')}" for r in out))
+    print(text)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(text + "\n")
+
+
+def drop_suggestion(tmdb_id="", imdb_id="", title=""):
+    rows = read_csv(SUGGEST_CSV, SUGGEST_HEADER)
+    keep = [r for r in rows if not ((tmdb_id and r[4] == str(tmdb_id)) or (imdb_id and r[3] == imdb_id)
+                                    or (title and norm(r[0]) == norm(title)))]
+    if len(keep) != len(rows):
+        write_csv(SUGGEST_CSV, SUGGEST_HEADER, keep)
+
+
+def dismiss_suggestion(form):
+    tid = (form.get("TMDB ID", "") or "").strip()
+    title = form.get("Title", "")
+    if not tid.isdigit():
+        raise Problem("This suggestion is missing its TMDB ID. Refresh the dashboard and try again.")
+    settings = load_settings()
+    settings["dismissed"] = list(dict.fromkeys([*map(str, settings.get("dismissed", [])), tid]))
+    save_settings(settings)
+    drop_suggestion(tmdb_id=tid)
+    return f"✅ Won't suggest **{title or tid}** again."
+
+
+# ---------- Monthly recap ----------
+def recap():
+    first = today().replace(day=1)
+    end = first - datetime.timedelta(days=1)
+    start = end.replace(day=1)
+    label = f"{start:%B %Y}"
+    inside = lambda d: bool(d) and start.isoformat() <= d <= end.isoformat()
+    movies = [r for r in read_csv(MOVIES_CSV, MOVIE_HEADER) if inside(r[8])]
+    seasons = [r for r in read_csv(TV_CSV, TV_HEADER) if r[4] == "Finished" and inside(r[3])]
+    watching = [r for r in read_csv(TV_CSV, TV_HEADER) if r[4] == "Watching"]
+    towatch = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    mine = {norm(x) for x in load_settings().get("services", [])}
+    rate = lambda v: float(v) if re.fullmatch(r"\d+(\.\d+)?", v or "") else -1
+
+    lines = [f"## Your {label} on WatchLog", ""]
+    if not movies and not seasons:
+        lines += [f"Nothing logged in {label}."]
+    else:
+        mins = sum(int(r[12]) for r in movies if r[12].isdigit())
+        lines += [f"**{len(movies)} movie{'s' if len(movies) != 1 else ''}**"
+                  + (f" ({round(mins / 60)} hours)" if mins else "")
+                  + (f" and **{len(seasons)} TV season{'s' if len(seasons) != 1 else ''}** finished" if seasons else "") + ".", ""]
+        best = sorted(movies + seasons, key=lambda r: rate(r[3] if len(r) == len(MOVIE_HEADER) else r[5]), reverse=True)[:3]
+        if best:
+            lines += ["**Top rated**"]
+            for r in best:
+                if len(r) == len(MOVIE_HEADER):
+                    lines.append(f"- {r[0]} ({r[1]}): {r[3]}")
+                else:
+                    lines.append(f"- {r[0]} season {r[1]}: {r[5]}")
+            lines.append("")
+        rewatches = sum(1 for r in movies if r[5] == "Rewatch")
+        genres = {}
+        for r in movies:
+            for g in [x.strip() for x in r[9].split(";") if x.strip() and x.strip() != "-"]:
+                genres[g] = genres.get(g, 0) + 1
+        extras = []
+        if genres:
+            g = max(genres.items(), key=lambda kv: kv[1])
+            extras.append(f"Most-watched genre: {g[0]} ({g[1]})")
+        if movies:
+            extras.append(f"New to you: {len(movies) - rewatches} of {len(movies)} movies")
+        if extras:
+            lines += ["- " + "\n- ".join(extras), ""]
+    if watching:
+        lines += ["**Still watching:** " + ", ".join(f"{r[0]} S{r[1]}" for r in watching), ""]
+    on_mine = [r for r in towatch if any(norm(x) in mine for x in r[8].split(";") if x.strip())] if mine else []
+    nxt = [r for r in on_mine if r[12] == "Next up"]
+    if on_mine:
+        pick = (nxt + [r for r in on_mine if r not in nxt])[:5]
+        lines += [f"**On your services from your To Watch list ({len(on_mine)}):** "
+                  + ", ".join(f"{r[0]} ({', '.join(x.strip() for x in r[8].split(';') if norm(x) in mine)})" for r in pick)
+                  + (" …" if len(on_mine) > len(pick) else ""), ""]
+    sugg = read_csv(SUGGEST_CSV, SUGGEST_HEADER)[:3]
+    if sugg:
+        lines += ["**Suggested for you:** " + ", ".join(f"{r[0]} ({r[6].split('; ')[0]})" for r in sugg), ""]
+    lines += ["See your dashboard for the full picture."]
+    text = "\n".join(lines)
+    print(text)
+    if os.environ.get("NOTIFY_FILE"):
+        with open(os.environ["NOTIFY_FILE"], "w", encoding="utf-8") as f:
+            f.write(text + "\n")
+    if os.environ.get("NOTIFY_TITLE_FILE"):
+        with open(os.environ["NOTIFY_TITLE_FILE"], "w", encoding="utf-8") as f:
+            f.write(f"Your {label} recap")
+
+
+# ---------- Health check ----------
+# Writes a problem report (and so triggers an email) only when something is wrong.
+def health():
+    problems = []
+
+    def check(ok, msg):
+        if not ok:
+            problems.append(msg)
+
+    if not OMDB_KEY:
+        problems.append("The **OMDB_API_KEY** secret is missing, so new titles won't get posters, IMDb links or details. "
+                        "Add it under Settings → Secrets and variables → Actions.")
+    else:
+        url = "https://www.omdbapi.com/?" + urllib.parse.urlencode({"i": "tt0111161", "apikey": OMDB_KEY})
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                d = json.load(r)
+            err = (d.get("Error") or "").lower()
+            check(d.get("Response") == "True" or "limit" in err,
+                  f"The OMDb key isn't working (OMDb said: {d.get('Error') or 'no data'}). Get a new key at omdbapi.com and update the **OMDB_API_KEY** secret.")
+        except urllib.error.HTTPError as e:
+            check(e.code != 401, "The OMDb key was rejected (401). Get a new key at omdbapi.com and update the **OMDB_API_KEY** secret.")
+            if e.code != 401:
+                problems.append(f"OMDb couldn't be reached (HTTP {e.code}). If this keeps happening, OMDb may be down.")
+        except Exception as e:
+            problems.append(f"OMDb couldn't be reached ({e}). If this keeps happening, OMDb may be down.")
+
+    if not TMDB_KEY:
+        problems.append("The **TMDB_API_KEY** secret is missing, so streaming info and suggestions can't update.")
+    else:
+        d = tmdb("/movie/550")
+        check(bool(d and d.get("id") == 550),
+              "The TMDB key isn't working, so streaming info and suggestions aren't updating. Check the **TMDB_API_KEY** secret "
+              "(themoviedb.org → Settings → API).")
+
+    towatch = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    checked = sorted((r[10] for r in towatch if r[10]), reverse=True)
+    if towatch:
+        try:
+            age = (today() - datetime.date.fromisoformat(checked[0])).days if checked else 999
+        except ValueError:
+            age = 999
+        check(age <= 3, f"Streaming info hasn't updated in {'a while' if age == 999 else f'{age} days'}. "
+                        "Check **Actions → Refresh streaming info** for errors.")
+
+    for path, header, name in ((MOVIES_CSV, MOVIE_HEADER, "movies.csv"), (TV_CSV, TV_HEADER, "tv.csv"),
+                               (TOWATCH_CSV, TOWATCH_HEADER, "towatch.csv")):
+        if not os.path.exists(path):
+            if name != "towatch.csv":
+                problems.append(f"`data/{name}` is missing.")
+            continue
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.reader(f))
+        check(rows and rows[0][:3] == header[:3],
+              f"`data/{name}` doesn't start with the expected column names ({', '.join(header[:3])}…). It may have been saved from a spreadsheet with changed columns.")
+        width = len(rows[0]) if rows else 0
+        bad = [i + 1 for i, r in enumerate(rows[1:], 1) if any(c.strip() for c in r) and len(r) > width]
+        check(not bad, f"`data/{name}` has rows with extra columns (lines {', '.join(map(str, bad[:5]))}), often a stray comma in a title.")
+
+    # Recent failed runs of the automation (last 8 days).
+    token, repo = os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", "")
+    if token and repo:
+        since = (today() - datetime.timedelta(days=8)).isoformat()
+        try:
+            req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/runs?status=failure&per_page=50&created=%3E%3D{since}",
+                                         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                runs = json.load(r).get("workflow_runs", [])
+            names = {}
+            for run in runs:
+                if run.get("name") != "Health check":
+                    names.setdefault(run.get("name"), run.get("html_url"))
+            for n, link in names.items():
+                problems.append(f"**{n}** failed at least once this week: {link}")
+        except Exception as e:
+            print(f"Couldn't read recent runs: {e}", file=sys.stderr)
+        # Is the dashboard itself up?
+        owner, name = repo.split("/", 1)
+        site = f"https://{owner.lower()}.github.io/{name}/"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(site, method="HEAD"), timeout=20) as r:
+                check(r.status == 200, f"The dashboard at {site} returned HTTP {r.status}.")
+        except urllib.error.HTTPError as e:
+            problems.append(f"The dashboard at {site} isn't loading (HTTP {e.code}). Try **Actions → Deploy dashboard → Run workflow**.")
+        except Exception as e:
+            problems.append(f"The dashboard at {site} couldn't be reached ({e}).")
+
+    if problems:
+        text = "WatchLog's weekly check found something that needs attention:\n\n" + "\n".join(f"- {p}" for p in problems)
+        print(text)
+        if os.environ.get("NOTIFY_FILE"):
+            with open(os.environ["NOTIFY_FILE"], "w", encoding="utf-8") as f:
+                f.write(text + "\n")
+    else:
+        print("All good: keys work, streaming info is fresh, data files look right, no failed runs this week.")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(("### Problems\n" + "\n".join(f"- {p}" for p in problems)) if problems else "### All good\n")
+
+
 # ---------- Entry point for issues ----------
 def result(text):
     with open(os.environ.get("RESULT_FILE", "/tmp/result.txt"), "w", encoding="utf-8") as f:
@@ -850,19 +1152,125 @@ def from_issue():
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
                "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch,
-               "settings": update_settings}.get(kind)
+               "settings": update_settings, "dismiss-suggestion": dismiss_suggestion}.get(kind)
     try:
         if not handler:
             raise Problem("This issue isn't a WatchLog form (Add, Finish, Edit or Delete).")
         msg = handler(form)
         if kind in ("add-movie", "add-tv"):
             msg += clear_from_towatch(form)
+            drop_suggestion(title=form.get("Movie Name") or form.get("Show") or "")
     except Problem as e:
         print(e, file=sys.stderr)
         result(f"❌ Couldn't save this: {e}\n\nEdit the issue to fix it and it will be retried.")
         sys.exit(1)
     result(msg)
     print(msg.split("\n")[0])
+
+
+# ---------- Details (plot, cast, trailer) ----------
+DETAILS_JSON = os.path.join(DATA, "details.json")
+DETAILS_PER_RUN = 300           # new lookups per run; the rest are picked up next time
+DETAILS_RETRY_DAYS = 30         # titles TMDB/OMDb didn't know are retried after this
+
+
+def detail_key(imdb_id="", kind="movie", tmdb_id=""):
+    imdb_id = (imdb_id or "").strip()
+    if re.fullmatch(r"tt\d+", imdb_id):
+        return imdb_id
+    return f"tmdb:{kind}:{tmdb_id}" if tmdb_id else ""
+
+
+def fetch_details(kind, imdb_id="", tmdb_id=""):
+    """Plot, tagline, cast, director/creator and a YouTube trailer for one title."""
+    out = {}
+    if TMDB_KEY:
+        if not tmdb_id and imdb_id:
+            hit = tmdb(f"/find/{imdb_id}", external_source="imdb_id") or {}
+            for k, key in (("movie", "movie_results"), ("tv", "tv_results")):
+                if hit.get(key):
+                    kind, tmdb_id = k, str(hit[key][0]["id"])
+                    break
+        if tmdb_id:
+            credits = "aggregate_credits" if kind == "tv" else "credits"
+            d = tmdb(f"/{kind}/{tmdb_id}", append_to_response=f"videos,{credits}") or {}
+            if d:
+                cast = (d.get(credits) or {}).get("cast") or []
+                crew = (d.get("credits") or {}).get("crew") or []
+                vids = [v for v in (d.get("videos") or {}).get("results") or [] if v.get("site") == "YouTube" and v.get("key")]
+                vids.sort(key=lambda v: (v.get("type") != "Trailer", v.get("type") != "Teaser", not v.get("official")))
+                out = {
+                    "tmdb": f"{kind}/{tmdb_id}",
+                    "plot": (d.get("overview") or "").strip(),
+                    "tagline": (d.get("tagline") or "").strip(),
+                    "cast": [c["name"] for c in cast[:8] if c.get("name")],
+                    "crew": ([c["name"] for c in d.get("created_by") or []] if kind == "tv"
+                             else [c["name"] for c in crew if c.get("job") == "Director"])[:3],
+                    "trailer": f"https://www.youtube.com/watch?v={vids[0]['key']}" if vids else "",
+                }
+    if (not out.get("plot") or not out.get("cast")) and re.fullmatch(r"tt\d+", imdb_id or ""):
+        m = omdb({"i": imdb_id, "plot": "short"}) or {}
+        names = lambda v: [x.strip() for x in (v or "").split(",") if x.strip() and v != "N/A"]
+        if m:
+            out.setdefault("plot", "")
+            if not out["plot"] and m.get("Plot") not in (None, "", "N/A"):
+                out["plot"] = m["Plot"]
+            if not out.get("cast"):
+                out["cast"] = names(m.get("Actors"))
+            if not out.get("crew"):
+                out["crew"] = names(m.get("Director") if kind == "movie" else m.get("Writer"))[:3]
+    return {k: v for k, v in out.items() if v}
+
+
+def details(limit=DETAILS_PER_RUN):
+    """Fill data/details.json for every title in the log, To Watch and suggestions that doesn't have it yet."""
+    if not TMDB_KEY and not OMDB_KEY:
+        sys.exit("Set TMDB_API_KEY (or OMDB_API_KEY) to look up plots, cast and trailers.")
+    try:
+        with open(DETAILS_JSON, encoding="utf-8") as f:
+            store = json.load(f)
+    except (FileNotFoundError, ValueError):
+        store = {}
+    wanted = {}                                     # key -> (kind, imdb, tmdb)
+    def want(kind, imdb_id="", tmdb_id=""):
+        k = detail_key(imdb_id, kind, tmdb_id)
+        if k and k not in wanted:
+            wanted[k] = (kind, imdb_id.strip() if imdb_id else "", tmdb_id.strip() if tmdb_id else "")
+    for r in read_csv(MOVIES_CSV, MOVIE_HEADER):
+        want("movie", r[6])
+    for r in read_csv(TV_CSV, TV_HEADER):
+        want("tv", r[9])
+    for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER):
+        want("tv" if r[1] == "TV" else "movie", r[5], r[6])
+    for r in read_csv(SUGGEST_CSV, SUGGEST_HEADER):
+        want("tv" if r[1] == "TV" else "movie", r[3], r[4])
+
+    now = today()
+    def stale(entry):
+        if entry.get("plot") or entry.get("cast"):
+            return False
+        try:
+            return (now - datetime.date.fromisoformat(entry.get("fetched", ""))).days >= DETAILS_RETRY_DAYS
+        except ValueError:
+            return True
+    todo = [k for k in wanted if k not in store or stale(store[k])]
+    added = missed = 0
+    for k in todo[:limit]:
+        kind, imdb_id, tmdb_id = wanted[k]
+        info = fetch_details(kind, imdb_id, tmdb_id)
+        info["fetched"] = now.isoformat()
+        store[k] = info
+        if info.get("plot") or info.get("cast"):
+            added += 1
+        else:
+            missed += 1
+        time.sleep(0.05)
+    store = {k: store[k] for k in sorted(store) if k in wanted}      # drop titles no longer anywhere
+    with open(DETAILS_JSON, "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write("\n")
+    left = max(0, len(todo) - limit)
+    print(f"Details: {added} added, {missed} not found, {left} left for next run, {len(store)} total.")
 
 
 # ---------- Backfill ----------
@@ -940,6 +1348,14 @@ def backfill():
 if __name__ == "__main__":
     if "--backfill" in sys.argv:
         backfill()
+    elif "--suggest" in sys.argv:
+        suggest(force="--force" in sys.argv)
+    elif "--recap" in sys.argv:
+        recap()
+    elif "--health" in sys.argv:
+        health()
+    elif "--details" in sys.argv:
+        details()
     elif "--refresh-streaming" in sys.argv:
         refresh_streaming()
     else:
