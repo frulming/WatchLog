@@ -28,9 +28,11 @@ DATA = os.path.join(os.path.dirname(__file__), "..", "data")
 MOVIES_CSV = os.path.join(DATA, "movies.csv")
 TV_CSV = os.path.join(DATA, "tv.csv")
 MOVIE_HEADER = ["Movie Name", "Year", "Decade", "Rating", "Country of Origin", "Notes",
-                "IMDb ID", "Poster", "Date Watched"]
+                "IMDb ID", "Poster", "Date Watched", "Genre", "Director", "Actors", "Runtime", "IMDb Rating"]
+MOVIE_BASE = 9          # columns you fill in; the rest come from OMDb
 TV_HEADER = ["Show", "Season", "Start Date", "Finish Date", "State", "Rating",
-             "Country of Origin", "Notes", "Years Aired", "IMDb ID", "Poster"]
+             "Country of Origin", "Notes", "Years Aired", "IMDb ID", "Poster", "Genre", "IMDb Rating"]
+TV_BASE = 11
 STATUSES = {"New", "Rewatch", "Unsure"}
 STATES = {"Watching", "Finished", "Dropped"}
 NO_RESPONSE = "_No response_"
@@ -39,7 +41,9 @@ TMDB_KEY = os.environ.get("TMDB_API_KEY", "").strip()
 WATCH_REGION = os.environ.get("WATCH_REGION", "US")
 TOWATCH_CSV = os.path.join(DATA, "towatch.csv")
 TOWATCH_HEADER = ["Title", "Type", "Year", "Notes", "Added", "IMDb ID", "TMDB ID", "Poster",
-                  "Streaming", "Watch Link", "Checked"]
+                  "Streaming", "Watch Link", "Checked", "Runtime", "Priority", "New On", "New Since"]
+SETTINGS_JSON = os.path.join(DATA, "settings.json")
+NEW_DAYS = 7            # how long a "New on …" badge stays
 TZ = ZoneInfo(os.environ.get("WATCHLOG_TZ", "America/Chicago"))
 
 
@@ -222,7 +226,26 @@ def lookup(title="", year=None, imdb_id="", kind="movie"):
         "years": na(data.get("Year", "")).replace("–", "-").strip(),
         "country": na(data.get("Country", "")).split(",")[0].strip(),  # first-listed country
         "poster": na(data.get("Poster", "")),
+        "genre": na(data.get("Genre", "")).replace(", ", "; "),
+        "director": na(data.get("Director", "")).replace(", ", "; "),
+        "actors": na(data.get("Actors", "")).replace(", ", "; "),
+        "runtime": (re.match(r"\d+", na(data.get("Runtime", ""))) or [""])[0],
+        "rating": na(data.get("imdbRating", "")),
     }
+
+
+def movie_extras(match, old=None):
+    """Genre, Director, Actors, Runtime, IMDb Rating for a movie row ("-" = looked up, nothing there)."""
+    if match and match.get("imdb") and "genre" in match:
+        return [match["genre"] or "-", match["director"] or "-", match["actors"] or "-", match["runtime"] or "-", match["rating"] or "-"]
+    return list(old[MOVIE_BASE:MOVIE_BASE + 5]) if old else ["", "", "", "", ""]
+
+
+def tv_extras(match, old=None):
+    """Genre, IMDb Rating for a TV row."""
+    if match and match.get("imdb") and "genre" in match:
+        return [match["genre"] or "-", match["rating"] or "-"]
+    return list(old[TV_BASE:TV_BASE + 2]) if old else ["", ""]
 
 
 def matched_note(match, where):
@@ -259,7 +282,7 @@ def kind_of(issue):
     for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
-                         ("delete to watch:", "delete-towatch")):
+                         ("delete to watch:", "delete-towatch"), ("update settings:", "settings")):
         if title.startswith(prefix):
             return kind
     if "finish-tv" in labels or title.startswith("finish tv:"):
@@ -304,7 +327,7 @@ def add_movie(form):
     rows = read_csv(MOVIES_CSV, MOVIE_HEADER)
     rows.append([name, year, decade_of(year), rating, country, status,
                  match["imdb"] if match else "", (match["poster"] or "-") if match and match["imdb"] else "",
-                 watched.isoformat()])
+                 watched.isoformat()] + movie_extras(match))
     write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
 
     msg = (f"✅ Added **{name}** ({year}), watched {watched:%b %-d, %Y} — rating {rating}, {status}"
@@ -344,7 +367,8 @@ def add_tv(form):
     # Reuse what we already know about this show from earlier seasons.
     known = next((r for r in reversed(rows) if same_show(r[0], show) and r[9]), None)
     if known and not imdb_id:
-        match = {"imdb": known[9], "title": "", "year": None, "years": known[8], "country": known[6], "poster": known[10]}
+        match = {"imdb": known[9], "title": "", "year": None, "years": known[8], "country": known[6], "poster": known[10],
+                 "genre": known[11].strip("-"), "rating": known[12].strip("-")}
         show = known[0]  # keep one spelling per show
     else:
         match = lookup(show, None, imdb_id, "series")
@@ -355,7 +379,7 @@ def add_tv(form):
 
     rows.append([show, season, start.isoformat(), finish.isoformat() if finish else "", state, rating,
                  country, status, match["years"] if match else "", match["imdb"] if match else "",
-                 (match["poster"] or "-") if match and match["imdb"] else ""])
+                 (match["poster"] or "-") if match and match["imdb"] else ""] + tv_extras(match))
     write_csv(TV_CSV, TV_HEADER, rows)
 
     if state == "Watching":
@@ -465,9 +489,10 @@ def edit_movie(form):
     if match and (not country or (researched and norm(country) == norm(old[4]))):
         country = match["country"] or country             # country you left as-is follows the new match
 
-    rows[i] = [name, year, decade_of(year), rating, country, status, imdb, poster, watched.isoformat() if watched else ""]
+    rows[i] = [name, year, decade_of(year), rating, country, status, imdb, poster,
+               watched.isoformat() if watched else ""] + (movie_extras(match) if match else (movie_extras(None, old) if imdb else ["", "", "", "", ""]))
     write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
-    changes = [MOVIE_HEADER[j] for j in range(len(MOVIE_HEADER)) if norm(old[j]) != norm(rows[i][j]) and MOVIE_HEADER[j] != "Decade"]
+    changes = [MOVIE_HEADER[j] for j in range(MOVIE_BASE) if norm(old[j]) != norm(rows[i][j]) and MOVIE_HEADER[j] != "Decade"]
     msg = f"✅ Updated **{name}** ({year})" + (f": changed {', '.join(changes)}." if changes else ". Nothing changed.")
     if researched and not match:
         msg += f"\n\nI searched IMDb again for “{name}” ({year}) but found no match, so the old IMDb link was removed. Paste the right IMDb link to add one."
@@ -519,9 +544,9 @@ def edit_tv(form):
         country = match["country"]
 
     rows[i] = [show, season, start.isoformat(), finish.isoformat() if finish else "", state, rating,
-               country, status, aired, imdb, poster]
+               country, status, aired, imdb, poster] + (tv_extras(match) if match else (tv_extras(None, old) if imdb else ["", ""]))
     write_csv(TV_CSV, TV_HEADER, rows)
-    changes = [TV_HEADER[j] for j in range(len(TV_HEADER)) if norm(old[j]) != norm(rows[i][j])]
+    changes = [TV_HEADER[j] for j in range(TV_BASE) if norm(old[j]) != norm(rows[i][j])]
     msg = f"✅ Updated **{show}** season {season}" + (f": changed {', '.join(changes)}." if changes else ". Nothing changed.")
     return msg + (matched_note(match, "data/tv.csv") if match else "")
 
@@ -581,6 +606,26 @@ def tmdb_find(title, typ, year=None, imdb_id="", tmdb_id=""):
     return kind, None
 
 
+# The same service is often listed several ways ("Shudder", "Shudder Amazon Channel",
+# "Shudder Apple TV channel", ...). Fold those into one name.
+SERVICE_ALIASES = {
+    "amc plus": "AMC+", "amc+": "AMC+", "mgm plus": "MGM+", "mgm+": "MGM+",
+    "paramount plus": "Paramount+", "paramount+": "Paramount+", "paramount plus essential": "Paramount+",
+    "paramount plus premium": "Paramount+", "paramount plus with showtime": "Paramount+", "paramount+ with showtime": "Paramount+",
+    "disney plus": "Disney+", "apple tv plus": "Apple TV+", "apple tv+": "Apple TV+",
+    "max": "HBO Max", "hbo max": "HBO Max", "netflix basic with ads": "Netflix", "netflix standard with ads": "Netflix",
+    "amazon prime video with ads": "Amazon Prime Video", "peacock premium": "Peacock", "peacock premium plus": "Peacock",
+    "shout! factory": "Shout! Factory TV", "fubotv": "fuboTV", "tubi tv": "Tubi",
+}
+
+
+def canon_service(name):
+    n = " ".join(name.split())
+    n = re.sub(r"\s+(amazon channel|apple tv channel|roku premium channel)$", "", n, flags=re.I)
+    n = re.sub(r"\s+(standard |basic )?with ads$", "", n, flags=re.I)
+    return SERVICE_ALIASES.get(n.casefold(), n)
+
+
 def tmdb_details(kind, tid):
     """Title, year, IMDb ID, poster and streaming services for one TMDB title."""
     d = tmdb(f"/{kind}/{tid}", append_to_response="external_ids,watch/providers") or {}
@@ -591,7 +636,7 @@ def tmdb_details(kind, tid):
     services = []
     for group in ("flatrate", "free", "ads"):
         for p in sorted(region.get(group) or [], key=lambda p: p.get("display_priority", 99)):
-            name = p.get("provider_name", "").strip()
+            name = canon_service(p.get("provider_name", ""))
             if name and name not in services:
                 services.append(name)
     return {
@@ -601,6 +646,8 @@ def tmdb_details(kind, tid):
         "poster": f"https://image.tmdb.org/t/p/w342{d['poster_path']}" if d.get("poster_path") else "",
         "streaming": "; ".join(services),
         "link": region.get("link", ""),
+        "runtime": str(d.get("runtime") or (d.get("episode_run_time") or [None])[0]
+                       or (d.get("last_episode_to_air") or {}).get("runtime") or ""),
     }
 
 
@@ -616,7 +663,32 @@ def refresh_row(r):
     r[7] = info["poster"] or r[7]
     r[8], r[9] = info["streaming"], info["link"]
     r[10] = today().isoformat()
+    r[11] = info["runtime"] or r[11]
     return info
+
+
+def parse_priority(raw):
+    return "Next up" if norm(raw) in ("next up", "yes", "true", "1", "★") else ""
+
+
+def load_settings():
+    try:
+        with open(SETTINGS_JSON, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def update_settings(form):
+    settings = load_settings()
+    services = [canon_service(x) for x in re.split(r"[;\n]", form.get("Services", "")) if x.strip()]
+    settings["services"] = list(dict.fromkeys(services))
+    with open(SETTINGS_JSON, "w", encoding="utf-8") as f:
+        json.dump(settings, f, indent=2)
+        f.write("\n")
+    n = len(settings["services"])
+    return f"✅ Saved your services ({n}): {', '.join(settings['services']) or 'none'}."
 
 
 def parse_type(raw):
@@ -649,7 +721,8 @@ def add_towatch(form):
     rows = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
     if any(norm(r[0]) == norm(title) and r[1] == typ and (not year or not r[2] or r[2] == year) for r in rows):
         raise Problem(f"{title} is already on your To Watch list.")
-    r = [title, typ, year, form.get("Notes", ""), today().isoformat(), imdb_id, "", "", "", "", ""]
+    r = [title, typ, year, form.get("Notes", ""), today().isoformat(), imdb_id, "", "", "", "", "",
+         "", parse_priority(form.get("Priority", "")), "", ""]
     info = refresh_row(r)
     rows.append(r)
     write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
@@ -668,10 +741,11 @@ def edit_towatch(form):
     if year and not re.fullmatch(r"\d{4}", year):
         raise Problem(f"Year should be 4 digits (got '{year}').")
     imdb_id = parse_imdb(form.get("IMDb Link", ""))
-    r = [title, typ, year, form.get("Notes", ""), old[4], imdb_id, old[6], old[7], old[8], old[9], old[10]]
+    r = [title, typ, year, form.get("Notes", ""), old[4], imdb_id, old[6], old[7], old[8], old[9], old[10],
+         old[11], parse_priority(form.get("Priority", old[12])), old[13], old[14]]
     # A different title, type, year or IMDb link means a different match: look it up from scratch.
     if (norm(title) != norm(old[0]) or typ != old[1] or year != old[2] or imdb_id != old[5]):
-        r[6] = r[7] = r[8] = r[9] = ""
+        r[6] = r[7] = r[8] = r[9] = r[11] = r[13] = r[14] = ""
         info = refresh_row(r)
         note = towatch_note(r, info)
     else:
@@ -707,22 +781,42 @@ def clear_from_towatch(form):
 def refresh_streaming():
     if not TMDB_KEY:
         sys.exit("TMDB_API_KEY secret is not set.")
+    mine = {norm(x) for x in load_settings().get("services", [])}
+    split = lambda v: [x.strip() for x in v.split(";") if x.strip()]
     rows = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
-    found, missed, changed = 0, [], []
+    found, missed, changed, arrivals = 0, [], [], []
     for r in rows:
-        before = r[8]
+        r[8] = "; ".join(dict.fromkeys(canon_service(x) for x in split(r[8])))
+        before, first_check = set(split(r[8])), not r[10]
         if refresh_row(r):
             found += 1
-            if r[8] != before:
-                changed.append(f"- {r[0]}: {before or 'nothing'} → {r[8] or 'nothing'}")
+            after = split(r[8])
+            if after != list(before) and set(after) != before:
+                changed.append(f"- {r[0]}: {', '.join(sorted(before)) or 'nothing'} → {', '.join(after) or 'nothing'}")
+            added = [x for x in after if x not in before]
+            if added and not first_check:          # newly available (not just looked up for the first time)
+                r[13], r[14] = "; ".join(added), today().isoformat()
+                arrivals.append((r[0], added))
+            # keep only badges for services it's still on
+            r[13] = "; ".join(x for x in split(r[13]) if x in after)
         else:
             missed.append(f"- {r[0]}" + (f" ({r[2]})" if r[2] else ""))
+        if r[14]:
+            try:
+                stale = (today() - datetime.date.fromisoformat(r[14])).days >= NEW_DAYS
+            except ValueError:
+                stale = True
+            if stale or not r[13]:
+                r[13] = r[14] = ""
         time.sleep(0.05)
     write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
+
     streaming = sum(1 for r in rows if r[8])
     report = [f"### To Watch: {found} of {len(rows)} found on TMDB, {streaming} streaming right now ({WATCH_REGION})"]
+    if arrivals:
+        report += ["", "Newly available:"] + [f"- {t}: {', '.join(a)}" for t, a in arrivals]
     if changed:
-        report += ["", "Changes since the last check:"] + changed
+        report += ["", "All changes since the last check:"] + changed
     if missed:
         report += ["", "Not found (add the year or an IMDb link with ✎ on the dashboard):"] + missed
     text = "\n".join(report)
@@ -730,6 +824,15 @@ def refresh_streaming():
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(text + "\n")
+
+    # Email-worthy news: titles that just landed on one of your services (or any service, if none are set).
+    news = [(t, [x for x in a if not mine or norm(x) in mine]) for t, a in arrivals]
+    news = [(t, a) for t, a in news if a]
+    if news and os.environ.get("NOTIFY_FILE"):
+        with open(os.environ["NOTIFY_FILE"], "w", encoding="utf-8") as f:
+            f.write("Now streaming from your To Watch list:\n\n")
+            f.write("\n".join(f"- **{t}** on {', '.join(a)}" for t, a in news))
+            f.write("\n\nSee the To Watch tab on your dashboard.\n")
 
 
 # ---------- Entry point for issues ----------
@@ -746,7 +849,8 @@ def from_issue():
     handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
-               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch}.get(kind)
+               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch,
+               "settings": update_settings}.get(kind)
     try:
         if not handler:
             raise Problem("This issue isn't a WatchLog form (Add, Finish, Edit or Delete).")
@@ -771,9 +875,9 @@ def backfill():
     found, missed, countries = 0, [], 0
     for r in rows:
         has_id = bool(re.fullmatch(r"tt\d+", r[6].strip()))
-        if has_id and r[7] and r[4]:
+        if has_id and r[7] and r[4] and r[MOVIE_BASE]:
             continue
-        if has_id and r[7] == "-":
+        if has_id and r[7] == "-" and r[MOVIE_BASE]:
             continue
         try:
             year = int(r[1])
@@ -786,6 +890,7 @@ def backfill():
                 missed.append(f"{r[0]} ({r[1]})")
             continue
         r[6] = m["imdb"]
+        r[MOVIE_BASE:MOVIE_BASE + 5] = movie_extras(m)
         r[7] = m["poster"] or "-"
         if not r[4] and m["country"]:
             r[4] = m["country"]
@@ -800,7 +905,7 @@ def backfill():
     cache = {}
     for r in tv:
         has_id = bool(re.fullmatch(r"tt\d+", r[9].strip()))
-        if has_id and r[10] and r[6]:
+        if has_id and r[10] and r[6] and r[TV_BASE]:
             continue
         key = r[9].strip() if has_id else r[0].casefold()
         if key not in cache:
@@ -812,6 +917,7 @@ def backfill():
                 tmissed.append(r[0])
             continue
         r[9], r[10] = m["imdb"], m["poster"] or "-"
+        r[TV_BASE:TV_BASE + 2] = tv_extras(m)
         r[8] = r[8] or m["years"]
         r[6] = r[6] or m["country"]
         tfound += 1
