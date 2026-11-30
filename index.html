@@ -977,23 +977,26 @@ function renderReview() {
   const ctry = topOf(all.filter(i => i.country && i.country !== "United States"), i => i.country);
   if (ctry) facts.push(["Top country after the US", `${ctry[0]} · ${plural(ctry[1], "title")}`]);
   const mon = topOf(all.filter(i => i.date), i => i.date.getMonth());                if (mon && mon[1] > 1) facts.push(["Busiest month", `${MONTHS[mon[0]]} · ${plural(mon[1], "title")}`]);
-  const longest = ms.filter(i => i.runtime).sort((p, q) => q.runtime - p.runtime)[0]; if (longest) facts.push(["Longest movie", `${longest.title} · ${Math.floor(longest.runtime / 60)}h ${pad(longest.runtime % 60)}m`]);
+  const longest = ms.filter(i => i.runtime).sort((p, q) => q.runtime - p.runtime)[0]; if (longest) facts.push(["Longest movie", ` · ${Math.floor(longest.runtime / 60)}h ${pad(longest.runtime % 60)}m`, longest]);
   const timed = done.filter(i => i.days).sort((p, q) => p.days - q.days);
-  if (timed.length) facts.push(["Fastest season", `${timed[0].title} S${timed[0].season} · ${plural(timed[0].days, "day")}`]);
-  if (timed.length > 1) { const t = timed[timed.length - 1]; facts.push(["Slowest season", `${t.title} S${t.season} · ${plural(t.days, "day")}`]); }
+  if (timed.length) facts.push(["Fastest season", ` S${timed[0].season} · ${plural(timed[0].days, "day")}`, timed[0]]);
+  if (timed.length > 1) { const t = timed[timed.length - 1]; facts.push(["Slowest season", ` S${t.season} · ${plural(t.days, "day")}`, t]); }
 
-  const rated = all.filter(i => Number.isFinite(i.rating)).sort((p, q) => q.rating - p.rating || (q.date || 0) - (p.date || 0));
-  const top = rated.slice(0, 6);
+  // Top five: highest rating; ties go to what you added most recently (newest watch date, then latest added row).
+  const added = i => (i.date ? i.date.getTime() : 0);
+  const rated = all.filter(i => Number.isFinite(i.rating))
+    .sort((p, q) => q.rating - p.rating || added(q) - added(p) || q.row - p.row);
+  const top = rated.slice(0, 5);
   const versus = all.filter(i => Number.isFinite(i.rating) && Number.isFinite(i.imdbRating))
     .map(i => ({ i, diff: i.rating - i.imdbRating })).sort((p, q) => Math.abs(q.diff) - Math.abs(p.diff)).slice(0, 6);
   const avgDiff = versus.length ? all.filter(i => Number.isFinite(i.rating) && Number.isFinite(i.imdbRating)).reduce((t, i, _, arr) => t + (i.rating - i.imdbRating) / arr.length, 0) : 0;
-  const poster = i => posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`;
-  const label = i => esc(i.title) + (i.kind === "season" ? ` <small>S${i.season}</small>` : "");
+  const poster = i => `<button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>`;
+  const label = i => `<button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>` + (i.kind === "season" ? ` <small>S${i.season}</small>` : "");
 
   el.innerHTML = `<div class="card-head"><div><h2>${y} in review${soFar}</h2><p class="note">Movies you watched in ${y} and TV seasons you finished.</p></div></div>
     <div class="rv-tiles">${tiles.map(([v, l]) => `<div class="rv-tile"><div class="value">${v}</div><div class="label">${esc(l)}</div></div>`).join("")}</div>
     <div class="rv-cols">
-      <div><h3>Highlights</h3>${facts.length ? `<dl class="rv-facts">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`
+      <div><h3>Highlights</h3>${facts.length ? `<dl class="rv-facts">${facts.map(([k, v, i]) => `<dt>${esc(k)}</dt><dd>${i ? `<button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>` : ""}${esc(v)}</dd>`).join("")}</dl>`
         : `<p class="tiny">Genres, directors and runtimes appear once the IMDb details are filled in.</p>`}</div>
       <div><h3>Your top rated</h3><ol class="rv-top">${top.map(i => `<li>${poster(i)}<span>${label(i)}</span><b>${i.rating}</b></li>`).join("")}</ol></div>
     </div>
