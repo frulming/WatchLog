@@ -29,6 +29,7 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Put it on my phone's home screen | Open the dashboard in Safari → Share → **Add to Home Screen** (Chrome on Android: ⋮ → Add to Home screen) |
 | Log something from my To Watch list | **To Watch** tab → **Watched it** (it's then removed from the list) |
 | Decide what to watch tonight | **To Watch → 🎲 Pick for me**. Picks at random from your list (on your services by default; Next up titles come up 3× as often). Filter by type, length or Next up and hit **Pick again** |
+| Get ideas for what to add | **Suggested** tab: picks on your services, based on what you rated 8+. **+ To Watch** adds one; **Not interested** hides it for good |
 | Find anything | The **search box** at the top (or press **/**): searches every year, TV, To Watch and suggestions, by title, director, cast, genre, country, notes or service |
 | See more about a title | Click its **poster or title** anywhere: plot, cast, trailer, your ratings and every time you watched it, plus where it streams |
 | Fix a wrong IMDb match | Edit the `tt…` ID in the CSV, then run **Actions → Backfill IMDb details** |
@@ -48,7 +49,7 @@ The GitHub issue forms (**Issues → New issue**) do the same as the dashboard b
 | **Monthly recap** | 1st of each month (~7 AM) | Emails last month's highlights: what you watched, top rated, still watching, what's on your services, suggestions |
 | **Health check** | Mondays (~8 AM) | Checks the OMDb and TMDB keys, that streaming info is fresh, the data files, failed runs and that the dashboard loads. **Emails only if something is wrong** |
 
-Every job can also be run by hand from the **Actions** tab. Suggestions come from TMDB's recommendations for titles you rated 8 or higher, limited to your services; **Not interested** hides one for good (stored as `dismissed` in `data/settings.json`).
+Every job can also be run by hand from the **Actions** tab. Suggestions come from TMDB's recommendations for movies you rated 8 or higher and shows you finished with an 8+ or are watching now, limited to your services: up to 12 movies and 8 TV shows, shown in separate sections on the **Suggested** tab; **Not interested** hides one for good (stored as `dismissed` in `data/settings.json`).
 
 ## How it works
 - The dashboard creates a GitHub issue; **Save entry from issue** (`.github/workflows/add-movie.yml`) runs `scripts/watchlog.py`, which checks it, looks the title up on OMDb, updates the CSV, comments, closes the issue, and redeploys the dashboard.

@@ -199,7 +199,17 @@
   .suggest-head .link { margin-left: auto; }
   .suggest-row { display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; }
   .sg { display: flex; flex-direction: column; gap: 6px; scroll-snap-align: start; font-size: 13.5px; }
-  .sg img, .sg .thumb { width: 168px; height: 252px; border-radius: 8px; object-fit: cover; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .suggest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 26px 18px; }
+  .sg .pbtn { width: 100%; }
+  .sg img, .sg .thumb { width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: 8px; object-fit: cover; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .sg-t .tlink { font-weight: 600; }
+  .tab-n { margin-left: 6px; font-size: 12px; font-weight: 700; padding: 0 6px; border-radius: 999px; background: var(--grid); color: var(--text-secondary); }
+  .tab[aria-selected="true"] .tab-n { background: rgba(255,255,255,.25); color: var(--accent-ink); }
+  .tab-n:empty { display: none; }
+  .sg-empty { color: var(--text-secondary); padding: 8px 0 16px; font-size: 13.5px; }
+  .sg-sec + .sg-sec { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .sg-sec h3 { font-size: 15px; margin: 0 0 12px; }
+  .sg-sec h3 small { font-weight: 500; color: var(--text-secondary); font-size: 13px; }
   .sg-t a { color: var(--text-primary); text-decoration: none; font-weight: 600; }
   .sg-t a:hover { color: var(--series-1); }
   .sg-t small { display: block; color: var(--text-secondary); }
@@ -272,8 +282,8 @@
     .rv-tiles { grid-template-columns: 1fr 1fr; row-gap: 14px; }
     .rv-tile:nth-child(odd) { border-left: 0; padding-left: 0; }
     .rv-cols { grid-template-columns: 1fr; gap: 20px; }
-    .suggest-row { grid-auto-columns: 136px; }
-    .sg img, .sg .thumb { width: 136px; height: 204px; }
+    .suggest-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 12px; }
+    #suggested .card-head { flex-direction: column; align-items: flex-start; }
   }
 
   /* ---------- Search everything ---------- */
@@ -383,6 +393,7 @@
     <button class="tab" role="tab" data-view="all">All</button>
     <button class="tab" role="tab" data-view="movies">Movies</button>
     <button class="tab" role="tab" data-view="tv">TV</button>
+    <button class="tab" role="tab" data-view="suggested">Suggested<span class="tab-n" id="sg-count"></span></button>
     <button class="tab" role="tab" data-view="overview">Overview</button>
     <button class="tab" role="tab" data-view="breakdown">Breakdown</button>
     <button class="tab" role="tab" data-view="towatch">To Watch</button>
@@ -408,11 +419,22 @@
     <div class="panels" id="panels"></div>
   </section>
 
+  <section class="card" id="suggested" hidden>
+    <div class="card-head"><div><h2 id="sg-title">Suggested for you</h2><p class="note" id="sg-note"></p></div>
+      <div class="tabs mini" role="tablist" aria-label="Show">
+        <button class="tab" role="tab" data-sgtype="all">All</button>
+        <button class="tab" role="tab" data-sgtype="Movie">Movies</button>
+        <button class="tab" role="tab" data-sgtype="TV">TV shows</button>
+      </div></div>
+    <div id="sg-grid"></div>
+    <p class="credit">Suggestions come from TMDB recommendations for titles you rated 8 or higher, and only include titles on your services.
+      Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>.</p>
+  </section>
+
   <section class="card" id="towatch" hidden>
     <div class="card-head"><div><h2 id="tw-title">To Watch</h2><p class="note" id="tw-note"></p></div>
       <div class="tw-acts" style="gap:8px"><button class="btn pick-btn" type="button" id="pick-btn" title="Pick something at random from your list">🎲 Pick for me</button>
       <button class="btn ghost" type="button" id="my-services-btn">My services</button></div></div>
-    <div class="suggest" id="suggest" hidden></div>
     <div class="tw-filters">
       <div class="tabs mini" role="tablist" aria-label="Show">
         <button class="tab" role="tab" data-twtype="all">All</button>
@@ -720,7 +742,7 @@ const filters = { all: new Map(), movies: new Map(), tv: new Map() };
 const sortState = { all: {}, movies: {}, tv: {} };
 try {
   const h = new URLSearchParams(location.hash.slice(1));
-  if ([...LIST_VIEWS, "overview", "breakdown", "towatch"].includes(h.get("view"))) state.view = h.get("view");
+  if ([...LIST_VIEWS, "overview", "breakdown", "towatch", "suggested"].includes(h.get("view"))) state.view = h.get("view");
   if (LIST_VIEWS.includes(h.get("scope"))) state.chartScope = h.get("scope");
   if (+h.get("year")) state.year = +h.get("year");
 } catch {}
@@ -896,8 +918,11 @@ function render() {
   $("#charts").hidden = state.view !== "breakdown";
   $("#listcard").hidden = !isList;
   $("#towatch").hidden = state.view !== "towatch";
-  $("#year").hidden = state.view === "towatch";     // the list isn't tied to a year
+  $("#suggested").hidden = state.view !== "suggested";
+  $("#year").hidden = state.view === "towatch" || state.view === "suggested";     // these lists aren't tied to a year
+  renderSuggestCount();
   if (state.view === "towatch") { renderToWatch(); return; }
+  if (state.view === "suggested") { renderSuggestions(); return; }
   renderYears();
 
   if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); }
@@ -984,33 +1009,49 @@ function twInfo(i, mine) {
   const fresh = i.newSince && (parseISO(todayISO()) - i.newSince) / 86400000 < NEW_DAYS ? i.newOn : [];
   return { onMine, fresh, rank: i.next ? 0 : onMine.length ? 1 : i.streaming.length ? (mine.size ? 3 : 2) : 4 };
 }
-let suggestHidden = false;
-try { suggestHidden = localStorage.getItem("watchlog-hide-suggest") === "1"; } catch {}
-function renderSuggestions() {
-  const box = $("#suggest"), mine = myServices();
-  // Only services you have: show just those badges, and skip anything that's on none of them.
-  const list = suggestions.map(x => ({ ...x, streaming: mine.size ? x.streaming.filter(sv => mine.has(sv.toLowerCase())) : x.streaming }))
+const sgf = { type: "all" };
+// Only services you have: show just those badges, and skip anything that's on none of them or already on your list.
+function visibleSuggestions() {
+  const mine = myServices();
+  return suggestions.map(x => ({ ...x, streaming: mine.size ? x.streaming.filter(sv => mine.has(sv.toLowerCase())) : x.streaming }))
     .filter(x => x.streaming.length && !handledSuggestions.has(x.tmdb)
       && !towatch.some(t => (x.imdb && t.imdb === x.imdb) || t.title.toLowerCase() === x.title.toLowerCase()));
-  box.hidden = !list.length;
-  if (!list.length) return;
-  const when = list[0].generated ? ` · updated ${fmtDate(list[0].generated, true)}` : "";
-  box.innerHTML = `<div class="suggest-head"><h3>Suggested for you</h3>
-      <span class="note">Picks on your services, based on titles you rated highly${when}</span>
-      <button class="link" type="button" id="suggest-toggle">${suggestHidden ? "Show" : "Hide"}</button></div>
-    ${suggestHidden ? "" : `<div class="suggest-row">${list.map(x => `<div class="sg">
+}
+function renderSuggestCount() { const n = visibleSuggestions().length; $("#sg-count").textContent = n ? String(n) : ""; }
+function renderSuggestions() {
+  renderSuggestCount();
+  if (state.view !== "suggested") return;
+  const mine = myServices(), all = visibleSuggestions();
+  const list = all.filter(x => sgf.type === "all" || x.type === sgf.type);
+  document.querySelectorAll(".tab[data-sgtype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.sgtype === sgf.type)));
+  const gen = suggestions.map(x => x.generated).filter(Boolean).sort((a, b) => b - a)[0];
+  $("#sg-title").textContent = `Suggested for you · ${plural(all.length, "title")}`;
+  $("#sg-note").textContent = `Picks on your services, based on titles you rated highly${gen ? ` · updated ${fmtDate(gen, true)}` : ""} · refreshed weekly`;
+  const grid = $("#sg-grid");
+  const card = x => `<div class="sg">
       <button class="pbtn" type="button" ${openAttrs(x)} tabindex="-1" aria-hidden="true">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(x)}>${esc(x.title)}</button>
-        <small>${esc(x.year)}${x.type === "TV" ? " · TV" : ""}${x.runtime && x.type === "Movie" ? ` · ${fmtRuntime(x)}` : ""}</small></div>
-      <div>${x.streaming.map(sv => `<span class="svc${mine.size ? " mine" : ""}">${esc(sv)}</span>`).join("")}</div>
+        <small>${esc(x.year)}${x.runtime && x.type === "Movie" ? ` · ${fmtRuntime(x)}` : ""}</small></div>
+      <div>${x.streaming.map(sv => x.link ? `<a class="svc${mine.size ? " mine" : ""}" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(sv)}</a>` : `<span class="svc${mine.size ? " mine" : ""}">${esc(sv)}</span>`).join("")}</div>
       ${x.because.length ? `<div class="sg-b">Because you liked ${x.because.map(esc).join(", ")}</div>` : ""}
       ${slug ? `<div class="sg-a"><button class="btn ghost" type="button" data-sgadd="${esc(x.tmdb)}">+ To Watch</button>
         <button class="link" type="button" data-sgno="${esc(x.tmdb)}">Not interested</button></div>` : ""}
-    </div>`).join("")}</div>`}`;
-  $("#suggest-toggle").onclick = () => { suggestHidden = !suggestHidden; try { localStorage.setItem("watchlog-hide-suggest", suggestHidden ? "1" : "0"); } catch {} renderSuggestions(); };
-  box.querySelectorAll("[data-sgadd]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgadd, "add", b));
-  box.querySelectorAll("[data-sgno]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgno, "no", b));
+    </div>`;
+  const EMPTY = {
+    Movie: "No movie picks right now. They come from movies you rate 8 or higher, refreshed weekly.",
+    TV: "No TV picks yet. They come from shows you finish and rate 8 or higher, and shows you're watching now. Refreshed weekly.",
+  };
+  const section = (type, name) => {
+    const items = list.filter(x => x.type === type);
+    return `<section class="sg-sec"><h3>${name} <small>· ${items.length}</small></h3>
+      ${items.length ? `<div class="suggest-grid">${items.map(card).join("")}</div>` : `<div class="sg-empty">${EMPTY[type]}</div>`}</section>`;
+  };
+  grid.innerHTML = sgf.type === "all" ? section("Movie", "Movies") + section("TV", "TV shows")
+    : sgf.type === "Movie" ? section("Movie", "Movies") : section("TV", "TV shows");
+  grid.querySelectorAll("[data-sgadd]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgadd, "add", b));
+  grid.querySelectorAll("[data-sgno]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgno, "no", b));
 }
+document.querySelectorAll(".tab[data-sgtype]").forEach(b => b.onclick = () => { sgf.type = b.dataset.sgtype; renderSuggestions(); });
 async function actOnSuggestion(tmdbId, action, btn) {
   const x = suggestions.find(s => s.tmdb === tmdbId); if (!x) return;
   if (!getToken()) { openDlg(addForm); return; }
@@ -1027,7 +1068,6 @@ async function actOnSuggestion(tmdbId, action, btn) {
   } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
 }
 function renderToWatch() {
-  renderSuggestions();
   const q = $("#tw-search").value.trim().toLowerCase(), mine = myServices(), hasMine = mine.size > 0;
   const ofType = towatch.filter(i => tw.type === "all" || i.type === tw.type);
   const info = new Map(ofType.map(i => [i, twInfo(i, mine)]));
@@ -1419,7 +1459,7 @@ $("#add-btn").onclick = () => {
   addForm.reset(); seasonTouched = false; statusTouched = false; setMode(null); $("#m-history").hidden = true;
   const t = todayISO();
   ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
-  addForm.querySelector(`input[name=kind][value=${state.view === "towatch" ? "towatch" : curScope() === "tv" ? "tv" : "movie"}]`).checked = true;
+  addForm.querySelector(`input[name=kind][value=${state.view === "towatch" || state.view === "suggested" ? "towatch" : curScope() === "tv" ? "tv" : "movie"}]`).checked = true;
   syncAdd(); openDlg(addForm);
 };
 function openWatched(item) {
