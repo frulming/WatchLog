@@ -417,7 +417,7 @@
     background: var(--glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 
   /* ---------- "I have to return some video tapes." ---------- */
-  dialog.just-added { width: min(560px, calc(100vw - 24px)); max-width: none; padding: 0; border: 0; background: transparent; box-shadow: none; overflow: visible; cursor: pointer; }
+  dialog.just-added { width: min(480px, calc(100vw - 32px)); max-width: none; padding: 0; border: 0; background: transparent; box-shadow: none; overflow: visible; cursor: pointer; }
   dialog.just-added::backdrop { background: rgba(0,0,0,.6); }
   dialog.just-added img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
   dialog.just-added.show img { animation: tapes-in .35s cubic-bezier(.2,.9,.3,1.2) both, tapes-out .4s ease-in 4.6s both; }
@@ -493,6 +493,7 @@
     .dlg { padding: 18px 16px calc(16px + env(safe-area-inset-bottom)); }
     .dlg-actions { flex-wrap: wrap; }
     .hl-list { max-height: none; }
+    dialog.just-added { width: calc(100vw - 16px); }
 
     /* Smoother scrolling: no frosted-glass blur on phones */
     body.bg-bars-full .card, body.bg-bars-full .kpi, body.bg-bars-full .tabs:not(.mini),
@@ -1722,9 +1723,16 @@ const formBody = fields => fields.map(([k, v]) => `### ${k}\n\n${(v ?? "") === "
 const clean = v => String(v ?? "").replace(/[\r\n#]+/g, " ").replace(/\s+/g, " ").trim();
 
 async function submitIssue(title, label, fields, describe) {
-  const issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title, body: formBody(fields), ...(label ? { labels: [label] } : {}) }) });
+  const celebrate = /^Add (movie|TV|to watch): /.test(title);   // not for finishing a season, edits or deletes
+  if (celebrate) justAdded();                                    // right away, while it saves
+  let issue;
+  try {
+    issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title, body: formBody(fields), ...(label ? { labels: [label] } : {}) }) });
+  } catch (ex) {
+    if (celebrate) hideJustAdded();                               // didn't save: get out of the way of the error
+    throw ex;
+  }
   follow(issue.number, describe);
-  if (/^Add (movie|TV|to watch): /.test(title)) justAdded();    // not for finishing a season, edits or deletes
 }
 
 // "I have to return some videotapes." (GIF) Shown for 5 seconds after adding a movie, TV season or To Watch title.
@@ -1737,7 +1745,8 @@ function justAdded() {
   d.classList.remove("show"); void d.offsetWidth; d.classList.add("show");
   justAdded.t = setTimeout(() => d.close(), 5000);
 }
-$("#just-added").addEventListener("click", () => { clearTimeout(justAdded.t); $("#just-added").close(); });
+function hideJustAdded() { clearTimeout(justAdded.t); if ($("#just-added").open) $("#just-added").close(); }
+$("#just-added").addEventListener("click", hideJustAdded);
 $("#just-added").addEventListener("cancel", () => clearTimeout(justAdded.t));
 // Load the picture ahead of time so it appears instantly.
 (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { tapesImg.src = "return-tapes.gif"; });
