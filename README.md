@@ -29,6 +29,7 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Put it on my phone's home screen | Open the dashboard in Safari → Share → **Add to Home Screen** (Chrome on Android: ⋮ → Add to Home screen) |
 | Log something from my To Watch list | **To Watch** tab → **Watched it** (it's then removed from the list) |
 | Decide what to watch tonight | **To Watch → 🎲 Pick for me**. Picks at random from your list (on your services by default; Next up titles come up 3× as often). Filter by type, length or Next up and hit **Pick again** |
+| See what's new on my services | **Suggested → New this week**: titles that newly showed up on your services (and what was added to Jellyfin), most popular first. Filter by service; **+ To Watch** or **Not interested** |
 | Get ideas for what to add | **Suggested** tab: picks on your services, based on what you rated 8+. **+ To Watch** adds one; **Not interested** hides it for good |
 | Find anything | The **search box** at the top (or press **/**): searches every year, TV, To Watch and suggestions, by title, director, cast, genre, country, notes or service |
 | See more about a title | Click its **poster or title** anywhere: plot, cast, trailer, your ratings and every time you watched it, plus where it streams |
@@ -39,17 +40,19 @@ The GitHub issue forms (**Issues → New issue**) do the same as the dashboard b
 ## Extra details
 - Movies also store **Genre, Director, Actors, Runtime and IMDb Rating** from OMDb (filled in when you add a movie, or by **Actions → Backfill IMDb details** for older ones). TV seasons store Genre and IMDb Rating.
 - [`data/details.json`](data/details.json) holds the **plot, tagline, cast, director/creator and trailer** for each title, from TMDB (OMDb as a fallback). New titles get theirs when you add them; anything missing is filled in by the daily refresh and by **Backfill IMDb details**.
+- [`data/new-arrivals.csv`](data/new-arrivals.csv) is **New this week**. Streaming services don't publish what they add, so once a week the job takes a snapshot of each of your services' catalogue (the 400 most popular movies and 400 shows on each, from TMDB/JustWatch) and lists what wasn't there the week before. `data/arrivals-seen.json` is that snapshot. The very first run only takes the snapshot. Now and then a title that was already there but just became popular enough to make the top 400 shows up too.
 - [`data/settings.json`](data/settings.json) holds the streaming services you use (set from the dashboard's **My services**).
 - **Refresh streaming info** runs daily. When a To Watch title becomes available on one of your services, it gets a **NEW** badge for a week and the workflow opens (and closes) an issue that mentions you, so GitHub emails you.
 
 ## Jellyfin
 The Jellyfin server is only reachable on the home Wi-Fi, so GitHub can't see it. Instead, a small script on the Mac
-checks it **once a week** and uploads `data/jellyfin.json`: just the titles from the **To Watch** list and **Suggested** picks
-that are on the server. Neither the server's address nor its full library goes to GitHub. The dashboard then:
+checks it **once a week** and uploads `data/jellyfin.json`: the titles from the **To Watch** list and **Suggested** picks
+that are on the server, plus what was added to the server that week. Neither the server's address nor its full library goes to GitHub. The dashboard then:
 - shows a **▶ Jellyfin** badge on those titles (To Watch, Suggested, the detail panel and the picker), which opens the title on the server.
   The first click asks for the server address and saves it in that browser only.
 - counts Jellyfin as one of **My services**, for sorting, **On my services** and **🎲 Pick for me**.
 - emails you (**Actions → Jellyfin update**) when something on your To Watch list newly shows up on the server.
+- lists what was added to the server that week under **Suggested → New this week** (this part does publish those titles).
 
 **Setup (once, on the Mac):**
 1. Make a GitHub token for uploading: GitHub → your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
@@ -66,7 +69,7 @@ To remove it: `bash mac/uninstall.sh`.
 ## Automatic jobs
 | Workflow | When | What it does |
 |---|---|---|
-| **Refresh streaming info** | Daily (~4 AM Chicago) | Updates where each To Watch title streams; emails you when one lands on your services; fills in missing plots, cast and trailers. Once a week it also refreshes **Suggested for you** |
+| **Refresh streaming info** | Daily (~4 AM Chicago) | Updates where each To Watch title streams; emails you when one lands on your services; fills in missing plots, cast and trailers. Once a week it also refreshes **Suggested** picks and **New this week** |
 | **Monthly recap** | 1st of each month (~7 AM) | Emails last month's highlights: what you watched, top rated, still watching, what's on your services, suggestions |
 | **Jellyfin update** | When the Mac uploads (weekly) | Emails you when a To Watch title is newly on Jellyfin |
 | **Health check** | Mondays (~8 AM) | Checks the OMDb and TMDB keys, that streaming info is fresh, the data files, failed runs and that the dashboard loads. **Emails only if something is wrong** |

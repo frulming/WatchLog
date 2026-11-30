@@ -209,6 +209,13 @@
   .tab[aria-selected="true"] .tab-n { background: rgba(255,255,255,.25); color: var(--accent-ink); }
   .tab-n:empty { display: none; }
   .sg-empty { color: var(--text-secondary); padding: 8px 0 16px; font-size: 13.5px; }
+  .sg-new { padding-bottom: 6px; }
+  .nw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .sg-b.nw { color: var(--good); font-weight: 600; }
+  .nw-more { margin-top: 14px; }
+  .sg-picks-head { display: flex; align-items: baseline; gap: 10px; margin: 30px 0 4px; padding-top: 18px; border-top: 2px solid var(--border); }
+  .sg-picks-head h3 { font-size: 17px; margin: 0; }
+  .sg-picks-head + .sg-sec { border-top: 0; margin-top: 8px; padding-top: 0; }
   .sg-sec + .sg-sec { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
   .sg-sec h3 { font-size: 15px; margin: 0 0 12px; }
   .sg-sec h3 small { font-weight: 500; color: var(--text-secondary); font-size: 13px; }
@@ -781,7 +788,7 @@ function toSeasons(text) {
 }
 
 // ---------- State ----------
-let movies = [], seasons = [], towatch = [], suggestions = [], settings = { services: [] }, details = {}, jellyfin = {}, lastText = "";
+let movies = [], seasons = [], towatch = [], suggestions = [], settings = { services: [] }, details = {}, jellyfin = {}, arrivals = [], lastText = "";
 const handledSuggestions = new Set();   // added or dismissed on this page, hidden until the data catches up
 // Jellyfin: data/jellyfin.json (uploaded weekly by the Mac) lists which of YOUR titles are on the server.
 // It's treated as one of your services. The server address is kept in this browser only, never in the repo.
@@ -1123,7 +1130,61 @@ function visibleSuggestions() {
     .filter(x => x.streaming.length && !handledSuggestions.has(x.tmdb)
       && !towatch.some(t => (x.imdb && t.imdb === x.imdb) || t.title.toLowerCase() === x.title.toLowerCase()));
 }
-function renderSuggestCount() { const n = visibleSuggestions().length; $("#sg-count").textContent = n ? String(n) : ""; }
+// "New this week": titles that newly showed up on your services (weekly), plus what was added to Jellyfin.
+const NEW_SHOW = 12, NEW_MAX_AGE = 14;           // show 12 at first; hide a week's list once it's 2 weeks old
+const handledArrivals = new Set();
+const arf = { svc: "all", all: false };
+function visibleArrivals() {
+  const today = parseISO(todayISO()), mine = myServices();
+  const known = x => towatch.some(t => (x.imdb && t.imdb === x.imdb) || normTitle(t.title) === normTitle(x.title))
+    || [...movies, ...seasons].some(m => (x.imdb && m.imdb === x.imdb) || (normTitle(m.title) === normTitle(x.title) && (!x.year || !m.year || String(m.year) === String(x.year))));
+  return arrivals
+    .map(x => ({ ...x, streaming: mine.size ? x.streaming.filter(sv => mine.has(sv.toLowerCase())) : x.streaming }))
+    .filter(x => x.week && (today - x.week) / 86400000 <= NEW_MAX_AGE && !handledArrivals.has(x.key) && !known(x))
+    .sort((a, b) => b.popularity - a.popularity);
+}
+function arrivalsSection(typeFilter, mine) {
+  const all = visibleArrivals().filter(x => typeFilter === "all" || x.type === typeFilter);
+  if (!arrivals.length) return "";
+  const counts = new Map();
+  all.forEach(x => x.newOn.forEach(sv => counts.set(sv, (counts.get(sv) || 0) + 1)));
+  if (arf.svc !== "all" && !counts.has(arf.svc)) arf.svc = "all";
+  const list = all.filter(x => arf.svc === "all" || x.newOn.includes(arf.svc));
+  const shown = arf.all ? list : list.slice(0, NEW_SHOW);
+  const weeks = arrivals.filter(x => !x.newOn.includes(JF)).map(x => x.week).filter(Boolean).sort((a, b) => b - a);
+  const chips = [["all", `All · ${all.length}`], ...[...counts].sort((a, b) => b[1] - a[1]).map(([sv, n]) => [sv, `${sv} · ${n}`])];
+  const card = x => `<div class="sg">
+      <button class="pbtn" type="button" ${openAttrs(x)} tabindex="-1" aria-hidden="true">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
+      <div class="sg-t"><button class="tlink" type="button" ${openAttrs(x)}>${esc(x.title)}</button>
+        <small>${[x.year, x.type === "TV" ? "TV" : x.runtime ? fmtRuntime(x) : "", x.votes && Number.isFinite(x.tmdbRating) ? `★ ${x.tmdbRating.toFixed(1)}` : ""].filter(Boolean).map(esc).join(" · ")}</small></div>
+      <div>${x.streaming.map(sv => svcBadge(x, sv, mine.size ? " mine" : "")).join("")}</div>
+      <div class="sg-b nw">New on ${x.newOn.map(esc).join(", ")}${x.newOn.includes(JF) && x.week ? ` · added ${fmtDate(x.week)}` : ""}</div>
+      ${slug ? `<div class="sg-a"><button class="btn ghost" type="button" data-aradd="${esc(x.key)}">+ To Watch</button>
+        ${x.tmdb ? `<button class="link" type="button" data-arno="${esc(x.key)}">Not interested</button>` : ""}</div>` : ""}
+    </div>`;
+  return `<section class="sg-sec sg-new"><h3>New this week <small>· ${all.length}${weeks[0] ? ` · checked ${fmtDate(weeks[0], true)}` : ""}</small></h3>
+    ${all.length ? `<div class="chips nw-chips">${chips.map(([v, label]) => `<button class="chip ${arf.svc === v ? "on" : "off"}" type="button" data-arsvc="${esc(v)}" aria-pressed="${arf.svc === v}">${esc(label)}</button>`).join("")}</div>
+      <div class="suggest-grid">${shown.map(card).join("")}</div>
+      ${list.length > NEW_SHOW ? `<button class="link nw-more" type="button" data-armore>${arf.all ? "Show fewer" : `Show all ${list.length}`}</button>` : ""}`
+    : `<div class="sg-empty">Nothing new on your services yet. This is checked once a week; the first week only takes a snapshot of each service, so new arrivals start showing the week after.</div>`}
+  </section>`;
+}
+async function actOnArrival(key, action, btn) {
+  const x = arrivals.find(a => a.key === key); if (!x) return;
+  if (!getToken()) { openDlg(addForm); return; }
+  btn.disabled = true;
+  try {
+    if (action === "add") {
+      await submitIssue(`Add to watch: ${x.title}`, null,
+        [["Title", x.title], ["Type", x.type], ["Year", x.year], ["Notes", `New on ${x.newOn.join(", ")}`],
+         ["IMDb Link", /^tt\d+$/.test(x.imdb) ? x.imdb : ""], ["TMDB ID", x.tmdb], ["Priority", "none"]], `${x.title} (to your list)`);
+    } else {
+      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb]], `hiding ${x.title}`);
+    }
+    handledArrivals.add(key); renderSuggestions();
+  } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
+}
+function renderSuggestCount() { const n = visibleSuggestions().length + visibleArrivals().length; $("#sg-count").textContent = n ? String(n) : ""; }
 function renderSuggestions() {
   renderSuggestCount();
   if (state.view !== "suggested") return;
@@ -1131,8 +1192,8 @@ function renderSuggestions() {
   const list = all.filter(x => sgf.type === "all" || x.type === sgf.type);
   document.querySelectorAll(".tab[data-sgtype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.sgtype === sgf.type)));
   const gen = suggestions.map(x => x.generated).filter(Boolean).sort((a, b) => b - a)[0];
-  $("#sg-title").textContent = `Suggested for you · ${plural(all.length, "title")}`;
-  $("#sg-note").textContent = `Picks on your services, based on titles you rated highly${gen ? ` · updated ${fmtDate(gen, true)}` : ""} · refreshed weekly`;
+  $("#sg-title").textContent = "Suggested";
+  $("#sg-note").textContent = `New on your services, plus picks based on titles you rated highly${gen ? ` · picks updated ${fmtDate(gen, true)}` : ""} · both refresh weekly`;
   const grid = $("#sg-grid");
   const card = x => `<div class="sg">
       <button class="pbtn" type="button" ${openAttrs(x)} tabindex="-1" aria-hidden="true">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
@@ -1152,8 +1213,13 @@ function renderSuggestions() {
     return `<section class="sg-sec"><h3>${name} <small>· ${items.length}</small></h3>
       ${items.length ? `<div class="suggest-grid">${items.map(card).join("")}</div>` : `<div class="sg-empty">${EMPTY[type]}</div>`}</section>`;
   };
-  grid.innerHTML = sgf.type === "all" ? section("Movie", "Movies") + section("TV", "TV shows")
-    : sgf.type === "Movie" ? section("Movie", "Movies") : section("TV", "TV shows");
+  grid.innerHTML = arrivalsSection(sgf.type, mine) + `<div class="sg-picks-head"><h3>Picked for you</h3><span class="note">Based on titles you rated highly</span></div>`
+    + (sgf.type === "all" ? section("Movie", "Movies") + section("TV", "TV shows")
+      : sgf.type === "Movie" ? section("Movie", "Movies") : section("TV", "TV shows"));
+  grid.querySelectorAll("[data-aradd]").forEach(b => b.onclick = () => actOnArrival(b.dataset.aradd, "add", b));
+  grid.querySelectorAll("[data-arno]").forEach(b => b.onclick = () => actOnArrival(b.dataset.arno, "no", b));
+  grid.querySelectorAll("[data-arsvc]").forEach(b => b.onclick = () => { arf.svc = b.dataset.arsvc; arf.all = false; renderSuggestions(); });
+  grid.querySelectorAll("[data-armore]").forEach(b => b.onclick = () => { arf.all = !arf.all; renderSuggestions(); });
   grid.querySelectorAll("[data-sgadd]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgadd, "add", b));
   grid.querySelectorAll("[data-sgno]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgno, "no", b));
 }
@@ -1387,9 +1453,16 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st, gt, dt, jt] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt, at] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
-    fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => "")]);
+    fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => "")]);
+  arrivals = table(at).map(get => ({
+    kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
+    poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
+    newOn: [...new Set(get("new on").split(";").map(x => canonService(x)).filter(Boolean))], link: get("watch link"),
+    runtime: parseInt(get("runtime"), 10) || null, tmdbRating: parseFloat(get("tmdb rating")), votes: parseInt(get("votes"), 10) || 0,
+    popularity: parseFloat(get("popularity")) || 0, week: parseISO(get("week")), jf: get("jellyfin id"), because: [],
+  })).map(x => ({ ...x, key: x.tmdb ? `${x.type}:${x.tmdb}` : `jf:${x.jf}` }));
   try { jellyfin = JSON.parse(jt || "{}") || {}; } catch { jellyfin = {}; }
   try { details = JSON.parse(dt || "{}") || {}; } catch { details = {}; }
   suggestions = table(gt).map(get => ({
@@ -1399,7 +1472,7 @@ async function loadData() {
     because: get("because").split(";").map(x => x.trim()).filter(Boolean), generated: parseISO(get("generated")),
   }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
-  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt;
+  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at;
   movies = toMovies(mt); seasons = toSeasons(tt); towatch = toToWatch(wt); buildHistory();
   towatch.forEach(addJellyfin); suggestions.forEach(addJellyfin);
   $("#updated").textContent = `${plural(movies.length, "movie")} · ${plural(seasons.length, "TV season")} logged · refreshed ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
@@ -1763,12 +1836,12 @@ function detailKey(i) {
 }
 const detailOf = i => details[detailKey(i)] || {};
 function openAttrs(i) {
-  const ref = i.kind === "suggest" ? i.tmdb : i.row;
+  const ref = i.kind === "suggest" ? i.tmdb : i.kind === "arrival" ? i.key : i.row;
   return `data-dk="${esc(i.kind)}" data-dr="${esc(ref)}" aria-label="Details for ${esc(i.title)}"`;
 }
 function itemFrom(kind, ref) {
   return kind === "movie" ? movies[+ref] : kind === "season" ? seasons[+ref] : kind === "towatch" ? towatch[+ref]
-    : kind === "suggest" ? suggestions.find(s => s.tmdb === ref) : null;
+    : kind === "suggest" ? suggestions.find(s => s.tmdb === ref) : kind === "arrival" ? arrivals.find(a => a.key === ref) : null;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-dk]");
@@ -1784,7 +1857,7 @@ function related(i) {
     : movies.filter(m => sameMovie(m, i)).sort((a, b) => (a.date || new Date(a.countYear, 0, 1)) - (b.date || new Date(b.countYear, 0, 1)));
   const same = x => isTVItem(x) === tv && (tv ? sameShow(x, i) : sameMovie(x, i));
   const listed = i.kind === "towatch" ? i : towatch.find(same);
-  const sugg = i.kind === "suggest" ? i : suggestions.find(same);
+  const sugg = i.kind === "suggest" || i.kind === "arrival" ? i : suggestions.find(same);
   return { tv, logs, listed, sugg };
 }
 const imdbLink = id => `https://www.imdb.com/title/${id}/`;
@@ -1827,7 +1900,9 @@ function openDetail(i) {
   });
   if (listed) history.push(`<li><span>On your To Watch list${listed.added ? ` since ${esc(plainDate(listed.added))}` : ""}${listed.next ? ` · <span class="nextup" style="margin-left:0">★ Next up</span>` : ""}${listed.notes ? ` · ${esc(listed.notes)}` : ""}</span>
     ${editable ? `<button class="edit-btn" type="button" data-dedit="towatch:${listed.row}" aria-label="Edit To Watch entry" title="Edit or delete">✎</button>` : ""}</li>`);
-  if (!logs.length && !listed && sugg) history.push(`<li><span>Suggested for you${sugg.because.length ? ` because you liked ${esc(sugg.because.join(", "))}` : ""}</span></li>`);
+  if (!logs.length && !listed && sugg) history.push(sugg.kind === "arrival"
+    ? `<li><span>New on ${esc(sugg.newOn.join(", "))} ${sugg.newOn.includes(JF) ? "" : "this week"}${Number.isFinite(sugg.tmdbRating) && sugg.votes ? ` · TMDB ★ ${sugg.tmdbRating.toFixed(1)}` : ""}</span></li>`
+    : `<li><span>Suggested for you${sugg.because.length ? ` because you liked ${esc(sugg.because.join(", "))}` : ""}</span></li>`);
 
   const services = !stream ? [] : stream === sugg && mine.size ? stream.streaming.filter(sv => mine.has(sv.toLowerCase())) : stream.streaming;
   const badges = services.length ? [...services].sort((a, b) => mine.has(b.toLowerCase()) - mine.has(a.toLowerCase()))
@@ -1836,7 +1911,9 @@ function openDetail(i) {
 
   const acts = [];
   if (editable && listed) acts.push(`<button class="btn" type="button" data-dwatched="${listed.row}">Watched it</button>`);
-  if (editable && !listed && sugg && !logs.length) acts.push(`<button class="btn" type="button" data-dsugg="${esc(sugg.tmdb)}">+ To Watch</button>`);
+  if (editable && !listed && sugg && !logs.length) acts.push(sugg.kind === "arrival"
+    ? `<button class="btn" type="button" data-darr="${esc(sugg.key)}">+ To Watch</button>`
+    : `<button class="btn" type="button" data-dsugg="${esc(sugg.tmdb)}">+ To Watch</button>`);
   if (editable && !listed && logs.length && !tv) acts.push(`<button class="btn ghost" type="button" data-dagain>+ To Watch (rewatch)</button>`);
 
   $("#detail-body").innerHTML = `<div class="dt">
@@ -1870,6 +1947,7 @@ function openDetail(i) {
   box.querySelectorAll("[data-ddrop]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.ddrop]; close(); closeOverlays(); openFinish(x.title, x.season, "Dropped"); });
   box.querySelectorAll("[data-dwatched]").forEach(b => b.onclick = () => { close(); closeOverlays(); openWatched(towatch[+b.dataset.dwatched]); });
   box.querySelectorAll("[data-dsugg]").forEach(b => b.onclick = async () => { await actOnSuggestion(b.dataset.dsugg, "add", b); b.textContent = "Added ✓"; });
+  box.querySelectorAll("[data-darr]").forEach(b => b.onclick = async () => { await actOnArrival(b.dataset.darr, "add", b); b.textContent = "Added ✓"; });
   box.querySelectorAll("[data-dagain]").forEach(b => b.onclick = async () => {
     if (!getToken()) { close(); openDlg(addForm); return; }
     b.disabled = true;
@@ -1910,6 +1988,10 @@ function searchIndex() {
     if (mine.size && !g.streaming.some(sv => mine.has(sv.toLowerCase()))) continue;
     out.push({ item: g, label: "Suggested" });
   }
+  for (const x of visibleArrivals()) {
+    if (out.some(e => e.item.kind === "suggest" && ((x.imdb && e.item.imdb === x.imdb) || normTitle(e.item.title) === normTitle(x.title)))) continue;
+    out.push({ item: arrivals.find(a => a.key === x.key) || x, label: "New" });
+  }
   for (const e of out) {
     const i = e.item, x = extra(i);
     e.fields = [
@@ -1940,7 +2022,7 @@ function runSearch(q) {
     }
     hits.push({ ...e, score, why });
   }
-  const kindOrder = { Movie: 0, TV: 1, "To Watch": 2, Suggested: 3 };
+  const kindOrder = { Movie: 0, TV: 1, "To Watch": 2, Suggested: 3, New: 4 };
   return hits.sort((a, b) => a.score - b.score || kindOrder[a.label] - kindOrder[b.label] || a.item.title.localeCompare(b.item.title));
 }
 function hitLine(h) {
