@@ -1,6 +1,6 @@
 name: Save entry from issue
 
-# Runs when you submit "Add movie", "Add TV", "Finish TV" or an Edit/Delete (from the dashboard or
+# Runs when you submit "Add movie", "Add TV", "Finish TV", a To Watch change, or an Edit/Delete (from the dashboard or
 # the GitHub issue forms). Saves it to data/*.csv, comments, closes the issue, redeploys.
 on:
   issues:
@@ -26,7 +26,10 @@ jobs:
         startsWith(github.event.issue.title, 'Edit movie:') ||
         startsWith(github.event.issue.title, 'Delete movie:') ||
         startsWith(github.event.issue.title, 'Edit TV:') ||
-        startsWith(github.event.issue.title, 'Delete TV:') )
+        startsWith(github.event.issue.title, 'Delete TV:') ||
+        startsWith(github.event.issue.title, 'Add to watch:') ||
+        startsWith(github.event.issue.title, 'Edit to watch:') ||
+        startsWith(github.event.issue.title, 'Delete to watch:') )
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -44,6 +47,7 @@ jobs:
         env:
           RESULT_FILE: ${{ runner.temp }}/result.txt
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # streaming info for To Watch (JustWatch data via TMDB)
           WATCHLOG_TZ: America/Chicago   # "today" for blank dates
         run: python scripts/watchlog.py
 
