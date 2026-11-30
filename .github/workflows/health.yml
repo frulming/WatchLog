@@ -1,0 +1,41 @@
+name: Health check
+
+# Once a week, checks that WatchLog's moving parts work. It only emails you when
+# something is wrong; if everything is fine, nothing is sent.
+on:
+  schedule:
+    - cron: "23 14 * * 1"     # Mondays, about 8 AM Chicago time
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the checks
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          WATCHLOG_TZ: America/Chicago
+          NOTIFY_FILE: ${{ runner.temp }}/health.md
+        run: python scripts/watchlog.py --health
+
+      - name: Email me only if something's wrong
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTIFY_FILE: ${{ runner.temp }}/health.md
+        run: |
+          [ -f "$NOTIFY_FILE" ] || { echo "All good, no email."; exit 0; }
+          printf '\n@%s\n' "${{ github.repository_owner }}" >> "$NOTIFY_FILE"
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "WatchLog needs attention" --body-file "$NOTIFY_FILE")
+          gh issue close "$url" --repo "$GITHUB_REPOSITORY"

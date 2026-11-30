@@ -1,0 +1,38 @@
+name: Monthly recap
+
+# On the 1st of each month, emails you last month's highlights
+# (by opening and closing an issue that mentions you).
+on:
+  schedule:
+    - cron: "7 13 1 * *"      # 1st of the month, about 7 AM Chicago time
+  workflow_dispatch:
+
+jobs:
+  recap:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Write the recap
+        env:
+          WATCHLOG_TZ: America/Chicago
+          NOTIFY_FILE: ${{ runner.temp }}/recap.md
+          NOTIFY_TITLE_FILE: ${{ runner.temp }}/recap-title.txt
+        run: python scripts/watchlog.py --recap
+
+      - name: Email it to me
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTIFY_FILE: ${{ runner.temp }}/recap.md
+          NOTIFY_TITLE_FILE: ${{ runner.temp }}/recap-title.txt
+        run: |
+          printf '\n@%s\n' "${{ github.repository_owner }}" >> "$NOTIFY_FILE"
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat "$NOTIFY_TITLE_FILE")" --body-file "$NOTIFY_FILE")
+          gh issue close "$url" --repo "$GITHUB_REPOSITORY"
