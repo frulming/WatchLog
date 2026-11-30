@@ -22,10 +22,20 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Log a season I already finished | the **VHS tape** (top right) → TV season → Progress: Finished, with start and finish dates |
 | See another year | Year menu at the top right |
 | Add something to watch later | The tape → **To Watch** |
+| Mark what I can actually watch | **To Watch → My services** (titles on them go to the top; you get an email when one arrives) |
+| Keep something at the top of To Watch | ☆ on its row (★ = Next up) |
+| Find something short | To Watch → **Under 100 min** / **Under 2 hrs** |
+| See the year's highlights | **Overview** → year in review (top rated, favourite genre/director, you vs. IMDb) |
+| Put it on my phone's home screen | Open the dashboard in Safari → Share → **Add to Home Screen** (Chrome on Android: ⋮ → Add to Home screen) |
 | Log something from my To Watch list | **To Watch** tab → **Watched it** (it's then removed from the list) |
 | Fix a wrong IMDb match | Edit the `tt…` ID in the CSV, then run **Actions → Backfill IMDb details** |
 
 The GitHub issue forms (**Issues → New issue**) do the same as the dashboard buttons and work as a backup.
+
+## Extra details
+- Movies also store **Genre, Director, Actors, Runtime and IMDb Rating** from OMDb (filled in when you add a movie, or by **Actions → Backfill IMDb details** for older ones). TV seasons store Genre and IMDb Rating.
+- [`data/settings.json`](data/settings.json) holds the streaming services you use (set from the dashboard's **My services**).
+- **Refresh streaming info** runs daily. When a To Watch title becomes available on one of your services, it gets a **NEW** badge for a week and the workflow opens (and closes) an issue that mentions you, so GitHub emails you.
 
 ## How it works
 - The dashboard creates a GitHub issue; **Save entry from issue** (`.github/workflows/add-movie.yml`) runs `scripts/watchlog.py`, which checks it, looks the title up on OMDb, updates the CSV, comments, closes the issue, and redeploys the dashboard.

@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WatchLog</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WatchLog">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   :root {
     color-scheme: light;
@@ -23,7 +31,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--surface-0); color: var(--text-primary);
          font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 1400px; margin: 0 auto; padding: 28px 20px 64px; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: max(28px, calc(env(safe-area-inset-top) + 12px)) max(20px, env(safe-area-inset-right)) 64px max(20px, env(safe-area-inset-left)); }
   header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
   h1 { font-size: 26px; margin: 0; letter-spacing: -0.01em; }
   .sub { color: var(--text-secondary); margin: 4px 0 0; font-size: 14px; }
@@ -135,6 +143,8 @@
   .mv a { color: var(--text-primary); text-decoration: none; border-bottom: 1px solid var(--border); }
   .mv a:hover { color: var(--series-1); border-color: var(--series-1); }
   .mv small, .dim-year { color: var(--text-secondary); }
+  .seen { color: #e0a030 !important; font-size: 12px; }
+  .seen-hint { color: #e0a030; }
   .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
   .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font: inherit; font-size: 13px;
@@ -160,6 +170,40 @@
   .chip.on span, .chip.on b { color: var(--accent-ink); }
   .credit { font-size: 12px; color: var(--text-secondary); margin: 12px 0 0; }
   .credit a { color: var(--text-secondary); }
+  .review { margin-bottom: 16px; }
+  .review h3 { font-size: 14px; margin: 0 0 10px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .rv-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 20px; }
+  .rv-tile { padding: 2px 18px; border-left: 1px solid var(--border); }
+  .rv-tile:first-child { border-left: 0; padding-left: 0; }
+  .rv-tile .value { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .rv-tile .label { color: var(--text-secondary); font-size: 13px; }
+  .rv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .rv-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; font-size: 14px; }
+  .rv-facts dt { color: var(--text-secondary); }
+  .rv-facts dd { margin: 0; font-weight: 500; }
+  .rv-top { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: rv; }
+  .rv-top li { display: flex; align-items: center; gap: 10px; font-size: 14px; counter-increment: rv; }
+  .rv-top li::before { content: counter(rv); width: 16px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .rv-top li span { flex: 1; }
+  .rv-top .thumb, .rv-v .thumb { width: 34px; height: 51px; }
+  .rv-vs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .rv-v { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .up { color: #3fae5a; } .down { color: #e0645a; }
+  .svc.mine { background: var(--series-1); color: var(--accent-ink); border-color: var(--series-1); }
+  .svc.other { background: transparent; color: var(--text-secondary); border-color: var(--border); font-weight: 500; }
+  .svc .new { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 800; letter-spacing: .04em;
+              background: #e0a030; color: #1a1205; vertical-align: 1px; }
+  tr.dimmed td { opacity: .5; }
+  tr.dimmed td:last-child { opacity: 1; }
+  .star { background: none; border: 0; cursor: pointer; font-size: 17px; line-height: 1; padding: 4px 5px; color: var(--text-secondary); border-radius: 6px; }
+  .star.on { color: #e0a030; }
+  .star:hover { color: #e0a030; }
+  .nextup { display: inline-block; font-size: 11px; font-weight: 700; color: #e0a030; margin-left: 6px; white-space: nowrap; }
+  .rt { color: var(--text-secondary); white-space: nowrap; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin: 2px 0 10px; cursor: pointer; }
+  .check input { width: 16px; height: 16px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 12px; max-height: 300px; overflow: auto; }
+  .svc-grid label { display: flex; align-items: center; gap: 7px; font-size: 13.5px; cursor: pointer; }
   .tw-acts { display: flex; gap: 4px; justify-content: flex-end; align-items: center; white-space: nowrap; }
   .link { background: none; border: 0; padding: 0; color: var(--text-secondary); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
 
@@ -207,6 +251,9 @@
     .kpis { grid-template-columns: 1fr 1fr; }
     .summary .kpis { row-gap: 14px; }
     .summary .kpi:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .rv-tiles { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+    .rv-tile:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .rv-cols { grid-template-columns: 1fr; gap: 20px; }
   }
 </style>
 </head>
@@ -238,6 +285,8 @@
     <div class="kpis" id="kpis"></div>
     <div class="watching" id="watching" hidden></div>
   </section>
+  <section class="card review" id="review" hidden></section>
+
   <section class="card charts" id="charts">
     <div class="charts-head">
       <div class="tabs mini" role="tablist" aria-label="Breakdown of">
@@ -251,14 +300,21 @@
   </section>
 
   <section class="card" id="towatch" hidden>
-    <div class="card-head"><div><h2 id="tw-title">To Watch</h2><p class="note" id="tw-note"></p></div></div>
+    <div class="card-head"><div><h2 id="tw-title">To Watch</h2><p class="note" id="tw-note"></p></div>
+      <button class="btn ghost" type="button" id="my-services-btn">My services</button></div>
     <div class="tw-filters">
       <div class="tabs mini" role="tablist" aria-label="Show">
         <button class="tab" role="tab" data-twtype="all">All</button>
         <button class="tab" role="tab" data-twtype="Movie">Movies</button>
         <button class="tab" role="tab" data-twtype="TV">TV</button>
       </div>
-      <div class="chips" id="tw-services"></div>
+      <div class="tabs mini" role="tablist" aria-label="Length">
+        <button class="tab" role="tab" data-twlen="any">Any length</button>
+        <button class="tab" role="tab" data-twlen="100">Under 100 min</button>
+        <button class="tab" role="tab" data-twlen="120">Under 2 hrs</button>
+      </div>
+      <button class="chip off" type="button" id="tw-mine" aria-pressed="false">On my services</button>
+      <button class="chip off" type="button" id="tw-next" aria-pressed="false">★ Next up</button>
     </div>
     <div class="list-tools"><input id="tw-search" type="search" placeholder="Search your To Watch list…" aria-label="Search To Watch"></div>
     <div class="list-scroll"><table id="tw-table"></table></div>
@@ -305,7 +361,8 @@
     </div>
 
     <div id="movie-fields">
-      <div class="field"><label for="m-name">Movie name</label><input id="m-name" maxlength="200" autocomplete="off" placeholder="e.g. Project Hail Mary"></div>
+      <div class="field"><label for="m-name">Movie name</label><input id="m-name" maxlength="200" autocomplete="off" placeholder="e.g. Project Hail Mary">
+        <span class="tiny seen-hint" id="m-history" hidden></span></div>
       <div class="row2">
         <div class="field"><label for="m-rating">Rating <span class="hint">1–10</span></label><input id="m-rating" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 7.5"></div>
         <div class="field"><label for="m-date">Date watched</label><input id="m-date" type="date"></div>
@@ -331,6 +388,7 @@
         <div class="field"><label for="w-imdb">IMDb link <span class="hint">optional</span></label><input id="w-imdb" maxlength="200" autocomplete="off" placeholder="if the match is wrong"></div>
       </div>
       <div class="field"><label for="w-notes">Notes <span class="hint">optional</span></label><input id="w-notes" maxlength="200" placeholder="e.g. recommended by…"></div>
+      <label class="check"><input type="checkbox" id="w-next"> <span>★ Next up <span class="hint">(keeps it at the top of the list)</span></span></label>
       <p class="tiny">Streaming services are looked up when you save, then re-checked every day.</p>
     </div>
 
@@ -367,6 +425,17 @@
     </div>
     <div class="msg" id="add-msg" hidden></div>
     <datalist id="country-list"></datalist><datalist id="show-list"></datalist>
+  </form>
+
+  <!-- Which services you pay for -->
+  <form class="dlg" id="services-form" hidden novalidate>
+    <div class="dlg-head"><h2>My services</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <p class="tiny" style="margin-bottom:12px">Tick the services you can watch on. Titles on them move to the top of To Watch, and you'll get an email when something on your list arrives on one.
+      Free ones like Tubi, Pluto TV or The Roku Channel count too, if you use them.</p>
+    <div class="svc-grid" id="svc-grid"></div>
+    <div class="field" style="margin-top:12px"><label for="svc-other">Other <span class="hint">optional, separate with commas</span></label><input id="svc-other" maxlength="300" placeholder="e.g. Criterion Channel"></div>
+    <div class="dlg-actions"><span></span><button class="btn" type="submit">Save</button></div>
+    <div class="msg" id="svc-msg" hidden></div>
   </form>
 
   <!-- Finish / drop a season -->
@@ -410,7 +479,10 @@ const fmtDate = (d, withYear) => d ? `${MONTHS[d.getMonth()]} ${d.getDate()}${wi
 const daysBetween = (a, b) => Math.round((b - a) / 86400000) + 1;
 function countBy(items, key) {
   const m = new Map();
-  for (const it of items) { const k = key(it); if (k === null || k === undefined) continue; m.set(k, (m.get(k) || 0) + 1); }
+  for (const it of items) {
+    const k = key(it); if (k === null || k === undefined) continue;
+    for (const v of Array.isArray(k) ? k : [k]) m.set(v, (m.get(v) || 0) + 1);   // e.g. a movie counts once per genre
+  }
   return m;
 }
 
@@ -446,16 +518,36 @@ function toMovies(text) {
       kind: "movie", title: get("movie name"), year, decade: Number.isFinite(year) ? Math.floor(year / 10) * 10 : null,
       rating: parseFloat(get("rating")), country: get("country of origin"), status: normStatus(get("notes")),
       imdb: get("imdb id"), poster: get("poster"), date,
+      genres: get("genre").split(";").map(x => x.trim()).filter(x => x && x !== "-"), directors: get("director").split(";").map(x => x.trim()).filter(x => x && x !== "-"),
+      actors: get("actors").split(";").map(x => x.trim()).filter(x => x && x !== "-"), runtime: parseInt(get("runtime"), 10) || null, imdbRating: parseFloat(get("imdb rating")),
       countYear: date ? date.getFullYear() : LEGACY_YEAR,
       row, orig: { "Movie Name": get("movie name"), "Year": get("year"), "Rating": get("rating"), "Notes": get("notes"), "Date Watched": get("date watched") },
     };
   });
 }
+// Fold "Shudder Amazon Channel", "Shudder Apple TV channel", etc. into "Shudder" (same rules as watchlog.py).
+const SERVICE_ALIASES = {
+  "amc plus": "AMC+", "amc+": "AMC+", "mgm plus": "MGM+", "mgm+": "MGM+",
+  "paramount plus": "Paramount+", "paramount+": "Paramount+", "paramount plus essential": "Paramount+",
+  "paramount plus premium": "Paramount+", "paramount plus with showtime": "Paramount+", "paramount+ with showtime": "Paramount+",
+  "disney plus": "Disney+", "apple tv plus": "Apple TV+", "apple tv+": "Apple TV+",
+  "max": "HBO Max", "hbo max": "HBO Max", "netflix basic with ads": "Netflix", "netflix standard with ads": "Netflix",
+  "amazon prime video with ads": "Amazon Prime Video", "peacock premium": "Peacock", "peacock premium plus": "Peacock",
+  "shout! factory": "Shout! Factory TV", "fubotv": "fuboTV", "tubi tv": "Tubi",
+};
+function canonService(name) {
+  let n = name.replace(/\s+/g, " ").trim()
+    .replace(/\s+(amazon channel|apple tv channel|roku premium channel)$/i, "")
+    .replace(/\s+(standard |basic )?with ads$/i, "");
+  return SERVICE_ALIASES[n.toLowerCase()] || n;
+}
 function toToWatch(text) {
   return table(text).map((get, row) => ({
     kind: "towatch", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), notes: get("notes"),
     added: parseISO(get("added")), imdb: get("imdb id"), poster: get("poster"), link: get("watch link"),
-    streaming: get("streaming").split(";").map(x => x.trim()).filter(Boolean), checked: parseISO(get("checked")),
+    streaming: [...new Set(get("streaming").split(";").map(x => canonService(x)).filter(Boolean))], checked: parseISO(get("checked")),
+    runtime: parseInt(get("runtime"), 10) || null, next: /next up/i.test(get("priority")),
+    newOn: get("new on").split(";").map(x => canonService(x)).filter(Boolean), newSince: parseISO(get("new since")),
     row, orig: { "Title": get("title"), "Type": get("type"), "Year": get("year") },
   }));
 }
@@ -466,6 +558,7 @@ function toSeasons(text) {
       kind: "season", title: get("show"), season: parseInt(get("season"), 10) || 1, start, finish, date: finish, state,
       rating: parseFloat(get("rating")), country: get("country of origin"), status: normStatus(get("notes")),
       aired: get("years aired"), imdb: get("imdb id"), poster: get("poster"),
+      genres: get("genre").split(";").map(x => x.trim()).filter(x => x && x !== "-"), imdbRating: parseFloat(get("imdb rating")),
       days: start && finish ? daysBetween(start, finish) : null,
       countYear: state !== "Watching" && finish ? finish.getFullYear() : null,
       row, orig: { "Show": get("show"), "Season": get("season"), "Start Date": get("start date"), "Finish Date": get("finish date"), "State": get("state") },
@@ -474,7 +567,9 @@ function toSeasons(text) {
 }
 
 // ---------- State ----------
-let movies = [], seasons = [], towatch = [], lastText = "";
+let movies = [], seasons = [], towatch = [], settings = { services: [] }, lastText = "";
+const myServices = () => new Set((settings.services || []).map(s => canonService(s).toLowerCase()));
+const NEW_DAYS = 7;
 const state = { year: new Date().getFullYear(), view: "all", chartScope: "all" };
 const LIST_VIEWS = ["all", "movies", "tv"];
 // The data a tab is about: a list tab's own type, or the Breakdown tab's All/Movies/TV switch.
@@ -497,13 +592,19 @@ const DIMS = {
   rating:  { name: "Rating",  get: i => Number.isFinite(i.rating) ? i.rating : null, sort: (a, b) => b - a },
   country: { name: "Country", get: i => i.country || "Not set yet", byCount: true, last: "Not set yet" },
   month:   { name: "Month",   get: i => i.date ? i.date.getMonth() : null, label: v => MONTHS[v], fill: () => monthsFor(state.year) },
+  genre:    { name: "Genre",    get: i => i.genres && i.genres.length ? i.genres : null, byCount: true },
+  director: { name: "Director", get: i => i.directors && i.directors.length ? i.directors : null, byCount: true, limit: 12, min: 2 },
+  actor:    { name: "Actor",    get: i => i.actors && i.actors.length ? i.actors : null, byCount: true, limit: 12, min: 2 },
+  length:   { name: "Length",   get: i => !i.runtime ? null : i.runtime < 90 ? "Under 90 min" : i.runtime < 120 ? "90–119 min" : i.runtime <= 150 ? "2–2½ hours" : "Over 2½ hours",
+              order: ["Under 90 min", "90–119 min", "2–2½ hours", "Over 2½ hours"] },
   weekday: { name: "Day",     get: i => i.date ? (i.date.getDay() + 6) % 7 : null, label: v => WEEKDAYS[v], fill: () => [0, 1, 2, 3, 4, 5, 6] },
 };
 function monthsFor(year) {
   const now = new Date(), last = year === now.getFullYear() ? now.getMonth() : 11;
   return Array.from({ length: last + 1 }, (_, i) => i);
 }
-const matches = view => i => [...filters[view]].every(([d, f]) => DIMS[d].get(i) === f.value);
+const hasValue = (v, want) => Array.isArray(v) ? v.includes(want) : v === want;
+const matches = view => i => [...filters[view]].every(([d, f]) => hasValue(DIMS[d].get(i), f.value));
 
 function entriesFor(dimKey, items) {
   const d = DIMS[dimKey], counts = countBy(items, d.get);
@@ -513,6 +614,7 @@ function entriesFor(dimKey, items) {
   if (d.order) list.sort((a, b) => (d.order.indexOf(a.value) + 1 || 99) - (d.order.indexOf(b.value) + 1 || 99));
   else if (d.byCount) list.sort((a, b) => (a.value === d.last) - (b.value === d.last) || b.count - a.count || a.label.localeCompare(b.label));
   else list.sort((a, b) => (d.sort || ((x, y) => x - y))(a.value, b.value));
+  if (d.limit) list = list.filter(e => e.count >= (d.min || 1)).slice(0, d.limit);
   return list;
 }
 
@@ -525,6 +627,7 @@ const VIEWS = {
       { dim: "type", title: "Movies vs TV seasons" },
       ...(items.some(i => i.date) ? [{ dim: "month", title: "By month", note: undatedNote(items) }] : []),
       { dim: "rating", title: "Ratings", note: "Highest first" },
+      ...(items.some(i => i.genres && i.genres.length) ? [{ dim: "genre", title: "Genres", note: "A title counts once for each of its genres" }] : []),
       { dim: "country", title: "Country of origin" },
     ],
     cols: [
@@ -550,6 +653,10 @@ const VIEWS = {
         { dim: "rating", title: "Ratings", note: "Highest first" },
         { dim: "country", title: "Country of origin" },
         ...(dated ? [{ dim: "weekday", title: "Day of the week" }] : []),
+        ...(items.some(i => i.genres.length) ? [{ dim: "genre", title: "Genres", note: "A movie counts once for each of its genres" }] : []),
+        ...(items.some(i => i.runtime) ? [{ dim: "length", title: "Length" }] : []),
+        ...(items.some(i => i.directors.length) ? [{ dim: "director", title: "Directors", note: "Watched 2 or more of their movies" }] : []),
+        ...(items.some(i => i.actors.length) ? [{ dim: "actor", title: "Actors", note: "In 2 or more movies you watched (top-billed cast)" }] : []),
       ];
     },
     cols: [
@@ -566,11 +673,12 @@ const VIEWS = {
   tv: {
     title: "TV seasons",
     items: () => seasons.filter(i => i.countYear === state.year),
-    panels: () => [
+    panels: items => [
       { dim: "outcome", title: "Finished vs dropped" },
       { dim: "month", title: "By month finished" },
       { dim: "rating", title: "Season ratings", note: "Highest first" },
       { dim: "status", title: "Watch status", note: "Unsure = not sure if seen before" },
+      ...(items.some(i => i.genres.length) ? [{ dim: "genre", title: "Genres" }] : []),
       { dim: "country", title: "Country of origin" },
     ],
     cols: [
@@ -590,14 +698,30 @@ function undatedNote(items) {
   const n = items.filter(i => i.kind === "movie" && !i.date).length;
   return n ? `${plural(n, "movie")} logged before dates were tracked ${n === 1 ? "isn't" : "aren't"} shown here` : "";
 }
+// Every time you've logged the same movie: same IMDb ID, or the same title (and year, when both have one).
+const normTitle = t => (t || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+function sameMovie(m, q) {
+  const a = /^tt\d+$/.test(m.imdb) ? m.imdb : "", b = /^tt\d+$/.test(q.imdb || "") ? q.imdb : "";
+  if (a && b) return a === b;
+  return normTitle(m.title) === normTitle(q.title) && (!m.year || !q.year || String(m.year) === String(q.year));
+}
+const pastOf = q => movies.filter(m => !(q.kind === "movie" && m.row === q.row) && sameMovie(m, q))
+  .sort((a, b) => (a.date || new Date(a.countYear, 0, 1)) - (b.date || new Date(b.countYear, 0, 1)));
+function buildHistory() {}   // kept for compatibility; lookups are done on demand
+const whenSeen = m => (m.date ? `${MONTHS[m.date.getMonth()]} ${m.date.getFullYear()}` : String(m.countYear)) + (Number.isFinite(m.rating) ? ` (${m.rating})` : "");
+function seenNote(i) {
+  if (i.kind !== "movie") return "";
+  const others = pastOf(i);
+  return others.length ? `<br><small class="seen" title="Other times you logged it">↻ also ${others.map(whenSeen).map(esc).join(", ")}</small>` : "";
+}
 function titleCell(i) {
   const img = posterOk(i.poster)
     ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">`
     : `<span class="thumb"></span>`;
   const name = /^tt\d+$/.test(i.imdb) ? `<a href="https://www.imdb.com/title/${i.imdb}/" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title);
   const extra = i.kind === "season" && curScope() === "all" ? ` <small>· Season ${i.season}</small>`
-    : i.kind === "towatch" && i.year ? ` <small>(${esc(i.year)})</small>` : "";
-  return `<div class="mv">${img}<span>${name}${extra}</span></div>`;
+    : i.kind === "towatch" ? (i.year ? ` <small>(${esc(i.year)})</small>` : "") + (i.next ? `<br><span class="nextup" style="margin-left:0">★ Next up</span>` : "") : "";
+  return `<div class="mv">${img}<span>${name}${extra}${seenNote(i)}</span></div>`;
 }
 
 // ---------- Tooltip ----------
@@ -618,6 +742,7 @@ function render() {
   document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === state.view)));
   document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
   $("#summary").hidden = state.view !== "overview";
+  $("#review").hidden = state.view !== "overview";
   $("#charts").hidden = state.view !== "breakdown";
   $("#listcard").hidden = !isList;
   $("#towatch").hidden = state.view !== "towatch";
@@ -625,7 +750,7 @@ function render() {
   if (state.view === "towatch") { renderToWatch(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); }
   if (state.view === "breakdown") {
     const panels = $("#panels");
     if (!all.length) {
@@ -641,45 +766,149 @@ function render() {
   if (isList) renderList(view, all, items);
 }
 
+// ---------- Year in review ----------
+function topOf(items, get, min = 1) {
+  const c = countBy(items, get);
+  const best = [...c].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])))[0];
+  return best && best[1] >= min ? best : null;
+}
+function renderReview() {
+  const el = $("#review"), y = state.year, now = new Date();
+  const ms = movies.filter(i => i.countYear === y), done = seasons.filter(i => i.countYear === y && i.state === "Finished");
+  const all = [...ms, ...done];
+  if (!all.length) { el.innerHTML = `<div class="empty">Nothing logged for ${y} yet.</div>`; return; }
+  const soFar = y === now.getFullYear() && now.getMonth() < 11 ? " so far" : "";
+  const mins = ms.reduce((t, i) => t + (i.runtime || 0), 0), noRt = ms.filter(i => !i.runtime).length;
+  const rewatches = ms.filter(i => i.status === "Rewatch").length;
+  const countries = new Set(all.map(i => i.country).filter(Boolean)).size;
+  const tiles = [
+    [fmt(ms.length) + (done.length ? ` + ${fmt(done.length)}` : ""), done.length ? "movies + TV seasons" : "movies"],
+    [mins ? fmt(Math.round(mins / 60)) : "–", "hours of movies" + (mins && noRt ? ` (${noRt} without a runtime)` : "")],
+    [ms.length ? `${Math.round(100 * (ms.length - rewatches) / ms.length)}%` : "–", `new to you (${fmt(rewatches)} rewatches)`],
+    [fmt(countries), countries === 1 ? "country" : "countries"],
+  ];
+
+  const facts = [];
+  const g = topOf(all, i => i.genres && i.genres.length ? i.genres : null);           if (g) facts.push(["Favourite genre", `${g[0]} · ${plural(g[1], "title")}`]);
+  const d = topOf(ms, i => i.directors.length ? i.directors : null, 2);               if (d) facts.push(["Most-watched director", `${d[0]} · ${plural(d[1], "movie")}`]);
+  const a = topOf(ms, i => i.actors.length ? i.actors : null, 2);                     if (a) facts.push(["Most-watched actor", `${a[0]} · ${plural(a[1], "movie")}`]);
+  const dec = topOf(ms, i => i.decade);                                               if (dec) facts.push(["Favourite decade", `${dec[0]}s · ${plural(dec[1], "movie")}`]);
+  const ctry = topOf(all.filter(i => i.country && i.country !== "United States"), i => i.country);
+  if (ctry) facts.push(["Top country after the US", `${ctry[0]} · ${plural(ctry[1], "title")}`]);
+  const mon = topOf(all.filter(i => i.date), i => i.date.getMonth());                if (mon && mon[1] > 1) facts.push(["Busiest month", `${MONTHS[mon[0]]} · ${plural(mon[1], "title")}`]);
+  const longest = ms.filter(i => i.runtime).sort((p, q) => q.runtime - p.runtime)[0]; if (longest) facts.push(["Longest movie", `${longest.title} · ${Math.floor(longest.runtime / 60)}h ${pad(longest.runtime % 60)}m`]);
+  const timed = done.filter(i => i.days).sort((p, q) => p.days - q.days);
+  if (timed.length) facts.push(["Fastest season", `${timed[0].title} S${timed[0].season} · ${plural(timed[0].days, "day")}`]);
+  if (timed.length > 1) { const t = timed[timed.length - 1]; facts.push(["Slowest season", `${t.title} S${t.season} · ${plural(t.days, "day")}`]); }
+
+  const rated = all.filter(i => Number.isFinite(i.rating)).sort((p, q) => q.rating - p.rating || (q.date || 0) - (p.date || 0));
+  const top = rated.slice(0, 6);
+  const versus = all.filter(i => Number.isFinite(i.rating) && Number.isFinite(i.imdbRating))
+    .map(i => ({ i, diff: i.rating - i.imdbRating })).sort((p, q) => Math.abs(q.diff) - Math.abs(p.diff)).slice(0, 6);
+  const avgDiff = versus.length ? all.filter(i => Number.isFinite(i.rating) && Number.isFinite(i.imdbRating)).reduce((t, i, _, arr) => t + (i.rating - i.imdbRating) / arr.length, 0) : 0;
+  const poster = i => posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`;
+  const label = i => esc(i.title) + (i.kind === "season" ? ` <small>S${i.season}</small>` : "");
+
+  el.innerHTML = `<div class="card-head"><div><h2>${y} in review${soFar}</h2><p class="note">Movies you watched in ${y} and TV seasons you finished.</p></div></div>
+    <div class="rv-tiles">${tiles.map(([v, l]) => `<div class="rv-tile"><div class="value">${v}</div><div class="label">${esc(l)}</div></div>`).join("")}</div>
+    <div class="rv-cols">
+      <div><h3>Highlights</h3>${facts.length ? `<dl class="rv-facts">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`
+        : `<p class="tiny">Genres, directors and runtimes appear once the IMDb details are filled in.</p>`}</div>
+      <div><h3>Your top rated</h3><ol class="rv-top">${top.map(i => `<li>${poster(i)}<span>${label(i)}</span><b>${i.rating}</b></li>`).join("")}</ol></div>
+    </div>
+    ${versus.length ? `<h3 style="margin-top:18px">You vs. IMDb</h3>
+      <p class="tiny" style="margin-bottom:8px">On average you rate ${Math.abs(avgDiff) < 0.15 ? "about the same as" : `${Math.abs(avgDiff).toFixed(1)} ${avgDiff > 0 ? "higher" : "lower"} than`} IMDb. Biggest disagreements:</p>
+      <div class="rv-vs">${versus.map(({ i, diff }) => `<div class="rv-v">${poster(i)}<div><div>${label(i)}</div>
+        <div class="tiny">You ${i.rating} · IMDb ${i.imdbRating.toFixed(1)} · <b class="${diff > 0 ? "up" : "down"}">${diff > 0 ? "+" : ""}${diff.toFixed(1)}</b></div></div></div>`).join("")}</div>` : ""}`;
+}
+
 // ---------- To Watch ----------
-const tw = { type: "all", service: null };
+const tw = { type: "all", len: "any", mine: false, next: false };
+const fmtRuntime = (i) => !i.runtime ? "" : i.type === "TV" ? `${i.runtime}m episodes`
+  : i.runtime >= 60 ? `${Math.floor(i.runtime / 60)}h ${pad(i.runtime % 60)}m` : `${i.runtime}m`;
+function twInfo(i, mine) {
+  const onMine = i.streaming.filter(s => mine.has(s.toLowerCase()));
+  const fresh = i.newSince && (parseISO(todayISO()) - i.newSince) / 86400000 < NEW_DAYS ? i.newOn : [];
+  return { onMine, fresh, rank: i.next ? 0 : onMine.length ? 1 : i.streaming.length ? (mine.size ? 3 : 2) : 4 };
+}
 function renderToWatch() {
-  const q = $("#tw-search").value.trim().toLowerCase();
+  const q = $("#tw-search").value.trim().toLowerCase(), mine = myServices(), hasMine = mine.size > 0;
   const ofType = towatch.filter(i => tw.type === "all" || i.type === tw.type);
-  const counts = new Map();
-  ofType.forEach(i => i.streaming.forEach(s => counts.set(s, (counts.get(s) || 0) + 1)));
-  if (tw.service && !counts.has(tw.service)) tw.service = null;
-  const streamingCount = ofType.filter(i => i.streaming.length).length;
-  const rows = ofType.filter(i => !tw.service || (tw.service === "*" ? i.streaming.length : i.streaming.includes(tw.service)))
+  const info = new Map(ofType.map(i => [i, twInfo(i, mine)]));
+  const rows = ofType
+    .filter(i => tw.len === "any" || (i.type === "Movie" && i.runtime && i.runtime < +tw.len))
+    .filter(i => !tw.mine || info.get(i).onMine.length)
+    .filter(i => !tw.next || i.next)
     .filter(i => !q || [i.title, i.notes, i.year, i.streaming.join(" ")].join(" ").toLowerCase().includes(q))
-    .sort((a, b) => (b.streaming.length > 0) - (a.streaming.length > 0) || a.title.localeCompare(b.title));
+    .sort((a, b) => info.get(a).rank - info.get(b).rank || a.title.localeCompare(b.title));
 
   document.querySelectorAll(".tab[data-twtype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.twtype === tw.type)));
+  document.querySelectorAll(".tab[data-twlen]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.twlen === tw.len)));
+  [["#tw-mine", tw.mine], ["#tw-next", tw.next]].forEach(([id, on]) => { $(id).className = `chip ${on ? "on" : "off"}`; $(id).setAttribute("aria-pressed", String(on)); });
+  $("#tw-mine").hidden = !hasMine;
+  $("#my-services-btn").hidden = !slug;
   $("#tw-title").textContent = `To Watch · ${plural(towatch.length, "title")}`;
+  const onMineN = ofType.filter(i => info.get(i).onMine.length).length, streamingN = ofType.filter(i => i.streaming.length).length;
+  const freshN = ofType.filter(i => info.get(i).fresh.length).length;
   const last = towatch.map(i => i.checked).filter(Boolean).sort((a, b) => b - a)[0];
-  $("#tw-note").textContent = `${fmt(streamingCount)} of ${fmt(ofType.length)} streaming now` + (last ? ` · checked ${fmtDate(last, true)}` : " · streaming info not checked yet")
-    + (tw.service || q ? ` · ${rows.length} shown` : "");
-  const svc = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  $("#tw-services").innerHTML = (streamingCount ? [["*", streamingCount, "Streaming now"], ...svc.map(([n, c]) => [n, c, n])] : [])
-    .map(([v, c, l]) => `<button class="chip ${tw.service === v ? "on" : "off"}" type="button" data-svc="${esc(v)}" aria-pressed="${tw.service === v}">${esc(l)} <b>${c}</b></button>`).join("");
-  $("#tw-services").querySelectorAll("[data-svc]").forEach(b => b.onclick = () => { tw.service = tw.service === b.dataset.svc ? null : b.dataset.svc; renderToWatch(); });
+  $("#tw-note").textContent = (hasMine ? `${fmt(onMineN)} on your services · ${fmt(streamingN - onMineN)} streaming elsewhere`
+      : `${fmt(streamingN)} of ${fmt(ofType.length)} streaming now`)
+    + (freshN ? ` · ${fmt(freshN)} newly available` : "")
+    + (last ? ` · checked ${fmtDate(last, true)}` : " · streaming info not checked yet")
+    + (rows.length !== ofType.length ? ` · ${rows.length} shown` : "");
 
   const t = $("#tw-table"), editable = !!slug;
-  t.innerHTML = `<thead><tr><th class="noclick">Title</th><th class="noclick col-type">Type</th><th class="noclick">Streaming on</th><th class="noclick col-notes">Notes</th>${editable ? `<th class="noclick"><span class="sr">Actions</span></th>` : ""}</tr></thead>
-    <tbody>${rows.map(i => `<tr>
+  t.innerHTML = `<thead><tr><th class="noclick">Title</th><th class="noclick col-type">Type</th><th class="noclick">Streaming on</th><th class="noclick col-notes">Length</th><th class="noclick col-notes">Notes</th>${editable ? `<th class="noclick"><span class="sr">Actions</span></th>` : ""}</tr></thead>
+    <tbody>${rows.map(i => {
+      const { onMine, fresh } = info.get(i);
+      const dim = hasMine && i.streaming.length && !onMine.length && !i.next;
+      const badge = s => {
+        const cls = !hasMine ? "" : onMine.includes(s) ? " mine" : " other";
+        const isNew = fresh.includes(s) ? `<span class="new" title="Newly available">NEW</span>` : "";
+        return i.link ? `<a class="svc${cls}" href="${esc(i.link)}" target="_blank" rel="noopener" title="Where to watch (JustWatch)">${esc(s)}${isNew}</a>` : `<span class="svc${cls}">${esc(s)}${isNew}</span>`;
+      };
+      const ordered = [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a));
+      return `<tr class="${dim ? "dimmed" : ""}">
       <td>${titleCell(i)}</td>
       <td class="col-type"><span class="pill">${i.type === "TV" ? "TV" : "Movie"}</span></td>
-      <td>${i.streaming.map(s => i.link ? `<a class="svc" href="${esc(i.link)}" target="_blank" rel="noopener" title="Where to watch (JustWatch)">${esc(s)}</a>` : `<span class="svc">${esc(s)}</span>`).join("")}</td>
+      <td>${ordered.map(badge).join("")}</td>
+      <td class="col-notes rt">${fmtRuntime(i)}</td>
       <td class="col-notes" style="color:var(--text-secondary)">${esc(i.notes)}</td>
       ${editable ? `<td class="act-cell"><div class="tw-acts">
+        <button class="star${i.next ? " on" : ""}" type="button" data-star="${i.row}" aria-pressed="${i.next}" title="${i.next ? "Remove from Next up" : "Mark as Next up"}" aria-label="${i.next ? "Remove" : "Mark"} ${esc(i.title)} ${i.next ? "from" : "as"} Next up">${i.next ? "★" : "☆"}</button>
         <button class="btn ghost" type="button" data-watched="${i.row}" title="Log it in your watch log and take it off this list">Watched<span class="hide-sm"> it</span></button>
         <button class="edit-btn" type="button" data-twedit="${i.row}" aria-label="Edit ${esc(i.title)}" title="Edit or delete">✎</button></div></td>` : ""}
-    </tr>`).join("") || `<tr><td colspan="5" style="color:var(--text-secondary);padding:16px 8px">${towatch.length ? "Nothing matches." : "Your To Watch list is empty. Click the tape to add something."}</td></tr>`}</tbody>`;
+    </tr>`; }).join("") || `<tr><td colspan="6" style="color:var(--text-secondary);padding:16px 8px">${towatch.length ? "Nothing matches." : "Your To Watch list is empty. Click the tape to add something."}</td></tr>`}</tbody>`;
   t.querySelectorAll("[data-twedit]").forEach(b => b.onclick = () => openEdit(towatch[+b.dataset.twedit]));
   t.querySelectorAll("[data-watched]").forEach(b => b.onclick = () => openWatched(towatch[+b.dataset.watched]));
+  t.querySelectorAll("[data-star]").forEach(b => b.onclick = () => toggleNext(towatch[+b.dataset.star], b));
 }
 document.querySelectorAll(".tab[data-twtype]").forEach(b => b.onclick = () => { tw.type = b.dataset.twtype; renderToWatch(); });
+document.querySelectorAll(".tab[data-twlen]").forEach(b => b.onclick = () => { tw.len = b.dataset.twlen; renderToWatch(); });
+$("#tw-mine").onclick = () => { tw.mine = !tw.mine; renderToWatch(); };
+$("#tw-next").onclick = () => { tw.next = !tw.next; renderToWatch(); };
 $("#tw-search").oninput = () => renderToWatch();
+
+// Star = Next up. Saved like any edit; the star flips right away so it feels instant.
+async function toggleNext(i, btn) {
+  if (!getToken()) { openDlg(addForm); return; }
+  const want = !i.next;
+  btn.disabled = true; btn.textContent = want ? "★" : "☆"; btn.classList.toggle("on", want);
+  try {
+    await submitIssue(`Edit to watch: ${i.title}`, null,
+      [["Title", i.title], ["Type", i.type], ["Year", i.year], ["Notes", i.notes], ["IMDb Link", /^tt\d+$/.test(i.imdb) ? i.imdb : ""],
+       ["Priority", want ? "Next up" : "none"], ["Row", String(i.row)], ["Original", JSON.stringify(i.orig)]],
+      `${i.title} ${want ? "as Next up" : "(no longer Next up)"}`);
+  } catch (ex) {
+    btn.textContent = i.next ? "★" : "☆"; btn.classList.toggle("on", i.next);
+    alertBox(`Couldn't update ${esc(i.title)}: ${esc(ex.message)}`);
+  } finally { btn.disabled = false; }
+}
+function alertBox(html) {
+  const box = document.createElement("div"); box.className = "act err";
+  box.innerHTML = `<div class="txt">${html}</div><button class="x" type="button" aria-label="Dismiss">×</button>`;
+  box.querySelector(".x").onclick = () => box.remove(); $("#activity").prepend(box);
+}
 
 function renderYears() {
   const years = new Set([new Date().getFullYear(), state.year]);
@@ -736,7 +965,7 @@ function renderPanel(el, { dim, title, note }, items) {
   const word = curScope() === "movies" ? "movie" : curScope() === "tv" ? "season" : "title";
   const breakdown = e => {
     if (curScope() !== "all") return "";
-    const m = items.filter(i => i.kind === "movie" && DIMS[dim].get(i) === e.value).length;
+    const m = items.filter(i => i.kind === "movie" && hasValue(DIMS[dim].get(i), e.value)).length;
     return e.count && dim !== "type" ? `<br>${plural(m, "movie")}, ${plural(e.count - m, "season")}` : "";
   };
   const bars = entries.map((e, i) => {
@@ -810,9 +1039,11 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"), fetchText("data/towatch.csv").catch(() => "")]);
-  lastText = mt + "\u0000" + tt + "\u0000" + wt;
-  movies = toMovies(mt); seasons = toSeasons(tt); towatch = toToWatch(wt);
+  const [mt, tt, wt, st] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+    fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => "")]);
+  try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
+  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st;
+  movies = toMovies(mt); seasons = toSeasons(tt); towatch = toToWatch(wt); buildHistory();
   $("#updated").textContent = `${plural(movies.length, "movie")} · ${plural(seasons.length, "TV season")} logged · refreshed ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
   const uniq = a => [...new Set(a.filter(Boolean))].sort();
   $("#country-list").innerHTML = uniq([...movies, ...seasons].map(i => i.country)).map(c => `<option value="${esc(c)}">`).join("");
@@ -901,11 +1132,11 @@ function follow(num, what) {
 }
 
 // ---------- Dialogs ----------
-const dlg = $("#dlg"), tokenForm = $("#token-form"), addForm = $("#add-form"), finishForm = $("#finish-form");
+const dlg = $("#dlg"), tokenForm = $("#token-form"), addForm = $("#add-form"), finishForm = $("#finish-form"), servicesForm = $("#services-form");
 let pending = null;  // which form to show once a token exists
 function openDlg(which) {
   pending = which;
-  [tokenForm, addForm, finishForm].forEach(f => f.hidden = true);
+  [tokenForm, addForm, finishForm, servicesForm].forEach(f => f.hidden = true);
   document.querySelectorAll(".msg").forEach(m => m.hidden = true);
   const form = getToken() ? which : tokenForm;
   form.hidden = false;
@@ -962,8 +1193,21 @@ function setMode(item, from) {
   $("#add-submit").textContent = item ? "Save changes" : "Save";
   $("#m-imdb-hint").textContent = item ? "fix the release year or clear this to search again" : "optional";
 }
+// Seen it before? Say when, and mark it as a rewatch (unless you've picked a status yourself).
+let statusTouched = false;
+$("#m-status").addEventListener("change", () => { statusTouched = true; });
+function showHistory() {
+  const box = $("#m-history"), name = clean($("#m-name").value), year = clean($("#m-year").value), imdb = clean($("#m-imdb").value);
+  const key = (imdb.match(/tt\d{5,}/) || [""])[0];
+  const past = name ? pastOf({ kind: editing ? "movie" : "new", row: editing ? editing.row : -1, title: name, year, imdb: key }) : [];
+  if (!name || !past.length) { box.hidden = true; return; }
+  box.hidden = false;
+  box.textContent = `↻ You've logged this before: ${past.map(whenSeen).join(", ")}.` + (editing ? "" : " Marked as a rewatch.");
+  if (!editing && !statusTouched) $("#m-status").value = "Rewatch";
+}
+["#m-name", "#m-year", "#m-imdb"].forEach(id => $(id).addEventListener("input", showHistory));
 $("#add-btn").onclick = () => {
-  addForm.reset(); seasonTouched = false; setMode(null);
+  addForm.reset(); seasonTouched = false; statusTouched = false; setMode(null); $("#m-history").hidden = true;
   const t = todayISO();
   ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
   addForm.querySelector(`input[name=kind][value=${state.view === "towatch" ? "towatch" : curScope() === "tv" ? "tv" : "movie"}]`).checked = true;
@@ -985,6 +1229,7 @@ function openWatched(item) {
     $("#m-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : "";
     $("#m-status").value = /rewatch/i.test(item.notes) ? "Rewatch" : "New";
   }
+  statusTouched = false; showHistory();
   syncAdd(); openDlg(addForm);
   setTimeout(() => (item.type === "TV" ? $("#t-season") : $("#m-rating")).focus(), 30);
 }
@@ -1013,7 +1258,8 @@ addForm.onsubmit = async e => {
     if (!editing && towatch.some(i => i.title.toLowerCase() === name.toLowerCase() && i.type === type && (!year || !i.year || i.year === year)))
       return err(msg, `${esc(name)} is already on your To Watch list.`);
     title = `${editing ? "Edit" : "Add"} to watch: ${name}`; label = null; what = name;
-    fields = [["Title", name], ["Type", type], ["Year", year], ["Notes", clean($("#w-notes").value)], ["IMDb Link", imdb]];
+    fields = [["Title", name], ["Type", type], ["Year", year], ["Notes", clean($("#w-notes").value)], ["IMDb Link", imdb],
+              ["Priority", $("#w-next").checked ? "Next up" : "none"]];
   } else {
     const show = clean($("#t-show").value), season = clean($("#t-season").value), progress = $("#t-progress").value,
           start = $("#t-start").value || today, finish = $("#t-finish").value || today, rating = clean($("#t-rating").value), imdb = clean($("#t-imdb").value);
@@ -1052,11 +1298,12 @@ function openEdit(item) {
   const num = v => Number.isFinite(v) ? String(v) : "";
   if (item.kind === "towatch") {
     $("#w-title").value = item.title; $("#w-type").value = item.type; $("#w-year").value = item.year;
-    $("#w-notes").value = item.notes; $("#w-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : "";
+    $("#w-notes").value = item.notes; $("#w-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : ""; $("#w-next").checked = item.next;
   } else if (item.kind === "movie") {
     $("#m-name").value = item.title; $("#m-rating").value = num(item.rating); $("#m-date").value = isoOf(item.date);
     $("#m-year").value = item.year || ""; $("#m-status").value = item.status; $("#m-country").value = item.country;
     $("#m-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : "";
+    showHistory();
   } else {
     $("#t-show").value = item.title; $("#t-season").value = item.season; $("#t-progress").value = item.state;
     $("#t-start").value = isoOf(item.start) || t; $("#t-finish").value = isoOf(item.finish) || t;
@@ -1080,6 +1327,31 @@ $("#delete-yes").onclick = async () => {
   try {
     await submitIssue(`Delete ${i.kind === "movie" ? "movie" : i.kind === "towatch" ? "to watch" : "TV"}: ${what}`, null,
       [["Row", String(i.row)], ["Original", JSON.stringify(i.orig)]], `deleting ${what}`);
+    dlg.close();
+  } catch (ex) { handleGhError(ex, msg); }
+  finally { btn.disabled = false; }
+};
+
+// My services
+const COMMON_SERVICES = ["Netflix", "Hulu", "HBO Max", "Amazon Prime Video", "Disney+", "Apple TV+", "Paramount+", "Peacock",
+  "AMC+", "Shudder", "Criterion Channel", "MUBI", "Starz", "MGM+", "Tubi", "Pluto TV", "The Roku Channel", "Plex", "Kanopy", "Hoopla", "YouTube Free"];
+$("#my-services-btn").onclick = () => {
+  const chosen = myServices();
+  const all = [...new Set([...COMMON_SERVICES, ...towatch.flatMap(i => i.streaming), ...(settings.services || []).map(canonService)])]
+    .sort((a, b) => a.localeCompare(b));
+  $("#svc-grid").innerHTML = all.map((s, n) => `<label><input type="checkbox" value="${esc(s)}" ${chosen.has(s.toLowerCase()) ? "checked" : ""}> ${esc(s)}</label>`).join("");
+  $("#svc-other").value = "";
+  openDlg(servicesForm);
+};
+servicesForm.onsubmit = async e => {
+  e.preventDefault();
+  const picked = [...servicesForm.querySelectorAll("#svc-grid input:checked")].map(x => x.value)
+    .concat($("#svc-other").value.split(",").map(x => clean(x)).filter(Boolean));
+  const btn = servicesForm.querySelector("button[type=submit]"), msg = $("#svc-msg");
+  btn.disabled = true; err(msg, "");
+  try {
+    await submitIssue("Update settings: my services", null, [["Services", picked.join("; ")]], "your services");
+    settings.services = picked; renderToWatch();          // show it right away; the saved copy arrives shortly
     dlg.close();
   } catch (ex) { handleGhError(ex, msg); }
   finally { btn.disabled = false; }
