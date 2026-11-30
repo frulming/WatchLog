@@ -47,7 +47,8 @@ SETTINGS_JSON = os.path.join(DATA, "settings.json")
 SUGGEST_CSV = os.path.join(DATA, "suggestions.csv")
 SUGGEST_HEADER = ["Title", "Type", "Year", "IMDb ID", "TMDB ID", "Poster", "Streaming", "Watch Link", "Runtime",
                   "Because", "Score", "Generated"]
-SUGGEST_COUNT = 12
+SUGGEST_COUNT = 12       # movies
+SUGGEST_TV_COUNT = 8     # TV shows (separate slots, so movies don't crowd them out)
 NEW_DAYS = 7            # how long a "New on …" badge stays
 TZ = ZoneInfo(os.environ.get("WATCHLOG_TZ", "America/Chicago"))
 
@@ -894,12 +895,18 @@ def suggest(force=False):
     # Seeds: your favourites, most recent first among equals.
     mseeds = sorted((r for r in movies if r[6].startswith("tt") and rating(r[3]) >= 8),
                     key=lambda r: (rating(r[3]), r[8] or "0"), reverse=True)[:12]
+    # TV seeds: shows you finished and rated 8+, then shows you're watching now (not dropped ones).
+    # Unrated "watching" seeds count as a 7.5 so they weigh a bit less than favourites.
     seen_shows, tseeds = set(), []
-    for r in sorted((r for r in tv if r[9].startswith("tt") and r[4] == "Finished" and rating(r[5]) >= 8),
-                    key=lambda r: (rating(r[5]), r[3]), reverse=True):
-        if r[9] not in seen_shows:
-            seen_shows.add(r[9]); tseeds.append(r)
-    tseeds = tseeds[:5]
+    finished = sorted((r for r in tv if r[9].startswith("tt") and r[4] == "Finished" and rating(r[5]) >= 8),
+                      key=lambda r: (rating(r[5]), r[3]), reverse=True)
+    watching = [r for r in tv if r[9].startswith("tt") and r[4] == "Watching"]
+    dropped = {r[9] for r in tv if r[4] == "Dropped"}
+    for r in finished + watching:
+        if r[9] not in seen_shows and r[9] not in dropped:
+            seen_shows.add(r[9])
+            tseeds.append(r if r[5] else r[:5] + ["7.5"] + r[6:])
+    tseeds = tseeds[:8]
 
     scores, because, meta = {}, {}, {}
     for kind, seeds, ti, ii, ri in (("movie", mseeds, 0, 6, 3), ("tv", tseeds, 0, 9, 5)):
@@ -924,9 +931,12 @@ def suggest(force=False):
                 meta[tid] = (kind, c.get("id"), title, date[:4])
             time.sleep(0.05)
 
-    out = []
-    for tid in sorted(scores, key=lambda t: (-scores[t], meta[t][2]))[:60]:
+    out, quota = [], {"movie": SUGGEST_COUNT, "tv": SUGGEST_TV_COUNT}
+    have = {"movie": 0, "tv": 0}
+    for tid in sorted(scores, key=lambda t: (-scores[t], meta[t][2]))[:120]:
         kind, cid, title, year = meta[tid]
+        if have[kind] >= quota[kind]:
+            continue
         info = tmdb_details(kind, cid)
         time.sleep(0.05)
         if not info or (info["imdb"] and info["imdb"] in known_imdb):
@@ -939,10 +949,12 @@ def suggest(force=False):
         out.append([info["title"] or title, "TV" if kind == "tv" else "Movie", info["year"] or year, info["imdb"], str(cid),
                     info["poster"], "; ".join(services), info["link"], info["runtime"],
                     "; ".join(because[tid][:3]), f"{scores[tid]:.2f}", today().isoformat()])
-        if len(out) >= SUGGEST_COUNT:
+        have[kind] += 1
+        if have["movie"] >= quota["movie"] and have["tv"] >= quota["tv"]:
             break
     write_csv(SUGGEST_CSV, SUGGEST_HEADER, out)
-    text = (f"### Suggestions: {len(out)} picks on your services, from {len(mseeds)} favourite movies and {len(tseeds)} shows\n"
+    text = (f"### Suggestions: {have['movie']} movies and {have['tv']} TV shows on your services, "
+            f"from {len(mseeds)} favourite movies and {len(tseeds)} shows\n"
             + "\n".join(f"- {r[0]} ({r[2]}) on {r[6].replace('; ', ', ')}, because you liked {r[9].replace('; ', ', ')}" for r in out))
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
