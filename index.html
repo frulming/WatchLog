@@ -340,6 +340,20 @@
   .dt-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
   .dt + .credit { margin: 0; padding: 0 22px 16px; }
 
+  /* ---------- Highlight lists ---------- */
+  .hl-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left;
+    text-decoration: underline; text-decoration-color: var(--series-1); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .hl-link:hover, .hl-link:focus-visible { color: var(--series-1); }
+  #hl .tabs { margin-bottom: 10px; }
+  .hl-list { list-style: none; margin: 0; padding: 0; max-height: min(62vh, 620px); overflow: auto; }
+  .hl-list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--grid); }
+  .hl-list li:first-child { border-top: 0; }
+  .hl-list .thumb { width: 40px; height: 60px; }
+  .hl-list .t { font-weight: 600; font-size: 14.5px; }
+  .hl-list .s { font-size: 12.5px; color: var(--text-secondary); }
+  .hl-list .r { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hl-empty { color: var(--text-secondary); font-size: 13.5px; padding: 18px 0; }
+
   /* ---------- Picker ---------- */
   .pk-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .pk-filters .tabs { margin-bottom: 0; }
@@ -468,6 +482,17 @@
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 
 <dialog id="detail" class="wide" aria-labelledby="dt-title"><div id="detail-body"></div></dialog>
+
+<dialog id="hl" class="wide" aria-labelledby="hl-title">
+  <div class="dlg">
+    <div class="dlg-head"><h2 id="hl-title"></h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="tabs mini" role="tablist" aria-label="Show">
+      <button class="tab" role="tab" data-hltab="movies">Movies<span class="tab-n" id="hl-nm"></span></button>
+      <button class="tab" role="tab" data-hltab="tv">TV shows<span class="tab-n" id="hl-nt"></span></button>
+    </div>
+    <ul class="hl-list" id="hl-list"></ul>
+  </div>
+</dialog>
 
 <dialog id="picker" class="wide" aria-labelledby="pk-title">
   <div class="dlg">
@@ -970,17 +995,34 @@ function renderReview() {
   ];
 
   const facts = [];
-  const g = topOf(all, i => i.genres && i.genres.length ? i.genres : null);           if (g) facts.push(["Favourite genre", `${g[0]} · ${plural(g[1], "title")}`]);
-  const d = topOf(ms, i => i.directors.length ? i.directors : null, 2);               if (d) facts.push(["Most-watched director", `${d[0]} · ${plural(d[1], "movie")}`]);
-  const a = topOf(ms, i => i.actors.length ? i.actors : null, 2);                     if (a) facts.push(["Most-watched actor", `${a[0]} · ${plural(a[1], "movie")}`]);
-  const dec = topOf(ms, i => i.decade);                                               if (dec) facts.push(["Favourite decade", `${dec[0]}s · ${plural(dec[1], "movie")}`]);
+  // Each highlight: [label, value text, title to open (optional), list of matching titles (optional)]
+  const has = (arr, v) => (arr || []).includes(v);
+  const castOf = i => i.kind === "season" ? detailOf(i).cast || [] : i.actors;
+  const byRating = (p, q) => (Number.isFinite(q.rating) ? q.rating : -1) - (Number.isFinite(p.rating) ? p.rating : -1) || (q.date || 0) - (p.date || 0);
+  const g = topOf(all, i => i.genres && i.genres.length ? i.genres : null);
+  if (g) facts.push(["Favourite genre", `${g[0]} · ${plural(g[1], "title")}`, null, { title: `${g[0]} in ${y}`, items: all.filter(i => has(i.genres, g[0])).sort(byRating) }]);
+  const d = topOf(ms, i => i.directors.length ? i.directors : null, 2);
+  if (d) facts.push(["Most-watched director", `${d[0]} · ${plural(d[1], "movie")}`, null, { title: `Directed by ${d[0]}`, items: ms.filter(i => has(i.directors, d[0])).sort(byRating),
+    tvNote: "TV seasons aren't tracked by director." }]);
+  const a = topOf(ms, i => i.actors.length ? i.actors : null, 2);
+  if (a) facts.push(["Most-watched actor", `${a[0]} · ${plural(a[1], "movie")}`, null, { title: `With ${a[0]}`, items: all.filter(i => has(castOf(i), a[0])).sort(byRating) }]);
+  const dec = topOf(ms, i => i.decade);
+  if (dec) facts.push(["Favourite decade", `${dec[0]}s · ${plural(dec[1], "movie")}`, null, { title: `Movies from the ${dec[0]}s`, items: ms.filter(i => i.decade === dec[0]).sort(byRating),
+    tvNote: "Decade is counted for movies only." }]);
   const ctry = topOf(all.filter(i => i.country && i.country !== "United States"), i => i.country);
-  if (ctry) facts.push(["Top country after the US", `${ctry[0]} · ${plural(ctry[1], "title")}`]);
-  const mon = topOf(all.filter(i => i.date), i => i.date.getMonth());                if (mon && mon[1] > 1) facts.push(["Busiest month", `${MONTHS[mon[0]]} · ${plural(mon[1], "title")}`]);
-  const longest = ms.filter(i => i.runtime).sort((p, q) => q.runtime - p.runtime)[0]; if (longest) facts.push(["Longest movie", ` · ${Math.floor(longest.runtime / 60)}h ${pad(longest.runtime % 60)}m`, longest]);
+  if (ctry) facts.push(["Top country after the US", `${ctry[0]} · ${plural(ctry[1], "title")}`, null, { title: `From ${ctry[0]}`, items: all.filter(i => i.country === ctry[0]).sort(byRating) }]);
+  const mon = topOf(all.filter(i => i.date), i => i.date.getMonth());
+  if (mon && mon[1] > 1) facts.push(["Busiest month", `${MONTHS[mon[0]]} · ${plural(mon[1], "title")}`, null, { title: `Watched in ${MONTHS[mon[0]]} ${y}`,
+    items: all.filter(i => i.date && i.date.getMonth() === mon[0]).sort((p, q) => p.date - q.date) }]);
+  const byLength = ms.filter(i => i.runtime).sort((p, q) => q.runtime - p.runtime), longest = byLength[0];
+  if (longest) facts.push(["Longest movie", `${Math.floor(longest.runtime / 60)}h ${pad(longest.runtime % 60)}m`, longest, { title: `Longest movies of ${y}`, items: byLength,
+    tvNote: "Runtime is tracked for movies only." }]);
   const timed = done.filter(i => i.days).sort((p, q) => p.days - q.days);
-  if (timed.length) facts.push(["Fastest season", ` S${timed[0].season} · ${plural(timed[0].days, "day")}`, timed[0]]);
-  if (timed.length > 1) { const t = timed[timed.length - 1]; facts.push(["Slowest season", ` S${t.season} · ${plural(t.days, "day")}`, t]); }
+  if (timed.length) facts.push(["Fastest season", `S${timed[0].season} · ${plural(timed[0].days, "day")}`, timed[0], { title: `Seasons of ${y}, fastest first`, items: timed, tab: "tv",
+    movieNote: "Watch time is tracked for TV seasons only." }]);
+  if (timed.length > 1) { const t = timed[timed.length - 1]; facts.push(["Slowest season", `S${t.season} · ${plural(t.days, "day")}`, t, { title: `Seasons of ${y}, slowest first`, items: [...timed].reverse(), tab: "tv",
+    movieNote: "Watch time is tracked for TV seasons only." }]); }
+  hlLists = facts.map(f => f[3]);
 
   // Top five: highest rating; ties go to what you added most recently (newest watch date, then latest added row).
   const added = i => (i.date ? i.date.getTime() : 0);
@@ -996,7 +1038,8 @@ function renderReview() {
   el.innerHTML = `<div class="card-head"><div><h2>${y} in review${soFar}</h2><p class="note">Movies you watched in ${y} and TV seasons you finished.</p></div></div>
     <div class="rv-tiles">${tiles.map(([v, l]) => `<div class="rv-tile"><div class="value">${v}</div><div class="label">${esc(l)}</div></div>`).join("")}</div>
     <div class="rv-cols">
-      <div><h3>Highlights</h3>${facts.length ? `<dl class="rv-facts">${facts.map(([k, v, i]) => `<dt>${esc(k)}</dt><dd>${i ? `<button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>` : ""}${esc(v)}</dd>`).join("")}</dl>`
+      <div><h3>Highlights</h3>${facts.length ? `<dl class="rv-facts">${facts.map(([k, v, i, list], n) => `<dt>${esc(k)}</dt><dd>${i ? `<button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button> · ` : ""}${list
+        ? `<button class="hl-link" type="button" data-hl="${n}" title="See them all">${esc(v)}</button>` : esc(v)}</dd>`).join("")}</dl>`
         : `<p class="tiny">Genres, directors and runtimes appear once the IMDb details are filled in.</p>`}</div>
       <div><h3>Your top rated</h3><ol class="rv-top">${top.map(i => `<li>${poster(i)}<span>${label(i)}</span><b>${i.rating}</b></li>`).join("")}</ol></div>
     </div>
@@ -1004,6 +1047,7 @@ function renderReview() {
       <p class="tiny" style="margin-bottom:8px">On average you rate ${Math.abs(avgDiff) < 0.15 ? "about the same as" : `${Math.abs(avgDiff).toFixed(1)} ${avgDiff > 0 ? "higher" : "lower"} than`} IMDb. Biggest disagreements:</p>
       <div class="rv-vs">${versus.map(({ i, diff }) => `<div class="rv-v">${poster(i)}<div><div>${label(i)}</div>
         <div class="tiny">You ${i.rating} · IMDb ${i.imdbRating.toFixed(1)} · <b class="${diff > 0 ? "up" : "down"}">${diff > 0 ? "+" : ""}${diff.toFixed(1)}</b></div></div></div>`).join("")}</div>` : ""}`;
+  el.querySelectorAll("[data-hl]").forEach(b => b.onclick = () => openHighlight(hlLists[+b.dataset.hl]));
 }
 
 // ---------- To Watch ----------
@@ -1761,11 +1805,11 @@ function openDetail(i) {
 
   const box = $("#detail-body"), close = () => detailDlg.close();
   box.querySelector("[data-close]").onclick = close;
-  box.querySelectorAll("[data-who]").forEach(b => b.onclick = () => { close(); if (picker.open) picker.close(); searchFor(b.dataset.who); });
-  box.querySelectorAll("[data-dedit]").forEach(b => b.onclick = () => { const [k, r] = b.dataset.dedit.split(":"); close(); if (picker.open) picker.close(); openEdit(itemFrom(k, r)); });
-  box.querySelectorAll("[data-dfinish]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.dfinish]; close(); openFinish(x.title, x.season, "Finished"); });
-  box.querySelectorAll("[data-ddrop]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.ddrop]; close(); openFinish(x.title, x.season, "Dropped"); });
-  box.querySelectorAll("[data-dwatched]").forEach(b => b.onclick = () => { close(); if (picker.open) picker.close(); openWatched(towatch[+b.dataset.dwatched]); });
+  box.querySelectorAll("[data-who]").forEach(b => b.onclick = () => { close(); closeOverlays(); searchFor(b.dataset.who); });
+  box.querySelectorAll("[data-dedit]").forEach(b => b.onclick = () => { const [k, r] = b.dataset.dedit.split(":"); close(); closeOverlays(); openEdit(itemFrom(k, r)); });
+  box.querySelectorAll("[data-dfinish]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.dfinish]; close(); closeOverlays(); openFinish(x.title, x.season, "Finished"); });
+  box.querySelectorAll("[data-ddrop]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.ddrop]; close(); closeOverlays(); openFinish(x.title, x.season, "Dropped"); });
+  box.querySelectorAll("[data-dwatched]").forEach(b => b.onclick = () => { close(); closeOverlays(); openWatched(towatch[+b.dataset.dwatched]); });
   box.querySelectorAll("[data-dsugg]").forEach(b => b.onclick = async () => { await actOnSuggestion(b.dataset.dsugg, "add", b); b.textContent = "Added ✓"; });
   box.querySelectorAll("[data-dagain]").forEach(b => b.onclick = async () => {
     if (!getToken()) { close(); openDlg(addForm); return; }
@@ -1903,6 +1947,41 @@ document.addEventListener("keydown", e => {
     e.preventDefault(); gInput.focus(); gInput.select();
   }
 });
+
+// ---------- Highlight lists (Overview → Highlights) ----------
+const closeOverlays = () => [$("#picker"), $("#hl")].forEach(d => d && d.open && d.close());
+let hlLists = [], hlCur = null, hlTab = "movies";
+const hlDlg = $("#hl");
+function renderHighlight() {
+  const L = hlCur, mv = L.items.filter(i => i.kind === "movie"), tv = L.items.filter(i => i.kind === "season");
+  $("#hl-title").textContent = L.title;
+  $("#hl-nm").textContent = String(mv.length); $("#hl-nt").textContent = String(tv.length);
+  hlDlg.querySelectorAll("[data-hltab]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.hltab === hlTab)));
+  const list = hlTab === "movies" ? mv : tv;
+  const row = i => {
+    const sub = i.kind === "movie"
+      ? [i.year, i.date ? `watched ${fmtDate(i.date)}` : "", i.runtime ? fmtRuntime(i) : "", i.status === "Rewatch" ? "Rewatch" : ""]
+      : [`Season ${i.season}`, i.finish ? `finished ${fmtDate(i.finish)}` : "", i.days ? plural(i.days, "day") : ""];
+    return `<li><button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
+      <div><div class="t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button></div><div class="s">${sub.filter(Boolean).map(esc).join(" · ")}</div></div>
+      <span class="r">${Number.isFinite(i.rating) ? `★ ${i.rating}` : ""}</span></li>`;
+  };
+  const note = hlTab === "movies" ? L.movieNote : L.tvNote;
+  $("#hl-list").innerHTML = list.length ? list.map(row).join("")
+    : `<li class="hl-empty">${note ? esc(note) : `No ${hlTab === "movies" ? "movies" : "TV shows"} match.`}</li>`;
+  $("#hl-list").scrollTop = 0;
+}
+function openHighlight(L) {
+  if (!L) return;
+  hlCur = L;
+  const hasMovies = L.items.some(i => i.kind === "movie");
+  hlTab = L.tab || (hasMovies ? "movies" : "tv");
+  renderHighlight();
+  hlDlg.showModal();
+}
+hlDlg.querySelectorAll("[data-hltab]").forEach(t => t.onclick = () => { hlTab = t.dataset.hltab; renderHighlight(); });
+hlDlg.querySelector("[data-close]").onclick = () => hlDlg.close();
+hlDlg.addEventListener("click", e => { if (e.target === hlDlg) hlDlg.close(); });
 
 // ---------- What should I watch tonight? ----------
 const picker = $("#picker");
