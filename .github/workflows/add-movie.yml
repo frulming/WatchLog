@@ -30,7 +30,8 @@ jobs:
         startsWith(github.event.issue.title, 'Add to watch:') ||
         startsWith(github.event.issue.title, 'Edit to watch:') ||
         startsWith(github.event.issue.title, 'Delete to watch:') ||
-        startsWith(github.event.issue.title, 'Update settings:') )
+        startsWith(github.event.issue.title, 'Update settings:') ||
+        startsWith(github.event.issue.title, 'Dismiss suggestion:') )
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -51,6 +52,15 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # streaming info for To Watch (JustWatch data via TMDB)
           WATCHLOG_TZ: America/Chicago   # "today" for blank dates
         run: python scripts/watchlog.py
+
+      # Nice-to-have: never blocks saving the entry.
+      - name: Plot, cast and trailer
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+          WATCHLOG_TZ: America/Chicago
+        run: python scripts/watchlog.py --details
 
       - name: Commit and push
         run: |
