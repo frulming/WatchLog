@@ -1,0 +1,46 @@
+name: Jellyfin update
+
+# Runs when your Mac uploads data/jellyfin.json (once a week, from your home Wi-Fi).
+# Emails you when something on your To Watch list is newly on Jellyfin. The dashboard redeploys on its own.
+on:
+  push:
+    branches: [main]
+    paths: [data/jellyfin.json]
+
+concurrency:
+  group: watchlog-data
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: What's new on Jellyfin
+        env:
+          NOTIFY_FILE: ${{ runner.temp }}/jellyfin-news.md
+          PREV_JELLYFIN: ${{ runner.temp }}/jellyfin-before.json
+          WATCHLOG_TZ: America/Chicago
+        run: |
+          git show HEAD~1:data/jellyfin.json > "$PREV_JELLYFIN" 2>/dev/null || echo '{}' > "$PREV_JELLYFIN"
+          python scripts/watchlog.py --jellyfin-news
+
+      - name: Email me
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTIFY_FILE: ${{ runner.temp }}/jellyfin-news.md
+        run: |
+          [ -f "$NOTIFY_FILE" ] || { echo "Nothing new from your list."; exit 0; }
+          printf '\n@%s\n' "${{ github.repository_owner }}" >> "$NOTIFY_FILE"
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "New on Jellyfin: $(TZ=America/Chicago date '+%b %-d')" --body-file "$NOTIFY_FILE")
+          gh issue close "$url" --repo "$GITHUB_REPOSITORY"
