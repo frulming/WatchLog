@@ -385,9 +385,32 @@
     .pk-stage h3 { font-size: 17px; }
   }
   @media (prefers-reduced-motion: reduce) { .pk-stage.spinning img { filter: none; } }
+
+  /* ---------- Background: TV test pattern (colour bars) ----------
+     Switch styles by changing the class on <body>:
+       bg-bars-full = bars behind the whole page, dimmed (A)
+       bg-bars-top  = bars behind the header, fading to black (B)
+       (no class)   = plain background */
+  :root { --bars-veil: rgba(246,246,244,.86); --scan: rgba(0,0,0,.05); --glass: rgba(255,255,255,.88); }
+  @media (prefers-color-scheme: dark) { :root { --bars-veil: rgba(10,10,12,.84); --scan: rgba(0,0,0,.28); --glass: rgba(22,22,24,.88); } }
+  body.bg-bars-full::before, body.bg-bars-top::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  body.bg-bars-full::before {
+    background-image: repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 3px),
+      linear-gradient(var(--bars-veil), var(--bars-veil)), linear-gradient(90deg,#c0c0c0 0.00% 14.29%,#c0c000 14.29% 28.57%,#00c0c0 28.57% 42.86%,#00c000 42.86% 57.14%,#c000c0 57.14% 71.43%,#c00000 71.43% 85.71%,#0000c0 85.71% 100.00%), linear-gradient(90deg,#0000c0 0.00% 14.29%,#131313 14.29% 28.57%,#c000c0 28.57% 42.86%,#131313 42.86% 57.14%,#00c0c0 57.14% 71.43%,#131313 71.43% 85.71%,#c0c0c0 85.71% 100.00%), linear-gradient(90deg,#00214c 0 17.86%,#ffffff 17.86% 35.71%,#32006a 35.71% 53.57%,#131313 53.57% 71.4%,#090909 71.4% 76.2%,#131313 76.2% 81%,#1d1d1d 81% 85.7%,#131313 85.7% 100%);
+    background-size: auto, auto, 100% 67%, 100% 8%, 100% 25%;
+    background-position: 0 0, 0 0, 0 0, 0 67%, 0 100%;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat; }
+  body.bg-bars-top::before {
+    background-image: repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 3px), linear-gradient(90deg,#c0c0c0 0.00% 14.29%,#c0c000 14.29% 28.57%,#00c0c0 28.57% 42.86%,#00c000 42.86% 57.14%,#c000c0 57.14% 71.43%,#c00000 71.43% 85.71%,#0000c0 85.71% 100.00%);
+    background-size: auto, 100% 340px; background-repeat: repeat, no-repeat; }
+  body.bg-bars-top::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface-0) 64%, transparent) 0, color-mix(in srgb, var(--surface-0) 80%, transparent) 120px, var(--surface-0) 330px); }
+  body.bg-bars-full .card, body.bg-bars-full .kpi, body.bg-bars-full .tabs:not(.mini),
+  body.bg-bars-top .card, body.bg-bars-top .kpi, body.bg-bars-top .tabs:not(.mini) {
+    background: var(--glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 </style>
 </head>
-<body>
+<body class="bg-bars-full"><!-- background: bg-bars-full (A) or bg-bars-top (B) -->
 <div class="wrap">
   <header>
     <div>
