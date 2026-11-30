@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html _site/
-          cp manifest.webmanifest icon-*.png apple-touch-icon.png favicon.ico favicon-*.png _site/ 2>/dev/null || true
+          cp manifest.webmanifest sw.js return-tapes.jpg icon-*.png apple-touch-icon.png favicon.ico favicon-*.png _site/ 2>/dev/null || true
           cp data/*.csv _site/data/
           cp data/*.json _site/data/ 2>/dev/null || true   # settings.json, details.json
 
