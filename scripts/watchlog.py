@@ -1094,6 +1094,17 @@ def health():
         check(age <= 3, f"Streaming info hasn't updated in {'a while' if age == 999 else f'{age} days'}. "
                         "Check **Actions → Refresh streaming info** for errors.")
 
+    jf = load_json(JELLYFIN_JSON)
+    if jf:
+        try:
+            age = (today() - datetime.date.fromisoformat(jf.get("checked", ""))).days
+        except ValueError:
+            age = 999
+        check(age <= JELLYFIN_STALE_DAYS,
+              f"The Jellyfin list hasn't synced in {'a while' if age == 999 else f'{age} days'}. It updates from your Mac when it's on your "
+              "home Wi-Fi; check that the Mac has been home and awake in the evening, or run the sync by hand "
+              "(see the README). The log is in ~/Library/Application Support/WatchLog/jellyfin.log.")
+
     for path, header, name in ((MOVIES_CSV, MOVIE_HEADER, "movies.csv"), (TV_CSV, TV_HEADER, "tv.csv"),
                                (TOWATCH_CSV, TOWATCH_HEADER, "towatch.csv")):
         if not os.path.exists(path):
@@ -1285,6 +1296,41 @@ def details(limit=DETAILS_PER_RUN):
     print(f"Details: {added} added, {missed} not found, {left} left for next run, {len(store)} total.")
 
 
+# ---------- Jellyfin ----------
+JELLYFIN_JSON = os.path.join(DATA, "jellyfin.json")
+JELLYFIN_STALE_DAYS = 21   # the Mac syncs weekly; three missed weeks is worth an email
+
+
+def load_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def jellyfin_news():
+    """After the Mac uploads data/jellyfin.json: email anything on your To Watch list that's newly on Jellyfin."""
+    now = load_json(JELLYFIN_JSON).get("items") or {}
+    before = load_json(os.environ.get("PREV_JELLYFIN", "")).get("items") or {}
+    if not before:
+        print(f"First Jellyfin sync: {len(now)} of your titles are on the server. (No email the first time.)")
+        return
+    towatch = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    key = lambda r: r[5] if re.fullmatch(r"tt\d+", r[5]) else "t:" + re.sub(r"[^a-z0-9]", "", re.sub(r"^the\s+", "", r[0].lower())) + ":" + r[2]
+    listed = {key(r): r for r in towatch}
+    new = [(k, v) for k, v in now.items() if k not in before and k in listed]
+    print(f"Jellyfin: {len(now)} of your titles on the server, {len(new)} newly added from your To Watch list.")
+    if new and os.environ.get("NOTIFY_FILE"):
+        lines = [f"Newly on **Jellyfin** from your To Watch list:", ""]
+        for k, v in new:
+            r = listed[k]
+            lines.append(f"- **{r[0]}**{f' ({r[2]})' if r[2] else ''}{' · ★ Next up' if r[12] == 'Next up' else ''}")
+        lines += ["", "Open the dashboard's To Watch tab to see them (they have a Jellyfin badge)."]
+        with open(os.environ["NOTIFY_FILE"], "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
+
 # ---------- Backfill ----------
 def backfill():
     if not OMDB_KEY:
@@ -1366,6 +1412,8 @@ if __name__ == "__main__":
         recap()
     elif "--health" in sys.argv:
         health()
+    elif "--jellyfin-news" in sys.argv:
+        jellyfin_news()
     elif "--details" in sys.argv:
         details()
     elif "--refresh-streaming" in sys.argv:
