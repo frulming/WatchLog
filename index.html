@@ -6,6 +6,9 @@
 <title>WatchLog</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="theme-color" content="#111111">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -190,6 +193,20 @@
   .rv-v { display: flex; gap: 10px; align-items: center; font-size: 14px; }
   .up { color: #3fae5a; } .down { color: #e0645a; }
   .watching-pill { border-color: var(--series-1); color: var(--series-1); font-weight: 600; }
+  .suggest { margin: 0 0 16px; padding: 14px 0 6px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .suggest-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .suggest-head h3 { font-size: 14px; margin: 0; }
+  .suggest-head .link { margin-left: auto; }
+  .suggest-row { display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; }
+  .sg { display: flex; flex-direction: column; gap: 6px; scroll-snap-align: start; font-size: 13.5px; }
+  .sg img, .sg .thumb { width: 168px; height: 252px; border-radius: 8px; object-fit: cover; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .sg-t a { color: var(--text-primary); text-decoration: none; font-weight: 600; }
+  .sg-t a:hover { color: var(--series-1); }
+  .sg-t small { display: block; color: var(--text-secondary); }
+  .sg-b { color: var(--text-secondary); font-size: 12px; }
+  .sg-a { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+  .sg-a .btn, .sg-a .link { white-space: nowrap; }
+  .sg-a .btn { padding: 5px 10px; }
   .svc.mine { background: var(--series-1); color: var(--accent-ink); border-color: var(--series-1); }
   .svc.other { background: transparent; color: var(--text-secondary); border-color: var(--border); font-weight: 500; }
   .svc .new { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 800; letter-spacing: .04em;
@@ -255,6 +272,8 @@
     .rv-tiles { grid-template-columns: 1fr 1fr; row-gap: 14px; }
     .rv-tile:nth-child(odd) { border-left: 0; padding-left: 0; }
     .rv-cols { grid-template-columns: 1fr; gap: 20px; }
+    .suggest-row { grid-auto-columns: 136px; }
+    .sg img, .sg .thumb { width: 136px; height: 204px; }
   }
 </style>
 </head>
@@ -303,6 +322,7 @@
   <section class="card" id="towatch" hidden>
     <div class="card-head"><div><h2 id="tw-title">To Watch</h2><p class="note" id="tw-note"></p></div>
       <button class="btn ghost" type="button" id="my-services-btn">My services</button></div>
+    <div class="suggest" id="suggest" hidden></div>
     <div class="tw-filters">
       <div class="tabs mini" role="tablist" aria-label="Show">
         <button class="tab" role="tab" data-twtype="all">All</button>
@@ -535,6 +555,9 @@ const SERVICE_ALIASES = {
   "max": "HBO Max", "hbo max": "HBO Max", "netflix basic with ads": "Netflix", "netflix standard with ads": "Netflix",
   "amazon prime video with ads": "Amazon Prime Video", "peacock premium": "Peacock", "peacock premium plus": "Peacock",
   "shout! factory": "Shout! Factory TV", "fubotv": "fuboTV", "tubi tv": "Tubi",
+  "prime video": "Amazon Prime Video", "amazon prime": "Amazon Prime Video", "amazon video": "Amazon Prime Video", "prime": "Amazon Prime Video",
+  "hbo": "HBO Max", "disney": "Disney+", "paramount": "Paramount+", "apple tv": "Apple TV+", "peacock tv": "Peacock",
+  "the criterion channel": "Criterion Channel", "roku channel": "The Roku Channel",
 };
 function canonService(name) {
   let n = name.replace(/\s+/g, " ").trim()
@@ -568,7 +591,8 @@ function toSeasons(text) {
 }
 
 // ---------- State ----------
-let movies = [], seasons = [], towatch = [], settings = { services: [] }, lastText = "";
+let movies = [], seasons = [], towatch = [], suggestions = [], settings = { services: [] }, lastText = "";
+const handledSuggestions = new Set();   // added or dismissed on this page, hidden until the data catches up
 const myServices = () => new Set((settings.services || []).map(s => canonService(s).toLowerCase()));
 const NEW_DAYS = 7;
 const state = { year: new Date().getFullYear(), view: "all", chartScope: "all" };
@@ -842,7 +866,50 @@ function twInfo(i, mine) {
   const fresh = i.newSince && (parseISO(todayISO()) - i.newSince) / 86400000 < NEW_DAYS ? i.newOn : [];
   return { onMine, fresh, rank: i.next ? 0 : onMine.length ? 1 : i.streaming.length ? (mine.size ? 3 : 2) : 4 };
 }
+let suggestHidden = false;
+try { suggestHidden = localStorage.getItem("watchlog-hide-suggest") === "1"; } catch {}
+function renderSuggestions() {
+  const box = $("#suggest"), mine = myServices();
+  // Only services you have: show just those badges, and skip anything that's on none of them.
+  const list = suggestions.map(x => ({ ...x, streaming: mine.size ? x.streaming.filter(sv => mine.has(sv.toLowerCase())) : x.streaming }))
+    .filter(x => x.streaming.length && !handledSuggestions.has(x.tmdb)
+      && !towatch.some(t => (x.imdb && t.imdb === x.imdb) || t.title.toLowerCase() === x.title.toLowerCase()));
+  box.hidden = !list.length;
+  if (!list.length) return;
+  const when = list[0].generated ? ` · updated ${fmtDate(list[0].generated, true)}` : "";
+  box.innerHTML = `<div class="suggest-head"><h3>Suggested for you</h3>
+      <span class="note">Picks on your services, based on titles you rated highly${when}</span>
+      <button class="link" type="button" id="suggest-toggle">${suggestHidden ? "Show" : "Hide"}</button></div>
+    ${suggestHidden ? "" : `<div class="suggest-row">${list.map(x => `<div class="sg">
+      ${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}
+      <div class="sg-t">${/^tt\d+$/.test(x.imdb) ? `<a href="https://www.imdb.com/title/${x.imdb}/" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}
+        <small>${esc(x.year)}${x.type === "TV" ? " · TV" : ""}${x.runtime && x.type === "Movie" ? ` · ${fmtRuntime(x)}` : ""}</small></div>
+      <div>${x.streaming.map(sv => `<span class="svc${mine.size ? " mine" : ""}">${esc(sv)}</span>`).join("")}</div>
+      ${x.because.length ? `<div class="sg-b">Because you liked ${x.because.map(esc).join(", ")}</div>` : ""}
+      ${slug ? `<div class="sg-a"><button class="btn ghost" type="button" data-sgadd="${esc(x.tmdb)}">+ To Watch</button>
+        <button class="link" type="button" data-sgno="${esc(x.tmdb)}">Not interested</button></div>` : ""}
+    </div>`).join("")}</div>`}`;
+  $("#suggest-toggle").onclick = () => { suggestHidden = !suggestHidden; try { localStorage.setItem("watchlog-hide-suggest", suggestHidden ? "1" : "0"); } catch {} renderSuggestions(); };
+  box.querySelectorAll("[data-sgadd]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgadd, "add", b));
+  box.querySelectorAll("[data-sgno]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgno, "no", b));
+}
+async function actOnSuggestion(tmdbId, action, btn) {
+  const x = suggestions.find(s => s.tmdb === tmdbId); if (!x) return;
+  if (!getToken()) { openDlg(addForm); return; }
+  btn.disabled = true;
+  try {
+    if (action === "add") {
+      await submitIssue(`Add to watch: ${x.title}`, null,
+        [["Title", x.title], ["Type", x.type], ["Year", x.year], ["Notes", x.because.length ? `Suggested (you liked ${x.because[0]})` : "Suggested"],
+         ["IMDb Link", /^tt\d+$/.test(x.imdb) ? x.imdb : ""], ["Priority", "none"]], `${x.title} (to your list)`);
+    } else {
+      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb]], `hiding ${x.title}`);
+    }
+    handledSuggestions.add(tmdbId); renderSuggestions();
+  } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
+}
 function renderToWatch() {
+  renderSuggestions();
   const q = $("#tw-search").value.trim().toLowerCase(), mine = myServices(), hasMine = mine.size > 0;
   const ofType = towatch.filter(i => tw.type === "all" || i.type === tw.type);
   const info = new Map(ofType.map(i => [i, twInfo(i, mine)]));
@@ -1055,10 +1122,17 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
-    fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => "")]);
+  const [mt, tt, wt, st, gt] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+    fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
+    fetchText("data/suggestions.csv").catch(() => "")]);
+  suggestions = table(gt).map(get => ({
+    title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
+    poster: get("poster"), streaming: [...new Set(get("streaming").split(";").map(x => canonService(x)).filter(Boolean))],
+    link: get("watch link"), runtime: parseInt(get("runtime"), 10) || null,
+    because: get("because").split(";").map(x => x.trim()).filter(Boolean), generated: parseISO(get("generated")),
+  }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
-  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st;
+  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt;
   movies = toMovies(mt); seasons = toSeasons(tt); towatch = toToWatch(wt); buildHistory();
   $("#updated").textContent = `${plural(movies.length, "movie")} · ${plural(seasons.length, "TV season")} logged · refreshed ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
   const uniq = a => [...new Set(a.filter(Boolean))].sort();
