@@ -417,7 +417,7 @@
     background: var(--glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 
   /* ---------- "I have to return some video tapes." ---------- */
-  dialog.just-added { width: auto; max-width: min(481px, calc(100vw - 32px)); padding: 0; border: 0; background: transparent; box-shadow: none; overflow: visible; cursor: pointer; }
+  dialog.just-added { width: min(560px, calc(100vw - 24px)); max-width: none; padding: 0; border: 0; background: transparent; box-shadow: none; overflow: visible; cursor: pointer; }
   dialog.just-added::backdrop { background: rgba(0,0,0,.6); }
   dialog.just-added img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
   dialog.just-added.show img { animation: tapes-in .35s cubic-bezier(.2,.9,.3,1.2) both, tapes-out .4s ease-in 4.6s both; }
@@ -632,7 +632,7 @@
 <dialog id="detail" class="wide" aria-labelledby="dt-title"><div id="detail-body"></div></dialog>
 
 <dialog id="just-added" class="just-added" aria-label="Added">
-  <img src="return-tapes.jpg" alt="I have to return some video tapes." width="481" height="415">
+  <img id="tapes-gif" src="return-tapes.gif" alt="I have to return some videotapes." width="500" height="200">
 </dialog>
 <dialog id="install" aria-labelledby="ins-title">
   <div class="dlg">
@@ -1727,11 +1727,12 @@ async function submitIssue(title, label, fields, describe) {
   if (/^Add (movie|TV|to watch): /.test(title)) justAdded();    // not for finishing a season, edits or deletes
 }
 
-// "I have to return some video tapes." Shown for 5 seconds after adding a movie, TV season or To Watch title.
+// "I have to return some videotapes." (GIF) Shown for 5 seconds after adding a movie, TV season or To Watch title.
 const tapesImg = new Image();
 function justAdded() {
   const d = $("#just-added");
   clearTimeout(justAdded.t);
+  const g = $("#tapes-gif"); g.src = "return-tapes.gif#" + Date.now();   // start the GIF from the beginning
   if (!d.open) d.showModal();
   d.classList.remove("show"); void d.offsetWidth; d.classList.add("show");
   justAdded.t = setTimeout(() => d.close(), 5000);
@@ -1739,7 +1740,7 @@ function justAdded() {
 $("#just-added").addEventListener("click", () => { clearTimeout(justAdded.t); $("#just-added").close(); });
 $("#just-added").addEventListener("cancel", () => clearTimeout(justAdded.t));
 // Load the picture ahead of time so it appears instantly.
-(window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { tapesImg.src = "return-tapes.jpg"; });
+(window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { tapesImg.src = "return-tapes.gif"; });
 
 // Activity feed: follow the automation's comment, then wait for the redeploy.
 function follow(num, what) {
