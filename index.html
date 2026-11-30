@@ -134,7 +134,7 @@
   .wrow .thumb { width: 52px; height: 78px; }
   .mv a { color: var(--text-primary); text-decoration: none; border-bottom: 1px solid var(--border); }
   .mv a:hover { color: var(--series-1); border-color: var(--series-1); }
-  .mv small { color: var(--text-secondary); }
+  .mv small, .dim-year { color: var(--text-secondary); }
   .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
   .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font: inherit; font-size: 13px;
@@ -149,6 +149,18 @@
   .btn.danger:hover { background: var(--bad); color: #fff; }
   .confirm { margin-top: 12px; padding: 12px; border-radius: 8px; border: 1px solid var(--bad); font-size: 13.5px; }
   .confirm .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+  .tw-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tw-filters .chips { margin: 0; }
+  .svc { display: inline-block; padding: 2px 9px; margin: 2px 4px 2px 0; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+         background: color-mix(in srgb, var(--series-1) 16%, transparent); color: var(--text-primary); border: 1px solid color-mix(in srgb, var(--series-1) 45%, transparent);
+         text-decoration: none; white-space: nowrap; }
+  a.svc:hover { border-color: var(--series-1); }
+  .chip.off { border-color: var(--border); color: var(--text-secondary); }
+  .chip.on { background: var(--series-1); color: var(--accent-ink); border-color: var(--series-1); }
+  .chip.on span, .chip.on b { color: var(--accent-ink); }
+  .credit { font-size: 12px; color: var(--text-secondary); margin: 12px 0 0; }
+  .credit a { color: var(--text-secondary); }
+  .tw-acts { display: flex; gap: 4px; justify-content: flex-end; align-items: center; white-space: nowrap; }
   .link { background: none; border: 0; padding: 0; color: var(--text-secondary); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
 
   .tooltip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
@@ -185,7 +197,12 @@
   @media (max-width: 760px) {
     .thumb { width: 46px; height: 69px; }
     .mv { gap: 10px; }
-    .tabs:not(.mini) { gap: 2px; padding: 3px; }
+    .tabs:not(.mini) { gap: 2px; padding: 3px; display: flex; flex-wrap: wrap; overflow: visible; }
+    #tw-table .col-type, #tw-table .col-notes { display: none; }
+    #tw-table .tw-acts { flex-direction: column; align-items: flex-end; }
+    #tw-table .tw-acts .btn.ghost { padding: 4px 7px; font-size: 12px; }
+    #tw-table td { padding-left: 5px; padding-right: 5px; }
+    .hide-sm { display: none; }
     .tabs:not(.mini) .tab { padding: 7px 9px; font-size: 14px; }
     .kpis { grid-template-columns: 1fr 1fr; }
     .summary .kpis { row-gap: 14px; }
@@ -212,6 +229,7 @@
     <button class="tab" role="tab" data-view="tv">TV</button>
     <button class="tab" role="tab" data-view="overview">Overview</button>
     <button class="tab" role="tab" data-view="breakdown">Breakdown</button>
+    <button class="tab" role="tab" data-view="towatch">To Watch</button>
   </div>
 
   <div id="error" class="error" hidden></div>
@@ -230,6 +248,23 @@
       <span class="note">Click any bar to see those titles in the list.</span>
     </div>
     <div class="panels" id="panels"></div>
+  </section>
+
+  <section class="card" id="towatch" hidden>
+    <div class="card-head"><div><h2 id="tw-title">To Watch</h2><p class="note" id="tw-note"></p></div></div>
+    <div class="tw-filters">
+      <div class="tabs mini" role="tablist" aria-label="Show">
+        <button class="tab" role="tab" data-twtype="all">All</button>
+        <button class="tab" role="tab" data-twtype="Movie">Movies</button>
+        <button class="tab" role="tab" data-twtype="TV">TV</button>
+      </div>
+      <div class="chips" id="tw-services"></div>
+    </div>
+    <div class="list-tools"><input id="tw-search" type="search" placeholder="Search your To Watch list…" aria-label="Search To Watch"></div>
+    <div class="list-scroll"><table id="tw-table"></table></div>
+    <p class="credit">Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>,
+      via <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Subscription and free services only; rentals aren't listed.
+      This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </section>
 
   <section class="card" id="listcard">
@@ -265,6 +300,7 @@
       <div class="seg" role="radiogroup" aria-label="What are you adding?">
         <label><input type="radio" name="kind" value="movie" checked><span>Movie</span></label>
         <label><input type="radio" name="kind" value="tv"><span>TV season</span></label>
+        <label><input type="radio" name="kind" value="towatch"><span>To Watch</span></label>
       </div>
     </div>
 
@@ -283,6 +319,19 @@
         <div class="field"><label for="m-imdb">IMDb link <span class="hint" id="m-imdb-hint">optional</span></label><input id="m-imdb" maxlength="200" autocomplete="off" placeholder="if lookup is wrong"></div>
       </div>
       <p class="tiny">Tip: for remakes or shared titles, type the release year so the right version is matched.</p>
+    </div>
+
+    <div id="towatch-fields" hidden>
+      <div class="row2" style="grid-template-columns: 1fr 120px">
+        <div class="field"><label for="w-title">Title</label><input id="w-title" maxlength="200" autocomplete="off" placeholder="e.g. Time Bandits"></div>
+        <div class="field"><label for="w-type">Type</label><select id="w-type"><option value="Movie">Movie</option><option value="TV">TV show</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="w-year">Year <span class="hint">optional</span></label><input id="w-year" inputmode="numeric" maxlength="4" placeholder="helps find the right one"></div>
+        <div class="field"><label for="w-imdb">IMDb link <span class="hint">optional</span></label><input id="w-imdb" maxlength="200" autocomplete="off" placeholder="if the match is wrong"></div>
+      </div>
+      <div class="field"><label for="w-notes">Notes <span class="hint">optional</span></label><input id="w-notes" maxlength="200" placeholder="e.g. recommended by…"></div>
+      <p class="tiny">Streaming services are looked up when you save, then re-checked every day.</p>
     </div>
 
     <div id="tv-fields" hidden>
@@ -402,6 +451,14 @@ function toMovies(text) {
     };
   });
 }
+function toToWatch(text) {
+  return table(text).map((get, row) => ({
+    kind: "towatch", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), notes: get("notes"),
+    added: parseISO(get("added")), imdb: get("imdb id"), poster: get("poster"), link: get("watch link"),
+    streaming: get("streaming").split(";").map(x => x.trim()).filter(Boolean), checked: parseISO(get("checked")),
+    row, orig: { "Title": get("title"), "Type": get("type"), "Year": get("year") },
+  }));
+}
 function toSeasons(text) {
   return table(text).map((get, row) => {
     const start = parseISO(get("start date")), finish = parseISO(get("finish date")), state = get("state") || "Watching";
@@ -417,7 +474,7 @@ function toSeasons(text) {
 }
 
 // ---------- State ----------
-let movies = [], seasons = [], lastText = "";
+let movies = [], seasons = [], towatch = [], lastText = "";
 const state = { year: new Date().getFullYear(), view: "all", chartScope: "all" };
 const LIST_VIEWS = ["all", "movies", "tv"];
 // The data a tab is about: a list tab's own type, or the Breakdown tab's All/Movies/TV switch.
@@ -426,7 +483,7 @@ const filters = { all: new Map(), movies: new Map(), tv: new Map() };
 const sortState = { all: {}, movies: {}, tv: {} };
 try {
   const h = new URLSearchParams(location.hash.slice(1));
-  if ([...LIST_VIEWS, "overview", "breakdown"].includes(h.get("view"))) state.view = h.get("view");
+  if ([...LIST_VIEWS, "overview", "breakdown", "towatch"].includes(h.get("view"))) state.view = h.get("view");
   if (LIST_VIEWS.includes(h.get("scope"))) state.chartScope = h.get("scope");
   if (+h.get("year")) state.year = +h.get("year");
 } catch {}
@@ -538,7 +595,8 @@ function titleCell(i) {
     ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">`
     : `<span class="thumb"></span>`;
   const name = /^tt\d+$/.test(i.imdb) ? `<a href="https://www.imdb.com/title/${i.imdb}/" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title);
-  const extra = i.kind === "season" && curScope() === "all" ? ` <small>· Season ${i.season}</small>` : "";
+  const extra = i.kind === "season" && curScope() === "all" ? ` <small>· Season ${i.season}</small>`
+    : i.kind === "towatch" && i.year ? ` <small>(${esc(i.year)})</small>` : "";
   return `<div class="mv">${img}<span>${name}${extra}</span></div>`;
 }
 
@@ -562,6 +620,9 @@ function render() {
   $("#summary").hidden = state.view !== "overview";
   $("#charts").hidden = state.view !== "breakdown";
   $("#listcard").hidden = !isList;
+  $("#towatch").hidden = state.view !== "towatch";
+  $("#year").hidden = state.view === "towatch";     // the list isn't tied to a year
+  if (state.view === "towatch") { renderToWatch(); return; }
   renderYears();
 
   if (state.view === "overview") { renderKPIs(); renderWatching(); }
@@ -579,6 +640,46 @@ function render() {
   }
   if (isList) renderList(view, all, items);
 }
+
+// ---------- To Watch ----------
+const tw = { type: "all", service: null };
+function renderToWatch() {
+  const q = $("#tw-search").value.trim().toLowerCase();
+  const ofType = towatch.filter(i => tw.type === "all" || i.type === tw.type);
+  const counts = new Map();
+  ofType.forEach(i => i.streaming.forEach(s => counts.set(s, (counts.get(s) || 0) + 1)));
+  if (tw.service && !counts.has(tw.service)) tw.service = null;
+  const streamingCount = ofType.filter(i => i.streaming.length).length;
+  const rows = ofType.filter(i => !tw.service || (tw.service === "*" ? i.streaming.length : i.streaming.includes(tw.service)))
+    .filter(i => !q || [i.title, i.notes, i.year, i.streaming.join(" ")].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => (b.streaming.length > 0) - (a.streaming.length > 0) || a.title.localeCompare(b.title));
+
+  document.querySelectorAll(".tab[data-twtype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.twtype === tw.type)));
+  $("#tw-title").textContent = `To Watch · ${plural(towatch.length, "title")}`;
+  const last = towatch.map(i => i.checked).filter(Boolean).sort((a, b) => b - a)[0];
+  $("#tw-note").textContent = `${fmt(streamingCount)} of ${fmt(ofType.length)} streaming now` + (last ? ` · checked ${fmtDate(last, true)}` : " · streaming info not checked yet")
+    + (tw.service || q ? ` · ${rows.length} shown` : "");
+  const svc = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  $("#tw-services").innerHTML = (streamingCount ? [["*", streamingCount, "Streaming now"], ...svc.map(([n, c]) => [n, c, n])] : [])
+    .map(([v, c, l]) => `<button class="chip ${tw.service === v ? "on" : "off"}" type="button" data-svc="${esc(v)}" aria-pressed="${tw.service === v}">${esc(l)} <b>${c}</b></button>`).join("");
+  $("#tw-services").querySelectorAll("[data-svc]").forEach(b => b.onclick = () => { tw.service = tw.service === b.dataset.svc ? null : b.dataset.svc; renderToWatch(); });
+
+  const t = $("#tw-table"), editable = !!slug;
+  t.innerHTML = `<thead><tr><th class="noclick">Title</th><th class="noclick col-type">Type</th><th class="noclick">Streaming on</th><th class="noclick col-notes">Notes</th>${editable ? `<th class="noclick"><span class="sr">Actions</span></th>` : ""}</tr></thead>
+    <tbody>${rows.map(i => `<tr>
+      <td>${titleCell(i)}</td>
+      <td class="col-type"><span class="pill">${i.type === "TV" ? "TV" : "Movie"}</span></td>
+      <td>${i.streaming.map(s => i.link ? `<a class="svc" href="${esc(i.link)}" target="_blank" rel="noopener" title="Where to watch (JustWatch)">${esc(s)}</a>` : `<span class="svc">${esc(s)}</span>`).join("")}</td>
+      <td class="col-notes" style="color:var(--text-secondary)">${esc(i.notes)}</td>
+      ${editable ? `<td class="act-cell"><div class="tw-acts">
+        <button class="btn ghost" type="button" data-watched="${i.row}" title="Log it in your watch log and take it off this list">Watched<span class="hide-sm"> it</span></button>
+        <button class="edit-btn" type="button" data-twedit="${i.row}" aria-label="Edit ${esc(i.title)}" title="Edit or delete">✎</button></div></td>` : ""}
+    </tr>`).join("") || `<tr><td colspan="5" style="color:var(--text-secondary);padding:16px 8px">${towatch.length ? "Nothing matches." : "Your To Watch list is empty. Click the tape to add something."}</td></tr>`}</tbody>`;
+  t.querySelectorAll("[data-twedit]").forEach(b => b.onclick = () => openEdit(towatch[+b.dataset.twedit]));
+  t.querySelectorAll("[data-watched]").forEach(b => b.onclick = () => openWatched(towatch[+b.dataset.watched]));
+}
+document.querySelectorAll(".tab[data-twtype]").forEach(b => b.onclick = () => { tw.type = b.dataset.twtype; renderToWatch(); });
+$("#tw-search").oninput = () => renderToWatch();
 
 function renderYears() {
   const years = new Set([new Date().getFullYear(), state.year]);
@@ -709,9 +810,9 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv")]);
-  lastText = mt + "\u0000" + tt;
-  movies = toMovies(mt); seasons = toSeasons(tt);
+  const [mt, tt, wt] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"), fetchText("data/towatch.csv").catch(() => "")]);
+  lastText = mt + "\u0000" + tt + "\u0000" + wt;
+  movies = toMovies(mt); seasons = toSeasons(tt); towatch = toToWatch(wt);
   $("#updated").textContent = `${plural(movies.length, "movie")} · ${plural(seasons.length, "TV season")} logged · refreshed ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
   const uniq = a => [...new Set(a.filter(Boolean))].sort();
   $("#country-list").innerHTML = uniq([...movies, ...seasons].map(i => i.country)).map(c => `<option value="${esc(c)}">`).join("");
@@ -834,7 +935,7 @@ tokenForm.onsubmit = async e => {
 const kindRadios = addForm.querySelectorAll("input[name=kind]");
 const addKind = () => addForm.querySelector("input[name=kind]:checked").value;
 function syncAdd() {
-  $("#movie-fields").hidden = addKind() !== "movie"; $("#tv-fields").hidden = addKind() !== "tv";
+  $("#movie-fields").hidden = addKind() !== "movie"; $("#tv-fields").hidden = addKind() !== "tv"; $("#towatch-fields").hidden = addKind() !== "towatch";
   const p = $("#t-progress").value;
   $("#t-done").hidden = p === "Watching";
   $("#t-rating-hint").textContent = p === "Dropped" ? "optional" : "1–10";
@@ -850,10 +951,12 @@ $("#t-show").oninput = () => {   // known show → suggest the next season
   $("#t-season").value = nums.length ? Math.max(...nums) + 1 : 1;
 };
 let editing = null;   // the item being edited, or null when adding
-function setMode(item) {
-  editing = item;
-  $("#add-title").textContent = !item ? "Add" : item.kind === "movie" ? "Edit movie" : "Edit TV season";
-  $("#kind-field").hidden = !!item;
+let fromWatch = null; // the To Watch title being logged with "Watched it"
+function setMode(item, from) {
+  editing = item; fromWatch = from || null;
+  $("#add-title").textContent = from ? `Log “${from.title}” as watched`
+    : !item ? "Add" : item.kind === "movie" ? "Edit movie" : item.kind === "towatch" ? "Edit To Watch" : "Edit TV season";
+  $("#kind-field").hidden = !!item || !!from;
   $("#delete-btn").hidden = !item; $("#delete-confirm").hidden = true;
   $("#forget-link").hidden = !!item;
   $("#add-submit").textContent = item ? "Save changes" : "Save";
@@ -863,9 +966,28 @@ $("#add-btn").onclick = () => {
   addForm.reset(); seasonTouched = false; setMode(null);
   const t = todayISO();
   ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
-  addForm.querySelector(`input[name=kind][value=${curScope() === "tv" ? "tv" : "movie"}]`).checked = true;
+  addForm.querySelector(`input[name=kind][value=${state.view === "towatch" ? "towatch" : curScope() === "tv" ? "tv" : "movie"}]`).checked = true;
   syncAdd(); openDlg(addForm);
 };
+function openWatched(item) {
+  if (!item) return;
+  addForm.reset(); seasonTouched = true; setMode(null, item);
+  const t = todayISO();
+  ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
+  if (item.type === "TV") {
+    addForm.querySelector("input[name=kind][value=tv]").checked = true;
+    $("#t-show").value = item.title; $("#t-season").value = 1; $("#t-progress").value = "Watching";
+    $("#t-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : "";
+    $("#t-status").value = /rewatch/i.test(item.notes) ? "Rewatch" : "New";
+  } else {
+    addForm.querySelector("input[name=kind][value=movie]").checked = true;
+    $("#m-name").value = item.title; $("#m-year").value = item.year || "";
+    $("#m-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : "";
+    $("#m-status").value = /rewatch/i.test(item.notes) ? "Rewatch" : "New";
+  }
+  syncAdd(); openDlg(addForm);
+  setTimeout(() => (item.type === "TV" ? $("#t-season") : $("#m-rating")).focus(), 30);
+}
 const badRating = (v, required) => v === "" ? required : (isNaN(+v) || +v < 0 || +v > 10);
 
 addForm.onsubmit = async e => {
@@ -883,6 +1005,15 @@ addForm.onsubmit = async e => {
     title = `${editing ? "Edit" : "Add"} movie: ${name}`; label = editing ? null : "add-movie"; what = name;
     fields = [["Movie Name", name], ["Rating", rating], ["Date Watched", date], ["Year", year],
               ["Country of Origin", clean($("#m-country").value)], ["Watch Status", $("#m-status").value], ["IMDb Link", imdb]];
+  } else if (addKind() === "towatch") {
+    const name = clean($("#w-title").value), type = $("#w-type").value, year = clean($("#w-year").value), imdb = clean($("#w-imdb").value);
+    if (!name) return err(msg, "Enter a title.");
+    if (year && !/^\d{4}$/.test(year)) return err(msg, "Year should be 4 digits, or blank.");
+    if (imdb && !/tt\d{5,}/.test(imdb)) return err(msg, "That IMDb link should contain an ID like tt0111161.");
+    if (!editing && towatch.some(i => i.title.toLowerCase() === name.toLowerCase() && i.type === type && (!year || !i.year || i.year === year)))
+      return err(msg, `${esc(name)} is already on your To Watch list.`);
+    title = `${editing ? "Edit" : "Add"} to watch: ${name}`; label = null; what = name;
+    fields = [["Title", name], ["Type", type], ["Year", year], ["Notes", clean($("#w-notes").value)], ["IMDb Link", imdb]];
   } else {
     const show = clean($("#t-show").value), season = clean($("#t-season").value), progress = $("#t-progress").value,
           start = $("#t-start").value || today, finish = $("#t-finish").value || today, rating = clean($("#t-rating").value), imdb = clean($("#t-imdb").value);
@@ -903,6 +1034,7 @@ addForm.onsubmit = async e => {
               ["Watch Status", $("#t-status").value], ["Country of Origin", clean($("#t-country").value)], ["IMDb Link", imdb]];
   }
   if (editing) fields.push(["Row", String(editing.row)], ["Original", JSON.stringify(editing.orig)]);
+  if (fromWatch) fields.push(["From To Watch", JSON.stringify(fromWatch.orig)], ["To Watch Row", String(fromWatch.row)]);
   btn.disabled = true; err(msg, "");
   try { await submitIssue(title, label, fields, what); dlg.close(); }
   catch (ex) { handleGhError(ex, msg); }
@@ -916,9 +1048,12 @@ function openEdit(item) {
   addForm.reset(); seasonTouched = true; setMode(item);
   const t = todayISO();
   ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).max = t; });
-  addForm.querySelector(`input[name=kind][value=${item.kind === "movie" ? "movie" : "tv"}]`).checked = true;
+  addForm.querySelector(`input[name=kind][value=${item.kind === "movie" ? "movie" : item.kind === "towatch" ? "towatch" : "tv"}]`).checked = true;
   const num = v => Number.isFinite(v) ? String(v) : "";
-  if (item.kind === "movie") {
+  if (item.kind === "towatch") {
+    $("#w-title").value = item.title; $("#w-type").value = item.type; $("#w-year").value = item.year;
+    $("#w-notes").value = item.notes; $("#w-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : "";
+  } else if (item.kind === "movie") {
     $("#m-name").value = item.title; $("#m-rating").value = num(item.rating); $("#m-date").value = isoOf(item.date);
     $("#m-year").value = item.year || ""; $("#m-status").value = item.status; $("#m-country").value = item.country;
     $("#m-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : "";
@@ -932,16 +1067,18 @@ function openEdit(item) {
 }
 $("#delete-btn").onclick = () => {
   const i = editing; if (!i) return;
-  $("#delete-text").innerHTML = `Delete <b>${esc(i.title)}${i.kind === "season" ? ` season ${i.season}` : ""}</b>? It's removed from the CSV. (GitHub keeps the file's history if you ever need it back.)`;
+  $("#delete-text").innerHTML = i.kind === "towatch"
+    ? `Remove <b>${esc(i.title)}</b> from your To Watch list?`
+    : `Delete <b>${esc(i.title)}${i.kind === "season" ? ` season ${i.season}` : ""}</b>? It's removed from the CSV. (GitHub keeps the file's history if you ever need it back.)`;
   $("#delete-confirm").hidden = false; $("#delete-yes").focus();
 };
 $("#delete-no").onclick = () => { $("#delete-confirm").hidden = true; };
 $("#delete-yes").onclick = async () => {
   const i = editing, msg = $("#add-msg"), btn = $("#delete-yes");
-  const what = i.kind === "movie" ? i.title : `${i.title} season ${i.season}`;
+  const what = i.kind === "season" ? `${i.title} season ${i.season}` : i.title;
   btn.disabled = true; err(msg, "");
   try {
-    await submitIssue(`Delete ${i.kind === "movie" ? "movie" : "TV"}: ${what}`, null,
+    await submitIssue(`Delete ${i.kind === "movie" ? "movie" : i.kind === "towatch" ? "to watch" : "TV"}: ${what}`, null,
       [["Row", String(i.row)], ["Original", JSON.stringify(i.orig)]], `deleting ${what}`);
     dlg.close();
   } catch (ex) { handleGhError(ex, msg); }
