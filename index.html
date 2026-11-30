@@ -189,6 +189,7 @@
   .rv-vs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
   .rv-v { display: flex; gap: 10px; align-items: center; font-size: 14px; }
   .up { color: #3fae5a; } .down { color: #e0645a; }
+  .watching-pill { border-color: var(--series-1); color: var(--series-1); font-weight: 600; }
   .svc.mine { background: var(--series-1); color: var(--accent-ink); border-color: var(--series-1); }
   .svc.other { background: transparent; color: var(--text-secondary); border-color: var(--border); font-weight: 500; }
   .svc .new { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 800; letter-spacing: .04em;
@@ -623,6 +624,7 @@ const VIEWS = {
   all: {
     title: "Everything",
     items: () => [...movies, ...seasons].filter(i => i.countYear === state.year),
+    listItems: () => [...watchingNow(), ...movies.filter(i => i.countYear === state.year), ...seasons.filter(i => i.countYear === state.year && i.state === "Finished")],
     panels: items => [
       { dim: "type", title: "Movies vs TV seasons" },
       ...(items.some(i => i.date) ? [{ dim: "month", title: "By month", note: undatedNote(items) }] : []),
@@ -633,11 +635,10 @@ const VIEWS = {
     cols: [
       { k: "kind", h: "Type", v: i => i.kind === "movie" ? "Movie" : "TV", html: i => `<span class="pill">${i.kind === "movie" ? "Movie" : "TV"}</span>` },
       { k: "title", h: "Title", v: i => i.title, html: titleCell },
-      { k: "date", h: "Date", v: i => i.date ? +i.date : 0, html: i => i.date ? fmtDate(i.date) : "—" },
+      { k: "date", h: "Date", v: i => i.state === "Watching" ? Infinity : i.date ? +i.date : 0, html: i => i.state === "Watching" ? watchingPill : i.date ? fmtDate(i.date) : "—" },
       { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => Number.isFinite(i.rating) ? i.rating : "" },
       { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
-      { k: "status", h: "Status", v: i => i.kind === "season" && i.state === "Dropped" ? "Dropped" : i.status,
-        html: i => esc(i.kind === "season" && i.state === "Dropped" ? `${i.status} · Dropped` : i.status) },
+      { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
     ],
     search: i => [i.title, i.country, i.status, i.state],
   },
@@ -673,6 +674,8 @@ const VIEWS = {
   tv: {
     title: "TV seasons",
     items: () => seasons.filter(i => i.countYear === state.year),
+    // Seasons in progress at the top; dropped seasons aren't listed.
+    listItems: () => [...watchingNow(), ...seasons.filter(i => i.countYear === state.year && i.state === "Finished")],
     panels: items => [
       { dim: "outcome", title: "Finished vs dropped" },
       { dim: "month", title: "By month finished" },
@@ -685,8 +688,9 @@ const VIEWS = {
       { k: "title", h: "Show", v: i => i.title, html: titleCell },
       { k: "season", h: "Season", num: true, v: i => i.season, html: i => i.season },
       { k: "start", h: "Started", v: i => i.start ? +i.start : 0, html: i => i.start ? fmtDate(i.start, i.start.getFullYear() !== state.year) : "—" },
-      { k: "date", h: "Finished", v: i => i.date ? +i.date : 0, html: i => i.date ? fmtDate(i.date) + (i.state === "Dropped" ? ` <span class="pill">Dropped</span>` : "") : "—" },
-      { k: "days", h: "Days", num: true, v: i => i.days || 0, html: i => i.days || "" },
+      { k: "date", h: "Finished", v: i => i.state === "Watching" ? Infinity : i.date ? +i.date : 0, html: i => i.state === "Watching" ? watchingPill : i.date ? fmtDate(i.date) : "—" },
+      { k: "days", h: "Days", num: true, v: i => i.state === "Watching" ? daySoFar(i) || 0 : i.days || 0,
+        html: i => i.state === "Watching" ? (daySoFar(i) ? `<span class="dim-year">day ${daySoFar(i)}</span>` : "") : i.days || "" },
       { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => Number.isFinite(i.rating) ? i.rating : "" },
       { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
       { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
@@ -694,6 +698,10 @@ const VIEWS = {
     search: i => [i.title, i.country, i.status, i.state, "season " + i.season],
   },
 };
+// Seasons you're in the middle of. They belong to the current year until you finish them.
+const watchingNow = () => state.year === new Date().getFullYear() ? seasons.filter(i => i.state === "Watching") : [];
+const watchingPill = `<span class="pill watching-pill">Watching</span>`;
+const daySoFar = i => i.start ? daysBetween(i.start, parseISO(todayISO())) : null;
 function undatedNote(items) {
   const n = items.filter(i => i.kind === "movie" && !i.date).length;
   return n ? `${plural(n, "movie")} logged before dates were tracked ${n === 1 ? "isn't" : "aren't"} shown here` : "";
@@ -763,7 +771,10 @@ function render() {
       }
     }
   }
-  if (isList) renderList(view, all, items);
+  if (isList) {
+    const listAll = view.listItems ? view.listItems() : all;
+    renderList(view, listAll, listAll.filter(matches(scope)));
+  }
 }
 
 // ---------- Year in review ----------
@@ -999,14 +1010,19 @@ function renderList(view, all, items) {
     .filter(i => !q || view.search(i).join(" ").toLowerCase().includes(q));
   const col = view.cols.find(c => c.k === ss.key);
   if (col) rows.sort((a, b) => { const x = col.v(a), y = col.v(b); const r = typeof x === "number" ? x - y : String(x).localeCompare(String(y)); return ss.asc ? r : -r; });
-  else if (curScope() !== "movies") rows.sort((a, b) => (b.date || 0) - (a.date || 0));   // newest first
+  else if (curScope() !== "movies") rows.sort((a, b) => (b.state === "Watching") - (a.state === "Watching") || (b.date || 0) - (a.date || 0));   // watching, then newest
   const t = $("#list-table");
   const editable = !!slug;
   t.innerHTML = `<thead><tr>${view.cols.map(c => `<th data-k="${c.k}" class="${c.num ? "num" : ""}"${ss.key === c.k ? ` aria-sort="${ss.asc ? "ascending" : "descending"}"` : ""}>${c.h}</th>`).join("")}${editable ? `<th class="noclick"><span class="sr">Edit</span></th>` : ""}</tr></thead>
     <tbody>${rows.map(i => `<tr>${view.cols.map(c => `<td class="${c.num ? "num" : ""}">${c.html(i)}</td>`).join("")}${editable
-        ? `<td class="act-cell"><button class="edit-btn" type="button" data-kind="${i.kind}" data-row="${i.row}" aria-label="Edit ${esc(i.title)}${i.kind === "season" ? " season " + i.season : ""}" title="Edit or delete">✎</button></td>` : ""}</tr>`).join("") ||
+        ? `<td class="act-cell"><div class="tw-acts">${i.state === "Watching" ? `
+          <button class="btn ghost" type="button" data-lfinish="${i.row}">Finish</button>
+          <button class="btn ghost" type="button" data-ldrop="${i.row}">Drop</button>` : ""}
+          <button class="edit-btn" type="button" data-kind="${i.kind}" data-row="${i.row}" aria-label="Edit ${esc(i.title)}${i.kind === "season" ? " season " + i.season : ""}" title="Edit or delete">✎</button></div></td>` : ""}</tr>`).join("") ||
       `<tr><td colspan="${view.cols.length + (editable ? 1 : 0)}" style="color:var(--text-secondary);padding:16px 8px">Nothing matches.</td></tr>`}</tbody>`;
   t.querySelectorAll(".edit-btn").forEach(b => b.onclick = () => openEdit(b.dataset.kind === "movie" ? movies[+b.dataset.row] : seasons[+b.dataset.row]));
+  t.querySelectorAll("[data-lfinish]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.lfinish]; openFinish(i.title, i.season, "Finished"); });
+  t.querySelectorAll("[data-ldrop]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.ldrop]; openFinish(i.title, i.season, "Dropped"); });
   t.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
     if (ss.key === th.dataset.k) ss.asc = !ss.asc; else { ss.key = th.dataset.k; ss.asc = ["title", "country", "status", "kind", "order"].includes(ss.key); }
     render();
@@ -1021,7 +1037,7 @@ function renderList(view, all, items) {
 
   $("#list-title").textContent = `${f.size ? "Matching " + view.title.toLowerCase() : view.title} · ${state.year}`;
   $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${all.length} shown`
-    : `${curScope() === "movies" ? "In the order you logged them" : "Newest first"} · click a column to sort · use Breakdown to filter`;
+    : `${curScope() === "movies" ? "In the order you logged them" : curScope() === "tv" ? "What you're watching, then newest finished" : "Newest first"} · click a column to sort · use Breakdown to filter`;
   $("#search").placeholder = `Search ${view.title.toLowerCase()}…`;
 }
 
