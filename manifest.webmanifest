@@ -2,6 +2,7 @@
   "name": "WatchLog",
   "short_name": "WatchLog",
   "description": "Movies and TV I've watched, and what's on my list to watch.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

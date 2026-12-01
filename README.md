@@ -1,11 +1,47 @@
 # WatchLog
 
-Movies and TV seasons I watch, by year, with a dashboard on GitHub Pages:
-**https://frulming.github.io/WatchLog/**
+A log of the movies and TV seasons you watch, with a dashboard on GitHub Pages: posters, stats by year, a To Watch list
+that shows where each title is streaming, suggestions, what's new on your services, and a monthly recap by email.
+Everything lives in your own GitHub repo; nobody else's data is mixed in.
+
+Your dashboard is at **https://YOUR-GITHUB-NAME.github.io/WatchLog/** (the repo name at the end, if you called it something else).
+
+## Set up your own WatchLog (about 15 minutes, once)
+
+1. **Make a free GitHub account** at [github.com](https://github.com) if you don't have one.
+2. **Copy WatchLog:** open the [WatchLog template](https://github.com/frulming/watchlog-template) → green **Use this template** →
+   **Create a new repository**. Name it `WatchLog`, keep it **Public**, and click **Create repository**.
+   (Public is required for the free dashboard; it means anyone with the link can see your list.)
+3. **Get two free movie-data keys:**
+   - **OMDb** (posters, IMDb ratings, cast): [omdbapi.com/apikey.aspx](https://www.omdbapi.com/apikey.aspx) → FREE → you'll get an email; click its activation link.
+   - **TMDB** (streaming services, suggestions, plots): sign up at [themoviedb.org](https://www.themoviedb.org/signup) → your avatar → **Settings → API** →
+     request a **Developer** key. For "Application URL" use your dashboard address from above. Copy the **API Key** (or the long "Read Access Token"; either works).
+4. **Add the keys to your repo:** your repo → **Settings → Secrets and variables → Actions → New repository secret**.
+   Add one named `OMDB_API_KEY` and one named `TMDB_API_KEY`, each with its key as the value.
+5. **Turn on the dashboard:** **Settings → Pages** → under "Build and deployment", Source: **GitHub Actions**.
+   Then the **Actions** tab (if it asks, click **I understand my workflows, go ahead and enable them**) → **Deploy dashboard** → **Run workflow**.
+   After about a minute your dashboard is live at the address above.
+6. **Let the dashboard save for you:** open your dashboard and click the **VHS tape** (top right). The first time, it walks you
+   through making a GitHub token (WatchLog only, **Issues: Read and write**) and pasting it in. It's kept in that browser only;
+   on another device or the installed phone app, it asks once more.
+7. **Pick your streaming services:** dashboard → **To Watch → My services**.
+
+Optional:
+- **Not in US Central time?** **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+  `WATCHLOG_TZ` = your time zone, e.g. `America/New_York` or `America/Los_Angeles`. ("Today" for new entries and email dates use it.)
+- **On your phone:** open the dashboard in Safari and tap **Install** (Share → Add to Home Screen).
+- **A Jellyfin server at home:** see [Jellyfin](#jellyfin) below.
+
+### Staying up to date
+Every Sunday, **Actions → Update WatchLog** copies the newest version of the dashboard and scripts from the
+[original WatchLog](https://github.com/frulming/WatchLog). It never touches your `data/` folder. You can also run it any time.
+GitHub doesn't let it update the automatic jobs themselves without permission; to allow that, make one more fine-grained token
+(WatchLog only; **Contents** and **Workflows**: Read and write) and add it as a repository secret named `WATCHLOG_UPDATE_TOKEN`.
+Without it, everything else still updates and you'll get an email when the jobs have changed.
 
 ## Data
 - [`data/movies.csv`](data/movies.csv): one row per movie. Columns: Movie Name, Year (released), Decade, Rating, Country of Origin, Notes (New / Rewatch / Unsure), IMDb ID, Poster, Date Watched.
-  Movies with no Date Watched were logged in 2026, before dates were tracked, and count toward 2026.
+  Movies with no Date Watched count toward 2026 (from before dates were tracked).
 - [`data/towatch.csv`](data/towatch.csv): your To Watch list. Columns: Title, Type (Movie / TV), Year, Notes, Added, IMDb ID, TMDB ID, Poster, Streaming, Watch Link, Checked.
   **Streaming** lists the US subscription and free services a title is on (blank = not streaming anywhere). It's refreshed daily by **Actions → Refresh streaming info**.
 - [`data/tv.csv`](data/tv.csv): one row per season. Columns: Show, Season, Start Date, Finish Date, State (Watching / Finished / Dropped), Rating, Country of Origin, Notes, Years Aired, IMDb ID, Poster.
@@ -69,9 +105,10 @@ To remove it: `bash mac/uninstall.sh`.
 ## Automatic jobs
 | Workflow | When | What it does |
 |---|---|---|
-| **Refresh streaming info** | Daily (~4 AM Chicago) | Updates where each To Watch title streams; emails you when one lands on your services; fills in missing plots, cast and trailers. Once a week it also refreshes **Suggested** picks and **New this week** |
+| **Refresh streaming info** | Daily (~4 AM US Central) | Updates where each To Watch title streams; emails you when one lands on your services; fills in missing plots, cast and trailers. Once a week it also refreshes **Suggested** picks and **New this week** |
 | **Monthly recap** | 1st of each month (~7 AM) | Emails last month's highlights: what you watched, top rated, still watching, what's on your services, suggestions |
 | **Jellyfin update** | When the Mac uploads (weekly) | Emails you when a To Watch title is newly on Jellyfin |
+| **Update WatchLog** | Sundays | Copies the newest dashboard and scripts from the original WatchLog (copies only; never your data) |
 | **Health check** | Mondays (~8 AM) | Checks the OMDb and TMDB keys, that streaming info is fresh, the data files, failed runs and that the dashboard loads. **Emails only if something is wrong** |
 
 Every job can also be run by hand from the **Actions** tab. Suggestions come from TMDB's recommendations for movies you rated 8 or higher and shows you finished with an 8+ or are watching now, limited to your services: up to 12 movies and 8 TV shows, shown in separate sections on the **Suggested** tab; **Not interested** hides one for good (stored as `dismissed` in `data/settings.json`).
