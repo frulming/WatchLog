@@ -1128,18 +1128,26 @@ def health():
     # Recent failed runs of the automation (last 8 days).
     token, repo = os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", "")
     if token and repo:
-        since = (today() - datetime.timedelta(days=8)).isoformat()
+        since = (today() - datetime.timedelta(days=7)).isoformat()   # since last week's check
         try:
-            req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/runs?status=failure&per_page=50&created=%3E%3D{since}",
+            req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/runs?status=completed&per_page=100&created=%3E%3D{since}",
                                          headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
             with urllib.request.urlopen(req, timeout=20) as r:
                 runs = json.load(r).get("workflow_runs", [])
-            names = {}
-            for run in runs:
+            by_name = {}
+            for run in runs:                                  # newest first
                 if run.get("name") != "Health check":
-                    names.setdefault(run.get("name"), run.get("html_url"))
-            for n, link in names.items():
-                problems.append(f"**{n}** failed at least once this week: {link}")
+                    by_name.setdefault(run.get("name"), []).append(run)
+            for n, rs in by_name.items():
+                failed = [r for r in rs if r.get("conclusion") == "failure"]
+                if not failed:
+                    continue
+                if n == "Save entry from issue":              # every save matters, even if later ones worked
+                    issues = ", ".join(f"#{(r.get('display_title') or '').split('#')[-1]}" if "#" in (r.get("display_title") or "") else r.get("display_title", "")
+                                       for r in failed[:5])
+                    problems.append(f"**{n}** failed {len(failed)}× this week ({issues}). Latest: {failed[0].get('html_url')}")
+                elif rs[0].get("conclusion") == "failure":    # others: only if it's still failing
+                    problems.append(f"**{n}** is failing (latest run): {rs[0].get('html_url')}")
         except Exception as e:
             print(f"Couldn't read recent runs: {e}", file=sys.stderr)
         # Is the dashboard itself up?
@@ -1190,9 +1198,14 @@ def from_issue():
             msg += clear_from_towatch(form)
             drop_suggestion(title=form.get("Movie Name") or form.get("Show") or "")
     except Problem as e:
+        # Not a breakdown: the entry itself needs fixing. Explain on the issue (the dashboard shows it) and leave it
+        # open to edit and retry, but end the run normally so the weekly health check doesn't report it as broken.
         print(e, file=sys.stderr)
         result(f"❌ Couldn't save this: {e}\n\nEdit the issue to fix it and it will be retried.")
-        sys.exit(1)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                f.write("status=rejected\n")
+        return
     result(msg)
     print(msg.split("\n")[0])
 
