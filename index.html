@@ -420,7 +420,7 @@
   dialog.just-added { width: min(480px, calc(100vw - 32px)); max-width: none; padding: 0; border: 0; background: transparent; box-shadow: none; overflow: visible; cursor: pointer; }
   dialog.just-added::backdrop { background: rgba(0,0,0,.6); }
   dialog.just-added img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
-  dialog.just-added.show img { animation: tapes-in .35s cubic-bezier(.2,.9,.3,1.2) both, tapes-out .4s ease-in 4.6s both; }
+  dialog.just-added.show img { animation: tapes-in .35s cubic-bezier(.2,.9,.3,1.2) both, tapes-out .4s ease-in 2.6s both; }
   dialog.just-added.show::backdrop { animation: fade-in .25s ease both; }
   @keyframes tapes-in { from { opacity: 0; transform: scale(.85) translateY(12px); } to { opacity: 1; transform: none; } }
   @keyframes tapes-out { to { opacity: 0; transform: scale(.96); } }
@@ -1735,7 +1735,7 @@ async function submitIssue(title, label, fields, describe) {
   follow(issue.number, describe);
 }
 
-// "I have to return some videotapes." (GIF) Shown for 5 seconds after adding a movie, TV season or To Watch title.
+// "I have to return some videotapes." (GIF) Shown for 3 seconds after adding a movie, TV season or To Watch title.
 const tapesImg = new Image();
 function justAdded() {
   const d = $("#just-added");
@@ -1743,7 +1743,7 @@ function justAdded() {
   const g = $("#tapes-gif"); g.src = "return-tapes.gif#" + Date.now();   // start the GIF from the beginning
   if (!d.open) d.showModal();
   d.classList.remove("show"); void d.offsetWidth; d.classList.add("show");
-  justAdded.t = setTimeout(() => d.close(), 5000);
+  justAdded.t = setTimeout(() => d.close(), 3000);
 }
 function hideJustAdded() { clearTimeout(justAdded.t); if ($("#just-added").open) $("#just-added").close(); }
 $("#just-added").addEventListener("click", hideJustAdded);
