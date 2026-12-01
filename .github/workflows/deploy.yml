@@ -42,6 +42,11 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # One publish at a time, also when a save or the Jellyfin job starts the deploy (the setting above
+    # doesn't always carry over to those); a newer one waits instead of failing.
+    concurrency:
+      group: pages-publish
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

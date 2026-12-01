@@ -33,6 +33,8 @@ jobs:
         startsWith(github.event.issue.title, 'Update settings:') ||
         startsWith(github.event.issue.title, 'Dismiss suggestion:') )
     runs-on: ubuntu-latest
+    outputs:
+      status: ${{ steps.save.outputs.status }}
     permissions:
       contents: write
       issues: write
@@ -46,6 +48,7 @@ jobs:
           python-version: "3.12"
 
       - name: Save to CSV
+        id: save
         env:
           RESULT_FILE: ${{ runner.temp }}/result.txt
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
@@ -55,6 +58,7 @@ jobs:
 
       # Nice-to-have: never blocks saving the entry.
       - name: Plot, cast and trailer
+        if: steps.save.outputs.status != 'rejected'
         continue-on-error: true
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
@@ -63,22 +67,32 @@ jobs:
         run: python scripts/watchlog.py --details
 
       - name: Commit and push
+        if: steps.save.outputs.status != 'rejected'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add data/
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
           git commit -m "Save entry from #${{ github.event.issue.number }}"
           git pull --rebase
           git push
 
       - name: Comment and close
-        if: success()
+        if: success() && steps.save.outputs.status != 'rejected'
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT_FILE: ${{ runner.temp }}/result.txt
         run: |
           gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE"
           gh issue close   ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY"
+
+      # The entry needs fixing (e.g. already on the list): say why, keep the issue open to edit and retry.
+      - name: Explain why it wasn't saved
+        if: success() && steps.save.outputs.status == 'rejected'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT_FILE: ${{ runner.temp }}/result.txt
+        run: gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE"
 
       - name: Report problem
         if: failure()
@@ -91,6 +105,7 @@ jobs:
 
   deploy:
     needs: save
+    if: needs.save.outputs.status != 'rejected'
     uses: ./.github/workflows/deploy.yml
     permissions:
       contents: read
