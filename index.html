@@ -38,7 +38,15 @@
   body { margin: 0; background: var(--surface-0); color: var(--text-primary);
          font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .wrap { max-width: 1400px; margin: 0 auto; padding: max(28px, calc(env(safe-area-inset-top) + 12px)) max(20px, env(safe-area-inset-right)) 64px max(20px, env(safe-area-inset-left)); }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  /* WatchLog centered; search, year and the tape on the right */
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; margin-bottom: 18px; }
+  header > div:first-child { grid-column: 2; text-align: center; }
+  header .head-tools { grid-column: 3; justify-self: end; }
+  @media (max-width: 1180px) {   /* not enough room beside it: title on top, tools centered below */
+    header { grid-template-columns: 1fr; }
+    header > div:first-child, header .head-tools { grid-column: 1; }
+    header .head-tools { justify-self: center; }
+  }
   h1 { font-size: 26px; margin: 0; letter-spacing: -0.01em; }
   .sub { color: var(--text-secondary); margin: 4px 0 0; font-size: 14px; }
   .head-tools { display: flex; align-items: center; gap: 10px; }
@@ -143,6 +151,8 @@
   #list-table .mv span:not(.thumb) { font-size: 15.5px; font-weight: 500; }
   .list-scroll th { position: sticky; top: 0; background: var(--surface-1); cursor: pointer; user-select: none; z-index: 1; }
   .list-scroll th[aria-sort]::after { content: " ▾"; }
+  #tw-table th[data-twk] { cursor: pointer; user-select: none; }
+  #tw-table th[data-twk]:hover { color: var(--text-primary); }
   .list-scroll th[aria-sort="ascending"]::after { content: " ▴"; }
   .mv { display: flex; align-items: center; gap: 14px; }
   .thumb { width: 64px; height: 96px; border-radius: 5px; object-fit: cover; flex: none; background: var(--grid); display: inline-block;
@@ -478,7 +488,7 @@
     .m-only { display: block; }
     .list-tools { display: flex; gap: 8px; }
     .list-tools input { flex: 1; min-width: 0; }
-    #m-sort { flex: none; max-width: 46%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
+    #m-sort, #tw-sort { flex: none; max-width: 46%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
     #tw-table .col-stream { display: none; }
     #tw-table thead { display: none; }
     .m-badges { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; }
@@ -612,7 +622,8 @@
       <button class="chip off" type="button" id="tw-mine" aria-pressed="false">On my services</button>
       <button class="chip off" type="button" id="tw-next" aria-pressed="false">★ Next up</button>
     </div>
-    <div class="list-tools"><input id="tw-search" type="search" placeholder="Search your To Watch list…" aria-label="Search To Watch"></div>
+    <div class="list-tools"><input id="tw-search" type="search" placeholder="Search your To Watch list…" aria-label="Search To Watch">
+      <select id="tw-sort" class="m-only" aria-label="Sort"></select></div>
     <div class="list-scroll"><table id="tw-table"></table></div>
     <p class="credit">Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>,
       via <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Subscription and free services only; rentals aren't listed.
@@ -1431,6 +1442,28 @@ async function actOnSuggestion(tmdbId, action, btn) {
     handledSuggestions.add(tmdbId); renderSuggestions();
   } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
 }
+// To Watch column sorting: click Title / Type / Streaming on / Length; again to reverse; a third time for the usual order.
+const twSort = { key: "", asc: true };
+const TW_SORTS = [["", "Usual order"], ["title:1", "Title: A–Z"], ["title:0", "Title: Z–A"], ["type:1", "Type: movies first"], ["type:0", "Type: TV first"],
+  ["stream:1", "Streaming: A–Z"], ["stream:0", "Streaming: Z–A"], ["length:1", "Length: shortest"], ["length:0", "Length: longest"]];
+function twCompare(info) {
+  const firstSvc = i => { const { onMine } = info.get(i); return [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a))[0] || ""; };
+  const byTitle = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
+  const usual = (a, b) => info.get(a).rank - info.get(b).rank || byTitle(a, b);
+  if (!twSort.key) return usual;
+  const dir = twSort.asc ? 1 : -1;
+  const last = (va, vb) => (va === null) - (vb === null);          // blanks always go to the bottom
+  return (a, b) => {
+    let va, vb;
+    if (twSort.key === "title") return dir * byTitle(a, b);
+    if (twSort.key === "type") { va = a.type; vb = b.type; }
+    if (twSort.key === "stream") { va = firstSvc(a) || null; vb = firstSvc(b) || null; }
+    if (twSort.key === "length") { va = a.type === "Movie" && a.runtime ? a.runtime : null; vb = b.type === "Movie" && b.runtime ? b.runtime : null; }
+    if (va === null || vb === null) return last(va, vb) || byTitle(a, b);
+    const c = typeof va === "number" ? va - vb : va.localeCompare(vb, undefined, { sensitivity: "base" });
+    return dir * c || byTitle(a, b);
+  };
+}
 function renderToWatch() {
   const q = $("#tw-search").value.trim().toLowerCase(), mine = myServices(), hasMine = mine.size > 0;
   const ofType = towatch.filter(i => tw.type === "all" || i.type === tw.type);
@@ -1440,7 +1473,7 @@ function renderToWatch() {
     .filter(i => !tw.mine || info.get(i).onMine.length)
     .filter(i => !tw.next || i.next)
     .filter(i => !q || [i.title, i.notes, i.year, i.streaming.join(" ")].join(" ").toLowerCase().includes(q))
-    .sort((a, b) => info.get(a).rank - info.get(b).rank || a.title.localeCompare(b.title));
+    .sort(twCompare(info));
 
   document.querySelectorAll(".tab[data-twtype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.twtype === tw.type)));
   document.querySelectorAll(".tab[data-twlen]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.twlen === tw.len)));
@@ -1459,7 +1492,9 @@ function renderToWatch() {
     + (rows.length !== ofType.length ? ` · ${rows.length} shown` : "");
 
   const t = $("#tw-table"), editable = !!slug;
-  t.innerHTML = `<thead><tr><th class="noclick">Title</th><th class="noclick col-type">Type</th><th class="noclick col-stream">Streaming on</th><th class="noclick col-notes">Length</th><th class="noclick col-notes">Notes</th>${editable ? `<th class="noclick"><span class="sr">Actions</span></th>` : ""}</tr></thead>
+  $("#tw-sort").innerHTML = TW_SORTS.map(([v, l]) => `<option value="${v}"${v === (twSort.key ? `${twSort.key}:${twSort.asc ? 1 : 0}` : "") ? " selected" : ""}>⇅ ${esc(l)}</option>`).join("");
+  const th = (k, label, cls = "") => `<th data-twk="${k}" class="${cls}" title="Sort by ${label.toLowerCase()}"${twSort.key === k ? ` aria-sort="${twSort.asc ? "ascending" : "descending"}"` : ""}>${label}</th>`;
+  t.innerHTML = `<thead><tr>${th("title", "Title")}${th("type", "Type", "col-type")}${th("stream", "Streaming on", "col-stream")}${th("length", "Length", "col-notes")}<th class="noclick col-notes">Notes</th>${editable ? `<th class="noclick"><span class="sr">Actions</span></th>` : ""}</tr></thead>
     <tbody>${rows.map(i => {
       const { onMine, fresh } = info.get(i);
       const dim = hasMine && i.streaming.length && !onMine.length && !i.next;
@@ -1480,6 +1515,13 @@ function renderToWatch() {
         <button class="btn ghost" type="button" data-watched="${i.row}" title="Log it in your watch log and take it off this list">Watched<span class="hide-sm"> it</span></button>
         <button class="edit-btn" type="button" data-twedit="${i.row}" aria-label="Edit ${esc(i.title)}" title="Edit or delete">✎</button></div></td>` : ""}
     </tr>`; }).join("") || `<tr><td colspan="6" style="color:var(--text-secondary);padding:16px 8px">${towatch.length ? "Nothing matches." : "Your To Watch list is empty. Click the tape to add something."}</td></tr>`}</tbody>`;
+  t.querySelectorAll("th[data-twk]").forEach(h => h.onclick = () => {
+    const k = h.dataset.twk;
+    if (twSort.key !== k) { twSort.key = k; twSort.asc = true; }      // first click: A–Z / shortest first
+    else if (twSort.asc) twSort.asc = false;                           // second: reversed
+    else twSort.key = "";                                              // third: back to the usual order
+    renderToWatch();
+  });
   t.querySelectorAll("[data-twedit]").forEach(b => b.onclick = () => openEdit(towatch[+b.dataset.twedit]));
   t.querySelectorAll("[data-watched]").forEach(b => b.onclick = () => openWatched(towatch[+b.dataset.watched]));
   t.querySelectorAll("[data-star]").forEach(b => b.onclick = () => toggleNext(towatch[+b.dataset.star], b));
@@ -1647,6 +1689,7 @@ document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => { st
 document.querySelectorAll(".tab[data-scope]").forEach(t => t.onclick = () => { state.chartScope = t.dataset.scope; render(); });
 $("#year").onchange = e => { state.year = +e.target.value; Object.values(filters).forEach(f => f.clear()); render(); };
 $("#search").oninput = () => render();
+$("#tw-sort").onchange = e => { const [k, a] = e.target.value.split(":"); twSort.key = k || ""; twSort.asc = a === "1"; renderToWatch(); };
 $("#m-sort").onchange = e => { const ss = sortState[curScope()], [k, a] = e.target.value.split(":"); ss.key = k || undefined; ss.asc = a === "1"; render(); };
 
 // ---------- Data ----------
