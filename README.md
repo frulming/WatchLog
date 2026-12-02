@@ -54,9 +54,9 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 |---|---|
 | Log a movie | Dashboard → the **VHS tape** (top right) → Movie. Only name and rating are needed; the date defaults to today |
 | Start a movie I'll finish later | The tape → Movie → Progress: **Still watching**. It shows under *Watching now* (and *Still watching* on the Movies tab) and isn't counted until you **Finish** it, with a rating; it then counts toward the day you finished. **Stop** removes it |
-| Start a TV season | the **VHS tape** (top right) → TV season → Progress: Watching |
+| Start a TV season | the **VHS tape** (top right) → **TV Show** → Progress: Watching |
 | Finish or drop a season | **Finish** / **Drop** under *Watching now* on the dashboard |
-| Log a season I already finished | the **VHS tape** (top right) → TV season → Progress: Finished, with start and finish dates |
+| Log a season I already finished | the **VHS tape** (top right) → **TV Show** → Progress: Finished, with start and finish dates |
 | See another year | Year menu at the top right |
 | Add something to watch later | The tape → **To Watch** |
 | Mark what I can actually watch | **To Watch → My services** (titles on them go to the top; you get an email when one arrives) |
