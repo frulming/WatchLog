@@ -535,6 +535,7 @@
   .install-banner .btn { padding: 8px 16px; }
   .foot { text-align: center; padding: 0 0 calc(24px + env(safe-area-inset-bottom)); }
   .foot .link { font-size: 14px; }
+  .foot-updated { margin: 0 0 8px; font-size: 13px; }
   .icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
     font-size: 20px; line-height: 1; cursor: pointer; flex: none; }
   .icon-btn.spin { animation: spin .8s linear infinite; }
@@ -617,7 +618,6 @@
   <header>
     <div>
       <h1>WatchLog</h1>
-      <p class="sub" id="updated">Loading…</p>
     </div>
     <div class="head-tools">
       <div class="gsearch">
@@ -745,7 +745,7 @@
     <div class="list-scroll"><table id="list-table"></table></div>
   </section>
 </div>
-<footer class="foot" id="foot"><button class="link" type="button" id="install-link" hidden>📲 Install app</button></footer>
+<footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="install-link" hidden>📲 Install app</button></footer>
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 
 <dialog id="detail" class="wide" aria-labelledby="dt-title"><div id="detail-body"></div></dialog>
@@ -1945,7 +1945,7 @@ async function loadData() {
   moviesWatching = allMovies.filter(m => m.state === "Watching");
   seasons = toSeasons(tt); towatch = toToWatch(wt); buildHistory();
   towatch.forEach(addJellyfin); suggestions.forEach(addJellyfin);
-  $("#updated").innerHTML = `${plural(movies.length, "movie")} · ${plural(seasons.length, "TV season")} logged<span class="hide-sm"> · refreshed ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>`;
+  $("#updated").textContent = `Refreshed ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
   const uniq = a => [...new Set(a.filter(Boolean))].sort();
   $("#country-list").innerHTML = uniq([...movies, ...seasons].map(i => i.country)).map(c => `<option value="${esc(c)}">`).join("");
   $("#show-list").innerHTML = uniq(seasons.map(i => i.title)).map(c => `<option value="${esc(c)}">`).join("");
