@@ -84,6 +84,8 @@
   .charts-title { font-size: 16px; margin: 0; }
   .charts-head .tabs { margin-bottom: 0; }
   .charts-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  #charts.collapsed .charts-head { margin-bottom: 0; }
+  #charts.collapsed .charts-head > :not(#charts-toggle), #charts.collapsed #panels { display: none; }
   .tabs.mini { margin: 0; padding: 3px; }
   .tabs.mini .tab { padding: 5px 13px; font-size: 13.5px; }
   .panels { columns: 2 340px; column-gap: 44px; column-rule: 1px solid var(--border); }
@@ -665,9 +667,10 @@
     <div id="wall-grid"></div>
   </section>
 
-  <section class="card charts" id="charts">
+  <section class="card charts collapsed" id="charts">
     <div class="charts-head">
-      <h2 class="charts-title">Breakdown</h2>
+      <button class="still-toggle" type="button" id="charts-toggle" aria-expanded="false" aria-controls="panels">
+        <h2 class="charts-title">Breakdown</h2><span class="still-sum">genres, ratings, countries and more</span><span class="chev" aria-hidden="true">▸</span></button>
       <div class="tabs mini" role="tablist" aria-label="Breakdown of">
         <button class="tab" role="tab" data-scope="all">All</button>
         <button class="tab" role="tab" data-scope="movies">Movies</button>
@@ -1373,14 +1376,29 @@ function topOf(items, get, min = 1) {
 }
 function renderReview() {
   const el = $("#review"), y = state.year, now = new Date();
-  const ms = movies.filter(i => i.countYear === y), done = seasons.filter(i => i.countYear === y && i.state === "Finished");
+  const sc = rvScope;
+  const ms = sc === "tv" ? [] : movies.filter(i => i.countYear === y), done = sc === "movies" ? [] : seasons.filter(i => i.countYear === y && i.state === "Finished");
   const all = [...ms, ...done];
-  if (!all.length) { el.innerHTML = `<div class="empty">Nothing logged for ${y} yet.</div>`; return; }
   const soFar = y === now.getFullYear() && now.getMonth() < 11 ? " so far" : "";
+  const tabs = `<div class="tabs mini" role="tablist" aria-label="Year in review for">${[["all", "All"], ["movies", "Movies"], ["tv", "TV Shows"]]
+    .map(([k, n]) => `<button class="tab" role="tab" data-rv="${k}" aria-selected="${sc === k}">${n}</button>`).join("")}</div>`;
+  const head = `<div class="card-head"><div><h2>${y} in review${soFar}</h2><p class="note">${sc === "movies" ? `Movies you watched in ${y}.` : sc === "tv" ? `TV seasons you finished in ${y}.` : `Movies you watched in ${y} and TV seasons you finished.`}</p></div>${tabs}</div>`;
+  const wire = () => el.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => { rvScope = b.dataset.rv; renderReview(); });
+  if (!all.length) {
+    el.innerHTML = head + `<div class="empty">${sc === "tv" ? `No TV seasons finished in ${y} yet. A season counts once you finish it.` : sc === "movies" ? `No movies watched in ${y} yet.` : `Nothing logged for ${y} yet.`}</div>`;
+    wire(); return;
+  }
   const mins = ms.reduce((t, i) => t + (i.runtime || 0), 0), noRt = ms.filter(i => !i.runtime).length;
   const rewatches = ms.filter(i => i.status === "Rewatch").length;
   const countries = new Set(all.map(i => i.country).filter(Boolean)).size;
-  const tiles = [
+  const seasonRewatches = done.filter(i => i.status === "Rewatch").length;
+  const timedAll = done.filter(i => i.days);
+  const tiles = sc === "tv" ? [
+    [fmt(done.length), done.length === 1 ? "TV season finished" : "TV seasons finished"],
+    [fmt(new Set(done.map(i => i.imdb || normTitle(i.title))).size), "shows"],
+    [timedAll.length ? fmt(Math.round(timedAll.reduce((t, i) => t + i.days, 0) / timedAll.length)) : "–", "days per season, on average"],
+    [`${Math.round(100 * (done.length - seasonRewatches) / done.length)}%`, `new to you (${plural(seasonRewatches, "rewatch").replace(/hs$/, "hes")})`],
+  ] : [
     [fmt(ms.length) + (done.length ? ` + ${fmt(done.length)}` : ""), done.length ? "movies + TV seasons" : "movies"],
     [mins ? fmt(Math.round(mins / 60)) : "–", "hours of movies" + (mins && noRt ? ` (${noRt} without a runtime)` : "")],
     [ms.length ? `${Math.round(100 * (ms.length - rewatches) / ms.length)}%` : "–", `new to you (${fmt(rewatches)} rewatches)`],
@@ -1393,19 +1411,20 @@ function renderReview() {
   const castOf = i => i.kind === "season" ? detailOf(i).cast || [] : i.actors;
   const byRating = (p, q) => (Number.isFinite(q.rating) ? q.rating : -1) - (Number.isFinite(p.rating) ? p.rating : -1) || (q.date || 0) - (p.date || 0);
   const g = topOf(all, i => i.genres && i.genres.length ? i.genres : null);
-  if (g) facts.push(["Favourite genre", `${g[0]} · ${plural(g[1], "title")}`, null, { title: `${g[0]} in ${y}`, items: all.filter(i => has(i.genres, g[0])).sort(byRating) }]);
+  const unit = sc === "tv" ? "season" : sc === "movies" ? "movie" : "title";
+  if (g) facts.push(["Favourite genre", `${g[0]} · ${plural(g[1], unit)}`, null, { title: `${g[0]} in ${y}`, items: all.filter(i => has(i.genres, g[0])).sort(byRating) }]);
   const d = topOf(ms, i => i.directors.length ? i.directors : null, 2);
   if (d) facts.push(["Most-watched director", `${d[0]} · ${plural(d[1], "movie")}`, null, { title: `Directed by ${d[0]}`, items: ms.filter(i => has(i.directors, d[0])).sort(byRating),
     tvNote: "TV seasons aren't tracked by director." }]);
-  const a = topOf(ms, i => i.actors.length ? i.actors : null, 2);
-  if (a) facts.push(["Most-watched actor", `${a[0]} · ${plural(a[1], "movie")}`, null, { title: `With ${a[0]}`, items: all.filter(i => has(castOf(i), a[0])).sort(byRating) }]);
+  const a = sc === "tv" ? topOf(done, i => castOf(i).length ? [...new Set(castOf(i))] : null, 2) : topOf(ms, i => i.actors.length ? i.actors : null, 2);
+  if (a) facts.push(["Most-watched actor", `${a[0]} · ${plural(a[1], sc === "tv" ? "season" : "movie")}`, null, { title: `With ${a[0]}`, items: all.filter(i => has(castOf(i), a[0])).sort(byRating) }]);
   const dec = topOf(ms, i => i.decade);
   if (dec) facts.push(["Favourite decade", `${dec[0]}s · ${plural(dec[1], "movie")}`, null, { title: `Movies from the ${dec[0]}s`, items: ms.filter(i => i.decade === dec[0]).sort(byRating),
     tvNote: "Decade is counted for movies only." }]);
   const ctry = topOf(all.filter(i => i.country && i.country !== "United States"), i => i.country);
-  if (ctry) facts.push(["Top country after the US", `${ctry[0]} · ${plural(ctry[1], "title")}`, null, { title: `From ${ctry[0]}`, items: all.filter(i => i.country === ctry[0]).sort(byRating) }]);
+  if (ctry) facts.push(["Top country after the US", `${ctry[0]} · ${plural(ctry[1], unit)}`, null, { title: `From ${ctry[0]}`, items: all.filter(i => i.country === ctry[0]).sort(byRating) }]);
   const mon = topOf(all.filter(i => i.date), i => i.date.getMonth());
-  if (mon && mon[1] > 1) facts.push(["Busiest month", `${MONTHS[mon[0]]} · ${plural(mon[1], "title")}`, null, { title: `Watched in ${MONTHS[mon[0]]} ${y}`,
+  if (mon && mon[1] > 1) facts.push(["Busiest month", `${MONTHS[mon[0]]} · ${plural(mon[1], unit)}`, null, { title: `Watched in ${MONTHS[mon[0]]} ${y}`,
     items: all.filter(i => i.date && i.date.getMonth() === mon[0]).sort((p, q) => p.date - q.date) }]);
   const byLength = ms.filter(i => i.runtime).sort((p, q) => q.runtime - p.runtime), longest = byLength[0];
   if (longest) facts.push(["Longest movie", `${Math.floor(longest.runtime / 60)}h ${pad(longest.runtime % 60)}m`, longest, { title: `Longest movies of ${y}`, items: byLength,
@@ -1428,7 +1447,7 @@ function renderReview() {
   const poster = i => `<button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>`;
   const label = i => `<button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>` + (i.kind === "season" ? ` <small>S${i.season}</small>` : "");
 
-  el.innerHTML = `<div class="card-head"><div><h2>${y} in review${soFar}</h2><p class="note">Movies you watched in ${y} and TV seasons you finished.</p></div></div>
+  el.innerHTML = head + `
     <div class="rv-tiles">${tiles.map(([v, l]) => `<div class="rv-tile"><div class="value">${v}</div><div class="label">${esc(l)}</div></div>`).join("")}</div>
     <div class="rv-cols">
       <div><h3>Highlights</h3>${facts.length ? `<dl class="rv-facts">${facts.map(([k, v, i, list], n) => `<dt>${esc(k)}</dt><dd>${i ? `<button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button> · ` : ""}${list
@@ -1441,7 +1460,9 @@ function renderReview() {
       <div class="rv-vs">${versus.map(({ i, diff }) => `<div class="rv-v">${poster(i)}<div><div>${label(i)}</div>
         <div class="tiny">You ${i.rating} · IMDb ${i.imdbRating.toFixed(1)} · <b class="${diff > 0 ? "up" : "down"}">${diff > 0 ? "+" : ""}${diff.toFixed(1)}</b></div></div></div>`).join("")}</div>` : ""}`;
   el.querySelectorAll("[data-hl]").forEach(b => b.onclick = () => openHighlight(hlLists[+b.dataset.hl]));
+  wire();
 }
+let rvScope = "all";     // Year in review: All / Movies / TV Shows
 
 // ---------- To Watch ----------
 const tw = { type: "all", len: "any", mine: false, next: false };
@@ -2591,9 +2612,9 @@ function renderWall() {
       ? `<img src="${esc(i.poster)}" alt="${esc(label)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">`
       : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="wbadge">S${i.season}</span>` : ""}</button>`;
   };
-  // Each month folds up. The newest month starts open; the rest start closed (remembered while the page is open).
+  // Each month folds up. This month starts open (for past years, the last month); the rest start closed.
   const key = m => `${y}:${m}`, months = [...groups.keys()];
-  if (!wallOpen.has(y)) wallOpen.set(y, new Set([key(months[months.length - 1])]));
+  if (!wallOpen.has(y)) wallOpen.set(y, new Set([key(y === new Date().getFullYear() ? new Date().getMonth() : months[months.length - 1])]));
   const open = wallOpen.get(y), allOpen = months.every(m => open.has(key(m)));
   $("#wall-grid").innerHTML = (months.length > 1 ? `<button class="link wall-all" type="button" data-wallall>${allOpen ? "Collapse all" : "Expand all"}</button>` : "")
     + [...groups].map(([m, xs]) => { const on = open.has(key(m));
@@ -2609,6 +2630,11 @@ function renderWall() {
 const wallOpen = new Map();     // year -> open months
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 document.querySelectorAll(".tab[data-wall]").forEach(b => b.onclick = () => { wallScope = b.dataset.wall; renderWall(); });
+// Breakdown starts collapsed every time the page loads.
+$("#charts-toggle").onclick = () => {
+  const open = $("#charts").classList.toggle("collapsed") === false;
+  $("#charts-toggle").setAttribute("aria-expanded", String(open));
+};
 
 // ---------- Lists ----------
 // data/lists.json, changed through "Save list" issues. Each save sends the whole list with a timestamp ("rev");
