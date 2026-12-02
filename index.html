@@ -110,6 +110,7 @@
   .watching { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px; }
   .w-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
   .w-head h2 { font-size: 15px; margin: 0; }
+  .watching.collapsed .w-head { margin-bottom: 0; }
   .wrows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
   .wrow { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--border); border-radius: 10px; }
   .wrow .meta { flex: 1; min-width: 0; }
@@ -1736,10 +1737,17 @@ function renderWatching() {
   const list = [...moviesWatching, ...seasons.filter(i => i.state === "Watching")].sort((a, b) => (a.start || 0) - (b.start || 0));
   el.hidden = !list.length;
   if (el.hidden) return;
-  el.innerHTML = `<div class="w-head"><h2>Watching now</h2><span class="note">Finish a movie or season when you're done; it counts toward the day you finish it.</span></div>`
-    + watchingRows(list);
-  wireWatching(el);
+  const nm = list.filter(i => i.kind === "movie").length, nt = list.length - nm;
+  const sum = [nm ? plural(nm, "movie") : "", nt ? plural(nt, "TV show") : ""].filter(Boolean).join(" · ");
+  el.innerHTML = `<div class="w-head"><button class="still-toggle" type="button" aria-expanded="${nowOpen}" aria-controls="now-body">
+      <h2>Watching now</h2><span class="still-sum">${sum}</span><span class="chev" aria-hidden="true">▸</span></button>
+      ${nowOpen ? `<span class="note">Finish a movie or season when you're done; it counts toward the day you finish it.</span>` : ""}</div>`
+    + (nowOpen ? `<div id="now-body">${watchingRows(list)}</div>` : "");
+  el.classList.toggle("collapsed", !nowOpen);
+  el.querySelector(".still-toggle").onclick = () => { nowOpen = !nowOpen; renderWatching(); };
+  if (nowOpen) wireWatching(el);
 }
+let nowOpen = false;     // collapsed every time the page loads
 // "Still watching" at the top of the All, Movies and TV tabs: what you've started and not finished.
 // On All there are Movies / TV Shows tabs; the Movies and TV tabs show just their own kind.
 let stillTab = "", stillOpen = false;     // collapsed every time the page loads
