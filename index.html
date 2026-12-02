@@ -2572,7 +2572,7 @@ const nsId = e => `${e.imdb || e.show}:${e.season}`;
 function newSeasonList() {
   const hide = nsHidden(), have = (e, n) => seasons.some(s => s.season >= n && sameShow(s, { imdb: e.imdb, title: e.show }));
   return Object.values(newSeasons.shows || {})
-    .filter(e => !hide.has(nsId(e)) && !have(e, e.season))         // started it since the last check: gone
+    .filter(e => e.upcoming && !hide.has(nsId(e)) && !have(e, e.season))   // only seasons seen coming; started since the last check: gone
     .sort((a, b) => (a.status !== "out") - (b.status !== "out") || (a.status === "out" ? (b.date || "").localeCompare(a.date || "") : (a.date || "9").localeCompare(b.date || "9")));
 }
 const nsFor = i => newSeasonList().find(e => sameShow({ imdb: e.imdb, title: e.show }, i));
