@@ -1563,7 +1563,7 @@ def jellyfin_news():
 # ---------- Backfill ----------
 # ---------- New seasons ----------
 # Once a day: for each show you've logged (and haven't dropped), ask TMDB whether a season after the last one you
-# logged is out or announced. Saved to data/new-seasons.json for the dashboard; emails only when something changes.
+# logged is coming (announced or dated), and say when it comes out. Saved to data/new-seasons.json for the dashboard; emails only when something changes.
 SEASONS_JSON = os.path.join(DATA, "new-seasons.json")
 
 
@@ -1607,34 +1607,51 @@ def new_seasons():
         time.sleep(0.05)
         if not d:
             continue
-        upcoming = [s for s in d.get("seasons") or [] if (s.get("season_number") or 0) > logged]
-        if not upcoming:
-            continue
-        s = min(upcoming, key=lambda s: s["season_number"])
-        n = s["season_number"]
-        air = s.get("air_date") or ""
+        # Only seasons still to come count: one that's already out when it's first seen (a show you're catching
+        # up on, or one that ended) is never an alert. A season seen coming that then premieres shows as "out"
+        # (and emails you) until you start it, hide it, or 60 days pass.
         nxt = d.get("next_episode_to_air") or {}
-        if not air and nxt.get("season_number") == n:
-            air = nxt.get("air_date") or ""
-        try:
-            out = bool(air) and datetime.date.fromisoformat(air) <= today()
-        except ValueError:
-            air, out = "", False
-        status = "out" if out else "dated" if air else "announced"
-        if status == "announced" and d.get("status") in ("Ended", "Canceled"):
-            continue                                    # a placeholder season for a show that's over
-        entry = {
-            "show": latest[0], "imdb": imdb_id, "tmdb": tid, "logged": logged, "season": n,
-            "newer": len(upcoming), "date": air, "status": status,
-            "poster": f"https://image.tmdb.org/t/p/w342{d['poster_path']}" if d.get("poster_path") else (latest[10] if latest[10].startswith("http") else ""),
-            "since": (old_shows.get(key) or {}).get("since") if (old_shows.get(key) or {}).get("season") == n else today().isoformat(),
-        }
+        def air_of(s):
+            a = s.get("air_date") or ""
+            if not a and nxt.get("season_number") == s.get("season_number"):
+                a = nxt.get("air_date") or ""
+            try:
+                return a, bool(a) and datetime.date.fromisoformat(a) <= today()
+            except ValueError:
+                return "", False
+        later = [s for s in d.get("seasons") or [] if (s.get("season_number") or 0) > logged]
         before = old_shows.get(key) or {}
-        if before.get("season") != n or before.get("status") != status or before.get("date") != air:
-            entry["since"] = today().isoformat()
+        watched_for = next((s for s in later if before.get("upcoming") and s["season_number"] == before.get("season")), None)
+        future = [s for s in later if not air_of(s)[1]]
+        if watched_for and air_of(watched_for)[1]:
+            s, (air, _) = watched_for, air_of(watched_for)
+            status = "out"
+        elif future:
+            s = min(future, key=lambda s: s["season_number"])
+            air = air_of(s)[0]
+            status = "dated" if air else "announced"
+            if status == "announced" and d.get("status") in ("Ended", "Canceled"):
+                continue                                # a placeholder season for a show that's over
+        else:
+            continue
+        n = s["season_number"]
+        same = before.get("season") == n and before.get("status") == status and before.get("date") == air
+        entry = {
+            "show": latest[0], "imdb": imdb_id, "tmdb": tid, "logged": logged, "season": n, "upcoming": True,
+            "newer": len(future), "date": air, "status": status,
+            "poster": f"https://image.tmdb.org/t/p/w342{d['poster_path']}" if d.get("poster_path") else (latest[10] if latest[10].startswith("http") else ""),
+            "since": before.get("since") if same and before.get("since") else today().isoformat(),
+        }
+        if status == "out":
+            try:
+                if (today() - datetime.date.fromisoformat(entry["since"])).days > 60:
+                    continue
+            except ValueError:
+                pass
+        if not same:
             if status == "out":
-                news.append(f"- **{entry['show']}** season {n} is out" + (f" (since {fmt_day(air)})" if air else ""))
-            elif status == "dated" and (before.get("season") != n or before.get("date") != air):
+                news.append(f"- **{entry['show']}** season {n} is out" + (f" (premiered {fmt_day(air)})" if air else ""))
+            elif status == "dated":
                 news.append(f"- **{entry['show']}** season {n} premieres {fmt_day(air)}")
             elif before.get("season") != n:
                 news.append(f"- **{entry['show']}** season {n} has been announced (no date yet)")
