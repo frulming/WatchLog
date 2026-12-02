@@ -1,7 +1,7 @@
 // WatchLog service worker: lets the installed app open offline with the last data it saw.
 // Always tries the network first, so updates show up right away; the cache is only a fallback.
-const CACHE = "watchlog-v4";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "favicon-32.png", "return-tapes.gif"];
+const CACHE = "watchlog-v5";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "favicon-32.png", "return-tapes.gif", "magic-word.gif"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));

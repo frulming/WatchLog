@@ -518,6 +518,7 @@
   /* ---------- "I have to return some video tapes." ---------- */
   dialog.just-added { width: min(480px, calc(100vw - 32px)); max-width: none; padding: 0; border: 0; background: transparent; box-shadow: none; overflow: visible; cursor: pointer; }
   dialog.just-added::backdrop { background: rgba(0,0,0,.6); }
+  dialog.just-added img.magic { width: min(320px, 80vw); margin: 0 auto; background: #fff; }
   dialog.just-added img, dialog.just-added video { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6); background: #000; }
   dialog.just-added.show img, dialog.just-added.show video { animation: tapes-in .35s cubic-bezier(.2,.9,.3,1.2) both, tapes-out .4s ease-in var(--out-at, 2.6s) both; }
   dialog.just-added.show::backdrop { animation: fade-in .25s ease both; }
@@ -775,6 +776,7 @@
 
 <dialog id="just-added" class="just-added" aria-label="Added">
   <img id="tapes-gif" src="return-tapes.gif" alt="I have to return some videotapes." width="500" height="200">
+  <img id="magic-gif" class="magic" src="" alt="Ah ah ah, you didn't say the magic word!" width="220" height="187" hidden>
   <video id="bye-vid" src="hasta-la-vista.mp4" width="498" height="210" muted playsinline preload="none" aria-label="Hasta la vista, baby." hidden></video>
 </dialog>
 <dialog id="install" aria-labelledby="ins-title">
@@ -2009,8 +2011,8 @@ async function submitIssue(title, label, fields, describe) {
 const tapesImg = new Image();
 function justAdded(bye) {
   const d = $("#just-added"), g = $("#tapes-gif"), v = $("#bye-vid");
-  clearTimeout(justAdded.t);
-  g.hidden = !!bye; v.hidden = !bye;
+  clearTimeout(justAdded.t); afterGif = null;
+  g.hidden = !!bye; v.hidden = !bye; $("#magic-gif").hidden = true;
   if (bye) { try { v.currentTime = 0; } catch {} v.play().catch(() => {}); }
   else { v.pause(); g.src = "return-tapes.gif#" + Date.now(); }   // start the GIF from the beginning
   d.setAttribute("aria-label", bye ? "Deleted" : "Added");
@@ -2019,12 +2021,26 @@ function justAdded(bye) {
   d.classList.remove("show"); void d.offsetWidth; d.classList.add("show");
   justAdded.t = setTimeout(() => d.close(), bye ? 4300 : 3000);
 }
+// Shown for 3 seconds when someone without the GitHub token tries to add or change something; then the token setup opens.
+let afterGif = null;
+function magicWord(then) {
+  const d = $("#just-added"), m = $("#magic-gif");
+  clearTimeout(justAdded.t);
+  $("#tapes-gif").hidden = true; $("#bye-vid").hidden = true; $("#bye-vid").pause();
+  m.hidden = false; m.src = "magic-word.gif#" + Date.now();
+  d.setAttribute("aria-label", "You didn't say the magic word");
+  d.style.setProperty("--out-at", "2.6s");
+  afterGif = then;
+  if (!d.open) d.showModal();
+  d.classList.remove("show"); void d.offsetWidth; d.classList.add("show");
+  justAdded.t = setTimeout(() => d.close(), 3000);
+}
 function hideJustAdded() { clearTimeout(justAdded.t); $("#bye-vid").pause(); if ($("#just-added").open) $("#just-added").close(); }
-$("#just-added").addEventListener("close", () => $("#bye-vid").pause());
+$("#just-added").addEventListener("close", () => { $("#bye-vid").pause(); const f = afterGif; afterGif = null; if (f) setTimeout(f, 0); });
 $("#just-added").addEventListener("click", hideJustAdded);
 $("#just-added").addEventListener("cancel", () => clearTimeout(justAdded.t));
 // Load the picture ahead of time so it appears instantly.
-(window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { tapesImg.src = "return-tapes.gif"; if (slug) $("#bye-vid").preload = "auto"; });
+(window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { tapesImg.src = "return-tapes.gif"; if (slug) $("#bye-vid").preload = "auto"; if (slug && !getToken()) new Image().src = "magic-word.gif"; });
 
 // Activity feed: follow the automation's comment, then wait for the redeploy.
 function follow(num, what) {
@@ -2068,7 +2084,9 @@ function follow(num, what) {
 // ---------- Dialogs ----------
 const dlg = $("#dlg"), tokenForm = $("#token-form"), addForm = $("#add-form"), finishForm = $("#finish-form"), servicesForm = $("#services-form");
 let pending = null;  // which form to show once a token exists
-function openDlg(which) {
+function openDlg(which, afterMagic) {
+  // No token on this device: "Ah ah ah, you didn't say the magic word!" first, then the token setup.
+  if (!getToken() && !afterMagic && !dlg.open) { pending = which; magicWord(() => openDlg(which, true)); return; }
   pending = which;
   [tokenForm, addForm, finishForm, servicesForm].forEach(f => f.hidden = true);
   document.querySelectorAll(".msg").forEach(m => m.hidden = true);
