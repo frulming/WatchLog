@@ -1,17 +1,4 @@
 {
- "checked": "2026-12-01",
- "shows": {
-  "tt11717610": {
-   "date": "2023-01-24",
-   "imdb": "tt11717610",
-   "logged": 1,
-   "newer": 1,
-   "poster": "https://image.tmdb.org/t/p/w342/zWxMlVysSG9BEp9qAzZBaC97muw.jpg",
-   "season": 2,
-   "show": "American Auto",
-   "since": "2026-12-01",
-   "status": "out",
-   "tmdb": "124641"
-  }
- }
+ "checked": "2026-12-02",
+ "shows": {}
 }
