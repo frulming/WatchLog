@@ -334,6 +334,13 @@
   .lrm { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.75); color: #fff;
          font-size: 18px; line-height: 1; cursor: pointer; }
   .lrm:hover { background: var(--bad); }
+  #listcard.posters .list-scroll { display: none; }
+  #lv-toggle { flex: none; margin: 0; }
+  #lv-toggle .tab { white-space: nowrap; }
+  #listcard.posters #m-sort { display: block; flex: none; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
+  #list-grid { margin-top: 4px; }
+  .ltile small b { color: var(--text-primary); font-weight: 600; }
+  .lcheck.wbadge-s { background: rgba(0,0,0,.75); font-size: 11px; width: auto; height: auto; padding: 3px 6px; border-radius: 5px; left: auto; right: 6px; top: auto; bottom: 6px; position: absolute; }
   .tl-lists { display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow: auto; margin-bottom: 8px; }
   @media (max-width: 760px) {
     .lgrid { grid-template-columns: 1fr; }
@@ -747,13 +754,18 @@
   </section>
 
   <section class="card" id="listcard">
-    <div class="card-head"><div><h2 id="list-title">All</h2><p class="note" id="list-note"></p></div></div>
+    <div class="card-head"><div><h2 id="list-title">All</h2><p class="note" id="list-note"></p></div>
+      <div class="tabs mini" role="tablist" aria-label="Show as" id="lv-toggle" hidden>
+        <button class="tab" role="tab" data-lv="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
+        <button class="tab" role="tab" data-lv="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
+      </div></div>
     <div class="chips" id="chips" hidden></div>
     <div class="newseasons" id="new-seasons" hidden></div>
     <div class="watching watching-inline" id="watching-movies" hidden></div>
     <div class="list-tools"><input id="search" type="search" placeholder="Search…" aria-label="Search">
       <select id="m-sort" class="m-only" aria-label="Sort"></select></div>
     <div class="list-scroll"><table id="list-table"></table></div>
+    <div id="list-grid" class="lgrid-items" hidden></div>
   </section>
 </div>
 <footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="install-link" hidden>📲 Install app</button></footer>
@@ -1914,6 +1926,24 @@ function renderList(view, all, items) {
           <button class="edit-btn" type="button" data-kind="${i.kind}" data-row="${i.row}" aria-label="Edit ${esc(i.title)}${i.kind === "season" ? " season " + i.season : ""}" title="Edit or delete">✎</button></div></td>` : ""}</tr>`).join("") ||
       `<tr><td colspan="${view.cols.length + (editable ? 1 : 0)}" style="color:var(--text-secondary);padding:16px 8px">Nothing matches.</td></tr>`}</tbody>`;
   t.querySelectorAll(".edit-btn").forEach(b => b.onclick = () => openEdit(b.dataset.kind === "movie" ? movieByRow(+b.dataset.row) : seasons[+b.dataset.row]));
+  // Movies and TV can also be shown as a poster wall (same search, filters and sort as the list).
+  const scope = curScope(), canWall = scope === "movies" || scope === "tv", wall = canWall && listLook()[scope] === "posters";
+  $("#lv-toggle").hidden = !canWall;
+  document.querySelectorAll("#lv-toggle [data-lv]").forEach(b => b.setAttribute("aria-selected", String((wall ? "posters" : "list") === b.dataset.lv)));
+  $("#listcard").classList.toggle("posters", wall);
+  const grid = $("#list-grid"); grid.hidden = !wall;
+  if (wall) {
+    grid.innerHTML = rows.length ? rows.map(i => {
+      const src = posterOk(i.poster) ? i.poster : "";
+      const when = i.state === "Watching" ? "watching" : i.date ? fmtDate(i.date) : "";
+      return `<div class="ltile">
+        <button class="pbtn" type="button" ${openAttrs(i)}>${src ? `<img src="${esc(src)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}</button>
+        ${i.state === "Watching" ? `<span class="lcheck watching" title="Watching now">▶</span>` : ""}
+        ${i.kind === "season" ? `<span class="lcheck wbadge-s">S${i.season}</span>` : ""}
+        <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
+          <small>${[Number.isFinite(i.rating) ? `<b>★ ${i.rating}</b>` : "", esc(i.kind === "season" ? `Season ${i.season}` : i.year || ""), esc(when)].filter(Boolean).join(" · ")}</small></div></div>`;
+    }).join("") : `<div class="sg-empty">Nothing matches.</div>`;
+  }
   t.querySelectorAll("[data-lfinish]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.lfinish]; openFinish(i.title, i.season, "Finished"); });
   t.querySelectorAll("[data-ldrop]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.ldrop]; openFinish(i.title, i.season, "Dropped"); });
   t.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
@@ -1930,7 +1960,7 @@ function renderList(view, all, items) {
 
   $("#list-title").textContent = `${f.size ? "Matching " + view.title.toLowerCase() : view.title} · ${state.year}`;
   $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${all.length} shown`
-    : `${curScope() === "movies" ? "In the order you logged them" : curScope() === "tv" ? "What you're watching, then newest finished" : "Newest first"}${narrow.matches ? "" : " · click a column to sort"} · click a bar in Overview to filter`;
+    : `${curScope() === "movies" ? "In the order you logged them" : curScope() === "tv" ? "What you're watching, then newest finished" : "Newest first"}${narrow.matches || $("#listcard").classList.contains("posters") ? "" : " · click a column to sort"} · click a bar in Overview to filter`;
   $("#search").placeholder = `Search ${view.title.toLowerCase()}…`;
   renderWatchingMovies();
   // Phones hide the column headers, so sorting moves into a menu.
@@ -1952,6 +1982,13 @@ document.querySelectorAll(".tab[data-scope]").forEach(t => t.onclick = () => { s
 $("#year").onchange = e => { state.year = +e.target.value; Object.values(filters).forEach(f => f.clear()); render(); };
 $("#search").oninput = () => render();
 $("#tw-sort").onchange = e => { const [k, a] = e.target.value.split(":"); twSort.key = k || ""; twSort.asc = a === "1"; renderToWatch(); };
+const LOOK_KEY = "watchlog-list-look";
+const listLook = () => { try { return JSON.parse(localStorage.getItem(LOOK_KEY) || "{}") || {}; } catch { return {}; } };
+document.querySelectorAll("#lv-toggle [data-lv]").forEach(b => b.onclick = () => {
+  const v = listLook(); v[curScope()] = b.dataset.lv;
+  try { localStorage.setItem(LOOK_KEY, JSON.stringify(v)); } catch {}
+  render();
+});
 $("#m-sort").onchange = e => { const ss = sortState[curScope()], [k, a] = e.target.value.split(":"); ss.key = k || undefined; ss.asc = a === "1"; render(); };
 
 // ---------- Data ----------
