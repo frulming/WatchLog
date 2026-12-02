@@ -306,6 +306,18 @@
   }
 
   .watching-inline { margin: 0 0 16px; }
+  .watching-inline .w-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+  .watching-inline .w-head .tabs { margin: 0; }
+  .still-toggle { display: inline-flex; align-items: baseline; gap: 10px; background: none; border: 0; padding: 4px 0; margin: 0;
+    font: inherit; color: var(--text-primary); cursor: pointer; text-align: left; }
+  .still-toggle h2 { margin: 0; }
+  .still-sum { color: var(--text-secondary); font-size: 13px; }
+  .still-toggle .chev { display: inline-block; transition: transform .15s ease; color: var(--text-secondary); font-size: 13px; }
+  .still-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .still-toggle[aria-expanded="true"] .still-sum { display: none; }
+  .still-toggle:hover .chev, .still-toggle:hover .still-sum { color: var(--text-primary); }
+  .watching-inline:has(.still-toggle[aria-expanded="false"]) { padding-bottom: 0; }
+  .tv-top { grid-template-columns: 1fr 96px 80px; }
   /* ---------- Search everything ---------- */
   .gsearch { position: relative; }
   .gsearch input { width: 250px; padding: 8px 12px 8px 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1) no-repeat 10px 50%;
@@ -789,8 +801,9 @@
     </div>
 
     <div id="tv-fields" hidden>
-      <div class="row2" style="grid-template-columns: 1fr 90px">
+      <div class="row2 tv-top">
         <div class="field"><label for="t-show">Show</label><input id="t-show" maxlength="200" autocomplete="off" placeholder="e.g. Severance" list="show-list"></div>
+        <div class="field" id="t-year-field"><label for="t-year">Year <span class="hint">optional</span></label><input id="t-year" inputmode="numeric" maxlength="4" placeholder="first aired"></div>
         <div class="field"><label for="t-season">Season</label><input id="t-season" type="number" min="1" step="1" value="1"></div>
       </div>
       <div class="row2">
@@ -807,7 +820,7 @@
         <div class="field"><label for="t-country">Country <span class="hint">optional</span></label><input id="t-country" maxlength="80" placeholder="looked up if blank" list="country-list"></div>
       </div>
       <div class="field"><label for="t-imdb">IMDb link <span class="hint">optional, only if the lookup picks the wrong show</span></label><input id="t-imdb" maxlength="200" autocomplete="off" placeholder="https://www.imdb.com/title/tt…"></div>
-      <p class="tiny">Seasons count toward the year you finish them.</p>
+      <p class="tiny">Seasons count toward the year you finish them. Add the year the show first aired if there's more than one show with that name.</p>
     </div>
 
     <div class="dlg-actions">
@@ -1614,14 +1627,37 @@ function renderWatching() {
     + watchingRows(list);
   wireWatching(el);
 }
-// The same, for movies only, at the top of the All and Movies tabs.
+// "Still watching" at the top of the All, Movies and TV tabs: what you've started and not finished.
+// On All there are Movies / TV Shows tabs; the Movies and TV tabs show just their own kind.
+let stillTab = "", stillOpen = false;     // collapsed every time the page loads
 function renderWatchingMovies() {
-  const el = $("#watching-movies"), show = (state.view === "all" || state.view === "movies") && moviesWatching.length > 0;
-  el.hidden = !show;
-  if (!show) return;
-  el.innerHTML = `<div class="w-head"><h2>Still watching</h2><span class="note">Not counted until you finish ${moviesWatching.length === 1 ? "it" : "them"}.</span></div>`
-    + watchingRows([...moviesWatching].sort((a, b) => (a.start || 0) - (b.start || 0)));
+  const el = $("#watching-movies");
+  const lists = { movies: [...moviesWatching], tv: seasons.filter(i => i.state === "Watching") };
+  Object.values(lists).forEach(l => l.sort((a, b) => (a.start || 0) - (b.start || 0)));
+  const fixed = state.view === "movies" ? "movies" : state.view === "tv" ? "tv" : "";
+  if (!["all", "movies", "tv"].includes(state.view) || (fixed ? !lists[fixed].length : !lists.movies.length && !lists.tv.length)) { el.hidden = true; return; }
+  let tab = fixed || stillTab || (lists.movies.length ? "movies" : "tv");
+  if (!fixed && !lists[tab].length) tab = tab === "movies" ? "tv" : "movies";   // nothing on this side: show the other
+  el.hidden = false;
+  const n = k => lists[k].length;
+  const parts = (fixed ? [fixed] : ["movies", "tv"]).filter(k => n(k))
+    .map(k => k === "movies" ? plural(n(k), "movie") : plural(n(k), "TV show"));
+  const head = `<button class="still-toggle" type="button" aria-expanded="${stillOpen}" aria-controls="still-body">
+      <h2>Still watching</h2><span class="still-sum">${parts.join(" · ")}</span><span class="chev" aria-hidden="true">▸</span></button>`;
+  if (!stillOpen) {
+    el.innerHTML = `<div class="w-head">${head}</div>`;
+    el.querySelector(".still-toggle").onclick = () => { stillOpen = true; renderWatchingMovies(); };
+    return;
+  }
+  el.innerHTML = `<div class="w-head">${head}
+      ${fixed ? "" : `<div class="tabs mini" role="tablist" aria-label="Still watching">
+        <button class="tab" role="tab" data-still="movies" aria-selected="${tab === "movies"}">Movies<span class="tab-n">${n("movies") || ""}</span></button>
+        <button class="tab" role="tab" data-still="tv" aria-selected="${tab === "tv"}">TV Shows<span class="tab-n">${n("tv") || ""}</span></button></div>`}
+      <span class="note">${tab === "movies" ? `Not counted until you finish ${n("movies") === 1 ? "it" : "them"}.` : "Seasons count toward the year you finish them."}</span></div>`
+    + `<div id="still-body">${lists[tab].length ? watchingRows(lists[tab]) : `<p class="tiny">No ${tab === "movies" ? "movies" : "TV shows"} in progress.</p>`}</div>`;
   wireWatching(el);
+  el.querySelector(".still-toggle").onclick = () => { stillOpen = false; renderWatchingMovies(); };
+  el.querySelectorAll("[data-still]").forEach(b => b.onclick = () => { stillTab = b.dataset.still; renderWatchingMovies(); });
 }
 
 function toggleFilter(dim, value, label) {
@@ -1907,6 +1943,7 @@ function syncAdd() {
   const mw = $("#m-progress").value === "Watching" && !editing;
   $("#m-done").hidden = mw; $("#m-started").hidden = !mw;
   $("#m-progress-field").hidden = !!editing;
+  $("#t-year-field").hidden = !!editing;
   $("#movie-fields").hidden = addKind() !== "movie"; $("#tv-fields").hidden = addKind() !== "tv"; $("#towatch-fields").hidden = addKind() !== "towatch";
   const p = $("#t-progress").value;
   $("#t-done").hidden = p === "Watching";
@@ -2012,7 +2049,9 @@ addForm.onsubmit = async e => {
   } else {
     const show = clean($("#t-show").value), season = clean($("#t-season").value), progress = $("#t-progress").value,
           start = $("#t-start").value || today, finish = $("#t-finish").value || today, rating = clean($("#t-rating").value), imdb = clean($("#t-imdb").value);
+    const tYear = editing ? "" : clean($("#t-year").value);
     if (!show) return err(msg, "Enter the show's name.");
+    if (tYear && !/^\d{4}$/.test(tYear)) return err(msg, "Year should be the 4-digit year the show first aired, or blank.");
     if (!/^\d{1,3}$/.test(season) || +season < 1) return err(msg, "Season should be a number like 1 or 2.");
     if (start > today) return err(msg, "Start date can't be in the future.");
     if (progress === "Watching" && seasons.some(i => i !== editing && i.state === "Watching" && i.title.toLowerCase() === show.toLowerCase() && i.season === +season))
@@ -2027,6 +2066,7 @@ addForm.onsubmit = async e => {
     fields = [["Show", show], ["Season", String(+season)], ["Progress", progress], ["Start Date", start],
               ["Finish Date", progress === "Watching" ? "" : finish], ["Rating", progress === "Watching" ? "" : rating],
               ["Watch Status", $("#t-status").value], ["Country of Origin", clean($("#t-country").value)], ["IMDb Link", imdb]];
+    if (tYear) fields.push(["Year", tYear]);
   }
   if (editing) fields.push(["Row", String(editing.row)], ["Original", JSON.stringify(editing.orig)]);
   if (fromWatch) fields.push(["From To Watch", JSON.stringify(fromWatch.orig)], ["To Watch Row", String(fromWatch.row)]);
