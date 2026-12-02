@@ -335,8 +335,19 @@
          font-size: 18px; line-height: 1; cursor: pointer; }
   .lrm:hover { background: var(--bad); }
   #listcard.posters .list-scroll { display: none; }
-  #lv-toggle { flex: none; margin: 0; }
-  #lv-toggle .tab { white-space: nowrap; }
+  #lv-toggle, .look-toggle { flex: none; margin: 0; }
+  #lv-toggle .tab, .look-toggle .tab { white-space: nowrap; }
+  #tw-look { margin-left: auto; }
+  #towatch.posters .list-scroll { display: none; }
+  #towatch.posters #tw-sort { display: block; flex: none; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
+  #tw-grid .ltile.dimmed img, #tw-grid .ltile.dimmed .wph { opacity: .5; }
+  .tw-badges { display: flex; flex-wrap: wrap; gap: 0 2px; align-items: center; }
+  .tw-tacts { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+  .tw-tacts .btn { padding: 4px 8px; font-size: 12.5px; white-space: nowrap; }
+  .tw-tacts { flex-wrap: nowrap; }
+  .tw-badges .svc { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; }
+  #tw-grid .ltile { min-width: 0; }
+  .lcheck.next { background: #e0a800; color: #111; font-size: 12px; }
   #listcard.posters #m-sort { display: block; flex: none; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
   #list-grid { margin-top: 4px; }
   .ltile small b { color: var(--text-primary); font-weight: 600; }
@@ -740,10 +751,15 @@
       </div>
       <button class="chip off" type="button" id="tw-mine" aria-pressed="false">On my services</button>
       <button class="chip off" type="button" id="tw-next" aria-pressed="false">★ Next up</button>
+      <div class="tabs mini look-toggle" role="tablist" aria-label="Show as" id="tw-look">
+        <button class="tab" role="tab" data-twlook="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
+        <button class="tab" role="tab" data-twlook="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
+      </div>
     </div>
     <div class="list-tools"><input id="tw-search" type="search" placeholder="Search your To Watch list…" aria-label="Search To Watch">
       <select id="tw-sort" class="m-only" aria-label="Sort"></select></div>
     <div class="list-scroll"><table id="tw-table"></table></div>
+    <div id="tw-grid" class="lgrid-items" hidden></div>
     <p class="credit">Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>,
       via <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Subscription and free services only; rentals aren't listed.
       This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
@@ -1746,7 +1762,37 @@ function renderToWatch() {
   t.querySelectorAll("[data-twedit]").forEach(b => b.onclick = () => openEdit(towatch[+b.dataset.twedit]));
   t.querySelectorAll("[data-watched]").forEach(b => b.onclick = () => openWatched(towatch[+b.dataset.watched]));
   t.querySelectorAll("[data-star]").forEach(b => b.onclick = () => toggleNext(towatch[+b.dataset.star], b));
+
+  // Posters view: same filters, search and sort as the list.
+  const wall = listLook().towatch === "posters", g = $("#tw-grid");
+  $("#towatch").classList.toggle("posters", wall); g.hidden = !wall;
+  document.querySelectorAll("[data-twlook]").forEach(b => b.setAttribute("aria-selected", String((wall ? "posters" : "list") === b.dataset.twlook)));
+  if (!wall) return;
+  g.innerHTML = rows.length ? rows.map(i => {
+    const { onMine, fresh } = info.get(i);
+    const dim = hasMine && i.streaming.length && !onMine.length && !i.next;
+    const shown = [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a)).slice(0, 3);
+    const badge = sv => svcBadge(i, sv, !hasMine ? "" : onMine.includes(sv) ? " mine" : " other", fresh.includes(sv) ? `<span class="new" title="Newly available">NEW</span>` : "");
+    return `<div class="ltile${dim ? " dimmed" : ""}">
+      <button class="pbtn" type="button" ${openAttrs(i)}>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}</button>
+      ${i.next ? `<span class="lcheck next" title="Next up">★</span>` : ""}
+      <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
+        <small>${[i.year, i.type === "TV" ? "TV" : "", i.type === "Movie" && i.runtime ? fmtRuntime(i) : ""].filter(Boolean).map(esc).join(" · ")}</small></div>
+      ${shown.length ? `<div class="tw-badges">${shown.map(badge).join("")}${i.streaming.length > 3 ? `<small class="tiny">+${i.streaming.length - 3}</small>` : ""}</div>` : ""}
+      ${editable ? `<div class="tw-tacts">
+        <button class="star${i.next ? " on" : ""}" type="button" data-star="${i.row}" aria-pressed="${i.next}" title="${i.next ? "Remove from Next up" : "Mark as Next up"}" aria-label="${i.next ? "Remove" : "Mark"} ${esc(i.title)} ${i.next ? "from" : "as"} Next up">${i.next ? "★" : "☆"}</button>
+        <button class="btn ghost" type="button" data-watched="${i.row}" title="Log it in your watch log and take it off this list">Watched</button>
+        <button class="edit-btn" type="button" data-twedit="${i.row}" aria-label="Edit ${esc(i.title)}" title="Edit or delete">✎</button></div>` : ""}
+    </div>`; }).join("") : `<div class="sg-empty">${towatch.length ? "Nothing matches." : "Your To Watch list is empty. Click the tape to add something."}</div>`;
+  g.querySelectorAll("[data-twedit]").forEach(b => b.onclick = () => openEdit(towatch[+b.dataset.twedit]));
+  g.querySelectorAll("[data-watched]").forEach(b => b.onclick = () => openWatched(towatch[+b.dataset.watched]));
+  g.querySelectorAll("[data-star]").forEach(b => b.onclick = () => toggleNext(towatch[+b.dataset.star], b));
 }
+document.querySelectorAll("[data-twlook]").forEach(b => b.onclick = () => {
+  const v = listLook(); v.towatch = b.dataset.twlook;
+  try { localStorage.setItem(LOOK_KEY, JSON.stringify(v)); } catch {}
+  renderToWatch();
+});
 document.querySelectorAll(".tab[data-twtype]").forEach(b => b.onclick = () => { tw.type = b.dataset.twtype; renderToWatch(); });
 document.querySelectorAll(".tab[data-twlen]").forEach(b => b.onclick = () => { tw.len = b.dataset.twlen; renderToWatch(); });
 $("#tw-mine").onclick = () => { tw.mine = !tw.mine; renderToWatch(); };
