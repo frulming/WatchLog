@@ -415,6 +415,12 @@ def add_tv(form):
         rating = parse_rating(form.get("Rating", ""), required=(state == "Finished"))
     country = form.get("Country of Origin", "")
     imdb_id = parse_imdb(form.get("IMDb Link", ""))
+    year_raw = form.get("Year", "")                      # optional: the year the show first aired, for a better match
+    year = None
+    if year_raw:
+        if not re.fullmatch(r"\d{4}", year_raw) or not 1928 <= int(year_raw) <= today().year + 1:
+            raise Problem(f"Year must be the 4-digit year the show first aired (got '{year_raw}').")
+        year = int(year_raw)
 
     rows = read_csv(TV_CSV, TV_HEADER)
     for r in rows:
@@ -422,13 +428,14 @@ def add_tv(form):
             raise Problem(f"You're already watching {r[0]} season {season}. Use Finish on the dashboard instead.")
 
     # Reuse what we already know about this show from earlier seasons.
-    known = next((r for r in reversed(rows) if same_show(r[0], show) and r[9]), None)
+    # With a year, only a logged show from around that year counts (two shows can share a name).
+    known = next((r for r in reversed(rows) if same_show(r[0], show) and r[9] and (not year or year_ok(r[8], year))), None)
     if known and not imdb_id:
         match = {"imdb": known[9], "title": "", "year": None, "years": known[8], "country": known[6], "poster": known[10],
                  "genre": known[11].strip("-"), "rating": known[12].strip("-")}
         show = known[0]  # keep one spelling per show
     else:
-        match = lookup(show, None, imdb_id, "series")
+        match = lookup(show, year, imdb_id, "series")
         if imdb_id and not match:
             match = {"imdb": imdb_id, "title": "", "year": None, "years": "", "country": "", "poster": ""}
     if not country and match:
