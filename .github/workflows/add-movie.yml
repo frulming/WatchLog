@@ -2,7 +2,7 @@ name: Save entry from issue
 
 # Runs when you submit "Add movie", "Add TV", "Finish TV", a To Watch change, a list change, or an Edit/Delete (from the dashboard or
 # the GitHub issue forms). Saves it to data/*.csv, comments, closes the issue, redeploys.
-run-name: ${{ github.event_name == 'workflow_dispatch' && format('Picked up #{0}', inputs.issue) || github.event.issue.title }}
+run-name: "${{ github.event_name == 'workflow_dispatch' && format('Picked up #{0}', inputs.issue) || github.event.issue.title }}"
 on:
   issues:
     types: [opened, edited]
