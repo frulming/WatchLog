@@ -29,8 +29,10 @@ DATA = os.path.join(os.path.dirname(__file__), "..", "data")
 MOVIES_CSV = os.path.join(DATA, "movies.csv")
 TV_CSV = os.path.join(DATA, "tv.csv")
 MOVIE_HEADER = ["Movie Name", "Year", "Decade", "Rating", "Country of Origin", "Notes",
-                "IMDb ID", "Poster", "Date Watched", "Genre", "Director", "Actors", "Runtime", "IMDb Rating"]
-MOVIE_BASE = 9          # columns you fill in; the rest come from OMDb
+                "IMDb ID", "Poster", "Date Watched", "Genre", "Director", "Actors", "Runtime", "IMDb Rating",
+                "Start Date", "State"]
+MOVIE_BASE = 9          # columns you fill in; the next 5 come from OMDb
+# State: blank or "Finished" = watched (counts on Date Watched); "Watching" = started, not finished yet.
 TV_HEADER = ["Show", "Season", "Start Date", "Finish Date", "State", "Rating",
              "Country of Origin", "Notes", "Years Aired", "IMDb ID", "Poster", "Genre", "IMDb Rating"]
 TV_BASE = 11
@@ -292,6 +294,8 @@ def kind_of(issue):
                          ("dismiss suggestion:", "dismiss-suggestion")):
         if title.startswith(prefix):
             return kind
+    if title.startswith("finish movie:"):
+        return "finish-movie"
     if "finish-tv" in labels or title.startswith("finish tv:"):
         return "finish-tv"
     if "add-tv" in labels or title.startswith("add tv:"):
@@ -313,9 +317,17 @@ def add_movie(form):
         if not re.fullmatch(r"\d{4}", year_raw) or not 1888 <= int(year_raw) <= max_year:
             raise Problem(f"Year must be a 4-digit year between 1888 and {max_year} (got '{year_raw}').")
         year = int(year_raw)
-    rating = parse_rating(form.get("Rating", ""))
+    watching = (form.get("Progress", "") or "Finished").strip() == "Watching"
     status = parse_status(form.get("Watch Status", ""))
-    watched = parse_date(form.get("Date Watched", ""), "Date Watched", default=today())
+    if watching:          # started, not finished: no rating or watched date yet
+        rating, watched = "", None
+        start = parse_date(form.get("Start Date", ""), "Start Date", default=today())
+        if any(r[15] == "Watching" and norm(r[0]) == norm(name) for r in read_csv(MOVIES_CSV, MOVIE_HEADER)):
+            raise Problem(f"You're already watching {name}. Use Finish under Watching now on the dashboard.")
+    else:
+        rating = parse_rating(form.get("Rating", ""))
+        watched = parse_date(form.get("Date Watched", ""), "Date Watched", default=today())
+        start = None
     country = form.get("Country of Origin", "")
     imdb_id = parse_imdb(form.get("IMDb Link", ""))
 
@@ -334,12 +346,50 @@ def add_movie(form):
     rows = read_csv(MOVIES_CSV, MOVIE_HEADER)
     rows.append([name, year, decade_of(year), rating, country, status,
                  match["imdb"] if match else "", (match["poster"] or "-") if match and match["imdb"] else "",
-                 watched.isoformat()] + movie_extras(match))
+                 watched.isoformat() if watched else ""] + movie_extras(match)
+                + ([start.isoformat(), "Watching"] if watching else ["", ""]))
     write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
 
+    if watching:
+        return (f"✅ Started **{name}** ({year}) on {start:%b %-d, %Y}. Use Finish under Watching now on the dashboard when you're done."
+                + matched_note(match, "data/movies.csv"))
     msg = (f"✅ Added **{name}** ({year}), watched {watched:%b %-d, %Y} — rating {rating}, {status}"
            + (f", {country}" if country else "") + ".")
     return msg + matched_note(match, "data/movies.csv")
+
+
+def finish_movie(form):
+    """Finish a movie you started (it then counts toward the day you finished), or stop watching it (removes it)."""
+    name = form.get("Movie Name", "")
+    outcome = (form.get("Outcome", "") or "Finished").strip()
+    if outcome not in ("Finished", "Stopped"):
+        raise Problem(f"Outcome must be Finished or Stopped (got '{outcome}').")
+    rows = read_csv(MOVIES_CSV, MOVIE_HEADER)
+    hits = [i for i, r in enumerate(rows) if r[15] == "Watching" and norm(r[0]) == norm(name)]
+    try:
+        hint = int(form.get("Row", ""))
+    except ValueError:
+        hint = -1
+    i = hint if hint in hits else (hits[0] if len(hits) == 1 else None)
+    if i is None:
+        watching = [r[0] for r in rows if r[15] == "Watching"]
+        raise Problem(f"I couldn't find {name} in the movies you're watching."
+                      + (f" Currently watching: {', '.join(watching)}." if watching else " No movies are marked as watching."))
+    row = rows[i]
+    if outcome == "Stopped":
+        del rows[i]
+        write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
+        return f"✅ Stopped watching **{row[0]}**. It's been removed from Watching now."
+    finish = parse_date(form.get("Finish Date", ""), "Finish Date", default=today())
+    start = datetime.date.fromisoformat(row[14]) if row[14] else finish
+    if finish < start:
+        raise Problem(f"Finish Date ({finish}) is before the Start Date ({start}).")
+    row[3] = parse_rating(form.get("Rating", ""))
+    row[8], row[15] = finish.isoformat(), "Finished"
+    write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
+    days = (finish - start).days + 1
+    return (f"✅ Finished **{row[0]}** on {finish:%b %-d, %Y} — rating {row[3]}."
+            + (f" Took {days} days." if days > 1 else ""))
 
 
 # ---------- TV ----------
@@ -497,7 +547,8 @@ def edit_movie(form):
         country = match["country"] or country             # country you left as-is follows the new match
 
     rows[i] = [name, year, decade_of(year), rating, country, status, imdb, poster,
-               watched.isoformat() if watched else ""] + (movie_extras(match) if match else (movie_extras(None, old) if imdb else ["", "", "", "", ""]))
+               watched.isoformat() if watched else ""] + (movie_extras(match) if match else (movie_extras(None, old) if imdb else ["", "", "", "", ""])) \
+        + list(old[14:16])                                 # keep Start Date / State
     write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
     changes = [MOVIE_HEADER[j] for j in range(MOVIE_BASE) if norm(old[j]) != norm(rows[i][j]) and MOVIE_HEADER[j] != "Decade"]
     msg = f"✅ Updated **{name}** ({year})" + (f": changed {', '.join(changes)}." if changes else ". Nothing changed.")
@@ -1185,7 +1236,7 @@ def from_issue():
         issue = json.load(f)["issue"]
     kind = kind_of(issue)
     form = parse_form(issue.get("body") or "")
-    handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv,
+    handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv, "finish-movie": finish_movie,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
                "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch,
