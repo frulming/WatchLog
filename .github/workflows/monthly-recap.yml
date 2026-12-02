@@ -4,7 +4,7 @@ name: Monthly recap
 # (by opening and closing an issue that mentions you).
 on:
   schedule:
-    - cron: "7 13 1 * *"      # 1st of the month, about 7 AM Chicago time
+    - cron: "7 13 1 * *"      # 1st of the month, about 7 AM US Central (times here are UTC)
   workflow_dispatch:
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
 
       - name: Write the recap
         env:
-          WATCHLOG_TZ: America/Chicago
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
           NOTIFY_FILE: ${{ runner.temp }}/recap.md
           NOTIFY_TITLE_FILE: ${{ runner.temp }}/recap-title.txt
         run: python scripts/watchlog.py --recap

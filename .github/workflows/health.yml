@@ -4,7 +4,7 @@ name: Health check
 # something is wrong; if everything is fine, nothing is sent.
 on:
   schedule:
-    - cron: "23 14 * * 1"     # Mondays, about 8 AM Chicago time
+    - cron: "23 14 * * 1"     # Mondays, about 8 AM US Central (times here are UTC)
   workflow_dispatch:
 
 jobs:
@@ -26,7 +26,7 @@ jobs:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-          WATCHLOG_TZ: America/Chicago
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
           NOTIFY_FILE: ${{ runner.temp }}/health.md
         run: python scripts/watchlog.py --health
 

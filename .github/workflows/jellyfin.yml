@@ -32,7 +32,7 @@ jobs:
           NOTIFY_FILE: ${{ runner.temp }}/jellyfin-news.md
           PREV_JELLYFIN: ${{ runner.temp }}/jellyfin-before.json
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          WATCHLOG_TZ: America/Chicago
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: |
           git show HEAD~1:data/jellyfin.json > "$PREV_JELLYFIN" 2>/dev/null || echo '{}' > "$PREV_JELLYFIN"
           python scripts/watchlog.py --jellyfin-news
@@ -42,7 +42,7 @@ jobs:
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
-          WATCHLOG_TZ: America/Chicago
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --details
 
       - name: Commit and push
@@ -62,7 +62,7 @@ jobs:
         run: |
           [ -f "$NOTIFY_FILE" ] || { echo "Nothing new from your list."; exit 0; }
           printf '\n@%s\n' "${{ github.repository_owner }}" >> "$NOTIFY_FILE"
-          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "New on Jellyfin: $(TZ=America/Chicago date '+%b %-d')" --body-file "$NOTIFY_FILE")
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "New on Jellyfin: $(TZ="${{ vars.WATCHLOG_TZ || 'America/Chicago' }}" date '+%b %-d')" --body-file "$NOTIFY_FILE")
           gh issue close "$url" --repo "$GITHUB_REPOSITORY"
 
   deploy:

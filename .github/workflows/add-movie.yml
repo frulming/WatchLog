@@ -53,7 +53,7 @@ jobs:
           RESULT_FILE: ${{ runner.temp }}/result.txt
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # streaming info for To Watch (JustWatch data via TMDB)
-          WATCHLOG_TZ: America/Chicago   # "today" for blank dates
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}   # "today" for blank dates
         run: python scripts/watchlog.py
 
       # Nice-to-have: never blocks saving the entry.
@@ -63,7 +63,7 @@ jobs:
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
-          WATCHLOG_TZ: America/Chicago
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --details
 
       - name: Commit and push

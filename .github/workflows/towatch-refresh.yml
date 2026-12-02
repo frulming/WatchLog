@@ -5,7 +5,7 @@ name: Refresh streaming info
 # Streaming data is JustWatch's, via TMDB's watch-providers API.
 on:
   schedule:
-    - cron: "13 10 * * *"     # daily, about 4 AM Chicago time
+    - cron: "13 10 * * *"     # daily, about 4 AM US Central (times here are UTC)
   workflow_dispatch:
 
 concurrency:
@@ -28,21 +28,21 @@ jobs:
       - name: Look up streaming services
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          WATCHLOG_TZ: America/Chicago
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
           NOTIFY_FILE: ${{ runner.temp }}/new-on-streaming.md
         run: python scripts/watchlog.py --refresh-streaming
 
       - name: Refresh "Suggested for you" (weekly)
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          WATCHLOG_TZ: America/Chicago
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --suggest
 
       - name: New this week on your services (weekly)
         continue-on-error: true
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          WATCHLOG_TZ: America/Chicago
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --new-arrivals
 
       - name: Plot, cast and trailers for new titles
@@ -50,7 +50,7 @@ jobs:
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
-          WATCHLOG_TZ: America/Chicago
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --details
 
       - name: Commit and push
@@ -72,7 +72,7 @@ jobs:
         run: |
           [ -f "$NOTIFY_FILE" ] || { echo "Nothing new on your services."; exit 0; }
           printf '\n@%s\n' "${{ github.repository_owner }}" >> "$NOTIFY_FILE"
-          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "New on streaming: $(TZ=America/Chicago date '+%b %-d')" --body-file "$NOTIFY_FILE")
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "New on streaming: $(TZ="${{ vars.WATCHLOG_TZ || 'America/Chicago' }}" date '+%b %-d')" --body-file "$NOTIFY_FILE")
           gh issue close "$url" --repo "$GITHUB_REPOSITORY"
 
   deploy:

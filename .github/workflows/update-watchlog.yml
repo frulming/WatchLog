@@ -1,0 +1,90 @@
+name: Update WatchLog
+
+# Keeps a copy of WatchLog up to date with the original: copies the latest code (the dashboard, scripts,
+# automatic jobs, icons) and never touches your data/ folder. Runs every Sunday, or by hand.
+#
+# Updating the automatic jobs themselves (.github/workflows) needs a token: add a repo secret named
+# WATCHLOG_UPDATE_TOKEN (fine-grained, this repo only, Contents + Workflows: Read and write).
+# Without it, everything else still updates and you get a note when the jobs have changed.
+on:
+  schedule:
+    - cron: "41 9 * * 0"      # Sundays (UTC)
+  workflow_dispatch:
+
+concurrency:
+  group: watchlog-data
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: ${{ vars.WATCHLOG_UPSTREAM || 'frulming/WatchLog' }}
+
+jobs:
+  update:
+    # The original repo doesn't update from itself.
+    if: github.repository != (vars.WATCHLOG_UPSTREAM || 'frulming/WatchLog')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      changed: ${{ steps.copy.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.WATCHLOG_UPDATE_TOKEN || github.token }}
+
+      - name: Get the latest WatchLog
+        run: git clone --depth 1 "https://github.com/$UPSTREAM.git" "$RUNNER_TEMP/upstream"
+
+      - name: Copy code (never data/)
+        id: copy
+        env:
+          HAS_TOKEN: ${{ secrets.WATCHLOG_UPDATE_TOKEN != '' }}
+        run: |
+          U="$RUNNER_TEMP/upstream"
+          # Everything except data/, .git and the workflows (those only with the token, see above).
+          (cd "$U" && tar --exclude=./.git --exclude=./data --exclude=./.github/workflows -cf - .) | tar -xf -
+          if [ "$HAS_TOKEN" = "true" ]; then
+            rm -rf .github/workflows && cp -R "$U/.github/workflows" .github/workflows
+          elif ! diff -rq "$U/.github/workflows" .github/workflows >/dev/null 2>&1; then
+            diff -rq "$U/.github/workflows" .github/workflows | sed 's#'"$U"'/##' > "$RUNNER_TEMP/workflows-changed.txt" || true
+          fi
+          # New data files the dashboard expects, created empty (existing ones are left alone).
+          for f in "$U"/data/*.csv; do
+            n=$(basename "$f"); [ -f "data/$n" ] || head -1 "$f" > "data/$n"
+          done
+          [ -f data/settings.json ] || printf '{"services": [], "dismissed": []}\n' > data/settings.json
+          git add -A
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Already up to date."; exit 0; fi
+          git diff --cached --stat
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push
+        if: steps.copy.outputs.changed == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update WatchLog from $UPSTREAM"
+          git pull --rebase
+          git push
+
+      - name: Tell me if the automatic jobs need updating by hand
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F="$RUNNER_TEMP/workflows-changed.txt"
+          [ -s "$F" ] || exit 0
+          { echo "WatchLog's automatic jobs were updated in [the original](https://github.com/$UPSTREAM/tree/main/.github/workflows), but this copy can't update them without a token."
+            echo
+            echo "Either copy these files over by hand, or add the **WATCHLOG_UPDATE_TOKEN** secret (see the README) and run **Update WatchLog** again:"
+            echo; echo '```'; cat "$F"; echo '```'; echo; echo "@${{ github.repository_owner }}"; } > "$RUNNER_TEMP/note.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "WatchLog update: automatic jobs changed" --body-file "$RUNNER_TEMP/note.md" >/dev/null || true
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
