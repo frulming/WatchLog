@@ -4098,27 +4098,6 @@
 "tmdb": "movie/1404304",
 "trailer": "https://www.youtube.com/watch?v=jSwHRzmEhBI"
 },
-"tt3597606": {
-"cast": [
-"Jason Isaacs",
-"Ori Pfeffer",
-"Anne Heche",
-"Angela Bettis",
-"Omar Metwally",
-"Lauren Ambrose",
-"Alison Sudol",
-"Zen McGrath"
-],
-"crew": [
-"Tim Kring",
-"Gideon Raff"
-],
-"fetched": "2026-12-01",
-"plot": "When FBI Agent Peter Connelly, recently stationed in Jerusalem, begins investigating the murder of a young American, he realizes that he’s uncovered an ancient international conspiracy that threatens to change the course of human history. Certain that the dangerous prophecy is nearing fruition, Peter must race against the clock to unravel its mystery. From a remote farm in Norway, to an enigmatic compound in New Mexico, to the serpentine tunnels of Jerusalem, he searches for the truth, the revelation of which will shake the world's beliefs to its very core.",
-"tagline": "The deeper you dig, the further you get from the truth.",
-"tmdb": "tv/62120",
-"trailer": "https://www.youtube.com/watch?v=yNG-hR4dDZc"
-},
 "tt36463894": {
 "cast": [
 "Lindsay LaVanchy",
@@ -4158,6 +4137,27 @@
 "tagline": "How the legend was made.",
 "tmdb": "movie/1472668",
 "trailer": "https://www.youtube.com/watch?v=LaEjB78QLSE"
+},
+"tt36843594": {
+"cast": [
+"Amy Poehler",
+"Geraldine Viswanathan",
+"Antonia Thomas",
+"Fina Strazza",
+"Hugh Laurie",
+"Jon Pointing",
+"Kayvan Novak",
+"Bonita Friedericy"
+],
+"crew": [
+"Michael Schur",
+"Amy Poehler"
+],
+"fetched": "2026-12-01",
+"plot": "Follow four women who work at an archeological dig in Greece. When the team uncovers a long-buried secret with the potential to rewrite history, they find themselves at the center of a high-stakes international conspiracy.",
+"tagline": "History is a dirty business.",
+"tmdb": "tv/290826",
+"trailer": "https://www.youtube.com/watch?v=ir2zni8_tP4"
 },
 "tt36983905": {
 "cast": [
