@@ -83,9 +83,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT_FILE: ${{ runner.temp }}/result.txt
+        # The entry is already saved by now. GitHub's API sometimes has a brief hiccup ("GraphQL: Something went
+        # wrong"), so retry, and never let a failed comment or close mark the save as failed or skip the deploy.
         run: |
-          gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE"
-          gh issue close   ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY"
+          retry() { for n in 1 2 3 4; do "$@" && return 0; sleep $((n * 5)); done; return 1; }
+          retry gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE" \
+            || echo "::warning::Saved, but GitHub wouldn't take the comment on #${{ github.event.issue.number }} right now."
+          retry gh issue close ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" \
+            || echo "::warning::Saved, but GitHub wouldn't close #${{ github.event.issue.number }} right now. Close it by hand."
 
       # The entry needs fixing (e.g. already on the list): say why, keep the issue open to edit and retry.
       - name: Explain why it wasn't saved
@@ -93,7 +98,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT_FILE: ${{ runner.temp }}/result.txt
-        run: gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE"
+        run: |
+          for n in 1 2 3 4; do gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE" && exit 0; sleep $((n * 5)); done
+          echo "::warning::GitHub wouldn't take the comment explaining why #${{ github.event.issue.number }} wasn't saved."
 
       - name: Report problem
         if: failure()
@@ -102,7 +109,8 @@ jobs:
           RESULT_FILE: ${{ runner.temp }}/result.txt
         run: |
           [ -f "$RESULT_FILE" ] || echo "❌ Something went wrong saving this. Check the Actions tab for details." > "$RESULT_FILE"
-          gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE"
+          for n in 1 2 3; do gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE" && exit 0; sleep $((n * 5)); done
+          echo "::warning::Couldn't post the error on #${{ github.event.issue.number }} either; see this run's log."
 
   deploy:
     needs: save
