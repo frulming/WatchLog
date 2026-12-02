@@ -305,6 +305,7 @@
     #suggested .card-head, #newweek .card-head { flex-direction: column; align-items: flex-start; }
   }
 
+  .watching-inline { margin: 0 0 16px; }
   /* ---------- Search everything ---------- */
   .gsearch { position: relative; }
   .gsearch input { width: 250px; padding: 8px 12px 8px 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1) no-repeat 10px 50%;
@@ -633,6 +634,7 @@
   <section class="card" id="listcard">
     <div class="card-head"><div><h2 id="list-title">All</h2><p class="note" id="list-note"></p></div></div>
     <div class="chips" id="chips" hidden></div>
+    <div class="watching watching-inline" id="watching-movies" hidden></div>
     <div class="list-tools"><input id="search" type="search" placeholder="Search…" aria-label="Search">
       <select id="m-sort" class="m-only" aria-label="Sort"></select></div>
     <div class="list-scroll"><table id="list-table"></table></div>
@@ -751,9 +753,15 @@
     <div id="movie-fields">
       <div class="field"><label for="m-name">Movie name</label><input id="m-name" maxlength="200" autocomplete="off" placeholder="e.g. Project Hail Mary">
         <span class="tiny seen-hint" id="m-history" hidden></span></div>
-      <div class="row2">
+      <div class="field" id="m-progress-field"><label for="m-progress">Progress</label>
+        <select id="m-progress"><option value="Finished">Finished it</option><option value="Watching">Still watching (finish it later)</option></select></div>
+      <div class="row2" id="m-done">
         <div class="field"><label for="m-rating">Rating <span class="hint">1–10</span></label><input id="m-rating" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 7.5"></div>
         <div class="field"><label for="m-date">Date watched</label><input id="m-date" type="date"></div>
+      </div>
+      <div class="row2" id="m-started" hidden>
+        <div class="field"><label for="m-start">Started</label><input id="m-start" type="date"></div>
+        <div class="field"><span class="tiny" style="display:block;margin-top:26px">Rate it when you finish. It counts toward the day you finish it.</span></div>
       </div>
       <div class="row2">
         <div class="field"><label for="m-year">Release year <span class="hint">optional</span></label><input id="m-year" inputmode="numeric" maxlength="4" placeholder="looked up if blank"></div>
@@ -909,6 +917,7 @@ function toMovies(text) {
       genres: get("genre").split(";").map(x => x.trim()).filter(x => x && x !== "-"), directors: get("director").split(";").map(x => x.trim()).filter(x => x && x !== "-"),
       actors: get("actors").split(";").map(x => x.trim()).filter(x => x && x !== "-"), runtime: parseInt(get("runtime"), 10) || null, imdbRating: parseFloat(get("imdb rating")),
       countYear: date ? date.getFullYear() : LEGACY_YEAR,
+      state: get("state") === "Watching" ? "Watching" : "", start: parseISO(get("start date")),
       row, orig: { "Movie Name": get("movie name"), "Year": get("year"), "Rating": get("rating"), "Notes": get("notes"), "Date Watched": get("date watched") },
     };
   });
@@ -958,7 +967,7 @@ function toSeasons(text) {
 }
 
 // ---------- State ----------
-let movies = [], seasons = [], towatch = [], suggestions = [], settings = { services: [] }, details = {}, jellyfin = {}, arrivals = [], lastText = "";
+let movies = [], moviesWatching = [], seasons = [], towatch = [], suggestions = [], settings = { services: [] }, details = {}, jellyfin = {}, arrivals = [], lastText = "";
 const handledSuggestions = new Set();   // added or dismissed on this page, hidden until the data catches up
 // Jellyfin: data/jellyfin.json (uploaded weekly by the Mac) lists which of YOUR titles are on the server.
 // It's treated as one of your services. The server address is kept in this browser only, never in the repo.
@@ -1139,7 +1148,8 @@ function sameMovie(m, q) {
 }
 const pastOf = q => movies.filter(m => !(q.kind === "movie" && m.row === q.row) && sameMovie(m, q))
   .sort((a, b) => (a.date || new Date(a.countYear, 0, 1)) - (b.date || new Date(b.countYear, 0, 1)));
-function buildHistory() {}   // kept for compatibility; lookups are done on demand
+function buildHistory() {}
+const movieByRow = r => movies.find(m => m.row === r) || moviesWatching.find(m => m.row === r);   // kept for compatibility; lookups are done on demand
 const whenSeen = m => (m.date ? `${MONTHS[m.date.getMonth()]} ${m.date.getFullYear()}` : String(m.countYear)) + (Number.isFinite(m.rating) ? ` (${m.rating})` : "");
 function seenNote(i) {
   if (i.kind !== "movie") return "";
@@ -1567,29 +1577,51 @@ function renderKPIs() {
   const k = [
     ["Movies", fmt(ym.length)],
     [`TV seasons finished${dropped ? ` <span style="opacity:.75">(+${dropped} dropped)</span>` : ""}`, fmt(done)],
-    ["Watching now", fmt(seasons.filter(i => i.state === "Watching").length)],
+    ["Watching now", fmt(seasons.filter(i => i.state === "Watching").length + moviesWatching.length)],
     ["Average rating", rated.length ? avg.toFixed(1) : "–"],
   ];
   $("#kpis").innerHTML = k.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
 }
 
-function renderWatching() {
-  const el = $("#watching"), list = seasons.filter(i => i.state === "Watching").sort((a, b) => (a.start || 0) - (b.start || 0));
-  el.hidden = !list.length;
-  if (el.hidden) return;
+function watchingRows(list) {
   const today = parseISO(todayISO());
-  el.innerHTML = `<div class="w-head"><h2>Watching now</h2><span class="note">Finish or drop a season when you're done; it counts toward the year you finish it.</span></div>
-    <div class="wrows">${list.map(i => `<div class="wrow">
+  const since = d => d ? `started ${fmtDate(d, d.getFullYear() !== today.getFullYear())} · day ${daysBetween(d, today)}` : "started";
+  return `<div class="wrows">${list.map(i => `<div class="wrow">
       <button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <div class="meta"><div class="t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button></div>
-        <div class="s">Season ${i.season} · started ${fmtDate(i.start, i.start && i.start.getFullYear() !== today.getFullYear())}${i.start ? ` · day ${daysBetween(i.start, today)}` : ""}</div></div>
-      ${slug ? `<div class="acts"><button class="btn ghost" type="button" data-finish="${esc(i.title)}" data-season="${i.season}">Finish</button>
-        <button class="btn ghost" type="button" data-drop="${esc(i.title)}" data-season="${i.season}">Drop</button></div>
-        <button class="edit-btn" type="button" data-row="${i.row}" aria-label="Edit ${esc(i.title)} season ${i.season}" title="Edit or delete">✎</button>` : ""}
+        <div class="s">${i.kind === "movie" ? `Movie${i.year ? ` (${i.year})` : ""}` : `Season ${i.season}`} · ${since(i.start)}</div></div>
+      ${slug ? (i.kind === "movie"
+        ? `<div class="acts"><button class="btn ghost" type="button" data-mfinish="${i.row}">Finish</button>
+            <button class="btn ghost" type="button" data-mstop="${i.row}">Stop</button></div>`
+        : `<div class="acts"><button class="btn ghost" type="button" data-finish="${esc(i.title)}" data-season="${i.season}">Finish</button>
+            <button class="btn ghost" type="button" data-drop="${esc(i.title)}" data-season="${i.season}">Drop</button></div>
+          <button class="edit-btn" type="button" data-row="${i.row}" aria-label="Edit ${esc(i.title)} season ${i.season}" title="Edit or delete">✎</button>`) : ""}
     </div>`).join("")}</div>`;
+}
+function wireWatching(el) {
   el.querySelectorAll("[data-finish]").forEach(b => b.onclick = () => openFinish(b.dataset.finish, +b.dataset.season, "Finished"));
   el.querySelectorAll("[data-drop]").forEach(b => b.onclick = () => openFinish(b.dataset.drop, +b.dataset.season, "Dropped"));
-  el.querySelectorAll(".edit-btn").forEach(b => b.onclick = () => openEdit(seasons[+b.dataset.row]));
+  el.querySelectorAll("[data-mfinish]").forEach(b => b.onclick = () => openFinishMovie(movieByRow(+b.dataset.mfinish), "Finished"));
+  el.querySelectorAll("[data-mstop]").forEach(b => b.onclick = () => openFinishMovie(movieByRow(+b.dataset.mstop), "Dropped"));
+  el.querySelectorAll(".edit-btn[data-row]").forEach(b => b.onclick = () => openEdit(seasons[+b.dataset.row]));
+}
+function renderWatching() {
+  const el = $("#watching");
+  const list = [...moviesWatching, ...seasons.filter(i => i.state === "Watching")].sort((a, b) => (a.start || 0) - (b.start || 0));
+  el.hidden = !list.length;
+  if (el.hidden) return;
+  el.innerHTML = `<div class="w-head"><h2>Watching now</h2><span class="note">Finish a movie or season when you're done; it counts toward the day you finish it.</span></div>`
+    + watchingRows(list);
+  wireWatching(el);
+}
+// The same, for movies only, at the top of the All and Movies tabs.
+function renderWatchingMovies() {
+  const el = $("#watching-movies"), show = (state.view === "all" || state.view === "movies") && moviesWatching.length > 0;
+  el.hidden = !show;
+  if (!show) return;
+  el.innerHTML = `<div class="w-head"><h2>Still watching</h2><span class="note">Not counted until you finish ${moviesWatching.length === 1 ? "it" : "them"}.</span></div>`
+    + watchingRows([...moviesWatching].sort((a, b) => (a.start || 0) - (b.start || 0)));
+  wireWatching(el);
 }
 
 function toggleFilter(dim, value, label) {
@@ -1652,7 +1684,7 @@ function renderList(view, all, items) {
           <button class="btn ghost" type="button" data-ldrop="${i.row}">Drop</button>` : ""}
           <button class="edit-btn" type="button" data-kind="${i.kind}" data-row="${i.row}" aria-label="Edit ${esc(i.title)}${i.kind === "season" ? " season " + i.season : ""}" title="Edit or delete">✎</button></div></td>` : ""}</tr>`).join("") ||
       `<tr><td colspan="${view.cols.length + (editable ? 1 : 0)}" style="color:var(--text-secondary);padding:16px 8px">Nothing matches.</td></tr>`}</tbody>`;
-  t.querySelectorAll(".edit-btn").forEach(b => b.onclick = () => openEdit(b.dataset.kind === "movie" ? movies[+b.dataset.row] : seasons[+b.dataset.row]));
+  t.querySelectorAll(".edit-btn").forEach(b => b.onclick = () => openEdit(b.dataset.kind === "movie" ? movieByRow(+b.dataset.row) : seasons[+b.dataset.row]));
   t.querySelectorAll("[data-lfinish]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.lfinish]; openFinish(i.title, i.season, "Finished"); });
   t.querySelectorAll("[data-ldrop]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.ldrop]; openFinish(i.title, i.season, "Dropped"); });
   t.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
@@ -1671,6 +1703,7 @@ function renderList(view, all, items) {
   $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${all.length} shown`
     : `${curScope() === "movies" ? "In the order you logged them" : curScope() === "tv" ? "What you're watching, then newest finished" : "Newest first"}${narrow.matches ? "" : " · click a column to sort"} · click a bar in Overview to filter`;
   $("#search").placeholder = `Search ${view.title.toLowerCase()}…`;
+  renderWatchingMovies();
   // Phones hide the column headers, so sorting moves into a menu.
   const dateKeys = ["date", "start"], textKeys = ["title", "country", "status", "kind"];
   const opts = [["", curScope() === "movies" ? "Order logged" : "Newest first"]];
@@ -1720,7 +1753,10 @@ async function loadData() {
   }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
   lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at;
-  movies = toMovies(mt); seasons = toSeasons(tt); towatch = toToWatch(wt); buildHistory();
+  const allMovies = toMovies(mt);
+  movies = allMovies.filter(m => m.state !== "Watching");          // only finished movies count anywhere
+  moviesWatching = allMovies.filter(m => m.state === "Watching");
+  seasons = toSeasons(tt); towatch = toToWatch(wt); buildHistory();
   towatch.forEach(addJellyfin); suggestions.forEach(addJellyfin);
   $("#updated").innerHTML = `${plural(movies.length, "movie")} · ${plural(seasons.length, "TV season")} logged<span class="hide-sm"> · refreshed ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>`;
   const uniq = a => [...new Set(a.filter(Boolean))].sort();
@@ -1868,6 +1904,9 @@ tokenForm.onsubmit = async e => {
 const kindRadios = addForm.querySelectorAll("input[name=kind]");
 const addKind = () => addForm.querySelector("input[name=kind]:checked").value;
 function syncAdd() {
+  const mw = $("#m-progress").value === "Watching" && !editing;
+  $("#m-done").hidden = mw; $("#m-started").hidden = !mw;
+  $("#m-progress-field").hidden = !!editing;
   $("#movie-fields").hidden = addKind() !== "movie"; $("#tv-fields").hidden = addKind() !== "tv"; $("#towatch-fields").hidden = addKind() !== "towatch";
   const p = $("#t-progress").value;
   $("#t-done").hidden = p === "Watching";
@@ -1875,6 +1914,7 @@ function syncAdd() {
 }
 kindRadios.forEach(r => r.onchange = syncAdd);
 $("#t-progress").onchange = syncAdd;
+$("#m-progress").onchange = syncAdd;
 let seasonTouched = false;
 $("#t-season").oninput = () => { seasonTouched = true; };
 $("#t-show").oninput = () => {   // known show → suggest the next season
@@ -1911,7 +1951,7 @@ function showHistory() {
 $("#add-btn").onclick = () => {
   addForm.reset(); seasonTouched = false; statusTouched = false; setMode(null); $("#m-history").hidden = true;
   const t = todayISO();
-  ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
+  ["#m-date", "#m-start", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
   addForm.querySelector(`input[name=kind][value=${["towatch", "suggested", "newweek"].includes(state.view) ? "towatch" : curScope() === "tv" ? "tv" : "movie"}]`).checked = true;
   syncAdd(); openDlg(addForm);
 };
@@ -1919,7 +1959,7 @@ function openWatched(item) {
   if (!item) return;
   addForm.reset(); seasonTouched = true; setMode(null, item);
   const t = todayISO();
-  ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
+  ["#m-date", "#m-start", "#t-start", "#t-finish"].forEach(s => { $(s).value = t; $(s).max = t; });
   if (item.type === "TV") {
     addForm.querySelector("input[name=kind][value=tv]").checked = true;
     $("#t-show").value = item.title; $("#t-season").value = 1; $("#t-progress").value = "Watching";
@@ -1944,14 +1984,21 @@ addForm.onsubmit = async e => {
   if (addKind() === "movie") {
     const name = clean($("#m-name").value), rating = clean($("#m-rating").value), date = $("#m-date").value || (editing ? "" : today),
           year = clean($("#m-year").value), imdb = clean($("#m-imdb").value);
+    const started = !editing && $("#m-progress").value === "Watching", start = $("#m-start").value || today;
     if (!name) return err(msg, "Enter a movie name.");
-    if (badRating(rating, true)) return err(msg, "Rating should be a number from 0 to 10.");
-    if (date > today) return err(msg, "Date watched can't be in the future.");
+    if (started) {
+      if (start > today) return err(msg, "The start date can't be in the future.");
+      if (moviesWatching.some(m => m.title.toLowerCase() === name.toLowerCase())) return err(msg, `You're already watching ${esc(name)}. Use Finish under Watching now.`);
+    } else {
+      if (badRating(rating, true)) return err(msg, "Rating should be a number from 0 to 10.");
+      if (date > today) return err(msg, "Date watched can't be in the future.");
+    }
     if (year && !/^\d{4}$/.test(year)) return err(msg, "Release year should be 4 digits, or blank.");
     if (imdb && !/tt\d{5,}/.test(imdb)) return err(msg, "That IMDb link should contain an ID like tt0111161.");
     title = `${editing ? "Edit" : "Add"} movie: ${name}`; label = editing ? null : "add-movie"; what = name;
-    fields = [["Movie Name", name], ["Rating", rating], ["Date Watched", date], ["Year", year],
+    fields = [["Movie Name", name], ["Rating", started ? "" : rating], ["Date Watched", started ? "" : date], ["Year", year],
               ["Country of Origin", clean($("#m-country").value)], ["Watch Status", $("#m-status").value], ["IMDb Link", imdb]];
+    if (started) fields.push(["Progress", "Watching"], ["Start Date", start]);
   } else if (addKind() === "towatch") {
     const name = clean($("#w-title").value), type = $("#w-type").value, year = clean($("#w-year").value), imdb = clean($("#w-imdb").value);
     if (!name) return err(msg, "Enter a title.");
@@ -1995,7 +2042,7 @@ function openEdit(item) {
   if (!item) return;
   addForm.reset(); seasonTouched = true; setMode(item);
   const t = todayISO();
-  ["#m-date", "#t-start", "#t-finish"].forEach(s => { $(s).max = t; });
+  ["#m-date", "#m-start", "#t-start", "#t-finish"].forEach(s => { $(s).max = t; });
   addForm.querySelector(`input[name=kind][value=${item.kind === "movie" ? "movie" : item.kind === "towatch" ? "towatch" : "tv"}]`).checked = true;
   const num = v => Number.isFinite(v) ? String(v) : "";
   if (item.kind === "towatch") {
@@ -2063,6 +2110,15 @@ servicesForm.onsubmit = async e => {
 let finishing = null;
 function syncFinish() {
   const o = finishForm.querySelector("input[name=outcome]:checked").value;
+  if (finishing && finishing.movie) {        // a movie: Finish (rating + date) or Stop watching (removes it)
+    const m = finishing.movie, stop = o === "Dropped", d = parseISO($("#f-date").value);
+    finishForm.querySelector(".row2").hidden = stop;
+    $("#f-rating-hint").textContent = "1–10";
+    $("#f-note").textContent = stop ? `Removes ${m.title} from Watching now. Nothing is logged.`
+      : m.start && d ? `Started ${fmtDate(m.start, true)}${daysBetween(m.start, d) > 1 ? ` · ${plural(daysBetween(m.start, d), "day")}` : ""}. Counts toward ${fmtDate(d, true)}.` : "";
+    return;
+  }
+  finishForm.querySelector(".row2").hidden = false;
   $("#f-rating-hint").textContent = o === "Dropped" ? "optional" : "1–10";
   const s = finishing && seasons.find(i => i.state === "Watching" && i.title === finishing.show && i.season === finishing.season);
   const d = parseISO($("#f-date").value);
@@ -2070,7 +2126,19 @@ function syncFinish() {
 }
 finishForm.querySelectorAll("input[name=outcome]").forEach(r => r.onchange = syncFinish);
 $("#f-date").oninput = syncFinish;
+function openFinishMovie(m, outcome) {
+  if (!m) return;
+  finishing = { movie: m };
+  finishForm.reset();
+  $("#f-title").textContent = `${m.title}${m.year ? ` (${m.year})` : ""}`;
+  finishForm.querySelector("input[name=outcome][value=Dropped] + span").textContent = "Stop watching";
+  finishForm.querySelector(`input[name=outcome][value=${outcome}]`).checked = true;
+  const t = todayISO(); $("#f-date").value = t; $("#f-date").max = t;
+  $("#f-date").min = m.start ? `${m.start.getFullYear()}-${pad(m.start.getMonth() + 1)}-${pad(m.start.getDate())}` : "";
+  syncFinish(); openDlg(finishForm);
+}
 function openFinish(show, season, outcome) {
+  finishForm.querySelector("input[name=outcome][value=Dropped] + span").textContent = "Dropped";
   finishing = { show, season };
   finishForm.reset();
   $("#f-title").textContent = `${show} · Season ${season}`;
@@ -2085,8 +2153,21 @@ finishForm.onsubmit = async e => {
   const msg = $("#finish-msg"), btn = finishForm.querySelector("button[type=submit]");
   const outcome = finishForm.querySelector("input[name=outcome]:checked").value, date = $("#f-date").value || todayISO(), rating = clean($("#f-rating").value);
   if (date > todayISO()) return err(msg, "The date can't be in the future.");
-  if ($("#f-date").min && date < $("#f-date").min) return err(msg, "That's before you started this season.");
+  if ($("#f-date").min && date < $("#f-date").min) return err(msg, `That's before you started ${finishing.movie ? "it" : "this season"}.`);
   if (badRating(rating, outcome === "Finished")) return err(msg, outcome === "Finished" ? "Add a rating from 0 to 10." : "Rating should be a number from 0 to 10, or blank.");
+  if (finishing.movie) {
+    const m = finishing.movie, stop = outcome === "Dropped";
+    if (!stop && badRating(rating, true)) return err(msg, "Add a rating from 0 to 10.");
+    btn.disabled = true; err(msg, "");
+    try {
+      await submitIssue(`Finish movie: ${m.title}`, null,
+        [["Movie Name", m.title], ["Outcome", stop ? "Stopped" : "Finished"], ["Finish Date", stop ? "" : date], ["Rating", stop ? "" : rating], ["Row", String(m.row)]],
+        stop ? `stopping ${m.title}` : m.title);
+      dlg.close();
+    } catch (ex) { handleGhError(ex, msg); }
+    finally { btn.disabled = false; }
+    return;
+  }
   const { show, season } = finishing;
   btn.disabled = true; err(msg, "");
   try {
@@ -2111,7 +2192,7 @@ function openAttrs(i) {
   return `data-dk="${esc(i.kind)}" data-dr="${esc(ref)}" aria-label="Details for ${esc(i.title)}"`;
 }
 function itemFrom(kind, ref) {
-  return kind === "movie" ? movies[+ref] : kind === "season" ? seasons[+ref] : kind === "towatch" ? towatch[+ref]
+  return kind === "movie" ? movieByRow(+ref) : kind === "season" ? seasons[+ref] : kind === "towatch" ? towatch[+ref]
     : kind === "suggest" ? suggestions.find(s => s.tmdb === ref) : kind === "arrival" ? arrivals.find(a => a.key === ref) : null;
 }
 document.addEventListener("click", e => {

@@ -40,7 +40,7 @@ GitHub doesn't let it update the automatic jobs themselves without permission; t
 Without it, everything else still updates and you'll get an email when the jobs have changed.
 
 ## Data
-- [`data/movies.csv`](data/movies.csv): one row per movie. Columns: Movie Name, Year (released), Decade, Rating, Country of Origin, Notes (New / Rewatch / Unsure), IMDb ID, Poster, Date Watched.
+- [`data/movies.csv`](data/movies.csv): one row per movie. Columns: Movie Name, Year (released), Decade, Rating, Country of Origin, Notes (New / Rewatch / Unsure), IMDb ID, Poster, Date Watched, then details looked up from OMDb, then Start Date and State (`Watching` while you're partway through; blank once finished).
   Movies with no Date Watched count toward 2026 (from before dates were tracked).
 - [`data/towatch.csv`](data/towatch.csv): your To Watch list. Columns: Title, Type (Movie / TV), Year, Notes, Added, IMDb ID, TMDB ID, Poster, Streaming, Watch Link, Checked.
   **Streaming** lists the US subscription and free services a title is on (blank = not streaming anywhere). It's refreshed daily by **Actions → Refresh streaming info**.
@@ -53,6 +53,7 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | I want to… | Do this |
 |---|---|
 | Log a movie | Dashboard → the **VHS tape** (top right) → Movie. Only name and rating are needed; the date defaults to today |
+| Start a movie I'll finish later | The tape → Movie → Progress: **Still watching**. It shows under *Watching now* (and *Still watching* on the Movies tab) and isn't counted until you **Finish** it, with a rating; it then counts toward the day you finished. **Stop** removes it |
 | Start a TV season | the **VHS tape** (top right) → TV season → Progress: Watching |
 | Finish or drop a season | **Finish** / **Drop** under *Watching now* on the dashboard |
 | Log a season I already finished | the **VHS tape** (top right) → TV season → Progress: Finished, with start and finish dates |
