@@ -1,6 +1,6 @@
 // WatchLog service worker: lets the installed app open offline with the last data it saw.
 // Always tries the network first, so updates show up right away; the cache is only a fallback.
-const CACHE = "watchlog-v3";
+const CACHE = "watchlog-v4";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "favicon-32.png", "return-tapes.gif"];
 
 self.addEventListener("install", e => {
@@ -13,6 +13,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return;     // posters, APIs: browser as usual
+  if (url.pathname.endsWith(".mp4")) return;                               // videos need range requests: leave them to the browser
   const key = url.origin + url.pathname;                                   // data files carry ?t=…; cache one copy each
   e.respondWith(
     fetch(req).then(res => {

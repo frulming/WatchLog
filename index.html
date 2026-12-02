@@ -278,9 +278,13 @@
   .ns-a .btn { padding: 4px 9px; font-size: 12.5px; }
 
   /* Poster wall (Overview) */
-  .wmonth + .wmonth { margin-top: 14px; }
-  .wmonth h3 { font-size: 13px; margin: 0 0 8px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-  .wmonth h3 small { font-weight: 500; text-transform: none; letter-spacing: 0; }
+  .wmonth + .wmonth { margin-top: 4px; }
+  .wmonth .wgrid { margin: 4px 0 12px; }
+  .wm-toggle h3 { font-size: 13px; margin: 0; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .wm-toggle[aria-expanded="true"] h3 { color: var(--text-primary); }
+  .wmonth .wm-toggle[aria-expanded="true"] .still-sum { display: inline; }
+  .wm-toggle .still-sum { font-size: 12.5px; }
+  .wall-all { float: right; margin-top: -2px; }
   .wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
   .wtile { position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; line-height: 0; aspect-ratio: 2 / 3; }
   .wtile img, .wph { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform .12s ease; }
@@ -512,13 +516,13 @@
   /* ---------- "I have to return some video tapes." ---------- */
   dialog.just-added { width: min(480px, calc(100vw - 32px)); max-width: none; padding: 0; border: 0; background: transparent; box-shadow: none; overflow: visible; cursor: pointer; }
   dialog.just-added::backdrop { background: rgba(0,0,0,.6); }
-  dialog.just-added img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
-  dialog.just-added.show img { animation: tapes-in .35s cubic-bezier(.2,.9,.3,1.2) both, tapes-out .4s ease-in 2.6s both; }
+  dialog.just-added img, dialog.just-added video { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6); background: #000; }
+  dialog.just-added.show img, dialog.just-added.show video { animation: tapes-in .35s cubic-bezier(.2,.9,.3,1.2) both, tapes-out .4s ease-in var(--out-at, 2.6s) both; }
   dialog.just-added.show::backdrop { animation: fade-in .25s ease both; }
   @keyframes tapes-in { from { opacity: 0; transform: scale(.85) translateY(12px); } to { opacity: 1; transform: none; } }
   @keyframes tapes-out { to { opacity: 0; transform: scale(.96); } }
   @keyframes fade-in { from { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { dialog.just-added.show img, dialog.just-added.show::backdrop { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { dialog.just-added.show img, dialog.just-added.show video, dialog.just-added.show::backdrop { animation: none; } }
 
   /* ---------- Install / installed app ---------- */
   .install-banner { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; margin: 0 0 14px;
@@ -768,6 +772,7 @@
 
 <dialog id="just-added" class="just-added" aria-label="Added">
   <img id="tapes-gif" src="return-tapes.gif" alt="I have to return some videotapes." width="500" height="200">
+  <video id="bye-vid" src="hasta-la-vista.mp4" width="498" height="210" muted playsinline preload="none" aria-label="Hasta la vista, baby." hidden></video>
 </dialog>
 <dialog id="install" aria-labelledby="ins-title">
   <div class="dlg">
@@ -1962,8 +1967,11 @@ const formBody = fields => fields.map(([k, v]) => `### ${k}\n\n${(v ?? "") === "
 const clean = v => String(v ?? "").replace(/[\r\n#]+/g, " ").replace(/\s+/g, " ").trim();
 
 async function submitIssue(title, label, fields, describe) {
-  const celebrate = /^Add (movie|TV|to watch): /.test(title);   // not for finishing a season, edits or deletes
-  if (celebrate) justAdded();                                    // right away, while it saves
+  const field = k => ((fields || []).find(f => f[0] === k) || [])[1];
+  const bye = /^Delete (movie|TV|to watch|list): /.test(title)
+    || (/^Finish (movie|TV): /.test(title) && /^(Stopped|Dropped)$/.test(field("Outcome") || ""));
+  const celebrate = bye || /^Add (movie|TV|to watch): /.test(title);   // not for finishing normally, or edits
+  if (celebrate) justAdded(bye);                                 // right away, while it saves
   let issue;
   try {
     issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title, body: formBody(fields), ...(label ? { labels: [label] } : {}) }) });
@@ -1975,20 +1983,27 @@ async function submitIssue(title, label, fields, describe) {
 }
 
 // "I have to return some videotapes." (GIF) Shown for 3 seconds after adding a movie, TV season or To Watch title.
+// "Hasta la vista, baby." Played once (about 4 seconds) after deleting something, or dropping/stopping what you were watching.
+// It's a small video rather than a GIF: the same clip is 5 MB as a GIF and 0.2 MB as a video.
 const tapesImg = new Image();
-function justAdded() {
-  const d = $("#just-added");
+function justAdded(bye) {
+  const d = $("#just-added"), g = $("#tapes-gif"), v = $("#bye-vid");
   clearTimeout(justAdded.t);
-  const g = $("#tapes-gif"); g.src = "return-tapes.gif#" + Date.now();   // start the GIF from the beginning
+  g.hidden = !!bye; v.hidden = !bye;
+  if (bye) { try { v.currentTime = 0; } catch {} v.play().catch(() => {}); }
+  else { v.pause(); g.src = "return-tapes.gif#" + Date.now(); }   // start the GIF from the beginning
+  d.setAttribute("aria-label", bye ? "Deleted" : "Added");
+  d.style.setProperty("--out-at", bye ? "3.9s" : "2.6s");
   if (!d.open) d.showModal();
   d.classList.remove("show"); void d.offsetWidth; d.classList.add("show");
-  justAdded.t = setTimeout(() => d.close(), 3000);
+  justAdded.t = setTimeout(() => d.close(), bye ? 4300 : 3000);
 }
-function hideJustAdded() { clearTimeout(justAdded.t); if ($("#just-added").open) $("#just-added").close(); }
+function hideJustAdded() { clearTimeout(justAdded.t); $("#bye-vid").pause(); if ($("#just-added").open) $("#just-added").close(); }
+$("#just-added").addEventListener("close", () => $("#bye-vid").pause());
 $("#just-added").addEventListener("click", hideJustAdded);
 $("#just-added").addEventListener("cancel", () => clearTimeout(justAdded.t));
 // Load the picture ahead of time so it appears instantly.
-(window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { tapesImg.src = "return-tapes.gif"; });
+(window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { tapesImg.src = "return-tapes.gif"; if (slug) $("#bye-vid").preload = "auto"; });
 
 // Activity feed: follow the automation's comment, then wait for the redeploy.
 function follow(num, what) {
@@ -2316,8 +2331,9 @@ finishForm.onsubmit = async e => {
   e.preventDefault();
   const msg = $("#finish-msg"), btn = finishForm.querySelector("button[type=submit]");
   const outcome = finishForm.querySelector("input[name=outcome]:checked").value, date = $("#f-date").value || todayISO(), rating = clean($("#f-rating").value);
-  if (date > todayISO()) return err(msg, "The date can't be in the future.");
-  if ($("#f-date").min && date < $("#f-date").min) return err(msg, `That's before you started ${finishing.movie ? "it" : "this season"}.`);
+  const stopping = finishing.movie && outcome === "Dropped";      // stopping a movie keeps no date
+  if (!stopping && date > todayISO()) return err(msg, "The date can't be in the future.");
+  if (!stopping && $("#f-date").min && date < $("#f-date").min) return err(msg, `That's before you started ${finishing.movie ? "it" : "this season"}.`);
   if (badRating(rating, outcome === "Finished")) return err(msg, outcome === "Finished" ? "Add a rating from 0 to 10." : "Rating should be a number from 0 to 10, or blank.");
   if (finishing.movie) {
     const m = finishing.movie, stop = outcome === "Dropped";
@@ -2575,9 +2591,22 @@ function renderWall() {
       ? `<img src="${esc(i.poster)}" alt="${esc(label)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">`
       : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="wbadge">S${i.season}</span>` : ""}</button>`;
   };
-  $("#wall-grid").innerHTML = [...groups].map(([m, xs]) => `<div class="wmonth"><h3>${m < 0 ? "No date" : MONTHS_LONG[m]} <small>· ${xs.length}${m < 0 ? ", in the order you logged them" : ""}</small></h3>
-    <div class="wgrid">${xs.map(tile).join("")}</div></div>`).join("");
+  // Each month folds up. The newest month starts open; the rest start closed (remembered while the page is open).
+  const key = m => `${y}:${m}`, months = [...groups.keys()];
+  if (!wallOpen.has(y)) wallOpen.set(y, new Set([key(months[months.length - 1])]));
+  const open = wallOpen.get(y), allOpen = months.every(m => open.has(key(m)));
+  $("#wall-grid").innerHTML = (months.length > 1 ? `<button class="link wall-all" type="button" data-wallall>${allOpen ? "Collapse all" : "Expand all"}</button>` : "")
+    + [...groups].map(([m, xs]) => { const on = open.has(key(m));
+      return `<div class="wmonth"><button class="still-toggle wm-toggle" type="button" aria-expanded="${on}" data-wm="${m}">
+        <h3>${m < 0 ? "No date" : MONTHS_LONG[m]}</h3><span class="still-sum">${plural(xs.length, "title")}${m < 0 ? ", in the order you logged them" : ""}</span>
+        <span class="chev" aria-hidden="true">▸</span></button>
+      ${on ? `<div class="wgrid">${xs.map(tile).join("")}</div>` : ""}</div>`; }).join("");
+  $("#wall-grid").querySelectorAll("[data-wm]").forEach(b => b.onclick = () => {
+    const k = key(+b.dataset.wm); open.has(k) ? open.delete(k) : open.add(k); renderWall(); });
+  const ab = $("#wall-grid [data-wallall]");
+  if (ab) ab.onclick = () => { if (allOpen) open.clear(); else months.forEach(m => open.add(key(m))); renderWall(); };
 }
+const wallOpen = new Map();     // year -> open months
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 document.querySelectorAll(".tab[data-wall]").forEach(b => b.onclick = () => { wallScope = b.dataset.wall; renderWall(); });
 
