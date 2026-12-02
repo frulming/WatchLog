@@ -64,6 +64,7 @@
   .vhs-btn:focus-visible { outline: 2px solid var(--series-1); outline-offset: 3px; }
 
   .tabs { max-width: 100%; overflow-x: auto; display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface-1); border: 1px solid var(--border); margin-bottom: 16px; }
+  #viewtabs { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }   /* the main tabs sit in the middle */
   .tab { border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-weight: 600; padding: 7px 16px; border-radius: 7px; cursor: pointer; }
   .tab[aria-selected="true"] { background: var(--series-1); color: var(--accent-ink); }
   .tab:not([aria-selected="true"]):hover { color: var(--text-primary); }
@@ -84,6 +85,13 @@
   .charts-head .tabs { margin-bottom: 0; }
   .charts-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
   #charts.collapsed .charts-head { margin-bottom: 0; }
+  #wall.collapsed .wall-body { display: none; }
+  #wall { margin-bottom: 16px; }
+  #charts.collapsed { padding: 18px 20px 16px; }
+  #charts.collapsed .charts-title { font-size: 16px; }
+  .sec-toggle h2 { font-size: 16px; }
+  .sec-sub { margin-top: 6px; }
+  #review:has(.sec-toggle[aria-expanded="false"]), #vsimdb:has(.sec-toggle[aria-expanded="false"]), #wall.collapsed { padding-bottom: 16px; }
   #charts.collapsed .charts-head > :not(#charts-toggle), #charts.collapsed #panels { display: none; }
   .tabs.mini { margin: 0; padding: 3px; }
   .tabs.mini .tab { padding: 5px 13px; font-size: 13.5px; }
@@ -656,15 +664,18 @@
     <div class="watching" id="watching" hidden></div>
   </section>
   <section class="card review" id="review" hidden></section>
+  <section class="card review" id="vsimdb" hidden></section>
 
-  <section class="card" id="wall" hidden>
-    <div class="card-head"><div><h2 id="wall-title">Poster wall</h2><p class="note" id="wall-note"></p></div>
+  <section class="card collapsed" id="wall" hidden>
+    <button class="still-toggle sec-toggle" type="button" id="wall-toggle" aria-expanded="false">
+      <h2 id="wall-title">Poster wall</h2><span class="still-sum" id="wall-sum"></span><span class="chev" aria-hidden="true">▸</span></button>
+    <div class="card-head sec-sub wall-body"><div><p class="note" id="wall-note"></p></div>
       <div class="tabs mini" role="tablist" aria-label="Poster wall of">
         <button class="tab" role="tab" data-wall="all">All</button>
         <button class="tab" role="tab" data-wall="movies">Movies</button>
         <button class="tab" role="tab" data-wall="tv">TV</button>
       </div></div>
-    <div id="wall-grid"></div>
+    <div id="wall-grid" class="wall-body"></div>
   </section>
 
   <section class="card charts collapsed" id="charts">
@@ -1335,6 +1346,7 @@ function render() {
   document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
   $("#summary").hidden = state.view !== "overview";
   $("#review").hidden = state.view !== "overview";
+  $("#vsimdb").hidden = state.view !== "overview";
   $("#charts").hidden = state.view !== "overview";
   $("#listcard").hidden = !isList;
   $("#towatch").hidden = state.view !== "towatch";
@@ -1350,7 +1362,7 @@ function render() {
   if (state.view === "newweek") { renderNew(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderWall(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderWall(); }
   if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
@@ -1383,8 +1395,11 @@ function renderReview() {
   const soFar = y === now.getFullYear() && now.getMonth() < 11 ? " so far" : "";
   const tabs = `<div class="tabs mini" role="tablist" aria-label="Year in review for">${[["all", "All"], ["movies", "Movies"], ["tv", "TV Shows"]]
     .map(([k, n]) => `<button class="tab" role="tab" data-rv="${k}" aria-selected="${sc === k}">${n}</button>`).join("")}</div>`;
-  const head = `<div class="card-head"><div><h2>${y} in review${soFar}</h2><p class="note">${sc === "movies" ? `Movies you watched in ${y}.` : sc === "tv" ? `TV seasons you finished in ${y}.` : `Movies you watched in ${y} and TV seasons you finished.`}</p></div>${tabs}</div>`;
-  const wire = () => el.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => { rvScope = b.dataset.rv; renderReview(); });
+  const sumTxt = [ms.length ? plural(ms.length, "movie") : "", done.length ? plural(done.length, "TV season") : ""].filter(Boolean).join(" · ") || "nothing yet";
+  const head = secHead("review", `${y} in review${soFar}`, sumTxt)
+    + (secOpen.review ? `<div class="card-head sec-sub"><p class="note">${sc === "movies" ? `Movies you watched in ${y}.` : sc === "tv" ? `TV seasons you finished in ${y}.` : `Movies you watched in ${y} and TV seasons you finished.`}</p>${tabs}</div>` : "");
+  const wire = () => { el.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => { rvScope = b.dataset.rv; renderReview(); }); wireSec(el, "review", renderReview); };
+  if (!secOpen.review) { el.innerHTML = head; wire(); return; }
   if (!all.length) {
     el.innerHTML = head + `<div class="empty">${sc === "tv" ? `No TV seasons finished in ${y} yet. A season counts once you finish it.` : sc === "movies" ? `No movies watched in ${y} yet.` : `Nothing logged for ${y} yet.`}</div>`;
     wire(); return;
@@ -1442,9 +1457,6 @@ function renderReview() {
   const rated = all.filter(i => Number.isFinite(i.rating))
     .sort((p, q) => q.rating - p.rating || added(q) - added(p) || q.row - p.row);
   const top = rated.slice(0, 5);
-  const versus = all.filter(i => Number.isFinite(i.rating) && Number.isFinite(i.imdbRating))
-    .map(i => ({ i, diff: i.rating - i.imdbRating })).sort((p, q) => Math.abs(q.diff) - Math.abs(p.diff)).slice(0, 6);
-  const avgDiff = versus.length ? all.filter(i => Number.isFinite(i.rating) && Number.isFinite(i.imdbRating)).reduce((t, i, _, arr) => t + (i.rating - i.imdbRating) / arr.length, 0) : 0;
   const poster = i => `<button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>`;
   const label = i => `<button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>` + (i.kind === "season" ? ` <small>S${i.season}</small>` : "");
 
@@ -1456,14 +1468,47 @@ function renderReview() {
         : `<p class="tiny">Genres, directors and runtimes appear once the IMDb details are filled in.</p>`}</div>
       <div><h3>Your top rated</h3><ol class="rv-top">${top.map(i => `<li>${poster(i)}<span>${label(i)}</span><b>${i.rating}</b></li>`).join("")}</ol></div>
     </div>
-    ${versus.length ? `<h3 style="margin-top:18px">You vs. IMDb</h3>
-      <p class="tiny" style="margin-bottom:8px">On average you rate ${Math.abs(avgDiff) < 0.15 ? "about the same as" : `${Math.abs(avgDiff).toFixed(1)} ${avgDiff > 0 ? "higher" : "lower"} than`} IMDb. Biggest disagreements:</p>
-      <div class="rv-vs">${versus.map(({ i, diff }) => `<div class="rv-v">${poster(i)}<div><div>${label(i)}</div>
-        <div class="tiny">You ${i.rating} · IMDb ${i.imdbRating.toFixed(1)} · <b class="${diff > 0 ? "up" : "down"}">${diff > 0 ? "+" : ""}${diff.toFixed(1)}</b></div></div></div>`).join("")}</div>` : ""}`;
+    `;
   el.querySelectorAll("[data-hl]").forEach(b => b.onclick = () => openHighlight(hlLists[+b.dataset.hl]));
   wire();
 }
 let rvScope = "all";     // Year in review: All / Movies / TV Shows
+
+// Overview sections fold up; all start closed each time the page loads.
+const secOpen = { review: false, imdb: false, wall: false };
+function secHead(key, title, summary, id = "") {
+  return `<button class="still-toggle sec-toggle" type="button" data-sec="${key}" aria-expanded="${secOpen[key]}">
+    <h2${id ? ` id="${id}"` : ""}>${esc(title)}</h2><span class="still-sum">${esc(summary)}</span><span class="chev" aria-hidden="true">▸</span></button>`;
+}
+function wireSec(el, key, rerender) {
+  el.querySelectorAll(`[data-sec="${key}"]`).forEach(b => b.onclick = () => { secOpen[key] = !secOpen[key]; rerender(); });
+}
+
+// ---------- You vs. IMDb (Overview) ----------
+let vsScope = "all";
+function renderVs() {
+  const el = $("#vsimdb"), y = state.year;
+  const ms = vsScope === "tv" ? [] : movies.filter(i => i.countYear === y), done = vsScope === "movies" ? [] : seasons.filter(i => i.countYear === y && i.state === "Finished");
+  const both = [...ms, ...done].filter(i => Number.isFinite(i.rating) && Number.isFinite(i.imdbRating));
+  const avgDiff = both.length ? both.reduce((t, i) => t + (i.rating - i.imdbRating) / both.length, 0) : 0;
+  const verdict = !both.length ? "nothing to compare yet" : Math.abs(avgDiff) < 0.15 ? "about the same as IMDb on average"
+    : `${Math.abs(avgDiff).toFixed(1)} ${avgDiff > 0 ? "higher" : "lower"} than IMDb on average`;
+  const head = secHead("imdb", "You vs. IMDb", verdict);
+  if (!secOpen.imdb) { el.innerHTML = head; wireSec(el, "imdb", renderVs); return; }
+  const versus = both.map(i => ({ i, diff: i.rating - i.imdbRating })).sort((p, q) => Math.abs(q.diff) - Math.abs(p.diff)).slice(0, 8);
+  const poster = i => `<button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>`;
+  const label = i => `<button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>` + (i.kind === "season" ? ` <small>S${i.season}</small>` : "");
+  const higher = both.filter(i => i.rating > i.imdbRating).length, lower = both.filter(i => i.rating < i.imdbRating).length;
+  el.innerHTML = head + `<div class="card-head sec-sub"><p class="note">Your ratings against IMDb's for ${y}. Positive means you liked it more.</p>
+      <div class="tabs mini" role="tablist" aria-label="You vs. IMDb for">${[["all", "All"], ["movies", "Movies"], ["tv", "TV Shows"]]
+        .map(([k, n]) => `<button class="tab" role="tab" data-vs="${k}" aria-selected="${vsScope === k}">${n}</button>`).join("")}</div></div>
+    ${both.length ? `<p class="tiny" style="margin-bottom:10px">You rated ${plural(higher, "title")} higher than IMDb and ${fmt(lower)} lower. Biggest disagreements:</p>
+      <div class="rv-vs">${versus.map(({ i, diff }) => `<div class="rv-v">${poster(i)}<div><div>${label(i)}</div>
+        <div class="tiny">You ${i.rating} · IMDb ${i.imdbRating.toFixed(1)} · <b class="${diff > 0 ? "up" : "down"}">${diff > 0 ? "+" : ""}${diff.toFixed(1)}</b></div></div></div>`).join("")}</div>`
+      : `<div class="empty">${vsScope === "tv" ? "No finished TV seasons with an IMDb rating yet." : "Nothing rated with an IMDb rating yet."}</div>`}`;
+  wireSec(el, "imdb", renderVs);
+  el.querySelectorAll("[data-vs]").forEach(b => b.onclick = () => { vsScope = b.dataset.vs; renderVs(); });
+}
 
 // ---------- To Watch ----------
 const tw = { type: "all", len: "any", mine: false, next: false };
@@ -2627,6 +2672,7 @@ function renderWall() {
   const all = [...mv, ...tv].sort((a, b) => (a.d ? +a.d : -Infinity) - (b.d ? +b.d : -Infinity) || (a.d ? 0 : a.i.row - b.i.row) || a.i.title.localeCompare(b.i.title));
   document.querySelectorAll(".tab[data-wall]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.wall === wallScope)));
   $("#wall-title").textContent = `Poster wall · ${y}`;
+  $("#wall-sum").textContent = all.length ? plural(all.length, wallScope === "tv" ? "season" : wallScope === "movies" ? "movie" : "title") : "nothing yet";
   $("#wall-note").textContent = all.length ? `${plural(all.length, wallScope === "tv" ? "season" : wallScope === "movies" ? "movie" : "title")}, in the order you watched them` : "";
   if (!all.length) { $("#wall-grid").innerHTML = `<div class="sg-empty">Nothing ${wallScope === "tv" ? "finished" : "watched"} in ${y} yet.</div>`; return; }
   const groups = new Map();
@@ -2655,6 +2701,10 @@ function renderWall() {
 const wallOpen = new Map();     // year -> open months
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 document.querySelectorAll(".tab[data-wall]").forEach(b => b.onclick = () => { wallScope = b.dataset.wall; renderWall(); });
+$("#wall-toggle").onclick = () => {
+  const open = $("#wall").classList.toggle("collapsed") === false;
+  $("#wall-toggle").setAttribute("aria-expanded", String(open));
+};
 // Breakdown starts collapsed every time the page loads.
 $("#charts-toggle").onclick = () => {
   const open = $("#charts").classList.toggle("collapsed") === false;
