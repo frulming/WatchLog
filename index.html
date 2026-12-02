@@ -260,6 +260,75 @@
   .tooltip strong { display: block; } .tooltip span { color: var(--text-secondary); }
   .error { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
   [hidden] { display: none !important; }
+  /* New seasons strip (All / TV) */
+  .newseasons { margin: 0 0 4px; }
+  .ns-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .ns-head h2 { margin: 0; }
+  .ns-row { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x proximity; }
+  .ns { display: flex; gap: 10px; align-items: flex-start; min-width: 230px; max-width: 280px; flex: none; scroll-snap-align: start;
+        background: var(--surface-0); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+  .ns.is-out { border-color: color-mix(in srgb, var(--good) 55%, var(--border)); }
+  .ns img, .ns .thumb { width: 52px; height: 78px; border-radius: 5px; object-fit: cover; display: block; }
+  .ns-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13.5px; }
+  .ns-t .tlink { font-weight: 600; text-align: left; align-self: flex-start; }
+  .ns-t small { color: var(--text-secondary); }
+  .ns.is-out .ns-t small b { color: var(--good); }
+  .ns-a { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+  .ns-a .btn { padding: 4px 9px; font-size: 12.5px; }
+
+  /* Poster wall (Overview) */
+  .wmonth + .wmonth { margin-top: 14px; }
+  .wmonth h3 { font-size: 13px; margin: 0 0 8px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .wmonth h3 small { font-weight: 500; text-transform: none; letter-spacing: 0; }
+  .wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+  .wtile { position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; line-height: 0; aspect-ratio: 2 / 3; }
+  .wtile img, .wph { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform .12s ease; }
+  .wph { display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; background: var(--grid); color: var(--text-secondary);
+         font-size: 11px; line-height: 1.25; overflow: hidden; word-break: break-word; }
+  .wtile:hover img, .wtile:hover .wph, .wtile:focus-visible img { transform: scale(1.06); outline: 2px solid var(--series-1); outline-offset: 2px; }
+  .wbadge { position: absolute; right: 4px; bottom: 4px; background: rgba(0,0,0,.72); color: #fff; font-size: 10.5px; font-weight: 700; line-height: 1;
+            padding: 3px 5px; border-radius: 4px; }
+
+  /* Lists */
+  .lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lcard { display: flex; gap: 14px; align-items: center; text-align: left; background: var(--surface-0); border: 1px solid var(--border); border-radius: 12px;
+           padding: 12px; cursor: pointer; color: var(--text-primary); font: inherit; }
+  .lcard:hover, .lcard:focus-visible { border-color: var(--series-1); }
+  .lstack { position: relative; width: 96px; height: 96px; flex: none; }
+  .lstack img, .lstack .thumb { position: absolute; width: 56px; height: 84px; border-radius: 5px; object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,.35); border: 2px solid var(--surface-0); }
+  .lstack > :nth-child(1) { left: 0; top: 6px; z-index: 4; } .lstack > :nth-child(2) { left: 14px; top: 4px; z-index: 3; }
+  .lstack > :nth-child(3) { left: 28px; top: 2px; z-index: 2; } .lstack > :nth-child(4) { left: 40px; top: 0; z-index: 1; }
+  .lmeta { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+  .lmeta b { font-size: 15px; } .lmeta small { color: var(--text-secondary); font-size: 12.5px; }
+  .lbar { display: block; height: 6px; border-radius: 3px; background: var(--grid); overflow: hidden; width: 100%; }
+  .lbar > span { display: block; height: 100%; background: var(--good); border-radius: 3px; }
+  .lprog { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--text-secondary); }
+  .lprog .lbar { width: 160px; flex: none; }
+  .lprog > span:last-child { white-space: nowrap; }
+  .ls-head { flex-wrap: wrap; align-items: flex-start; } .ls-head > div:first-child { flex: 1 1 240px; min-width: 0; }
+  .ls-back { margin-bottom: 10px; display: inline-block; }
+  .ls-add { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ls-add input, .ls-add select, .tw-filters select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; }
+  .ls-add #ls-q { flex: 1 1 220px; min-width: 0; } .ls-add #ls-year { width: 80px; }
+  .lgrid-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 20px 14px; margin-top: 14px; }
+  .ltile { position: relative; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .ltile .pbtn { width: 100%; }
+  .ltile img, .ltile .wph { width: 100%; aspect-ratio: 2 / 3; height: auto; border-radius: 8px; object-fit: cover; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .lcheck { position: absolute; top: 6px; left: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--good); color: #fff; font-weight: 700;
+            display: flex; align-items: center; justify-content: center; font-size: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.4); pointer-events: none; }
+  .lcheck.watching { background: var(--series-1); font-size: 10px; }
+  .lrm { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.75); color: #fff;
+         font-size: 18px; line-height: 1; cursor: pointer; }
+  .lrm:hover { background: var(--bad); }
+  .tl-lists { display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow: auto; margin-bottom: 8px; }
+  @media (max-width: 760px) {
+    .lgrid { grid-template-columns: 1fr; }
+    .lgrid-items { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 16px 10px; }
+    .wgrid { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+    .ns { min-width: 210px; }
+    .lprog .lbar { width: 110px; }
+  }
+
 
   /* Dialog */
   dialog { width: min(480px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border); border-radius: 14px;
@@ -565,10 +634,11 @@
   <div class="tabs" id="viewtabs" role="tablist" aria-label="View">
     <button class="tab" role="tab" data-view="all">All</button>
     <button class="tab" role="tab" data-view="movies">Movies</button>
-    <button class="tab" role="tab" data-view="tv">TV</button>
+    <button class="tab" role="tab" data-view="tv">TV<span class="tab-n" id="ns-count" title="New seasons out"></span></button>
     <button class="tab" role="tab" data-view="towatch">To Watch</button>
     <button class="tab" role="tab" data-view="suggested">Suggested<span class="tab-n" id="sg-count"></span></button>
     <button class="tab" role="tab" data-view="newweek">New this week<span class="tab-n" id="nw-count"></span></button>
+    <button class="tab" role="tab" data-view="lists">Lists</button>
     <button class="tab" role="tab" data-view="overview">Overview</button>
   </div>
 
@@ -579,6 +649,16 @@
     <div class="watching" id="watching" hidden></div>
   </section>
   <section class="card review" id="review" hidden></section>
+
+  <section class="card" id="wall" hidden>
+    <div class="card-head"><div><h2 id="wall-title">Poster wall</h2><p class="note" id="wall-note"></p></div>
+      <div class="tabs mini" role="tablist" aria-label="Poster wall of">
+        <button class="tab" role="tab" data-wall="all">All</button>
+        <button class="tab" role="tab" data-wall="movies">Movies</button>
+        <button class="tab" role="tab" data-wall="tv">TV</button>
+      </div></div>
+    <div id="wall-grid"></div>
+  </section>
 
   <section class="card charts" id="charts">
     <div class="charts-head">
@@ -643,9 +723,14 @@
       This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </section>
 
+  <section class="card" id="lists" hidden>
+    <div id="ls-body"></div>
+  </section>
+
   <section class="card" id="listcard">
     <div class="card-head"><div><h2 id="list-title">All</h2><p class="note" id="list-note"></p></div></div>
     <div class="chips" id="chips" hidden></div>
+    <div class="newseasons" id="new-seasons" hidden></div>
     <div class="watching watching-inline" id="watching-movies" hidden></div>
     <div class="list-tools"><input id="search" type="search" placeholder="Search…" aria-label="Search">
       <select id="m-sort" class="m-only" aria-label="Sort"></select></div>
@@ -656,6 +741,29 @@
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 
 <dialog id="detail" class="wide" aria-labelledby="dt-title"><div id="detail-body"></div></dialog>
+
+<dialog id="tolist" aria-labelledby="tl-title">
+  <form class="dlg" id="tolist-form" novalidate>
+    <div class="dlg-head"><h2 id="tl-title">Add to a list</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <p class="tiny" id="tl-what" style="margin-bottom:12px"></p>
+    <div id="tl-lists" class="tl-lists"></div>
+    <div class="field"><label for="tl-name">New list <span class="hint">optional</span></label><input id="tl-name" maxlength="60" placeholder="e.g. Bond marathon" autocomplete="off"></div>
+    <div class="dlg-actions"><span class="tiny">Saved to your repo; takes a minute to show everywhere.</span><button class="btn" type="submit" id="tl-save">Save</button></div>
+    <div class="msg" id="tl-msg" hidden></div>
+  </form>
+</dialog>
+<dialog id="listdlg" aria-labelledby="ld-title">
+  <form class="dlg" id="list-form" novalidate>
+    <div class="dlg-head"><h2 id="ld-title">New list</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="field"><label for="ld-name">Name</label><input id="ld-name" maxlength="60" placeholder="e.g. Comedy specials" autocomplete="off"></div>
+    <div class="field"><label for="ld-note">Note <span class="hint">optional</span></label><input id="ld-note" maxlength="300" placeholder="What's this list for?" autocomplete="off"></div>
+    <div class="dlg-actions"><button class="btn danger" type="button" id="ld-delete" hidden>Delete</button><span></span>
+      <button class="btn" type="submit" id="ld-save">Save</button></div>
+    <div class="confirm" id="ld-confirm" hidden><span>Delete this list? Nothing in your log changes.</span>
+      <div class="row"><button class="btn ghost" type="button" id="ld-delete-no">Cancel</button><button class="btn danger" type="button" id="ld-delete-yes">Yes, delete</button></div></div>
+    <div class="msg" id="ld-msg" hidden></div>
+  </form>
+</dialog>
 
 <dialog id="just-added" class="just-added" aria-label="Added">
   <img id="tapes-gif" src="return-tapes.gif" alt="I have to return some videotapes." width="500" height="200">
@@ -1016,6 +1124,7 @@ document.addEventListener("click", e => {
   window.open(`${base}/web/#/details?id=${encodeURIComponent(a.dataset.jf)}`, "_blank", "noopener");
 });
 const NEW_DAYS = 7;
+let openListId = null;   // the list open on the Lists tab
 const state = { year: new Date().getFullYear(), view: "all", chartScope: "all" };
 const LIST_VIEWS = ["all", "movies", "tv"];
 // The data a tab is about: a list tab's own type, or the Overview breakdown's All/Movies/TV switch.
@@ -1024,7 +1133,8 @@ const filters = { all: new Map(), movies: new Map(), tv: new Map() };
 const sortState = { all: {}, movies: {}, tv: {} };
 try {
   const h = new URLSearchParams(location.hash.slice(1));
-  if ([...LIST_VIEWS, "overview", "towatch", "suggested", "newweek"].includes(h.get("view"))) state.view = h.get("view");
+  if ([...LIST_VIEWS, "overview", "towatch", "suggested", "newweek", "lists"].includes(h.get("view"))) state.view = h.get("view");
+  if (h.get("list")) openListId = h.get("list");
   if (h.get("view") === "breakdown") state.view = "overview";      // old links: Breakdown now lives inside Overview
   if (LIST_VIEWS.includes(h.get("scope"))) state.chartScope = h.get("scope");
   if (+h.get("year")) state.year = +h.get("year");
@@ -1205,7 +1315,7 @@ const hideTip = () => { tip.style.opacity = 0; };
 function render() {
   const scope = curScope(), view = VIEWS[scope], all = view.items(), items = all.filter(matches(scope));
   const isList = LIST_VIEWS.includes(state.view);
-  try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}${state.view === "overview" ? "&scope=" + scope : ""}`); } catch {}
+  try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}${state.view === "overview" ? "&scope=" + scope : ""}${state.view === "lists" && openListId ? "&list=" + encodeURIComponent(openListId) : ""}`); } catch {}
   document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === state.view)));
   const bar = $("#viewtabs"), act = bar.querySelector('[aria-selected="true"]');
   if (act && bar.scrollWidth > bar.clientWidth) {
@@ -1220,14 +1330,17 @@ function render() {
   $("#towatch").hidden = state.view !== "towatch";
   $("#suggested").hidden = state.view !== "suggested";
   $("#newweek").hidden = state.view !== "newweek";
-  $("#year").hidden = ["towatch", "suggested", "newweek"].includes(state.view);     // these lists aren't tied to a year
-  renderSuggestCount();
+  $("#lists").hidden = state.view !== "lists";
+  $("#wall").hidden = state.view !== "overview";
+  $("#year").hidden = ["towatch", "suggested", "newweek", "lists"].includes(state.view);     // these lists aren't tied to a year
+  renderSuggestCount(); renderNewSeasons();
+  if (state.view === "lists") { renderLists(); return; }
   if (state.view === "towatch") { renderToWatch(); return; }
   if (state.view === "suggested") { renderSuggestions(); return; }
   if (state.view === "newweek") { renderNew(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderWall(); }
   if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
@@ -1769,9 +1882,10 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st, gt, dt, jt, at] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
-    fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => "")]);
+    fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => ""),
+    fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => "")]);
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -1780,6 +1894,8 @@ async function loadData() {
     popularity: parseFloat(get("popularity")) || 0, week: parseISO(get("week")), jf: get("jellyfin id"), because: [],
   })).map(x => ({ ...x, key: x.tmdb ? `${x.type}:${x.tmdb}` : `jf:${x.jf}` }));
   try { jellyfin = JSON.parse(jt || "{}") || {}; } catch { jellyfin = {}; }
+  try { newSeasons = JSON.parse(nt || "{}") || {}; if (!newSeasons.shows) newSeasons.shows = {}; } catch { newSeasons = { shows: {} }; }
+  try { const lj = JSON.parse(lt || "{}"); lists = mergeLists(Array.isArray(lj.lists) ? lj.lists : []); } catch { lists = mergeLists([]); }
   try { details = JSON.parse(dt || "{}") || {}; } catch { details = {}; }
   suggestions = table(gt).map(get => ({
     kind: "suggest", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
@@ -1788,7 +1904,7 @@ async function loadData() {
     because: get("because").split(";").map(x => x.trim()).filter(Boolean), generated: parseISO(get("generated")),
   }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
-  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at;
+  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt;
   const allMovies = toMovies(mt);
   movies = allMovies.filter(m => m.state !== "Watching");          // only finished movies count anywhere
   moviesWatching = allMovies.filter(m => m.state === "Watching");
@@ -2233,7 +2349,12 @@ function openAttrs(i) {
 }
 function itemFrom(kind, ref) {
   return kind === "movie" ? movieByRow(+ref) : kind === "season" ? seasons[+ref] : kind === "towatch" ? towatch[+ref]
-    : kind === "suggest" ? suggestions.find(s => s.tmdb === ref) : kind === "arrival" ? arrivals.find(a => a.key === ref) : null;
+    : kind === "suggest" ? suggestions.find(s => s.tmdb === ref) : kind === "arrival" ? arrivals.find(a => a.key === ref)
+    : kind === "listitem" ? listItemAt(ref) : null;
+}
+function listItemAt(ref) {
+  const [id, idx] = String(ref).split("|"), l = lists.find(x => x.id === id), x = l && l.items[+idx];
+  return x ? { ...x, kind: "listitem", list: l.name } : null;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-dk]");
@@ -2292,6 +2413,10 @@ function openDetail(i) {
   });
   if (listed) history.push(`<li><span>On your To Watch list${listed.added ? ` since ${esc(plainDate(listed.added))}` : ""}${listed.next ? ` · <span class="nextup" style="margin-left:0">★ Next up</span>` : ""}${listed.notes ? ` · ${esc(listed.notes)}` : ""}</span>
     ${editable ? `<button class="edit-btn" type="button" data-dedit="towatch:${listed.row}" aria-label="Edit To Watch entry" title="Edit or delete">✎</button>` : ""}</li>`);
+  const ns = tv ? nsFor(i) : null;
+  if (ns) history.push(`<li><span>🆕 <b>Season ${ns.season}</b> ${esc(nsWhen(ns))}</span>${editable && ns.status === "out" ? `<button class="btn ghost" type="button" data-dstart>Start S${ns.season}</button>` : ""}</li>`);
+  const inLists = lists.filter(l => l.items.some(x => sameListItem(x, i)));
+  if (inLists.length) history.push(`<li><span>On ${inLists.length === 1 ? "your list" : "your lists"} ${inLists.map(l => `<button class="who" type="button" data-dlist="${esc(l.id)}">${esc(l.name)}</button>`).join(", ")}</span></li>`);
   if (!logs.length && !listed && sugg) history.push(sugg.kind === "arrival"
     ? `<li><span>New on ${esc(sugg.newOn.join(", "))} ${sugg.newOn.includes(JF) ? "" : "this week"}${Number.isFinite(sugg.tmdbRating) && sugg.votes ? ` · TMDB ★ ${sugg.tmdbRating.toFixed(1)}` : ""}</span></li>`
     : `<li><span>Suggested for you${sugg.because.length ? ` because you liked ${esc(sugg.because.join(", "))}` : ""}</span></li>`);
@@ -2307,6 +2432,8 @@ function openDetail(i) {
     ? `<button class="btn" type="button" data-darr="${esc(sugg.key)}">+ To Watch</button>`
     : `<button class="btn" type="button" data-dsugg="${esc(sugg.tmdb)}">+ To Watch</button>`);
   if (editable && !listed && logs.length && !tv) acts.push(`<button class="btn ghost" type="button" data-dagain>+ To Watch (rewatch)</button>`);
+  if (editable && !listed && !sugg && !logs.length) acts.push(`<button class="btn" type="button" data-dnew>+ To Watch</button>`);
+  if (editable) acts.push(`<button class="btn ghost" type="button" data-dtolist>＋ List</button>`);
 
   $("#detail-body").innerHTML = `<div class="dt">
     <div class="dt-poster">${poster ? `<img src="${esc(poster)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">` : `<span class="thumb"></span>`}</div>
@@ -2320,7 +2447,7 @@ function openDetail(i) {
         ${cast.length ? `<dt>Cast</dt><dd>${who(cast.slice(0, 8))}</dd>` : ""}
         ${rated.length || imdbRating ? `<dt>Ratings</dt><dd>${rated.length ? `You: ${rated.map(x => x.rating).join(", ")}` : ""}${rated.length && imdbRating ? " · " : ""}${imdbRating ? `IMDb: ${imdbRating}` : ""}</dd>` : ""}
       </dl>
-      ${history.length ? `<div class="dt-sec"><h3>${logs.length || listed ? "Your history" : "Why it's here"}</h3><ul>${history.join("")}</ul></div>` : ""}
+      ${history.length ? `<div class="dt-sec"><h3>${logs.length || listed ? "Your history" : sugg ? "Why it's here" : "In WatchLog"}</h3><ul>${history.join("")}</ul></div>` : ""}
       ${badges ? `<div class="dt-sec"><h3>Streaming on</h3>${badges}</div>` : ""}
       <div class="dt-links">
         ${d.trailer ? `<a class="btn ghost" href="${esc(d.trailer)}" target="_blank" rel="noopener">▶ Trailer</a>` : ""}
@@ -2340,6 +2467,18 @@ function openDetail(i) {
   box.querySelectorAll("[data-dwatched]").forEach(b => b.onclick = () => { close(); closeOverlays(); openWatched(towatch[+b.dataset.dwatched]); });
   box.querySelectorAll("[data-dsugg]").forEach(b => b.onclick = async () => { await actOnSuggestion(b.dataset.dsugg, "add", b); b.textContent = "Added ✓"; });
   box.querySelectorAll("[data-darr]").forEach(b => b.onclick = async () => { await actOnArrival(b.dataset.darr, "add", b); b.textContent = "Added ✓"; });
+  box.querySelectorAll("[data-dstart]").forEach(b => b.onclick = () => { close(); closeOverlays(); startSeason(ns); });
+  box.querySelectorAll("[data-dtolist]").forEach(b => b.onclick = () => openToList(i));
+  box.querySelectorAll("[data-dlist]").forEach(b => b.onclick = () => { close(); closeOverlays(); openListId = b.dataset.dlist; listFilter = "all"; state.view = "lists"; render(); window.scrollTo({ top: 0 }); });
+  box.querySelectorAll("[data-dnew]").forEach(b => b.onclick = async () => {
+    if (!getToken()) { close(); openDlg(addForm); return; }
+    b.disabled = true;
+    try {
+      await submitIssue(`Add to watch: ${i.title}`, null, [["Title", i.title], ["Type", tv ? "TV" : "Movie"], ["Year", String(year || "").slice(0, 4)],
+        ["Notes", ""], ["IMDb Link", imdb || ""], ["Priority", "none"], ...(i.tmdb ? [["TMDB ID", String(i.tmdb)]] : [])], `${i.title} (to your list)`);
+      b.textContent = "Added ✓";
+    } catch (ex) { b.disabled = false; alertBox(`Couldn't add ${esc(i.title)}: ${esc(ex.message)}`); }
+  });
   box.querySelectorAll("[data-dagain]").forEach(b => b.onclick = async () => {
     if (!getToken()) { close(); openDlg(addForm); return; }
     b.disabled = true;
@@ -2354,6 +2493,377 @@ function openDetail(i) {
   $("#dt-title").focus({ preventScroll: true });
 }
 detailDlg.addEventListener("click", e => { if (e.target === detailDlg) detailDlg.close(); });
+
+// ---------- New seasons (checked daily by the refresh workflow) ----------
+let newSeasons = { shows: {} };
+const NS_HIDE = "watchlog-ns-hide";
+const nsHidden = () => { try { return new Set(JSON.parse(localStorage.getItem(NS_HIDE) || "[]")); } catch { return new Set(); } };
+const nsId = e => `${e.imdb || e.show}:${e.season}`;
+function newSeasonList() {
+  const hide = nsHidden(), have = (e, n) => seasons.some(s => s.season >= n && sameShow(s, { imdb: e.imdb, title: e.show }));
+  return Object.values(newSeasons.shows || {})
+    .filter(e => !hide.has(nsId(e)) && !have(e, e.season))         // started it since the last check: gone
+    .sort((a, b) => (a.status !== "out") - (b.status !== "out") || (a.status === "out" ? (b.date || "").localeCompare(a.date || "") : (a.date || "9").localeCompare(b.date || "9")));
+}
+const nsFor = i => newSeasonList().find(e => sameShow({ imdb: e.imdb, title: e.show }, i));
+function nsWhen(e) {
+  const d = e.date ? parseISO(e.date) : null;
+  if (e.status === "out") return `out ${d && (parseISO(todayISO()) - d) / 86400000 < 1 ? "today" : d ? `since ${fmtDate(d, d.getFullYear() !== new Date().getFullYear())}` : "now"}`;
+  if (e.status === "dated") return `premieres ${fmtDate(d, d.getFullYear() !== new Date().getFullYear())}`;
+  return "announced, no date yet";
+}
+function nsItem(e) {       // the show as an item the detail panel understands
+  const logged = seasons.filter(s => sameShow(s, { imdb: e.imdb, title: e.show })).sort((a, b) => b.season - a.season);
+  return logged[0] || { kind: "listitem", type: "TV", title: e.show, imdb: e.imdb, poster: e.poster };
+}
+function renderNewSeasons() {
+  const el = $("#new-seasons"), list = newSeasonList(), out = list.filter(e => e.status === "out").length;
+  $("#ns-count").textContent = out ? String(out) : "";
+  if (!["all", "tv"].includes(state.view) || !list.length) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<div class="ns-head"><h2>New seasons</h2><span class="note">of shows you watch · checked daily</span></div>
+    <div class="ns-row">${list.map(e => `<div class="ns ${e.status === "out" ? "is-out" : ""}">
+      <button class="pbtn" type="button" data-ns="${esc(nsId(e))}" aria-label="Details for ${esc(e.show)}">${posterOk(e.poster) ? `<img src="${esc(e.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
+      <div class="ns-t"><button class="tlink" type="button" data-ns="${esc(nsId(e))}">${esc(e.show)}</button>
+        <small><b>Season ${e.season}</b>${e.newer > 1 ? ` (+${e.newer - 1} more)` : ""} · ${esc(nsWhen(e))}</small>
+        <span class="ns-a">${slug && e.status === "out" ? `<button class="btn ghost" type="button" data-nsstart="${esc(nsId(e))}">Start S${e.season}</button>` : ""}
+          <button class="link" type="button" data-nshide="${esc(nsId(e))}" title="Hide this alert on this device">Hide</button></span></div>
+    </div>`).join("")}</div>`;
+  const byId = id => list.find(e => nsId(e) === id);
+  el.querySelectorAll("[data-ns]").forEach(b => b.onclick = () => openDetail(nsItem(byId(b.dataset.ns))));
+  el.querySelectorAll("[data-nsstart]").forEach(b => b.onclick = () => startSeason(byId(b.dataset.nsstart)));
+  el.querySelectorAll("[data-nshide]").forEach(b => b.onclick = () => {
+    const h = nsHidden(); h.add(b.dataset.nshide);
+    try { localStorage.setItem(NS_HIDE, JSON.stringify([...h])); } catch {}
+    renderNewSeasons();
+  });
+}
+function startSeason(e) {
+  if (!e) return;
+  $("#add-btn").onclick();
+  addForm.querySelector("input[name=kind][value=tv]").checked = true;
+  $("#t-show").value = e.show; $("#t-season").value = e.season; seasonTouched = true;
+  $("#t-progress").value = "Watching"; $("#t-imdb").value = e.imdb || "";
+  syncAdd();
+}
+
+// ---------- Poster wall (Overview) ----------
+let wallScope = "all";
+function renderWall() {
+  const y = state.year;
+  const mv = wallScope !== "tv" ? movies.filter(m => m.countYear === y).map(m => ({ i: m, d: m.date })) : [];
+  const tv = wallScope !== "movies" ? seasons.filter(s => s.countYear === y && s.state === "Finished").map(s => ({ i: s, d: s.finish })) : [];
+  // Undated titles (logged before dates were kept) come first, in the order they were logged.
+  const all = [...mv, ...tv].sort((a, b) => (a.d ? +a.d : -Infinity) - (b.d ? +b.d : -Infinity) || (a.d ? 0 : a.i.row - b.i.row) || a.i.title.localeCompare(b.i.title));
+  document.querySelectorAll(".tab[data-wall]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.wall === wallScope)));
+  $("#wall-title").textContent = `Poster wall · ${y}`;
+  $("#wall-note").textContent = all.length ? `${plural(all.length, wallScope === "tv" ? "season" : wallScope === "movies" ? "movie" : "title")}, in the order you watched them` : "";
+  if (!all.length) { $("#wall-grid").innerHTML = `<div class="sg-empty">Nothing ${wallScope === "tv" ? "finished" : "watched"} in ${y} yet.</div>`; return; }
+  const groups = new Map();
+  all.forEach(x => { const k = x.d ? x.d.getMonth() : -1; groups.has(k) || groups.set(k, []); groups.get(k).push(x); });
+  const tile = ({ i, d }) => {
+    const label = `${i.title}${i.kind === "season" ? ` · S${i.season}` : ""}${d ? ` · ${fmtDate(d)}` : ""}${Number.isFinite(i.rating) ? ` · ★ ${i.rating}` : ""}`;
+    return `<button class="wtile" type="button" ${openAttrs(i)} title="${esc(label)}">${posterOk(i.poster)
+      ? `<img src="${esc(i.poster)}" alt="${esc(label)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">`
+      : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="wbadge">S${i.season}</span>` : ""}</button>`;
+  };
+  $("#wall-grid").innerHTML = [...groups].map(([m, xs]) => `<div class="wmonth"><h3>${m < 0 ? "No date" : MONTHS_LONG[m]} <small>· ${xs.length}${m < 0 ? ", in the order you logged them" : ""}</small></h3>
+    <div class="wgrid">${xs.map(tile).join("")}</div></div>`).join("");
+}
+const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+document.querySelectorAll(".tab[data-wall]").forEach(b => b.onclick = () => { wallScope = b.dataset.wall; renderWall(); });
+
+// ---------- Lists ----------
+// data/lists.json, changed through "Save list" issues. Each save sends the whole list with a timestamp ("rev");
+// until the site redeploys, the page shows your change from what it kept in this browser.
+let lists = [], listFilter = "all", listSort = "order", listEditing = false;
+const LP_KEY = "watchlog-lists-pending";
+const lpGet = () => { try { return JSON.parse(localStorage.getItem(LP_KEY) || "{}") || {}; } catch { return {}; } };
+const lpSet = v => { try { localStorage.setItem(LP_KEY, JSON.stringify(v)); } catch {} };
+function mergeLists(server) {
+  const pend = lpGet(), out = server.map(l => ({ ...l, items: (l.items || []).map(x => ({ ...x })) }));
+  for (const [id, p] of Object.entries(pend)) {
+    const cur = out.find(l => l.id === id);
+    if ((cur && +(cur.rev || 0) >= p.rev) || Date.now() - p.rev > 30 * 60000) { delete pend[id]; continue; }   // saved, or gave up
+    if (p.deleted) { if (cur) out.splice(out.indexOf(cur), 1); else delete pend[id]; continue; }
+    if (cur) Object.assign(cur, p.list); else out.push(p.list);
+  }
+  lpSet(pend);
+  return out;
+}
+const listTV = x => x.type === "TV";
+function itemState(x) {     // "done" | "watching" | ""
+  if (listTV(x)) {
+    const ss = seasons.filter(s => sameShow(s, x));
+    return ss.some(s => s.state === "Watching") ? "watching" : ss.some(s => s.state === "Finished") ? "done" : "";
+  }
+  return movies.some(m => sameMovie(m, x)) ? "done" : moviesWatching.some(m => sameMovie(m, x)) ? "watching" : "";
+}
+const listProgress = l => { const n = l.items.length, d = l.items.filter(x => itemState(x) === "done").length; return { n, d, pct: n ? Math.round(d / n * 100) : 0 }; };
+function listPoster(x) {
+  if (posterOk(x.poster)) return x.poster;
+  const { logs, listed, sugg } = related(x);
+  const hit = [...logs, listed, sugg].find(y => y && posterOk(y.poster));
+  return hit ? hit.poster : "";
+}
+function listSlugFor(name) {
+  const base = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "list";
+  let id = base, n = 2;
+  while (lists.some(l => l.id === id)) id = `${base}-${n++}`;
+  return id;
+}
+// Change a list: shown right away, sent as a "Save list" issue, undone if sending fails.
+// `change` gets the list as it is now (so quick changes in a row build on each other) and returns the new version.
+async function saveList(id, change, what) {
+  const before = lists.find(x => x.id === id) || null, beforeLists = lists, pendBefore = lpGet();
+  const next = change(before ? { ...before, items: before.items.map(x => ({ ...x })) } : null);
+  const rev = Math.max(Date.now(), +(before && before.rev || 0) + 1);
+  const list = { ...next, rev };
+  lists = before ? lists.map(x => x === before ? list : x) : [...lists, list];
+  const pend = lpGet(); pend[list.id] = { rev, list }; lpSet(pend);
+  render();
+  const payload = list.items.map(x => { const o = { title: x.title, type: x.type }; ["year", "imdb", "tmdb"].forEach(k => x[k] && (o[k] = x[k]));
+    if (x.fresh && posterOk(x.poster)) o.poster = x.poster; return o; });
+  try {
+    await submitIssue(`Save list: ${list.name}`, null, [["List ID", list.id], ["Name", list.name], ["Note", clean(list.note || "")],
+      ["Rev", String(rev)], ["Items", JSON.stringify(payload).replace(/#/g, "")]], what || `${list.name} (list)`);
+  } catch (ex) {
+    if (lists.find(x => x.id === id) === list || (!before && lists.includes(list))) { lists = beforeLists; lpSet(pendBefore); render(); }
+    throw ex;
+  }
+}
+async function deleteList(l) {
+  await submitIssue(`Delete list: ${l.name}`, null, [["List ID", l.id]], `${l.name} (deleting list)`);
+  const pend = lpGet(); pend[l.id] = { rev: Date.now(), deleted: true }; lpSet(pend);
+  lists = lists.filter(x => x.id !== l.id);
+  if (openListId === l.id) openListId = null;
+  render();
+}
+const sameListItem = (x, i) => listTV(x) === isTVItem(i) && (listTV(x) ? sameShow(x, i) : sameMovie(x, i));
+function asListItem(i) {
+  const tv = isTVItem(i), { logs, listed, sugg } = related(i);
+  const all = [i, ...logs, listed, sugg].filter(Boolean);
+  const pick = f => { for (const x of all) { const v = f(x); if (v) return v; } return ""; };
+  return { title: i.title, type: tv ? "TV" : "Movie", year: String(tv ? (pick(x => String(x.aired || x.year || "").slice(0, 4))) : pick(x => x.year) || ""),
+    imdb: pick(x => /^tt\d+$/.test(x.imdb || "") ? x.imdb : ""), tmdb: pick(x => x.tmdb && /^\d+$/.test(x.tmdb) ? x.tmdb : ""),
+    poster: pick(x => posterOk(x.poster) ? x.poster : ""), fresh: true };
+}
+
+function renderLists() {
+  const box = $("#ls-body"), l = lists.find(x => x.id === openListId);
+  if (!l) { openListId = null; renderListIndex(box); } else renderListPage(box, l);
+}
+function renderListIndex(box) {
+  const card = l => {
+    const p = listProgress(l), posters = l.items.map(listPoster).filter(Boolean).slice(0, 4);
+    return `<button class="lcard" type="button" data-lopen="${esc(l.id)}">
+      <span class="lstack">${posters.length ? posters.map(src => `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join("") : `<span class="thumb"></span>`}</span>
+      <span class="lmeta"><b>${esc(l.name)}</b>${l.note ? `<small>${esc(l.note)}</small>` : ""}
+        <span class="lbar" role="img" aria-label="${p.d} of ${p.n} watched"><span style="width:${p.pct}%"></span></span>
+        <small>${p.n ? `${p.d} of ${plural(p.n, "title")} watched` : "Empty"}${p.n && p.d === p.n ? " · done 🎉" : ""}</small></span></button>`;
+  };
+  box.innerHTML = `<div class="card-head"><div><h2>Lists</h2><p class="note">Your own collections, like a marathon or a theme. Add titles from any title's details (＋ List) or here.</p></div>
+      ${slug ? `<button class="btn" type="button" id="ls-new">＋ New list</button>` : ""}</div>
+    ${lists.length ? `<div class="lgrid">${lists.map(card).join("")}</div>` : `<div class="sg-empty">No lists yet.${slug ? " Click <b>＋ New list</b> to make one, e.g. <i>Bond marathon</i> or <i>Comedy specials</i>." : ""}</div>`}`;
+  box.querySelectorAll("[data-lopen]").forEach(b => b.onclick = () => { openListId = b.dataset.lopen; listFilter = "all"; listEditing = false; render(); window.scrollTo({ top: 0 }); });
+  const nb = $("#ls-new"); if (nb) nb.onclick = () => openListDlg(null);
+}
+function renderListPage(box, l) {
+  const p = listProgress(l);
+  let items = l.items.map((x, idx) => ({ x, idx, st: itemState(x) }));
+  const counts = { all: items.length, todo: items.filter(y => y.st !== "done").length, done: items.filter(y => y.st === "done").length };
+  if (listFilter === "todo") items = items.filter(y => y.st !== "done");
+  if (listFilter === "done") items = items.filter(y => y.st === "done");
+  if (listSort === "year") items.sort((a, b) => (+a.x.year || 9999) - (+b.x.year || 9999));
+  if (listSort === "title") items.sort((a, b) => normTitle(a.x.title).localeCompare(normTitle(b.x.title)));
+  const tile = ({ x, idx, st }) => {
+    const src = listPoster(x);
+    return `<div class="ltile ${st ? "st-" + st : ""}">
+      <button class="pbtn" type="button" data-dk="listitem" data-dr="${esc(l.id)}|${idx}" aria-label="Details for ${esc(x.title)}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(x.title)}</span>`}</button>
+      ${st === "done" ? `<span class="lcheck" title="Watched" aria-label="Watched">✓</span>` : st === "watching" ? `<span class="lcheck watching" title="Watching now">▶</span>` : ""}
+      ${listEditing ? `<button class="lrm" type="button" data-lrm="${idx}" aria-label="Remove ${esc(x.title)} from this list" title="Remove">×</button>` : ""}
+      <div class="sg-t"><button class="tlink" type="button" data-dk="listitem" data-dr="${esc(l.id)}|${idx}">${esc(x.title)}</button>
+        <small>${[x.year, x.type === "TV" ? "TV" : ""].filter(Boolean).map(esc).join(" · ")}</small></div></div>`;
+  };
+  box.innerHTML = `<button class="link ls-back" type="button" id="ls-back">← All lists</button>
+    <div class="card-head ls-head"><div><h2>${esc(l.name)}</h2>${l.note ? `<p class="note">${esc(l.note)}</p>` : ""}
+      <div class="lprog"><span class="lbar"><span style="width:${p.pct}%"></span></span><span>${p.n ? `${p.d} of ${plural(p.n, "title")} watched · ${p.pct}%` : "No titles yet"}</span></div></div>
+      ${slug ? `<div class="tw-acts" style="gap:8px"><button class="btn ghost" type="button" id="ls-edit" aria-pressed="${listEditing}">${listEditing ? "Done" : "Remove titles"}</button>
+        <button class="edit-btn" type="button" id="ls-rename" aria-label="Rename or delete list" title="Rename or delete">✎</button></div>` : ""}</div>
+    ${slug ? `<form class="ls-add" id="ls-add" novalidate>
+      <input id="ls-q" list="ls-known" placeholder="Add a title…" autocomplete="off" aria-label="Title to add">
+      <select id="ls-type" aria-label="Type"><option>Movie</option><option value="TV">TV</option></select>
+      <input id="ls-year" inputmode="numeric" maxlength="4" placeholder="Year" aria-label="Year (optional)">
+      <button class="btn" type="submit">Add</button><datalist id="ls-known"></datalist></form><div class="msg" id="ls-msg" hidden></div>` : ""}
+    <div class="tw-filters" style="margin-top:12px">
+      <div class="tabs mini" role="tablist" aria-label="Show">
+        ${[["all", "All"], ["todo", "To watch"], ["done", "Watched"]].map(([k, n]) => `<button class="tab" role="tab" data-lf="${k}" aria-selected="${listFilter === k}">${n}<span class="tab-n">${counts[k] || ""}</span></button>`).join("")}
+      </div>
+      <select id="ls-sort" aria-label="Sort"><option value="order">List order</option><option value="year">Release year</option><option value="title">Title</option></select>
+    </div>
+    ${items.length ? `<div class="lgrid-items">${items.map(tile).join("")}</div>`
+      : `<div class="sg-empty">${l.items.length ? "Nothing here with this filter." : "Add titles with the box above, or with ＋ List on any title's details."}</div>`}`;
+  $("#ls-back").onclick = () => { openListId = null; render(); };
+  $("#ls-sort").value = listSort; $("#ls-sort").onchange = e => { listSort = e.target.value; renderLists(); };
+  box.querySelectorAll("[data-lf]").forEach(b => b.onclick = () => { listFilter = b.dataset.lf; renderLists(); });
+  if (!slug) return;
+  $("#ls-edit").onclick = () => { listEditing = !listEditing; renderLists(); };
+  $("#ls-rename").onclick = () => openListDlg(l);
+  box.querySelectorAll("[data-lrm]").forEach(b => b.onclick = async () => {
+    const x = l.items[+b.dataset.lrm]; b.disabled = true;
+    try { await saveList(l.id, cur => ({ ...cur, items: cur.items.filter(y => !sameListItem(y, { ...x, kind: "listitem" })) }), `${x.title} (removing from ${l.name})`); }
+    catch (ex) { alertBox(`Couldn't remove ${esc(x.title)}: ${esc(ex.message)}`); }
+  });
+  const known = knownTitles();
+  $("#ls-known").innerHTML = known.map(k => `<option value="${esc(k.label)}">`).join("");
+  $("#ls-q").oninput = () => { const k = known.find(k => k.label === $("#ls-q").value); if (k) { $("#ls-type").value = k.item.type; $("#ls-year").value = k.item.year || ""; } };
+  $("#ls-add").onsubmit = async e => {
+    e.preventDefault();
+    const q = $("#ls-q").value.trim(), msg = $("#ls-msg"), k = known.find(k => k.label === q);
+    if (!q) return;
+    if (!getToken()) { openDlg(addForm); return; }
+    const year = $("#ls-year").value.trim();
+    if (year && !/^\d{4}$/.test(year)) return err(msg, "Year should be 4 digits, or blank.");
+    const item = k ? { ...k.item } : { title: clean(q), type: $("#ls-type").value, year, fresh: true };
+    const asI = { ...item, kind: "listitem" }, now = lists.find(x => x.id === l.id) || l;
+    if (now.items.some(x => sameListItem(x, asI))) return err(msg, `${esc(item.title)} is already on this list.`);
+    err(msg, "");
+    try { await saveList(l.id, cur => cur.items.some(x => sameListItem(x, asI)) ? cur : { ...cur, items: [...cur.items, item] }, `${item.title} (to ${l.name})`); }
+    catch (ex) { if ($("#ls-q")) { $("#ls-q").value = q; handleGhError(ex, $("#ls-msg")); } }
+    setTimeout(() => $("#ls-q") && $("#ls-q").focus(), 0);
+  };
+}
+function knownTitles() {    // everything WatchLog already knows, for the "Add a title" box
+  const seen = new Set(), out = [];
+  const add = i => {
+    const it = asListItem(i), key = `${it.type}|${normTitle(it.title)}|${it.year}`;
+    if (seen.has(key)) return; seen.add(key);
+    out.push({ label: `${it.title}${it.year ? ` (${it.year})` : ""}${it.type === "TV" ? " · TV" : ""}`, item: it });
+  };
+  movies.forEach(add); moviesWatching.forEach(add);
+  [...new Map(seasons.map(s => [s.imdb || normTitle(s.title), s])).values()].forEach(add);
+  towatch.forEach(add); suggestions.forEach(add); arrivals.forEach(add);
+  return out.sort((a, b) => a.label.localeCompare(b.label));
+}
+
+// New / rename / delete a list
+const listDlg = $("#listdlg");
+let listDlgFor = null;
+function openListDlg(l) {
+  if (!getToken()) { openDlg(addForm); return; }
+  listDlgFor = l;
+  $("#ld-title").textContent = l ? "Rename list" : "New list";
+  $("#ld-name").value = l ? l.name : ""; $("#ld-note").value = l ? l.note || "" : "";
+  $("#ld-delete").hidden = !l; $("#ld-confirm").hidden = true; err($("#ld-msg"), "");
+  listDlg.showModal(); setTimeout(() => $("#ld-name").focus(), 0);
+}
+listDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => listDlg.close());
+listDlg.addEventListener("click", e => { if (e.target === listDlg) listDlg.close(); });
+$("#ld-delete").onclick = () => { $("#ld-confirm").hidden = false; $("#ld-delete-yes").focus(); };
+$("#ld-delete-no").onclick = () => { $("#ld-confirm").hidden = true; };
+$("#ld-delete-yes").onclick = async () => {
+  const b = $("#ld-delete-yes"); b.disabled = true;
+  try { await deleteList(listDlgFor); listDlg.close(); } catch (ex) { handleGhError(ex, $("#ld-msg")); } finally { b.disabled = false; }
+};
+$("#list-form").onsubmit = async e => {
+  e.preventDefault();
+  const name = clean($("#ld-name").value).slice(0, 60), note = clean($("#ld-note").value), msg = $("#ld-msg"), l = listDlgFor;
+  if (!name) return err(msg, "Give the list a name.");
+  if (lists.some(x => x !== l && x.name.toLowerCase() === name.toLowerCase())) return err(msg, `You already have a list called ${esc(name)}.`);
+  const btn = $("#ld-save"); btn.disabled = true;
+  try {
+    const id = l ? l.id : listSlugFor(name);
+    if (!l) { openListId = id; state.view = "lists"; }
+    const p = saveList(id, cur => cur ? { ...cur, name, note } : { id, name, note, created: todayISO(), items: [] }, l ? `${name} (list)` : `${name} (new list)`);
+    listDlg.close();
+    await p;
+  } catch (ex) { alertBox(`Couldn't save the list: ${esc(ex.message)}`); } finally { btn.disabled = false; }
+};
+
+// "＋ List" from a title's details
+const tlDlg = $("#tolist");
+let tlItem = null;
+function openToList(i) {
+  if (!getToken()) { openDlg(addForm); return; }
+  tlItem = asListItem(i);
+  $("#tl-what").textContent = `${tlItem.title}${tlItem.year ? ` (${tlItem.year})` : ""}`;
+  $("#tl-lists").innerHTML = lists.length ? lists.map(l => `<label class="check"><input type="checkbox" value="${esc(l.id)}" ${l.items.some(x => sameListItem(x, i)) ? "checked data-was" : ""}>${esc(l.name)} <span class="hint">· ${l.items.length}</span></label>`).join("")
+    : `<p class="tiny" style="margin-bottom:10px">No lists yet. Name one below.</p>`;
+  $("#tl-name").value = ""; err($("#tl-msg"), "");
+  tlDlg.showModal();
+}
+tlDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => tlDlg.close());
+tlDlg.addEventListener("click", e => { if (e.target === tlDlg) tlDlg.close(); });
+$("#tolist-form").onsubmit = async e => {
+  e.preventDefault();
+  const msg = $("#tl-msg"), btn = $("#tl-save"), name = clean($("#tl-name").value).slice(0, 60), it = tlItem;
+  const asI = { ...it, kind: "listitem" };
+  const changes = [...$("#tl-lists").querySelectorAll("input")].filter(c => c.checked !== c.hasAttribute("data-was"));
+  if (name && lists.some(x => x.name.toLowerCase() === name.toLowerCase())) return err(msg, `You already have a list called ${esc(name)}. Tick it above instead.`);
+  if (!changes.length && !name) { tlDlg.close(); return; }
+  btn.disabled = true; err(msg, "");
+  try {
+    const jobs = changes.map(c => { const l = lists.find(x => x.id === c.value);
+      return saveList(l.id, cur => ({ ...cur, items: c.checked ? [...cur.items.filter(x => !sameListItem(x, asI)), { ...it }] : cur.items.filter(x => !sameListItem(x, asI)) }),
+        `${it.title} (${c.checked ? "to" : "off"} ${l.name})`); });
+    if (name) { const id = listSlugFor(name); jobs.push(saveList(id, () => ({ id, name, note: "", created: todayISO(), items: [{ ...it }] }), `${name} (new list)`)); }
+    tlDlg.close();
+    await Promise.all(jobs);
+  } catch (ex) { alertBox(`Couldn't save to the list: ${esc(ex.message)}`); } finally { btn.disabled = false; }
+};
+
+// ---------- Share to WatchLog (iPhone Shortcut / Android share sheet) ----------
+// Opens the Add form filled in from an IMDb, Letterboxd or TMDB link (or plain text): ?add=<whatever was shared>
+function parseShared(raw) {
+  const text = String(raw || "").trim();
+  const out = { title: "", year: "", type: "", imdb: "", tmdb: "" };
+  const imdb = text.match(/\btt\d{5,}\b/); if (imdb) out.imdb = imdb[0];
+  const tm = text.match(/themoviedb\.org\/(movie|tv)\/(\d+)(?:-([a-z0-9-]+))?/i); if (tm) { out.type = tm[1].toLowerCase() === "tv" ? "TV" : "Movie"; out.tmdb = tm[2]; }
+  const slugTitle = sl => sl.split("-").filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+  if (/imdb\.com\/title\/tt\d+\/episodes|\/tv\//i.test(text)) out.type = out.type || "TV";
+  const words = text.replace(/https?:\/\/\S+/g, " ").replace(/\s+/g, " ").trim()
+    .replace(/^(check out|watch|i'm watching|i watched)\s+/i, "").replace(/\s*[-–|]\s*(IMDb|Letterboxd|TMDB|The Movie Database).*$/i, "")
+    .replace(/\s+on (Letterboxd|IMDb)\b.*$/i, "").replace(/^["“'‘]|["”'’]$/g, "").trim();
+  const m = words.match(/^(.*?)\s*\((?:(TV (?:Mini )?Series|TV Movie|TV Special|Video|Podcast Series)\s*)?(\d{4})(?:\s*[–-]\s*\d{0,4})?\s*\)/i);
+  if (m) { out.title = m[1].trim(); out.year = m[3]; if (m[2] && /series/i.test(m[2])) out.type = "TV"; }
+  else if (words && words.length <= 120) out.title = words;
+  if (/\(TV (Mini )?Series/i.test(text)) out.type = "TV";
+  if (tm && tm[3] && !out.title) out.title = slugTitle(tm[3]);
+  const lb = text.match(/letterboxd\.com\/(?:[\w.-]+\/)?film\/([a-z0-9-]+)/i);
+  if (lb && !out.title) {
+    let slugT = lb[1], y = slugT.match(/-(\d{4})$/);
+    if (y && +y[1] > 1880) { out.year = out.year || y[1]; slugT = slugT.slice(0, -5); }
+    out.title = slugTitle(slugT);
+    out.type = out.type || "Movie";
+  }
+  // Already in WatchLog? Use what it knows (and the proper spelling).
+  const pool = [...movies, ...moviesWatching, ...seasons, ...towatch, ...suggestions, ...arrivals, ...lists.flatMap(l => l.items)];
+  const hit = out.imdb ? pool.find(i => i.imdb === out.imdb) : out.tmdb ? pool.find(i => i.tmdb === out.tmdb) : null;
+  if (hit) { out.title = hit.title; out.type = isTVItem(hit) ? "TV" : "Movie"; out.year = out.year || String((isTVItem(hit) ? hit.aired || "" : hit.year || "")).slice(0, 4); }
+  return out;
+}
+function openShared(raw) {
+  const p = parseShared(raw);
+  if (!p.title && !p.imdb) { alertBox(`Couldn't find a title in what was shared: “${esc(String(raw).slice(0, 140))}”.`); return; }
+  if (!slug) return;
+  $("#add-btn").onclick();
+  const tv = p.type === "TV";
+  addForm.querySelector(`input[name=kind][value=${tv ? "tv" : "movie"}]`).checked = true;
+  $("#m-name").value = p.title; $("#m-year").value = tv ? "" : p.year; $("#m-imdb").value = tv ? "" : p.imdb;
+  $("#t-show").value = p.title; $("#t-year").value = tv ? p.year : ""; $("#t-imdb").value = tv ? p.imdb : "";
+  $("#t-show").dispatchEvent(new Event("input"));
+  $("#w-title").value = p.title; $("#w-type").value = tv ? "TV" : "Movie"; $("#w-year").value = p.year; $("#w-imdb").value = p.imdb;
+  syncAdd(); showHistory();
+  setTimeout(() => { const f = tv ? $("#t-season") : p.title ? $("#m-rating") : $("#m-name"); f && f.focus(); }, 30);
+}
+const sharedText = (() => {
+  try {
+    const q = new URLSearchParams(location.search);
+    const parts = ["add", "title", "text", "url"].map(k => q.get(k)).filter(Boolean);
+    if (parts.length) history.replaceState(null, "", location.pathname + location.hash);
+    return [...new Set(parts)].join(" ");
+  } catch { return ""; }
+})();
 
 // ---------- Search everything ----------
 const gInput = $("#gsearch"), gBox = $("#gresults");
@@ -2662,7 +3172,7 @@ document.addEventListener("visibilitychange", () => {
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 // ---------- Start ----------
-loadData().catch(e => {
+loadData().then(() => { if (sharedText) openShared(sharedText); }).catch(e => {
   $("#updated").textContent = "";
   const box = $("#error"); box.hidden = false;
   box.innerHTML = `<strong>Couldn't load the data</strong> (${esc(e.message)}).<br>

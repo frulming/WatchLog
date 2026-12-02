@@ -72,13 +72,29 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Find anything | The **search box** at the top (or press **/**): searches every year, TV, To Watch and suggestions, by title, director, cast, genre, country, notes or service |
 | See more about a title | Click its **poster or title** anywhere: plot, cast, trailer, your ratings and every time you watched it, plus where it streams |
 | Fix a wrong IMDb match | Edit the `tt…` ID in the CSV, then run **Actions → Backfill IMDb details** |
+| Know when a show I watch has a new season | It's automatic. **New seasons** appears at the top of the All and TV tabs (the TV tab shows a count) with **Start S…** to log it, and you get an email when a season comes out or gets a premiere date. **Hide** removes an alert on that device. Shows whose latest season you **dropped** are skipped |
+| See my year as posters | **Overview → Poster wall**: everything you watched that year in order, grouped by month, with All / Movies / TV. Click a poster for its details |
+| Make a list (Bond marathon, Comedy specials…) | **Lists** tab → **＋ New list**. Add titles with the box on the list (it suggests everything WatchLog knows, or type anything) or with **＋ List** on any title's details. Each list shows how many you've watched, with ✓ on the watched ones and filters for *To watch* / *Watched*. **Remove titles** and **✎** (rename or delete) are on the list |
+| Log from the IMDb or Letterboxd app on my iPhone | Set up the **WatchLog** Shortcut once (below), then **Share → WatchLog** in the app: the dashboard opens with the Add form filled in (Movie or TV Show, picked for you; switch to **To Watch** if you haven't seen it yet) |
 
 The GitHub issue forms (**Issues → New issue**) do the same as the dashboard buttons and work as a backup.
+
+### The iPhone Share shortcut (once, about 2 minutes)
+1. Open the **Shortcuts** app → **＋** (new shortcut) → name it **WatchLog**.
+2. Tap **ⓘ** (or the name at the top → **Details**) → turn on **Show in Share Sheet**. Under *Receives*, keep **URLs** and **Text** (turn the rest off).
+3. Add the action **URL Encode** (it uses *Shortcut Input*).
+4. Add the action **URL** and type `https://YOURNAME.github.io/WatchLog/?add=`, then insert the variable **URL Encoded Text** right after the `=`.
+5. Add the action **Open URLs**. Done.
+
+Now in IMDb, Letterboxd, TMDB, or anywhere with a link or a title, tap **Share → WatchLog**. It reads the title, the year, whether it's a movie or a series, and the IMDb ID when there is one. Letterboxd's short `boxd.it` links don't include the name, so it uses the title from the shared text instead.
+The shortcut opens WatchLog in **Safari**, not the Home Screen app (iPhone doesn't let shortcuts open those), so save your GitHub token in Safari once as well. On Android, the installed app shows up in the share sheet by itself.
 
 ## Extra details
 - Movies also store **Genre, Director, Actors, Runtime and IMDb Rating** from OMDb (filled in when you add a movie, or by **Actions → Backfill IMDb details** for older ones). TV seasons store Genre and IMDb Rating.
 - [`data/details.json`](data/details.json) holds the **plot, tagline, cast, director/creator and trailer** for each title, from TMDB (OMDb as a fallback). New titles get theirs when you add them; anything missing is filled in by the daily refresh and by **Backfill IMDb details**.
 - [`data/new-arrivals.csv`](data/new-arrivals.csv) is **New this week**. Streaming services don't publish what they add, so once a week the job takes a snapshot of each of your services' catalogue (the 400 most popular movies and 400 shows on each, from TMDB/JustWatch) and lists what wasn't there the week before. `data/arrivals-seen.json` is that snapshot. The very first run only takes the snapshot. Now and then a title that was already there but just became popular enough to make the top 400 shows up too.
+- [`data/new-seasons.json`](data/new-seasons.json): the next season of each show you've logged (and not dropped), once TMDB lists it: *out*, *premieres on a date*, or *announced*. Checked by the daily refresh; the first run only takes stock, so emails start from the next change.
+- [`data/lists.json`](data/lists.json): your lists. Saved from the dashboard (each change is a **Save list** issue); titles without an IMDb ID or poster are looked up when the list is saved.
 - [`data/settings.json`](data/settings.json) holds the streaming services you use (set from the dashboard's **My services**).
 - **Refresh streaming info** runs daily. When a To Watch title becomes available on one of your services, it gets a **NEW** badge for a week and the workflow opens (and closes) an issue that mentions you, so GitHub emails you.
 
@@ -107,7 +123,7 @@ To remove it: `bash mac/uninstall.sh`.
 ## Automatic jobs
 | Workflow | When | What it does |
 |---|---|---|
-| **Refresh streaming info** | Daily (~4 AM US Central) | Updates where each To Watch title streams; emails you when one lands on your services; fills in missing plots, cast and trailers. Once a week it also refreshes **Suggested** picks and **New this week** |
+| **Refresh streaming info** | Daily (~4 AM US Central) | Updates where each To Watch title streams; emails you when one lands on your services; checks for **new seasons** of your shows (and emails you about any); fills in missing plots, cast and trailers. Once a week it also refreshes **Suggested** picks and **New this week** |
 | **Monthly recap** | 1st of each month (~7 AM) | Emails last month's highlights: what you watched, top rated, still watching, what's on your services, suggestions |
 | **Jellyfin update** | When the Mac uploads (weekly) | Emails you when a To Watch title is newly on Jellyfin |
 | **Update WatchLog** | Sundays | Copies the newest dashboard and scripts from the original WatchLog (copies only; never your data) |
@@ -118,4 +134,5 @@ Every job can also be run by hand from the **Actions** tab. Suggestions come fro
 ## How it works
 - The dashboard creates a GitHub issue; **Save entry from issue** (`.github/workflows/add-movie.yml`) runs `scripts/watchlog.py`, which checks it, looks the title up on OMDb, updates the CSV, comments, closes the issue, and redeploys the dashboard.
 - Only issues opened by the repo owner are processed.
+- GitHub keeps only one save waiting at a time, so when you save several things quickly one can be skipped. Each save therefore finishes by looking for any WatchLog issue that's still open with no reply and starting it (these runs are named **Picked up #…**). Nothing gets lost; it can just take an extra minute.
 - The OMDb key is the `OMDB_API_KEY` repository secret. Streaming availability uses the `TMDB_API_KEY` secret: the data is **JustWatch's**, provided through TMDB's watch-providers API (JustWatch must be credited, which the dashboard does). This product uses the TMDB API but is not endorsed or certified by TMDB. The dashboard's GitHub token is a fine-grained token (this repo only, Issues: read and write) saved in each browser.
