@@ -17,7 +17,7 @@ cp "$SRC/watchlog-jellyfin.sh" "$SRC/jellyfin-match.js" "$DIR/"
 xattr -c "$DIR/watchlog-jellyfin.sh" "$DIR/jellyfin-match.js" 2>/dev/null || true
 chmod 700 "$DIR/watchlog-jellyfin.sh"
 
-old_url=""; old_user=""; old_repo="frulming/WatchLog"
+old_url=""; old_user=""; old_repo=""
 [ -f "$DIR/jellyfin.conf" ] && . "$DIR/jellyfin.conf" && old_url="$JF_URL" && old_user="$JF_USER" && old_repo="$REPO"
 
 read -r -p "Jellyfin address, as you type it in your browser${old_url:+ [$old_url]}: " url
@@ -25,7 +25,8 @@ url="${url:-$old_url}"; url="${url%/}"; url="${url%/web*}"
 case "$url" in http://*|https://*) ;; "") echo "An address is needed."; exit 1 ;; *) url="https://$url" ;; esac
 read -r -p "Jellyfin username${old_user:+ [$old_user]}: " user; user="${user:-$old_user}"
 [ -n "$user" ] || { echo "A username is needed."; exit 1; }
-read -r -p "GitHub repo [${old_repo}]: " repo; repo="${repo:-$old_repo}"
+read -r -p "Your WatchLog repo on GitHub, as owner/name (e.g. yourname/WatchLog)${old_repo:+ [$old_repo]}: " repo; repo="${repo:-$old_repo}"
+[ -n "$repo" ] || { echo "The repo is needed."; exit 1; }
 
 printf 'JF_URL=%q\nJF_USER=%q\nREPO=%q\n' "$url" "$user" "$repo" > "$DIR/jellyfin.conf"
 chmod 600 "$DIR/jellyfin.conf"
