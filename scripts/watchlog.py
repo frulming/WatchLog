@@ -291,7 +291,8 @@ def kind_of(issue):
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
                          ("delete to watch:", "delete-towatch"), ("update settings:", "settings"),
-                         ("dismiss suggestion:", "dismiss-suggestion")):
+                         ("dismiss suggestion:", "dismiss-suggestion"), ("save list:", "save-list"),
+                         ("delete list:", "delete-list")):
         if title.startswith(prefix):
             return kind
     if title.startswith("finish movie:"):
@@ -1239,7 +1240,7 @@ def result(text):
 
 
 def from_issue():
-    with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+    with open(os.environ.get("WATCHLOG_EVENT") or os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
         issue = json.load(f)["issue"]
     kind = kind_of(issue)
     form = parse_form(issue.get("body") or "")
@@ -1247,10 +1248,11 @@ def from_issue():
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
                "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch,
-               "settings": update_settings, "dismiss-suggestion": dismiss_suggestion}.get(kind)
+               "settings": update_settings, "dismiss-suggestion": dismiss_suggestion,
+               "save-list": save_list, "delete-list": delete_list}.get(kind)
     try:
         if not handler:
-            raise Problem("This issue isn't a WatchLog form (Add, Finish, Edit or Delete).")
+            raise Problem("This issue isn't a WatchLog form (Add, Finish, Edit, Delete or a list).")
         msg = handler(form)
         if kind in ("add-movie", "add-tv"):
             msg += clear_from_towatch(form)
@@ -1265,6 +1267,9 @@ def from_issue():
                 f.write("status=rejected\n")
         return
     result(msg)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write("status=saved\n")
     print(msg.split("\n")[0])
 
 
@@ -1323,7 +1328,7 @@ def fetch_details(kind, imdb_id="", tmdb_id=""):
 
 
 def details(limit=DETAILS_PER_RUN):
-    """Fill data/details.json for every title in the log, To Watch and suggestions that doesn't have it yet."""
+    """Fill data/details.json for every title in the log, To Watch, suggestions and lists that doesn't have it yet."""
     if not TMDB_KEY and not OMDB_KEY:
         sys.exit("Set TMDB_API_KEY (or OMDB_API_KEY) to look up plots, cast and trailers.")
     try:
@@ -1346,6 +1351,9 @@ def details(limit=DETAILS_PER_RUN):
         want("tv" if r[1] == "TV" else "movie", r[3], r[4])
     for r in read_csv(ARRIVALS_CSV, ARRIVALS_HEADER):
         want("tv" if r[1] == "TV" else "movie", r[3], r[4])
+    for lst in (load_json(os.path.join(DATA, "lists.json")) or {}).get("lists") or []:
+        for i in lst.get("items") or []:
+            want("tv" if i.get("type") == "TV" else "movie", i.get("imdb", ""), i.get("tmdb", ""))
 
     now = today()
     def stale(entry):
@@ -1553,6 +1561,234 @@ def jellyfin_news():
 
 
 # ---------- Backfill ----------
+# ---------- New seasons ----------
+# Once a day: for each show you've logged (and haven't dropped), ask TMDB whether a season after the last one you
+# logged is out or announced. Saved to data/new-seasons.json for the dashboard; emails only when something changes.
+SEASONS_JSON = os.path.join(DATA, "new-seasons.json")
+
+
+def show_groups():
+    """{key: rows} for every logged show, keyed by IMDb ID (or the name when there's no ID)."""
+    groups = {}
+    for r in read_csv(TV_CSV, TV_HEADER):
+        if not r[0]:
+            continue
+        key = r[9].strip() if re.fullmatch(r"tt\d+", r[9].strip()) else "name:" + norm(r[0])
+        groups.setdefault(key, []).append(r)
+    return groups
+
+
+def new_seasons():
+    if not TMDB_KEY:
+        sys.exit("TMDB_API_KEY secret is not set.")
+    old = load_json(SEASONS_JSON) or {}
+    old_shows = old.get("shows") or {}
+    details_ = load_json(DETAILS_JSON) or {}
+    shows, news = {}, []
+    for key, rows in show_groups().items():
+        rows.sort(key=lambda r: (int(r[1]) if r[1].isdigit() else 0, r[2]))
+        latest = rows[-1]
+        if latest[4] == "Dropped":                      # you gave up on it: no alerts
+            continue
+        logged = max(int(r[1]) for r in rows if r[1].isdigit()) if any(r[1].isdigit() for r in rows) else 0
+        imdb_id = key if key.startswith("tt") else ""
+        tid = ""
+        tm = (details_.get(imdb_id) or {}).get("tmdb", "") if imdb_id else ""
+        if tm.startswith("tv/"):
+            tid = tm[3:]
+        if not tid:
+            year = (re.match(r"\d{4}", latest[8] or "") or [None])[0]
+            kind, tid = tmdb_find(latest[0], "TV", year, imdb_id)
+            if kind != "tv":
+                tid = None
+        if not tid:
+            continue
+        d = tmdb(f"/tv/{tid}") or {}
+        time.sleep(0.05)
+        if not d:
+            continue
+        upcoming = [s for s in d.get("seasons") or [] if (s.get("season_number") or 0) > logged]
+        if not upcoming:
+            continue
+        s = min(upcoming, key=lambda s: s["season_number"])
+        n = s["season_number"]
+        air = s.get("air_date") or ""
+        nxt = d.get("next_episode_to_air") or {}
+        if not air and nxt.get("season_number") == n:
+            air = nxt.get("air_date") or ""
+        try:
+            out = bool(air) and datetime.date.fromisoformat(air) <= today()
+        except ValueError:
+            air, out = "", False
+        status = "out" if out else "dated" if air else "announced"
+        if status == "announced" and d.get("status") in ("Ended", "Canceled"):
+            continue                                    # a placeholder season for a show that's over
+        entry = {
+            "show": latest[0], "imdb": imdb_id, "tmdb": tid, "logged": logged, "season": n,
+            "newer": len(upcoming), "date": air, "status": status,
+            "poster": f"https://image.tmdb.org/t/p/w342{d['poster_path']}" if d.get("poster_path") else (latest[10] if latest[10].startswith("http") else ""),
+            "since": (old_shows.get(key) or {}).get("since") if (old_shows.get(key) or {}).get("season") == n else today().isoformat(),
+        }
+        before = old_shows.get(key) or {}
+        if before.get("season") != n or before.get("status") != status or before.get("date") != air:
+            entry["since"] = today().isoformat()
+            if status == "out":
+                news.append(f"- **{entry['show']}** season {n} is out" + (f" (since {fmt_day(air)})" if air else ""))
+            elif status == "dated" and (before.get("season") != n or before.get("date") != air):
+                news.append(f"- **{entry['show']}** season {n} premieres {fmt_day(air)}")
+            elif before.get("season") != n:
+                news.append(f"- **{entry['show']}** season {n} has been announced (no date yet)")
+        shows[key] = entry
+    with open(SEASONS_JSON, "w", encoding="utf-8") as f:
+        json.dump({"checked": today().isoformat(), "shows": shows}, f, indent=1, ensure_ascii=False, sort_keys=True)
+        f.write("\n")
+    text = f"### New seasons: {sum(e['status'] == 'out' for e in shows.values())} out, " \
+           f"{sum(e['status'] != 'out' for e in shows.values())} coming" + ("\n\n" + "\n".join(news) if news else "")
+    print(text)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(text + "\n")
+    if news and old and os.environ.get("SEASONS_NOTIFY_FILE"):   # the very first check just takes stock: no email
+        with open(os.environ["SEASONS_NOTIFY_FILE"], "w", encoding="utf-8") as f:
+            f.write("New seasons of shows you watch:\n\n" + "\n".join(news) + "\n\nSee the TV tab on your dashboard.\n")
+
+
+def fmt_day(iso):
+    try:
+        d = datetime.date.fromisoformat(iso)
+    except ValueError:
+        return iso
+    return f"{d:%b} {d.day}, {d.year}"
+
+
+# ---------- Lists ----------
+# Your own lists (a Bond marathon, Comedy specials…). The dashboard sends the whole list each time;
+# "Rev" (a timestamp) keeps an older save from overwriting a newer one if they run out of order.
+LISTS_JSON = os.path.join(DATA, "lists.json")
+LIST_MAX = 500
+LIST_LOOKUPS = 40       # titles looked up on OMDb per save; the rest are tried on the next save
+
+
+def list_slug(name, taken):
+    base = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "list"
+    slug_, n = base, 2
+    while slug_ in taken:
+        slug_, n = f"{base}-{n}", n + 1
+    return slug_
+
+
+def known_titles():
+    """IMDb ID / poster for titles already in your data, keyed by (type, normalised title)."""
+    known = {}
+    for r in read_csv(MOVIES_CSV, MOVIE_HEADER):
+        if r[6].startswith("tt"):
+            known.setdefault(("Movie", norm(r[0]), r[1]), (r[6], r[7]))
+            known.setdefault(("Movie", norm(r[0]), ""), (r[6], r[7]))
+    for r in read_csv(TV_CSV, TV_HEADER):
+        if r[9].startswith("tt"):
+            known.setdefault(("TV", norm(r[0]), ""), (r[9], r[10]))
+    for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER):
+        if r[5].startswith("tt"):
+            known.setdefault((r[1], norm(r[0]), r[2]), (r[5], r[7]))
+            known.setdefault((r[1], norm(r[0]), ""), (r[5], r[7]))
+    return known
+
+
+def save_list(form):
+    data = load_json(LISTS_JSON) or {}
+    lists = data.get("lists") or []
+    name = form.get("Name", "").strip()
+    if not name:
+        raise Problem("The list needs a name.")
+    if len(name) > 60:
+        raise Problem("Keep the list name under 60 characters.")
+    lid = form.get("List ID", "").strip()
+    try:
+        rev = int(form.get("Rev", "") or 0)
+    except ValueError:
+        rev = 0
+    try:
+        raw = json.loads(form.get("Items", "") or "[]")
+        assert isinstance(raw, list)
+    except (ValueError, AssertionError):
+        raise Problem("The list's titles didn't come through properly. Try saving it again from the dashboard.")
+    if len(raw) > LIST_MAX:
+        raise Problem(f"A list can hold up to {LIST_MAX} titles.")
+    cur = next((l for l in lists if l.get("id") == lid), None) if lid else None
+    if cur and rev and rev < int(cur.get("rev") or 0):
+        return f"↩︎ Skipped an older save of **{cur['name']}** (a newer one is already saved)."
+    if not cur and any(norm(l.get("name", "")) == norm(name) for l in lists):
+        raise Problem(f"You already have a list called {name}.")
+    old_items = {(i.get("type"), norm(i.get("title", "")), i.get("year", "")): i for i in (cur or {}).get("items", [])}
+    known, lookups, missed, items, seen = known_titles(), 0, [], [], set()
+    for x in raw:
+        if not isinstance(x, dict):
+            continue
+        title = " ".join(str(x.get("title", "")).split())[:200]
+        if not title:
+            continue
+        typ = "TV" if str(x.get("type", "")).upper() == "TV" else "Movie"
+        year = str(x.get("year", "")).strip()
+        year = year if re.fullmatch(r"\d{4}", year) else ""
+        imdb_id = (re.search(r"tt\d{5,}", str(x.get("imdb", ""))) or [""])[0]
+        poster = str(x.get("poster", "")) if str(x.get("poster", "")).startswith("https://") else ""
+        tid = str(x.get("tmdb", "")) if str(x.get("tmdb", "")).isdigit() else ""
+        k = (typ, norm(title), year)
+        if k in seen:
+            continue
+        seen.add(k)
+        prev = old_items.get(k) or {}
+        imdb_id = imdb_id or prev.get("imdb", "")
+        poster = poster or prev.get("poster", "")
+        if not imdb_id or not poster:
+            hit = known.get(k) or known.get((typ, norm(title), ""))
+            if hit:
+                imdb_id, poster = imdb_id or hit[0], poster or (hit[1] if hit[1].startswith("http") else "")
+        if (not imdb_id or not poster) and not prev.get("tried") and lookups < LIST_LOOKUPS and OMDB_KEY:
+            lookups += 1
+            m = lookup(title, int(year) if year else None, imdb_id, "series" if typ == "TV" else "movie")
+            if m:
+                imdb_id = imdb_id or m["imdb"]
+                poster = poster or (m["poster"] if (m["poster"] or "").startswith("http") else "")
+                year = year or (str(m["year"]) if m["year"] else "")
+            else:
+                missed.append(title)
+        item = {"title": title, "type": typ}
+        if year: item["year"] = year
+        if imdb_id: item["imdb"] = imdb_id
+        if poster: item["poster"] = poster
+        if tid: item["tmdb"] = tid
+        if title in missed or prev.get("tried"): item["tried"] = True
+        items.append(item)
+    if cur:
+        cur.update({"name": name, "note": form.get("Note", "").strip()[:300], "items": items, "rev": rev or int(cur.get("rev") or 0)})
+        what = f"✅ Saved **{name}** ({len(items)} title{'s' if len(items) != 1 else ''})."
+    else:
+        lists.append({"id": list_slug(name, {l.get("id") for l in lists}) if not lid or any(l.get("id") == lid for l in lists) else lid,
+                      "name": name, "note": form.get("Note", "").strip()[:300], "created": today().isoformat(), "rev": rev, "items": items})
+        what = f"✅ Created the list **{name}**" + (f" with {len(items)} title{'s' if len(items) != 1 else ''}." if items else ".")
+    write_lists(lists)
+    return what + (f"\n\nCouldn't find on OMDb (no poster): {', '.join(missed)}." if missed else "")
+
+
+def delete_list(form):
+    data = load_json(LISTS_JSON) or {}
+    lists = data.get("lists") or []
+    lid = form.get("List ID", "").strip()
+    keep = [l for l in lists if l.get("id") != lid]
+    if len(keep) == len(lists):
+        return "That list was already deleted."
+    write_lists(keep)
+    gone = next(l for l in lists if l.get("id") == lid)
+    return f"🗑️ Deleted the list **{gone.get('name', lid)}**."
+
+
+def write_lists(lists):
+    with open(LISTS_JSON, "w", encoding="utf-8") as f:
+        json.dump({"lists": lists}, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
 def backfill():
     if not OMDB_KEY:
         sys.exit("OMDB_API_KEY secret is not set.")
@@ -1638,6 +1874,8 @@ if __name__ == "__main__":
         jellyfin_arrivals()
     elif "--new-arrivals" in sys.argv:
         new_arrivals(force="--force" in sys.argv)
+    elif "--new-seasons" in sys.argv:
+        new_seasons()
     elif "--details" in sys.argv:
         details()
     elif "--refresh-streaming" in sys.argv:
