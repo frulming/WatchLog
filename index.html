@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WatchLog</title>
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -1974,7 +1973,15 @@ function getToken() {
     return t || "";
   } catch { return ""; }
 }
-const setToken = t => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch {} };
+const setToken = t => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch {} syncManifest(); try { syncInstallUI(); } catch {} };
+// Installing is only offered once this device has the GitHub token (visitors just browse).
+// Without the manifest, browsers don't offer their own install button either.
+function syncManifest() {
+  const has = !!getToken(), link = document.querySelector('link[rel="manifest"]');
+  if (has && !link) document.head.appendChild(Object.assign(document.createElement("link"), { rel: "manifest", href: "manifest.webmanifest" }));
+  if (!has && link) link.remove();
+}
+syncManifest();
 
 async function gh(path, opts = {}) {
   const r = await fetch(`https://api.github.com/repos/${slug}${path}`, {
@@ -3209,7 +3216,7 @@ const isMacSafari = !isIOS && /Macintosh/.test(ua) && /Safari\//.test(ua) && !/C
 let deferredInstall = null;           // Chrome/Edge/Android: the browser's own install prompt
 function installHow() { return deferredInstall ? "prompt" : isIOS ? "ios-" + iosKind : isMacSafari ? "mac-safari" : ""; }
 function syncInstallUI() {
-  const how = installHow(), standalone = isStandalone();
+  const how = getToken() ? installHow() : "", standalone = isStandalone();
   document.body.classList.toggle("standalone", standalone);
   $("#refresh-btn").hidden = !standalone;
   $("#install-link").hidden = standalone || !how;
