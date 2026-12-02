@@ -1,7 +1,7 @@
 name: Refresh streaming info
 
 # Re-checks which streaming services each To Watch title is on, once a day,
-# and refreshes "Suggested for you" once a week.
+# refreshes "Suggested for you" once a week, and checks for new seasons of shows you watch.
 # Streaming data is JustWatch's, via TMDB's watch-providers API.
 on:
   schedule:
@@ -45,6 +45,14 @@ jobs:
           WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --new-arrivals
 
+      - name: New seasons of shows you watch
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
+          SEASONS_NOTIFY_FILE: ${{ runner.temp }}/new-seasons.md
+        run: python scripts/watchlog.py --new-seasons
+
       - name: Plot, cast and trailers for new titles
         continue-on-error: true
         env:
@@ -73,6 +81,16 @@ jobs:
           [ -f "$NOTIFY_FILE" ] || { echo "Nothing new on your services."; exit 0; }
           printf '\n@%s\n' "${{ github.repository_owner }}" >> "$NOTIFY_FILE"
           url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "New on streaming: $(TZ="${{ vars.WATCHLOG_TZ || 'America/Chicago' }}" date '+%b %-d')" --body-file "$NOTIFY_FILE")
+          gh issue close "$url" --repo "$GITHUB_REPOSITORY"
+
+      - name: Email me about new seasons
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTIFY_FILE: ${{ runner.temp }}/new-seasons.md
+        run: |
+          [ -f "$NOTIFY_FILE" ] || { echo "No season news."; exit 0; }
+          printf '\n@%s\n' "${{ github.repository_owner }}" >> "$NOTIFY_FILE"
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "New seasons: $(TZ="${{ vars.WATCHLOG_TZ || 'America/Chicago' }}" date '+%b %-d')" --body-file "$NOTIFY_FILE")
           gh issue close "$url" --repo "$GITHUB_REPOSITORY"
 
   deploy:

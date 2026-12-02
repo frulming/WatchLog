@@ -1,10 +1,18 @@
 name: Save entry from issue
 
-# Runs when you submit "Add movie", "Add TV", "Finish TV", a To Watch change, or an Edit/Delete (from the dashboard or
+# Runs when you submit "Add movie", "Add TV", "Finish TV", a To Watch change, a list change, or an Edit/Delete (from the dashboard or
 # the GitHub issue forms). Saves it to data/*.csv, comments, closes the issue, redeploys.
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('Picked up #{0}', inputs.issue) || github.event.issue.title }}
 on:
   issues:
     types: [opened, edited]
+  # GitHub keeps only one run waiting per group, so a burst of saves can skip one. Each run ends by picking up
+  # anything left waiting (see the last step), which starts this workflow again for that issue.
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Issue number to save"
+        required: true
 
 concurrency:
   group: watchlog-data
@@ -15,7 +23,7 @@ jobs:
     # Only open issues from the repo owner, and only the three WatchLog forms
     # (matched by label or by title, so a missing label never blocks anything).
     if: >-
-      github.event.issue.state == 'open' &&
+      github.event_name == 'workflow_dispatch' || (github.event.issue.state == 'open' &&
       github.event.issue.user.login == github.repository_owner && (
         contains(github.event.issue.labels.*.name, 'add-movie') ||
         contains(github.event.issue.labels.*.name, 'add-tv') ||
@@ -32,13 +40,18 @@ jobs:
         startsWith(github.event.issue.title, 'Edit to watch:') ||
         startsWith(github.event.issue.title, 'Delete to watch:') ||
         startsWith(github.event.issue.title, 'Update settings:') ||
-        startsWith(github.event.issue.title, 'Dismiss suggestion:') )
+        startsWith(github.event.issue.title, 'Dismiss suggestion:') ||
+        startsWith(github.event.issue.title, 'Save list:') ||
+        startsWith(github.event.issue.title, 'Delete list:') ))
     runs-on: ubuntu-latest
     outputs:
       status: ${{ steps.save.outputs.status }}
     permissions:
       contents: write
       issues: write
+      actions: write      # to pick up a save that was skipped (last step)
+    env:
+      ISSUE: ${{ github.event.issue.number || inputs.issue }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,15 +64,29 @@ jobs:
       - name: Save to CSV
         id: save
         env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          WATCHLOG_EVENT: ${{ runner.temp }}/event.json
           RESULT_FILE: ${{ runner.temp }}/result.txt
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # streaming info for To Watch (JustWatch data via TMDB)
           WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}   # "today" for blank dates
-        run: python scripts/watchlog.py
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            # Picked up later: only if it's still open, from you, and nothing has answered it yet.
+            gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" > issue.json
+            if ! jq -e --arg o "$OWNER" '.state == "open" and .user.login == $o and .comments == 0 and (.pull_request | not)' issue.json > /dev/null; then
+              echo "#$ISSUE was already handled."; echo "status=skipped" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            jq '{issue: .}' issue.json > "$WATCHLOG_EVENT"; rm issue.json
+          else
+            cp "$GITHUB_EVENT_PATH" "$WATCHLOG_EVENT"
+          fi
+          python scripts/watchlog.py
 
       # Nice-to-have: never blocks saving the entry.
       - name: Plot, cast and trailer
-        if: steps.save.outputs.status != 'rejected'
+        if: steps.save.outputs.status == 'saved'
         continue-on-error: true
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
@@ -68,18 +95,18 @@ jobs:
         run: python scripts/watchlog.py --details
 
       - name: Commit and push
-        if: steps.save.outputs.status != 'rejected'
+        if: steps.save.outputs.status == 'saved'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add data/
           git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
-          git commit -m "Save entry from #${{ github.event.issue.number }}"
+          git commit -m "Save entry from #$ISSUE"
           git pull --rebase
           git push
 
       - name: Comment and close
-        if: success() && steps.save.outputs.status != 'rejected'
+        if: success() && steps.save.outputs.status == 'saved'
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT_FILE: ${{ runner.temp }}/result.txt
@@ -87,10 +114,10 @@ jobs:
         # wrong"), so retry, and never let a failed comment or close mark the save as failed or skip the deploy.
         run: |
           retry() { for n in 1 2 3 4; do "$@" && return 0; sleep $((n * 5)); done; return 1; }
-          retry gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE" \
-            || echo "::warning::Saved, but GitHub wouldn't take the comment on #${{ github.event.issue.number }} right now."
-          retry gh issue close ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" \
-            || echo "::warning::Saved, but GitHub wouldn't close #${{ github.event.issue.number }} right now. Close it by hand."
+          retry gh issue comment $ISSUE --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE" \
+            || echo "::warning::Saved, but GitHub wouldn't take the comment on #$ISSUE right now."
+          retry gh issue close $ISSUE --repo "$GITHUB_REPOSITORY" \
+            || echo "::warning::Saved, but GitHub wouldn't close #$ISSUE right now. Close it by hand."
 
       # The entry needs fixing (e.g. already on the list): say why, keep the issue open to edit and retry.
       - name: Explain why it wasn't saved
@@ -99,8 +126,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RESULT_FILE: ${{ runner.temp }}/result.txt
         run: |
-          for n in 1 2 3 4; do gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE" && exit 0; sleep $((n * 5)); done
-          echo "::warning::GitHub wouldn't take the comment explaining why #${{ github.event.issue.number }} wasn't saved."
+          for n in 1 2 3 4; do gh issue comment $ISSUE --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE" && exit 0; sleep $((n * 5)); done
+          echo "::warning::GitHub wouldn't take the comment explaining why #$ISSUE wasn't saved."
 
       - name: Report problem
         if: failure()
@@ -109,12 +136,27 @@ jobs:
           RESULT_FILE: ${{ runner.temp }}/result.txt
         run: |
           [ -f "$RESULT_FILE" ] || echo "❌ Something went wrong saving this. Check the Actions tab for details." > "$RESULT_FILE"
-          for n in 1 2 3; do gh issue comment ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE" && exit 0; sleep $((n * 5)); done
-          echo "::warning::Couldn't post the error on #${{ github.event.issue.number }} either; see this run's log."
+          for n in 1 2 3; do gh issue comment $ISSUE --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE" && exit 0; sleep $((n * 5)); done
+          echo "::warning::Couldn't post the error on #$ISSUE either; see this run's log."
+
+      - name: Pick up anything left waiting
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          next=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --author "$OWNER" --limit 100 --json number,title,comments \
+            | jq -r --argjson me "$ISSUE" '[.[] | select(.number != $me and (.comments | length) == 0)
+                | select(.title | test("^(Add movie|Add TV|Finish TV|Finish movie|Edit movie|Delete movie|Edit TV|Delete TV|Add to watch|Edit to watch|Delete to watch|Update settings|Dismiss suggestion|Save list|Delete list):"))]
+                | sort_by(.number) | .[0].number // empty')
+          [ -z "$next" ] && { echo "Nothing waiting."; exit 0; }
+          echo "#$next is still waiting; starting it."
+          gh workflow run add-movie.yml --repo "$GITHUB_REPOSITORY" --ref "${{ github.event.repository.default_branch }}" -f issue="$next"
 
   deploy:
     needs: save
-    if: needs.save.outputs.status != 'rejected'
+    if: needs.save.outputs.status == 'saved'
     uses: ./.github/workflows/deploy.yml
     permissions:
       contents: read
