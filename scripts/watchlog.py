@@ -30,13 +30,25 @@ MOVIES_CSV = os.path.join(DATA, "movies.csv")
 TV_CSV = os.path.join(DATA, "tv.csv")
 MOVIE_HEADER = ["Movie Name", "Year", "Decade", "Rating", "Country of Origin", "Notes",
                 "IMDb ID", "Poster", "Date Watched", "Genre", "Director", "Actors", "Runtime", "IMDb Rating",
-                "Start Date", "State"]
+                "Start Date", "State", "My Notes"]
 MOVIE_BASE = 9          # columns you fill in; the next 5 come from OMDb
 # State: blank or "Finished" = watched (counts on Date Watched); "Watching" = started, not finished yet.
+# "Notes" holds the watch status (New / Rewatch / Unsure); "My Notes" is your own free-text note.
 TV_HEADER = ["Show", "Season", "Start Date", "Finish Date", "State", "Rating",
-             "Country of Origin", "Notes", "Years Aired", "IMDb ID", "Poster", "Genre", "IMDb Rating"]
+             "Country of Origin", "Notes", "Years Aired", "IMDb ID", "Poster", "Genre", "IMDb Rating", "My Notes"]
 TV_BASE = 11
 STATUSES = {"New", "Rewatch", "Unsure"}
+M_NOTE, T_NOTE = 16, 13      # where "My Notes" sits in movies.csv / tv.csv
+
+
+def my_note(form, old=""):
+    """Your note from the form; keeps the old one when the form doesn't have the field (an older page)."""
+    if "My Notes" not in form:
+        return old
+    n = " ".join(form.get("My Notes", "").split())
+    if len(n) > 500:
+        raise Problem("Keep the note under 500 characters.")
+    return n
 STATES = {"Watching", "Finished", "Dropped"}
 NO_RESPONSE = "_No response_"
 OMDB_KEY = os.environ.get("OMDB_API_KEY", "").strip()
@@ -348,7 +360,7 @@ def add_movie(form):
     rows.append([name, year, decade_of(year), rating, country, status,
                  match["imdb"] if match else "", (match["poster"] or "-") if match and match["imdb"] else "",
                  watched.isoformat() if watched else ""] + movie_extras(match)
-                + ([start.isoformat(), "Watching"] if watching else ["", ""]))
+                + ([start.isoformat(), "Watching"] if watching else ["", ""]) + [my_note(form)])
     write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
 
     if watching:
@@ -387,6 +399,7 @@ def finish_movie(form):
         raise Problem(f"Finish Date ({finish}) is before the Start Date ({start}).")
     row[3] = parse_rating(form.get("Rating", ""))
     row[8], row[15] = finish.isoformat(), "Finished"
+    row[M_NOTE] = my_note(form, row[M_NOTE])
     write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
     days = (finish - start).days + 1
     return (f"✅ Finished **{row[0]}** on {finish:%b %-d, %Y} — rating {row[3]}."
@@ -444,7 +457,7 @@ def add_tv(form):
 
     rows.append([show, season, start.isoformat(), finish.isoformat() if finish else "", state, rating,
                  country, status, match["years"] if match else "", match["imdb"] if match else "",
-                 (match["poster"] or "-") if match and match["imdb"] else ""] + tv_extras(match))
+                 (match["poster"] or "-") if match and match["imdb"] else ""] + tv_extras(match) + [my_note(form)])
     write_csv(TV_CSV, TV_HEADER, rows)
 
     if state == "Watching":
@@ -474,6 +487,7 @@ def finish_tv(form):
     if finish < start:
         raise Problem(f"Finish Date ({finish}) is before the Start Date ({start}).")
     row[3], row[4], row[5] = finish.isoformat(), outcome, rating
+    row[T_NOTE] = my_note(form, row[T_NOTE])
     write_csv(TV_CSV, TV_HEADER, rows)
 
     days = (finish - start).days + 1
@@ -556,9 +570,9 @@ def edit_movie(form):
 
     rows[i] = [name, year, decade_of(year), rating, country, status, imdb, poster,
                watched.isoformat() if watched else ""] + (movie_extras(match) if match else (movie_extras(None, old) if imdb else ["", "", "", "", ""])) \
-        + list(old[14:16])                                 # keep Start Date / State
+        + list(old[14:16]) + [my_note(form, old[M_NOTE])]  # keep Start Date / State
     write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
-    changes = [MOVIE_HEADER[j] for j in range(MOVIE_BASE) if norm(old[j]) != norm(rows[i][j]) and MOVIE_HEADER[j] != "Decade"]
+    changes = [MOVIE_HEADER[j] for j in list(range(MOVIE_BASE)) + [M_NOTE] if norm(old[j]) != norm(rows[i][j]) and MOVIE_HEADER[j] != "Decade"]
     msg = f"✅ Updated **{name}** ({year})" + (f": changed {', '.join(changes)}." if changes else ". Nothing changed.")
     if researched and not match:
         msg += f"\n\nI searched IMDb again for “{name}” ({year}) but found no match, so the old IMDb link was removed. Paste the right IMDb link to add one."
@@ -610,9 +624,10 @@ def edit_tv(form):
         country = match["country"]
 
     rows[i] = [show, season, start.isoformat(), finish.isoformat() if finish else "", state, rating,
-               country, status, aired, imdb, poster] + (tv_extras(match) if match else (tv_extras(None, old) if imdb else ["", ""]))
+               country, status, aired, imdb, poster] + (tv_extras(match) if match else (tv_extras(None, old) if imdb else ["", ""])) \
+        + [my_note(form, old[T_NOTE])]
     write_csv(TV_CSV, TV_HEADER, rows)
-    changes = [TV_HEADER[j] for j in range(TV_BASE) if norm(old[j]) != norm(rows[i][j])]
+    changes = [TV_HEADER[j] for j in list(range(TV_BASE)) + [T_NOTE] if norm(old[j]) != norm(rows[i][j])]
     msg = f"✅ Updated **{show}** season {season}" + (f": changed {', '.join(changes)}." if changes else ". Nothing changed.")
     return msg + (matched_note(match, "data/tv.csv") if match else "")
 
