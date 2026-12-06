@@ -336,6 +336,9 @@
   .lrm:hover { background: var(--bad); }
   #listcard.posters .list-scroll { display: none; }
   #lv-toggle, .look-toggle { flex: none; margin: 0; }
+  .lnote { color: var(--text-secondary); font-style: italic; }
+  .dnote { display: block; margin-top: 3px; color: var(--text-secondary); font-style: italic; white-space: normal; }
+  .dlg textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; resize: vertical; min-height: 44px; }
   #lv-toggle .tab, .look-toggle .tab { white-space: nowrap; }
   #tw-look { margin-left: auto; }
   #towatch.posters .list-scroll { display: none; }
@@ -374,7 +377,7 @@
   .hint { font-weight: 400; color: var(--text-secondary); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .field input, .field select { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); width: 100%; }
-  .field input:focus, .field select:focus { outline: 2px solid var(--series-1); outline-offset: -1px; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--series-1); outline-offset: -1px; }
   .seg { align-self: flex-start; display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
   .seg label { padding: 7px 14px; cursor: pointer; font-weight: 500; font-size: 13.5px; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
@@ -940,6 +943,7 @@
         <div class="field"><label for="m-country">Country <span class="hint">optional</span></label><input id="m-country" maxlength="80" placeholder="looked up if blank" list="country-list"></div>
         <div class="field"><label for="m-imdb">IMDb link <span class="hint" id="m-imdb-hint">optional</span></label><input id="m-imdb" maxlength="200" autocomplete="off" placeholder="if lookup is wrong"></div>
       </div>
+      <div class="field"><label for="m-note">Note <span class="hint">optional</span></label><textarea id="m-note" rows="2" maxlength="500" placeholder="Anything you want to remember: who you watched it with, what stood out…"></textarea></div>
       <p class="tiny">Tip: for remakes or shared titles, type the release year so the right version is matched.</p>
     </div>
 
@@ -977,6 +981,7 @@
         <div class="field"><label for="t-country">Country <span class="hint">optional</span></label><input id="t-country" maxlength="80" placeholder="looked up if blank" list="country-list"></div>
       </div>
       <div class="field"><label for="t-imdb">IMDb link <span class="hint">optional, only if the lookup picks the wrong show</span></label><input id="t-imdb" maxlength="200" autocomplete="off" placeholder="https://www.imdb.com/title/tt…"></div>
+      <div class="field"><label for="t-note">Note <span class="hint">optional</span></label><textarea id="t-note" rows="2" maxlength="500" placeholder="Anything you want to remember: who you watched it with, what stood out…"></textarea></div>
       <p class="tiny">Seasons count toward the year you finish them. Add the year the show first aired if there's more than one show with that name.</p>
     </div>
 
@@ -1017,6 +1022,7 @@
       <div class="field"><label for="f-date">Date</label><input id="f-date" type="date"></div>
       <div class="field"><label for="f-rating">Rating <span class="hint" id="f-rating-hint">1–10</span></label><input id="f-rating" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 8.5"></div>
     </div>
+    <div class="field" id="f-mynote-field"><label for="f-mynote">Note <span class="hint">optional</span></label><textarea id="f-mynote" rows="2" maxlength="500" placeholder="Anything you want to remember about it"></textarea></div>
     <p class="tiny" id="f-note"></p>
     <div class="dlg-actions"><span></span><button class="btn" type="submit">Save</button></div>
     <div class="msg" id="finish-msg" hidden></div>
@@ -1087,7 +1093,7 @@ function toMovies(text) {
       genres: get("genre").split(";").map(x => x.trim()).filter(x => x && x !== "-"), directors: get("director").split(";").map(x => x.trim()).filter(x => x && x !== "-"),
       actors: get("actors").split(";").map(x => x.trim()).filter(x => x && x !== "-"), runtime: parseInt(get("runtime"), 10) || null, imdbRating: parseFloat(get("imdb rating")),
       countYear: date ? date.getFullYear() : LEGACY_YEAR,
-      state: get("state") === "Watching" ? "Watching" : "", start: parseISO(get("start date")),
+      state: get("state") === "Watching" ? "Watching" : "", start: parseISO(get("start date")), note: get("my notes"),
       row, orig: { "Movie Name": get("movie name"), "Year": get("year"), "Rating": get("rating"), "Notes": get("notes"), "Date Watched": get("date watched") },
     };
   });
@@ -1127,7 +1133,7 @@ function toSeasons(text) {
     return {
       kind: "season", title: get("show"), season: parseInt(get("season"), 10) || 1, start, finish, date: finish, state,
       rating: parseFloat(get("rating")), country: get("country of origin"), status: normStatus(get("notes")),
-      aired: get("years aired"), imdb: get("imdb id"), poster: get("poster"),
+      aired: get("years aired"), imdb: get("imdb id"), poster: get("poster"), note: get("my notes"),
       genres: get("genre").split(";").map(x => x.trim()).filter(x => x && x !== "-"), imdbRating: parseFloat(get("imdb rating")),
       days: start && finish ? daysBetween(start, finish) : null,
       countYear: state !== "Watching" && finish ? finish.getFullYear() : null,
@@ -1245,7 +1251,7 @@ const VIEWS = {
       { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
       { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
     ],
-    search: i => [i.title, i.country, i.status, i.state],
+    search: i => [i.title, i.country, i.status, i.state, i.note || ""],
   },
   movies: {
     title: "Movies",
@@ -1274,7 +1280,7 @@ const VIEWS = {
       { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
       { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
     ],
-    search: i => [i.title, i.country, i.status, i.year],
+    search: i => [i.title, i.country, i.status, i.year, i.note || ""],
   },
   tv: {
     title: "TV seasons",
@@ -1300,7 +1306,7 @@ const VIEWS = {
       { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
       { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
     ],
-    search: i => [i.title, i.country, i.status, i.state, "season " + i.season],
+    search: i => [i.title, i.country, i.status, i.state, "season " + i.season, i.note || ""],
   },
 };
 // Seasons you're in the middle of. They belong to the current year until you finish them.
@@ -1336,7 +1342,8 @@ function titleCell(i) {
   const name = `<button class="tlink" type="button" ${open}>${esc(i.title)}</button>`;
   const extra = i.kind === "season" && curScope() === "all" ? ` <small>· Season ${i.season}</small>`
     : i.kind === "towatch" ? (i.year ? ` <small>(${esc(i.year)})</small>` : "") + (i.next ? `<br><span class="nextup" style="margin-left:0">★ Next up</span>` : "") : "";
-  return `<div class="mv"><button class="pbtn" type="button" ${open} tabindex="-1" aria-hidden="true">${img}</button><span>${name}${extra}${seenNote(i)}${mobileMeta(i)}</span></div>`;
+  const note = i.note ? `<br><small class="lnote" title="${esc(i.note)}">📝 ${esc(i.note.length > 90 ? i.note.slice(0, 88) + "…" : i.note)}</small>` : "";
+  return `<div class="mv"><button class="pbtn" type="button" ${open} tabindex="-1" aria-hidden="true">${img}</button><span>${name}${extra}${seenNote(i)}${note}${mobileMeta(i)}</span></div>`;
 }
 
 // One line under the title on phones, standing in for the columns that don't fit.
@@ -2347,7 +2354,8 @@ addForm.onsubmit = async e => {
     if (imdb && !/tt\d{5,}/.test(imdb)) return err(msg, "That IMDb link should contain an ID like tt0111161.");
     title = `${editing ? "Edit" : "Add"} movie: ${name}`; label = editing ? null : "add-movie"; what = name;
     fields = [["Movie Name", name], ["Rating", started ? "" : rating], ["Date Watched", started ? "" : date], ["Year", year],
-              ["Country of Origin", clean($("#m-country").value)], ["Watch Status", $("#m-status").value], ["IMDb Link", imdb]];
+              ["Country of Origin", clean($("#m-country").value)], ["Watch Status", $("#m-status").value], ["IMDb Link", imdb],
+              ["My Notes", clean($("#m-note").value)]];
     if (started) fields.push(["Progress", "Watching"], ["Start Date", start]);
   } else if (addKind() === "towatch") {
     const name = clean($("#w-title").value), type = $("#w-type").value, year = clean($("#w-year").value), imdb = clean($("#w-imdb").value);
@@ -2378,7 +2386,8 @@ addForm.onsubmit = async e => {
     title = `${editing ? "Edit" : "Add"} TV: ${show} S${+season}`; label = editing ? null : "add-tv"; what = `${show} season ${+season}`;
     fields = [["Show", show], ["Season", String(+season)], ["Progress", progress], ["Start Date", start],
               ["Finish Date", progress === "Watching" ? "" : finish], ["Rating", progress === "Watching" ? "" : rating],
-              ["Watch Status", $("#t-status").value], ["Country of Origin", clean($("#t-country").value)], ["IMDb Link", imdb]];
+              ["Watch Status", $("#t-status").value], ["Country of Origin", clean($("#t-country").value)], ["IMDb Link", imdb],
+              ["My Notes", clean($("#t-note").value)]];
     if (tYear) fields.push(["Year", tYear]);
   }
   if (editing) fields.push(["Row", String(editing.row)], ["Original", JSON.stringify(editing.orig)]);
@@ -2404,13 +2413,13 @@ function openEdit(item) {
   } else if (item.kind === "movie") {
     $("#m-name").value = item.title; $("#m-rating").value = num(item.rating); $("#m-date").value = isoOf(item.date);
     $("#m-year").value = item.year || ""; $("#m-status").value = item.status; $("#m-country").value = item.country;
-    $("#m-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : "";
+    $("#m-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : ""; $("#m-note").value = item.note || "";
     showHistory();
   } else {
     $("#t-show").value = item.title; $("#t-season").value = item.season; $("#t-progress").value = item.state;
     $("#t-start").value = isoOf(item.start) || t; $("#t-finish").value = isoOf(item.finish) || t;
     $("#t-rating").value = num(item.rating); $("#t-status").value = item.status; $("#t-country").value = item.country;
-    $("#t-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : "";
+    $("#t-imdb").value = /^tt\d+$/.test(item.imdb) ? item.imdb : ""; $("#t-note").value = item.note || "";
   }
   syncAdd(); openDlg(addForm);
 }
@@ -2465,13 +2474,13 @@ function syncFinish() {
   const o = finishForm.querySelector("input[name=outcome]:checked").value;
   if (finishing && finishing.movie) {        // a movie: Finish (rating + date) or Stop watching (removes it)
     const m = finishing.movie, stop = o === "Dropped", d = parseISO($("#f-date").value);
-    finishForm.querySelector(".row2").hidden = stop;
+    finishForm.querySelector(".row2").hidden = stop; $("#f-mynote-field").hidden = stop;
     $("#f-rating-hint").textContent = "1–10";
     $("#f-note").textContent = stop ? `Removes ${m.title} from Watching now. Nothing is logged.`
       : m.start && d ? `Started ${fmtDate(m.start, true)}${daysBetween(m.start, d) > 1 ? ` · ${plural(daysBetween(m.start, d), "day")}` : ""}. Counts toward ${fmtDate(d, true)}.` : "";
     return;
   }
-  finishForm.querySelector(".row2").hidden = false;
+  finishForm.querySelector(".row2").hidden = false; $("#f-mynote-field").hidden = false;
   $("#f-rating-hint").textContent = o === "Dropped" ? "optional" : "1–10";
   const s = finishing && seasons.find(i => i.state === "Watching" && i.title === finishing.show && i.season === finishing.season);
   const d = parseISO($("#f-date").value);
@@ -2488,6 +2497,7 @@ function openFinishMovie(m, outcome) {
   finishForm.querySelector(`input[name=outcome][value=${outcome}]`).checked = true;
   const t = todayISO(); $("#f-date").value = t; $("#f-date").max = t;
   $("#f-date").min = m.start ? `${m.start.getFullYear()}-${pad(m.start.getMonth() + 1)}-${pad(m.start.getDate())}` : "";
+  $("#f-mynote").value = m.note || "";
   syncFinish(); openDlg(finishForm);
 }
 function openFinish(show, season, outcome) {
@@ -2499,6 +2509,7 @@ function openFinish(show, season, outcome) {
   const t = todayISO(); $("#f-date").value = t; $("#f-date").max = t;
   const s = seasons.find(i => i.state === "Watching" && i.title === show && i.season === season);
   if (s && s.start) $("#f-date").min = `${s.start.getFullYear()}-${pad(s.start.getMonth() + 1)}-${pad(s.start.getDate())}`;
+  $("#f-mynote").value = (s && s.note) || "";
   syncFinish(); openDlg(finishForm);
 }
 finishForm.onsubmit = async e => {
@@ -2515,7 +2526,8 @@ finishForm.onsubmit = async e => {
     btn.disabled = true; err(msg, "");
     try {
       await submitIssue(`Finish movie: ${m.title}`, null,
-        [["Movie Name", m.title], ["Outcome", stop ? "Stopped" : "Finished"], ["Finish Date", stop ? "" : date], ["Rating", stop ? "" : rating], ["Row", String(m.row)]],
+        [["Movie Name", m.title], ["Outcome", stop ? "Stopped" : "Finished"], ["Finish Date", stop ? "" : date], ["Rating", stop ? "" : rating], ["Row", String(m.row)],
+         ...(stop ? [] : [["My Notes", clean($("#f-mynote").value)]])],
         stop ? `stopping ${m.title}` : m.title);
       dlg.close();
     } catch (ex) { handleGhError(ex, msg); }
@@ -2526,7 +2538,7 @@ finishForm.onsubmit = async e => {
   btn.disabled = true; err(msg, "");
   try {
     await submitIssue(`Finish TV: ${show} S${season}`, "finish-tv",
-      [["Show", show], ["Season", String(season)], ["Outcome", outcome], ["Finish Date", date], ["Rating", rating]],
+      [["Show", show], ["Season", String(season)], ["Outcome", outcome], ["Finish Date", date], ["Rating", rating], ["My Notes", clean($("#f-mynote").value)]],
       `${show} season ${season}`);
     dlg.close();
   } catch (ex) { handleGhError(ex, msg); }
@@ -2607,7 +2619,7 @@ function openDetail(i) {
     const acts = editable ? (tv && x.state === "Watching"
         ? `<button class="btn ghost" type="button" data-dfinish="${x.row}">Finish</button><button class="btn ghost" type="button" data-ddrop="${x.row}">Drop</button>` : "")
       + `<button class="edit-btn" type="button" data-dedit="${x.kind}:${x.row}" aria-label="Edit" title="Edit or delete">✎</button>` : "";
-    return `<li><span>${line}</span>${acts}</li>`;
+    return `<li><span>${line}${x.note ? `<span class="dnote">📝 ${esc(x.note)}</span>` : ""}</span>${acts}</li>`;
   });
   if (listed) history.push(`<li><span>On your To Watch list${listed.added ? ` since ${esc(plainDate(listed.added))}` : ""}${listed.next ? ` · <span class="nextup" style="margin-left:0">★ Next up</span>` : ""}${listed.notes ? ` · ${esc(listed.notes)}` : ""}</span>
     ${editable ? `<button class="edit-btn" type="button" data-dedit="towatch:${listed.row}" aria-label="Edit To Watch entry" title="Edit or delete">✎</button>` : ""}</li>`);
