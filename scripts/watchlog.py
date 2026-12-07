@@ -1292,6 +1292,7 @@ def from_issue():
 DETAILS_JSON = os.path.join(DATA, "details.json")
 DETAILS_PER_RUN = 300           # new lookups per run; the rest are picked up next time
 DETAILS_RETRY_DAYS = 30         # titles TMDB/OMDb didn't know are retried after this
+UPGRADES_PER_RUN = 250          # older entries brought up to date per daily refresh (OMDb allows 1,000 lookups a day)
 
 
 def detail_key(imdb_id="", kind="movie", tmdb_id=""):
@@ -1301,9 +1302,28 @@ def detail_key(imdb_id="", kind="movie", tmdb_id=""):
     return f"tmdb:{kind}:{tmdb_id}" if tmdb_id else ""
 
 
+DETAILS_VERSION = 2      # 2 = also awards, critic scores, age rating, writers, keywords, collection, seasons/episodes
+
+
+def us_certification(kind, d):
+    """US age rating from TMDB (used when OMDb has none)."""
+    if kind == "movie":
+        for c in (d.get("release_dates") or {}).get("results") or []:
+            if c.get("iso_3166_1") == "US":
+                for r in sorted(c.get("release_dates") or [], key=lambda r: r.get("type") or 9):
+                    if r.get("certification"):
+                        return r["certification"]
+    else:
+        for c in (d.get("content_ratings") or {}).get("results") or []:
+            if c.get("iso_3166_1") == "US" and c.get("rating"):
+                return c["rating"]
+    return ""
+
+
 def fetch_details(kind, imdb_id="", tmdb_id=""):
-    """Plot, tagline, cast, director/creator and a YouTube trailer for one title."""
-    out = {}
+    """Plot, tagline, cast, director/creator, trailer, plus (v2) awards, critic scores, age rating, writers,
+    keywords, collection and, for TV, the number of seasons and episodes per season."""
+    out = {"v": DETAILS_VERSION}
     if TMDB_KEY:
         if not tmdb_id and imdb_id:
             hit = tmdb(f"/find/{imdb_id}", external_source="imdb_id") or {}
@@ -1313,33 +1333,108 @@ def fetch_details(kind, imdb_id="", tmdb_id=""):
                     break
         if tmdb_id:
             credits = "aggregate_credits" if kind == "tv" else "credits"
-            d = tmdb(f"/{kind}/{tmdb_id}", append_to_response=f"videos,{credits}") or {}
+            extra = "release_dates" if kind == "movie" else "content_ratings"
+            d = tmdb(f"/{kind}/{tmdb_id}", append_to_response=f"videos,{credits},keywords,{extra}") or {}
             if d:
                 cast = (d.get(credits) or {}).get("cast") or []
                 crew = (d.get("credits") or {}).get("crew") or []
                 vids = [v for v in (d.get("videos") or {}).get("results") or [] if v.get("site") == "YouTube" and v.get("key")]
                 vids.sort(key=lambda v: (v.get("type") != "Trailer", v.get("type") != "Teaser", not v.get("official")))
-                out = {
+                kw = (d.get("keywords") or {}).get("keywords" if kind == "movie" else "results") or []
+                writers = []
+                for c in crew:
+                    if c.get("department") == "Writing" and c.get("job") in ("Screenplay", "Writer", "Story", "Novel", "Author", "Book")\
+                            and c.get("name") and c["name"] not in writers:
+                        writers.append(c["name"])
+                out.update({
                     "tmdb": f"{kind}/{tmdb_id}",
                     "plot": (d.get("overview") or "").strip(),
                     "tagline": (d.get("tagline") or "").strip(),
                     "cast": [c["name"] for c in cast[:8] if c.get("name")],
                     "crew": ([c["name"] for c in d.get("created_by") or []] if kind == "tv"
                              else [c["name"] for c in crew if c.get("job") == "Director"])[:3],
+                    "writers": writers[:4],
                     "trailer": f"https://www.youtube.com/watch?v={vids[0]['key']}" if vids else "",
-                }
-    if (not out.get("plot") or not out.get("cast")) and re.fullmatch(r"tt\d+", imdb_id or ""):
+                    "keywords": [k["name"] for k in kw[:12] if k.get("name")],
+                    "rated": us_certification(kind, d),
+                })
+                orig = (d.get("original_title") or d.get("original_name") or "").strip()
+                if orig and orig != (d.get("title") or d.get("name") or "").strip():
+                    out["original"] = orig
+                col = d.get("belongs_to_collection") or {}
+                if col.get("id"):
+                    out["collection"] = {"id": col["id"], "name": col.get("name", "")}
+                if kind == "tv":
+                    out["seasons"] = d.get("number_of_seasons") or 0
+                    out["episodes"] = {str(x["season_number"]): x.get("episode_count") or 0
+                                       for x in d.get("seasons") or [] if (x.get("season_number") or 0) > 0}
+                    rts = [r for r in d.get("episode_run_time") or [] if r]
+                    for e in (d.get("last_episode_to_air"), d.get("next_episode_to_air")):
+                        if not rts and e and e.get("runtime"):
+                            rts = [e["runtime"]]
+                    if rts:
+                        out["ep_runtime"] = sorted(rts)[len(rts) // 2]
+    if re.fullmatch(r"tt\d+", imdb_id or ""):
         m = omdb({"i": imdb_id, "plot": "short"}) or {}
-        names = lambda v: [x.strip() for x in (v or "").split(",") if x.strip() and v != "N/A"]
+        ok = lambda v: v not in (None, "", "N/A")
+        names = lambda v: [re.sub(r"\s*\(.*?\)", "", x).strip() for x in (v or "").split(",") if x.strip() and ok(v)]
         if m:
-            out.setdefault("plot", "")
-            if not out["plot"] and m.get("Plot") not in (None, "", "N/A"):
+            if not out.get("plot") and ok(m.get("Plot")):
                 out["plot"] = m["Plot"]
             if not out.get("cast"):
                 out["cast"] = names(m.get("Actors"))
             if not out.get("crew"):
                 out["crew"] = names(m.get("Director") if kind == "movie" else m.get("Writer"))[:3]
+            if kind == "movie" and not out.get("writers") and ok(m.get("Writer")):
+                out["writers"] = list(dict.fromkeys(names(m["Writer"])))[:4]
+            if ok(m.get("Rated")) and m["Rated"] not in ("Not Rated", "Unrated", "Approved", "Passed"):
+                out["rated"] = m["Rated"]
+            if ok(m.get("Awards")):
+                out["awards"] = m["Awards"]
+            for r in m.get("Ratings") or []:
+                if r.get("Source") == "Rotten Tomatoes" and ok(r.get("Value")):
+                    out["rt"] = r["Value"]
+            if ok(m.get("Metascore")):
+                out["mc"] = m["Metascore"]
+            if kind == "tv" and not out.get("seasons") and str(m.get("totalSeasons", "")).isdigit():
+                out["seasons"] = int(m["totalSeasons"])
     return {k: v for k, v in out.items() if v}
+
+
+# Every film in a collection (Bond, Fast & Furious…), for "seen 7 of 25". Kept in data/collections.json.
+COLLECTIONS_JSON = os.path.join(DATA, "collections.json")
+
+
+def collections(store, now):
+    have = load_json(COLLECTIONS_JSON) or {}
+    ids = {str(v["collection"]["id"]) for v in store.values() if isinstance(v.get("collection"), dict)}
+    out, fetched = {}, 0
+    for cid in sorted(ids):
+        old = have.get(cid) or {}
+        try:
+            fresh = (now - datetime.date.fromisoformat(old.get("fetched", ""))).days < 30
+        except ValueError:
+            fresh = False
+        if fresh or not TMDB_KEY:
+            if old:
+                out[cid] = old
+            continue
+        c = tmdb(f"/collection/{cid}") or {}
+        fetched += 1
+        time.sleep(0.05)
+        parts = sorted((p for p in c.get("parts") or [] if p.get("id")), key=lambda p: p.get("release_date") or "9999")
+        if not parts:
+            if old:
+                out[cid] = old
+            continue
+        out[cid] = {"name": c.get("name", ""), "fetched": now.isoformat(), "parts": [
+            {"tmdb": str(p["id"]), "title": p.get("title", ""), "year": (p.get("release_date") or "")[:4],
+             "poster": f"https://image.tmdb.org/t/p/w342{p['poster_path']}" if p.get("poster_path") else ""}
+            for p in parts]}
+    with open(COLLECTIONS_JSON, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write("\n")
+    return fetched
 
 
 def details(limit=DETAILS_PER_RUN):
@@ -1379,6 +1474,9 @@ def details(limit=DETAILS_PER_RUN):
         except ValueError:
             return True
     todo = [k for k in wanted if k not in store or stale(store[k])]
+    # Entries saved before the extra fields existed get them too, a batch per run (each uses one OMDb lookup).
+    upgrade = [k for k in wanted if k in store and k not in todo and (store[k].get("v") or 1) < DETAILS_VERSION]
+    todo += upgrade[:UPGRADES_PER_RUN if "--upgrade" in sys.argv else 0]
     added = missed = 0
     for k in todo[:limit]:
         kind, imdb_id, tmdb_id = wanted[k]
@@ -1395,7 +1493,9 @@ def details(limit=DETAILS_PER_RUN):
         json.dump(store, f, ensure_ascii=False, indent=0, sort_keys=True)
         f.write("\n")
     left = max(0, len(todo) - limit)
-    print(f"Details: {added} added, {missed} not found, {left} left for next run, {len(store)} total.")
+    cols = collections(store, now)
+    print(f"Details: {added} added, {missed} not found, {left} left for next run, {len(store)} total"
+          f" ({sum((v.get('v') or 1) < DETAILS_VERSION for v in store.values())} still to get the newer fields); {cols} collections looked up.")
 
 
 # ---------- New this week (titles newly showing up on your services) ----------
