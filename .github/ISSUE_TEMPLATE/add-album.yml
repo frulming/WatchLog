@@ -1,0 +1,35 @@
+name: Add an album
+description: Add a new album to the list. Leave the title as-is — it's renamed to "Artist – Album" automatically.
+title: "[Album] "
+labels: ["add-album"]
+body:
+  - type: input
+    id: artist
+    attributes:
+      label: Artist
+      placeholder: e.g. La Dispute
+    validations:
+      required: true
+  - type: input
+    id: album
+    attributes:
+      label: Album Name
+      placeholder: e.g. Wildlife
+    validations:
+      required: true
+  - type: input
+    id: member
+    attributes:
+      label: Band Member
+      description: Who suggested it. Current members — Alex, Anjel, Ben, Chad, Jeremy — or type a new name to add someone.
+      placeholder: e.g. Alex
+    validations:
+      required: true
+  - type: input
+    id: spotify
+    attributes:
+      label: Spotify Link
+      description: Optional. In Spotify, open the album → Share → Copy album link. Not on Spotify? A Bandcamp album link works too. Leave blank and the dashboard links to a Spotify search instead.
+      placeholder: https://open.spotify.com/album/...
+    validations:
+      required: false
