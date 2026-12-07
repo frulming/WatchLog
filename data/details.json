@@ -3981,6 +3981,49 @@
 "tmdb": "movie/1241436",
 "trailer": "https://www.youtube.com/watch?v=JER0Fkyy3tw"
 },
+"tt31450459": {
+"cast": [
+"Tom Cruise",
+"Riz Ahmed",
+"John Goodman",
+"Sandra Hüller",
+"Michael Stuhlbarg",
+"Jesse Plemons",
+"Robert John Burke",
+"Emma D'Arcy"
+],
+"crew": [
+"Alejandro G. Iñárritu"
+],
+"fetched": "2026-12-06",
+"keywords": [
+"capitalism",
+"greed",
+"climate change",
+"dark comedy",
+"redemption",
+"satire",
+"billionaire",
+"oil industry",
+"ego",
+"corporate power",
+"political satire",
+"aggressive"
+],
+"plot": "The most powerful man in the world embarks on a frantic mission to prove he is humanity's savior before the disaster he's unleashed destroys everything.",
+"rated": "R",
+"rt": "53%",
+"tagline": "A man. A plan. A meltdown.",
+"tmdb": "movie/1248832",
+"trailer": "https://www.youtube.com/watch?v=job8V254NAE",
+"v": 2,
+"writers": [
+"Alejandro G. Iñárritu",
+"Sabina Berman",
+"Jez Butterworth",
+"Alexander Dinelaris"
+]
+},
 "tt31728330": {
 "cast": [
 "Zazie Beetz",
