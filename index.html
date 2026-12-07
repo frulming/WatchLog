@@ -2019,7 +2019,9 @@ function renderList(view, all, items) {
     .filter(i => !q || view.search(i).join(" ").toLowerCase().includes(q));
   const col = view.cols.find(c => c.k === ss.key);
   if (col) rows.sort((a, b) => { const x = col.v(a), y = col.v(b); const r = typeof x === "number" ? x - y : String(x).localeCompare(String(y)); return ss.asc ? r : -r; });
-  else if (curScope() !== "movies") rows.sort((a, b) => (b.state === "Watching") - (a.state === "Watching") || (b.date || 0) - (a.date || 0));   // watching, then newest
+  // Default: most recently watched first (anything you're still watching on top). Movies logged without a date
+  // come after the dated ones, newest-logged first.
+  else rows.sort((a, b) => (b.state === "Watching") - (a.state === "Watching") || (b.date || 0) - (a.date || 0) || b.order - a.order);
   const t = $("#list-table");
   const editable = !!slug;
   t.innerHTML = `<thead><tr>${view.cols.map(c => `<th data-k="${c.k}" class="c-${c.k}${c.num ? " num" : ""}"${ss.key === c.k ? ` aria-sort="${ss.asc ? "ascending" : "descending"}"` : ""}>${c.h}</th>`).join("")}${editable ? `<th class="noclick"><span class="sr">Edit</span></th>` : ""}</tr></thead>
@@ -2064,7 +2066,7 @@ function renderList(view, all, items) {
 
   $("#list-title").textContent = `${f.size ? "Matching " + view.title.toLowerCase() : view.title} · ${state.year}`;
   $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${all.length} shown`
-    : `${curScope() === "movies" ? "In the order you logged them" : curScope() === "tv" ? "What you're watching, then newest finished" : "Newest first"}${narrow.matches || $("#listcard").classList.contains("posters") ? "" : " · click a column to sort"} · click a bar in Overview to filter`;
+    : `${curScope() === "tv" ? "What you're watching, then most recently finished" : "Most recently watched first"}${narrow.matches || $("#listcard").classList.contains("posters") ? "" : " · click a column to sort"} · click a bar in Overview to filter`;
   $("#search").placeholder = `Search ${view.title.toLowerCase()}…`;
   renderWatchingMovies();
   // Phones hide the column headers, so sorting moves into a menu.
