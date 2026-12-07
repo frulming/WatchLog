@@ -1,1 +1,1514 @@
-{}
+{
+"10194": {
+"fetched": "2026-12-07",
+"name": "Toy Story Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
+"title": "Toy Story",
+"tmdb": "862",
+"year": "1995"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/4rbcp3ng8n1MKHjpeqW0L7Fnpzz.jpg",
+"title": "Toy Story 2",
+"tmdb": "863",
+"year": "1999"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/AbbXspMOwdvwWZgVN0nabZq03Ec.jpg",
+"title": "Toy Story 3",
+"tmdb": "10193",
+"year": "2010"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/w9kR8qbmQ01HwnvK4alvnQ2ca0L.jpg",
+"title": "Toy Story 4",
+"tmdb": "301528",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
+"title": "Toy Story 5",
+"tmdb": "1084244",
+"year": "2026"
+}
+]
+},
+"1084247": {
+"fetched": "2026-12-07",
+"name": "Zootopia Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg",
+"title": "Zootopia",
+"tmdb": "269149",
+"year": "2016"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg",
+"title": "Zootopia 2",
+"tmdb": "1084242",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/aNJ44VZZKegXliZLR9THlRB7f1f.jpg",
+"title": "Zootopia 3",
+"tmdb": "1591771",
+"year": ""
+}
+]
+},
+"10924": {
+"fetched": "2026-12-07",
+"name": "From Dusk Till Dawn Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/sV3kIAmvJ9tPz4Lq5fuf9LLMxte.jpg",
+"title": "From Dusk Till Dawn",
+"tmdb": "755",
+"year": "1996"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/wX129q3nFVTQVaJSHqFnTVfoIG9.jpg",
+"title": "From Dusk Till Dawn 2: Texas Blood Money",
+"tmdb": "12095",
+"year": "1999"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/io5lQ7VRJGBCg2kTJ6BRWRclqJE.jpg",
+"title": "From Dusk Till Dawn 3: The Hangman's Daughter",
+"tmdb": "10213",
+"year": "2000"
+}
+]
+},
+"1172926": {
+"fetched": "2026-12-07",
+"name": "The Strangers (Remake) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/oYsCNpW4k7Pd7ac3uQfBhr2ihtW.jpg",
+"title": "The Strangers: Chapter 1",
+"tmdb": "1010600",
+"year": "2024"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/pqADzs5SJvI2jC0DThPVMuNJcWS.jpg",
+"title": "The Strangers: Chapter 2",
+"tmdb": "1010756",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/dWi4D1rUX1Pg4MaafpwwssqJ9lv.jpg",
+"title": "The Strangers: Chapter 3",
+"tmdb": "1010755",
+"year": "2026"
+}
+]
+},
+"1262937": {
+"fetched": "2026-12-07",
+"name": "Sisu Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/xgb30M1wL4nibyFvlHh3w4XlDYq.jpg",
+"title": "Sisu",
+"tmdb": "840326",
+"year": "2022"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/roCMOuMQ55Z2TxVx1vZZTevlo0n.jpg",
+"title": "Sisu: Road to Revenge",
+"tmdb": "1223601",
+"year": "2025"
+}
+]
+},
+"1267164": {
+"fetched": "2026-12-07",
+"name": "Ready or Not Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/oJD9KQFoObZmxAS1je56SIFVNJt.jpg",
+"title": "Ready or Not",
+"tmdb": "567609",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/13ZcJzSGEqVgDSqsS9U5EkQwPkV.jpg",
+"title": "Ready or Not: Here I Come",
+"tmdb": "1266127",
+"year": "2026"
+}
+]
+},
+"133352": {
+"fetched": "2026-12-07",
+"name": "Resident Evil (Animated) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/1x5OaFOo38JAwR5yXxeuvQg3VWH.jpg",
+"title": "Resident Evil: Degeneration",
+"tmdb": "13648",
+"year": "2008"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/zkHSURVCrt7rpvDDgUXO75CV1v4.jpg",
+"title": "Resident Evil: Damnation",
+"tmdb": "133121",
+"year": "2012"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/kdiMtgjWXEH9QZ85hgmWaSwshjf.jpg",
+"title": "Resident Evil: Vendetta",
+"tmdb": "400136",
+"year": "2017"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/qayga07ICNDswm0cMJ8P3VwklFZ.jpg",
+"title": "Resident Evil: Death Island",
+"tmdb": "1083862",
+"year": "2023"
+}
+]
+},
+"1354706": {
+"fetched": "2026-12-07",
+"name": "Practical Magic Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/AwmToSgf2IL3aHv0QRVsR5KvChv.jpg",
+"title": "Practical Magic",
+"tmdb": "6435",
+"year": "1998"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/ogwQOLbCfncjvBhFb5l0OmQH8KC.jpg",
+"title": "Practical Magic 2",
+"tmdb": "1302904",
+"year": "2026"
+}
+]
+},
+"1434561": {
+"fetched": "2026-12-07",
+"name": "The Super Mario Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg",
+"title": "The Super Mario Bros. Movie",
+"tmdb": "502356",
+"year": "2023"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg",
+"title": "The Super Mario Galaxy Movie",
+"tmdb": "1226863",
+"year": "2026"
+}
+]
+},
+"1449595": {
+"fetched": "2026-12-07",
+"name": "Ne Zha Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/phM9bb6s9c60LA8qwsdk7U1N2cS.jpg",
+"title": "Ne Zha",
+"tmdb": "615453",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/fcs5AdCKliQaQgXsPS9kDejamIJ.jpg",
+"title": "Ne Zha 2",
+"tmdb": "980477",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/bU4FzqRFECZ24NXsPxIVFnHprtE.jpg",
+"title": "Ne Zha 3",
+"tmdb": "1455414",
+"year": ""
+}
+]
+},
+"1458846": {
+"fetched": "2026-12-07",
+"name": "Once Upon a Time in... Hollywood Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg",
+"title": "Once Upon a Time in... Hollywood",
+"tmdb": "466272",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
+"title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+"tmdb": "1457866",
+"year": "2026"
+}
+]
+},
+"1543569": {
+"fetched": "2026-12-07",
+"name": "The Last Witch Hunter Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/dS9YdnJkxtKE2PKCSsxTaO7Jpf5.jpg",
+"title": "The Last Witch Hunter",
+"tmdb": "274854",
+"year": "2015"
+},
+{
+"poster": "",
+"title": "The Last Witch Hunter: The Lion's Oath",
+"tmdb": "1543515",
+"year": ""
+}
+]
+},
+"1560779": {
+"fetched": "2026-12-07",
+"name": "Batman: Knightfall Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/360qdtu2hLnqMu8SVHMywn420w1.jpg",
+"title": "Batman: Knightfall Part 1: Knightfall",
+"tmdb": "1560520",
+"year": "2026"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/9jGwTCEYaOg3xxnKFaL5ukVexLp.jpg",
+"title": "Batman: Knightfall Part 2: Knightquest",
+"tmdb": "1389765",
+"year": "2026"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/6aXc0s6ouQ4DmTCaEKelWloKWHU.jpg",
+"title": "Batman: Knightfall Part 3: KnightsEnd",
+"tmdb": "1389764",
+"year": ""
+}
+]
+},
+"1565": {
+"fetched": "2026-12-07",
+"name": "28 Days/Weeks/Years Later Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/sQckQRt17VaWbo39GIu0TMOiszq.jpg",
+"title": "28 Days Later",
+"tmdb": "170",
+"year": "2002"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/oix0aNv1lvW3nUGspUyvSIBlpbs.jpg",
+"title": "28 Weeks Later",
+"tmdb": "1562",
+"year": "2007"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/n5FygjEppOvac6yEaowi26nTyw3.jpg",
+"title": "28 Years Later",
+"tmdb": "1100988",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/kK1BGkG3KAvWB0WMV1DfOx9yTMZ.jpg",
+"title": "28 Years Later: The Bone Temple",
+"tmdb": "1272837",
+"year": "2026"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/2loBxp99k59RT8PGmdrLssA17q5.jpg",
+"title": "28 Years Later: Part III",
+"tmdb": "1273002",
+"year": ""
+}
+]
+},
+"1625481": {
+"fetched": "2026-12-07",
+"name": "SAKAMOTO DAYSコレクション",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/8Q3G7ZWfHiNI3fdx0qZnnQ07GW0.jpg",
+"title": "SAKAMOTO DAYS",
+"tmdb": "1548708",
+"year": "2026"
+}
+]
+},
+"16302": {
+"fetched": "2026-12-07",
+"name": "Battle Royale Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/aLGKAQKgzWpJ6egyWzzC11jXBRJ.jpg",
+"title": "Battle Royale",
+"tmdb": "3176",
+"year": "2000"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/ynk3exf5wJ63cMzco6WnbNpn9YH.jpg",
+"title": "Battle Royale II: Requiem",
+"tmdb": "3177",
+"year": "2003"
+}
+]
+},
+"1633433": {
+"fetched": "2026-12-07",
+"name": "F1 Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/9PXZIUsSDh4alB80jheWX4fhZmy.jpg",
+"title": "F1",
+"tmdb": "911430",
+"year": "2025"
+},
+{
+"poster": "",
+"title": "Untitled F1 Sequel",
+"tmdb": "1559040",
+"year": ""
+}
+]
+},
+"1707178": {
+"fetched": "2026-12-07",
+"name": "War Machine Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/rFhKkXhk7ClU03jQ5rHIApJDwev.jpg",
+"title": "War Machine",
+"tmdb": "1265609",
+"year": "2026"
+},
+{
+"poster": "",
+"title": "Untitled War Machine Sequel",
+"tmdb": "1707175",
+"year": ""
+}
+]
+},
+"17178": {
+"fetched": "2026-12-07",
+"name": "Jackass Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/9Rb659hvGfmef1xm0mMvDHEBqmf.jpg",
+"title": "Jackass: The Movie",
+"tmdb": "9012",
+"year": "2002"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/u73V8dMqUwjtPL6gWesCE7ji9GU.jpg",
+"title": "Jackass Number Two",
+"tmdb": "12094",
+"year": "2006"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/nFCSqC4bjK3Rn6gXHTZGpOUiJ1C.jpg",
+"title": "Jackass 2.5",
+"tmdb": "14158",
+"year": "2007"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/uPirN07su7LFixyZyLrNMMQ9u1E.jpg",
+"title": "Jackass 3D",
+"tmdb": "16290",
+"year": "2010"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/o0cILOYbqfppTLAhkI2tzA2BWtX.jpg",
+"title": "Jackass 3.5",
+"tmdb": "65851",
+"year": "2011"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/ruHDFumJfW7F2vEqTZEQQ9xT7CA.jpg",
+"title": "Jackass Forever",
+"tmdb": "656663",
+"year": "2022"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/bl686OSeMQOvs90IQAgt8QipCsB.jpg",
+"title": "Jackass 4.5",
+"tmdb": "828853",
+"year": "2022"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/tfgccePxnswMqhmtxafliLlcCVR.jpg",
+"title": "Jackass: Best and Last",
+"tmdb": "1612018",
+"year": "2026"
+}
+]
+},
+"1738564": {
+"fetched": "2026-12-07",
+"name": "KPop Demon Hunters Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg",
+"title": "KPop Demon Hunters",
+"tmdb": "803796",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/qboZpSdzlOcMX3bho4xZMpueDWB.jpg",
+"title": "Untitled KPop Demon Hunters Sequel",
+"tmdb": "1536501",
+"year": ""
+}
+]
+},
+"182813": {
+"fetched": "2026-12-07",
+"name": "Clerks Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/9IiSgiq4h4siTIS9H3o4nZ3h5L9.jpg",
+"title": "Clerks",
+"tmdb": "2292",
+"year": "1994"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/cLSW0nW94XT0DmBS69ublcLfQ9c.jpg",
+"title": "Clerks II",
+"tmdb": "2295",
+"year": "2006"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/apzIqZIQLc8fNx5nbbcSSfPFtax.jpg",
+"title": "Clerks III",
+"tmdb": "635891",
+"year": "2022"
+}
+]
+},
+"19387": {
+"fetched": "2026-12-07",
+"name": "The X Files Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/yLIw6shz2WC3W3iI0jROsF4B2ha.jpg",
+"title": "The X-Files",
+"tmdb": "846",
+"year": "1998"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3zQMhutUMJP6lK49x7i2YfsOHL9.jpg",
+"title": "The X-Files: I Want to Believe",
+"tmdb": "8836",
+"year": "2008"
+}
+]
+},
+"223564": {
+"fetched": "2026-12-07",
+"name": "The Cell Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/1LX8AOUGDSrBDzgC4KLtRvyJFgY.jpg",
+"title": "The Cell",
+"tmdb": "8843",
+"year": "2000"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/c6r89osQfchdtnQiB5snCg7uTqb.jpg",
+"title": "The Cell 2",
+"tmdb": "18759",
+"year": "2009"
+}
+]
+},
+"230": {
+"fetched": "2026-12-07",
+"name": "The Godfather Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+"title": "The Godfather",
+"tmdb": "238",
+"year": "1972"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/8a1lJs7mFyGhGhZZDT1azJUoQiZ.jpg",
+"title": "The Godfather Part II",
+"tmdb": "240",
+"year": "1974"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/lm3pQ2QoQ16pextRsmnUbG2onES.jpg",
+"title": "The Godfather Part III",
+"tmdb": "242",
+"year": "1990"
+}
+]
+},
+"25410": {
+"fetched": "2026-12-07",
+"name": "The Art of War Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/9fbStI2ht3gMgsVRusqoBDWeK9c.jpg",
+"title": "The Art of War",
+"tmdb": "11398",
+"year": "2000"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/gJmkrZSJmPckuB3uwhZTOqZIRDo.jpg",
+"title": "The Art of War II: Betrayal",
+"tmdb": "13988",
+"year": "2008"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/igxwKUqgGh5gD1Z2TzVmW1f4DZQ.jpg",
+"title": "The Art of War III: Retribution",
+"tmdb": "24756",
+"year": "2009"
+}
+]
+},
+"2602": {
+"fetched": "2026-12-07",
+"name": "Scream Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg",
+"title": "Scream",
+"tmdb": "4232",
+"year": "1996"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/dORlVasiaDkJXTqt9bdH7nFNs6C.jpg",
+"title": "Scream 2",
+"tmdb": "4233",
+"year": "1997"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/iFrDIex06Jpgs3dTI8vXlVB1jd.jpg",
+"title": "Scream 3",
+"tmdb": "4234",
+"year": "2000"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3cf8p2qw9qnsaaFWc64AG6U05eT.jpg",
+"title": "Scream 4",
+"tmdb": "41446",
+"year": "2011"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/nD4M4Bx457ryLuKYpxFwQ2IBJ5w.jpg",
+"title": "Scream",
+"tmdb": "646385",
+"year": "2022"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/wDWwtvkRRlgTiUr6TyLSMX8FCuZ.jpg",
+"title": "Scream VI",
+"tmdb": "934433",
+"year": "2023"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/jjyuk0edLiW8vOSnlfwWCCLpbh5.jpg",
+"title": "Scream 7",
+"tmdb": "1159559",
+"year": "2026"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/hGF6V5wah3cd9HHKJNOt4fCjxeR.jpg",
+"title": "Scream 8",
+"tmdb": "1650066",
+"year": ""
+}
+]
+},
+"284433": {
+"fetched": "2026-12-07",
+"name": "Guardians of the Galaxy Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg",
+"title": "Guardians of the Galaxy",
+"tmdb": "118340",
+"year": "2014"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/y4MBh0EjBlMuOzv9axM4qJlmhzz.jpg",
+"title": "Guardians of the Galaxy Vol. 2",
+"tmdb": "283995",
+"year": "2017"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg",
+"title": "Guardians of the Galaxy Vol. 3",
+"tmdb": "447365",
+"year": "2023"
+}
+]
+},
+"290933": {
+"fetched": "2026-12-07",
+"name": "Superman / Batman (Animated) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/izvMc22ywSLFWUXZEIuJJ8dms75.jpg",
+"title": "Superman/Batman: Public Enemies",
+"tmdb": "22855",
+"year": "2009"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3zZKtQAMcCWEq6EVh2mraJOAajY.jpg",
+"title": "Superman/Batman: Apocalypse",
+"tmdb": "45162",
+"year": "2010"
+}
+]
+},
+"304378": {
+"fetched": "2026-12-07",
+"name": "Independence Day Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/p0BPQGSPoSa8Ml0DAf2mB2kCU0R.jpg",
+"title": "Independence Day",
+"tmdb": "602",
+"year": "1996"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/9S50foUIYGwiNPWOxi1WJF6IPwI.jpg",
+"title": "Independence Day: Resurgence",
+"tmdb": "47933",
+"year": "2016"
+}
+]
+},
+"334996": {
+"fetched": "2026-12-07",
+"name": "Son of Batman Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/yHx8OLSKc3VtIBB5lIe90c0fHOX.jpg",
+"title": "Son of Batman",
+"tmdb": "251519",
+"year": "2014"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/aGp9XDXmVM5lCKHWtgBC15S7XLr.jpg",
+"title": "Batman vs. Robin",
+"tmdb": "321528",
+"year": "2015"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/ktjbGsGm5GKlHDvvwQajXvDW2BN.jpg",
+"title": "Batman: Bad Blood",
+"tmdb": "366924",
+"year": "2016"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/eiVQORVyVuNNZHPAELuWtlXoQsD.jpg",
+"title": "Batman: Hush",
+"tmdb": "537056",
+"year": "2019"
+}
+]
+},
+"382685": {
+"fetched": "2026-12-07",
+"name": "Now You See Me Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/tWsNYbrqy1p1w6K9zRk0mSchztT.jpg",
+"title": "Now You See Me",
+"tmdb": "75656",
+"year": "2013"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/A81kDB6a1K86YLlcOtZB27jriJh.jpg",
+"title": "Now You See Me 2",
+"tmdb": "291805",
+"year": "2016"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/oD3Eey4e4Z259XLm3eD3WGcoJAh.jpg",
+"title": "Now You See Me: Now You Don't",
+"tmdb": "425274",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3ZdJGPQ8yRiXX62Ph7NwRwLD7VU.jpg",
+"title": "Untitled Fourth Now You See Me Film",
+"tmdb": "1457735",
+"year": ""
+}
+]
+},
+"399": {
+"fetched": "2026-12-07",
+"name": "Predator Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/k3mW4qfJo6SKqe6laRyNGnbB9n5.jpg",
+"title": "Predator",
+"tmdb": "106",
+"year": "1987"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/83X4VwY9sdSJykskmsplIVG0a4h.jpg",
+"title": "Predator 2",
+"tmdb": "169",
+"year": "1990"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/wdniP8NDaJIydi1hMxhpbJMUfr6.jpg",
+"title": "Predators",
+"tmdb": "34851",
+"year": "2010"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/a3eWGF6YPF7No5Rbtjc8QpDvz7l.jpg",
+"title": "The Predator",
+"tmdb": "346910",
+"year": "2018"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/2FKjLRt7oK1bRRIrxgWmthbBdFh.jpg",
+"title": "Prey",
+"tmdb": "766507",
+"year": "2022"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/pHpq9yNUIo6aDoCXEBzjSolywgz.jpg",
+"title": "Predator: Badlands",
+"tmdb": "1242898",
+"year": "2025"
+}
+]
+},
+"4246": {
+"fetched": "2026-12-07",
+"name": "Scary Movie Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/fVQFPRuw3yWXojYDJvA5EoFjUOY.jpg",
+"title": "Scary Movie",
+"tmdb": "4247",
+"year": "2000"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/7Eb1JWK0Cb0rbfsYjwfc9g0PbQH.jpg",
+"title": "Scary Movie 2",
+"tmdb": "4248",
+"year": "2001"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/8dLsax5KSwlCY5uWXETKjud5k6U.jpg",
+"title": "Scary Movie 3",
+"tmdb": "4256",
+"year": "2003"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/dEwlu8S0z1AibuX1weLwUyiRWFl.jpg",
+"title": "Scary Movie 4",
+"tmdb": "4257",
+"year": "2006"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/vBqLLxE6GaAPhO6v9EFvFbLZ7Ap.jpg",
+"title": "Scary Movie 5",
+"tmdb": "4258",
+"year": "2013"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/znHT8peERZRWG1ME3r0Db0EV8k8.jpg",
+"title": "Scary Movie",
+"tmdb": "1273221",
+"year": "2026"
+}
+]
+},
+"448150": {
+"fetched": "2026-12-07",
+"name": "Deadpool Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/3E53WEZJqP6aM84D8CckXx4pIHw.jpg",
+"title": "Deadpool",
+"tmdb": "293660",
+"year": "2016"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/gyfPKfFYcVW54MoqhYlwwDDIfJR.jpg",
+"title": "Deadpool 2",
+"tmdb": "383498",
+"year": "2018"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+"title": "Deadpool & Wolverine",
+"tmdb": "533535",
+"year": "2024"
+}
+]
+},
+"449462": {
+"fetched": "2026-12-07",
+"name": "Super Troopers Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/yJyxPItcLNVfYr7idOphQTmQ9hK.jpg",
+"title": "Super Troopers",
+"tmdb": "39939",
+"year": "2001"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/57SZgdugVClIy22rfnANeBJ5KsN.jpg",
+"title": "Super Troopers 2",
+"tmdb": "50022",
+"year": "2018"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/VVU42nqsEmUtFpH1d9MHj5BIpF.jpg",
+"title": "Super Troopers 3",
+"tmdb": "675871",
+"year": "2026"
+}
+]
+},
+"528": {
+"fetched": "2026-12-07",
+"name": "The Terminator Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/qvktm0BHcnmDpul4Hz01GIazWPr.jpg",
+"title": "The Terminator",
+"tmdb": "218",
+"year": "1984"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg",
+"title": "Terminator 2: Judgment Day",
+"tmdb": "280",
+"year": "1991"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/vvevzdYIrk2636maNW4qeWmlPFG.jpg",
+"title": "Terminator 3: Rise of the Machines",
+"tmdb": "296",
+"year": "2003"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/gw6JhlekZgtKUFlDTezq3j5JEPK.jpg",
+"title": "Terminator Salvation",
+"tmdb": "534",
+"year": "2009"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/oZRVDpNtmHk8M1VYy1aeOWUXgbC.jpg",
+"title": "Terminator Genisys",
+"tmdb": "87101",
+"year": "2015"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/vqzNJRH4YyquRiWxCCOH0aXggHI.jpg",
+"title": "Terminator: Dark Fate",
+"tmdb": "290859",
+"year": "2019"
+}
+]
+},
+"531241": {
+"fetched": "2026-12-07",
+"name": "Spider-Man (MCU) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/c24sv2weTHPsmDa7jEMN0m2P3RT.jpg",
+"title": "Spider-Man: Homecoming",
+"tmdb": "315635",
+"year": "2017"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/4q2NNj4S5dG2RLF9CpXsej7yXl.jpg",
+"title": "Spider-Man: Far From Home",
+"tmdb": "429617",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+"title": "Spider-Man: No Way Home",
+"tmdb": "634649",
+"year": "2021"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+"title": "Spider-Man: Brand New Day",
+"tmdb": "969681",
+"year": "2026"
+}
+]
+},
+"531242": {
+"fetched": "2026-12-07",
+"name": "Suicide Squad Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/sk3FZgh3sRrmr8vyhaitNobMcfh.jpg",
+"title": "Suicide Squad",
+"tmdb": "297761",
+"year": "2016"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/q61qEyssk2ku3okWICKArlAdhBn.jpg",
+"title": "The Suicide Squad",
+"tmdb": "436969",
+"year": "2021"
+}
+]
+},
+"535313": {
+"fetched": "2026-12-07",
+"name": "Godzilla Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/tphkjmQq8WebuVwNXelmjLUXuPJ.jpg",
+"title": "Godzilla",
+"tmdb": "124905",
+"year": "2014"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/mzOHg7Q5q9yUmY0b9Esu8Qe6Nnm.jpg",
+"title": "Godzilla: King of the Monsters",
+"tmdb": "373571",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/pgqgaUx1cJb5oZQQ5v0tNARCeBp.jpg",
+"title": "Godzilla vs. Kong",
+"tmdb": "399566",
+"year": "2021"
+}
+]
+},
+"618529": {
+"fetched": "2026-12-07",
+"name": "Doctor Strange Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/uGBVj3bEbCoZbDjjl9wTxcygko1.jpg",
+"title": "Doctor Strange",
+"tmdb": "284052",
+"year": "2016"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/ddJcSKbcp4rKZTmuyWaMhuwcfMz.jpg",
+"title": "Doctor Strange in the Multiverse of Madness",
+"tmdb": "453395",
+"year": "2022"
+}
+]
+},
+"619802": {
+"fetched": "2026-12-07",
+"name": "The Roundup Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/9yi66KlKsDrsu2KuSgtBUmk6Seo.jpg",
+"title": "The Outlaws",
+"tmdb": "479718",
+"year": "2017"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/wg9oh3IRDOkdDRRygBNO1ylXskQ.jpg",
+"title": "The Roundup",
+"tmdb": "619803",
+"year": "2022"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/n7qqzqhxBn4eiJLb0cVQjSnXjGy.jpg",
+"title": "The Roundup: No Way Out",
+"tmdb": "955555",
+"year": "2023"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/kfdVbOzwsKy65eaizDnBfxAJ95p.jpg",
+"title": "The Roundup: Punishment",
+"tmdb": "1017163",
+"year": "2024"
+},
+{
+"poster": "",
+"title": "The Roundup 5",
+"tmdb": "1249415",
+"year": ""
+}
+]
+},
+"620873": {
+"fetched": "2026-12-07",
+"name": "Dragon Ball Super Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/uMEgkyiPznZP5AiMSWAk2jsj5gC.jpg",
+"title": "Dragon Ball Super: Broly",
+"tmdb": "503314",
+"year": "2018"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/pi0iZOEHeA3ih4p1IwAG4x2DZNH.jpg",
+"title": "Dragon Ball Super: Super Hero",
+"tmdb": "610150",
+"year": "2022"
+}
+]
+},
+"63043": {
+"fetched": "2026-12-07",
+"name": "TRON Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/jigY9B6TKz4qlfikZcd18qtzTK4.jpg",
+"title": "Tron",
+"tmdb": "97",
+"year": "1982"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/xcO8Uun0mfmE3N9CaiCy0tvjpiu.jpg",
+"title": "TRON: Legacy",
+"tmdb": "20526",
+"year": "2010"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/chpWmskl3aKm1aTZqUHRCtviwPy.jpg",
+"title": "Tron: Ares",
+"tmdb": "533533",
+"year": "2025"
+}
+]
+},
+"645": {
+"fetched": "2026-12-07",
+"name": "James Bond Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/9zCOLJmLNst0sCPZlkW1IRoH65E.jpg",
+"title": "Dr. No",
+"tmdb": "646",
+"year": "1962"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/zx4V17FP8oclNvOpTgs2iCCtiYk.jpg",
+"title": "From Russia with Love",
+"tmdb": "657",
+"year": "1963"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/hsHVGBINg9bactVjE91wFBgd51J.jpg",
+"title": "Goldfinger",
+"tmdb": "658",
+"year": "1964"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/xqwIF0mOCoXUr5HAGXSOLisrMUj.jpg",
+"title": "Thunderball",
+"tmdb": "660",
+"year": "1965"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/fdRbvRcEXcf2rC4ghLFZzCWPSmB.jpg",
+"title": "You Only Live Twice",
+"tmdb": "667",
+"year": "1967"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/yVzJLLhBwuWJBR9BYEMurShu2WT.jpg",
+"title": "On Her Majesty's Secret Service",
+"tmdb": "668",
+"year": "1969"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/ooDT0eKrWCxJCsn9JehPkD0QYNj.jpg",
+"title": "Diamonds Are Forever",
+"tmdb": "681",
+"year": "1971"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/39qkrjqMZs6utwNmihVImC3ghas.jpg",
+"title": "Live and Let Die",
+"tmdb": "253",
+"year": "1973"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/xVkbKwGnBVNQ122GN5bCTMyPbWz.jpg",
+"title": "The Man with the Golden Gun",
+"tmdb": "682",
+"year": "1974"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3ZxHKFxMYvAko680DsRgAZKWcLi.jpg",
+"title": "The Spy Who Loved Me",
+"tmdb": "691",
+"year": "1977"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/6LrJdXNmu5uHOVALZxVYd44Lva0.jpg",
+"title": "Moonraker",
+"tmdb": "698",
+"year": "1979"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/xV4Nnr6DjjERlqNikqDQX8LUgua.jpg",
+"title": "For Your Eyes Only",
+"tmdb": "699",
+"year": "1981"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/yoosZitM9igSk3Sd0sBXIhKlAh1.jpg",
+"title": "Octopussy",
+"tmdb": "700",
+"year": "1983"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/zhoAL4o1STGgLbLxJ9r1ijfyHC9.jpg",
+"title": "Never Say Never Again",
+"tmdb": "36670",
+"year": "1983"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/arJF829RP9cYvh0NU70dC5TtXSa.jpg",
+"title": "A View to a Kill",
+"tmdb": "707",
+"year": "1985"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/1oRlmWX9hewpn2B44wawBjHd7dx.jpg",
+"title": "The Living Daylights",
+"tmdb": "708",
+"year": "1987"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/8nzJve63EXA79HGAyidZwivZrQ2.jpg",
+"title": "Licence to Kill",
+"tmdb": "709",
+"year": "1989"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/z0ljRnNxIO7CRBhLEO0DvLgAFPR.jpg",
+"title": "GoldenEye",
+"tmdb": "710",
+"year": "1995"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/gZm002w7q9yLOkltxT76TWGfdZX.jpg",
+"title": "Tomorrow Never Dies",
+"tmdb": "714",
+"year": "1997"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/wCb2msgoZPK01WIqry24M4xsM73.jpg",
+"title": "The World Is Not Enough",
+"tmdb": "36643",
+"year": "1999"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/bZmGqOhMhaLn8AoFMvFDct4tbrL.jpg",
+"title": "Die Another Day",
+"tmdb": "36669",
+"year": "2002"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/lMrxYKKhd4lqRzwUHAy5gcx9PSO.jpg",
+"title": "Casino Royale",
+"tmdb": "36557",
+"year": "2006"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/e3DXXLJHGqMx9yYpXsql1XNljmM.jpg",
+"title": "Quantum of Solace",
+"tmdb": "10764",
+"year": "2008"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/d0IVecFQvsGdSbnMAHqiYsNYaJT.jpg",
+"title": "Skyfall",
+"tmdb": "37724",
+"year": "2012"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/zj8ongFhtWNsVlfjOGo8pSr7PQg.jpg",
+"title": "Spectre",
+"tmdb": "206647",
+"year": "2015"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/iUgygt3fscRoKWCV1d0C7FbM9TP.jpg",
+"title": "No Time to Die",
+"tmdb": "370172",
+"year": "2021"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/8OMvscwPobsdsfcqrl6pQ3SuaBz.jpg",
+"title": "Untitled James Bond Film",
+"tmdb": "1184696",
+"year": ""
+}
+]
+},
+"721111": {
+"fetched": "2026-12-07",
+"name": "Marshal Samuel Gerard Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/b3rEtLKyOnF89mcK75GXDXdmOEf.jpg",
+"title": "The Fugitive",
+"tmdb": "5503",
+"year": "1993"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/5ST0BydDSXtW5AtfDDhTVS13pTt.jpg",
+"title": "U.S. Marshals",
+"tmdb": "11808",
+"year": "1998"
+}
+]
+},
+"726870": {
+"fetched": "2026-12-07",
+"name": "Jay and Silent Bob Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/aEsAdMAhwKYFgnHHxMOknktQYKK.jpg",
+"title": "Jay and Silent Bob Strike Back",
+"tmdb": "2294",
+"year": "2001"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/ig8FTWZyjKoqWRrftS8MOOlUdYB.jpg",
+"title": "Jay and Silent Bob's Super Groovy Cartoon Movie",
+"tmdb": "179267",
+"year": "2013"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/5uGl5lbcpGLTvtLwBMnfRC0Az5u.jpg",
+"title": "Jay and Silent Bob Reboot",
+"tmdb": "440762",
+"year": "2019"
+},
+{
+"poster": "",
+"title": "Jay and Silent Bob: Store Wars",
+"tmdb": "1311941",
+"year": ""
+}
+]
+},
+"758369": {
+"fetched": "2026-12-07",
+"name": "The Craft Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/8bW2RdRkloYtEPhbQZN4wcdmJP4.jpg",
+"title": "The Craft",
+"tmdb": "9100",
+"year": "1996"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/lhMIra0pqWNuD6CIXoTmGwZ0EBS.jpg",
+"title": "The Craft: Legacy",
+"tmdb": "590995",
+"year": "2020"
+}
+]
+},
+"86105": {
+"fetched": "2026-12-07",
+"name": "American Psycho Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/9uGHEgsiUXjCNq8wdq4r49YL8A1.jpg",
+"title": "American Psycho",
+"tmdb": "1359",
+"year": "2000"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/mYBvrIV78mckZGdT5gpHtXOKVc2.jpg",
+"title": "American Psycho II: All American Girl",
+"tmdb": "10726",
+"year": "2002"
+}
+]
+},
+"87118": {
+"fetched": "2026-12-07",
+"name": "Cars Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/2Touk3m5gzsqr1VsvxypdyHY5ci.jpg",
+"title": "Cars",
+"tmdb": "920",
+"year": "2006"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/okIz1HyxeVOMzYwwHUjH2pHi74I.jpg",
+"title": "Cars 2",
+"tmdb": "49013",
+"year": "2011"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/zg5RDxvIIAKsucjuU2EZJIHEIvz.jpg",
+"title": "Cars 3",
+"tmdb": "260514",
+"year": "2017"
+}
+]
+},
+"87186": {
+"fetched": "2026-12-07",
+"name": "The Boondock Saints Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/wtLUmkWg41xFLpvmUWAN1mm65f6.jpg",
+"title": "The Boondock Saints",
+"tmdb": "8374",
+"year": "1999"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/jFHtFInp3tYIBxkwWMfNJf1RBZW.jpg",
+"title": "The Boondock Saints II: All Saints Day",
+"tmdb": "22821",
+"year": "2009"
+},
+{
+"poster": "",
+"title": "The Boondock Saints III",
+"tmdb": "893060",
+"year": ""
+}
+]
+},
+"876125": {
+"fetched": "2026-12-07",
+"name": "Justice League (DC Animated Universe) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/4pfH0wH9hDETB06Y62MITnjBkY9.jpg",
+"title": "Justice League: Secret Origins",
+"tmdb": "300386",
+"year": "2001"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/lWPudRl2dprsJhWKceCox2luZzD.jpg",
+"title": "Justice League: Paradise Lost",
+"tmdb": "360908",
+"year": "2003"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/4euOQztpRoN4vJyH0wwjBCydecb.jpg",
+"title": "Justice League: Starcrossed - The Movie",
+"tmdb": "268899",
+"year": "2004"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/xXC0HrmyQDXlYTiHP7Tq6nzurDI.jpg",
+"title": "Justice League vs. the Fatal Five",
+"tmdb": "537059",
+"year": "2019"
+}
+]
+},
+"8819": {
+"fetched": "2026-12-07",
+"name": "Casper Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/2ah8fNJFZVU3vcXhU5xfAYi2eym.jpg",
+"title": "Casper",
+"tmdb": "8839",
+"year": "1995"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/qq3K8HnVa8VEdFWUun0ngvfa19h.jpg",
+"title": "Casper: A Spirited Beginning",
+"tmdb": "39346",
+"year": "1997"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/35bR7hYwUNzNF0HNFxM3rv5OxtS.jpg",
+"title": "Casper Meets Wendy",
+"tmdb": "39345",
+"year": "1998"
+}
+]
+},
+"931431": {
+"fetched": "2026-12-07",
+"name": "Mortal Kombat (Reboot) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/nkayOAUBUu4mMvyNf9iHSUiPjF1.jpg",
+"title": "Mortal Kombat",
+"tmdb": "460465",
+"year": "2021"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/hwRdDFIhaEmpRgoki805YvyyjZf.jpg",
+"title": "Mortal Kombat II",
+"tmdb": "931285",
+"year": "2026"
+},
+{
+"poster": "",
+"title": "Mortal Kombat III",
+"tmdb": "1561021",
+"year": ""
+}
+]
+},
+"934765": {
+"fetched": "2026-12-07",
+"name": "Rebel Moon Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/ui4DrH1cKk2vkHshcUcGt2lKxCm.jpg",
+"title": "Rebel Moon - Part One: A Child of Fire",
+"tmdb": "848326",
+"year": "2023"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/95gnJZIk2rEkMO0Ch46x5CVjnms.jpg",
+"title": "Rebel Moon - Part Two: The Scargiver",
+"tmdb": "934632",
+"year": "2024"
+}
+]
+},
+"9743": {
+"fetched": "2026-12-07",
+"name": "The Hannibal Lecter Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
+"title": "The Silence of the Lambs",
+"tmdb": "274",
+"year": "1991"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/v5wAZwRqpGWmyAaaJ8BBHYuNXnj.jpg",
+"title": "Hannibal",
+"tmdb": "9740",
+"year": "2001"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/S8ozwficrsdBF1V8glQyCMzGg5.jpg",
+"title": "Red Dragon",
+"tmdb": "9533",
+"year": "2002"
+}
+]
+}
+}
