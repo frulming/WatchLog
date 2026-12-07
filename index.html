@@ -143,6 +143,16 @@
   .bar-row.dim .bar { opacity: .35; }
   .bar-row.sel .bar-label { color: var(--text-primary); font-weight: 650; }
   .bar-row.sel .bar-track::before { opacity: .6; }
+  .pick-box { margin: 12px 0 6px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-0); }
+  .pick-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .pick-head .x { margin: 0; }
+  .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 12px 10px; max-height: 520px; overflow-y: auto; padding: 2px; }
+  .pick-tile { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+  .pick-tile img, .pick-tile .wph { width: 100%; aspect-ratio: 2 / 3; height: auto; object-fit: cover; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  .pick-tile:hover img, .pick-tile:focus-visible img { outline: 2px solid var(--series-1); outline-offset: 2px; }
+  .pick-t { font-size: 12px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pick-t small { color: var(--text-secondary); }
+  .pick-r { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,.75); color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 5px; border-radius: 4px; }
 
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
@@ -708,7 +718,7 @@
         <button class="tab" role="tab" data-scope="movies">Movies</button>
         <button class="tab" role="tab" data-scope="tv">TV</button>
       </div>
-      <span class="note">Click any bar to see those titles in the list.</span>
+      <span class="note">Click any bar to see those titles.</span>
     </div>
     <div class="panels" id="panels"></div>
   </section>
@@ -1406,6 +1416,7 @@ function render() {
       panels.innerHTML = "";
       for (const p of view.panels(all)) {
         const el = document.createElement("div"); el.className = "chart"; panels.appendChild(el);
+        el._panel = p; el._items = all;
         renderPanel(el, p, all);
       }
     }
@@ -1918,6 +1929,7 @@ function renderWatchingMovies() {
   el.querySelectorAll("[data-still]").forEach(b => b.onclick = () => { stillTab = b.dataset.still; renderWatchingMovies(); });
 }
 
+let chartPick = null;     // the bar whose titles are listed under its chart
 function toggleFilter(dim, value, label) {
   const scope = curScope(), f = filters[scope], cur = f.get(dim);
   if (cur && cur.value === value) { f.delete(dim); render(); return; }   // clicking the selected bar clears it
@@ -1930,7 +1942,9 @@ function toggleFilter(dim, value, label) {
 function renderPanel(el, { dim, title, note }, items) {
   const entries = entriesFor(dim, items), total = items.length;
   const max = Math.max(1, ...entries.map(e => e.count));
-  const sel = filters[curScope()].get(dim), isSel = e => !!sel && sel.value === e.value;
+  // A clicked bar lists its titles right under this chart (click it again, or ✕, to close).
+  const sel = chartPick && chartPick.scope === curScope() && chartPick.year === state.year && chartPick.dim === dim ? chartPick : null;
+  const isSel = e => !!sel && sel.value === e.value;
   const word = curScope() === "movies" ? "movie" : curScope() === "tv" ? "season" : "title";
   const breakdown = e => {
     if (curScope() !== "all") return "";
@@ -1942,15 +1956,41 @@ function renderPanel(el, { dim, title, note }, items) {
     return `<div class="bar-row${sel ? (isSel(e) ? " sel" : " dim") : ""}">
       <div class="bar-label">${esc(e.label)}</div>
       <div class="bar-track" tabindex="0" role="button" aria-pressed="${isSel(e)}" data-i="${i}"
-           aria-label="${esc(`${e.label}: ${plural(e.count, word)}. ${isSel(e) ? "Selected, click to clear" : "Click to list them"}`)}"
-           data-tip="<strong>${esc(esc(e.label))}</strong><span>${plural(e.count, word)} · ${pct.toFixed(1)}%${breakdown(e)}<br>${isSel(e) ? "Click to clear" : "Click to list them"}</span>">
+           aria-label="${esc(`${e.label}: ${plural(e.count, word)}. ${isSel(e) ? "Shown below, click to close" : "Click to see them"}`)}"
+           data-tip="<strong>${esc(esc(e.label))}</strong><span>${plural(e.count, word)} · ${pct.toFixed(1)}%${breakdown(e)}<br>${isSel(e) ? "Click to close" : "Click to see them"}</span>">
         <div class="bar${e.count ? "" : " zero"}" style="width:${(e.count / max * 85).toFixed(2)}%"></div>
         <span class="bar-val">${fmt(e.count)}</span>
       </div></div>`;
   }).join("");
+  let picked = "";
+  if (sel) {
+    const hits = items.filter(i => hasValue(DIMS[dim].get(i), sel.value))
+      .sort((a, b) => (b.date || 0) - (a.date || 0) || a.title.localeCompare(b.title));
+    const tile = i => `<button class="pick-tile" type="button" ${openAttrs(i)} title="${esc(i.title)}${i.kind === "season" ? ` · Season ${i.season}` : ""}">
+        ${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph'}))">` : `<span class="wph">${esc(i.title)}</span>`}
+        <span class="pick-t">${esc(i.title)}${i.kind === "season" ? ` <small>S${i.season}</small>` : ""}</span>
+        ${Number.isFinite(i.rating) ? `<span class="pick-r">★ ${i.rating}</span>` : ""}</button>`;
+    picked = `<div class="pick-box" role="region" aria-label="${esc(sel.label)}">
+      <div class="pick-head"><b>${esc(sel.label)}</b> <span class="note">· ${plural(hits.length, word)}</span>
+        <span style="flex:1"></span>
+        <button class="link" type="button" data-pick-list>Show in list</button>
+        <button class="x" type="button" data-pick-close aria-label="Close">×</button></div>
+      <div class="pick-grid">${hits.map(tile).join("")}</div></div>`;
+  }
   el.innerHTML = `<div class="card-head"><div><h2>${esc(title)}</h2>${note ? `<p class="note">${esc(note)}</p>` : ""}</div></div>
-    <div class="bars" role="list">${bars}</div>`;
-  const pick = n => { hideTip(); const e = entries[+n.dataset.i]; toggleFilter(dim, e.value, e.label); };
+    <div class="bars" role="list">${bars}</div>${picked}`;
+  const rerenderCharts = () => document.querySelectorAll("#panels .chart").forEach(c => c._panel && renderPanel(c, c._panel, c._items));
+  const pick = n => {
+    hideTip(); const e = entries[+n.dataset.i];
+    chartPick = isSel(e) ? null : { scope: curScope(), year: state.year, dim, value: e.value, label: `${title}: ${e.label}` };
+    rerenderCharts();
+    const box = el.querySelector(".pick-box");
+    if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+  const pl = el.querySelector("[data-pick-list]");
+  if (pl) pl.onclick = () => { const v = sel; chartPick = null; toggleFilter(dim, v.value, v.label.replace(/^[^:]+: /, "")); };
+  const pc = el.querySelector("[data-pick-close]");
+  if (pc) pc.onclick = () => { chartPick = null; rerenderCharts(); el.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
   el.querySelectorAll(".bar-track").forEach(t => {
     t.addEventListener("click", () => pick(t));
     t.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(t); } });
