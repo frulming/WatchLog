@@ -466,6 +466,14 @@
   .dt h2 small { font-weight: 500; color: var(--text-secondary); font-size: 17px; }
   .dt .dlg-head { align-items: flex-start; margin-bottom: 6px; gap: 12px; }
   .dt-meta { margin: 0 0 10px; color: var(--text-secondary); font-size: 13.5px; }
+  .dt-orig { margin: -4px 0 6px; color: var(--text-secondary); font-size: 13.5px; }
+  .rated { display: inline-block; border: 1px solid var(--text-secondary); border-radius: 4px; padding: 0 5px; font-size: 11.5px; font-weight: 700; line-height: 1.5; margin-right: 2px; color: var(--text-primary); }
+  .dt-facts dd.kw { display: flex; flex-wrap: wrap; gap: 4px; }
+  .kwchip { border: 1px solid var(--border); background: var(--surface-0); color: var(--text-secondary); border-radius: 999px; padding: 1px 9px; font: inherit; font-size: 12px; cursor: pointer; }
+  .kwchip:hover, .kwchip:focus-visible { color: var(--text-primary); border-color: var(--series-1); }
+  .dt-col { margin: 0 0 14px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-0); }
+  .dt-col .pick-grid { max-height: 360px; }
+  .pick-tile .lcheck { top: 4px; left: 4px; width: 20px; height: 20px; font-size: 12px; }
   .dt-tag { margin: 0 0 8px; font-style: italic; color: var(--text-secondary); }
   .dt-plot { margin: 0 0 14px; font-size: 14.5px; line-height: 1.55; }
   .dt-plot.none { color: var(--text-secondary); font-size: 13.5px; }
@@ -1153,6 +1161,7 @@ function toSeasons(text) {
 }
 
 // ---------- State ----------
+let collectionsData = {};      // data/collections.json: every film in a collection (Bond, Fast & Furious…)
 let movies = [], moviesWatching = [], seasons = [], towatch = [], suggestions = [], settings = { services: [] }, details = {}, jellyfin = {}, arrivals = [], lastText = "";
 const handledSuggestions = new Set();   // added or dismissed on this page, hidden until the data catches up
 // Jellyfin: data/jellyfin.json (uploaded weekly by the Mac) lists which of YOUR titles are on the server.
@@ -1455,14 +1464,16 @@ function renderReview() {
   const countries = new Set(all.map(i => i.country).filter(Boolean)).size;
   const seasonRewatches = done.filter(i => i.status === "Rewatch").length;
   const timedAll = done.filter(i => i.days);
+  const tvMins = done.reduce((t, i) => t + (seasonMins(i) || 0), 0), tvNo = done.filter(i => !seasonMins(i)).length;
   const tiles = sc === "tv" ? [
     [fmt(done.length), done.length === 1 ? "TV season finished" : "TV seasons finished"],
-    [fmt(new Set(done.map(i => i.imdb || normTitle(i.title))).size), "shows"],
+    [tvMins ? fmt(Math.round(tvMins / 60)) : "–", "hours of TV" + (tvMins && tvNo ? ` (${tvNo} without episode info)` : "")],
     [timedAll.length ? fmt(Math.round(timedAll.reduce((t, i) => t + i.days, 0) / timedAll.length)) : "–", "days per season, on average"],
     [`${Math.round(100 * (done.length - seasonRewatches) / done.length)}%`, `new to you (${plural(seasonRewatches, "rewatch").replace(/hs$/, "hes")})`],
   ] : [
     [fmt(ms.length) + (done.length ? ` + ${fmt(done.length)}` : ""), done.length ? "movies + TV seasons" : "movies"],
-    [mins ? fmt(Math.round(mins / 60)) : "–", "hours of movies" + (mins && noRt ? ` (${noRt} without a runtime)` : "")],
+    sc === "all" && tvMins ? [fmt(Math.round((mins + tvMins) / 60)), `hours (${fmt(Math.round(mins / 60))} of movies, ${fmt(Math.round(tvMins / 60))} of TV)`]
+      : [mins ? fmt(Math.round(mins / 60)) : "–", "hours of movies" + (mins && noRt ? ` (${noRt} without a runtime)` : "")],
     [ms.length ? `${Math.round(100 * (ms.length - rewatches) / ms.length)}%` : "–", `new to you (${fmt(rewatches)} rewatches)`],
     [fmt(countries), countries === 1 ? "country" : "countries"],
   ];
@@ -2092,10 +2103,10 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
     fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => ""),
-    fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => "")]);
+    fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => ""), fetchText("data/collections.json").catch(() => "")]);
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -2107,6 +2118,7 @@ async function loadData() {
   try { newSeasons = JSON.parse(nt || "{}") || {}; if (!newSeasons.shows) newSeasons.shows = {}; } catch { newSeasons = { shows: {} }; }
   try { const lj = JSON.parse(lt || "{}"); lists = mergeLists(Array.isArray(lj.lists) ? lj.lists : []); } catch { lists = mergeLists([]); }
   try { details = JSON.parse(dt || "{}") || {}; } catch { details = {}; }
+  try { collectionsData = JSON.parse(ct || "{}") || {}; } catch { collectionsData = {}; }
   suggestions = table(gt).map(get => ({
     kind: "suggest", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("streaming").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -2114,7 +2126,7 @@ async function loadData() {
     because: get("because").split(";").map(x => x.trim()).filter(Boolean), generated: parseISO(get("generated")),
   }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
-  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt;
+  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct;
   const allMovies = toMovies(mt);
   movies = allMovies.filter(m => m.state !== "Watching");          // only finished movies count anywhere
   moviesWatching = allMovies.filter(m => m.state === "Watching");
@@ -2593,6 +2605,18 @@ function detailKey(i) {
   return i.tmdb ? `tmdb:${isTVItem(i) ? "tv" : "movie"}:${i.tmdb}` : "";
 }
 const detailOf = i => details[detailKey(i)] || {};
+// Minutes of TV in a season: episodes × typical episode length (from the details), or null if unknown.
+function seasonMins(s) {
+  const d = detailOf(s), n = d.episodes && d.episodes[String(s.season)];
+  return n && d.ep_runtime ? n * d.ep_runtime : null;
+}
+function colPartAt(ref) {
+  const [cid, idx] = String(ref).split("|"), c = collectionsData[cid], p = c && c.parts[+idx];
+  return p ? { kind: "listitem", type: "Movie", title: p.title, year: p.year, tmdb: p.tmdb, poster: p.poster } : null;
+}
+const seenPart = p => movies.some(m => { const t = detailOf(m).tmdb; return t ? t === `movie/${p.tmdb}` : normTitle(m.title) === normTitle(p.title) && String(m.year) === p.year; });
+const CERT_HINT = { G: "General audiences", PG: "Parental guidance suggested", "PG-13": "Parents strongly cautioned (13+)", R: "Restricted (under 17 with a parent)", "NC-17": "Adults only",
+  "TV-Y": "All children", "TV-Y7": "Ages 7+", "TV-G": "General audience", "TV-PG": "Parental guidance suggested", "TV-14": "Ages 14+", "TV-MA": "Mature audiences (17+)" };
 function openAttrs(i) {
   const ref = i.kind === "suggest" ? i.tmdb : i.kind === "arrival" ? i.key : i.row;
   return `data-dk="${esc(i.kind)}" data-dr="${esc(ref)}" aria-label="Details for ${esc(i.title)}"`;
@@ -2600,7 +2624,7 @@ function openAttrs(i) {
 function itemFrom(kind, ref) {
   return kind === "movie" ? movieByRow(+ref) : kind === "season" ? seasons[+ref] : kind === "towatch" ? towatch[+ref]
     : kind === "suggest" ? suggestions.find(s => s.tmdb === ref) : kind === "arrival" ? arrivals.find(a => a.key === ref)
-    : kind === "listitem" ? listItemAt(ref) : null;
+    : kind === "listitem" ? listItemAt(ref) : kind === "colpart" ? colPartAt(ref) : null;
 }
 function listItemAt(ref) {
   const [id, idx] = String(ref).split("|"), l = lists.find(x => x.id === id), x = l && l.items[+idx];
@@ -2644,15 +2668,19 @@ function openDetail(i) {
   const editable = !!slug;
   const who = names => names.map(n => `<button class="who" type="button" data-who="${esc(n)}" title="Search everything for ${esc(n)}">${esc(n)}</button>`).join(", ");
 
-  const meta = [tv ? "TV" : "Movie",
-    runtime ? (tv ? `${runtime}m episodes` : fmtRuntime({ runtime })) : "",
+  const meta = [tv ? (d.seasons ? `TV · ${plural(d.seasons, "season")}` : "TV") : "Movie",
+    runtime ? (tv ? `${runtime}m episodes` : fmtRuntime({ runtime })) : tv && d.ep_runtime ? `${d.ep_runtime}m episodes` : "",
     genres && genres.length ? genres.join(", ") : "", country || ""].filter(Boolean).join(" · ");
+  const writers = !tv && d.writers && d.writers.length ? d.writers : [];
+  const col = !tv && d.collection ? collectionsData[String(d.collection.id)] : null;
+  const colSeen = col ? col.parts.filter(seenPart).length : 0;
+  const kws = d.keywords || [];
 
   const history = logs.map(x => {
     let line;
     if (tv) {
       const when = x.state === "Watching" ? `watching since ${plainDate(x.start) || "—"}` : x.state === "Dropped" ? `dropped ${plainDate(x.finish)}`.trim() : `finished ${plainDate(x.finish)}`.trim();
-      line = `<b>Season ${x.season}</b> · ${esc(when)}${Number.isFinite(x.rating) ? ` · ★ ${x.rating}` : ""}`;
+      line = `<b>Season ${x.season}</b>${d.seasons ? ` <small>of ${d.seasons}</small>` : ""} · ${esc(when)}${Number.isFinite(x.rating) ? ` · ★ ${x.rating}` : ""}`;
     } else {
       line = `${x.date ? `Watched ${esc(plainDate(x.date))}` : `Logged in ${x.countYear}`}${Number.isFinite(x.rating) ? ` · ★ ${x.rating}` : ""}${x.status && x.status !== "New" ? ` · ${esc(x.status)}` : ""}`;
     }
@@ -2689,19 +2717,28 @@ function openDetail(i) {
     <div class="dt-poster">${poster ? `<img src="${esc(poster)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">` : `<span class="thumb"></span>`}</div>
     <div class="dt-body">
       <div class="dlg-head"><h2 id="dt-title" tabindex="-1">${esc(i.title)}${year ? ` <small>(${esc(year)})</small>` : ""}</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
-      <p class="dt-meta">${esc(meta)}</p>
+      ${d.original ? `<p class="dt-orig" lang="">${esc(d.original)}</p>` : ""}
+      <p class="dt-meta">${d.rated ? `<span class="rated" title="${esc(CERT_HINT[d.rated] || "Age rating")}">${esc(d.rated)}</span> ` : ""}${esc(meta)}</p>
       ${d.tagline ? `<p class="dt-tag">${esc(d.tagline)}</p>` : ""}
       ${d.plot ? `<p class="dt-plot">${esc(d.plot)}</p>` : `<p class="dt-plot none">No plot summary yet. It's added the next time the daily refresh runs${imdb || i.tmdb ? "" : " (this title needs an IMDb link first)"}.</p>`}
       <dl class="dt-facts">
         ${directors.length ? `<dt>${tv ? "Created by" : "Directed by"}</dt><dd>${who(directors)}</dd>` : ""}
+        ${writers.length ? `<dt>Written by</dt><dd>${who(writers)}</dd>` : ""}
         ${cast.length ? `<dt>Cast</dt><dd>${who(cast.slice(0, 8))}</dd>` : ""}
-        ${rated.length || imdbRating ? `<dt>Ratings</dt><dd>${rated.length ? `You: ${rated.map(x => x.rating).join(", ")}` : ""}${rated.length && imdbRating ? " · " : ""}${imdbRating ? `IMDb: ${imdbRating}` : ""}</dd>` : ""}
+        ${rated.length || imdbRating || d.rt || d.mc ? `<dt>Ratings</dt><dd>${[rated.length ? `You: ${rated.map(x => x.rating).join(", ")}` : "", imdbRating ? `IMDb: ${imdbRating}` : "",
+            d.rt ? `<span title="Rotten Tomatoes (critics)">🍅 ${esc(d.rt)}</span>` : "", d.mc ? `<span title="Metacritic">Metacritic: ${esc(d.mc)}</span>` : ""].filter(Boolean).join(" · ")}</dd>` : ""}
+        ${d.awards ? `<dt>Awards</dt><dd>🏆 ${esc(d.awards)}</dd>` : ""}
+        ${col ? `<dt>Collection</dt><dd><button class="who" type="button" data-dcol aria-expanded="false">${esc(col.name)}</button>
+            <span class="tiny"> · you've seen ${colSeen} of ${col.parts.length}</span></dd>` : ""}
+        ${kws.length ? `<dt>Keywords</dt><dd class="kw">${kws.map(k => `<button class="kwchip" type="button" data-kw="${esc(k)}" title="Your titles with this keyword">${esc(k)}</button>`).join("")}</dd>` : ""}
       </dl>
+      ${col ? `<div class="dt-col" id="dt-col" hidden></div>` : ""}
       ${history.length ? `<div class="dt-sec"><h3>${logs.length || listed ? "Your history" : sugg ? "Why it's here" : "In WatchLog"}</h3><ul>${history.join("")}</ul></div>` : ""}
       ${badges ? `<div class="dt-sec"><h3>Streaming on</h3>${badges}</div>` : ""}
       <div class="dt-links">
         ${d.trailer ? `<a class="btn ghost" href="${esc(d.trailer)}" target="_blank" rel="noopener">▶ Trailer</a>` : ""}
         ${imdb ? `<a class="btn ghost" href="${imdbLink(imdb)}" target="_blank" rel="noopener">IMDb</a>` : ""}
+        ${/^tt\d+$/.test(imdb || "") ? `<a class="btn ghost" href="https://www.imdb.com/title/${imdb}/trivia/" target="_blank" rel="noopener" title="Trivia on IMDb">💡 Trivia</a>` : ""}
         ${link ? `<a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener">Where to watch</a>` : ""}
       </div>
       ${acts.length ? `<div class="dt-acts">${acts.join("")}</div>` : ""}
@@ -2719,6 +2756,35 @@ function openDetail(i) {
   box.querySelectorAll("[data-darr]").forEach(b => b.onclick = async () => { await actOnArrival(b.dataset.darr, "add", b); b.textContent = "Added ✓"; });
   box.querySelectorAll("[data-dstart]").forEach(b => b.onclick = () => { close(); closeOverlays(); startSeason(ns); });
   box.querySelectorAll("[data-dtolist]").forEach(b => b.onclick = () => openToList(i));
+  const cb = box.querySelector("[data-dcol]");
+  if (cb) cb.onclick = () => {
+    const panel = box.querySelector("#dt-col"), open = panel.hidden;
+    panel.hidden = !open; cb.setAttribute("aria-expanded", String(open));
+    if (!open) return;
+    const cid = String(d.collection.id);
+    panel.innerHTML = `<div class="pick-head"><b>${esc(col.name)}</b><span class="note">· seen ${colSeen} of ${col.parts.length}</span><span style="flex:1"></span>
+        ${editable && !lists.some(l => l.name === col.name) ? `<button class="btn ghost" type="button" data-colist>＋ Make it a list</button>` : ""}</div>
+      <div class="pick-grid">${col.parts.map((p, n) => `<button class="pick-tile" type="button" data-dk="colpart" data-dr="${esc(cid)}|${n}" title="${esc(p.title)}${p.year ? ` (${p.year})` : ""}">
+        ${posterOk(p.poster) ? `<img src="${esc(p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(p.title)}</span>`}
+        ${seenPart(p) ? `<span class="lcheck" title="Watched">✓</span>` : ""}
+        <span class="pick-t">${esc(p.title)}${p.year ? ` <small>${esc(p.year)}</small>` : ""}</span></button>`).join("")}</div>`;
+    const ml = panel.querySelector("[data-colist]");
+    if (ml) ml.onclick = async () => {
+      if (!getToken()) { close(); openDlg(addForm); return; }
+      ml.disabled = true;
+      const id = listSlugFor(col.name);
+      try {
+        await saveList(id, () => ({ id, name: col.name, note: "", created: todayISO(),
+          items: col.parts.map(p => ({ title: p.title, type: "Movie", year: p.year, tmdb: p.tmdb, poster: p.poster, fresh: true })) }), `${col.name} (new list)`);
+        ml.textContent = "List made ✓";
+      } catch (ex) { ml.disabled = false; alertBox(`Couldn't make the list: ${esc(ex.message)}`); }
+    };
+  };
+  box.querySelectorAll("[data-kw]").forEach(b => b.onclick = () => {
+    const k = b.dataset.kw, has = x => (detailOf(x).keywords || []).includes(k);
+    const items = [...movies, ...seasons].filter(has);
+    openHighlight({ title: `Keyword: ${k}`, items, tab: items.some(x => x.kind === "movie") ? "movies" : "tv" });
+  });
   box.querySelectorAll("[data-dlist]").forEach(b => b.onclick = () => { close(); closeOverlays(); openListId = b.dataset.dlist; listFilter = "all"; state.view = "lists"; render(); window.scrollTo({ top: 0 }); });
   box.querySelectorAll("[data-dnew]").forEach(b => b.onclick = async () => {
     if (!getToken()) { close(); openDlg(addForm); return; }
@@ -3143,7 +3209,7 @@ const gInput = $("#gsearch"), gBox = $("#gresults");
 let gHits = [], gActive = 0, gQuiet = false;
 function searchIndex() {
   const out = [], seenMovie = new Map(), seenShow = new Map();
-  const extra = i => { const d = detailOf(i); return { cast: d.cast || [], crew: d.crew || [] }; };
+  const extra = i => { const d = detailOf(i); return { cast: d.cast || [], crew: d.crew || [], writers: d.writers || [], kw: d.keywords || [] }; };
   for (const m of movies) {                          // one result per film, pointing at the latest time you logged it
     const k = /^tt\d+$/.test(m.imdb) ? m.imdb : normTitle(m.title) + m.year;
     const prev = seenMovie.get(k);
@@ -3171,7 +3237,8 @@ function searchIndex() {
     const i = e.item, x = extra(i);
     e.fields = [
       ["Director", [...(i.directors || []), ...(isTVItem(i) ? [] : x.crew)]], ["Created by", isTVItem(i) ? x.crew : []],
-      ["Cast", [...(i.actors || []), ...x.cast]], ["Genre", i.genres || []], ["Country", i.country ? [i.country] : []],
+      ["Writer", isTVItem(i) ? [] : x.writers],
+      ["Cast", [...(i.actors || []), ...x.cast]], ["Genre", i.genres || []], ["Country", i.country ? [i.country] : []], ["Keyword", x.kw],
       ["Notes", i.notes ? [i.notes] : []], ["On", i.streaming || []],
     ].map(([n, v]) => [n, [...new Set(v)]]).filter(([, v]) => v.length);
   }
