@@ -366,6 +366,11 @@
   .field:has(.starpick) { position: relative; min-width: 0; }
   .rating-num { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .lnote { color: var(--text-secondary); font-style: italic; }
+  .svc.theater { background: #7a1c1c; color: #fff; border-color: #a33; text-decoration: none; }
+  .svc.theater.soon { background: transparent; color: var(--text-primary); border: 1px dashed #c44; }
+  .svc.theater.digital { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+  .dt-theater { margin: -4px 0 8px; font-size: 13.5px; color: var(--text-primary); }
+  .dt-theater a { color: inherit; }
   .dnote { display: block; margin-top: 3px; color: var(--text-secondary); font-style: italic; white-space: normal; }
   .dlg textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; resize: vertical; min-height: 44px; }
   #lv-toggle .tab, .look-toggle .tab { white-space: nowrap; }
@@ -810,6 +815,7 @@
       </div>
       <button class="chip off" type="button" id="tw-mine" aria-pressed="false">On my services</button>
       <button class="chip off" type="button" id="tw-next" aria-pressed="false">★ Next up</button>
+      <button class="chip off" type="button" id="tw-theaters" aria-pressed="false" hidden>🎬 In theaters</button>
       <div class="tabs mini look-toggle" role="tablist" aria-label="Show as" id="tw-look">
         <button class="tab" role="tab" data-twlook="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
         <button class="tab" role="tab" data-twlook="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
@@ -1199,7 +1205,8 @@ function toSeasons(text) {
 }
 
 // ---------- State ----------
-let collectionsData = {};      // data/collections.json: every film in a collection (Bond, Fast & Furious…)
+let collectionsData = {};
+let theaterData = {};          // data/theaters.json: To Watch movies in (or coming to) US theaters      // data/collections.json: every film in a collection (Bond, Fast & Furious…)
 let movies = [], moviesWatching = [], seasons = [], towatch = [], suggestions = [], settings = { services: [] }, details = {}, jellyfin = {}, arrivals = [], lastText = "";
 const handledSuggestions = new Set();   // added or dismissed on this page, hidden until the data catches up
 // Jellyfin: data/jellyfin.json (uploaded weekly by the Mac) lists which of YOUR titles are on the server.
@@ -1790,12 +1797,14 @@ function renderToWatch() {
     .filter(i => tw.len === "any" || (i.type === "Movie" && i.runtime && i.runtime < +tw.len))
     .filter(i => !tw.mine || info.get(i).onMine.length)
     .filter(i => !tw.next || i.next)
+    .filter(i => !tw.theaters || (theaterOf(i) || {}).status === "now")
     .filter(i => !q || [i.title, i.notes, i.year, i.streaming.join(" ")].join(" ").toLowerCase().includes(q))
     .sort(twCompare(info));
 
   document.querySelectorAll(".tab[data-twtype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.twtype === tw.type)));
   document.querySelectorAll(".tab[data-twlen]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.twlen === tw.len)));
-  [["#tw-mine", tw.mine], ["#tw-next", tw.next]].forEach(([id, on]) => { $(id).className = `chip ${on ? "on" : "off"}`; $(id).setAttribute("aria-pressed", String(on)); });
+  $("#tw-theaters").hidden = !towatch.some(i => (theaterOf(i) || {}).status === "now");
+  [["#tw-mine", tw.mine], ["#tw-next", tw.next], ["#tw-theaters", !!tw.theaters]].forEach(([id, on]) => { $(id).className = `chip ${on ? "on" : "off"}`; $(id).setAttribute("aria-pressed", String(on)); });
   $("#tw-mine").hidden = !hasMine;
   $("#my-services-btn").hidden = !slug;
   $("#tw-title").textContent = `To Watch · ${plural(towatch.length, "title")}`;
@@ -1823,9 +1832,9 @@ function renderToWatch() {
       };
       const ordered = [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a));
       return `<tr class="${dim ? "dimmed" : ""}">
-      <td>${titleCell(i)}${ordered.length || i.runtime ? `<div class="m-only m-badges">${ordered.map(badge).join("")}${i.runtime ? `<small>${esc(fmtRuntime(i))}</small>` : ""}</div>` : ""}</td>
+      <td>${titleCell(i)}${ordered.length || i.runtime || theaterOf(i) ? `<div class="m-only m-badges">${theaterBadge(i)}${ordered.map(badge).join("")}${i.runtime ? `<small>${esc(fmtRuntime(i))}</small>` : ""}</div>` : ""}</td>
       <td class="col-type"><span class="pill">${i.type === "TV" ? "TV" : "Movie"}</span></td>
-      <td class="col-stream">${ordered.map(badge).join("")}</td>
+      <td class="col-stream">${theaterBadge(i)}${ordered.map(badge).join("")}</td>
       <td class="col-notes rt">${fmtRuntime(i)}</td>
       <td class="col-notes" style="color:var(--text-secondary)">${esc(i.notes)}</td>
       ${editable ? `<td class="act-cell"><div class="tw-acts">
@@ -1859,7 +1868,7 @@ function renderToWatch() {
       ${i.next ? `<span class="lcheck next" title="Next up">★</span>` : ""}
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
         <small>${[i.year, i.type === "TV" ? "TV" : "", i.type === "Movie" && i.runtime ? fmtRuntime(i) : ""].filter(Boolean).map(esc).join(" · ")}</small></div>
-      ${shown.length ? `<div class="tw-badges">${shown.map(badge).join("")}${i.streaming.length > 3 ? `<small class="tiny">+${i.streaming.length - 3}</small>` : ""}</div>` : ""}
+      ${shown.length || theaterOf(i) ? `<div class="tw-badges">${theaterBadge(i)}${shown.map(badge).join("")}${i.streaming.length > 3 ? `<small class="tiny">+${i.streaming.length - 3}</small>` : ""}</div>` : ""}
       ${editable ? `<div class="tw-tacts">
         <button class="star${i.next ? " on" : ""}" type="button" data-star="${i.row}" aria-pressed="${i.next}" title="${i.next ? "Remove from Next up" : "Mark as Next up"}" aria-label="${i.next ? "Remove" : "Mark"} ${esc(i.title)} ${i.next ? "from" : "as"} Next up">${i.next ? "★" : "☆"}</button>
         <button class="btn ghost" type="button" data-watched="${i.row}" title="Log it in your watch log and take it off this list">Watched</button>
@@ -1878,6 +1887,7 @@ document.querySelectorAll(".tab[data-twtype]").forEach(b => b.onclick = () => { 
 document.querySelectorAll(".tab[data-twlen]").forEach(b => b.onclick = () => { tw.len = b.dataset.twlen; renderToWatch(); });
 $("#tw-mine").onclick = () => { tw.mine = !tw.mine; renderToWatch(); };
 $("#tw-next").onclick = () => { tw.next = !tw.next; renderToWatch(); };
+$("#tw-theaters").onclick = () => { tw.theaters = !tw.theaters; renderToWatch(); };
 $("#tw-search").oninput = () => renderToWatch();
 
 // Star = Next up. Saved like any edit; the star flips right away so it feels instant.
@@ -2157,10 +2167,11 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
     fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => ""),
-    fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => ""), fetchText("data/collections.json").catch(() => "")]);
+    fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => ""), fetchText("data/collections.json").catch(() => ""),
+    fetchText("data/theaters.json").catch(() => "")]);
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -2173,6 +2184,7 @@ async function loadData() {
   try { const lj = JSON.parse(lt || "{}"); lists = mergeLists(Array.isArray(lj.lists) ? lj.lists : []); } catch { lists = mergeLists([]); }
   try { details = JSON.parse(dt || "{}") || {}; } catch { details = {}; }
   try { collectionsData = JSON.parse(ct || "{}") || {}; } catch { collectionsData = {}; }
+  try { theaterData = (JSON.parse(th || "{}") || {}).movies || {}; } catch { theaterData = {}; }
   suggestions = table(gt).map(get => ({
     kind: "suggest", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("streaming").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -2180,7 +2192,7 @@ async function loadData() {
     because: get("because").split(";").map(x => x.trim()).filter(Boolean), generated: parseISO(get("generated")),
   }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
-  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct;
+  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct + "\u0000" + th;
   const allMovies = toMovies(mt);
   movies = allMovies.filter(m => m.state !== "Watching");          // only finished movies count anywhere
   moviesWatching = allMovies.filter(m => m.state === "Watching");
@@ -2774,6 +2786,7 @@ function openDetail(i) {
     <div class="dt-body">
       <div class="dlg-head"><h2 id="dt-title" tabindex="-1">${esc(i.title)}${year ? ` <small>(${esc(year)})</small>` : ""}</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
       ${d.original ? `<p class="dt-orig" lang="">${esc(d.original)}</p>` : ""}
+      ${theaterLine(i) ? `<p class="dt-theater">${theaterLine(i)}</p>` : ""}
       <p class="dt-meta">${d.rated ? `<span class="rated" title="${esc(CERT_HINT[d.rated] || "Age rating")}">${esc(d.rated)}</span> ` : ""}${esc(meta)}</p>
       ${d.tagline ? `<p class="dt-tag">${esc(d.tagline)}</p>` : ""}
       ${d.plot ? `<p class="dt-plot">${esc(d.plot)}</p>` : `<p class="dt-plot none">No plot summary yet. It's added the next time the daily refresh runs${imdb || i.tmdb ? "" : " (this title needs an IMDb link first)"}.</p>`}
@@ -3259,6 +3272,35 @@ const sharedText = (() => {
     return [...new Set(parts)].join(" ");
   } catch { return ""; }
 })();
+
+// ---------- In theaters ----------
+function theaterOf(i) {
+  if (!i || isTVItem(i)) return null;
+  const t = theaterData[/^tt\d+$/.test(i.imdb || "") ? i.imdb : `tmdb:${i.tmdb}`];
+  if (!t || !t.status) return null;
+  if (t.status === "digital") {                 // not worth flagging if you can already stream it
+    const mine = myServices(), str = i.streaming || (towatch.find(x => sameMovie(x, i)) || {}).streaming || [];
+    if (str.some(sv => mine.has(sv.toLowerCase()))) return null;
+  }
+  return t;
+}
+const fandango = i => `https://www.fandango.com/search?q=${encodeURIComponent(i.title)}`;
+function theaterBadge(i) {
+  const t = theaterOf(i);
+  if (!t) return "";
+  const d = x => x ? fmtDate(parseISO(x), parseISO(x).getFullYear() !== new Date().getFullYear()) : "";
+  if (t.status === "now") return `<a class="svc theater" href="${fandango(i)}" target="_blank" rel="noopener" title="In theaters${t.theatrical ? ` since ${d(t.theatrical)}` : ""}${t.digital ? ` · rent or buy from ${d(t.digital)}` : ""} · find showtimes on Fandango">🎬 In theaters</a>`;
+  if (t.status === "soon") return `<a class="svc theater soon" href="${fandango(i)}" target="_blank" rel="noopener" title="Opens in theaters ${d(t.theatrical)} · Fandango">🎬 Theaters ${d(t.theatrical)}</a>`;
+  return `<span class="svc theater digital" title="Out to rent or buy since ${d(t.digital)}">💳 Rent/buy since ${d(t.digital)}</span>`;
+}
+function theaterLine(i) {
+  const t = theaterOf(i);
+  if (!t) return "";
+  const d = x => plainDate(parseISO(x));
+  if (t.status === "now") return `🎬 In theaters${t.theatrical ? ` since ${d(t.theatrical)}` : ""}${t.digital ? ` · to rent or buy ${parseISO(t.digital) > new Date() ? "from" : "since"} ${d(t.digital)}` : ""} · <a href="${fandango(i)}" target="_blank" rel="noopener">showtimes</a>`;
+  if (t.status === "soon") return `🎬 In theaters ${d(t.theatrical)} · <a href="${fandango(i)}" target="_blank" rel="noopener">Fandango</a>`;
+  return `💳 Out to rent or buy since ${d(t.digital)}`;
+}
 
 // ---------- Star picker (add / finish / edit forms) ----------
 // Writes the rating (out of 10) into the hidden number field the forms already read. Tap the left half of a star for ½;
