@@ -3456,7 +3456,16 @@ function detailKey(i) {
   if (/^tt\d+$/.test(i.imdb || "")) return i.imdb;
   return i.tmdb ? `tmdb:${isTVItem(i) ? "tv" : "movie"}:${i.tmdb}` : "";
 }
-const detailOf = i => details[detailKey(i)] || {};
+const detailOf = i => { const k = detailKey(i); return details[k] || extraDetails[k] || {}; };
+// data/details-extra.json: plot, cast, ratings… for Leaving soon titles. Loaded the first time one is opened.
+let extraDetails = {}, extraState = "", lastDetail = null;       // "" → not loaded, "loading", "done"
+function needExtra(i) { const k = detailKey(i); return k && !details[k] && !extraDetails[k] && extraState !== "done"; }
+async function loadExtraDetails() {
+  if (extraState) return;
+  extraState = "loading";
+  try { extraDetails = JSON.parse(await fetchText("data/details-extra.json") || "{}") || {}; } catch { extraDetails = {}; }
+  extraState = "done";
+}
 // Minutes of TV in a season: episodes × typical episode length (from the details), or null if unknown.
 function seasonMins(s) {
   const d = detailOf(s), n = d.episodes && d.episodes[String(s.season)];
@@ -3502,6 +3511,8 @@ function related(i) {
 const imdbLink = id => `https://www.imdb.com/title/${id}/`;
 const plainDate = d => fmtDate(d, true);
 function openDetail(i) {
+  lastDetail = i;
+  if (needExtra(i)) loadExtraDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   const { tv, logs, listed, sugg } = related(i);
   const all = [i, ...logs, listed, sugg].filter(Boolean);
   const pick = f => { for (const x of all) { const v = f(x); if (v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && !v.length) && !Number.isNaN(v)) return v; } return null; };
@@ -3509,8 +3520,8 @@ function openDetail(i) {
   const imdb = pick(x => /^tt\d+$/.test(x.imdb || "") ? x.imdb : null);
   const poster = pick(x => posterOk(x.poster) ? x.poster : null);
   const year = tv ? pick(x => x.aired) || pick(x => x.year) : pick(x => x.year);
-  const runtime = pick(x => x.runtime), genres = pick(x => x.genres), country = pick(x => x.country);
-  const imdbRating = pick(x => Number.isFinite(x.imdbRating) ? x.imdbRating : null);
+  const runtime = pick(x => x.runtime) || d.runtime || null, genres = pick(x => x.genres) || d.genres || null, country = pick(x => x.country) || d.country || null;
+  const imdbRating = pick(x => Number.isFinite(x.imdbRating) ? x.imdbRating : null) ?? (parseFloat(d.imdbr) || null);
   const directors = d.crew && d.crew.length ? d.crew : pick(x => x.directors) || [];
   const cast = d.cast && d.cast.length ? d.cast : pick(x => x.actors) || [];
   const rated = logs.filter(x => Number.isFinite(x.rating));
@@ -3588,7 +3599,7 @@ function openDetail(i) {
         ${directors.length ? `<dt>${tv ? "Created by" : "Directed by"}</dt><dd>${who(directors)}</dd>` : ""}
         ${writers.length ? `<dt>Written by</dt><dd>${who(writers)}</dd>` : ""}
         ${cast.length ? `<dt>Cast</dt><dd>${who(cast.slice(0, 8))}</dd>` : ""}
-        ${rated.length || imdbRating || d.rt || d.mc ? `<dt>Ratings</dt><dd>${[rated.length ? `You: ${rated.map(x => starsHTML(x.rating)).join(" ")}` : "", imdbRating ? `IMDb: ${imdbRating}` : "",
+        ${rated.length || imdbRating || d.rt || d.mc ? `<dt>Ratings</dt><dd>${[rated.length ? `You: ${rated.map(x => starsHTML(x.rating)).join(" ")}` : "", imdbRating ? `IMDb: ${(+imdbRating).toFixed(1)}` : "",
             d.rt ? `<span title="Rotten Tomatoes (critics)">🍅 ${esc(d.rt)}</span>` : "", d.mc ? `<span title="Metacritic">Metacritic: ${esc(d.mc)}</span>` : ""].filter(Boolean).join(" · ")}</dd>` : ""}
         ${d.awards ? `<dt>Awards</dt><dd>🏆 ${esc(d.awards)}</dd>` : ""}
         ${col ? `<dt>Collection</dt><dd><button class="who" type="button" data-dcol aria-expanded="false">${esc(col.name)}</button>
