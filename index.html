@@ -255,6 +255,9 @@
   .nw-more { margin-top: 14px; }
   .sg-sec + .sg-sec { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
   .sg-sec h3 { font-size: 15px; margin: 0 0 12px; }
+  .nw-toggle { width: 100%; } .nw-toggle h3 { margin: 0; }
+  .nw-sec .nw-toggle[aria-expanded="true"] { margin-bottom: 12px; }
+  .nw-sec + .nw-sec { margin-top: 10px; padding-top: 10px; }
   .sg-sec h3 small { font-weight: 500; color: var(--text-secondary); font-size: 13px; }
   .sg-t a { color: var(--text-primary); text-decoration: none; font-weight: 600; }
   .sg-t a:hover { color: var(--series-1); }
@@ -1831,6 +1834,7 @@ function visibleArrivals() {
     .sort((a, b) => b.popularity - a.popularity);
 }
 const nwf = { type: "all" };
+const nwOpen = { Movie: false, TV: false };   // Movies / TV shows sections: closed each time the tab is opened
 function renderNew() {
   renderSuggestCount();
   if (state.view !== "newweek") return;
@@ -1857,7 +1861,12 @@ function renderNew() {
     const items = bySvc.filter(x => x.type === type);
     const limited = nwf.type === "all" && !arf.all, shown = limited ? items.slice(0, NEW_SHOW) : items;
     const more = nwf.type === "all" && items.length > NEW_SHOW;
-    return `<section class="sg-sec"><h3>${name} <small>· ${items.length}</small></h3>
+    const open = nwOpen[type], top = [...countBy(items, x => x.newOn)].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const sum = top.map(([sv, n]) => `${sv} ${n}`).join(" · ");
+    const head = `<button class="still-toggle nw-toggle" type="button" data-nwsec="${type}" aria-expanded="${open}">
+      <h3>${name} <small>· ${items.length}</small></h3>${items.length && arf.svc === "all" ? `<span class="still-sum">${esc(sum)}</span>` : ""}<span class="chev" aria-hidden="true">▸</span></button>`;
+    if (!open) return `<section class="sg-sec nw-sec">${head}</section>`;
+    return `<section class="sg-sec nw-sec">${head}
       ${items.length ? `<div class="suggest-grid">${shown.map(card).join("")}</div>
         ${more ? `<button class="link nw-more" type="button" data-armore>${arf.all ? "Show fewer" : `Show all ${items.length}`}</button>` : ""}`
         : `<div class="sg-empty">No new ${type === "TV" ? "TV shows" : "movies"}${arf.svc !== "all" ? ` on ${esc(arf.svc)}` : ""} this week.</div>`}</section>`;
@@ -1873,8 +1882,10 @@ function renderNew() {
   g.querySelectorAll("[data-arseen]").forEach(b => b.onclick = () => actOnArrival(b.dataset.arseen, "seen", b));
   g.querySelectorAll("[data-arsvc]").forEach(b => b.onclick = () => { arf.svc = b.dataset.arsvc; arf.all = false; renderNew(); });
   g.querySelectorAll("[data-armore]").forEach(b => b.onclick = () => { arf.all = !arf.all; renderNew(); });
+  g.querySelectorAll("[data-nwsec]").forEach(b => b.onclick = () => { nwOpen[b.dataset.nwsec] = !nwOpen[b.dataset.nwsec]; renderNew(); });
 }
-document.querySelectorAll(".tab[data-nwtype]").forEach(b => b.onclick = () => { nwf.type = b.dataset.nwtype; renderNew(); });
+// Picking Movies or TV shows opens that section; All leaves them as they are.
+document.querySelectorAll(".tab[data-nwtype]").forEach(b => b.onclick = () => { nwf.type = b.dataset.nwtype; if (nwf.type !== "all") nwOpen[nwf.type] = true; renderNew(); });
 async function actOnArrival(key, action, btn) {
   const x = arrivals.find(a => a.key === key); if (!x) return;
   if (!getToken()) { openDlg(addForm); return; }
@@ -2716,7 +2727,8 @@ function renderList(view, all, items) {
 }
 
 // ---------- Controls ----------
-document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => { state.view = t.dataset.view; $("#search").value = ""; render(); });
+document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => { if (t.dataset.view === "newweek" && state.view !== "newweek") { nwOpen.Movie = nwOpen.TV = false; }
+  state.view = t.dataset.view; $("#search").value = ""; render(); });
 document.querySelectorAll(".tab[data-scope]").forEach(t => t.onclick = () => { state.chartScope = t.dataset.scope; render(); });
 $("#year").onchange = e => { state.year = +e.target.value; Object.values(filters).forEach(f => f.clear()); render(); };
 $("#search").oninput = () => render();
