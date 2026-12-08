@@ -1676,6 +1676,76 @@ def jellyfin_news():
 
 
 # ---------- Backfill ----------
+# ---------- In theaters ----------
+# For To Watch movies: is it in US theaters, coming to theaters, or just out to rent/buy? From TMDB's US release
+# dates (theatrical = type 3, or 2 for limited; digital = type 4). Saved to data/theaters.json for the dashboard.
+THEATERS_JSON = os.path.join(DATA, "theaters.json")
+THEATER_RUN_DAYS = 120      # a theatrical release counts as "in theaters" this long, unless it's out digitally sooner
+DIGITAL_NEW_DAYS = 45       # "out to rent or buy" is shown this long after the digital release
+
+
+def us_release_dates(tid):
+    """(theatrical, digital) US dates: the wide release (or limited, if that's all there is) and the digital one."""
+    d = tmdb(f"/movie/{tid}/release_dates") or {}
+    days = {2: [], 3: [], 4: []}
+    for c in d.get("results") or []:
+        if c.get("iso_3166_1") == "US":
+            for r in c.get("release_dates") or []:
+                day = (r.get("release_date") or "")[:10]
+                if r.get("type") in days and re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+                    days[r["type"]].append(day)
+    th = min(days[3]) if days[3] else (min(days[2]) if days[2] else "")
+    return th, min(days[4]) if days[4] else ""
+
+
+def theater_status(th, dg, now):
+    """'soon', 'now', 'digital' or '' from the theatrical and digital dates."""
+    d = lambda x: datetime.date.fromisoformat(x) if x else None
+    t, g = d(th), d(dg)
+    if t and t > now:
+        return "soon"
+    if t and (now - t).days <= THEATER_RUN_DAYS and not (g and g <= now):
+        return "now"
+    recent = t and (now - t).days <= 365       # an old film's new 4K/digital release isn't news
+    if recent and g and g <= now and (now - g).days <= DIGITAL_NEW_DAYS:
+        return "digital"
+    if recent and g and g > now:
+        return "now"             # still waiting for the digital release
+    return ""
+
+
+def theaters(only_missing=False):
+    if not TMDB_KEY:
+        sys.exit("TMDB_API_KEY secret is not set.")
+    old = (load_json(THEATERS_JSON) or {}).get("movies") or {}
+    now, out, looked = today(), {}, 0
+    for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER):
+        if r[1] != "Movie" or not r[0]:
+            continue
+        tid = r[6].strip()
+        key = r[5].strip() if re.fullmatch(r"tt\d+", r[5].strip()) else (f"tmdb:{tid}" if tid else "")
+        if not key:
+            continue
+        if only_missing and key in old:
+            out[key] = old[key]
+            continue
+        if not tid and key.startswith("tt"):
+            hit = tmdb(f"/find/{key}", external_source="imdb_id") or {}
+            tid = str(hit["movie_results"][0]["id"]) if hit.get("movie_results") else ""
+        if not tid:
+            continue
+        th, dg = us_release_dates(tid)
+        looked += 1
+        time.sleep(0.05)
+        st = theater_status(th, dg, now)
+        out[key] = {"title": r[0], "status": st, "theatrical": th, "digital": dg}
+    with open(THEATERS_JSON, "w", encoding="utf-8") as f:
+        json.dump({"checked": now.isoformat(), "movies": out}, f, indent=1, ensure_ascii=False, sort_keys=True)
+        f.write("\n")
+    n = lambda k: sum(v["status"] == k for v in out.values())
+    print(f"Theaters: {n('now')} in theaters, {n('soon')} coming, {n('digital')} just out to rent/buy ({looked} looked up).")
+
+
 # ---------- New seasons ----------
 # Once a day: for each show you've logged (and haven't dropped), ask TMDB whether a season after the last one you
 # logged is coming (announced or dated), and say when it comes out. Saved to data/new-seasons.json for the dashboard; emails only when something changes.
@@ -2008,6 +2078,8 @@ if __name__ == "__main__":
         new_arrivals(force="--force" in sys.argv)
     elif "--new-seasons" in sys.argv:
         new_seasons()
+    elif "--theaters" in sys.argv:
+        theaters(only_missing="--missing" in sys.argv)
     elif "--details" in sys.argv:
         details()
     elif "--refresh-streaming" in sys.argv:
