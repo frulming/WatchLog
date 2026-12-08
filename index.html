@@ -346,6 +346,25 @@
   .lrm:hover { background: var(--bad); }
   #listcard.posters .list-scroll { display: none; }
   #lv-toggle, .look-toggle { flex: none; margin: 0; }
+  .stars { position: relative; display: inline-block; vertical-align: -1px; line-height: 1; font-size: 14px; letter-spacing: 1px; color: color-mix(in srgb, var(--text-secondary) 35%, transparent); white-space: nowrap; font-style: normal; }
+  .stars::before { content: "★★★★★"; }
+  .stars > i { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: #f5c518; }
+  .stars > i::before { content: "★★★★★"; }
+  .stars.sm { font-size: 10px; letter-spacing: 0; }
+  .pick-r .stars { color: rgba(255,255,255,.35); }
+  td .stars { font-size: 15px; }
+  /* Star picker in the forms: tap the left half of a star for ½ */
+  .starpick { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+  .starpick .sp-stars { position: relative; font-size: 28px; letter-spacing: 2px; line-height: 1; cursor: pointer; color: color-mix(in srgb, var(--text-secondary) 35%, transparent); user-select: none; touch-action: manipulation; border-radius: 6px; }
+  .starpick .sp-stars::before { content: "★★★★★"; }
+  .starpick .sp-stars > i { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: #f5c518; pointer-events: none; }
+  .starpick .sp-stars > i::before { content: "★★★★★"; }
+  .starpick .sp-stars:focus-visible { outline: 2px solid var(--series-1); outline-offset: 3px; }
+  .starpick .sp-val { font-size: 13px; color: var(--text-secondary); min-width: 44px; }
+  .starpick .link { font-size: 13px; }
+  @media (max-width: 560px) { .row2:has(.starpick) { grid-template-columns: 1fr; } }
+  .field:has(.starpick) { position: relative; min-width: 0; }
+  .rating-num { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .lnote { color: var(--text-secondary); font-style: italic; }
   .dnote { display: block; margin-top: 3px; color: var(--text-secondary); font-style: italic; white-space: normal; }
   .dlg textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; resize: vertical; min-height: 44px; }
@@ -540,11 +559,29 @@
 
   /* ---------- Background: TV test pattern (colour bars) ----------
      Switch styles by changing the class on <body>:
+       bg-mosaic    = a tilted, darkened wall of posters from the year you're viewing (current)
        bg-bars-full = bars behind the whole page, dimmed (A)
        bg-bars-top  = bars behind the header, fading to black (B)
        (no class)   = plain background */
-  :root { --bars-veil: rgba(246,246,244,.86); --scan: rgba(0,0,0,.05); --glass: rgba(255,255,255,.88); }
-  @media (prefers-color-scheme: dark) { :root { --bars-veil: rgba(10,10,12,.84); --scan: rgba(0,0,0,.28); --glass: rgba(22,22,24,.88); } }
+  :root { --bars-veil: rgba(246,246,244,.86); --scan: rgba(0,0,0,.05); --glass: rgba(255,255,255,.88);
+          --mosaic-veil: rgba(246,246,244,.80); --mosaic-veil-edge: rgba(246,246,244,.93); }
+  @media (prefers-color-scheme: dark) { :root { --bars-veil: rgba(10,10,12,.84); --scan: rgba(0,0,0,.28); --glass: rgba(22,22,24,.88);
+          --mosaic-veil: rgba(10,10,12,.72); --mosaic-veil-edge: rgba(10,10,12,.90); } }
+  /* Poster mosaic */
+  #mosaic { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+  #mosaic .mz { position: absolute; inset: -8%; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); grid-auto-rows: 180px; gap: 6px;
+                transform: rotate(-4deg); filter: blur(1.5px) saturate(.9); }
+  #mosaic img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; opacity: 0; transition: opacity .6s; }
+  #mosaic img.in { opacity: 1; }
+  body.bg-mosaic::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 30%, var(--mosaic-veil), var(--mosaic-veil-edge) 70%); }
+  body.bg-mosaic .card, body.bg-mosaic .kpi, body.bg-mosaic .tabs:not(.mini) {
+    background: var(--glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  @media (max-width: 760px) {
+    #mosaic .mz { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); grid-auto-rows: 126px; gap: 4px; filter: saturate(.9); }
+    body.bg-mosaic .card, body.bg-mosaic .kpi, body.bg-mosaic .tabs:not(.mini) {
+      backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb, var(--surface-1) 93%, transparent); }
+  }
   body.bg-bars-full::before, body.bg-bars-top::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
   body.bg-bars-full::before {
     background-image: repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 3px),
@@ -660,7 +697,8 @@
   }
 </style>
 </head>
-<body class="bg-bars-full"><!-- background: bg-bars-full (A) or bg-bars-top (B) -->
+<body class="bg-mosaic"><!-- background: bg-mosaic (your posters), bg-bars-full (colour bars) or bg-bars-top -->
+<div id="mosaic" aria-hidden="true"></div>
 <div class="wrap">
   <header>
     <div>
@@ -946,7 +984,7 @@
       <div class="field" id="m-progress-field"><label for="m-progress">Progress</label>
         <select id="m-progress"><option value="Finished">Finished it</option><option value="Watching">Still watching (finish it later)</option></select></div>
       <div class="row2" id="m-done">
-        <div class="field"><label for="m-rating">Rating <span class="hint">1–10</span></label><input id="m-rating" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 7.5"></div>
+        <div class="field"><label for="m-rating">Rating <span class="hint">tap a star · left half for ½</span></label><input id="m-rating" class="rating-num" type="number" min="0" max="10" step="0.1" inputmode="decimal" tabindex="-1" aria-hidden="true"><div class="starpick" data-for="m-rating"></div></div>
         <div class="field"><label for="m-date">Date watched</label><input id="m-date" type="date"></div>
       </div>
       <div class="row2" id="m-started" hidden>
@@ -992,7 +1030,7 @@
       </div>
       <div class="row2" id="t-done">
         <div class="field"><label for="t-finish">Finished</label><input id="t-finish" type="date"></div>
-        <div class="field"><label for="t-rating">Rating <span class="hint" id="t-rating-hint">1–10</span></label><input id="t-rating" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 8"></div>
+        <div class="field"><label for="t-rating">Rating <span class="hint" id="t-rating-hint">tap a star · left half for ½</span></label><input id="t-rating" class="rating-num" type="number" min="0" max="10" step="0.1" inputmode="decimal" tabindex="-1" aria-hidden="true"><div class="starpick" data-for="t-rating"></div></div>
       </div>
       <div class="row2">
         <div class="field"><label for="t-status">Watch status</label><select id="t-status"><option>New</option><option>Rewatch</option><option>Unsure</option></select></div>
@@ -1038,7 +1076,7 @@
     </div>
     <div class="row2">
       <div class="field"><label for="f-date">Date</label><input id="f-date" type="date"></div>
-      <div class="field"><label for="f-rating">Rating <span class="hint" id="f-rating-hint">1–10</span></label><input id="f-rating" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 8.5"></div>
+      <div class="field"><label for="f-rating">Rating <span class="hint" id="f-rating-hint">tap a star · left half for ½</span></label><input id="f-rating" class="rating-num" type="number" min="0" max="10" step="0.1" inputmode="decimal" tabindex="-1" aria-hidden="true"><div class="starpick" data-for="f-rating"></div></div>
     </div>
     <div class="field" id="f-mynote-field"><label for="f-mynote">Note <span class="hint">optional</span></label><textarea id="f-mynote" rows="2" maxlength="500" placeholder="Anything you want to remember about it"></textarea></div>
     <p class="tiny" id="f-note"></p>
@@ -1266,7 +1304,7 @@ const VIEWS = {
       { k: "kind", h: "Type", v: i => i.kind === "movie" ? "Movie" : "TV", html: i => `<span class="pill">${i.kind === "movie" ? "Movie" : "TV"}</span>` },
       { k: "title", h: "Title", v: i => i.title, html: titleCell },
       { k: "date", h: "Date", v: i => i.state === "Watching" ? Infinity : i.date ? +i.date : 0, html: i => i.state === "Watching" ? watchingPill : i.date ? fmtDate(i.date) : "—" },
-      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => Number.isFinite(i.rating) ? i.rating : "" },
+      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
       { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
       { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
     ],
@@ -1295,7 +1333,7 @@ const VIEWS = {
       { k: "title", h: "Movie", v: i => i.title, html: titleCell },
       { k: "year", h: "Released", num: true, v: i => i.year || 0, html: i => i.year || "" },
       { k: "date", h: "Watched", v: i => i.date ? +i.date : 0, html: i => i.date ? fmtDate(i.date) : "—" },
-      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => Number.isFinite(i.rating) ? i.rating : "" },
+      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
       { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
       { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
     ],
@@ -1321,7 +1359,7 @@ const VIEWS = {
       { k: "date", h: "Finished", v: i => i.state === "Watching" ? Infinity : i.date ? +i.date : 0, html: i => i.state === "Watching" ? watchingPill : i.date ? fmtDate(i.date) : "—" },
       { k: "days", h: "Days", num: true, v: i => i.state === "Watching" ? daySoFar(i) || 0 : i.days || 0,
         html: i => i.state === "Watching" ? (daySoFar(i) ? `<span class="dim-year">day ${daySoFar(i)}</span>` : "") : i.days || "" },
-      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => Number.isFinite(i.rating) ? i.rating : "" },
+      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
       { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
       { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
     ],
@@ -1365,15 +1403,28 @@ function titleCell(i) {
   return `<div class="mv"><button class="pbtn" type="button" ${open} tabindex="-1" aria-hidden="true">${img}</button><span>${name}${extra}${seenNote(i)}${note}${mobileMeta(i)}</span></div>`;
 }
 
+// ---------- Stars ----------
+// Ratings are stored out of 10 and shown as 5 stars with halves (8 = ★★★★, 7 = ★★★½). The exact number shows on hover.
+const halves = r => Math.max(0, Math.min(10, Math.round(r)));
+function starsHTML(r, cls = "") {
+  if (!Number.isFinite(r)) return "";
+  return `<span class="stars ${cls}" role="img" aria-label="${r} out of 10" title="${r}/10"><i style="width:${halves(r) * 10}%"></i></span>`;
+}
+function starsText(r) {
+  if (!Number.isFinite(r)) return "";
+  const h = halves(r);
+  return "★".repeat(Math.floor(h / 2)) + (h % 2 ? "½" : "");
+}
+
 // One line under the title on phones, standing in for the columns that don't fit.
 function mobileMeta(i) {
-  const star = Number.isFinite(i.rating) ? `★ ${i.rating}` : "";
+  const star = Number.isFinite(i.rating) ? "\u0001" : "";        // swapped for the stars after escaping
   let bits = [];
   if (i.kind === "movie") bits = [star, i.date ? `watched ${fmtDate(i.date, i.date.getFullYear() !== state.year)}` : "", i.status && i.status !== "New" ? i.status : "", i.year ? `${i.year} film` : ""];
   else if (i.kind === "season") bits = [curScope() === "all" ? "" : `Season ${i.season}`,
     i.state === "Watching" ? `Watching${daySoFar(i) ? ` · day ${daySoFar(i)}` : ""}` : `${i.state === "Dropped" ? "Dropped" : "Finished"} ${fmtDate(i.date)}`, star];
   else return "";
-  return `<small class="m-meta">${bits.filter(Boolean).map(esc).join(" · ")}</small>`;
+  return `<small class="m-meta">${bits.filter(Boolean).map(esc).join(" · ").replace("\u0001", starsHTML(i.rating))}</small>`;
 }
 
 // ---------- Tooltip ----------
@@ -1388,6 +1439,7 @@ const hideTip = () => { tip.style.opacity = 0; };
 
 // ---------- Rendering ----------
 function render() {
+  try { renderMosaic(); } catch {}
   const scope = curScope(), view = VIEWS[scope], all = view.items(), items = all.filter(matches(scope));
   const isList = LIST_VIEWS.includes(state.view);
   try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}${state.view === "overview" ? "&scope=" + scope : ""}${state.view === "lists" && openListId ? "&list=" + encodeURIComponent(openListId) : ""}`); } catch {}
@@ -1523,7 +1575,7 @@ function renderReview() {
       <div><h3>Highlights</h3>${facts.length ? `<dl class="rv-facts">${facts.map(([k, v, i, list], n) => `<dt>${esc(k)}</dt><dd>${i ? `<button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button> · ` : ""}${list
         ? `<button class="hl-link" type="button" data-hl="${n}" title="See them all">${esc(v)}</button>` : esc(v)}</dd>`).join("")}</dl>`
         : `<p class="tiny">Genres, directors and runtimes appear once the IMDb details are filled in.</p>`}</div>
-      <div><h3>Your top rated</h3><ol class="rv-top">${top.map(i => `<li>${poster(i)}<span>${label(i)}</span><b>${i.rating}</b></li>`).join("")}</ol></div>
+      <div><h3>Your top rated</h3><ol class="rv-top">${top.map(i => `<li>${poster(i)}<span>${label(i)}</span>${starsHTML(i.rating)}</li>`).join("")}</ol></div>
     </div>
     `;
   el.querySelectorAll("[data-hl]").forEach(b => b.onclick = () => openHighlight(hlLists[+b.dataset.hl]));
@@ -1980,7 +2032,7 @@ function renderPanel(el, { dim, title, note }, items) {
     const tile = i => `<button class="pick-tile" type="button" ${openAttrs(i)} title="${esc(i.title)}${i.kind === "season" ? ` · Season ${i.season}` : ""}">
         ${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph'}))">` : `<span class="wph">${esc(i.title)}</span>`}
         <span class="pick-t">${esc(i.title)}${i.kind === "season" ? ` <small>S${i.season}</small>` : ""}</span>
-        ${Number.isFinite(i.rating) ? `<span class="pick-r">★ ${i.rating}</span>` : ""}</button>`;
+        ${Number.isFinite(i.rating) ? `<span class="pick-r">${starsHTML(i.rating, "sm")}</span>` : ""}</button>`;
     picked = `<div class="pick-box" role="region" aria-label="${esc(sel.label)}">
       <div class="pick-head"><b>${esc(sel.label)}</b> <span class="note">· ${plural(hits.length, word)}</span>
         <span style="flex:1"></span>
@@ -2047,7 +2099,7 @@ function renderList(view, all, items) {
         ${i.state === "Watching" ? `<span class="lcheck watching" title="Watching now">▶</span>` : ""}
         ${i.kind === "season" ? `<span class="lcheck wbadge-s">S${i.season}</span>` : ""}
         <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
-          <small>${[Number.isFinite(i.rating) ? `<b>★ ${i.rating}</b>` : "", esc(i.kind === "season" ? `Season ${i.season}` : i.year || ""), esc(when)].filter(Boolean).join(" · ")}</small></div></div>`;
+          <small>${[starsHTML(i.rating), esc(i.kind === "season" ? `Season ${i.season}` : i.year || ""), esc(when)].filter(Boolean).join(" · ")}</small></div></div>`;
     }).join("") : `<div class="sg-empty">Nothing matches.</div>`;
   }
   t.querySelectorAll("[data-lfinish]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.lfinish]; openFinish(i.title, i.season, "Finished"); });
@@ -2071,7 +2123,7 @@ function renderList(view, all, items) {
   renderWatchingMovies();
   // Phones hide the column headers, so sorting moves into a menu.
   const dateKeys = ["date", "start"], textKeys = ["title", "country", "status", "kind"];
-  const opts = [["", curScope() === "movies" ? "Order logged" : "Newest first"]];
+  const opts = [["", "Newest watched"]];
   view.cols.filter(c => !["title", "kind", "order"].includes(c.k)).forEach(c => {
     const [hi, lo] = dateKeys.includes(c.k) ? ["newest", "oldest"] : textKeys.includes(c.k) ? ["A–Z", "Z–A"] : ["high → low", "low → high"];
     const firstAsc = textKeys.includes(c.k);
@@ -2289,7 +2341,8 @@ function openDlg(which, afterMagic) {
   const form = getToken() ? which : tokenForm;
   form.hidden = false;
   if (!dlg.open) dlg.showModal();
-  setTimeout(() => { const f = form.querySelector("input:not([type=radio]):not([hidden])"); f && f.focus(); }, 0);
+  syncStarPickers();
+  setTimeout(() => { syncStarPickers(); const f = form.querySelector("input:not([type=radio]):not([hidden]):not(.rating-num)"); f && f.focus(); }, 0);
 }
 dlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
@@ -2314,6 +2367,7 @@ tokenForm.onsubmit = async e => {
 const kindRadios = addForm.querySelectorAll("input[name=kind]");
 const addKind = () => addForm.querySelector("input[name=kind]:checked").value;
 function syncAdd() {
+  setTimeout(syncStarPickers, 0);
   const mw = $("#m-progress").value === "Watching" && !editing;
   $("#m-done").hidden = mw; $("#m-started").hidden = !mw;
   $("#m-progress-field").hidden = !!editing;
@@ -2682,9 +2736,9 @@ function openDetail(i) {
     let line;
     if (tv) {
       const when = x.state === "Watching" ? `watching since ${plainDate(x.start) || "—"}` : x.state === "Dropped" ? `dropped ${plainDate(x.finish)}`.trim() : `finished ${plainDate(x.finish)}`.trim();
-      line = `<b>Season ${x.season}</b>${d.seasons ? ` <small>of ${d.seasons}</small>` : ""} · ${esc(when)}${Number.isFinite(x.rating) ? ` · ★ ${x.rating}` : ""}`;
+      line = `<b>Season ${x.season}</b>${d.seasons ? ` <small>of ${d.seasons}</small>` : ""} · ${esc(when)}${Number.isFinite(x.rating) ? ` · ${starsHTML(x.rating)}` : ""}`;
     } else {
-      line = `${x.date ? `Watched ${esc(plainDate(x.date))}` : `Logged in ${x.countYear}`}${Number.isFinite(x.rating) ? ` · ★ ${x.rating}` : ""}${x.status && x.status !== "New" ? ` · ${esc(x.status)}` : ""}`;
+      line = `${x.date ? `Watched ${esc(plainDate(x.date))}` : `Logged in ${x.countYear}`}${Number.isFinite(x.rating) ? ` · ${starsHTML(x.rating)}` : ""}${x.status && x.status !== "New" ? ` · ${esc(x.status)}` : ""}`;
     }
     const acts = editable ? (tv && x.state === "Watching"
         ? `<button class="btn ghost" type="button" data-dfinish="${x.row}">Finish</button><button class="btn ghost" type="button" data-ddrop="${x.row}">Drop</button>` : "")
@@ -2727,7 +2781,7 @@ function openDetail(i) {
         ${directors.length ? `<dt>${tv ? "Created by" : "Directed by"}</dt><dd>${who(directors)}</dd>` : ""}
         ${writers.length ? `<dt>Written by</dt><dd>${who(writers)}</dd>` : ""}
         ${cast.length ? `<dt>Cast</dt><dd>${who(cast.slice(0, 8))}</dd>` : ""}
-        ${rated.length || imdbRating || d.rt || d.mc ? `<dt>Ratings</dt><dd>${[rated.length ? `You: ${rated.map(x => x.rating).join(", ")}` : "", imdbRating ? `IMDb: ${imdbRating}` : "",
+        ${rated.length || imdbRating || d.rt || d.mc ? `<dt>Ratings</dt><dd>${[rated.length ? `You: ${rated.map(x => starsHTML(x.rating)).join(" ")}` : "", imdbRating ? `IMDb: ${imdbRating}` : "",
             d.rt ? `<span title="Rotten Tomatoes (critics)">🍅 ${esc(d.rt)}</span>` : "", d.mc ? `<span title="Metacritic">Metacritic: ${esc(d.mc)}</span>` : ""].filter(Boolean).join(" · ")}</dd>` : ""}
         ${d.awards ? `<dt>Awards</dt><dd>🏆 ${esc(d.awards)}</dd>` : ""}
         ${col ? `<dt>Collection</dt><dd><button class="who" type="button" data-dcol aria-expanded="false">${esc(col.name)}</button>
@@ -2881,7 +2935,7 @@ function renderWall() {
   const groups = new Map();
   all.forEach(x => { const k = x.d ? x.d.getMonth() : -1; groups.has(k) || groups.set(k, []); groups.get(k).push(x); });
   const tile = ({ i, d }) => {
-    const label = `${i.title}${i.kind === "season" ? ` · S${i.season}` : ""}${d ? ` · ${fmtDate(d)}` : ""}${Number.isFinite(i.rating) ? ` · ★ ${i.rating}` : ""}`;
+    const label = `${i.title}${i.kind === "season" ? ` · S${i.season}` : ""}${d ? ` · ${fmtDate(d)}` : ""}${Number.isFinite(i.rating) ? ` · ${starsText(i.rating)} (${i.rating}/10)` : ""}`;
     return `<button class="wtile" type="button" ${openAttrs(i)} title="${esc(label)}">${posterOk(i.poster)
       ? `<img src="${esc(i.poster)}" alt="${esc(label)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">`
       : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="wbadge">S${i.season}</span>` : ""}</button>`;
@@ -3206,6 +3260,41 @@ const sharedText = (() => {
   } catch { return ""; }
 })();
 
+// ---------- Star picker (add / finish / edit forms) ----------
+// Writes the rating (out of 10) into the hidden number field the forms already read. Tap the left half of a star for ½;
+// tap the same rating again (or Clear) to remove it. Arrow keys work too.
+function setupStarPicker(box) {
+  const input = $("#" + box.dataset.for);
+  box.innerHTML = `<span class="sp-stars" tabindex="0" role="slider" aria-label="Rating" aria-valuemin="0" aria-valuemax="10"><i></i></span>
+    <span class="sp-val"></span><button class="link" type="button" data-spclear>Clear</button>`;
+  const stars = box.querySelector(".sp-stars"), fill = stars.querySelector("i");
+  const show = v => {
+    const r = parseFloat(v), ok = Number.isFinite(r);
+    fill.style.width = ok ? `${halves(r) * 10}%` : "0";
+    box.querySelector(".sp-val").textContent = ok ? `${r}/10` : "No rating";
+    box.querySelector("[data-spclear]").hidden = !ok;
+    stars.setAttribute("aria-valuenow", ok ? String(r) : "0");
+    stars.setAttribute("aria-valuetext", ok ? `${starsText(r) || "0"} (${r} out of 10)` : "No rating");
+  };
+  const set = v => { input.value = v === "" ? "" : String(v); input.dispatchEvent(new Event("input", { bubbles: true })); show(input.value); };
+  const at = e => { const r = stars.getBoundingClientRect(), x = Math.min(Math.max(e.clientX - r.left, 0), r.width - 1);
+    return Math.min(10, Math.max(1, Math.ceil(x / r.width * 10))); };
+  stars.addEventListener("click", e => { const v = at(e); set(parseFloat(input.value) === v ? "" : v); });
+  stars.addEventListener("mousemove", e => { fill.style.width = `${at(e) * 10}%`; });
+  stars.addEventListener("mouseleave", () => show(input.value));
+  stars.addEventListener("keydown", e => {
+    const cur = Math.round(parseFloat(input.value) || 0);
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); set(Math.min(10, cur + 1)); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); set(cur <= 1 ? "" : cur - 1); }
+    if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); set(""); }
+  });
+  box.querySelector("[data-spclear]").onclick = () => set("");
+  box._sync = () => show(input.value);
+  show(input.value);
+}
+document.querySelectorAll(".starpick").forEach(setupStarPicker);
+const syncStarPickers = () => document.querySelectorAll(".starpick").forEach(b => b._sync && b._sync());
+
 // ---------- Search everything ----------
 const gInput = $("#gsearch"), gBox = $("#gresults");
 let gHits = [], gActive = 0, gQuiet = false;
@@ -3271,7 +3360,7 @@ function runSearch(q) {
 }
 function hitLine(h) {
   const i = h.item;
-  if (h.label === "Movie") return [i.date ? `Watched ${plainDate(i.date)}` : `Logged ${i.countYear}`, Number.isFinite(i.rating) ? `★ ${i.rating}` : "", h.times > 1 ? `${h.times} times` : ""];
+  if (h.label === "Movie") return [i.date ? `Watched ${plainDate(i.date)}` : `Logged ${i.countYear}`, Number.isFinite(i.rating) ? starsText(i.rating) : "", h.times > 1 ? `${h.times} times` : ""];
   if (h.label === "TV") {
     const nums = h.list.map(s => s.season).sort((a, b) => a - b);
     const w = h.list.find(s => s.state === "Watching");
@@ -3349,7 +3438,7 @@ function renderHighlight() {
       : [`Season ${i.season}`, i.finish ? `finished ${fmtDate(i.finish)}` : "", i.days ? plural(i.days, "day") : ""];
     return `<li><button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <div><div class="t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button></div><div class="s">${sub.filter(Boolean).map(esc).join(" · ")}</div></div>
-      <span class="r">${Number.isFinite(i.rating) ? `★ ${i.rating}` : ""}</span></li>`;
+      <span class="r">${starsHTML(i.rating)}</span></li>`;
   };
   const note = hlTab === "movies" ? L.movieNote : L.tvNote;
   $("#hl-list").innerHTML = list.length ? list.map(row).join("")
@@ -3512,6 +3601,25 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && Date.now() - lastLoad > 60000 && !document.querySelector("dialog[open]")) refreshData();
 });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+// ---------- Poster mosaic background ----------
+// Posters from the year you're viewing (topped up with other years if it's a short list), in a fixed order
+// so it doesn't reshuffle on every refresh. Rebuilt only when the year or the posters change.
+let mosaicKey = "";
+function renderMosaic() {
+  const box = $("#mosaic");
+  if (!box || !document.body.classList.contains("bg-mosaic")) return;
+  const y = state.year, uniq = list => [...new Set(list.filter(posterOk))];
+  let ps = uniq([...movies, ...seasons, ...moviesWatching].filter(i => i.countYear === y || (i.state === "Watching" && y === new Date().getFullYear())).map(i => i.poster));
+  if (ps.length < 24) ps = uniq([...ps, ...movies.map(i => i.poster), ...seasons.map(i => i.poster), ...towatch.map(i => i.poster)]);
+  const key = y + "|" + ps.join("|");
+  if (key === mosaicKey) return;
+  mosaicKey = key;
+  if (!ps.length) { box.innerHTML = ""; return; }
+  const n = narrow.matches ? 48 : 96, pick = [];
+  for (let k = 0; k < n; k++) pick.push(ps[(k * 37 + Math.floor(k / ps.length)) % ps.length]);
+  box.innerHTML = `<div class="mz">${pick.map(src => `<img src="${esc(src)}" alt="" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('in')" onerror="this.remove()">`).join("")}</div>`;
+}
 
 // ---------- Start ----------
 loadData().then(() => { if (sharedText) openShared(sharedText); }).catch(e => {
