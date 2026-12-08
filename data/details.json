@@ -457,47 +457,6 @@
 "tmdb": "movie/1485",
 "trailer": "https://www.youtube.com/watch?v=0NtstlDW0Zo"
 },
-"tt0068067": {
-"awards": "1 nomination",
-"cast": [
-"Robert Fuller",
-"Julie London",
-"Bobby Troup",
-"Randolph Mantooth",
-"Kevin Tighe",
-"Marco López",
-"Mike Stoker",
-"Tim Donnelly"
-],
-"crew": [
-"Harold Jack Bloom",
-"Robert A. Cinader",
-"Jack Webb"
-],
-"ep_runtime": 60,
-"episodes": {
-"1": 11,
-"2": 21,
-"3": 22,
-"4": 22,
-"5": 22,
-"6": 24,
-"7": 6
-},
-"fetched": "2026-12-07",
-"keywords": [
-"los angeles, california",
-"paramedic",
-"firefighter",
-"medical drama"
-],
-"plot": "The crew of Los Angeles County Fire Department Station 51, particularly the paramedic team, and Rampart Hospital respond to emergencies in their operating area.",
-"rated": "TV-G",
-"seasons": 7,
-"tagline": "Squad 51, this is Rampart. Continue to monitor patient and transport immediately.",
-"tmdb": "tv/5375",
-"v": 2
-},
 "tt0068646": {
 "awards": "Won 3 Oscars. 31 wins & 31 nominations total",
 "cast": [
