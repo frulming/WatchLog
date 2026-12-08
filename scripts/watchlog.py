@@ -303,7 +303,7 @@ def kind_of(issue):
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
                          ("delete to watch:", "delete-towatch"), ("update settings:", "settings"),
-                         ("dismiss suggestion:", "dismiss-suggestion"), ("save list:", "save-list"),
+                         ("dismiss suggestion:", "dismiss-suggestion"), ("unhide suggestion:", "unhide-suggestion"), ("save list:", "save-list"),
                          ("delete list:", "delete-list"), ("save likes:", "save-likes"),
                          ("import letterboxd:", "import-letterboxd")):
         if title.startswith(prefix):
@@ -1061,10 +1061,111 @@ def dismiss_suggestion(form):
     # changes which titles the suggestions are based on (those come from your ratings).
     seen = (form.get("Reason", "") or "").strip().lower() == "seen"
     field = "seen" if seen else "dismissed"
+    other = "dismissed" if seen else "seen"
     settings[field] = list(dict.fromkeys([*map(str, settings.get(field, [])), tid]))
+    if tid in map(str, settings.get(other, [])):
+        settings[other] = [x for x in map(str, settings[other]) if x != tid]
     save_settings(settings)
+    # Keep the title too, so the dashboard can list what you've hidden (To Watch → Seen it / Not interested).
+    typ = "TV" if norm(form.get("Type", "")) in ("tv", "tv show", "series") else "Movie" if form.get("Type") else ""
+    entry = {"tmdb": tid, "title": title, "type": typ, "year": (form.get("Year", "") or "")[:4],
+             "poster": form.get("Poster", "") if (form.get("Poster", "") or "").startswith("https://") else "", "date": today().isoformat()}
+    hidden = load_hidden()
+    for k in ("seen", "dismissed"):
+        hidden[k] = [e for e in hidden[k] if str(e.get("tmdb")) != tid]
+    hidden[field].insert(0, entry)
+    save_hidden(hidden)
     drop_suggestion(tmdb_id=tid)
     return f"✅ Noted that you've seen **{title or tid}**; it won't be suggested again." if seen else f"✅ Won't suggest **{title or tid}** again."
+
+
+HIDDEN_JSON = os.path.join(DATA, "hidden.json")
+
+
+def load_hidden():
+    h = load_json(HIDDEN_JSON) or {}
+    return {"seen": list(h.get("seen") or []), "dismissed": list(h.get("dismissed") or [])}
+
+
+def save_hidden(h):
+    with open(HIDDEN_JSON, "w", encoding="utf-8") as f:
+        json.dump(h, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
+def unhide_suggestion(form):
+    """Undo "Seen it" / "Not interested": the title can be suggested again."""
+    tid = (form.get("TMDB ID", "") or "").strip()
+    title = form.get("Title", "") or tid
+    if not tid.isdigit():
+        raise Problem("This title is missing its TMDB ID.")
+    settings = load_settings()
+    found = False
+    for k in ("seen", "dismissed"):
+        if tid in map(str, settings.get(k, [])):
+            settings[k] = [x for x in map(str, settings[k]) if x != tid]
+            found = True
+    hidden = load_hidden()
+    for k in ("seen", "dismissed"):
+        hidden[k] = [e for e in hidden[k] if str(e.get("tmdb")) != tid]
+    save_settings(settings)
+    save_hidden(hidden)
+    return f"✅ **{title}** can be suggested again." if found else f"✅ **{title}** wasn't hidden. Nothing changed."
+
+
+def hidden_backfill():
+    """Daily: fill in title, year, type and poster for hidden titles that only have their TMDB ID (hidden before
+    titles were kept). The title comes from the old "Dismiss suggestion" issue; TMDB says whether it's a movie or a show."""
+    settings, hidden = load_settings(), load_hidden()
+    have = {str(e.get("tmdb")) for k in ("seen", "dismissed") for e in hidden[k]}
+    missing = [(k, str(t)) for k in ("seen", "dismissed") for t in settings.get(k, []) if str(t) not in have]
+    if not missing:
+        print("Hidden titles: nothing to fill in.")
+        return
+    token, repo = os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", "")
+    from_issues = {}                       # TMDB ID -> (title, date)
+    if token and repo:
+        for page in range(1, 31):
+            req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues?state=all&per_page=100&page={page}",
+                                         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    batch = json.load(r)
+            except Exception as e:
+                print(f"Couldn't read old issues: {e}", file=sys.stderr)
+                break
+            for it in batch:
+                if (it.get("title") or "").lower().startswith("dismiss suggestion:"):
+                    f = parse_form(it.get("body") or "")
+                    tid = (f.get("TMDB ID") or "").strip()
+                    if tid and tid not in from_issues:          # newest first, so the latest click wins
+                        from_issues[tid] = (f.get("Title") or it["title"].split(":", 1)[1].strip(), (it.get("created_at") or "")[:10])
+            if len(batch) < 100:
+                break
+    filled = 0
+    for k, tid in missing:
+        title, date = from_issues.get(tid, ("", ""))
+        best = None
+        for kind in ("movie", "tv"):
+            d = tmdb(f"/{kind}/{tid}") if TMDB_KEY else None
+            time.sleep(0.03)
+            if not d:
+                continue
+            name = d.get("title") or d.get("name") or ""
+            score = 2 if title and norm(name) == norm(title) else 1
+            if not best or score > best[0]:
+                best = (score, kind, d, name)
+        if not best and not title:
+            continue
+        kind, d, name = (best[1], best[2], best[3]) if best else ("", {}, title)
+        hidden[k].append({"tmdb": tid, "title": title or name, "type": "TV" if kind == "tv" else "Movie" if kind else "",
+                          "year": (d.get("release_date") or d.get("first_air_date") or "")[:4],
+                          "poster": f"https://image.tmdb.org/t/p/w342{d['poster_path']}" if d.get("poster_path") else "", "date": date})
+        filled += 1
+    for k in ("seen", "dismissed"):
+        hidden[k].sort(key=lambda e: e.get("date") or "", reverse=True)
+    save_hidden(hidden)
+    print(f"Hidden titles: filled in {filled} of {len(missing)}.")
 
 
 # ---------- Monthly recap ----------
@@ -1268,7 +1369,7 @@ def from_issue():
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
                "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch,
-               "settings": update_settings, "dismiss-suggestion": dismiss_suggestion,
+               "settings": update_settings, "dismiss-suggestion": dismiss_suggestion, "unhide-suggestion": unhide_suggestion,
                "save-list": save_list, "delete-list": delete_list, "save-likes": save_likes,
                "import-letterboxd": import_letterboxd}.get(kind)
     try:
@@ -1759,12 +1860,40 @@ def theater_status(th, dg, now):
     return ""
 
 
+def tv_premiere(r, old, out, now, only_missing):
+    """For a To Watch show: when it (or its next season) premieres, for the To Watch calendar. Returns 1 if looked up."""
+    tid = r[6].strip()
+    key = r[5].strip() if re.fullmatch(r"tt\d+", r[5].strip()) else (f"tmdb:{tid}" if tid else "")
+    if not key:
+        return 0
+    if only_missing and key in old:
+        out[key] = old[key]
+        return 0
+    if not tid and key.startswith("tt"):
+        hit = tmdb(f"/find/{key}", external_source="imdb_id") or {}
+        tid = str(hit["tv_results"][0]["id"]) if hit.get("tv_results") else ""
+    d = tmdb(f"/tv/{tid}") if tid else None
+    time.sleep(0.05)
+    if not d:
+        return 1
+    first, nxt = d.get("first_air_date") or "", d.get("next_episode_to_air") or {}
+    if first and first > now.isoformat():
+        out[key] = {"title": r[0], "date": first, "season": 1, "what": "premiere"}
+    elif nxt.get("episode_number") == 1 and (nxt.get("air_date") or "") >= now.isoformat():
+        out[key] = {"title": r[0], "date": nxt["air_date"], "season": nxt.get("season_number") or 0, "what": "season"}
+    return 1
+
+
 def theaters(only_missing=False):
     if not TMDB_KEY:
         sys.exit("TMDB_API_KEY secret is not set.")
-    old = (load_json(THEATERS_JSON) or {}).get("movies") or {}
-    now, out, looked = today(), {}, 0
+    prev = load_json(THEATERS_JSON) or {}
+    old, old_tv = prev.get("movies") or {}, prev.get("shows") or {}
+    now, out, out_tv, looked = today(), {}, {}, 0
     for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER):
+        if r[1] == "TV" and r[0]:
+            looked += tv_premiere(r, old_tv, out_tv, now, only_missing)
+            continue
         if r[1] != "Movie" or not r[0]:
             continue
         tid = r[6].strip()
@@ -1785,10 +1914,109 @@ def theaters(only_missing=False):
         st = theater_status(th, dg, now)
         out[key] = {"title": r[0], "status": st, "theatrical": th, "digital": dg}
     with open(THEATERS_JSON, "w", encoding="utf-8") as f:
-        json.dump({"checked": now.isoformat(), "movies": out}, f, indent=1, ensure_ascii=False, sort_keys=True)
+        json.dump({"checked": now.isoformat(), "movies": out, "shows": out_tv}, f, indent=1, ensure_ascii=False, sort_keys=True)
         f.write("\n")
     n = lambda k: sum(v["status"] == k for v in out.values())
     print(f"Theaters: {n('now')} in theaters, {n('soon')} coming, {n('digital')} just out to rent/buy ({looked} looked up).")
+
+
+# ---------- Leaving soon / arriving soon ----------
+# Services don't tell TMDB when titles leave, so this uses the Streaming Availability API (free key on RapidAPI,
+# 100 requests a day; this uses ~10–30 a day). Saved to data/leaving.json: what's leaving your services in the next
+# LEAVING_DAYS days, plus what's arriving (used by the To Watch calendar). Without the key it does nothing.
+LEAVING_JSON = os.path.join(DATA, "leaving.json")
+SA_KEY = os.environ.get("STREAMING_AVAILABILITY_KEY", "").strip()
+SA_HOST = "streaming-availability.p.rapidapi.com"
+LEAVING_DAYS = 45
+LEAVING_MAX_PAGES = 12      # per change type (25 titles a page)
+SA_OPTION_TYPES = {"subscription", "free"}
+
+
+def sa(path, **params):
+    url = f"https://{SA_HOST}{path}?" + urllib.parse.urlencode({k: v for k, v in params.items() if v not in (None, "")})
+    req = urllib.request.Request(url, headers={"X-RapidAPI-Key": SA_KEY, "X-RapidAPI-Host": SA_HOST, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+
+def sa_catalogs(mine):
+    """{service id: your name for it} for the services you have, e.g. {"netflix": "Netflix", "hbo": "HBO Max"}."""
+    country = sa(f"/countries/{WATCH_REGION.lower()}") or {}
+    svcs = country.get("services") or []
+    if isinstance(svcs, dict):
+        svcs = list(svcs.values())
+    out = {}
+    for sv in svcs:
+        name = canon_service(sv.get("name") or "")
+        if norm(name) in mine and sv.get("id"):
+            out[sv["id"]] = name
+    return out
+
+
+def sa_poster(show):
+    vp = ((show.get("imageSet") or {}).get("verticalPoster") or {})
+    return vp.get("w240") or vp.get("w360") or vp.get("w160") or ""
+
+
+def leaving():
+    if not SA_KEY:
+        print("STREAMING_AVAILABILITY_KEY isn't set; skipping Leaving soon. (Free key: rapidapi.com → Streaming Availability.)")
+        return
+    settings = load_settings()
+    mine = {norm(x) for x in settings.get("services", [])}
+    try:
+        cats = sa_catalogs(mine)
+    except Exception as e:
+        sys.exit(f"Streaming Availability API didn't answer: {e}")
+    if not cats:
+        print("None of your services are covered by the Streaming Availability API.")
+        return
+    now = datetime.datetime.now(datetime.timezone.utc)
+    start, end = int(now.timestamp()), int((now + datetime.timedelta(days=LEAVING_DAYS)).timestamp())
+    out, used = {"leaving": [], "arriving": []}, 1
+    for change, bucket in (("expiring", "leaving"), ("upcoming", "arriving")):
+        cursor, seen = "", set()
+        for _ in range(LEAVING_MAX_PAGES):
+            try:
+                res = sa("/changes", country=WATCH_REGION.lower(), change_type=change, item_type="show",
+                         catalogs=",".join(cats), **{"from": start}, to=end, order_direction="asc",
+                         include_unknown_dates="false", cursor=cursor)
+            except Exception as e:
+                print(f"Streaming Availability ({change}) stopped: {e}", file=sys.stderr)
+                break
+            used += 1
+            shows = res.get("shows") or {}
+            for c in res.get("changes") or []:
+                if c.get("streamingOptionType") not in SA_OPTION_TYPES:
+                    continue
+                show = shows.get(c.get("showId")) or {}
+                svc = cats.get((c.get("service") or {}).get("id")) or canon_service((c.get("service") or {}).get("name") or "")
+                ts = c.get("timestamp")
+                if not show or not svc or not ts:
+                    continue
+                kind, _, tid = (show.get("tmdbId") or "").partition("/")
+                typ = "TV" if (show.get("showType") == "series" or kind == "tv") else "Movie"
+                k = (show.get("imdbId") or f"tmdb:{tid}", svc)
+                if k in seen:
+                    continue
+                seen.add(k)
+                out[bucket].append({
+                    "title": show.get("title") or "", "type": typ, "year": str(show.get("releaseYear") or show.get("firstAirYear") or ""),
+                    "imdb": show.get("imdbId") or "", "tmdb": tid, "poster": sa_poster(show), "service": svc,
+                    "date": datetime.datetime.fromtimestamp(ts, TZ).date().isoformat(), "link": c.get("link") or "",
+                    "rating": show.get("rating") or 0,
+                })
+            if not res.get("hasMore") or not res.get("nextCursor"):
+                break
+            cursor = res["nextCursor"]
+            time.sleep(0.3)
+    for b in out.values():
+        b.sort(key=lambda x: (x["date"], x["title"].casefold()))
+    with open(LEAVING_JSON, "w", encoding="utf-8") as f:
+        json.dump({"checked": today().isoformat(), "days": LEAVING_DAYS, "services": sorted(set(cats.values())), **out},
+                  f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    print(f"Leaving soon: {len(out['leaving'])} titles; arriving: {len(out['arriving'])} ({used} API requests).")
 
 
 # ---------- New seasons ----------
@@ -2313,6 +2541,10 @@ if __name__ == "__main__":
         new_seasons()
     elif "--people" in sys.argv:
         people()
+    elif "--hidden" in sys.argv:
+        hidden_backfill()
+    elif "--leaving" in sys.argv:
+        leaving()
     elif "--theaters" in sys.argv:
         theaters(only_missing="--missing" in sys.argv)
     elif "--details" in sys.argv:
