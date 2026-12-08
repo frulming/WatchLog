@@ -60,6 +60,13 @@ jobs:
           WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --theaters
 
+      - name: What's leaving (and arriving on) your services
+        continue-on-error: true
+        env:
+          STREAMING_AVAILABILITY_KEY: ${{ secrets.STREAMING_AVAILABILITY_KEY }}
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
+        run: python scripts/watchlog.py --leaving
+
       - name: Plot, cast and trailers for new titles
         continue-on-error: true
         env:
