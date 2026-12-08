@@ -29917,6 +29917,101 @@
 "Rhett Reese"
 ]
 },
+"tt52900445": {
+"backdrop": "https://image.tmdb.org/t/p/w780/sriVc8FOjlZgTE7HRMBoLVFy9AB.jpg",
+"cast": [
+"James Acaster"
+],
+"crew": [
+"Stuart Laws"
+],
+"fetched": "2026-12-08",
+"keywords": [
+"stand-up comedy",
+"tribute show",
+"comedy special"
+],
+"plot": "The debut comedy special from the UK’s number one James Acaster tribute act: Craig Simons. Filmed at Edinburgh’s legendary Monkey Barrel after a sellout UK, Ireland and US tour, Simons shows why he’s the best in the game. Sending up Acaster like only he can, Craig takes us on a whirlwind laugh-a-minute journey you don’t want to miss.",
+"similar": [
+{
+"id": "74510",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/jk7C5sIDHSGiJjBQz6bmPNP1WOF.jpg",
+"t": "Kevin Hart: Laugh at My Pain",
+"y": "2011"
+},
+{
+"id": "60233",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/up1Kkqi1QsP4t3uYHVgBt2yfjkE.jpg",
+"t": "Norm Macdonald: Me Doing Standup",
+"y": "2011"
+},
+{
+"id": "108930",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/wY49QXYWm6tnVNPItjPxtQThAxv.jpg",
+"t": "Jim Gaffigan: Beyond the Pale",
+"y": "2006"
+},
+{
+"id": "625128",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/zho1ypBSxia3bHCSeB4Znpzh7nM.jpg",
+"t": "Bill Burr: Paper Tiger",
+"y": "2019"
+},
+{
+"id": "1244705",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/qiLCOoJoMrheVzbgrurjp57upf8.jpg",
+"t": "Adam Sandler: Love You",
+"y": "2024"
+},
+{
+"id": "1262852",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/5ntu2EZsk1HDaV7OjhZJT7OumSt.jpg",
+"t": "Jimmy Carr: Natural Born Killer",
+"y": "2024"
+},
+{
+"id": "86705",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/ufE8KAkLQT9u91AgDSc5Oxa3DjW.jpg",
+"t": "John Mulaney: New in Town",
+"y": "2012"
+},
+{
+"id": "23319",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/jffjpqXw6W9x6etUSYBkMPEQWRY.jpg",
+"t": "Jerry Seinfeld: I'm Telling You for the Last Time",
+"y": "1998"
+},
+{
+"id": "1215439",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/AfRIwykHu9taHgq9DHktdwVLmWC.jpg",
+"t": "Dave Chappelle: The Dreamer",
+"y": "2023"
+},
+{
+"id": "308571",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/abpDJ3XyqSp0sQdG7SIAItjBHb1.jpg",
+"t": "Bill Burr: I'm Sorry You Feel That Way",
+"y": "2014"
+}
+],
+"tagline": "The UK's Number One James Acaster Tribute Act",
+"tmdb": "movie/1814100",
+"trailer": "https://www.youtube.com/watch?v=w74Hg6D0rEY",
+"v": 3,
+"writers": [
+"James Acaster"
+]
+},
 "tt5463162": {
 "awards": "6 wins & 53 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/3P52oz9HPQWxcwHOwxtyrVV1LKi.jpg",
