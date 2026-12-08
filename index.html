@@ -442,7 +442,10 @@
   .go-grid { margin: 0 0 16px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .go-tile { min-width: 0; } .go-tile .go-pill { align-self: flex-start; font-size: 12px; padding: 2px 8px; white-space: normal; max-width: 100%; }
   .go-tile .sg-t small { display: block; color: var(--text-secondary); font-size: 12px; }
-  .go-tacts .btn { padding: 4px 9px; font-size: 12.5px; } 1px solid var(--border); } .go-svc:first-child { border-top: 0; }
+  .go-tacts .btn { padding: 4px 9px; font-size: 12.5px; }
+  .go-tacts { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .go-acts .sg-links, .go-tacts .sg-links { display: flex; gap: 10px; font-size: 12.5px; }
+  .go-acts { flex-wrap: wrap; justify-content: flex-end; } 1px solid var(--border); } .go-svc:first-child { border-top: 0; }
   .go-svc-head { width: 100%; padding: 12px 0; } .go-svc-head h3 { margin: 0; font-size: 15px; }
   .go-svc-head h3 small { font-weight: 500; color: var(--text-secondary); font-size: 13px; }
   .go-next { font-size: 12.5px; color: var(--text-secondary); } .go-soon { color: #ff8a89; font-weight: 600; }
@@ -2146,13 +2149,28 @@ function leavingBadge(i) {
   const n = daysUntil(x.date);
   return `<span class="svc leaving" title="Leaves ${esc(x.service)} ${esc(whenLeaving(x.date))}${n > 1 ? ` (${n} days)` : ""}">⏳ Leaves ${esc(x.service)} ${esc(whenLeaving(x.date))}</span>`;
 }
+// Seen it / Not interested from Leaving soon: same as on Suggested (hides it there too, and lists it at the bottom of To Watch).
+async function hideLeaving(x, action, btn) {
+  if (!x) return;
+  if (!getToken()) { openDlg(addForm); return; }
+  btn.disabled = true;
+  try {
+    await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Reason", action === "seen" ? "seen" : "not interested"],
+      ["Type", x.type], ["Year", String(x.year || "")], ["Poster", posterOk(x.poster) ? x.poster : ""]],
+      action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`);
+    noteHidden(x, action === "seen" ? "seen" : "dismissed");
+    renderLeaving();
+  } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
+}
 function renderLeavingCount() {
   const n = towatch.filter(i => { const x = leavingFor(i); return x && daysUntil(x.date) <= 7; }).length;
   $("#go-count").textContent = n ? String(n) : "";
 }
 function renderLeaving() {
   const live = liveLeaving(), listedOf = x => towatch.find(t => sameTitle(t, x));
-  const hidden = new Set([...(settings.dismissed || []), ...(settings.seen || [])].map(String));
+  const hl = hiddenLists();
+  const hidden = new Set([...(settings.dismissed || []), ...(settings.seen || []), ...hl.seen.map(e => e.tmdb), ...hl.dismissed.map(e => e.tmdb)].map(String));
+  hidPending().undo.forEach(u => { if (!hl.seen.some(e => e.tmdb === u.tmdb) && !hl.dismissed.some(e => e.tmdb === u.tmdb)) hidden.delete(u.tmdb); });
   const onList = live.filter(listedOf);
   if (!go.scope) go.scope = onList.length || !live.length ? "mine" : "all";
   document.querySelectorAll(".tab[data-goscope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.goscope === go.scope)));
@@ -2196,7 +2214,9 @@ function renderLeaving() {
     const pills = leaves.filter(l => l.service === svc).map(l => { const n = daysUntil(l.date);
       return `<span class="go-pill ${n <= 7 ? "urgent" : "later"}">Leaves ${esc(whenLeaving(l.date))}${n > 1 && n <= 7 ? ` · ${n} days` : ""}</span>`; }).join("");
     const acts = !slug ? "" : listed ? `<button class="btn ghost" type="button" data-gowatched="${listed.row}">Watched it</button>`
-      : `<button class="btn ghost" type="button" data-goadd="${x.row}">+ To Watch</button>`;
+      : `<button class="btn ghost" type="button" data-goadd="${x.row}">+ To Watch</button>${/^\d+$/.test(String(x.tmdb || "")) ? `<span class="sg-links">
+        <button class="link" type="button" data-goseen="${x.row}" title="Hide it; it goes on your Seen it list">Seen it</button>
+        <button class="link" type="button" data-gono="${x.row}">Not interested</button></span>` : ""}`;
     return `<div class="go-row${!listed && logs.length && !isTVItem(x) ? " seen" : ""}">
       <button class="pbtn" type="button" ${openAttrs(open)} tabindex="-1" aria-hidden="true">${posterOk(poster) ? `<img src="${esc(poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">` : `<span class="thumb"></span>`}</button>
       <div class="go-main"><button class="tlink" type="button" ${openAttrs(open)}>${esc(x.title)}</button><small>${sub.map(esc).join(" · ")}</small></div>
@@ -2218,7 +2238,9 @@ function renderLeaving() {
     const listed = listedOf(x), open = listed || x, poster = posterOk(open.poster) ? open.poster : x.poster;
     const l = leaves.find(z => z.service === svc), n = daysUntil(l.date);
     const acts = !slug ? "" : listed ? `<button class="btn ghost" type="button" data-gowatched="${listed.row}">Watched it</button>`
-      : `<button class="btn ghost" type="button" data-goadd="${x.row}">+ To Watch</button>`;
+      : `<button class="btn ghost" type="button" data-goadd="${x.row}">+ To Watch</button>${/^\d+$/.test(String(x.tmdb || "")) ? `<span class="sg-links">
+        <button class="link" type="button" data-goseen="${x.row}" title="Hide it; it goes on your Seen it list">Seen it</button>
+        <button class="link" type="button" data-gono="${x.row}">Not interested</button></span>` : ""}`;
     return `<div class="ltile go-tile">
       <button class="pbtn" type="button" ${openAttrs(open)}>${posterOk(poster) ? `<img src="${esc(poster)}" alt="${esc(x.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(x.title)}</span>`}</button>
       ${listed ? `<span class="lcheck next" title="On your To Watch">★</span>` : ""}
@@ -2242,6 +2264,8 @@ function renderLeaving() {
     try { await addToWatchQuick(leavingItems[+b.dataset.goadd]); b.textContent = "Added ✓"; } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
   });
   body.querySelectorAll("[data-gowatched]").forEach(b => b.onclick = () => openWatched(towatch[+b.dataset.gowatched]));
+  body.querySelectorAll("[data-goseen]").forEach(b => b.onclick = () => hideLeaving(leavingItems[+b.dataset.goseen], "seen", b));
+  body.querySelectorAll("[data-gono]").forEach(b => b.onclick = () => hideLeaving(leavingItems[+b.dataset.gono], "no", b));
 }
 document.querySelectorAll(".tab[data-goscope]").forEach(b => b.onclick = () => { go.scope = b.dataset.goscope; renderLeaving(); });
 document.querySelectorAll(".tab[data-gotype]").forEach(b => b.onclick = () => { go.type = b.dataset.gotype; renderLeaving(); });
