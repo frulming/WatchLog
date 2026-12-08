@@ -1838,6 +1838,8 @@ function twInfo(i, mine) {
   return { onMine, fresh, rank: i.next ? 0 : onMine.length ? 1 : i.streaming.length ? (mine.size ? 3 : 2) : 4 };
 }
 const sgf = { type: "all" };
+const sgOpen = { Movie: false, TV: false };   // Suggested: Movies / TV shows sections, closed each time the tab is opened
+const mineSvc = sv => myServices().has(String(sv).toLowerCase());
 // Only services you have: show just those badges, and skip anything that's on none of them or already on your list.
 function visibleSuggestions() {
   const mine = myServices();
@@ -1958,8 +1960,12 @@ function renderSuggestions() {
     TV: "No TV picks yet. They come from shows you finish and rate 8 or higher, and shows you're watching now. Refreshed weekly.",
   };
   const section = (type, name) => {
-    const items = list.filter(x => x.type === type);
-    return `<section class="sg-sec"><h3>${name} <small>· ${items.length}</small></h3>
+    const items = list.filter(x => x.type === type), open = sgOpen[type];
+    const top = [...countBy(items, x => x.streaming.filter(sv => mineSvc(sv)))].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const head = `<button class="still-toggle nw-toggle" type="button" data-sgsec="${type}" aria-expanded="${open}">
+      <h3>${name} <small>· ${items.length}</small></h3>${top.length ? `<span class="still-sum">${esc(top.map(([sv, n]) => `${sv} ${n}`).join(" · "))}</span>` : ""}<span class="chev" aria-hidden="true">▸</span></button>`;
+    if (!open) return `<section class="sg-sec nw-sec">${head}</section>`;
+    return `<section class="sg-sec nw-sec">${head}
       ${items.length ? `<div class="suggest-grid">${items.map(card).join("")}</div>` : `<div class="sg-empty">${EMPTY[type]}</div>`}</section>`;
   };
   grid.innerHTML = sgf.type === "all" ? section("Movie", "Movies") + section("TV", "TV shows")
@@ -1967,8 +1973,10 @@ function renderSuggestions() {
   grid.querySelectorAll("[data-sgadd]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgadd, "add", b));
   grid.querySelectorAll("[data-sgno]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgno, "no", b));
   grid.querySelectorAll("[data-sgseen]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgseen, "seen", b));
+  grid.querySelectorAll("[data-sgsec]").forEach(b => b.onclick = () => { sgOpen[b.dataset.sgsec] = !sgOpen[b.dataset.sgsec]; renderSuggestions(); });
 }
-document.querySelectorAll(".tab[data-sgtype]").forEach(b => b.onclick = () => { sgf.type = b.dataset.sgtype; renderSuggestions(); });
+// Picking Movies or TV shows opens that section; All leaves them as they are.
+document.querySelectorAll(".tab[data-sgtype]").forEach(b => b.onclick = () => { sgf.type = b.dataset.sgtype; if (sgf.type !== "all") sgOpen[sgf.type] = true; renderSuggestions(); });
 async function actOnSuggestion(tmdbId, action, btn) {
   const x = suggestions.find(s => s.tmdb === tmdbId); if (!x) return;
   if (!getToken()) { openDlg(addForm); return; }
@@ -2864,6 +2872,7 @@ function renderList(view, all, items) {
 
 // ---------- Controls ----------
 document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => { if (t.dataset.view === "newweek" && state.view !== "newweek") { nwOpen.Movie = nwOpen.TV = false; }
+  if (t.dataset.view === "suggested" && state.view !== "suggested") { sgOpen.Movie = sgOpen.TV = false; }
   state.view = t.dataset.view; $("#search").value = ""; render(); });
 document.querySelectorAll(".tab[data-scope]").forEach(t => t.onclick = () => { state.chartScope = t.dataset.scope; render(); });
 $("#year").onchange = e => { state.year = +e.target.value; Object.values(filters).forEach(f => f.clear()); render(); };
