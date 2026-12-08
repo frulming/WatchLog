@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "9437",
+   "title": "Kiss the Girls",
+   "type": "Movie",
+   "year": "1997",
+   "poster": "https://image.tmdb.org/t/p/w342/a4P8PD9kvN0IZnDzsyurVs2WaJX.jpg",
+   "date": "2026-12-08"
+  },
+  {
    "tmdb": "11808",
    "title": "U.S. Marshals",
    "type": "Movie",
