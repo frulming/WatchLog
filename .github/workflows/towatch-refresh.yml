@@ -53,6 +53,13 @@ jobs:
           SEASONS_NOTIFY_FILE: ${{ runner.temp }}/new-seasons.md
         run: python scripts/watchlog.py --new-seasons
 
+      - name: Which To Watch movies are in theaters
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
+        run: python scripts/watchlog.py --theaters
+
       - name: Plot, cast and trailers for new titles
         continue-on-error: true
         env:

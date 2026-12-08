@@ -94,6 +94,14 @@ jobs:
           WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --details
 
+      - name: In theaters? (new To Watch movies)
+        if: steps.save.outputs.status == 'saved'
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
+        run: python scripts/watchlog.py --theaters --missing
+
       - name: Commit and push
         if: steps.save.outputs.status == 'saved'
         run: |
