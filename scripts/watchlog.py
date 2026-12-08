@@ -304,7 +304,8 @@ def kind_of(issue):
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
                          ("delete to watch:", "delete-towatch"), ("update settings:", "settings"),
                          ("dismiss suggestion:", "dismiss-suggestion"), ("save list:", "save-list"),
-                         ("delete list:", "delete-list")):
+                         ("delete list:", "delete-list"), ("save likes:", "save-likes"),
+                         ("import letterboxd:", "import-letterboxd")):
         if title.startswith(prefix):
             return kind
     if title.startswith("finish movie:"):
@@ -1264,7 +1265,8 @@ def from_issue():
                "edit-tv": edit_tv, "delete-tv": delete_tv,
                "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch,
                "settings": update_settings, "dismiss-suggestion": dismiss_suggestion,
-               "save-list": save_list, "delete-list": delete_list}.get(kind)
+               "save-list": save_list, "delete-list": delete_list, "save-likes": save_likes,
+               "import-letterboxd": import_letterboxd}.get(kind)
     try:
         if not handler:
             raise Problem("This issue isn't a WatchLog form (Add, Finish, Edit, Delete or a list).")
@@ -1293,6 +1295,7 @@ DETAILS_JSON = os.path.join(DATA, "details.json")
 DETAILS_PER_RUN = 300           # new lookups per run; the rest are picked up next time
 DETAILS_RETRY_DAYS = 30         # titles TMDB/OMDb didn't know are retried after this
 UPGRADES_PER_RUN = 250          # older entries brought up to date per daily refresh (OMDb allows 1,000 lookups a day)
+PATCHES_PER_RUN = 600           # entries given the TMDB-only v3 fields per daily refresh
 
 
 def detail_key(imdb_id="", kind="movie", tmdb_id=""):
@@ -1302,7 +1305,37 @@ def detail_key(imdb_id="", kind="movie", tmdb_id=""):
     return f"tmdb:{kind}:{tmdb_id}" if tmdb_id else ""
 
 
-DETAILS_VERSION = 2      # 2 = also awards, critic scores, age rating, writers, keywords, collection, seasons/episodes
+DETAILS_VERSION = 3      # 2 = also awards, critic scores, age rating, writers, keywords, collection, seasons/episodes
+                         # 3 = also the backdrop image and "More like this" (TMDB only)
+
+
+def tmdb_extras(kind, d):
+    """Backdrop and up to 10 recommended titles from a TMDB response fetched with recommendations."""
+    out = {}
+    if d.get("backdrop_path"):
+        out["backdrop"] = f"https://image.tmdb.org/t/p/w780{d['backdrop_path']}"
+    sim = []
+    for r in ((d.get("recommendations") or {}).get("results") or [])[:10]:
+        if not r.get("id"):
+            continue
+        sim.append({"id": str(r["id"]), "k": "tv" if kind == "tv" else "movie", "t": r.get("title") or r.get("name") or "",
+                    "y": (r.get("release_date") or r.get("first_air_date") or "")[:4],
+                    "p": f"https://image.tmdb.org/t/p/w185{r['poster_path']}" if r.get("poster_path") else ""})
+    if sim:
+        out["similar"] = sim
+    return out
+
+
+def patch_v3(entry):
+    """Bring a v2 entry to v3 with one TMDB call (no OMDb)."""
+    kind, _, tid = (entry.get("tmdb") or "").partition("/")
+    if kind in ("movie", "tv") and tid:
+        d = tmdb(f"/{kind}/{tid}", append_to_response="recommendations") or {}
+        if not d:
+            return entry
+        entry.update(tmdb_extras(kind, d))
+    entry["v"] = DETAILS_VERSION
+    return entry
 
 
 def us_certification(kind, d):
@@ -1334,7 +1367,7 @@ def fetch_details(kind, imdb_id="", tmdb_id=""):
         if tmdb_id:
             credits = "aggregate_credits" if kind == "tv" else "credits"
             extra = "release_dates" if kind == "movie" else "content_ratings"
-            d = tmdb(f"/{kind}/{tmdb_id}", append_to_response=f"videos,{credits},keywords,{extra}") or {}
+            d = tmdb(f"/{kind}/{tmdb_id}", append_to_response=f"videos,{credits},keywords,{extra},recommendations") or {}
             if d:
                 cast = (d.get(credits) or {}).get("cast") or []
                 crew = (d.get("credits") or {}).get("crew") or []
@@ -1361,6 +1394,7 @@ def fetch_details(kind, imdb_id="", tmdb_id=""):
                 orig = (d.get("original_title") or d.get("original_name") or "").strip()
                 if orig and orig != (d.get("title") or d.get("name") or "").strip():
                     out["original"] = orig
+                out.update(tmdb_extras(kind, d))
                 col = d.get("belongs_to_collection") or {}
                 if col.get("id"):
                     out["collection"] = {"id": col["id"], "name": col.get("name", "")}
@@ -1475,8 +1509,14 @@ def details(limit=DETAILS_PER_RUN):
             return True
     todo = [k for k in wanted if k not in store or stale(store[k])]
     # Entries saved before the extra fields existed get them too, a batch per run (each uses one OMDb lookup).
-    upgrade = [k for k in wanted if k in store and k not in todo and (store[k].get("v") or 1) < DETAILS_VERSION]
+    upgrade = [k for k in wanted if k in store and k not in todo and (store[k].get("v") or 1) < 2]
     todo += upgrade[:UPGRADES_PER_RUN if "--upgrade" in sys.argv else 0]
+    # v2 → v3 needs only TMDB (backdrop, More like this), so these go quicker and use no OMDb lookups.
+    patched = 0
+    if "--upgrade" in sys.argv:
+        for k in [k for k in wanted if k in store and store[k].get("v") == 2][:PATCHES_PER_RUN]:
+            store[k] = patch_v3(store[k]); patched += 1
+            time.sleep(0.03)
     added = missed = 0
     for k in todo[:limit]:
         kind, imdb_id, tmdb_id = wanted[k]
@@ -1495,7 +1535,8 @@ def details(limit=DETAILS_PER_RUN):
     left = max(0, len(todo) - limit)
     cols = collections(store, now)
     print(f"Details: {added} added, {missed} not found, {left} left for next run, {len(store)} total"
-          f" ({sum((v.get('v') or 1) < DETAILS_VERSION for v in store.values())} still to get the newer fields); {cols} collections looked up.")
+          f" ({sum((v.get('v') or 1) < DETAILS_VERSION for v in store.values())} still to get the newer fields, {patched} given backdrops/More like this);"
+          f" {cols} collections looked up.")
 
 
 # ---------- New this week (titles newly showing up on your services) ----------
@@ -1863,6 +1904,194 @@ def fmt_day(iso):
     return f"{d:%b} {d.day}, {d.year}"
 
 
+# ---------- Likes and Four Favorites ----------
+# data/likes.json: titles you've ❤️'d and up to four favorites. The dashboard sends both lists whole each time;
+# "Rev" keeps an older save from overwriting a newer one.
+LIKES_JSON = os.path.join(DATA, "likes.json")
+
+
+def save_likes(form):
+    old = load_json(LIKES_JSON) or {}
+    try:
+        rev = int(form.get("Rev", "") or 0)
+    except ValueError:
+        rev = 0
+    if rev and rev < int(old.get("rev") or 0):
+        return "↩︎ Skipped an older save of your likes (a newer one is already saved)."
+    try:
+        liked = json.loads(form.get("Liked", "") or "[]")
+        favs = json.loads(form.get("Favorites", "") or "[]")
+        assert isinstance(liked, list) and isinstance(favs, list)
+    except (ValueError, AssertionError):
+        raise Problem("Your likes didn't come through properly. Try again from the dashboard.")
+    clean = []
+    for x in liked[:2000]:
+        if isinstance(x, dict) and str(x.get("k", "")).strip():
+            clean.append({k: " ".join(str(x[k]).split())[:200] for k in ("k", "t", "y", "ty") if x.get(k)})
+    keys = {x["k"] for x in clean}
+    favs = [str(f) for f in favs if isinstance(f, str)][:4]
+    with open(LIKES_JSON, "w", encoding="utf-8") as f:
+        json.dump({"rev": rev, "liked": clean, "favorites": favs}, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    return f"❤️ Saved: {len(clean)} liked title{'s' if len(clean) != 1 else ''}, {len(favs)} favorite{'s' if len(favs) != 1 else ''}."
+
+
+# ---------- People (filmographies for the directors, writers and actors you watch most) ----------
+# data/people.json: for each person you've seen enough of, their films (and shows) from TMDB, so the dashboard
+# can say "you've seen 14 of 32". Loaded by the page only when you open someone.
+PEOPLE_JSON = os.path.join(DATA, "people.json")
+PEOPLE_PER_RUN = 60
+PEOPLE_MIN = {"Directing": 2, "Writing": 2, "Acting": 3}
+SKIP_GENRES = {99, 10763, 10764, 10767}          # documentary, news, reality, talk
+
+
+def frequent_people():
+    """{name: department} for people with enough titles in your log."""
+    store = load_json(DETAILS_JSON) or {}
+    counts = {"Directing": {}, "Writing": {}, "Acting": {}}
+    seen = set()
+    for kind, path, header, idx in (("movie", MOVIES_CSV, MOVIE_HEADER, 6), ("tv", TV_CSV, TV_HEADER, 9)):
+        for r in read_csv(path, header):
+            key = r[idx] if re.fullmatch(r"tt\d+", r[idx] or "") else ""
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            d = store.get(key) or {}
+            for dept, names in (("Directing", d.get("crew") if kind == "movie" else []), ("Writing", d.get("writers")),
+                                ("Acting", d.get("cast"))):
+                for n in set(names or []):
+                    counts[dept][n] = counts[dept].get(n, 0) + 1
+    out = {}
+    for dept in ("Acting", "Writing", "Directing"):          # directing wins when someone does both
+        for n, c in counts[dept].items():
+            if c >= PEOPLE_MIN[dept]:
+                out[n] = dept
+    return out
+
+
+def people():
+    if not TMDB_KEY:
+        sys.exit("TMDB_API_KEY secret is not set.")
+    now = today()
+    have = load_json(PEOPLE_JSON) or {}
+    want = frequent_people()
+    def stale(p):
+        try:
+            return (now - datetime.date.fromisoformat(p.get("fetched", ""))).days > 30
+        except ValueError:
+            return True
+    todo = [n for n in sorted(want) if n not in have or stale(have[n]) or have[n].get("dept") != want[n]]
+    out = {n: have[n] for n in want if n in have}
+    done = 0
+    for name in todo[:PEOPLE_PER_RUN]:
+        dept = want[name]
+        res = (tmdb("/search/person", query=name) or {}).get("results") or []
+        res = [r for r in res if (r.get("name") or "").lower() == name.lower()] or res[:1]
+        res.sort(key=lambda r: (r.get("known_for_department") != dept, -(r.get("popularity") or 0)))
+        if not res:
+            out[name] = {"fetched": now.isoformat(), "dept": dept, "credits": []}
+            continue
+        pid = res[0]["id"]
+        cc = tmdb(f"/person/{pid}/combined_credits") or {}
+        time.sleep(0.05)
+        jobs = {"Directing": ("Director",), "Writing": ("Screenplay", "Writer", "Story", "Novel", "Creator", "Author")}
+        rows = (cc.get("cast") or []) if dept == "Acting" else [c for c in cc.get("crew") or [] if c.get("job") in jobs[dept]]
+        if dept == "Directing":   # directors who also created shows: count those too
+            rows += [c for c in cc.get("crew") or [] if c.get("job") == "Creator"]
+        credits, ids = [], set()
+        for c in rows:
+            kind = c.get("media_type")
+            if kind not in ("movie", "tv") or not c.get("id") or (kind, c["id"]) in ids:
+                continue
+            if set(c.get("genre_ids") or []) & SKIP_GENRES:
+                continue
+            ch = (c.get("character") or "").lower()
+            if dept == "Acting" and (re.search(r"\b(self|himself|herself|themselves|narrator)\b", ch) or (kind == "tv" and (c.get("episode_count") or 0) < 3)):
+                continue
+            ids.add((kind, c["id"]))
+            credits.append({"id": str(c["id"]), "k": kind, "t": c.get("title") or c.get("name") or "",
+                            "y": (c.get("release_date") or c.get("first_air_date") or "")[:4],
+                            "p": c.get("poster_path") or "", "v": c.get("vote_count") or 0})
+        credits = sorted(credits, key=lambda c: -c["v"])[:60]          # their best-known 60
+        credits.sort(key=lambda c: c["y"] or "9999", reverse=True)
+        for c in credits:
+            c.pop("v", None)
+        p = res[0]
+        out[name] = {"id": pid, "dept": dept, "fetched": now.isoformat(), "credits": credits,
+                     "photo": f"https://image.tmdb.org/t/p/w185{p['profile_path']}" if p.get("profile_path") else ""}
+        done += 1
+    with open(PEOPLE_JSON, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        f.write("\n")
+    print(f"People: {len(out)} saved, {done} looked up, {max(0, len(todo) - PEOPLE_PER_RUN)} left for next run.")
+
+
+# ---------- Letterboxd import ----------
+# The dashboard reads your Letterboxd export (diary.csv / watched.csv / watchlist.csv) and sends it in batches as
+# "Import Letterboxd" issues. Each batch adds what isn't in WatchLog yet; extra details are looked up for up to
+# IMPORT_LOOKUPS titles per batch, and "Backfill IMDb details" fills in the rest.
+IMPORT_LOOKUPS = 150
+
+
+def import_letterboxd(form):
+    kind = form.get("Kind", "").strip().lower()
+    try:
+        items = json.loads(form.get("Items", "") or "[]")
+        assert isinstance(items, list)
+    except (ValueError, AssertionError):
+        raise Problem("The import didn't come through properly. Try again from the dashboard.")
+    if kind not in ("diary", "watchlist"):
+        raise Problem("Unknown import kind.")
+    lookups, added, skipped = 0, 0, 0
+    if kind == "watchlist":
+        rows = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+        logged = {(norm(r[0]), r[1]) for r in read_csv(MOVIES_CSV, MOVIE_HEADER)}
+        for x in items[:400]:
+            t, y = " ".join(str(x.get("t", "")).split())[:200], str(x.get("y", ""))
+            y = y if re.fullmatch(r"\d{4}", y) else ""
+            if not t or any(norm(r[0]) == norm(t) and r[1] == "Movie" and (not y or not r[2] or r[2] == y) for r in rows):
+                skipped += 1
+                continue
+            r = [t, "Movie", y, "From Letterboxd", today().isoformat(), "", "", "", "", "", "", "", "", "", ""]
+            if lookups < IMPORT_LOOKUPS:
+                refresh_row(r); lookups += 1
+            rows.append(r); added += 1
+        write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
+        return f"📥 Letterboxd watchlist: added {added} to To Watch, skipped {skipped} already there."
+    rows = read_csv(MOVIES_CSV, MOVIE_HEADER)
+    have = {(norm(r[0]), r[1], r[8]) for r in rows}
+    have_any = {(norm(r[0]), r[1]) for r in rows}
+    for x in items[:400]:
+        t = " ".join(str(x.get("t", "")).split())[:200]
+        y = str(x.get("y", ""))
+        d = str(x.get("d", ""))[:10]
+        if not t or not re.fullmatch(r"\d{4}", y):
+            skipped += 1
+            continue
+        d = d if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else ""
+        if (norm(t), y, d) in have or (not d and (norm(t), y) in have_any):
+            skipped += 1
+            continue
+        try:
+            r10 = float(x.get("r") or 0) * 2
+        except (TypeError, ValueError):
+            r10 = 0
+        rating = (str(int(r10)) if r10 == int(r10) else str(r10)) if r10 else ""
+        match = None
+        if lookups < IMPORT_LOOKUPS and OMDB_KEY:
+            match = lookup(t, int(y), "", "movie"); lookups += 1
+        status = "Rewatch" if str(x.get("rw", "")).lower() in ("yes", "true", "1") else "New"
+        rows.append([t, int(y), decade_of(int(y)), rating, match["country"] if match else "", status,
+                     match["imdb"] if match else "", (match["poster"] or "-") if match and match["imdb"] else "", d]
+                    + movie_extras(match) + ["", "", " ".join(str(x.get("n", "")).split())[:500]])
+        have.add((norm(t), y, d)); have_any.add((norm(t), y))
+        added += 1
+    write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
+    rest = added - lookups if added > lookups else 0
+    return (f"📥 Letterboxd: added {added} movie{'s' if added != 1 else ''} to your log, skipped {skipped} already there."
+            + (f" {rest} still need details: run **Actions → Backfill IMDb details**." if rest else ""))
+
+
 # ---------- Lists ----------
 # Your own lists (a Bond marathon, Comedy specials…). The dashboard sends the whole list each time;
 # "Rev" (a timestamp) keeps an older save from overwriting a newer one if they run out of order.
@@ -2078,6 +2307,8 @@ if __name__ == "__main__":
         new_arrivals(force="--force" in sys.argv)
     elif "--new-seasons" in sys.argv:
         new_seasons()
+    elif "--people" in sys.argv:
+        people()
     elif "--theaters" in sys.argv:
         theaters(only_missing="--missing" in sys.argv)
     elif "--details" in sys.argv:
