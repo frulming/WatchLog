@@ -155,6 +155,10 @@
   .pick-t small { color: var(--text-secondary); }
   .pick-r { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,.75); color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 5px; border-radius: 4px; }
 
+  #list-table.fixed-cols { table-layout: fixed; }
+  #list-table.fixed-cols th { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cell-clip { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cell-dim { color: var(--text-secondary); }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
   th { color: var(--text-secondary); font-weight: 600; font-size: 12.5px; }
@@ -1489,12 +1493,12 @@ const VIEWS = {
       { dim: "country", title: "Country of origin" },
     ],
     cols: [
-      { k: "kind", h: "Type", v: i => i.kind === "movie" ? "Movie" : "TV", html: i => `<span class="pill">${i.kind === "movie" ? "Movie" : "TV"}</span>` },
-      { k: "title", h: "Title", v: i => i.title, html: titleCell },
-      { k: "date", h: "Date", v: i => i.state === "Watching" ? Infinity : i.date ? +i.date : 0, html: i => i.state === "Watching" ? watchingPill : i.date ? fmtDate(i.date) : "—" },
-      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
-      { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
-      { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
+      { k: "kind", h: "Type", w: 7, v: i => i.kind === "movie" ? "Movie" : "TV", html: i => `<span class="pill">${i.kind === "movie" ? "Movie" : "TV"}</span>` },
+      { k: "title", h: "Title", w: 34, v: i => i.title, html: titleCell },
+      { k: "date", h: "Date", w: 10, v: i => i.state === "Watching" ? Infinity : i.date ? +i.date : 0, html: i => i.state === "Watching" ? watchingPill : i.date ? fmtDate(i.date) : "—" },
+      { k: "rating", h: "Rating", num: true, w: 12, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
+      { k: "country", h: "Country", w: 15, v: i => i.country, html: i => `<span class="cell-clip" title="${esc(i.country || "")}">${esc(i.country || "—")}</span>` },
+      { k: "status", h: "Status", w: 9, v: i => i.status, html: i => esc(i.status) },
     ],
     search: i => [i.title, i.country, i.status, i.state, i.note || ""],
   },
@@ -1517,15 +1521,17 @@ const VIEWS = {
       ];
     },
     cols: [
-      { k: "order", h: "#", num: true, v: i => i.order, html: i => i.order },
-      { k: "title", h: "Movie", v: i => i.title, html: titleCell },
-      { k: "year", h: "Released", num: true, v: i => i.year || 0, html: i => i.year || "" },
-      { k: "date", h: "Watched", v: i => i.date ? +i.date : 0, html: i => i.date ? fmtDate(i.date) : "—" },
-      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
-      { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
-      { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
+      { k: "order", h: "#", num: true, w: 5, v: i => i.order, html: i => i.order },
+      { k: "title", h: "Movie", w: 26, v: i => i.title, html: titleCell },
+      { k: "director", h: "Director", w: 16, v: i => (i.directors || [])[0] || "~", html: i => (i.directors || []).length
+        ? `<span class="cell-clip" title="${esc(i.directors.join(", "))}">${esc(i.directors.join(", "))}</span>` : `<span class="cell-dim">—</span>` },
+      { k: "year", h: "Released", num: true, w: 8, v: i => i.year || 0, html: i => i.year || "" },
+      { k: "date", h: "Watched", w: 8, v: i => i.date ? +i.date : 0, html: i => i.date ? fmtDate(i.date) : "—" },
+      { k: "rating", h: "Rating", num: true, w: 11, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
+      { k: "country", h: "Country", w: 14, v: i => i.country, html: i => `<span class="cell-clip" title="${esc(i.country || "")}">${esc(i.country || "—")}</span>` },
+      { k: "status", h: "Status", w: 9, v: i => i.status, html: i => esc(i.status) },
     ],
-    search: i => [i.title, i.country, i.status, i.year, i.note || ""],
+    search: i => [i.title, i.country, i.status, i.year, i.note || "", (i.directors || []).join(" ")],
   },
   tv: {
     title: "TV seasons",
@@ -1541,15 +1547,15 @@ const VIEWS = {
       { dim: "country", title: "Country of origin" },
     ],
     cols: [
-      { k: "title", h: "Show", v: i => i.title, html: titleCell },
-      { k: "season", h: "Season", num: true, v: i => i.season, html: i => i.season },
-      { k: "start", h: "Started", v: i => i.start ? +i.start : 0, html: i => i.start ? fmtDate(i.start, i.start.getFullYear() !== state.year) : "—" },
-      { k: "date", h: "Finished", v: i => i.state === "Watching" ? Infinity : i.date ? +i.date : 0, html: i => i.state === "Watching" ? watchingPill : i.date ? fmtDate(i.date) : "—" },
-      { k: "days", h: "Days", num: true, v: i => i.state === "Watching" ? daySoFar(i) || 0 : i.days || 0,
+      { k: "title", h: "Show", w: 28, v: i => i.title, html: titleCell },
+      { k: "season", h: "Season", num: true, w: 7, v: i => i.season, html: i => i.season },
+      { k: "start", h: "Started", w: 9, v: i => i.start ? +i.start : 0, html: i => i.start ? fmtDate(i.start, i.start.getFullYear() !== state.year) : "—" },
+      { k: "date", h: "Finished", w: 9, v: i => i.state === "Watching" ? Infinity : i.date ? +i.date : 0, html: i => i.state === "Watching" ? watchingPill : i.date ? fmtDate(i.date) : "—" },
+      { k: "days", h: "Days", num: true, w: 7, v: i => i.state === "Watching" ? daySoFar(i) || 0 : i.days || 0,
         html: i => i.state === "Watching" ? (daySoFar(i) ? `<span class="dim-year">day ${daySoFar(i)}</span>` : "") : i.days || "" },
-      { k: "rating", h: "Rating", num: true, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
-      { k: "country", h: "Country", v: i => i.country, html: i => esc(i.country || "—") },
-      { k: "status", h: "Status", v: i => i.status, html: i => esc(i.status) },
+      { k: "rating", h: "Rating", num: true, w: 12, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
+      { k: "country", h: "Country", w: 15, v: i => i.country, html: i => `<span class="cell-clip" title="${esc(i.country || "")}">${esc(i.country || "—")}</span>` },
+      { k: "status", h: "Status", w: 9, v: i => i.status, html: i => esc(i.status) },
     ],
     search: i => [i.title, i.country, i.status, i.state, "season " + i.season, i.note || ""],
   },
@@ -2792,7 +2798,11 @@ function renderList(view, all, items) {
   else rows.sort((a, b) => (b.state === "Watching") - (a.state === "Watching") || (b.date || 0) - (a.date || 0) || b.order - a.order);
   const t = $("#list-table");
   const editable = !!slug;
-  t.innerHTML = `<thead><tr>${view.cols.map(c => `<th data-k="${c.k}" class="c-${c.k}${c.num ? " num" : ""}"${ss.key === c.k ? ` aria-sort="${ss.asc ? "ascending" : "descending"}"` : ""}>${c.h}</th>`).join("")}${editable ? `<th class="noclick"><span class="sr">Edit</span></th>` : ""}</tr></thead>
+  // Fixed column shares on wider screens, so the title column doesn't soak up all the spare width.
+  const fixedCols = !narrow.matches && view.cols.every(c => c.w);
+  t.classList.toggle("fixed-cols", fixedCols);
+  t.innerHTML = (fixedCols ? `<colgroup>${view.cols.map(c => `<col style="width:${c.w}%">`).join("")}${editable ? `<col style="width:4%">` : ""}</colgroup>` : "")
+    + `<thead><tr>${view.cols.map(c => `<th data-k="${c.k}" class="c-${c.k}${c.num ? " num" : ""}"${ss.key === c.k ? ` aria-sort="${ss.asc ? "ascending" : "descending"}"` : ""}>${c.h}</th>`).join("")}${editable ? `<th class="noclick"><span class="sr">Edit</span></th>` : ""}</tr></thead>
     <tbody>${rows.map(i => `<tr>${view.cols.map(c => `<td class="c-${c.k}${c.num ? " num" : ""}">${c.html(i)}</td>`).join("")}${editable
         ? `<td class="act-cell"><div class="tw-acts">${i.state === "Watching" ? `
           <button class="btn ghost" type="button" data-lfinish="${i.row}">Finish</button>
@@ -4466,7 +4476,7 @@ function moveActive(step) {
 }
 const narrow = window.matchMedia("(max-width: 760px)");
 const setPlaceholder = () => { gInput.placeholder = narrow.matches ? "Search" : "Find any title or person"; };
-setPlaceholder(); narrow.addEventListener("change", setPlaceholder);
+setPlaceholder(); narrow.addEventListener("change", () => { setPlaceholder(); if (LIST_VIEWS.includes(state.view)) render(); });
 function searchFor(text) { gInput.value = text; gInput.focus(); showResults(); }
 gInput.addEventListener("input", showResults);
 gInput.addEventListener("focus", () => { if (gQuiet) { gQuiet = false; return; } if (gInput.value.trim()) showResults(); });
