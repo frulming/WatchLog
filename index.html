@@ -1497,7 +1497,7 @@ const VIEWS = {
       { k: "title", h: "Title", w: 34, v: i => i.title, html: titleCell },
       { k: "date", h: "Date", w: 10, v: i => i.state === "Watching" ? Infinity : i.date ? +i.date : 0, html: i => i.state === "Watching" ? watchingPill : i.date ? fmtDate(i.date) : "—" },
       { k: "rating", h: "Rating", num: true, w: 12, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
-      { k: "country", h: "Country", w: 15, v: i => i.country, html: i => `<span class="cell-clip" title="${esc(i.country || "")}">${esc(i.country || "—")}</span>` },
+      { k: "country", h: "Country", w: 15, v: i => i.country, html: i => i.country ? `<span class="cell-clip"><button class="who" type="button" data-ctry="${esc(i.country)}" title="Everything you've watched from ${esc(i.country)}">${esc(i.country)}</button></span>` : `<span class="cell-dim">—</span>` },
       { k: "status", h: "Status", w: 9, v: i => i.status, html: i => esc(i.status) },
     ],
     search: i => [i.title, i.country, i.status, i.state, i.note || ""],
@@ -1524,11 +1524,11 @@ const VIEWS = {
       { k: "order", h: "#", num: true, w: 5, v: i => i.order, html: i => i.order },
       { k: "title", h: "Movie", w: 26, v: i => i.title, html: titleCell },
       { k: "director", h: "Director", w: 16, v: i => (i.directors || [])[0] || "~", html: i => (i.directors || []).length
-        ? `<span class="cell-clip" title="${esc(i.directors.join(", "))}">${esc(i.directors.join(", "))}</span>` : `<span class="cell-dim">—</span>` },
+        ? `<span class="cell-clip" title="${esc(i.directors.join(", "))}">${i.directors.map(d => `<button class="who" type="button" data-who="${esc(d)}" title="More by ${esc(d)}">${esc(d)}</button>`).join(", ")}</span>` : `<span class="cell-dim">—</span>` },
       { k: "year", h: "Released", num: true, w: 8, v: i => i.year || 0, html: i => i.year || "" },
       { k: "date", h: "Watched", w: 8, v: i => i.date ? +i.date : 0, html: i => i.date ? fmtDate(i.date) : "—" },
       { k: "rating", h: "Rating", num: true, w: 11, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
-      { k: "country", h: "Country", w: 14, v: i => i.country, html: i => `<span class="cell-clip" title="${esc(i.country || "")}">${esc(i.country || "—")}</span>` },
+      { k: "country", h: "Country", w: 14, v: i => i.country, html: i => i.country ? `<span class="cell-clip"><button class="who" type="button" data-ctry="${esc(i.country)}" title="Everything you've watched from ${esc(i.country)}">${esc(i.country)}</button></span>` : `<span class="cell-dim">—</span>` },
       { k: "status", h: "Status", w: 9, v: i => i.status, html: i => esc(i.status) },
     ],
     search: i => [i.title, i.country, i.status, i.year, i.note || "", (i.directors || []).join(" ")],
@@ -1554,7 +1554,7 @@ const VIEWS = {
       { k: "days", h: "Days", num: true, w: 7, v: i => i.state === "Watching" ? daySoFar(i) || 0 : i.days || 0,
         html: i => i.state === "Watching" ? (daySoFar(i) ? `<span class="dim-year">day ${daySoFar(i)}</span>` : "") : i.days || "" },
       { k: "rating", h: "Rating", num: true, w: 12, v: i => Number.isFinite(i.rating) ? i.rating : -1, html: i => starsHTML(i.rating) },
-      { k: "country", h: "Country", w: 15, v: i => i.country, html: i => `<span class="cell-clip" title="${esc(i.country || "")}">${esc(i.country || "—")}</span>` },
+      { k: "country", h: "Country", w: 15, v: i => i.country, html: i => i.country ? `<span class="cell-clip"><button class="who" type="button" data-ctry="${esc(i.country)}" title="Everything you've watched from ${esc(i.country)}">${esc(i.country)}</button></span>` : `<span class="cell-dim">—</span>` },
       { k: "status", h: "Status", w: 9, v: i => i.status, html: i => esc(i.status) },
     ],
     search: i => [i.title, i.country, i.status, i.state, "season " + i.season, i.note || ""],
@@ -2810,6 +2810,8 @@ function renderList(view, all, items) {
           <button class="edit-btn" type="button" data-kind="${i.kind}" data-row="${i.row}" aria-label="Edit ${esc(i.title)}${i.kind === "season" ? " season " + i.season : ""}" title="Edit or delete">✎</button></div></td>` : ""}</tr>`).join("") ||
       `<tr><td colspan="${view.cols.length + (editable ? 1 : 0)}" style="color:var(--text-secondary);padding:16px 8px">Nothing matches.</td></tr>`}</tbody>`;
   t.querySelectorAll(".edit-btn").forEach(b => b.onclick = () => openEdit(b.dataset.kind === "movie" ? movieByRow(+b.dataset.row) : seasons[+b.dataset.row]));
+  t.querySelectorAll("[data-who]").forEach(b => b.onclick = () => openPerson(b.dataset.who));
+  t.querySelectorAll("[data-ctry]").forEach(b => b.onclick = () => openCountry(b.dataset.ctry));
   // Movies and TV can also be shown as a poster wall (same search, filters and sort as the list).
   const scope = curScope(), canWall = scope === "movies" || scope === "tv", wall = canWall && listLook()[scope] === "posters";
   $("#lv-toggle").hidden = !canWall;
@@ -4516,6 +4518,14 @@ function renderHighlight() {
   $("#hl-list").innerHTML = list.length ? list.map(row).join("")
     : `<li class="hl-empty">${note ? esc(note) : `No ${hlTab === "movies" ? "movies" : "TV shows"} match.`}</li>`;
   $("#hl-list").scrollTop = 0;
+}
+// Everything you've watched from one country, every year: movies and finished seasons, best rated first.
+function openCountry(c) {
+  const items = [...movies, ...seasons.filter(s => s.state === "Finished")].filter(i => i.country === c)
+    .sort((a, b) => (Number.isFinite(b.rating) ? b.rating : -1) - (Number.isFinite(a.rating) ? a.rating : -1) || (b.date || 0) - (a.date || 0));
+  const m = items.filter(i => i.kind === "movie").length, tv = items.length - m;
+  openHighlight({ title: `From ${c} · ${[m ? plural(m, "movie") : "", tv ? plural(tv, "TV season") : ""].filter(Boolean).join(", ")}`, items,
+    tab: curScope() === "tv" && tv ? "tv" : undefined });
 }
 function openHighlight(L) {
   if (!L) return;
