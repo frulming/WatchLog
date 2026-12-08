@@ -27,6 +27,11 @@ Your dashboard is at **https://YOUR-GITHUB-NAME.github.io/WatchLog/** (the repo 
 7. **Pick your streaming services:** dashboard → **To Watch → My services**.
 
 Optional:
+- **Leaving soon** (what's about to leave your services, and when things arrive on them): get a free key for the
+  [Streaming Availability API](https://rapidapi.com/movie-of-the-night-movie-of-the-night-default/api/streaming-availability):
+  sign up for RapidAPI → **Subscribe to Test** → pick the free **Basic** plan (no card needed) → copy the **X-RapidAPI-Key** shown on the API's page.
+  Add it as a repository secret named `STREAMING_AVAILABILITY_KEY`, then run **Actions → Refresh streaming info** once. The free plan allows
+  100 requests a day; the daily refresh uses about 10 to 30.
 - **Not in US Central time?** **Settings → Secrets and variables → Actions → Variables → New repository variable**:
   `WATCHLOG_TZ` = your time zone, e.g. `America/New_York` or `America/Los_Angeles`. ("Today" for new entries and email dates use it.)
 - **On your phone:** open the dashboard in Safari and tap **Install** (Share → Add to Home Screen).
@@ -63,6 +68,10 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Mark what I can actually watch | **To Watch → My services** (titles on them go to the top; you get an email when one arrives) |
 | Keep something at the top of To Watch | ☆ on its row (★ = Next up) |
 | Find something short | To Watch → **Under 100 min** / **Under 2 hrs** |
+| Filter by genre, decade or rating | **⚙ Filters** next to the search box on All, Movies, TV and To Watch: genre, decade, your rating (3★ and up, 4★ and up, 5★, unrated) and, on To Watch, which of your services it's on. Filters stack, show as chips you can remove with ×, and are remembered on that device |
+| See what's leaving my services | **Leaving soon** tab: titles about to leave your services in the next 45 days, grouped by this week / next week / later. **On my To Watch** (the number on the tab counts those leaving within 2 weeks) or **Everything**. To Watch titles that are leaving also get a **⏳ Leaves Netflix Dec 10** badge. Needs the `STREAMING_AVAILABILITY_KEY` secret (see Optional under Setup) |
+| See upcoming dates for my To Watch list | To Watch → **📅 Calendar** (next to List / Posters): theater openings, rent/buy dates, premieres of To Watch shows, when a title comes to or leaves one of your services, and new seasons of shows you watch, by date |
+| Share my year | **Overview → year in review → 📤 Share**: makes a tall (Stories) or square image with your totals, top rated posters and highlights. On iPhone **Share…** opens the share sheet; anywhere else, **Download** |
 | See the year's highlights | **Overview** → year in review (top rated, favourite genre/director, you vs. IMDb) |
 | Install it as an app | Tap **Install** on the banner (phones) or **📲 Install app** at the bottom of the page. On iPhone it shows the steps: **Share → Add to Home Screen**. Chrome and Android install with one tap; Mac Safari uses **File → Add to Dock**. The installed app works offline with the last data it loaded, refreshes itself when you come back to it, and has a **↻** button. It keeps its own storage, so it asks for the GitHub token once more |
 | Log something from my To Watch list | **To Watch** tab → **Watched it** (it's then removed from the list) |
@@ -100,6 +109,7 @@ The shortcut opens WatchLog in **Safari**, not the Home Screen app (iPhone doesn
 - [`data/new-arrivals.csv`](data/new-arrivals.csv) is **New this week**. Streaming services don't publish what they add, so once a week the job takes a snapshot of each of your services' catalogue (the 400 most popular movies and 400 shows on each, from TMDB/JustWatch) and lists what wasn't there the week before. `data/arrivals-seen.json` is that snapshot. The very first run only takes the snapshot. Now and then a title that was already there but just became popular enough to make the top 400 shows up too.
 - [`data/details.json`](data/details.json): for each title, the plot, tagline, cast, director or creator and trailer (TMDB), plus the age rating, writers, keywords, collection, original title, awards and Rotten Tomatoes / Metacritic scores (OMDb, from IMDb), and for TV the number of seasons and episodes (used for **hours of TV** in the year in review). New titles get all of it when they're saved; older ones are brought up to date 250 a day by the daily refresh (or run **Actions → Backfill IMDb details** to speed it up).
 - [`data/theaters.json`](data/theaters.json): To Watch movies that are **in US theaters** (🎬, linking to Fandango for showtimes), **coming to theaters** (with the date), or **just out to rent or buy** (shown only if it isn't on one of your services). From TMDB's US release dates; checked by the daily refresh and when you add a movie to To Watch. The **🎬 In theaters** chip on To Watch filters to those.
+- [`data/leaving.json`](data/leaving.json): what's **leaving** your services in the next 45 days and what's **arriving** on them, from the [Streaming Availability API](https://www.movieofthenight.com/about/api) (only dates the services have announced). Checked by the daily refresh when the `STREAMING_AVAILABILITY_KEY` secret is set. `data/theaters.json` also has premiere dates for the shows on your To Watch list (`shows`), used by the calendar.
 - [`data/collections.json`](data/collections.json): every film in each collection you've watched from (James Bond, Fast & Furious…), so a title's details can show *you've seen 7 of 25* and make the whole collection into a List.
 - [`data/new-seasons.json`](data/new-seasons.json): upcoming seasons of shows you've logged (and not dropped): *announced*, *premieres on a date*, then *out* once it airs. Seasons already out when first seen are ignored. Checked by the daily refresh; the first run only takes stock, so emails start from the next change.
 - [`data/lists.json`](data/lists.json): your lists. Saved from the dashboard (each change is a **Save list** issue); titles without an IMDb ID or poster are looked up when the list is saved.
