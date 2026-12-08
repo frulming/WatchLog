@@ -1928,7 +1928,7 @@ LEAVING_JSON = os.path.join(DATA, "leaving.json")
 SA_KEY = os.environ.get("STREAMING_AVAILABILITY_KEY", "").strip()
 SA_HOST = "streaming-availability.p.rapidapi.com"
 LEAVING_DAYS = 30          # the API allows at most 31 days ahead
-LEAVING_MAX_PAGES = 4       # per service and change type (25 titles a page)
+LEAVING_MAX_PAGES = 8       # per service and change type (25 titles a page)
 SA_BUDGET = 80              # requests per run (the free plan allows 100 a day)
 SA_OPTION_TYPES = {"subscription", "free"}
 
