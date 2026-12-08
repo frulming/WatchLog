@@ -233,6 +233,24 @@
 }
 ]
 },
+"142680": {
+"fetched": "2026-12-08",
+"name": "Alex Cross Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/a4P8PD9kvN0IZnDzsyurVs2WaJX.jpg",
+"title": "Kiss the Girls",
+"tmdb": "9437",
+"year": "1997"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/1YtsND7vSNymylnOSzgg3DdVFMB.jpg",
+"title": "Along Came a Spider",
+"tmdb": "2043",
+"year": "2001"
+}
+]
+},
 "1434561": {
 "fetched": "2026-12-07",
 "name": "The Super Mario Collection",
@@ -1622,6 +1640,30 @@
 "title": "Rebel Moon - Part Two: The Scargiver",
 "tmdb": "934632",
 "year": "2024"
+}
+]
+},
+"962619": {
+"fetched": "2026-12-08",
+"name": "Agatha Christie Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/c9RzNEpejLkEBVH7cGNekpec8hS.jpg",
+"title": "Agatha and the Truth of Murder",
+"tmdb": "570352",
+"year": "2018"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/vpKLc5LCxuI7VJ57ZYIpAEpF0bp.jpg",
+"title": "Agatha and the Curse of Ishtar",
+"tmdb": "655730",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/irV5m9TNccLSluETdX2KNy6noGp.jpg",
+"title": "Agatha and the Midnight Murders",
+"tmdb": "749395",
+"year": "2020"
 }
 ]
 },
