@@ -251,6 +251,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "1127110",
+   "title": "Diablo",
+   "type": "Movie",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/uFQduVyYIinJy3eLjozgfl6Xtcn.jpg",
+   "date": "2026-12-08"
+  },
+  {
    "tmdb": "8839",
    "title": "Casper",
    "type": "Movie",
