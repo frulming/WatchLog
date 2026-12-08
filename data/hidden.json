@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "4608",
+   "title": "30 Rock",
+   "type": "TV",
+   "year": "2006",
+   "poster": "https://image.tmdb.org/t/p/w342/eYYQWACx7ttUzRwTNYuo6zveqpE.jpg",
+   "date": "2026-12-08"
+  },
+  {
    "tmdb": "524",
    "title": "Casino",
    "type": "Movie",
