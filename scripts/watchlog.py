@@ -953,7 +953,7 @@ def suggest(force=False):
             return
     settings = load_settings()
     mine = {norm(x) for x in settings.get("services", [])}
-    dismissed = {str(x) for x in settings.get("dismissed", [])}
+    dismissed = {str(x) for x in settings.get("dismissed", []) + settings.get("seen", [])}
     movies = read_csv(MOVIES_CSV, MOVIE_HEADER)
     tv = read_csv(TV_CSV, TV_HEADER)
     towatch = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
@@ -1057,10 +1057,14 @@ def dismiss_suggestion(form):
     if not tid.isdigit():
         raise Problem("This suggestion is missing its TMDB ID. Refresh the dashboard and try again.")
     settings = load_settings()
-    settings["dismissed"] = list(dict.fromkeys([*map(str, settings.get("dismissed", [])), tid]))
+    # "Seen it" goes in its own list: it only keeps the title out of Suggested / New this week. Neither list
+    # changes which titles the suggestions are based on (those come from your ratings).
+    seen = (form.get("Reason", "") or "").strip().lower() == "seen"
+    field = "seen" if seen else "dismissed"
+    settings[field] = list(dict.fromkeys([*map(str, settings.get(field, [])), tid]))
     save_settings(settings)
     drop_suggestion(tmdb_id=tid)
-    return f"✅ Won't suggest **{title or tid}** again."
+    return f"✅ Noted that you've seen **{title or tid}**; it won't be suggested again." if seen else f"✅ Won't suggest **{title or tid}** again."
 
 
 # ---------- Monthly recap ----------
@@ -1590,7 +1594,7 @@ def new_arrivals(force=False):
         | {key(r[0]) for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER)}
     known_ids = {r[6] for r in read_csv(MOVIES_CSV, MOVIE_HEADER)} | {r[9] for r in read_csv(TV_CSV, TV_HEADER)} \
         | {r[5] for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER)} | {r[6] for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER)}
-    dismissed = {str(x) for x in settings.get("dismissed", [])}
+    dismissed = {str(x) for x in settings.get("dismissed", []) + settings.get("seen", [])}
 
     cands, newly = {}, {}
     for svc, ids in providers.items():
