@@ -108,6 +108,7 @@
   .act img { width: 40px; border-radius: 4px; flex: none; }
   .act .txt { flex: 1; } .act .txt a { color: var(--series-1); }
   .act .dim { color: var(--text-secondary); }
+  .act { transition: opacity .4s, transform .4s; } .act.fading { opacity: 0; transform: translateY(-6px); }
   .x { background: none; border: 0; color: var(--text-secondary); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; }
 
   /* Watching now */
@@ -1978,10 +1979,20 @@ async function toggleNext(i, btn) {
     alertBox(`Couldn't update ${esc(i.title)}: ${esc(ex.message)}`);
   } finally { btn.disabled = false; }
 }
-function alertBox(html) {
-  const box = document.createElement("div"); box.className = "act err";
+function alertBox(html, ok) {
+  const box = document.createElement("div"); box.className = "act " + (ok ? "ok" : "err");
   box.innerHTML = `<div class="txt">${html}</div><button class="x" type="button" aria-label="Dismiss">×</button>`;
   box.querySelector(".x").onclick = () => box.remove(); $("#activity").prepend(box);
+  if (ok) autoHide(box);
+}
+// Success messages clear themselves after 10 seconds (the timer pauses while the pointer is on one).
+// Errors stay until dismissed so they aren't missed.
+function autoHide(box, ms = 10000) {
+  let t;
+  const start = () => { clearTimeout(t); t = setTimeout(() => { box.classList.add("fading"); setTimeout(() => box.remove(), 400); }, ms); };
+  box.addEventListener("mouseenter", () => clearTimeout(t));
+  box.addEventListener("mouseleave", start);
+  start();
 }
 
 function renderYears() {
@@ -2404,14 +2415,14 @@ function follow(num, what) {
     const pm = done.match(/<img src="(https:\/\/[^"]+)"/);
     if (pm) { const img = document.createElement("img"); img.src = pm[1]; img.alt = ""; img.referrerPolicy = "no-referrer"; box.prepend(img); }
     const detail = `✅ ${esc(first)}` + (mt ? `<br>Matched: <a href="${esc(mt[2])}" target="_blank" rel="noopener">${esc(mt[1])}</a>` : "");
-    if (/Nothing changed\./.test(first)) { set(detail, "ok"); return; }
+    if (/Nothing changed\./.test(first)) { set(detail, "ok"); autoHide(box); return; }
     set(`${detail}<br><span class="dim">Updating the dashboard…</span>`, "ok");
     const before = lastText;
     for (let i = 0; i < 30; i++) {
       await sleep(10000);
-      try { if ((await loadData()) !== before) { set(`${detail}<br><span class="dim">It's on the dashboard.</span>`, "ok"); return; } } catch {}
+      try { if ((await loadData()) !== before) { set(`${detail}<br><span class="dim">It's on the dashboard.</span>`, "ok"); autoHide(box); return; } } catch {}
     }
-    set(`${detail}<br><span class="dim">Saved. Refresh the page in a minute to see it.</span>`, "ok");
+    set(`${detail}<br><span class="dim">Saved. Refresh the page in a minute to see it.</span>`, "ok"); autoHide(box);
   })();
 }
 
@@ -2445,7 +2456,7 @@ tokenForm.onsubmit = async e => {
   e.preventDefault();
   const t = $("#tok").value.trim(); if (!t) return;
   setToken(t);
-  try { await gh("/issues?per_page=1"); $("#tok").value = ""; if (pending && pending !== tokenForm) openDlg(pending); else { dlg.close(); alertBox("Token saved. You can add and change things on this device now."); } }
+  try { await gh("/issues?per_page=1"); $("#tok").value = ""; if (pending && pending !== tokenForm) openDlg(pending); else { dlg.close(); alertBox("Token saved. You can add and change things on this device now.", true); } }
   catch (ex) { setToken(""); err($("#tok-msg"), `That token didn't work: ${esc(ex.message)}. Check it's for <b>${esc(slug)}</b> with Issues: Read and write.`); }
 };
 
@@ -3675,7 +3686,7 @@ $("#lbx-go").onclick = async () => {
         `Letterboxd ${kind} (${plural(items.length, "title")})`);
     }
     lbxDlg.close();
-    alertBox(`Importing from Letterboxd in ${jobs.length === 1 ? "1 batch" : `${jobs.length} batches`}. It takes a few minutes; details like posters and genres fill in over the next day.`);
+    alertBox(`Importing from Letterboxd in ${jobs.length === 1 ? "1 batch" : `${jobs.length} batches`}. It takes a few minutes; details like posters and genres fill in over the next day.`, true);
   } catch (ex) { handleGhError(ex, $("#lbx-msg")); } finally { btn.disabled = false; }
 };
 $("#lbx-link").onclick = openLetterboxd;
