@@ -19859,13 +19859,6 @@
 "Joanna Calo"
 ]
 },
-"tt2098864": {
-"fetched": "2026-12-07",
-"v": 3,
-"writers": [
-"Blake Martin"
-]
-},
 "tt21364552": {
 "awards": "2 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2cCSGcoomsqaVvBM32HSOcYITqV.jpg",
@@ -30761,6 +30754,124 @@
 "v": 3,
 "writers": [
 "Matthew Fogel"
+]
+},
+"tt6772950": {
+"awards": "1 win & 2 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/eQ5xu2pQ5Kergubto5PbbUzey28.jpg",
+"cast": [
+"Lucy Hale",
+"Nolan Gerard Funk",
+"Violett Beane",
+"Tyler Posey",
+"Hayden Szeto",
+"Aurora Perrineau",
+"Sophia Ali",
+"Landon Liboiron"
+],
+"crew": [
+"Jeff Wadlow"
+],
+"fetched": "2026-12-08",
+"keywords": [
+"mexico",
+"sacrifice",
+"college",
+"hallucination",
+"rejection",
+"betrayal",
+"demon",
+"game",
+"group of friends",
+"spring break",
+"doppelgänger",
+"truth or dare"
+],
+"mc": "35",
+"plot": "A harmless game of \"Truth or Dare\" among friends turns deadly when someone—or something—begins to punish those who tell a lie—or refuse the dare.",
+"rated": "PG-13",
+"rt": "16%",
+"similar": [
+{
+"id": "97051",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/unYQSQWX66qmQwUYDBaBkOOFEGm.jpg",
+"t": "Would You Rather",
+"y": "2013"
+},
+{
+"id": "298250",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/7RwHxhdUNS996JPFNB9a7CJtlwR.jpg",
+"t": "Jigsaw",
+"y": "2017"
+},
+{
+"id": "1027385",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/xkRhMw0tBpDtg28bytxN2hrhyri.jpg",
+"t": "Dangerous Game: The Legacy Murders",
+"y": "2022"
+},
+{
+"id": "951491",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/u7Lp1Hi8aBS73jv4KRMIv5aK4ax.jpg",
+"t": "Saw X",
+"y": "2023"
+},
+{
+"id": "14237",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/5JqamPZC7W5rzRNweMGhqltcsIV.jpg",
+"t": "Brainscan",
+"y": "1994"
+},
+{
+"id": "34583",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/ff7UI8q51sOArKafaaAOQnnfpne.jpg",
+"t": "The Final",
+"y": "2010"
+},
+{
+"id": "41439",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/qHCZ6LjtmqWDfXXN28TlIC9OppK.jpg",
+"t": "Saw 3D",
+"y": "2010"
+},
+{
+"id": "1029235",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/qpdFKDvJS7oLKTcBLXOaMwUESbs.jpg",
+"t": "Azrael",
+"y": "2024"
+},
+{
+"id": "514847",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/wxPhn4ef1EAo5njxwBkAEVrlJJG.jpg",
+"t": "The Hunt",
+"y": "2020"
+},
+{
+"id": "1020696",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/zeiwFQzyMNp6JBwCfSspG5ZcoLp.jpg",
+"t": "Play Dead",
+"y": "2022"
+}
+],
+"tagline": "First you play the game, then the game plays you.",
+"tmdb": "movie/460019",
+"trailer": "https://www.youtube.com/watch?v=BjRNY3u3bUw",
+"v": 3,
+"writers": [
+"Michael Reisz",
+"Jillian Jacobs",
+"Christopher Roach",
+"Jeff Wadlow"
 ]
 },
 "tt6791350": {
