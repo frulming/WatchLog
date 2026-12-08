@@ -27160,6 +27160,121 @@
 "Paul Greengrass"
 ]
 },
+"tt37287335": {
+"awards": "10 wins & 13 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
+"cast": [
+"Michael Johnston",
+"Inde Navarrette",
+"Cooper Tomlinson",
+"Megan Lawless",
+"Andy Richter",
+"Haley Fitzgerald",
+"Darin Toonder",
+"Anthony Pavone"
+],
+"crew": [
+"Curry Barker"
+],
+"fetched": "2026-12-08",
+"keywords": [
+"obsession",
+"supernatural",
+"possession",
+"wish",
+"unrequited love",
+"couple",
+"macabre",
+"absurdism",
+"self-harm",
+"supernatural horror",
+"psychological",
+"independent film"
+],
+"mc": "77",
+"plot": "After breaking the mysterious \"One Wish Willow\" to win his crush's heart, a hopeless romantic finds himself getting exactly what he asked for but soon discovers that some desires come at a dark, sinister price.",
+"rated": "R",
+"rt": "93%",
+"similar": [
+{
+"id": "814889",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/3EpZ2ksjijmdr8BhISP03PYzNFW.jpg",
+"t": "Never Let Go",
+"y": "2024"
+},
+{
+"id": "930600",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/og1FteMFRInoQnlZeWqEn8XpXHh.jpg",
+"t": "The Deliverance",
+"y": "2024"
+},
+{
+"id": "24740",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/aUm4Jn9q55OhdHVzYWAUBXNY4G7.jpg",
+"t": "The Entity",
+"y": "1982"
+},
+{
+"id": "426063",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/d0B8xDdqBZlzlPEzES8lu5LlNQn.jpg",
+"t": "Nosferatu",
+"y": "2024"
+},
+{
+"id": "91586",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/w5JjiB3O1CLDXbTJe1QpU5RHmlU.jpg",
+"t": "Insidious: Chapter 2",
+"y": "2013"
+},
+{
+"id": "44698",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/LmdVqM8DrCZmcghCyPZDHLI1Xm.jpg",
+"t": "The Evil",
+"y": "1978"
+},
+{
+"id": "9003",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/3Z0oPHyLnk3Vx6ZMC1MiVwIrKhO.jpg",
+"t": "Hellraiser",
+"y": "1987"
+},
+{
+"id": "11033",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/oy1m5dd44foNrxV8U9l6Walx82V.jpg",
+"t": "Dressed to Kill",
+"y": "1980"
+},
+{
+"id": "1483",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/rvgYcVToOHe0gKWtF3mz6SvM4Aw.jpg",
+"t": "Begotten",
+"y": "1991"
+},
+{
+"id": "1058710",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/wHmzCQwBzT6m8wtZdXHOIITn82B.jpg",
+"t": "Bloodline Killer",
+"y": "2024"
+}
+],
+"tagline": "Be careful who you wish for…",
+"tmdb": "movie/1339713",
+"trailer": "https://www.youtube.com/watch?v=gMC8kkwbIQQ",
+"v": 3,
+"writers": [
+"Curry Barker"
+]
+},
 "tt37433759": {
 "backdrop": "https://image.tmdb.org/t/p/w780/mlOTB1YfrXxDBxlZLwJWF5CG1GM.jpg",
 "cast": [
@@ -27265,22 +27380,6 @@
 "tmdb": "tv/294607",
 "trailer": "https://www.youtube.com/watch?v=oMeVvhr7GZw",
 "v": 3
-},
-"tt37740234": {
-"cast": [
-"Phoebe Critchlow",
-"Bri Power",
-"Thomas Tricerri"
-],
-"crew": [
-"Phoebe Critchlow"
-],
-"fetched": "2026-12-07",
-"rt": "93%",
-"v": 3,
-"writers": [
-"Phoebe Critchlow"
-]
 },
 "tt3778644": {
 "awards": "Nominated for 1 Oscar. 6 wins & 26 nominations total",
