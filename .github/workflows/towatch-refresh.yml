@@ -60,6 +60,14 @@ jobs:
           WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --theaters
 
+      - name: Names and posters for titles you've hidden
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
+        run: python scripts/watchlog.py --hidden
+
       - name: What's leaving (and arriving on) your services
         continue-on-error: true
         env:

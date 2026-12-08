@@ -41,6 +41,7 @@ jobs:
         startsWith(github.event.issue.title, 'Delete to watch:') ||
         startsWith(github.event.issue.title, 'Update settings:') ||
         startsWith(github.event.issue.title, 'Dismiss suggestion:') ||
+        startsWith(github.event.issue.title, 'Unhide suggestion:') ||
         startsWith(github.event.issue.title, 'Save list:') ||
         startsWith(github.event.issue.title, 'Delete list:') ||
         startsWith(github.event.issue.title, 'Save likes:') ||
@@ -158,7 +159,7 @@ jobs:
         run: |
           next=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --author "$OWNER" --limit 100 --json number,title,comments \
             | jq -r --argjson me "$ISSUE" '[.[] | select(.number != $me and (.comments | length) == 0)
-                | select(.title | test("^(Add movie|Add TV|Finish TV|Finish movie|Edit movie|Delete movie|Edit TV|Delete TV|Add to watch|Edit to watch|Delete to watch|Update settings|Dismiss suggestion|Save list|Delete list|Save likes|Import Letterboxd):"))]
+                | select(.title | test("^(Add movie|Add TV|Finish TV|Finish movie|Edit movie|Delete movie|Edit TV|Delete TV|Add to watch|Edit to watch|Delete to watch|Update settings|Dismiss suggestion|Unhide suggestion|Save list|Delete list|Save likes|Import Letterboxd):"))]
                 | sort_by(.number) | .[0].number // empty')
           [ -z "$next" ] && { echo "Nothing waiting."; exit 0; }
           echo "#$next is still waiting; starting it."
