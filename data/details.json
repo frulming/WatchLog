@@ -1802,54 +1802,6 @@
 "tmdb": "movie/16448",
 "trailer": "https://www.youtube.com/watch?v=DE_KdBT-xVU"
 },
-"tt0118375": {
-"awards": "Won 2 Primetime Emmys. 13 wins & 62 nominations total",
-"cast": [
-"Mike Judge",
-"Kathy Najimy",
-"Pamela Adlon",
-"Stephen Root",
-"Toby Huss",
-"Johnny Hardwick",
-"Brittany Murphy",
-"Lauren Tom"
-],
-"crew": [
-"Greg Daniels",
-"Mike Judge"
-],
-"ep_runtime": 22,
-"episodes": {
-"1": 12,
-"10": 15,
-"11": 12,
-"12": 22,
-"13": 20,
-"14": 10,
-"15": 10,
-"2": 23,
-"3": 25,
-"4": 24,
-"5": 20,
-"6": 22,
-"7": 23,
-"8": 22,
-"9": 15
-},
-"fetched": "2026-12-07",
-"keywords": [
-"texas",
-"family",
-"propane",
-"adult animation"
-],
-"plot": "Set in Texas, this animated series follows the life of propane salesman Hank Hill, who lives with his overly confident substitute Spanish teacher wife Peggy, wannabe comedian son Bobby, and naive niece Luanne. Hank has conservative views about God, family, and country, but his values and ethics are often challenged by the situations he, his family, and his beer-drinking neighbors/buddies find themselves in.",
-"rated": "TV-14",
-"seasons": 15,
-"tagline": "Return of the king.",
-"tmdb": "tv/2122",
-"v": 2
-},
 "tt0119081": {
 "awards": "1 win & 2 nominations total",
 "cast": [
