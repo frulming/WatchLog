@@ -424,6 +424,8 @@
   .dnote { display: block; margin-top: 3px; color: var(--text-secondary); font-style: italic; white-space: normal; }
   .dlg textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; resize: vertical; min-height: 44px; }
   #lv-toggle .tab, .look-toggle .tab { white-space: nowrap; }
+  .hid-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  #hid-body { max-height: 60vh; overflow: auto; }
   .sh-frame { display: flex; justify-content: center; background: var(--surface-0); border-radius: 12px; padding: 12px; min-height: 200px; }
   .sh-preview { display: block; border-radius: 10px; max-width: 100%; }
   .sh-preview.story { height: min(62vh, 560px); aspect-ratio: 9 / 16; } .sh-preview.square { width: min(100%, 420px); aspect-ratio: 1; }
@@ -943,6 +945,7 @@
     <div class="list-scroll"><table id="tw-table"></table></div>
     <div id="tw-grid" class="lgrid-items" hidden></div>
     <div id="tw-cal" hidden></div>
+    <div class="hid-btns" id="hid-btns"></div>
     <p class="credit">Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>,
       via <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Subscription and free services only; rentals aren't listed.
       This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
@@ -1029,6 +1032,17 @@
   <img id="tapes-gif" src="return-tapes.gif" alt="I have to return some videotapes." width="500" height="200">
   <img id="magic-gif" class="magic" src="" alt="Ah ah ah, you didn't say the magic word!" width="220" height="187" hidden>
   <video id="bye-vid" src="hasta-la-vista.mp4" width="498" height="210" muted playsinline preload="none" aria-label="Hasta la vista, baby." hidden></video>
+</dialog>
+<dialog id="hidden" class="wide" aria-labelledby="hid-title">
+  <div class="dlg">
+    <div class="dlg-head"><h2 id="hid-title">Seen it</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <p class="note" id="hid-note" style="margin-top:-6px"></p>
+    <div class="tabs mini" role="tablist" aria-label="Which list" style="margin:10px 0 6px">
+      <button class="tab" role="tab" data-hidtab="seen">Seen it <small></small></button>
+      <button class="tab" role="tab" data-hidtab="dismissed">Not interested <small></small></button>
+    </div>
+    <div id="hid-body"></div>
+  </div>
 </dialog>
 <dialog id="share" aria-labelledby="sh-title">
   <div class="dlg">
@@ -1896,9 +1910,11 @@ async function actOnArrival(key, action, btn) {
         [["Title", x.title], ["Type", x.type], ["Year", x.year], ["Notes", `New on ${x.newOn.join(", ")}`],
          ["IMDb Link", /^tt\d+$/.test(x.imdb) ? x.imdb : ""], ["TMDB ID", x.tmdb], ["Priority", "none"]], `${x.title} (to your list)`);
     } else {
-      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb], ["Reason", action === "seen" ? "seen" : "not interested"]],
+      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb], ["Reason", action === "seen" ? "seen" : "not interested"],
+        ["Type", x.type], ["Year", String(x.year || "")], ["Poster", posterOk(x.poster) ? x.poster : ""]],
         action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`);
     }
+    if (action !== "add") noteHidden(x, action === "seen" ? "seen" : "dismissed");
     handledArrivals.add(key); renderSuggestCount(); renderNew();
   } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
 }
@@ -1952,9 +1968,11 @@ async function actOnSuggestion(tmdbId, action, btn) {
         [["Title", x.title], ["Type", x.type], ["Year", x.year], ["Notes", x.because.length ? `Suggested (you liked ${x.because[0]})` : "Suggested"],
          ["IMDb Link", /^tt\d+$/.test(x.imdb) ? x.imdb : ""], ["Priority", "none"]], `${x.title} (to your list)`);
     } else {
-      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb], ["Reason", action === "seen" ? "seen" : "not interested"]],
+      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb], ["Reason", action === "seen" ? "seen" : "not interested"],
+        ["Type", x.type], ["Year", String(x.year || "")], ["Poster", posterOk(x.poster) ? x.poster : ""]],
         action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`);
     }
+    if (action !== "add") noteHidden(x, action === "seen" ? "seen" : "dismissed");
     handledSuggestions.add(tmdbId); renderSuggestions();
   } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
 }
@@ -1981,6 +1999,7 @@ function twCompare(info) {
   };
 }
 function renderToWatch() {
+  renderHiddenButtons();
   const q = $("#tw-search").value.trim().toLowerCase(), mine = myServices(), hasMine = mine.size > 0;
   const ofType = towatch.filter(i => tw.type === "all" || i.type === tw.type);
   const info = new Map(ofType.map(i => [i, twInfo(i, mine)]));
@@ -2445,6 +2464,92 @@ function renderFilterUI(which, sc, pool, shown) {
   });
 }
 
+// ---------- Seen it / Not interested lists (To Watch → bottom buttons) ----------
+// data/hidden.json keeps what you've hidden from Suggested / New this week, with titles and posters.
+// Clicks show up right away (kept on this device until the data catches up, at most 2 days).
+let hiddenData = { seen: [], dismissed: [] };
+const HID_PENDING = "watchlog-hidden-pending";
+const hidPending = () => { try { const p = JSON.parse(localStorage.getItem(HID_PENDING) || "{}") || {}; return { add: p.add || [], undo: p.undo || [] }; } catch { return { add: [], undo: [] }; } };
+function saveHidPending(p) {
+  const fresh = Date.now() - 2 * 86400000;
+  p.add = p.add.filter(x => x.t > fresh); p.undo = p.undo.filter(x => x.t > fresh);
+  try { localStorage.setItem(HID_PENDING, JSON.stringify(p)); } catch {}
+}
+function noteHidden(x, list) {        // after a Seen it / Not interested click
+  const p = hidPending();
+  p.undo = p.undo.filter(u => u.tmdb !== String(x.tmdb));
+  p.add = p.add.filter(a => a.tmdb !== String(x.tmdb));
+  p.add.push({ tmdb: String(x.tmdb), list, title: x.title, type: x.type, year: String(x.year || "").slice(0, 4), poster: x.poster || "", date: todayISO(), t: Date.now() });
+  saveHidPending(p);
+}
+function hiddenLists() {
+  const p = hidPending(), undone = new Set(p.undo.map(u => u.tmdb));
+  const out = { seen: [], dismissed: [] }, placed = new Set();
+  // A pending click is newer than the data: it decides which list a title is on.
+  for (const a of [...p.add].sort((x, y) => y.t - x.t)) if (!placed.has(a.tmdb)) { out[a.list].push(a); placed.add(a.tmdb); }
+  for (const k of ["seen", "dismissed"]) for (const e of hiddenData[k] || []) {
+    const id = String(e.tmdb);
+    if (!placed.has(id) && !undone.has(id)) { out[k].push({ ...e, tmdb: id }); placed.add(id); }
+  }
+  // Seen it: drops off once you log it. Not interested: drops off if it's on your To Watch list.
+  const item = e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: e.tmdb, poster: e.poster });
+  out.seen = out.seen.filter(e => !related(item(e)).logs.length);
+  out.dismissed = out.dismissed.filter(e => !towatch.some(t => sameTitle(t, item(e))));
+  for (const k of ["seen", "dismissed"]) out[k].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  return out;
+}
+let hidTab = "seen", hidRows = [];
+function renderHiddenButtons() {
+  const h = hiddenLists();
+  $("#hid-btns").innerHTML = `<button class="btn ghost" type="button" data-hidopen="seen">👁 Seen it · ${fmt(h.seen.length)}</button>
+    <button class="btn ghost" type="button" data-hidopen="dismissed">🚫 Not interested · ${fmt(h.dismissed.length)}</button>`;
+  $("#hid-btns").querySelectorAll("[data-hidopen]").forEach(b => b.onclick = () => { hidTab = b.dataset.hidopen; $("#hidden").showModal(); renderHidden(); });
+}
+function renderHidden() {
+  const h = hiddenLists(), rows = h[hidTab], d = $("#hidden");
+  hidRows = rows.map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: e.tmdb, poster: e.poster, date: e.date }));
+  d.querySelectorAll("[data-hidtab]").forEach(b => { b.setAttribute("aria-selected", String(b.dataset.hidtab === hidTab)); b.querySelector("small").textContent = `· ${h[b.dataset.hidtab].length}`; });
+  $("#hid-title").textContent = hidTab === "seen" ? "Seen it" : "Not interested";
+  $("#hid-note").textContent = hidTab === "seen" ? "Titles you've already watched, hidden from Suggested and New this week. Log one to add it to your history."
+    : "Titles you said you're not interested in, hidden from Suggested and New this week.";
+  const editable = !!slug;
+  $("#hid-body").innerHTML = hidRows.length ? hidRows.map((x, n) => `<div class="go-row">
+      <button class="pbtn" type="button" data-hidopen-detail="${n}" tabindex="-1" aria-hidden="true">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
+      <div class="go-main"><button class="tlink" type="button" data-hidopen-detail="${n}">${esc(x.title || "Untitled")}</button>
+        <small>${[x.year, x.type === "TV" ? "TV" : "Movie", x.date ? `marked ${fmtDate(parseISO(x.date), parseISO(x.date).getFullYear() !== new Date().getFullYear())}` : ""].filter(Boolean).map(esc).join(" · ")}</small></div>
+      ${editable ? `<div class="go-acts">${hidTab === "seen" ? `<button class="btn ghost" type="button" data-hidlog="${n}" title="Add it to your watch log, with a rating">Log it</button>`
+        : `<button class="btn ghost" type="button" data-hidtw="${n}">+ To Watch</button>`}
+        <button class="btn ghost" type="button" data-hidundo="${n}" title="Let it be suggested again">Undo</button></div>` : ""}
+    </div>`).join("")
+    : `<div class="go-empty">${hidTab === "seen" ? "Nothing here yet. Tap <b>Seen it</b> on a suggestion you've already watched and it shows up here." : "Nothing here yet. Titles you mark <b>Not interested</b> show up here."}</div>`;
+  const body = $("#hid-body");
+  body.querySelectorAll("[data-hidopen-detail]").forEach(b => b.onclick = () => { const x = hidRows[+b.dataset.hidopenDetail]; openDetail({ ...x, kind: "listitem" }); });
+  body.querySelectorAll("[data-hidlog]").forEach(b => b.onclick = () => { d.close(); openWatched(hidRows[+b.dataset.hidlog]); });
+  body.querySelectorAll("[data-hidtw]").forEach(b => b.onclick = async () => {
+    if (!getToken()) { d.close(); openDlg(addForm); return; }
+    b.disabled = true;
+    try { await addToWatchQuick(hidRows[+b.dataset.hidtw]); b.textContent = "Added ✓"; } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
+  });
+  body.querySelectorAll("[data-hidundo]").forEach(b => b.onclick = async () => {
+    const x = hidRows[+b.dataset.hidundo];
+    if (!getToken()) { d.close(); openDlg(addForm); return; }
+    b.disabled = true;
+    try {
+      await submitIssue(`Unhide suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)]], `${x.title} (can be suggested again)`);
+      const p = hidPending();
+      p.add = p.add.filter(a => a.tmdb !== String(x.tmdb)); p.undo.push({ tmdb: String(x.tmdb), t: Date.now() });
+      saveHidPending(p);
+      renderHidden(); renderHiddenButtons();
+    } catch (ex) { b.disabled = false; alertBox(`Couldn't undo ${esc(x.title)}: ${esc(ex.message)}`); }
+  });
+}
+{
+  const d = $("#hidden");
+  d.querySelectorAll("[data-hidtab]").forEach(b => b.onclick = () => { hidTab = b.dataset.hidtab; renderHidden(); });
+  d.querySelector("[data-close]").onclick = () => d.close();
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+}
+
 // Star = Next up. Saved like any edit; the star flips right away so it feels instant.
 async function toggleNext(i, btn) {
   if (!getToken()) { openDlg(addForm); return; }
@@ -2750,11 +2855,11 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
     fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => ""),
     fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => ""), fetchText("data/collections.json").catch(() => ""),
-    fetchText("data/theaters.json").catch(() => ""), fetchText("data/likes.json").catch(() => ""), fetchText("data/leaving.json").catch(() => "")]);
+    fetchText("data/theaters.json").catch(() => ""), fetchText("data/likes.json").catch(() => ""), fetchText("data/leaving.json").catch(() => ""), fetchText("data/hidden.json").catch(() => "")]);
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -2769,6 +2874,7 @@ async function loadData() {
   try { collectionsData = JSON.parse(ct || "{}") || {}; } catch { collectionsData = {}; }
   try { const tj = JSON.parse(th || "{}") || {}; theaterData = tj.movies || {}; theaterShows = tj.shows || {}; } catch { theaterData = {}; theaterShows = {}; }
   try { leavingData = JSON.parse(lv || "{}") || {}; } catch { leavingData = {}; }
+  try { const hj = JSON.parse(hd || "{}") || {}; hiddenData = { seen: hj.seen || [], dismissed: hj.dismissed || [] }; } catch { hiddenData = { seen: [], dismissed: [] }; }
   leavingItems = (leavingData.leaving || []).map((x, n) => ({ kind: "leaving", row: n, title: x.title, type: x.type === "TV" ? "TV" : "Movie", year: x.year,
     imdb: x.imdb, tmdb: x.tmdb, poster: x.poster, streaming: [canonService(x.service)], service: canonService(x.service), link: x.link, date: parseISO(x.date), tmdbRating: x.rating }));
   arrivingSoon = (leavingData.arriving || []).map(x => ({ ...x, type: x.type === "TV" ? "TV" : "Movie", service: canonService(x.service) }));
@@ -2780,7 +2886,7 @@ async function loadData() {
     because: get("because").split(";").map(x => x.trim()).filter(Boolean), generated: parseISO(get("generated")),
   }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
-  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct + "\u0000" + th + "\u0000" + lk + "\u0000" + lv;
+  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct + "\u0000" + th + "\u0000" + lk + "\u0000" + lv + "\u0000" + hd;
   const allMovies = toMovies(mt);
   movies = allMovies.filter(m => m.state !== "Watching");          // only finished movies count anywhere
   moviesWatching = allMovies.filter(m => m.state === "Watching");
@@ -3099,7 +3205,7 @@ addForm.onsubmit = async e => {
     if (tYear) fields.push(["Year", tYear]);
   }
   if (editing) fields.push(["Row", String(editing.row)], ["Original", JSON.stringify(editing.orig)]);
-  if (fromWatch) fields.push(["From To Watch", JSON.stringify(fromWatch.orig)], ["To Watch Row", String(fromWatch.row)]);
+  if (fromWatch && fromWatch.kind === "towatch") fields.push(["From To Watch", JSON.stringify(fromWatch.orig)], ["To Watch Row", String(fromWatch.row)]);
   btn.disabled = true; err(msg, "");
   try { await submitIssue(title, label, fields, what); dlg.close(); }
   catch (ex) { handleGhError(ex, msg); }
