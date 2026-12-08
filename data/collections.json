@@ -1421,30 +1421,6 @@
 }
 ]
 },
-"8819": {
-"fetched": "2026-12-07",
-"name": "Casper Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/2ah8fNJFZVU3vcXhU5xfAYi2eym.jpg",
-"title": "Casper",
-"tmdb": "8839",
-"year": "1995"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/qq3K8HnVa8VEdFWUun0ngvfa19h.jpg",
-"title": "Casper: A Spirited Beginning",
-"tmdb": "39346",
-"year": "1997"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/35bR7hYwUNzNF0HNFxM3rv5OxtS.jpg",
-"title": "Casper Meets Wendy",
-"tmdb": "39345",
-"year": "1998"
-}
-]
-},
 "931431": {
 "fetched": "2026-12-07",
 "name": "Mortal Kombat (Reboot) Collection",
