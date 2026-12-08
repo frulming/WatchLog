@@ -522,6 +522,11 @@
 
   /* ---------- Detail panel ---------- */
   dialog.wide { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 32px); }
+  dialog.trailer { width: min(1100px, calc(100vw - 24px), calc((100vh - 90px) * 16 / 9)); max-height: none; background: #000; border-color: #000; overflow: hidden; }
+  dialog.trailer::backdrop { background: rgba(0,0,0,.85); }
+  .tr-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 14px; font-size: 13px; }
+  .tr-bar a { color: var(--text-secondary); } .tr-bar .x { background: none; border: 0; color: #fff; font-size: 22px; cursor: pointer; padding: 2px 8px; }
+  .tr-frame { position: relative; aspect-ratio: 16 / 9; } .tr-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .dt { display: grid; grid-template-columns: 200px 1fr; gap: 22px; padding: 22px; }
   .dt-poster img, .dt-poster .thumb { width: 200px; height: 300px; border-radius: 10px; object-fit: cover; box-shadow: 0 6px 18px rgba(0,0,0,.3); display: block; }
   .dt-body { min-width: 0; }
@@ -893,6 +898,10 @@
 <footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="lbx-link">⇄ Letterboxd import / export</button> <button class="link" type="button" id="install-link" hidden>📲 Install app</button></footer>
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 
+<dialog id="trailer" class="trailer" aria-label="Trailer">
+  <div class="tr-bar"><a id="tr-yt" href="#" target="_blank" rel="noopener">Open on YouTube</a><button class="x" type="button" data-trclose aria-label="Close">×</button></div>
+  <div class="tr-frame"><iframe id="tr-iframe" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</dialog>
 <dialog id="detail" class="wide" aria-labelledby="dt-title"><div id="detail-body"></div></dialog>
 
 <dialog id="person" class="wide" aria-labelledby="ps-name">
@@ -1979,6 +1988,21 @@ async function toggleNext(i, btn) {
     alertBox(`Couldn't update ${esc(i.title)}: ${esc(ex.message)}`);
   } finally { btn.disabled = false; }
 }
+// Trailer plays in a pop-up over the page; falls back to opening YouTube if the link isn't a YouTube video.
+function playTrailer(url, title) {
+  const m = String(url).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  if (!m) return false;
+  const d = $("#trailer"), f = $("#tr-iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+  f.title = `Trailer: ${title || ""}`; $("#tr-yt").href = url;
+  d.showModal(); return true;
+}
+{
+  const d = $("#trailer");
+  d.querySelector("[data-trclose]").onclick = () => d.close();
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  d.addEventListener("close", () => { $("#tr-iframe").src = "about:blank"; });  // stops playback
+}
 function alertBox(html, ok) {
   const box = document.createElement("div"); box.className = "act " + (ok ? "ok" : "err");
   box.innerHTML = `<div class="txt">${html}</div><button class="x" type="button" aria-label="Dismiss">×</button>`;
@@ -2898,7 +2922,7 @@ function openDetail(i) {
       ${history.length ? `<div class="dt-sec"><h3>${logs.length || listed ? "Your history" : sugg ? "Why it's here" : "In WatchLog"}</h3><ul>${history.join("")}</ul></div>` : ""}
       ${badges ? `<div class="dt-sec"><h3>Streaming on</h3>${badges}</div>` : ""}
       <div class="dt-links">
-        ${d.trailer ? `<a class="btn ghost" href="${esc(d.trailer)}" target="_blank" rel="noopener">▶ Trailer</a>` : ""}
+        ${d.trailer ? `<a class="btn ghost" href="${esc(d.trailer)}" target="_blank" rel="noopener" data-trailer>▶ Trailer</a>` : ""}
         ${imdb ? `<a class="btn ghost" href="${imdbLink(imdb)}" target="_blank" rel="noopener">IMDb</a>` : ""}
         ${/^tt\d+$/.test(imdb || "") ? `<a class="btn ghost" href="https://www.imdb.com/title/${imdb}/trivia/" target="_blank" rel="noopener" title="Trivia on IMDb">💡 Trivia</a>` : ""}
         ${link ? `<a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener">Where to watch</a>` : ""}
@@ -2914,6 +2938,7 @@ function openDetail(i) {
   const box = $("#detail-body"), close = () => detailDlg.close();
   box.querySelector("[data-close]").onclick = close;
   box.querySelectorAll("[data-who]").forEach(b => b.onclick = () => openPerson(b.dataset.who));
+  box.querySelectorAll("[data-trailer]").forEach(a => a.onclick = e => { if (playTrailer(a.href, i.title)) e.preventDefault(); });
   box.querySelectorAll("[data-dedit]").forEach(b => b.onclick = () => { const [k, r] = b.dataset.dedit.split(":"); close(); closeOverlays(); openEdit(itemFrom(k, r)); });
   box.querySelectorAll("[data-dfinish]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.dfinish]; close(); closeOverlays(); openFinish(x.title, x.season, "Finished"); });
   box.querySelectorAll("[data-ddrop]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.ddrop]; close(); closeOverlays(); openFinish(x.title, x.season, "Dropped"); });
