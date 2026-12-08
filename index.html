@@ -435,6 +435,11 @@
   #tw-look { margin-left: auto; }
   #towatch.posters .list-scroll, #towatch.cal .list-scroll, #towatch.cal #tw-sort { display: none; }
   /* Leaving soon + To Watch calendar */
+  .go-svc { border-top: 1px solid var(--border); } .go-svc:first-child { border-top: 0; }
+  .go-svc-head { width: 100%; padding: 12px 0; } .go-svc-head h3 { margin: 0; font-size: 15px; }
+  .go-svc-head h3 small { font-weight: 500; color: var(--text-secondary); font-size: 13px; }
+  .go-next { font-size: 12.5px; color: var(--text-secondary); } .go-soon { color: #ff8a89; font-weight: 600; }
+  .go-svc .go-row:first-of-type { border-top: 1px solid var(--border); }
   .go-sec { margin: 18px 0 4px; font-size: 13px; font-weight: 600; color: var(--text-secondary); text-transform: none; }
   .go-row { display: flex; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--border); }
   .go-row:first-of-type { border-top: 0; }
@@ -832,7 +837,7 @@
     <button class="tab" role="tab" data-view="towatch">To Watch</button>
     <button class="tab" role="tab" data-view="suggested">Suggested<span class="tab-n" id="sg-count"></span></button>
     <button class="tab" role="tab" data-view="newweek">New this week<span class="tab-n" id="nw-count"></span></button>
-    <button class="tab" role="tab" data-view="leaving">Leaving soon<span class="tab-n" id="go-count" title="On your To Watch list and leaving within 2 weeks"></span></button>
+    <button class="tab" role="tab" data-view="leaving">Leaving soon<span class="tab-n" id="go-count" title="On your To Watch list and leaving within a week"></span></button>
     <button class="tab" role="tab" data-view="lists">Lists</button>
     <button class="tab" role="tab" data-view="overview">Overview</button>
   </div>
@@ -1475,7 +1480,7 @@ const VIEWS = {
   all: {
     title: "Everything",
     items: () => [...movies, ...seasons].filter(i => i.countYear === state.year),
-    listItems: () => [...watchingNow(), ...movies.filter(i => i.countYear === state.year), ...seasons.filter(i => i.countYear === state.year && i.state === "Finished")],
+    listItems: () => [...movies.filter(i => i.countYear === state.year), ...seasons.filter(i => i.countYear === state.year && i.state === "Finished")],   // watched only
     panels: items => [
       { dim: "type", title: "Movies vs TV seasons" },
       ...(items.some(i => i.date) ? [{ dim: "month", title: "By month", note: undatedNote(items) }] : []),
@@ -2107,6 +2112,7 @@ $("#tw-search").oninput = () => renderToWatch();
 // ---------- Leaving soon ----------
 // data/leaving.json (Streaming Availability API, checked daily): what's leaving your services, and what's arriving.
 const go = { scope: "", type: "all" };
+const goOpen = {};      // Leaving soon: which service sections are open ("scope|service")
 const daysUntil = d => Math.round((d - parseISO(todayISO())) / 86400000);
 const sameTitle = (a, b) => isTVItem(a) === isTVItem(b) && (isTVItem(a) ? sameShow(a, b) : sameMovie(a, b));
 const liveLeaving = () => { const t = parseISO(todayISO()); return leavingItems.filter(x => x.date && x.date >= t); };
@@ -2120,7 +2126,7 @@ function leavingBadge(i) {
   return `<span class="svc leaving" title="Leaves ${esc(x.service)} ${esc(whenLeaving(x.date))}${n > 1 ? ` (${n} days)` : ""}">⏳ Leaves ${esc(x.service)} ${esc(whenLeaving(x.date))}</span>`;
 }
 function renderLeavingCount() {
-  const n = towatch.filter(i => { const x = leavingFor(i); return x && daysUntil(x.date) <= 14; }).length;
+  const n = towatch.filter(i => { const x = leavingFor(i); return x && daysUntil(x.date) <= 7; }).length;
   $("#go-count").textContent = n ? String(n) : "";
 }
 function renderLeaving() {
@@ -2142,7 +2148,7 @@ function renderLeaving() {
   const rows = [...groups.values()].sort((a, b) => a.leaves[0].date - b.leaves[0].date || a.x.title.localeCompare(b.x.title));
   const checked = leavingData.checked ? parseISO(leavingData.checked) : null;
   $("#go-title").textContent = `Leaving soon${rows.length ? ` · ${plural(rows.length, "title")}` : ""}`;
-  $("#go-note").textContent = checked ? `Leaving your services in the next ${leavingData.days || 45} days · checked ${fmtDate(checked, true)}`
+  $("#go-note").textContent = checked ? `Leaving your services in the next ${leavingData.days || 30} days · checked ${fmtDate(checked, true)}`
     : "Titles about to leave your streaming services";
   const body = $("#go-body");
   if (!checked) {
@@ -2152,13 +2158,13 @@ function renderLeaving() {
   }
   if (!rows.length) {
     body.innerHTML = `<div class="go-empty">${go.scope === "mine"
-      ? `Nothing on your To Watch list is leaving your services in the next ${leavingData.days || 45} days.${live.length ? ` <button class="link" type="button" data-goall>See everything that's leaving</button>` : ""}`
+      ? `Nothing on your To Watch list is leaving your services in the next ${leavingData.days || 30} days.${live.length ? ` <button class="link" type="button" data-goall>See everything that's leaving</button>` : ""}`
       : "Nothing announced as leaving your services right now."}</div>`;
     const b = body.querySelector("[data-goall]"); if (b) b.onclick = () => { go.scope = "all"; renderLeaving(); };
     return;
   }
   const mine = myServices();
-  const row = ({ x, leaves }) => {
+  const row = ({ x, leaves }, svc) => {
     const listed = listedOf(x), open = listed || x, logs = related(x).logs;
     const also = listed ? listed.streaming.filter(sv => mine.has(sv.toLowerCase()) && !leaves.some(l => l.service === sv)) : [];
     const sub = [x.year, x.type === "TV" ? "TV" : "Movie",
@@ -2166,22 +2172,35 @@ function renderLeaving() {
       isTVItem(x) && logs.length ? `You've watched ${logs.length === 1 ? `season ${logs[0].season}` : `${logs.length} seasons`}` : "",
       also.length ? `Still on ${also.join(", ")}` : ""].filter(Boolean);
     const poster = posterOk(open.poster) ? open.poster : x.poster;
-    const pills = leaves.map(l => { const n = daysUntil(l.date);
-      return `<span class="go-pill ${n <= 7 ? "urgent" : "later"}" title="${n > 1 ? `${n} days left` : ""}">Leaves ${esc(l.service)} ${esc(whenLeaving(l.date))}</span>`; }).join("");
+    const pills = leaves.filter(l => l.service === svc).map(l => { const n = daysUntil(l.date);
+      return `<span class="go-pill ${n <= 7 ? "urgent" : "later"}">Leaves ${esc(whenLeaving(l.date))}${n > 1 && n <= 7 ? ` · ${n} days` : ""}</span>`; }).join("");
     const acts = !slug ? "" : listed ? `<button class="btn ghost" type="button" data-gowatched="${listed.row}">Watched it</button>`
       : `<button class="btn ghost" type="button" data-goadd="${x.row}">+ To Watch</button>`;
     return `<div class="go-row${!listed && logs.length && !isTVItem(x) ? " seen" : ""}">
-      <button class="pbtn" type="button" ${openAttrs(open)} tabindex="-1" aria-hidden="true">${posterOk(poster) ? `<img src="${esc(poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
+      <button class="pbtn" type="button" ${openAttrs(open)} tabindex="-1" aria-hidden="true">${posterOk(poster) ? `<img src="${esc(poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">` : `<span class="thumb"></span>`}</button>
       <div class="go-main"><button class="tlink" type="button" ${openAttrs(open)}>${esc(x.title)}</button><small>${sub.map(esc).join(" · ")}</small></div>
       <div class="cal-events">${pills}</div>${acts ? `<div class="go-acts">${acts}</div>` : ""}
     </div>`;
   };
-  const sections = [["This week", r => daysUntil(r.leaves[0].date) <= 7], ["Next week", r => daysUntil(r.leaves[0].date) <= 14], ["Later", () => true]];
-  const used = new Set();
-  body.innerHTML = sections.map(([name, test]) => {
-    const part = rows.filter(r => !used.has(r) && test(r)); part.forEach(r => used.add(r));
-    return part.length ? `<h3 class="go-sec">${name} <span style="font-weight:400">· ${part.length}</span></h3>${part.map(row).join("")}` : "";
+  // One section per service, the one with the soonest departure first. Sections with something leaving within a
+  // week start open; the rest start closed.
+  const bySvc = new Map();
+  for (const r of rows) for (const l of r.leaves) {
+    if (!bySvc.has(l.service)) bySvc.set(l.service, []);
+    if (!bySvc.get(l.service).some(e => e.r === r)) bySvc.get(l.service).push({ r, date: l.date });
+  }
+  const svcs = [...bySvc.entries()].map(([svc, list]) => ({ svc, list: list.sort((a, b) => a.date - b.date || a.r.x.title.localeCompare(b.r.x.title)) }))
+    .sort((a, b) => a.list[0].date - b.list[0].date || a.svc.localeCompare(b.svc));
+  body.innerHTML = svcs.map(({ svc, list }) => {
+    const k = `${go.scope}|${svc}`, next = list[0].date, soon = list.filter(e => daysUntil(e.date) <= 7).length;
+    if (!(k in goOpen)) goOpen[k] = go.scope === "mine" && daysUntil(next) <= 7;   // Everything is long: all closed at first
+    const open = goOpen[k];
+    return `<section class="go-svc"><button class="still-toggle go-svc-head" type="button" data-gosvc="${esc(k)}" aria-expanded="${open}">
+        <h3>${esc(svc)} <small>· ${list.length}</small></h3>
+        <span class="go-next">${soon ? `<span class="go-soon">${soon} this week</span> · ` : ""}next ${esc(whenLeaving(next))}</span><span class="chev" aria-hidden="true">▸</span></button>
+      ${open ? list.map(e => row(e.r, svc)).join("") : ""}</section>`;
   }).join("");
+  body.querySelectorAll("[data-gosvc]").forEach(b => b.onclick = () => { goOpen[b.dataset.gosvc] = !goOpen[b.dataset.gosvc]; renderLeaving(); });
   body.querySelectorAll("[data-goadd]").forEach(b => b.onclick = async () => {
     if (!getToken()) { openDlg(addForm); return; }
     b.disabled = true;
