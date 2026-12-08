@@ -1928,7 +1928,8 @@ LEAVING_JSON = os.path.join(DATA, "leaving.json")
 SA_KEY = os.environ.get("STREAMING_AVAILABILITY_KEY", "").strip()
 SA_HOST = "streaming-availability.p.rapidapi.com"
 LEAVING_DAYS = 45
-LEAVING_MAX_PAGES = 12      # per change type (25 titles a page)
+LEAVING_MAX_PAGES = 4       # per service and change type (25 titles a page)
+SA_BUDGET = 80              # requests per run (the free plan allows 100 a day)
 SA_OPTION_TYPES = {"subscription", "free"}
 
 
@@ -1973,50 +1974,70 @@ def leaving():
         return
     now = datetime.datetime.now(datetime.timezone.utc)
     start, end = int(now.timestamp()), int((now + datetime.timedelta(days=LEAVING_DAYS)).timestamp())
-    out, used = {"leaving": [], "arriving": []}, 1
+    # One service at a time: the API refuses the whole request if any service in it doesn't support the change type
+    # (dates aren't tracked for every service), so asking for them together could return nothing at all.
+    out, used, notes = {"leaving": [], "arriving": []}, 1, []
     for change, bucket in (("expiring", "leaving"), ("upcoming", "arriving")):
-        cursor, seen = "", set()
-        for _ in range(LEAVING_MAX_PAGES):
-            try:
-                res = sa("/changes", country=WATCH_REGION.lower(), change_type=change, item_type="show",
-                         catalogs=",".join(cats), **{"from": start}, to=end, order_direction="asc",
-                         include_unknown_dates="false", cursor=cursor)
-            except Exception as e:
-                print(f"Streaming Availability ({change}) stopped: {e}", file=sys.stderr)
-                break
-            used += 1
-            shows = res.get("shows") or {}
-            for c in res.get("changes") or []:
-                if c.get("streamingOptionType") not in SA_OPTION_TYPES:
-                    continue
-                show = shows.get(c.get("showId")) or {}
-                svc = cats.get((c.get("service") or {}).get("id")) or canon_service((c.get("service") or {}).get("name") or "")
-                ts = c.get("timestamp")
-                if not show or not svc or not ts:
-                    continue
-                kind, _, tid = (show.get("tmdbId") or "").partition("/")
-                typ = "TV" if (show.get("showType") == "series" or kind == "tv") else "Movie"
-                k = (show.get("imdbId") or f"tmdb:{tid}", svc)
-                if k in seen:
-                    continue
-                seen.add(k)
-                out[bucket].append({
-                    "title": show.get("title") or "", "type": typ, "year": str(show.get("releaseYear") or show.get("firstAirYear") or ""),
-                    "imdb": show.get("imdbId") or "", "tmdb": tid, "poster": sa_poster(show), "service": svc,
-                    "date": datetime.datetime.fromtimestamp(ts, TZ).date().isoformat(), "link": c.get("link") or "",
-                    "rating": show.get("rating") or 0,
-                })
-            if not res.get("hasMore") or not res.get("nextCursor"):
-                break
-            cursor = res["nextCursor"]
-            time.sleep(0.3)
+        seen = set()
+        for cat, svc_name in cats.items():
+            cursor = ""
+            for _ in range(LEAVING_MAX_PAGES):
+                if used >= SA_BUDGET:
+                    notes.append(f"stopped at {SA_BUDGET} requests (daily budget)")
+                    break
+                try:
+                    res = sa("/changes", country=WATCH_REGION.lower(), change_type=change, item_type="show",
+                             catalogs=cat, **{"from": start}, to=end, order_direction="asc",
+                             include_unknown_dates="false", cursor=cursor)
+                except urllib.error.HTTPError as e:
+                    used += 1
+                    msg = ""
+                    try:
+                        msg = e.read().decode("utf-8", "replace")[:200]
+                    except Exception:
+                        pass
+                    notes.append(f"{change} {cat}: HTTP {e.code} {msg}".strip())
+                    break
+                except Exception as e:
+                    notes.append(f"{change} {cat}: {e}")
+                    break
+                used += 1
+                shows = res.get("shows") or {}
+                for c in res.get("changes") or []:
+                    if c.get("streamingOptionType") not in SA_OPTION_TYPES:
+                        continue
+                    show = shows.get(c.get("showId")) or {}
+                    svc = cats.get((c.get("service") or {}).get("id")) or svc_name
+                    ts = c.get("timestamp")
+                    if not show or not ts:
+                        continue
+                    kind, _, tid = (show.get("tmdbId") or "").partition("/")
+                    typ = "TV" if (show.get("showType") == "series" or kind == "tv") else "Movie"
+                    k = (show.get("imdbId") or f"tmdb:{tid}", svc)
+                    if k in seen:
+                        continue
+                    seen.add(k)
+                    out[bucket].append({
+                        "title": show.get("title") or "", "type": typ, "year": str(show.get("releaseYear") or show.get("firstAirYear") or ""),
+                        "imdb": show.get("imdbId") or "", "tmdb": tid, "poster": sa_poster(show), "service": svc,
+                        "date": datetime.datetime.fromtimestamp(ts, TZ).date().isoformat(), "link": c.get("link") or "",
+                        "rating": show.get("rating") or 0,
+                    })
+                if not res.get("hasMore") or not res.get("nextCursor"):
+                    break
+                cursor = res["nextCursor"]
+                time.sleep(0.3)
+            time.sleep(0.2)
     for b in out.values():
         b.sort(key=lambda x: (x["date"], x["title"].casefold()))
     with open(LEAVING_JSON, "w", encoding="utf-8") as f:
-        json.dump({"checked": today().isoformat(), "days": LEAVING_DAYS, "services": sorted(set(cats.values())), **out},
+        json.dump({"checked": today().isoformat(), "days": LEAVING_DAYS, "services": sorted(set(cats.values())), "requests": used,
+                   "notes": list(dict.fromkeys(notes)), **out},
                   f, indent=1, ensure_ascii=False)
         f.write("\n")
     print(f"Leaving soon: {len(out['leaving'])} titles; arriving: {len(out['arriving'])} ({used} API requests).")
+    for n in notes:
+        print("  " + n)
 
 
 # ---------- New seasons ----------
