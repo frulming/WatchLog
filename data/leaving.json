@@ -14,6 +14,31 @@
   "Plex",
   "Tubi"
  ],
+ "requests": 23,
+ "notes": [
+  "expiring netflix: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389238\\\", received value was \\\"1800598837\"}",
+  "expiring prime: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389238\\\", received value was \\\"1800598837\"}",
+  "expiring hbo: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389239\\\", received value was \\\"1800598837\"}",
+  "expiring disney: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389240\\\", received value was \\\"1800598837\"}",
+  "expiring hulu: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389240\\\", received value was \\\"1800598837\"}",
+  "expiring apple: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389241\\\", received value was \\\"1800598837\"}",
+  "expiring mubi: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389242\\\", received value was \\\"1800598837\"}",
+  "expiring paramount: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389242\\\", received value was \\\"1800598837\"}",
+  "expiring peacock: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389243\\\", received value was \\\"1800598837\"}",
+  "expiring plex: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389244\\\", received value was \\\"1800598837\"}",
+  "expiring tubi: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389244\\\", received value was \\\"1800598837\"}",
+  "upcoming netflix: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389245\\\", received value was \\\"1800598837\"}",
+  "upcoming prime: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389246\\\", received value was \\\"1800598837\"}",
+  "upcoming hbo: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389246\\\", received value was \\\"1800598837\"}",
+  "upcoming disney: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389247\\\", received value was \\\"1800598837\"}",
+  "upcoming hulu: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389247\\\", received value was \\\"1800598837\"}",
+  "upcoming apple: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389248\\\", received value was \\\"1800598837\"}",
+  "upcoming mubi: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389249\\\", received value was \\\"1800598837\"}",
+  "upcoming paramount: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389249\\\", received value was \\\"1800598837\"}",
+  "upcoming peacock: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389250\\\", received value was \\\"1800598837\"}",
+  "upcoming plex: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389250\\\", received value was \\\"1800598837\"}",
+  "upcoming tubi: HTTP 400 {\"message\":\"parameter \\\"to\\\" cannot be more than 31 days in the future, as of now maximum allowed value is \\\"1799389251\\\", received value was \\\"1800598837\"}"
+ ],
  "leaving": [],
  "arriving": []
 }
