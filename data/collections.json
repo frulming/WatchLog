@@ -107,6 +107,48 @@
 }
 ]
 },
+"12263": {
+"fetched": "2026-12-07",
+"name": "The Exorcist Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/5x0CeVHJI8tcDx8tUUwYHQSNILq.jpg",
+"title": "The Exorcist",
+"tmdb": "9552",
+"year": "1973"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/g9i3LTMYLRHvCYSKimZEfd1Vqy7.jpg",
+"title": "Exorcist II: The Heretic",
+"tmdb": "11586",
+"year": "1977"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/275gw2JA5YCk10o6n84rZdZBycM.jpg",
+"title": "The Exorcist III",
+"tmdb": "11587",
+"year": "1990"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/dwqVrJfAVHqhJSa1sKBsbttFUcU.jpg",
+"title": "Exorcist: The Beginning",
+"tmdb": "11026",
+"year": "2004"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3jIQOCB8ghrxvfWzSjzNv41LR9P.jpg",
+"title": "Dominion: Prequel to The Exorcist",
+"tmdb": "12700",
+"year": "2005"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/fFXkAlMH2iQrNknv4eq7LGTkcti.jpg",
+"title": "The Exorcist: Believer",
+"tmdb": "807172",
+"year": "2023"
+}
+]
+},
 "1262937": {
 "fetched": "2026-12-07",
 "name": "Sisu Collection",
@@ -251,6 +293,24 @@
 }
 ]
 },
+"149191": {
+"fetched": "2026-12-07",
+"name": "Lady Snowblood Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/wkcbaqCoYEXDUnSQ6NTnB2C7H05.jpg",
+"title": "Lady Snowblood",
+"tmdb": "2487",
+"year": "1973"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/tyn32kFaYJzOtfszozlKWCpOd9c.jpg",
+"title": "Lady Snowblood 2: Love Song of Vengeance",
+"tmdb": "18818",
+"year": "1974"
+}
+]
+},
 "1543569": {
 "fetched": "2026-12-07",
 "name": "The Last Witch Hunter Collection",
@@ -337,6 +397,30 @@
 "poster": "https://image.tmdb.org/t/p/w342/8Q3G7ZWfHiNI3fdx0qZnnQ07GW0.jpg",
 "title": "SAKAMOTO DAYS",
 "tmdb": "1548708",
+"year": "2026"
+}
+]
+},
+"1628079": {
+"fetched": "2026-12-07",
+"name": "Ip Man (Dennis To Yu-Hang) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/ekJxJ037GWBrqIR8FX7Kh7daaR9.jpg",
+"title": "The Legend Is Born: Ip Man",
+"tmdb": "44249",
+"year": "2010"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/kHZN7zZGsWik9Sg3APaHGeTK5Jm.jpg",
+"title": "Ip Man: Kung Fu Master",
+"tmdb": "658009",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/m3Low6jJrKXHSYFpXNkmYsG1Q6I.jpg",
+"title": "Ip Man: Kung Fu Legend",
+"tmdb": "1628071",
 "year": "2026"
 }
 ]
@@ -488,6 +572,24 @@
 "title": "Clerks III",
 "tmdb": "635891",
 "year": "2022"
+}
+]
+},
+"19160": {
+"fetched": "2026-12-07",
+"name": "FernGully Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/xkJxdeaibcrcsi1XHvT0IuOjdzB.jpg",
+"title": "FernGully: The Last Rainforest",
+"tmdb": "13225",
+"year": "1992"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/9kOGXTvR5BFcyWD35MDXFisVhqD.jpg",
+"title": "FernGully 2: The Magical Rescue",
+"tmdb": "18948",
+"year": "1998"
 }
 ]
 },
@@ -689,6 +791,36 @@
 }
 ]
 },
+"33059": {
+"fetched": "2026-12-07",
+"name": "Wild Things Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/wrcTDD9T7Ga5c9MW7kaOo2qwIvW.jpg",
+"title": "Wild Things",
+"tmdb": "617",
+"year": "1998"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3aoRiK4Q36kS4kYWWeF1CG4HhZr.jpg",
+"title": "Wild Things 2",
+"tmdb": "10367",
+"year": "2004"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/1O01MpwB6eV0ars0Jxk0yh4x5ED.jpg",
+"title": "Wild Things: Diamonds in the Rough",
+"tmdb": "17124",
+"year": "2005"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/jCbVWscuNzqrboYoxVCLfmQQ2Yi.jpg",
+"title": "Wild Things: Foursome",
+"tmdb": "37708",
+"year": "2010"
+}
+]
+},
 "334996": {
 "fetched": "2026-12-07",
 "name": "Son of Batman Collection",
@@ -830,6 +962,36 @@
 "title": "Scary Movie",
 "tmdb": "1273221",
 "year": "2026"
+}
+]
+},
+"436982": {
+"fetched": "2026-12-07",
+"name": "SPL Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/38xh96dcfj6Z3aDj5phYZwKwHDn.jpg",
+"title": "SPL: Kill Zone",
+"tmdb": "13127",
+"year": "2005"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/kGhdfgVzFH9kO5UpVM4TzS0IdtB.jpg",
+"title": "Flash Point",
+"tmdb": "35854",
+"year": "2007"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/nyDqFt1veeCJ8UCu3UiMLDlzZOz.jpg",
+"title": "SPL 2: A Time for Consequences",
+"tmdb": "331576",
+"year": "2015"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/c8cLJXp0DzUtpRUyszFZMPAwUTA.jpg",
+"title": "Paradox",
+"tmdb": "452558",
+"year": "2017"
 }
 ]
 },
@@ -1484,6 +1646,24 @@
 "title": "Red Dragon",
 "tmdb": "9533",
 "year": "2002"
+}
+]
+},
+"983340": {
+"fetched": "2026-12-07",
+"name": "The Jerk Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/mIjOWtUofyt9Jawge7FbvITjU3D.jpg",
+"title": "The Jerk",
+"tmdb": "6471",
+"year": "1979"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/cSZwJB9SHjzlW5ymksMaD2QNkbL.jpg",
+"title": "The Jerk, Too",
+"tmdb": "87243",
+"year": "1984"
 }
 ]
 }
