@@ -439,7 +439,10 @@
   #tw-look { margin-left: auto; }
   #towatch.posters .list-scroll, #towatch.cal .list-scroll, #towatch.cal #tw-sort { display: none; }
   /* Leaving soon + To Watch calendar */
-  .go-svc { border-top: 1px solid var(--border); } .go-svc:first-child { border-top: 0; }
+  .go-grid { margin: 0 0 16px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .go-tile { min-width: 0; } .go-tile .go-pill { align-self: flex-start; font-size: 12px; padding: 2px 8px; white-space: normal; max-width: 100%; }
+  .go-tile .sg-t small { display: block; color: var(--text-secondary); font-size: 12px; }
+  .go-tacts .btn { padding: 4px 9px; font-size: 12.5px; } 1px solid var(--border); } .go-svc:first-child { border-top: 0; }
   .go-svc-head { width: 100%; padding: 12px 0; } .go-svc-head h3 { margin: 0; font-size: 15px; }
   .go-svc-head h3 small { font-weight: 500; color: var(--text-secondary); font-size: 13px; }
   .go-next { font-size: 12.5px; color: var(--text-secondary); } .go-soon { color: #ff8a89; font-weight: 600; }
@@ -917,6 +920,10 @@
         <button class="tab" role="tab" data-gotype="all">All</button>
         <button class="tab" role="tab" data-gotype="Movie">Movies</button>
         <button class="tab" role="tab" data-gotype="TV">TV</button>
+      </div>
+      <div class="tabs mini look-toggle" role="tablist" aria-label="Show as">
+        <button class="tab" role="tab" data-golook="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
+        <button class="tab" role="tab" data-golook="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
       </div></div></div>
     <div id="go-body"></div>
     <p class="credit">Leaving dates come from the <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener">Streaming Availability API</a>
@@ -2205,6 +2212,20 @@ function renderLeaving() {
   }
   const svcs = [...bySvc.entries()].map(([svc, list]) => ({ svc, list: list.sort((a, b) => a.date - b.date || a.r.x.title.localeCompare(b.r.x.title)) }))
     .sort((a, b) => a.list[0].date - b.list[0].date || a.svc.localeCompare(b.svc));
+  const wall = listLook().leaving === "posters";
+  document.querySelectorAll("[data-golook]").forEach(b => b.setAttribute("aria-selected", String((wall ? "posters" : "list") === b.dataset.golook)));
+  const tile = ({ x, leaves }, svc) => {
+    const listed = listedOf(x), open = listed || x, poster = posterOk(open.poster) ? open.poster : x.poster;
+    const l = leaves.find(z => z.service === svc), n = daysUntil(l.date);
+    const acts = !slug ? "" : listed ? `<button class="btn ghost" type="button" data-gowatched="${listed.row}">Watched it</button>`
+      : `<button class="btn ghost" type="button" data-goadd="${x.row}">+ To Watch</button>`;
+    return `<div class="ltile go-tile">
+      <button class="pbtn" type="button" ${openAttrs(open)}>${posterOk(poster) ? `<img src="${esc(poster)}" alt="${esc(x.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(x.title)}</span>`}</button>
+      ${listed ? `<span class="lcheck next" title="On your To Watch">★</span>` : ""}
+      <div class="sg-t"><button class="tlink" type="button" ${openAttrs(open)}>${esc(x.title)}</button><small>${esc([x.year, x.type === "TV" ? "TV" : "Movie"].filter(Boolean).join(" · "))}</small></div>
+      <span class="go-pill ${n <= 7 ? "urgent" : "later"}"><span class="hide-sm">Leaves </span>${esc(whenLeaving(l.date))}${n > 1 && n <= 7 ? ` · ${n}<span class="hide-sm"> days</span><span class="show-sm">d</span>` : ""}</span>
+      ${acts ? `<div class="go-tacts">${acts}</div>` : ""}</div>`;
+  };
   body.innerHTML = svcs.map(({ svc, list }) => {
     const k = `${go.scope}|${svc}`, next = list[0].date, soon = list.filter(e => daysUntil(e.date) <= 7).length;
     if (!(k in goOpen)) goOpen[k] = go.scope === "mine" && daysUntil(next) <= 7;   // Everything is long: all closed at first
@@ -2212,7 +2233,7 @@ function renderLeaving() {
     return `<section class="go-svc"><button class="still-toggle go-svc-head" type="button" data-gosvc="${esc(k)}" aria-expanded="${open}">
         <h3>${esc(svc)} <small>· ${list.length}</small></h3>
         <span class="go-next">${soon ? `<span class="go-soon">${soon} this week</span> · ` : ""}next ${esc(whenLeaving(next))}</span><span class="chev" aria-hidden="true">▸</span></button>
-      ${open ? list.map(e => row(e.r, svc)).join("") : ""}</section>`;
+      ${!open ? "" : wall ? `<div class="lgrid-items go-grid">${list.map(e => tile(e.r, svc)).join("")}</div>` : list.map(e => row(e.r, svc)).join("")}</section>`;
   }).join("");
   body.querySelectorAll("[data-gosvc]").forEach(b => b.onclick = () => { goOpen[b.dataset.gosvc] = !goOpen[b.dataset.gosvc]; renderLeaving(); });
   body.querySelectorAll("[data-goadd]").forEach(b => b.onclick = async () => {
@@ -2224,6 +2245,11 @@ function renderLeaving() {
 }
 document.querySelectorAll(".tab[data-goscope]").forEach(b => b.onclick = () => { go.scope = b.dataset.goscope; renderLeaving(); });
 document.querySelectorAll(".tab[data-gotype]").forEach(b => b.onclick = () => { go.type = b.dataset.gotype; renderLeaving(); });
+document.querySelectorAll("[data-golook]").forEach(b => b.onclick = () => {
+  const v = listLook(); v.leaving = b.dataset.golook;
+  try { localStorage.setItem(LOOK_KEY, JSON.stringify(v)); } catch {}
+  renderLeaving();
+});
 
 // ---------- To Watch calendar ----------
 // Upcoming dates for what's on your list: theaters, rent/buy, arriving on a service, leaving a service, show premieres;
