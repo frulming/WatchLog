@@ -1458,7 +1458,7 @@ def us_certification(kind, d):
     return ""
 
 
-def fetch_details(kind, imdb_id="", tmdb_id=""):
+def fetch_details(kind, imdb_id="", tmdb_id="", basics=False):
     """Plot, tagline, cast, director/creator, trailer, plus (v2) awards, critic scores, age rating, writers,
     keywords, collection and, for TV, the number of seasons and episodes per season."""
     out = {"v": DETAILS_VERSION}
@@ -1503,6 +1503,11 @@ def fetch_details(kind, imdb_id="", tmdb_id=""):
                 col = d.get("belongs_to_collection") or {}
                 if col.get("id"):
                     out["collection"] = {"id": col["id"], "name": col.get("name", "")}
+                if basics:      # titles that aren't in your log or lists: genre, length and country come from here too
+                    out["genres"] = [g["name"] for g in d.get("genres") or [] if g.get("name")]
+                    out["runtime"] = d.get("runtime") or 0
+                    pc = [c.get("name") for c in d.get("production_countries") or [] if c.get("name")]
+                    out["country"] = {"United States of America": "United States", "United Kingdom of Great Britain and Northern Ireland": "United Kingdom"}.get(pc[0], pc[0]) if pc else ""
                 if kind == "tv":
                     out["seasons"] = d.get("number_of_seasons") or 0
                     out["episodes"] = {str(x["season_number"]): x.get("episode_count") or 0
@@ -1537,6 +1542,8 @@ def fetch_details(kind, imdb_id="", tmdb_id=""):
                 out["mc"] = m["Metascore"]
             if kind == "tv" and not out.get("seasons") and str(m.get("totalSeasons", "")).isdigit():
                 out["seasons"] = int(m["totalSeasons"])
+            if basics and ok(m.get("imdbRating")):
+                out["imdbr"] = m["imdbRating"]
     return {k: v for k, v in out.items() if v}
 
 
@@ -1642,6 +1649,50 @@ def details(limit=DETAILS_PER_RUN):
     print(f"Details: {added} added, {missed} not found, {left} left for next run, {len(store)} total"
           f" ({sum((v.get('v') or 1) < DETAILS_VERSION for v in store.values())} still to get the newer fields, {patched} given backdrops/More like this);"
           f" {cols} collections looked up.")
+
+
+# Details for Leaving soon titles (and ones arriving), kept apart in data/details-extra.json so the page only loads
+# them when you open one. Titles that leave the list are dropped; ones already in details.json are skipped.
+EXTRA_JSON = os.path.join(DATA, "details-extra.json")
+EXTRA_PER_RUN = 400         # TMDB lookups per run
+EXTRA_OMDB_PER_RUN = 250    # of those, how many also get IMDb / Rotten Tomatoes ratings from OMDb (1,000 a day in all)
+
+
+def details_extra():
+    if not TMDB_KEY:
+        sys.exit("TMDB_API_KEY secret is not set.")
+    lv = load_json(LEAVING_JSON) or {}
+    main = load_json(DETAILS_JSON) or {}
+    store = load_json(EXTRA_JSON) or {}
+    wanted = {}
+    for x in (lv.get("leaving") or []) + (lv.get("arriving") or []):
+        kind = "tv" if x.get("type") == "TV" else "movie"
+        k = detail_key(x.get("imdb", ""), kind, x.get("tmdb", ""))
+        if k and k not in main and k not in wanted:
+            wanted[k] = (kind, x.get("imdb", ""), x.get("tmdb", ""))
+    now = today()
+    todo = [k for k in wanted if k not in store or (not store[k].get("plot") and store[k].get("fetched", "") < (now - datetime.timedelta(days=DETAILS_RETRY_DAYS)).isoformat())]
+    # Ones fetched without IMDb ratings (OMDb's daily share ran out) get them on a later run.
+    todo += [k for k in wanted if k in store and k not in todo and not store[k].get("o") and re.fullmatch(r"tt\d+", wanted[k][1] or "")]
+    added = with_omdb = 0
+    for k in todo[:EXTRA_PER_RUN]:
+        kind, imdb_id, tmdb_id = wanted[k]
+        use_omdb = with_omdb < EXTRA_OMDB_PER_RUN and bool(OMDB_KEY)
+        if k in store and not use_omdb:
+            continue
+        info = fetch_details(kind, imdb_id if use_omdb else "", tmdb_id, basics=True)
+        if use_omdb and re.fullmatch(r"tt\d+", imdb_id or ""):
+            with_omdb += 1
+            info["o"] = 1
+        info["fetched"] = now.isoformat()
+        store[k] = info
+        added += 1
+        time.sleep(0.03)
+    store = {k: store[k] for k in sorted(store) if k in wanted}
+    with open(EXTRA_JSON, "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        f.write("\n")
+    print(f"Leaving soon details: {added} looked up ({with_omdb} with IMDb ratings), {max(0, len(todo) - EXTRA_PER_RUN)} left, {len(store)} kept.")
 
 
 # ---------- New this week (titles newly showing up on your services) ----------
@@ -2564,6 +2615,8 @@ if __name__ == "__main__":
         people()
     elif "--hidden" in sys.argv:
         hidden_backfill()
+    elif "--details-extra" in sys.argv:
+        details_extra()
     elif "--leaving" in sys.argv:
         leaving()
     elif "--theaters" in sys.argv:
