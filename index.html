@@ -253,6 +253,7 @@
   .sg-t small { display: block; color: var(--text-secondary); }
   .sg-b { color: var(--text-secondary); font-size: 12px; }
   .sg-a { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+  .sg-links { display: flex; gap: 12px; margin-left: auto; }
   .sg-a .btn, .sg-a .link { white-space: nowrap; }
   .sg-a .btn { padding: 5px 10px; }
   .svc.mine { background: var(--series-1); color: var(--accent-ink); border-color: var(--series-1); }
@@ -1023,6 +1024,7 @@
   <!-- One-time token setup -->
   <form class="dlg" id="token-form" hidden>
     <div class="dlg-head"><h2>One-time setup</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <p class="tiny" style="margin:-4px 0 10px">Adding and changing things needs the GitHub token of whoever owns this WatchLog. Just looking? Close this and browse away.</p>
     <ol class="steps">
       <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
       <li>Name it anything (e.g. <b>WatchLog</b>) and pick an expiration.</li>
@@ -1741,7 +1743,8 @@ function renderNew() {
       <div>${x.streaming.map(sv => svcBadge(x, sv, mine.size ? " mine" : "")).join("")}</div>
       <div class="sg-b nw">New on ${x.newOn.map(esc).join(", ")}${x.newOn.includes(JF) && x.week ? ` · added ${fmtDate(x.week)}` : ""}</div>
       ${slug ? `<div class="sg-a"><button class="btn ghost" type="button" data-aradd="${esc(x.key)}">+ To Watch</button>
-        ${x.tmdb ? `<button class="link" type="button" data-arno="${esc(x.key)}">Not interested</button>` : ""}</div>` : ""}
+        ${x.tmdb ? `<span class="sg-links"><button class="link" type="button" data-arseen="${esc(x.key)}" title="Hide it without marking it Not interested">Seen it</button>
+          <button class="link" type="button" data-arno="${esc(x.key)}">Not interested</button></span>` : ""}</div>` : ""}
     </div>`;
   const section = (type, name) => {
     const items = bySvc.filter(x => x.type === type);
@@ -1760,6 +1763,7 @@ function renderNew() {
   const g = $("#nw-grid");
   g.querySelectorAll("[data-aradd]").forEach(b => b.onclick = () => actOnArrival(b.dataset.aradd, "add", b));
   g.querySelectorAll("[data-arno]").forEach(b => b.onclick = () => actOnArrival(b.dataset.arno, "no", b));
+  g.querySelectorAll("[data-arseen]").forEach(b => b.onclick = () => actOnArrival(b.dataset.arseen, "seen", b));
   g.querySelectorAll("[data-arsvc]").forEach(b => b.onclick = () => { arf.svc = b.dataset.arsvc; arf.all = false; renderNew(); });
   g.querySelectorAll("[data-armore]").forEach(b => b.onclick = () => { arf.all = !arf.all; renderNew(); });
 }
@@ -1774,7 +1778,8 @@ async function actOnArrival(key, action, btn) {
         [["Title", x.title], ["Type", x.type], ["Year", x.year], ["Notes", `New on ${x.newOn.join(", ")}`],
          ["IMDb Link", /^tt\d+$/.test(x.imdb) ? x.imdb : ""], ["TMDB ID", x.tmdb], ["Priority", "none"]], `${x.title} (to your list)`);
     } else {
-      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb]], `hiding ${x.title}`);
+      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb], ["Reason", action === "seen" ? "seen" : "not interested"]],
+        action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`);
     }
     handledArrivals.add(key); renderSuggestCount(); renderNew();
   } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
@@ -1800,7 +1805,8 @@ function renderSuggestions() {
       <div>${x.streaming.map(sv => svcBadge(x, sv, mine.size ? " mine" : "")).join("")}</div>
       ${x.because.length ? `<div class="sg-b">Because you liked ${x.because.map(esc).join(", ")}</div>` : ""}
       ${slug ? `<div class="sg-a"><button class="btn ghost" type="button" data-sgadd="${esc(x.tmdb)}">+ To Watch</button>
-        <button class="link" type="button" data-sgno="${esc(x.tmdb)}">Not interested</button></div>` : ""}
+        <span class="sg-links"><button class="link" type="button" data-sgseen="${esc(x.tmdb)}" title="Hide it without marking it Not interested">Seen it</button>
+        <button class="link" type="button" data-sgno="${esc(x.tmdb)}">Not interested</button></span></div>` : ""}
     </div>`;
   const EMPTY = {
     Movie: "No movie picks right now. They come from movies you rate 8 or higher, refreshed weekly.",
@@ -1815,6 +1821,7 @@ function renderSuggestions() {
     : sgf.type === "Movie" ? section("Movie", "Movies") : section("TV", "TV shows");
   grid.querySelectorAll("[data-sgadd]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgadd, "add", b));
   grid.querySelectorAll("[data-sgno]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgno, "no", b));
+  grid.querySelectorAll("[data-sgseen]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.sgseen, "seen", b));
 }
 document.querySelectorAll(".tab[data-sgtype]").forEach(b => b.onclick = () => { sgf.type = b.dataset.sgtype; renderSuggestions(); });
 async function actOnSuggestion(tmdbId, action, btn) {
@@ -1827,7 +1834,8 @@ async function actOnSuggestion(tmdbId, action, btn) {
         [["Title", x.title], ["Type", x.type], ["Year", x.year], ["Notes", x.because.length ? `Suggested (you liked ${x.because[0]})` : "Suggested"],
          ["IMDb Link", /^tt\d+$/.test(x.imdb) ? x.imdb : ""], ["Priority", "none"]], `${x.title} (to your list)`);
     } else {
-      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb]], `hiding ${x.title}`);
+      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb], ["Reason", action === "seen" ? "seen" : "not interested"]],
+        action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`);
     }
     handledSuggestions.add(tmdbId); renderSuggestions();
   } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
@@ -2437,7 +2445,7 @@ tokenForm.onsubmit = async e => {
   e.preventDefault();
   const t = $("#tok").value.trim(); if (!t) return;
   setToken(t);
-  try { await gh("/issues?per_page=1"); $("#tok").value = ""; openDlg(pending); }
+  try { await gh("/issues?per_page=1"); $("#tok").value = ""; if (pending && pending !== tokenForm) openDlg(pending); else { dlg.close(); alertBox("Token saved. You can add and change things on this device now."); } }
   catch (ex) { setToken(""); err($("#tok-msg"), `That token didn't work: ${esc(ex.message)}. Check it's for <b>${esc(slug)}</b> with Issues: Read and write.`); }
 };
 
@@ -4034,7 +4042,14 @@ function renderMosaic() {
 }
 
 // ---------- Start ----------
-loadData().then(() => { if (sharedText) openShared(sharedText); }).catch(e => {
+loadData().then(() => {
+  if (sharedText) openShared(sharedText);
+  // Visiting without the GitHub token: "Ah ah ah!", then a chance to enter it. Once per browser session.
+  else if (slug && !getToken()) {
+    let shown = false; try { shown = sessionStorage.getItem("watchlog-magic-shown") === "1"; sessionStorage.setItem("watchlog-magic-shown", "1"); } catch {}
+    if (!shown) setTimeout(() => { if (!dlg.open && !getToken()) openDlg(tokenForm); }, 600);
+  }
+}).catch(e => {
   $("#updated").textContent = "";
   const box = $("#error"); box.hidden = false;
   box.innerHTML = `<strong>Couldn't load the data</strong> (${esc(e.message)}).<br>
