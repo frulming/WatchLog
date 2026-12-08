@@ -1531,7 +1531,7 @@ const VIEWS = {
     title: "TV seasons",
     items: () => seasons.filter(i => i.countYear === state.year),
     // Seasons in progress at the top; dropped seasons aren't listed.
-    listItems: () => [...watchingNow(), ...seasons.filter(i => i.countYear === state.year && i.state === "Finished")],
+    listItems: () => seasons.filter(i => i.countYear === state.year && i.state === "Finished"),   // watching stays under Still watching
     panels: items => [
       { dim: "outcome", title: "Finished vs dropped" },
       { dim: "month", title: "By month finished" },
@@ -2834,7 +2834,7 @@ function renderList(view, all, items) {
 
   $("#list-title").textContent = `${f.size ? "Matching " + view.title.toLowerCase() : view.title} · ${state.year}`;
   $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${all.length} shown`
-    : `${curScope() === "tv" ? "What you're watching, then most recently finished" : "Most recently watched first"}${narrow.matches || $("#listcard").classList.contains("posters") ? "" : " · click a column to sort"} · click a bar in Overview to filter`;
+    : `${curScope() === "tv" ? "Most recently finished first" : "Most recently watched first"}${narrow.matches || $("#listcard").classList.contains("posters") ? "" : " · click a column to sort"} · click a bar in Overview to filter`;
   $("#search").placeholder = `Search ${view.title.toLowerCase()}…`;
   renderWatchingMovies();
   // Phones hide the column headers, so sorting moves into a menu.
