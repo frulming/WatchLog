@@ -366,6 +366,44 @@
   .field:has(.starpick) { position: relative; min-width: 0; }
   .rating-num { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .lnote { color: var(--text-secondary); font-style: italic; }
+  /* Favorites & likes */
+  #favs { margin-bottom: 16px; }
+  .fav-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 640px; }
+  .fav-slot { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .fav-slot .pbtn { width: 100%; }
+  .fav-slot img, .fav-slot .wph { width: 100%; aspect-ratio: 2 / 3; height: auto; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+  .fav-slot.empty { aspect-ratio: 2 / 3; border: 2px dashed var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 22px; }
+  .dt-likes { display: flex; align-items: center; gap: 6px; flex: none; }
+  .likebtn { border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .likebtn.on { border-color: #e0245e; }
+  .likebtn.fav.on { border-color: #f5c518; color: #f5c518; }
+  span.likebtn { border: 0; background: none; padding: 0 4px; }
+  .lheart { font-size: 11px; }
+  /* Backdrop header in a title's details */
+  #detail-body { position: relative; }
+  #detail-body.has-bd::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 260px; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface-1) 35%, transparent), var(--surface-1) 96%), var(--bd) center 25% / cover no-repeat;
+    border-radius: inherit; }
+  #detail-body > * { position: relative; z-index: 1; }
+  #detail-body.has-bd .dt-meta, #detail-body.has-bd .dt-orig { color: var(--text-primary); }
+  .dt-sim { padding: 0 22px 18px; }
+  .dt-sim h3, .lbx-h { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); margin: 0 0 10px; }
+  .dt-sim .pick-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); max-height: none; }
+  .ps-tile { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ps-tile.seen img { opacity: .55; }
+  .ps-add { border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); border-radius: 6px; font: inherit; font-size: 11.5px; padding: 3px 6px; cursor: pointer; }
+  .ps-add:hover { border-color: var(--series-1); }
+  /* People pages */
+  .ps-head { display: flex; gap: 16px; align-items: center; }
+  .ps-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
+  .ps-grid { margin-top: 12px; max-height: 56vh; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  /* Letterboxd dialog */
+  .lbx-h { margin-top: 16px; }
+  .lbx-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .lbx-sum { margin: 10px 0; padding-left: 18px; font-size: 14px; }
+  #lbx-files { margin-top: 6px; font: inherit; font-size: 13px; color: var(--text-secondary); }
+  #lbx-link { margin-right: 14px; font-size: 13px; }
+  @media (max-width: 760px) { .fav-row { gap: 8px; } }
   .svc.theater { background: #7a1c1c; color: #fff; border-color: #a33; text-decoration: none; }
   .svc.theater.soon { background: transparent; color: var(--text-primary); border: 1px dashed #c44; }
   .svc.theater.digital { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
@@ -741,6 +779,7 @@
 
   <div id="error" class="error" hidden></div>
   <div class="activity" id="activity"></div>
+  <section class="card favs" id="favs" hidden></section>
   <section class="card summary" id="summary">
     <div class="kpis" id="kpis"></div>
     <div class="watching" id="watching" hidden></div>
@@ -849,10 +888,34 @@
     <div id="list-grid" class="lgrid-items" hidden></div>
   </section>
 </div>
-<footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="install-link" hidden>📲 Install app</button></footer>
+<footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="lbx-link">⇄ Letterboxd import / export</button> <button class="link" type="button" id="install-link" hidden>📲 Install app</button></footer>
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 
 <dialog id="detail" class="wide" aria-labelledby="dt-title"><div id="detail-body"></div></dialog>
+
+<dialog id="person" class="wide" aria-labelledby="ps-name">
+  <div class="dlg">
+    <div class="dlg-head"><h2 id="ps-name"></h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div id="ps-body"></div>
+  </div>
+</dialog>
+<dialog id="lbx" aria-labelledby="lbx-title">
+  <div class="dlg">
+    <div class="dlg-head"><h2 id="lbx-title">Letterboxd</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <h3 class="lbx-h">Export</h3>
+    <p class="tiny">Files Letterboxd can import (letterboxd.com → Settings → Import &amp; Export → Import). Movies only; TV isn't on Letterboxd.</p>
+    <div class="lbx-btns"><button class="btn ghost" type="button" id="lbx-export-diary">⬇ Your movie log</button>
+      <button class="btn ghost" type="button" id="lbx-export-watchlist">⬇ To Watch as a watchlist</button></div>
+    <div id="lbx-import">
+      <h3 class="lbx-h">Import</h3>
+      <p class="tiny">On Letterboxd: Settings → Import &amp; Export → <b>Export your data</b>. Unzip it, then pick <b>diary.csv</b> (plus <b>watched.csv</b>, <b>ratings.csv</b>, <b>reviews.csv</b> and <b>watchlist.csv</b> if you like). Anything already in WatchLog is skipped.</p>
+      <input type="file" id="lbx-files" accept=".csv,text/csv" multiple>
+      <div id="lbx-preview"></div>
+      <div class="msg" id="lbx-msg" hidden></div>
+      <div class="dlg-actions"><span></span><button class="btn" type="button" id="lbx-go" hidden>Import</button></div>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="tolist" aria-labelledby="tl-title">
   <form class="dlg" id="tolist-form" novalidate>
@@ -1407,7 +1470,8 @@ function titleCell(i) {
   const extra = i.kind === "season" && curScope() === "all" ? ` <small>· Season ${i.season}</small>`
     : i.kind === "towatch" ? (i.year ? ` <small>(${esc(i.year)})</small>` : "") + (i.next ? `<br><span class="nextup" style="margin-left:0">★ Next up</span>` : "") : "";
   const note = i.note ? `<br><small class="lnote" title="${esc(i.note)}">📝 ${esc(i.note.length > 90 ? i.note.slice(0, 88) + "…" : i.note)}</small>` : "";
-  return `<div class="mv"><button class="pbtn" type="button" ${open} tabindex="-1" aria-hidden="true">${img}</button><span>${name}${extra}${seenNote(i)}${note}${mobileMeta(i)}</span></div>`;
+  const heart = isLiked(i) ? ` <span class="lheart" title="Liked">❤️</span>` : "";
+  return `<div class="mv"><button class="pbtn" type="button" ${open} tabindex="-1" aria-hidden="true">${img}</button><span>${name}${heart}${extra}${seenNote(i)}${note}${mobileMeta(i)}</span></div>`;
 }
 
 // ---------- Stars ----------
@@ -1458,6 +1522,7 @@ function render() {
   }
   document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
   $("#summary").hidden = state.view !== "overview";
+  renderFavs();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
   $("#charts").hidden = state.view !== "overview";
@@ -2167,11 +2232,11 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
     fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => ""),
     fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => ""), fetchText("data/collections.json").catch(() => ""),
-    fetchText("data/theaters.json").catch(() => "")]);
+    fetchText("data/theaters.json").catch(() => ""), fetchText("data/likes.json").catch(() => "")]);
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -2185,6 +2250,7 @@ async function loadData() {
   try { details = JSON.parse(dt || "{}") || {}; } catch { details = {}; }
   try { collectionsData = JSON.parse(ct || "{}") || {}; } catch { collectionsData = {}; }
   try { theaterData = (JSON.parse(th || "{}") || {}).movies || {}; } catch { theaterData = {}; }
+  try { likesData = mergeLikes(JSON.parse(lk || "{}") || {}); } catch { likesData = mergeLikes({}); }
   suggestions = table(gt).map(get => ({
     kind: "suggest", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("streaming").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -2192,7 +2258,7 @@ async function loadData() {
     because: get("because").split(";").map(x => x.trim()).filter(Boolean), generated: parseISO(get("generated")),
   }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
-  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct + "\u0000" + th;
+  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct + "\u0000" + th + "\u0000" + lk;
   const allMovies = toMovies(mt);
   movies = allMovies.filter(m => m.state !== "Watching");          // only finished movies count anywhere
   moviesWatching = allMovies.filter(m => m.state === "Watching");
@@ -2781,10 +2847,18 @@ function openDetail(i) {
   if (editable && !listed && !sugg && !logs.length) acts.push(`<button class="btn" type="button" data-dnew>+ To Watch</button>`);
   if (editable) acts.push(`<button class="btn ghost" type="button" data-dtolist>＋ List</button>`);
 
+  const liked = isLiked(i), fav = isFav(i), sims = (d.similar || []).slice(0, 10);
+  const simSeen = c => seenCredit({ id: c.id, k: c.k, t: c.t, y: c.y });
+  $("#detail-body").classList.toggle("has-bd", !!d.backdrop);
+  $("#detail-body").style.setProperty("--bd", d.backdrop ? `url("${d.backdrop.replace(/"/g, "")}")` : "none");
   $("#detail-body").innerHTML = `<div class="dt">
     <div class="dt-poster">${poster ? `<img src="${esc(poster)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">` : `<span class="thumb"></span>`}</div>
     <div class="dt-body">
-      <div class="dlg-head"><h2 id="dt-title" tabindex="-1">${esc(i.title)}${year ? ` <small>(${esc(year)})</small>` : ""}</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+      <div class="dlg-head"><h2 id="dt-title" tabindex="-1">${esc(i.title)}${year ? ` <small>(${esc(year)})</small>` : ""}</h2>
+        <div class="dt-likes">${editable ? `<button class="likebtn${liked ? " on" : ""}" type="button" data-dlike aria-pressed="${liked}" title="${liked ? "Unlike" : "Like"}">${liked ? "❤️" : "♡"}<span class="hide-sm"> ${liked ? "Liked" : "Like"}</span></button>
+          <button class="likebtn fav${fav ? " on" : ""}" type="button" data-dfav aria-pressed="${fav}" title="${fav ? "Remove from your four favorites" : "Add to your four favorites"}">${fav ? "★" : "☆"}<span class="hide-sm"> Favorite</span></button>`
+          : liked ? `<span class="likebtn on" title="Liked">❤️</span>` : ""}
+        <button class="x" type="button" data-close aria-label="Close">×</button></div></div>
       ${d.original ? `<p class="dt-orig" lang="">${esc(d.original)}</p>` : ""}
       ${theaterLine(i) ? `<p class="dt-theater">${theaterLine(i)}</p>` : ""}
       <p class="dt-meta">${d.rated ? `<span class="rated" title="${esc(CERT_HINT[d.rated] || "Age rating")}">${esc(d.rated)}</span> ` : ""}${esc(meta)}</p>
@@ -2812,11 +2886,15 @@ function openDetail(i) {
       </div>
       ${acts.length ? `<div class="dt-acts">${acts.join("")}</div>` : ""}
     </div></div>
+    ${sims.length ? `<div class="dt-sim"><h3>More like this</h3><div class="pick-grid">${sims.map((c, n) => `<div class="ps-tile${simSeen(c) ? " seen" : ""}">
+        <button class="pick-tile" type="button" data-dsim="${n}" title="${esc(c.t)}${c.y ? ` (${c.y})` : ""}">${c.p ? `<img src="${esc(c.p)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(c.t)}</span>`}
+        ${simSeen(c) ? `<span class="lcheck" title="Seen">✓</span>` : ""}<span class="pick-t">${esc(c.t)}${c.y ? ` <small>${esc(c.y)}</small>` : ""}</span></button>
+        ${editable && !simSeen(c) && !towatch.some(t => (t.tmdb && t.tmdb === c.id) || normTitle(t.title) === normTitle(c.t)) ? `<button class="ps-add" type="button" data-dsimadd="${n}">+ To Watch</button>` : ""}</div>`).join("")}</div></div>` : ""}
     ${d.tmdb || d.plot ? `<p class="credit">Plot, cast and trailers from <a href="https://www.themoviedb.org/${esc(d.tmdb || "")}" target="_blank" rel="noopener">TMDB</a>.</p>` : ""}`;
 
   const box = $("#detail-body"), close = () => detailDlg.close();
   box.querySelector("[data-close]").onclick = close;
-  box.querySelectorAll("[data-who]").forEach(b => b.onclick = () => { close(); closeOverlays(); searchFor(b.dataset.who); });
+  box.querySelectorAll("[data-who]").forEach(b => b.onclick = () => openPerson(b.dataset.who));
   box.querySelectorAll("[data-dedit]").forEach(b => b.onclick = () => { const [k, r] = b.dataset.dedit.split(":"); close(); closeOverlays(); openEdit(itemFrom(k, r)); });
   box.querySelectorAll("[data-dfinish]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.dfinish]; close(); closeOverlays(); openFinish(x.title, x.season, "Finished"); });
   box.querySelectorAll("[data-ddrop]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.ddrop]; close(); closeOverlays(); openFinish(x.title, x.season, "Dropped"); });
@@ -2825,6 +2903,21 @@ function openDetail(i) {
   box.querySelectorAll("[data-darr]").forEach(b => b.onclick = async () => { await actOnArrival(b.dataset.darr, "add", b); b.textContent = "Added ✓"; });
   box.querySelectorAll("[data-dstart]").forEach(b => b.onclick = () => { close(); closeOverlays(); startSeason(ns); });
   box.querySelectorAll("[data-dtolist]").forEach(b => b.onclick = () => openToList(i));
+  const likeAct = async (b, fn) => {
+    if (!getToken()) { close(); openDlg(addForm); return; }
+    b.disabled = true;
+    try { await fn(i); openDetail(i); } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
+  };
+  box.querySelectorAll("[data-dlike]").forEach(b => b.onclick = () => likeAct(b, toggleLike));
+  box.querySelectorAll("[data-dfav]").forEach(b => b.onclick = () => likeAct(b, toggleFav));
+  const simItem = c => { const local = itemForCredit({ k: c.k, id: c.id, t: c.t, y: c.y });
+    return local || { kind: "listitem", type: c.k === "tv" ? "TV" : "Movie", title: c.t, year: c.y, tmdb: c.id, poster: c.p.replace("/w185/", "/w342/") }; };
+  box.querySelectorAll("[data-dsim]").forEach(b => b.onclick = () => openDetail(simItem(sims[+b.dataset.dsim])));
+  box.querySelectorAll("[data-dsimadd]").forEach(b => b.onclick = async () => {
+    if (!getToken()) { close(); openDlg(addForm); return; }
+    b.disabled = true;
+    try { await addToWatchQuick(simItem(sims[+b.dataset.dsimadd])); b.textContent = "Added ✓"; } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
+  });
   const cb = box.querySelector("[data-dcol]");
   if (cb) cb.onclick = () => {
     const panel = box.querySelector("#dt-col"), open = panel.hidden;
@@ -3301,6 +3394,283 @@ function theaterLine(i) {
   if (t.status === "soon") return `🎬 In theaters ${d(t.theatrical)} · <a href="${fandango(i)}" target="_blank" rel="noopener">Fandango</a>`;
   return `💳 Out to rent or buy since ${d(t.digital)}`;
 }
+
+// ---------- Likes ❤️ and Four Favorites ----------
+// data/likes.json, saved through "Save likes" issues (the whole set each time, with a timestamp "rev").
+// Until the site redeploys, the page shows your change from what it kept in this browser.
+let likesData = { liked: [], favorites: [], rev: 0 };
+const LK_KEY = "watchlog-likes-pending";
+function likeKey(i) {
+  if (!i) return "";
+  const tv = isTVItem(i), d = detailOf(i);
+  if (/^tt\d+$/.test(i.imdb || "")) return i.imdb;
+  const t = i.tmdb || ((d.tmdb || "").split("/")[1]);
+  if (t) return `tmdb:${tv ? "tv" : "movie"}:${t}`;
+  return `${tv ? "tv" : "m"}:${normTitle(i.title)}${tv ? "" : ":" + (i.year || "")}`;
+}
+function mergeLikes(server) {
+  let p = null; try { p = JSON.parse(localStorage.getItem(LK_KEY) || "null"); } catch {}
+  if (p && (+(server.rev || 0) >= p.rev || Date.now() - p.rev > 30 * 60000)) { p = null; try { localStorage.removeItem(LK_KEY); } catch {} }
+  const base = p || server;
+  return { liked: Array.isArray(base.liked) ? base.liked : [], favorites: Array.isArray(base.favorites) ? base.favorites.slice(0, 4) : [], rev: +base.rev || 0 };
+}
+const isLiked = i => likesData.liked.some(x => x.k === likeKey(i));
+const isFav = i => likesData.favorites.includes(likeKey(i));
+async function saveLikes(next, what) {
+  const before = likesData, rev = Math.max(Date.now(), (before.rev || 0) + 1);
+  likesData = { ...next, rev };
+  try { localStorage.setItem(LK_KEY, JSON.stringify(likesData)); } catch {}
+  render();
+  try {
+    await submitIssue(`Save likes: ${plural(likesData.liked.length, "title")}`, null,
+      [["Rev", String(rev)], ["Liked", JSON.stringify(likesData.liked).replace(/#/g, "")], ["Favorites", JSON.stringify(likesData.favorites)]], what);
+  } catch (ex) {
+    likesData = before; try { localStorage.removeItem(LK_KEY); } catch {} render(); throw ex;
+  }
+}
+const likeEntry = i => { const it = asListItem(i); return { k: likeKey(i), t: it.title, y: it.year || "", ty: it.type }; };
+function toggleLike(i) {
+  const k = likeKey(i), on = isLiked(i);
+  return saveLikes({ liked: on ? likesData.liked.filter(x => x.k !== k) : [...likesData.liked, likeEntry(i)],
+    favorites: on ? likesData.favorites.filter(f => f !== k) : likesData.favorites }, `${i.title} (${on ? "unliked" : "liked"})`);
+}
+function toggleFav(i) {
+  const k = likeKey(i), on = isFav(i);
+  if (!on && likesData.favorites.length >= 4) throw new Error("You already have four favorites. Remove one on Overview first.");
+  return saveLikes({ liked: on || isLiked(i) ? likesData.liked : [...likesData.liked, likeEntry(i)],      // a favorite is liked too
+    favorites: on ? likesData.favorites.filter(f => f !== k) : [...likesData.favorites, k] }, `${i.title} (${on ? "removed from" : "added to"} favorites)`);
+}
+// The item a liked key points at: something in WatchLog if possible, otherwise what was saved with the like.
+function itemForKey(k) {
+  const pools = [movies, moviesWatching, [...seasons].sort((a, b) => b.season - a.season), towatch, suggestions, arrivals];
+  for (const p of pools) { const hit = p.find(x => likeKey(x) === k); if (hit) return hit; }
+  const e = likesData.liked.find(x => x.k === k);
+  if (!e) return null;
+  const tm = k.match(/^tmdb:(movie|tv):(\d+)$/);
+  return { kind: "listitem", title: e.t, year: e.y, type: e.ty === "TV" ? "TV" : "Movie", imdb: /^tt\d+$/.test(k) ? k : "", tmdb: tm ? tm[2] : "", poster: "" };
+}
+function posterFor(i) {
+  if (posterOk(i.poster)) return i.poster;
+  const { logs, listed, sugg } = related(i), hit = [...logs, listed, sugg].find(y => y && posterOk(y.poster));
+  return hit ? hit.poster : "";
+}
+let likeRefs = [];
+function renderFavs() {
+  const el = $("#favs");
+  el.hidden = state.view !== "overview";
+  if (el.hidden) return;
+  const favs = likesData.favorites.map(itemForKey).filter(Boolean), n = likesData.liked.length;
+  likeRefs = favs;
+  el.innerHTML = `<div class="card-head"><div><h2>Favorites</h2><p class="note">${favs.length ? "Your four favorites" : "Pick up to four: open any title and tap ☆ Favorite"}</p></div>
+      ${n ? `<button class="link" type="button" id="liked-all">❤️ ${plural(n, "liked title")}</button>` : ""}</div>
+    <div class="fav-row">${[0, 1, 2, 3].map(k => { const i = favs[k];
+      if (!i) return `<div class="fav-slot empty">${slug ? "☆" : ""}</div>`;
+      const p = posterFor(i);
+      return `<div class="fav-slot"><button class="pbtn" type="button" data-fav="${k}" aria-label="${esc(i.title)}">${p ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : `<span class="wph">${esc(i.title)}</span>`}</button>
+        ${slug ? `<button class="lrm" type="button" data-unfav="${k}" title="Remove from favorites" aria-label="Remove ${esc(i.title)} from favorites">×</button>` : ""}
+        <span class="pick-t">${esc(i.title)}</span></div>`; }).join("")}</div>`;
+  el.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => openDetail(likeRefs[+b.dataset.fav]));
+  el.querySelectorAll("[data-unfav]").forEach(b => b.onclick = async () => {
+    if (!getToken()) { openDlg(addForm); return; }
+    b.disabled = true;
+    try { await toggleFav(likeRefs[+b.dataset.unfav]); } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
+  });
+  const la = $("#liked-all");
+  if (la) la.onclick = () => {
+    const items = likesData.liked.map(x => itemForKey(x.k)).filter(Boolean);
+    openHighlight({ title: "❤️ Liked", items, tab: items.some(x => !isTVItem(x)) ? "movies" : "tv" });
+  };
+}
+
+// ---------- People pages ----------
+// data/people.json (loaded the first time you open someone): filmographies for the people you watch most.
+let peopleData = null;
+async function loadPeople() {
+  if (peopleData) return peopleData;
+  try { peopleData = JSON.parse(await fetchText("data/people.json")) || {}; } catch { peopleData = {}; }
+  return peopleData;
+}
+const personDlg = $("#person");
+let personState = { name: "", filter: "all" };
+function seenCredit(c) {
+  if (c.k === "tv") return seasons.some(s => detailOf(s).tmdb === `tv/${c.id}` || (!detailOf(s).tmdb && normTitle(s.title) === normTitle(c.t)));
+  return movies.some(m => detailOf(m).tmdb === `movie/${c.id}` || (normTitle(m.title) === normTitle(c.t) && String(m.year) === c.y));
+}
+function localTitlesWith(name) {
+  const has = i => { const d = detailOf(i); return [...(d.crew || []), ...(d.cast || []), ...(d.writers || []), ...(i.directors || []), ...(i.actors || [])].includes(name); };
+  const seenK = new Set(), out = [];
+  for (const i of [...movies, ...seasons]) { const k = likeKey(i); if (!seenK.has(k) && has(i)) { seenK.add(k); out.push(i); } }
+  return out;
+}
+async function openPerson(name) {
+  personState = { name, filter: "all" };
+  $("#ps-body").innerHTML = `<p class="tiny">Loading…</p>`;
+  $("#ps-name").textContent = name;
+  if (!personDlg.open) personDlg.showModal();
+  await loadPeople();
+  renderPerson();
+}
+function renderPerson() {
+  const { name, filter } = personState, p = (peopleData || {})[name], body = $("#ps-body");
+  const role = p ? ({ Directing: "Director", Writing: "Writer", Acting: "Actor" })[p.dept] || "" : "";
+  const mine = localTitlesWith(name);
+  const credits = p && p.credits && p.credits.length ? p.credits : null;
+  const tile = (c, n) => {
+    const seen = seenCredit(c), src = c.p ? `https://image.tmdb.org/t/p/w185${c.p}` : "";
+    return `<div class="ps-tile${seen ? " seen" : ""}"><button class="pick-tile" type="button" data-pc="${n}" title="${esc(c.t)}${c.y ? ` (${c.y})` : ""}">
+      ${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(c.t)}</span>`}
+      ${seen ? `<span class="lcheck" title="Seen">✓</span>` : ""}
+      <span class="pick-t">${esc(c.t)}${c.y ? ` <small>${esc(c.y)}</small>` : ""}${c.k === "tv" ? ` <small>· TV</small>` : ""}</span></button>
+      ${!seen && slug && !towatch.some(t => normTitle(t.title) === normTitle(c.t)) ? `<button class="ps-add" type="button" data-padd="${n}" title="Add to To Watch">+ To Watch</button>` : ""}</div>`;
+  };
+  let html = `<div class="ps-head">${p && p.photo ? `<img class="ps-photo" src="${esc(p.photo)}" alt="" referrerpolicy="no-referrer">` : ""}
+    <div><p class="tiny">${esc(role)}</p>`;
+  if (credits) {
+    const n = credits.filter(seenCredit).length, pct = Math.round(n / credits.length * 100);
+    html += `<div class="lprog"><span class="lbar"><span style="width:${pct}%"></span></span><span>You've seen ${n} of ${credits.length}${credits.length >= 60 ? " best-known" : ""}</span></div></div></div>
+      <div class="tabs mini" role="tablist" aria-label="Show" style="margin:12px 0 0">${[["all", "All"], ["seen", "Seen"], ["unseen", "Not seen"]].map(([k, l]) =>
+        `<button class="tab" role="tab" data-pf="${k}" aria-selected="${filter === k}">${l}</button>`).join("")}</div>`;
+    const list = credits.map((c, i) => [c, i]).filter(([c]) => filter === "all" || (filter === "seen") === seenCredit(c));
+    html += `<div class="pick-grid ps-grid">${list.map(([c, i]) => tile(c, i)).join("") || `<p class="tiny">Nothing here.</p>`}</div>`;
+  } else {
+    html += `<p class="tiny">${mine.length ? `In your log ${mine.length === 1 ? "once" : `${mine.length} times`}. Their full filmography appears here once you've seen ${role === "Actor" ? "3" : "2"} of their titles (it's fetched with the daily refresh).` : ""}</p></div></div>
+      <div class="pick-grid ps-grid">${mine.map((i, n) => `<button class="pick-tile" type="button" data-pmine="${n}" title="${esc(i.title)}">${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(i.title)}</span>`}
+        <span class="lcheck" title="Seen">✓</span><span class="pick-t">${esc(i.title)}</span></button>`).join("")}</div>`;
+  }
+  html += `<p class="tiny" style="margin-top:12px"><button class="link" type="button" id="ps-search">Search WatchLog for ${esc(name)}</button>${p && p.id ? ` · <a href="https://www.themoviedb.org/person/${p.id}" target="_blank" rel="noopener">TMDB</a>` : ""}</p>`;
+  body.innerHTML = html;
+  const asItem = c => ({ kind: "listitem", type: c.k === "tv" ? "TV" : "Movie", title: c.t, year: c.y, tmdb: c.id, poster: c.p ? `https://image.tmdb.org/t/p/w342${c.p}` : "" });
+  body.querySelectorAll("[data-pf]").forEach(b => b.onclick = () => { personState.filter = b.dataset.pf; renderPerson(); });
+  body.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { const c = credits[+b.dataset.pc], local = c && itemForCredit(c); openDetail(local || asItem(c)); });
+  body.querySelectorAll("[data-pmine]").forEach(b => b.onclick = () => openDetail(mine[+b.dataset.pmine]));
+  body.querySelectorAll("[data-padd]").forEach(b => b.onclick = async () => {
+    const c = credits[+b.dataset.padd];
+    if (!getToken()) { personDlg.close(); openDlg(addForm); return; }
+    b.disabled = true;
+    try { await addToWatchQuick(asItem(c)); b.textContent = "Added ✓"; } catch (ex) { b.disabled = false; alertBox(`Couldn't add ${esc(c.t)}: ${esc(ex.message)}`); }
+  });
+  $("#ps-search").onclick = () => { personDlg.close(); closeOverlays(); detailDlg.open && detailDlg.close(); searchFor(name); };
+}
+function itemForCredit(c) {
+  const pool = c.k === "tv" ? [...seasons].sort((a, b) => b.season - a.season) : movies;
+  return pool.find(x => detailOf(x).tmdb === `${c.k}/${c.id}`) || null;
+}
+personDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => personDlg.close());
+personDlg.addEventListener("click", e => { if (e.target === personDlg) personDlg.close(); });
+async function addToWatchQuick(i) {
+  await submitIssue(`Add to watch: ${i.title}`, null, [["Title", i.title], ["Type", i.type === "TV" ? "TV" : "Movie"], ["Year", String(i.year || "").slice(0, 4)],
+    ["Notes", ""], ["IMDb Link", /^tt\d+$/.test(i.imdb || "") ? i.imdb : ""], ["Priority", "none"], ...(i.tmdb ? [["TMDB ID", String(i.tmdb)]] : [])], `${i.title} (to your list)`);
+}
+
+// ---------- Letterboxd import / export ----------
+const lbxDlg = $("#lbx");
+let lbxParsed = null;
+function csvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }
+function download(name, rows) {
+  const blob = new Blob(["﻿" + rows.map(r => r.map(csvCell).join(",")).join("\n")], { type: "text/csv" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function exportDiary() {
+  const iso = d => d ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : "";
+  const rows = [["Title", "Year", "imdbID", "WatchedDate", "Rating", "Rewatch", "Review"]];
+  [...movies].sort((a, b) => (a.date || 0) - (b.date || 0)).forEach(m => rows.push([m.title, m.year || "", /^tt\d+$/.test(m.imdb) ? m.imdb : "", iso(m.date),
+    Number.isFinite(m.rating) ? halves(m.rating) / 2 : "", m.status === "Rewatch" ? "Yes" : "", m.note || ""]));
+  download(`watchlog-letterboxd-diary-${todayISO()}.csv`, rows);
+}
+function exportWatchlist() {
+  const rows = [["Title", "Year", "imdbID", "tmdbID"]];
+  towatch.filter(t => t.type === "Movie").forEach(t => rows.push([t.title, t.year || "", /^tt\d+$/.test(t.imdb) ? t.imdb : "", t.tmdb || ""]));
+  download(`watchlog-letterboxd-watchlist-${todayISO()}.csv`, rows);
+}
+async function readLetterboxd(files) {
+  const out = { diary: [], watchlist: [], dupes: 0, skippedTv: 0 };
+  const sheets = {};
+  for (const f of files) {
+    const text = await f.text(), rows = table(text);
+    const name = f.name.toLowerCase().replace(/\.csv$/, "").replace(/.*[\/\\]/, "");
+    const hdr = (text.split(/\r?\n/)[0] || "").toLowerCase();
+    const kind = /watchlist/.test(name) ? "watchlist" : /review/.test(name) || hdr.includes(",review") ? "reviews" : /diary/.test(name) ? "diary"
+      : /rating/.test(name) ? "ratings" : /watched/.test(name) ? "watched" : hdr.includes("watched date") ? "diary" : "";
+    if (kind) sheets[kind] = (sheets[kind] || []).concat(rows);
+  }
+  const key = (t, y) => `${normTitle(t)}|${y}`;
+  const rated = new Map((sheets.ratings || []).map(g => [key(g("name"), g("year")), g("rating")]));
+  const reviews = new Map((sheets.reviews || []).map(g => [key(g("name"), g("year")) + "|" + (g("watched date") || g("date")), g("review")]));
+  const inLog = new Set(movies.map(m => key(m.title, m.year) + "|" + (m.date ? `${m.date.getFullYear()}-${pad(m.date.getMonth() + 1)}-${pad(m.date.getDate())}` : "")));
+  const inLogAny = new Set(movies.map(m => key(m.title, m.year)));
+  const diaryKeys = new Set();
+  for (const g of sheets.diary || []) {
+    const t = g("name"), y = g("year"), d = g("watched date") || g("date");
+    if (!t) continue;
+    diaryKeys.add(key(t, y));
+    if (inLog.has(key(t, y) + "|" + d)) { out.dupes++; continue; }
+    inLog.add(key(t, y) + "|" + d);
+    out.diary.push({ t, y, d, r: g("rating"), rw: g("rewatch"), n: (reviews.get(key(t, y) + "|" + d) || "").slice(0, 500) });
+  }
+  for (const g of sheets.watched || []) {
+    const t = g("name"), y = g("year");
+    if (!t || diaryKeys.has(key(t, y))) continue;
+    if (inLogAny.has(key(t, y))) { out.dupes++; continue; }
+    out.diary.push({ t, y, d: "", r: rated.get(key(t, y)) || "", rw: "", n: "" });
+  }
+  const onList = new Set(towatch.map(t => normTitle(t.title)));
+  for (const g of sheets.watchlist || []) {
+    const t = g("name"), y = g("year");
+    if (!t) continue;
+    if (onList.has(normTitle(t))) { out.dupes++; continue; }
+    out.watchlist.push({ t, y });
+  }
+  return out;
+}
+function batches(items) {        // GitHub issues hold up to 65,536 characters
+  const out = []; let cur = [], size = 0;
+  for (const x of items) { const n = JSON.stringify(x).length + 1;
+    if (cur.length && (size + n > 50000 || cur.length >= 300)) { out.push(cur); cur = []; size = 0; }
+    cur.push(x); size += n; }
+  if (cur.length) out.push(cur);
+  return out;
+}
+function openLetterboxd() {
+  lbxParsed = null;
+  $("#lbx-files").value = ""; $("#lbx-preview").innerHTML = ""; $("#lbx-go").hidden = true; err($("#lbx-msg"), "");
+  $("#lbx-import").hidden = !slug;
+  lbxDlg.showModal();
+}
+lbxDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => lbxDlg.close());
+lbxDlg.addEventListener("click", e => { if (e.target === lbxDlg) lbxDlg.close(); });
+$("#lbx-export-diary").onclick = exportDiary;
+$("#lbx-export-watchlist").onclick = exportWatchlist;
+$("#lbx-files").onchange = async e => {
+  const files = [...e.target.files];
+  if (!files.length) return;
+  if (files.some(f => /\.zip$/i.test(f.name))) return err($("#lbx-msg"), "Unzip the Letterboxd export first (double-click it), then pick the CSV files inside.");
+  err($("#lbx-msg"), "");
+  lbxParsed = await readLetterboxd(files);
+  const p = lbxParsed;
+  $("#lbx-preview").innerHTML = `<ul class="lbx-sum">
+      <li><b>${fmt(p.diary.length)}</b> movie${p.diary.length === 1 ? "" : "s"} to add to your log${p.diary.filter(x => !x.d).length ? ` (${fmt(p.diary.filter(x => !x.d).length)} without a watch date)` : ""}</li>
+      <li><b>${fmt(p.watchlist.length)}</b> to add to To Watch</li>
+      ${p.dupes ? `<li class="tiny">${fmt(p.dupes)} already in WatchLog, skipped</li>` : ""}</ul>
+    ${!p.diary.length && !p.watchlist.length ? `<p class="tiny">Nothing new to import. Pick <b>diary.csv</b>, <b>watched.csv</b>, <b>ratings.csv</b>, <b>reviews.csv</b> and/or <b>watchlist.csv</b> from your export.</p>` : ""}`;
+  $("#lbx-go").hidden = !(p.diary.length || p.watchlist.length);
+};
+$("#lbx-go").onclick = async () => {
+  if (!getToken()) { lbxDlg.close(); openDlg(addForm); return; }
+  const btn = $("#lbx-go"), p = lbxParsed; btn.disabled = true;
+  try {
+    const jobs = [...batches(p.diary).map(b => ["diary", b]), ...batches(p.watchlist).map(b => ["watchlist", b])];
+    let n = 0;
+    for (const [kind, items] of jobs) {
+      n++;
+      await submitIssue(`Import Letterboxd: ${kind} ${n} of ${jobs.length}`, null, [["Kind", kind], ["Items", JSON.stringify(items).replace(/#/g, "")]],
+        `Letterboxd ${kind} (${plural(items.length, "title")})`);
+    }
+    lbxDlg.close();
+    alertBox(`Importing from Letterboxd in ${jobs.length === 1 ? "1 batch" : `${jobs.length} batches`}. It takes a few minutes; details like posters and genres fill in over the next day.`);
+  } catch (ex) { handleGhError(ex, $("#lbx-msg")); } finally { btn.disabled = false; }
+};
+$("#lbx-link").onclick = openLetterboxd;
 
 // ---------- Star picker (add / finish / edit forms) ----------
 // Writes the rating (out of 10) into the hidden number field the forms already read. Tap the left half of a star for ½;
