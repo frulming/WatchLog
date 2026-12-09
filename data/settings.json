@@ -123,5 +123,47 @@
     "524",
     "4608",
     "559581"
-  ]
+  ],
+  "prices": {
+    "Amazon Prime Video": {
+      "price": 11.58,
+      "shared": false
+    },
+    "Apple TV+": {
+      "price": 0.0,
+      "shared": true
+    },
+    "Crunchyroll": {
+      "price": 0.0,
+      "shared": true
+    },
+    "Disney+": {
+      "price": 4.5,
+      "shared": false
+    },
+    "HBO Max": {
+      "price": 0.0,
+      "shared": true
+    },
+    "Hulu": {
+      "price": 0.0,
+      "shared": true
+    },
+    "MUBI": {
+      "price": 0.0,
+      "shared": true
+    },
+    "Netflix": {
+      "price": 20.0,
+      "shared": false
+    },
+    "Paramount+": {
+      "price": 0.0,
+      "shared": true
+    },
+    "Peacock": {
+      "price": 5.0,
+      "shared": false
+    }
+  }
 }
