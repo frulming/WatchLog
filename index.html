@@ -2550,15 +2550,21 @@ function renderSvcMenu(pool) {
   const names = new Map();
   for (const i of pool) for (const sv of i.streaming) if (mine.has(sv.toLowerCase())) names.set(sv, (names.get(sv) || 0) + 1);
   const list = [...names].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const sel = f.svc;
-  btn.classList.toggle("sel", sel.length > 0);
-  btn.innerHTML = sel.length === 1 ? `${esc(sel[0])}<span class="x" aria-hidden="true">✕</span>` : sel.length ? `${sel.length} services<span class="x" aria-hidden="true">✕</span>` : "Streaming ▾";
-  btn.setAttribute("aria-label", sel.length ? `Streaming: ${sel.join(", ")}. Click to clear` : "Streaming: pick a service");
-  menu.innerHTML = `<button type="button" role="menuitemradio" data-svcpick="" aria-checked="${!sel.length}">All services <small>${fmt(pool.length)}</small></button><hr>`
+  const sel = f.svc, av = f.avail;
+  btn.classList.toggle("sel", sel.length > 0 || !!av);
+  btn.innerHTML = av ? `${esc(AVAIL[av])}<span class="x" aria-hidden="true">✕</span>` : sel.length === 1 ? `${esc(sel[0])}<span class="x" aria-hidden="true">✕</span>` : sel.length ? `${sel.length} services<span class="x" aria-hidden="true">✕</span>` : "Streaming ▾";
+  btn.setAttribute("aria-label", av ? `Streaming: ${AVAIL[av]}. Click to clear` : sel.length ? `Streaming: ${sel.join(", ")}. Click to clear` : "Streaming: pick a service");
+  const nNot = pool.filter(i => availOk({ avail: "notmine" }, i)).length, nNone = pool.filter(i => !i.streaming.length).length;
+  menu.innerHTML = `<button type="button" role="menuitemradio" data-svcpick="" aria-checked="${!sel.length && !av}">All services <small>${fmt(pool.length)}</small></button><hr>`
     + (list.length ? list.map(([sv, n]) => `<button type="button" role="menuitemradio" data-svcpick="${esc(sv)}" aria-checked="${sel.length === 1 && sel[0] === sv}">${esc(sv)} <small>${n}</small></button>`).join("")
-      : `<button type="button" class="dim" disabled>${mine.size ? "Nothing on your services" : "Pick your services first (My services)"}</button>`);
+      : `<button type="button" class="dim" disabled>${mine.size ? "Nothing on your services" : "Pick your services first (My services)"}</button>`)
+    + `<hr><button type="button" role="menuitemradio" data-availpick="notmine" aria-checked="${av === "notmine"}" title="Titles you can't watch with your services: in theaters, rent or buy, or on other services">Not on my services <small>${nNot}</small></button>`
+    + `<button type="button" role="menuitemradio" data-availpick="none" aria-checked="${av === "none"}" title="Titles with no streaming service at all">Not streaming anywhere <small>${nNone}</small></button>`;
   menu.querySelectorAll("[data-svcpick]").forEach(b => b.onclick = () => {
-    f.svc = b.dataset.svcpick ? [b.dataset.svcpick] : []; saveFilters(); closeSvcMenu(); renderToWatch();
+    f.svc = b.dataset.svcpick ? [b.dataset.svcpick] : []; f.avail = ""; saveFilters(); closeSvcMenu(); renderToWatch();
+  });
+  menu.querySelectorAll("[data-availpick]").forEach(b => b.onclick = () => {
+    f.avail = b.dataset.availpick; f.svc = []; saveFilters(); closeSvcMenu(); renderToWatch();
   });
 }
 function openSvcMenu() {      // fixed to the button's spot, so the scrolling tab row can't clip it
@@ -2583,7 +2589,7 @@ function closeSvcMenu() { $("#tw-svc-menu").hidden = true; $("#tw-svc-btn").setA
   }
   btn.onclick = e => {
     const f = fOf("towatch");
-    if (f.svc.length && e.target.closest(".x")) { f.svc = []; saveFilters(); closeSvcMenu(); renderToWatch(); return; }   // ✕ clears
+    if ((f.svc.length || f.avail) && e.target.closest(".x")) { f.svc = []; f.avail = ""; saveFilters(); closeSvcMenu(); renderToWatch(); return; }   // ✕ clears
     if (canHover) openSvcMenu(); else $("#tw-svc-menu").hidden ? openSvcMenu() : closeSvcMenu();
   };
   document.addEventListener("click", e => { if (!dd.contains(e.target) && !menu.contains(e.target)) closeSvcMenu(); });
@@ -2597,7 +2603,10 @@ function closeSvcMenu() { $("#tw-svc-menu").hidden = true; $("#tw-svc-btn").setA
 // Remembered per tab on this device.
 const FKEY = "watchlog-filters";
 const filt = (() => { try { return JSON.parse(localStorage.getItem(FKEY) || "{}") || {}; } catch { return {}; } })();
-const fOf = sc => { const f = filt[sc] || (filt[sc] = {}); f.genre = f.genre || []; f.decade = f.decade || []; f.rating = f.rating || ""; f.svc = f.svc || []; return f; };
+const fOf = sc => { const f = filt[sc] || (filt[sc] = {}); f.genre = f.genre || []; f.decade = f.decade || []; f.rating = f.rating || ""; f.svc = f.svc || []; f.avail = f.avail || ""; return f; };
+// To Watch availability picks in the Streaming menu: titles you can't watch on your services, or that stream nowhere.
+const AVAIL = { notmine: "Not on my services", none: "Not streaming anywhere" };
+const availOk = (f, i) => !f.avail || (f.avail === "none" ? !i.streaming.length : !i.streaming.some(sv => myServices().has(sv.toLowerCase())));
 const saveFilters = () => { try { localStorage.setItem(FKEY, JSON.stringify(filt)); } catch {} };
 const fPanelOpen = { list: false, towatch: false };
 const yearOfItem = i => parseInt(String(i.kind === "season" ? (i.aired || i.year || "") : (i.year || "")).match(/\d{4}/) || "", 10) || null;
@@ -2613,9 +2622,10 @@ function passFilters(sc, i) {
     if (f.rating === "none" ? Number.isFinite(r) : !(Number.isFinite(r) && r >= +f.rating)) return false;
   }
   if (f.svc.length && !(i.streaming || []).some(s => f.svc.includes(s))) return false;
+  if (sc === "towatch" && i.streaming && !availOk(f, i)) return false;
   return true;
 }
-const filterCount = sc => { const f = fOf(sc); return f.genre.length + f.decade.length + (f.rating && sc !== "towatch" ? 1 : 0) + f.svc.length; };
+const filterCount = sc => { const f = fOf(sc); return f.genre.length + f.decade.length + (f.rating && sc !== "towatch" ? 1 : 0) + f.svc.length + (sc === "towatch" && f.avail ? 1 : 0); };
 // pool: the tab's items before filters (to offer only genres/decades that exist); shown: how many pass everything.
 function renderFilterUI(which, sc, pool, shown) {
   const f = fOf(sc), btn = $(which === "towatch" ? "#twf-btn" : "#f-btn"), panel = $(which === "towatch" ? "#twf-panel" : "#f-panel"),
@@ -2623,8 +2633,9 @@ function renderFilterUI(which, sc, pool, shown) {
   btn.className = `chip ${n ? "on" : "off"} f-btn`;
   btn.innerHTML = `<span aria-hidden="true">⚙</span> Filters${n ? ` · ${n}` : ""}`;
   btn.setAttribute("aria-expanded", String(fPanelOpen[which]));
-  const label = (k, v) => k === "rating" ? (RATING_OPTS.find(o => o[0] === v) || [, v])[1] : k === "decade" ? `${v}s` : v;
-  const active = [...f.genre.map(v => ["genre", v]), ...f.decade.map(v => ["decade", v]), ...(f.rating && sc !== "towatch" ? [["rating", f.rating]] : []), ...f.svc.map(v => ["svc", v])];
+  const label = (k, v) => k === "rating" ? (RATING_OPTS.find(o => o[0] === v) || [, v])[1] : k === "decade" ? `${v}s` : k === "avail" ? AVAIL[v] : v;
+  const active = [...f.genre.map(v => ["genre", v]), ...f.decade.map(v => ["decade", v]), ...(f.rating && sc !== "towatch" ? [["rating", f.rating]] : []), ...f.svc.map(v => ["svc", v]),
+    ...(sc === "towatch" && f.avail ? [["avail", f.avail]] : [])];
   chips.hidden = !active.length;
   chips.innerHTML = active.map(([k, v]) => `<button class="chip on" type="button" data-fx="${k}|${esc(v)}" aria-label="Remove filter ${esc(label(k, v))}">${esc(label(k, v))} <span aria-hidden="true">×</span></button>`).join("")
     + (active.length ? `<button class="link" type="button" data-fclear>Clear all</button><span class="f-count"${fPanelOpen[which] ? " hidden" : ""}>${`${fmt(shown)} ${shown === 1 ? "match" : "matches"}`}</span>` : "");
@@ -2647,15 +2658,15 @@ function renderFilterUI(which, sc, pool, shown) {
     box.querySelectorAll("[data-fk]").forEach(b => b.onclick = () => {
       const k = b.dataset.fk, v = b.dataset.fv;
       if (k === "rating") f.rating = f.rating === v ? "" : v;
-      else { const a = f[k], at = a.indexOf(v); at >= 0 ? a.splice(at, 1) : a.push(v); }
+      else { const a = f[k], at = a.indexOf(v); at >= 0 ? a.splice(at, 1) : a.push(v); if (k === "svc") f.avail = ""; }
       rerender();
     });
     box.querySelectorAll("[data-fx]").forEach(b => b.onclick = () => {
       const [k, v] = b.dataset.fx.split("|");
-      if (k === "rating") f.rating = ""; else f[k] = f[k].filter(x => x !== v);
+      if (k === "rating") f.rating = ""; else if (k === "avail") f.avail = ""; else f[k] = f[k].filter(x => x !== v);
       rerender();
     });
-    box.querySelectorAll("[data-fclear]").forEach(b => b.onclick = () => { f.genre = []; f.decade = []; f.rating = ""; f.svc = []; rerender(); });
+    box.querySelectorAll("[data-fclear]").forEach(b => b.onclick = () => { f.genre = []; f.decade = []; f.rating = ""; f.svc = []; f.avail = ""; rerender(); });
   });
 }
 
