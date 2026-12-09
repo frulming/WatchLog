@@ -275,6 +275,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "9903",
+   "title": "The Hoax",
+   "type": "Movie",
+   "year": "2006",
+   "poster": "https://image.tmdb.org/t/p/w342/u5KESAGmNa5NLsSbpHVUDWT4ENR.jpg",
+   "date": "2026-12-08"
+  },
+  {
    "tmdb": "13250",
    "title": "Butterfly on a Wheel",
    "type": "Movie",
