@@ -79,7 +79,13 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | See the year's highlights | **Overview** → year in review (top rated, favourite genre/director, you vs. IMDb) |
 | Install it as an app | Tap **Install** on the banner (phones) or **📲 Install app** at the bottom of the page. On iPhone it shows the steps: **Share → Add to Home Screen**. Chrome and Android install with one tap; Mac Safari uses **File → Add to Dock**. The installed app works offline with the last data it loaded, refreshes itself when you come back to it, and has a **↻** button. It keeps its own storage, so it asks for the GitHub token once more |
 | Log something from my To Watch list | **To Watch** tab → **Watched it** (it's then removed from the list) |
-| Decide what to watch tonight | **To Watch → 🎲 Pick for me**. Picks at random from your list (on your services by default; Next up titles come up 3× as often). Filter by type, length or Next up and hit **Pick again** |
+| Decide what to watch tonight | **To Watch → 🎲 Pick for me**. Picks at random from your list (on your services by default; Next up titles come up 3× as often). Filter by type, length or Next up, pick a **mood** (Light, Funny, Tense, Epic, Thoughtful, from the title's genres) or **👥 With others** (PG-13 / TV-14 or lower), and hit **Pick again** |
+| Record where I watched something | **Watched on** in the add, edit and finish forms: one of your services, Jellyfin, Theater or Other. Filled in for you when the title is on one of your services. Counted from Dec 2026 on |
+| See which services I actually use | **Overview → Your services**: per service, what you watched on it this year, how many To Watch titles it has (click to see them) and what's leaving, with its monthly price and a verdict (Keep / $ per title / Not used). Add prices in **To Watch → My services**; tick **Shared login** for a friend's account (counts as $0) |
+| Pay for one service at a time | **Overview → Your services → Rotation plan**: one paid service a month for the next few months, picked for the most To Watch titles you can't already watch for free (titles leaving soon count double), with what it would save |
+| Look back day by day | **Overview → Diary**: a month calendar with a poster on each day you watched something; tap a day to see it. Shows your longest streak and busiest day of the week |
+| Compare with friends | **Overview → Friends**: add a friend's GitHub username (or user/repo) if they have their own WatchLog. Shows how closely your ratings match, which genres you agree on, and what they rated highly that you haven't seen (**+ To Watch**). Reads their log from their public repo, and they can read yours the same way |
+| Get phone notifications | Footer → **🔔 Notifications → Turn on** (on iPhone, in the installed app). A week before a To Watch title leaves your services, and when a new season comes out. Needs a one-time setup: see **Phone notifications** below |
 | See what's new on my services | **Suggested → New this week**: titles that newly showed up on your services (and what was added to Jellyfin), most popular first. Filter by service; **+ To Watch**, **Seen it** or **Not interested** |
 | See what I've marked Seen it or Not interested | **To Watch**, at the very bottom: **👁 Seen it** and **🚫 Not interested** (with counts) open a list of those titles, newest first. **Undo** lets a title be suggested again; **Log it** (Seen it) adds it to your watch log with a rating, after which it leaves the list; **+ To Watch** (Not interested) puts it on your list. Kept in `data/hidden.json`; titles hidden before this existed get their names and posters from the old issues on the next daily refresh |
 | Get ideas for what to add | **Suggested** tab: picks on your services, based on what you rated 8+. **+ To Watch** adds one; **Seen it** hides one you've already watched; **Not interested** hides it for good |
@@ -121,6 +127,23 @@ The shortcut opens WatchLog in **Safari**, not the Home Screen app (iPhone doesn
 - [`data/lists.json`](data/lists.json): your lists. Saved from the dashboard (each change is a **Save list** issue); titles without an IMDb ID or poster are looked up when the list is saved.
 - [`data/settings.json`](data/settings.json) holds the streaming services you use (set from the dashboard's **My services**).
 - **Refresh streaming info** runs daily. When a To Watch title becomes available on one of your services, it gets a **NEW** badge for a week and the workflow opens (and closes) an issue that mentions you, so GitHub emails you.
+
+## Phone notifications
+
+Once, on your Mac: open **Terminal** and run
+
+```
+openssl ecparam -name prime256v1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt | pbcopy
+```
+
+That makes a private key and copies it (nothing is shown). On GitHub: **Settings → Secrets and variables → Actions → New repository secret**,
+name `VAPID_PRIVATE_KEY`, paste, save. Then **Actions → Refresh streaming info → Run workflow** once, so the page gets the matching public key.
+
+Then on each device: footer → **🔔 Notifications → Turn on notifications**. On iPhone this only works in the installed app
+(Safari → Share → Add to Home Screen, then open WatchLog from the Home Screen). You get a test notification right away.
+The daily refresh sends: a week's warning before a To Watch title leaves one of your services (unless it's on another one of yours too),
+and new seasons the day they come out. Each is sent once; more than four at a time are rolled into one. Devices are kept in
+`data/push-subs.json`; **Turn off** removes one.
 
 ## Jellyfin
 The Jellyfin server is only reachable on the home Wi-Fi, so GitHub can't see it. Instead, a small script on the Mac
