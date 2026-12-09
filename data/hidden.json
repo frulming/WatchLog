@@ -331,6 +331,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "66190",
+   "title": "Marvel's Cloak & Dagger",
+   "type": "TV",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/pYnRJuBPEqZO1o4fcxBTgmKNHfy.jpg",
+   "date": "2026-12-09"
+  },
+  {
    "tmdb": "1639",
    "title": "Heroes",
    "type": "TV",
