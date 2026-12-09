@@ -184,6 +184,20 @@
   /* List */
   .list-tools { display: flex; gap: 10px; margin-bottom: 10px; }
   .f-btn { flex: none; white-space: nowrap; }
+  /* To Watch: Streaming dropdown (hover on desktop, tap on phones) */
+  .svc-dd { position: relative; display: inline-flex; }
+  .svc-dd #tw-svc-btn.sel { background: var(--series-1); color: #fff; }
+  .svc-dd #tw-svc-btn .x { margin-left: 6px; opacity: .85; }
+  .svc-menu { position: fixed; z-index: 60; min-width: 220px; max-height: 60vh; overflow: auto;
+              background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 6px; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+  .svc-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }   /* keeps hover alive across the gap */
+  .svc-menu button { display: flex; width: 100%; justify-content: space-between; gap: 16px; align-items: center; background: none; border: 0; color: var(--text-primary);
+              font: inherit; font-size: 14px; text-align: left; padding: 7px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .svc-menu button:hover, .svc-menu button:focus-visible { background: var(--surface-0); outline: none; }
+  .svc-menu button[aria-checked="true"] { color: var(--series-1); font-weight: 600; }
+  .svc-menu button small { color: var(--text-secondary); font-size: 12.5px; }
+  .svc-menu button.dim { color: var(--text-secondary); }
+  .svc-menu hr { border: 0; border-top: 1px solid var(--border); margin: 4px 2px; }
   .f-panel { border: 1px solid var(--border); border-radius: 12px; padding: 4px 14px 12px; margin-bottom: 10px; background: var(--surface-0); }
   .f-group { margin-top: 10px; } .f-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
   .f-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -986,6 +1000,10 @@
         <button class="tab" role="tab" data-twlen="any">Any<span class="hide-sm"> length</span></button>
         <button class="tab" role="tab" data-twlen="100">Under 100<span class="hide-sm"> min</span><span class="show-sm">m</span></button>
         <button class="tab" role="tab" data-twlen="120">Under 2<span class="hide-sm"> hrs</span><span class="show-sm">h</span></button>
+        <div class="svc-dd" id="tw-svc-dd">
+          <button class="tab" type="button" id="tw-svc-btn" aria-haspopup="menu" aria-expanded="false">Streaming ▾</button>
+          <div class="svc-menu" id="tw-svc-menu" role="menu" hidden></div>
+        </div>
       </div>
       <button class="chip off" type="button" id="tw-mine" aria-pressed="false">On my services</button>
       <button class="chip off" type="button" id="tw-next" aria-pressed="false">★ Next up</button>
@@ -2080,6 +2098,7 @@ function renderToWatch() {
     .filter(i => passFilters("towatch", i))
     .sort(twCompare(info));
   renderFilterUI("towatch", "towatch", ofType, rows.length);
+  renderSvcMenu(ofType);
 
   document.querySelectorAll(".tab[data-twtype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.twtype === tw.type)));
   document.querySelectorAll(".tab[data-twlen]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.twlen === tw.len)));
@@ -2522,6 +2541,56 @@ $("#sh-share").onclick = async () => {
   const file = new File([shDlg._blob], `watchlog-${reviewShare.y}-${shareSize}.png`, { type: "image/png" });
   try { await navigator.share({ files: [file], title: `My ${reviewShare.y} on WatchLog` }); } catch {}
 };
+
+// ---------- To Watch: Streaming dropdown ----------
+// Your services (and Jellyfin) with how many To Watch titles each has; picking one shows just those.
+// Shares its setting with Filters → Streaming on.
+function renderSvcMenu(pool) {
+  const f = fOf("towatch"), btn = $("#tw-svc-btn"), menu = $("#tw-svc-menu"), mine = myServices();
+  const names = new Map();
+  for (const i of pool) for (const sv of i.streaming) if (mine.has(sv.toLowerCase())) names.set(sv, (names.get(sv) || 0) + 1);
+  const list = [...names].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const sel = f.svc;
+  btn.classList.toggle("sel", sel.length > 0);
+  btn.innerHTML = sel.length === 1 ? `${esc(sel[0])}<span class="x" aria-hidden="true">✕</span>` : sel.length ? `${sel.length} services<span class="x" aria-hidden="true">✕</span>` : "Streaming ▾";
+  btn.setAttribute("aria-label", sel.length ? `Streaming: ${sel.join(", ")}. Click to clear` : "Streaming: pick a service");
+  menu.innerHTML = `<button type="button" role="menuitemradio" data-svcpick="" aria-checked="${!sel.length}">All services <small>${fmt(pool.length)}</small></button><hr>`
+    + (list.length ? list.map(([sv, n]) => `<button type="button" role="menuitemradio" data-svcpick="${esc(sv)}" aria-checked="${sel.length === 1 && sel[0] === sv}">${esc(sv)} <small>${n}</small></button>`).join("")
+      : `<button type="button" class="dim" disabled>${mine.size ? "Nothing on your services" : "Pick your services first (My services)"}</button>`);
+  menu.querySelectorAll("[data-svcpick]").forEach(b => b.onclick = () => {
+    f.svc = b.dataset.svcpick ? [b.dataset.svcpick] : []; saveFilters(); closeSvcMenu(); renderToWatch();
+  });
+}
+function openSvcMenu() {      // fixed to the button's spot, so the scrolling tab row can't clip it
+  const m = $("#tw-svc-menu"), r = $("#tw-svc-btn").getBoundingClientRect();
+  m.hidden = false;
+  const w = m.offsetWidth;
+  m.style.top = `${Math.round(r.bottom + 6)}px`;
+  m.style.left = `${Math.round(Math.max(8, Math.min(r.left, innerWidth - w - 8)))}px`;
+  $("#tw-svc-btn").setAttribute("aria-expanded", "true");
+}
+function closeSvcMenu() { $("#tw-svc-menu").hidden = true; $("#tw-svc-btn").setAttribute("aria-expanded", "false"); }
+{
+  const dd = $("#tw-svc-dd"), btn = $("#tw-svc-btn"), menu = $("#tw-svc-menu");
+  document.body.appendChild(menu);       // out of the card (its blur effect would shift a fixed menu)
+  let t;
+  const canHover = matchMedia("(hover: hover)").matches;
+  if (canHover) {
+    [dd, menu].forEach(el => {
+      el.addEventListener("mouseenter", () => { clearTimeout(t); if (el === dd) openSvcMenu(); });
+      el.addEventListener("mouseleave", () => { t = setTimeout(closeSvcMenu, 250); });
+    });
+  }
+  btn.onclick = e => {
+    const f = fOf("towatch");
+    if (f.svc.length && e.target.closest(".x")) { f.svc = []; saveFilters(); closeSvcMenu(); renderToWatch(); return; }   // ✕ clears
+    if (canHover) openSvcMenu(); else $("#tw-svc-menu").hidden ? openSvcMenu() : closeSvcMenu();
+  };
+  document.addEventListener("click", e => { if (!dd.contains(e.target) && !menu.contains(e.target)) closeSvcMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSvcMenu(); });
+  addEventListener("scroll", e => { if (!$("#tw-svc-menu").contains(e.target)) closeSvcMenu(); }, true);
+  addEventListener("resize", closeSvcMenu);
+}
 
 // ---------- Filters (Movies, TV, All and To Watch) ----------
 // Genre, decade, your rating and (To Watch) streaming service. Filters stack; picks within a group are "any of".
