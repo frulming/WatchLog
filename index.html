@@ -2236,20 +2236,21 @@ const jfIgnored = () => { const s = new Set((settings.jfIgnore || []).map(String
 function jfQueue() {
   const ign = jfIgnored();
   return jfPlays.filter(p => !ign.has(p.k)).map(p => {
-    const item = { kind: "listitem", type: p.type, title: p.title, year: p.year, imdb: /^tt\d+$/.test(p.imdb || "") ? p.imdb : "", tmdb: p.tmdb, poster: "" };
+    const item = { kind: "jfplay", jk: p.k, type: p.type, title: p.title, year: p.year, imdb: /^tt\d+$/.test(p.imdb || "") ? p.imdb : "", tmdb: p.tmdb, poster: "" };
     const playDay = parseISO(p.date);
+    item.poster = detailOf(item).poster || "";                     // titles not in your log or lists: TMDB's poster
     if (p.type === "Movie") {
       const logs = movies.filter(m => sameMovie(m, item));
       if (logs.some(m => m.date && m.date >= new Date(playDay - 86400000))) return null;     // already logged
       const watching = moviesWatching.find(m => sameMovie(m, item));
       const listed = towatch.find(t => t.type === "Movie" && sameMovie(t, item));
-      const poster = (logs[0] || listed || watching || {}).poster || "";
+      const poster = (logs[0] || listed || watching || {}).poster || item.poster;
       return { p, item: { ...item, poster }, rewatch: logs.length > 0, watching, listed, sub: watching ? "you're watching it" : listed ? "on your To Watch" : logs.length ? `rewatch (in your log${logs[0].date ? ` from ${logs[0].date.getFullYear()}` : ""})` : "" };
     }
     const same = seasons.filter(s => s.title.toLowerCase() === p.title.toLowerCase() || (item.imdb && s.imdb === item.imdb));
     if (same.some(s => s.season === p.season && s.state === "Finished")) return null;
     const watching = same.find(s => s.season === p.season && s.state === "Watching");
-    const poster = (same[0] || towatch.find(t => t.type === "TV" && sameShow(t, item)) || {}).poster || "";
+    const poster = (same[0] || towatch.find(t => t.type === "TV" && sameShow(t, item)) || {}).poster || item.poster;
     return { p, item: { ...item, poster, title: (same[0] && same[0].title) || p.title }, watching, sub: watching ? `you're watching season ${p.season}` : same.length ? `you've logged season ${Math.max(...same.map(s => s.season))}` : "" };
   }).filter(Boolean);
 }
@@ -2258,6 +2259,7 @@ function renderJfQueue() {
   const q = show ? jfQueue().filter(x => state.view === "movies" ? x.p.type === "Movie" : state.view === "tv" ? x.p.type === "TV" : true) : [];
   el.hidden = !q.length || !slug;
   if (el.hidden) return;
+  if (!extraState && q.some(x => !posterOk(x.item.poster))) loadExtraDetails().then(renderJfQueue);
   const when = d => { const n = daysUntil(parseISO(d)); return n === 0 ? "today" : n === -1 ? "yesterday" : fmtDate(parseISO(d)); };
   el.innerHTML = `<div class="card-head"><div><h2>Watched on Jellyfin · ${q.length} to log</h2><p class="note">From your Mac's nightly check. Log it to add a rating. Ignore if you only watched part of it; Not me if someone else watched it.</p></div></div>
     ${q.map((x, n) => `<div class="go-row">
@@ -4286,13 +4288,14 @@ const seenPart = p => movies.some(m => { const t = detailOf(m).tmdb; return t ? 
 const CERT_HINT = { G: "General audiences", PG: "Parental guidance suggested", "PG-13": "Parents strongly cautioned (13+)", R: "Restricted (under 17 with a parent)", "NC-17": "Adults only",
   "TV-Y": "All children", "TV-Y7": "Ages 7+", "TV-G": "General audience", "TV-PG": "Parental guidance suggested", "TV-14": "Ages 14+", "TV-MA": "Mature audiences (17+)" };
 function openAttrs(i) {
-  const ref = i.kind === "suggest" ? i.tmdb : i.kind === "arrival" ? i.key : i.row;
+  const ref = i.kind === "suggest" ? i.tmdb : i.kind === "arrival" ? i.key : i.kind === "jfplay" ? i.jk : i.row;
   return `data-dk="${esc(i.kind)}" data-dr="${esc(ref)}" aria-label="Details for ${esc(i.title)}"`;
 }
 function itemFrom(kind, ref) {
   return kind === "movie" ? movieByRow(+ref) : kind === "season" ? seasons[+ref] : kind === "towatch" ? towatch[+ref]
     : kind === "suggest" ? suggestions.find(s => s.tmdb === ref) : kind === "arrival" ? arrivals.find(a => a.key === ref)
-    : kind === "listitem" ? listItemAt(ref) : kind === "colpart" ? colPartAt(ref) : kind === "leaving" ? leavingItems[+ref] : null;
+    : kind === "listitem" ? listItemAt(ref) : kind === "colpart" ? colPartAt(ref) : kind === "leaving" ? leavingItems[+ref]
+    : kind === "jfplay" ? ((jfQueue().find(x => x.p.k === ref) || {}).item || null) : null;
 }
 function listItemAt(ref) {
   const [id, idx] = String(ref).split("|"), l = lists.find(x => x.id === id), x = l && l.items[+idx];
