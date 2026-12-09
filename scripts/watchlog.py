@@ -1550,6 +1550,8 @@ def fetch_details(kind, imdb_id="", tmdb_id="", basics=False):
                 if basics:      # titles that aren't in your log or lists: genre, length and country come from here too
                     out["genres"] = [g["name"] for g in d.get("genres") or [] if g.get("name")]
                     out["runtime"] = d.get("runtime") or 0
+                    if d.get("poster_path"):
+                        out["poster"] = f"https://image.tmdb.org/t/p/w342{d['poster_path']}"
                     pc = [c.get("name") for c in d.get("production_countries") or [] if c.get("name")]
                     out["country"] = {"United States of America": "United States", "United Kingdom of Great Britain and Northern Ireland": "United Kingdom"}.get(pc[0], pc[0]) if pc else ""
                 if kind == "tv":
@@ -1709,7 +1711,8 @@ def details_extra():
     main = load_json(DETAILS_JSON) or {}
     store = load_json(EXTRA_JSON) or {}
     wanted = {}
-    for x in (lv.get("leaving") or []) + (lv.get("arriving") or []):
+    plays = (load_json(os.path.join(DATA, "jellyfin-plays.json")) or {}).get("plays") or []   # Watched on Jellyfin, too
+    for x in (lv.get("leaving") or []) + (lv.get("arriving") or []) + plays:
         kind = "tv" if x.get("type") == "TV" else "movie"
         k = detail_key(x.get("imdb", ""), kind, x.get("tmdb", ""))
         if k and k not in main and k not in wanted:
@@ -1718,6 +1721,9 @@ def details_extra():
     todo = [k for k in wanted if k not in store or (not store[k].get("plot") and store[k].get("fetched", "") < (now - datetime.timedelta(days=DETAILS_RETRY_DAYS)).isoformat())]
     # Ones fetched without IMDb ratings (OMDb's daily share ran out) get them on a later run.
     todo += [k for k in wanted if k in store and k not in todo and not store[k].get("o") and re.fullmatch(r"tt\d+", wanted[k][1] or "")]
+    play_keys = {detail_key(x.get("imdb", ""), "tv" if x.get("type") == "TV" else "movie", x.get("tmdb", "")) for x in plays}
+    todo = [k for k in todo if k in play_keys] + [k for k in todo if k not in play_keys]      # Jellyfin plays first
+    todo += [k for k in play_keys if k in store and k not in todo and not store[k].get("poster")]
     added = with_omdb = 0
     for k in todo[:EXTRA_PER_RUN]:
         kind, imdb_id, tmdb_id = wanted[k]
