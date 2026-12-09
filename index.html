@@ -496,7 +496,10 @@
     #leaving .card-head { flex-direction: column; align-items: stretch; } #leaving .card-head .tw-acts { justify-content: flex-start; }
   }
   #towatch.posters #tw-sort { display: block; flex: none; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
-  #tw-grid .ltile.dimmed img, #tw-grid .ltile.dimmed .wph { opacity: .5; }
+  #tw-grid .ltile.dimmed img, #tw-grid .ltile.dimmed .wph { opacity: .35; filter: grayscale(.6); transition: opacity .2s, filter .2s; }
+  #tw-grid .ltile.dimmed:hover img, #tw-grid .ltile.dimmed:hover .wph, #tw-grid .ltile.dimmed:focus-within img { opacity: 1; filter: none; }
+  #tw-grid .ltile.dimmed .sg-t > .tlink { color: var(--text-secondary); }
+  .tw-why { display: block; font-style: italic; color: var(--text-muted, var(--text-secondary)); font-size: 12px; }
   .tw-badges { display: flex; flex-wrap: wrap; gap: 0 2px; align-items: center; }
   .tw-tacts { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
   .tw-tacts .btn { padding: 4px 8px; font-size: 12.5px; white-space: nowrap; }
@@ -2139,14 +2142,18 @@ function renderToWatch() {
   if (!wall) return;
   g.innerHTML = rows.length ? rows.map(i => {
     const { onMine, fresh } = info.get(i);
-    const dim = hasMine && i.streaming.length && !onMine.length && !i.next;
+    // Faded when it isn't on any of your services (Jellyfin counts), with the reason underneath.
+    const dim = hasMine && !onMine.length, th = dim ? theaterOf(i) : null;
+    const why = !dim ? "" : th && th.status === "now" ? "In theaters" : th && th.status === "soon" ? "Coming to theaters"
+      : th && th.status === "digital" ? "Rent or buy" : i.streaming.length ? "Not on your services" : "Not streaming";
     const shown = [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a)).slice(0, 3);
     const badge = sv => svcBadge(i, sv, !hasMine ? "" : onMine.includes(sv) ? " mine" : " other", fresh.includes(sv) ? `<span class="new" title="Newly available">NEW</span>` : "");
     return `<div class="ltile${dim ? " dimmed" : ""}">
       <button class="pbtn" type="button" ${openAttrs(i)}>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}</button>
       ${i.next ? `<span class="lcheck next" title="Next up">★</span>` : ""}
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
-        <small>${[i.year, i.type === "TV" ? "TV" : "", i.type === "Movie" && i.runtime ? fmtRuntime(i) : ""].filter(Boolean).map(esc).join(" · ")}</small></div>
+        <small>${[i.year, i.type === "TV" ? "TV" : "", i.type === "Movie" && i.runtime ? fmtRuntime(i) : ""].filter(Boolean).map(esc).join(" · ")}</small>
+        ${why ? `<small class="tw-why">${esc(why)}</small>` : ""}</div>
       ${shown.length || theaterOf(i) || leavingFor(i) ? `<div class="tw-badges">${theaterBadge(i)}${leavingBadge(i)}${shown.map(badge).join("")}${i.streaming.length > 3 ? `<small class="tiny">+${i.streaming.length - 3}</small>` : ""}</div>` : ""}
       ${editable ? `<div class="tw-tacts">
         <button class="star${i.next ? " on" : ""}" type="button" data-star="${i.row}" aria-pressed="${i.next}" title="${i.next ? "Remove from Next up" : "Mark as Next up"}" aria-label="${i.next ? "Remove" : "Mark"} ${esc(i.title)} ${i.next ? "from" : "as"} Next up">${i.next ? "★" : "☆"}</button>
