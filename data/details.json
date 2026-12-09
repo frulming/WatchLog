@@ -12795,6 +12795,121 @@
 "Xu Zhonglin"
 ]
 },
+"tt10640346": {
+"awards": "Nominated for 3 Oscars. 48 wins & 158 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/5fxTB08O7CW1hAcN2MWOKodp1h1.jpg",
+"cast": [
+"Diego Calva",
+"Margot Robbie",
+"Brad Pitt",
+"Jovan Adepo",
+"Jean Smart",
+"J.C. Currais",
+"Jimmy Ortega",
+"Marcos A. Ferraez"
+],
+"crew": [
+"Damien Chazelle"
+],
+"fetched": "2026-12-09",
+"keywords": [
+"elephant",
+"gambling",
+"gambling debt",
+"movie business",
+"orgy",
+"cocaine",
+"affectation",
+"melancholy",
+"champagne",
+"alcoholism",
+"hollywood",
+"alcoholic"
+],
+"mc": "61",
+"plot": "A tale of outsized ambition and outrageous excess, tracing the rise and fall of multiple characters in an era of unbridled decadence and depravity during Hollywood's transition from silent films to sound films in the late 1920s.",
+"rated": "R",
+"rt": "57%",
+"similar": [
+{
+"id": "4995",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/wnE24UPCPQsQnbBOu4zVE2qaDNm.jpg",
+"t": "Boogie Nights",
+"y": "1997"
+},
+{
+"id": "5122",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/m4T7R448djzbDbURK4eQgo5TllF.jpg",
+"t": "The Day of the Locust",
+"y": "1975"
+},
+{
+"id": "43234",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/wNqfvDSeyVV5SHzYcthrCAO6I81.jpg",
+"t": "Man of a Thousand Faces",
+"y": "1957"
+},
+{
+"id": "528888",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/uoAqJg7ZSmftnBGOkupU1ySZQU0.jpg",
+"t": "Dolemite Is My Name",
+"y": "2019"
+},
+{
+"id": "188222",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/6Vl5t0d6g37Se20VjQ8EFdbb7dG.jpg",
+"t": "Entourage",
+"y": "2015"
+},
+{
+"id": "10337",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/hSGncpMByW8zx2aOSXdZB0e70yA.jpg",
+"t": "Bugsy",
+"y": "1991"
+},
+{
+"id": "42603",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/kOG6m9XBgzZCJDfHs7qjqfvNWsF.jpg",
+"t": "Valentino",
+"y": "1977"
+},
+{
+"id": "52936",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/kj7j6q8g3kptgqnpjpZlr5det2I.jpg",
+"t": "In the Soup",
+"y": "1992"
+},
+{
+"id": "22414",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/uF7bO5UcenRgag0jpbVvKsGyfBK.jpg",
+"t": "Postcards from the Edge",
+"y": "1990"
+},
+{
+"id": "39130",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/p9V2dIMqC1g1S9bDgvxqUOJDfp6.jpg",
+"t": "Dinner at Eight",
+"y": "1933"
+}
+],
+"tagline": "Always make a scene.",
+"tmdb": "movie/615777",
+"trailer": "https://www.youtube.com/watch?v=OumYv1aE1VI",
+"v": 3,
+"writers": [
+"Damien Chazelle"
+]
+},
 "tt10763820": {
 "backdrop": "https://image.tmdb.org/t/p/w780/xmqXQOGxFaUCZr9wXrD2WD2V3aT.jpg",
 "cast": [
