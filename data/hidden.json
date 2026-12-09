@@ -283,6 +283,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "228326",
+   "title": "The Book of Life",
+   "type": "Movie",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/aotTZos5KswgCryEzx2rlOjFsm1.jpg",
+   "date": "2026-12-08"
+  },
+  {
    "tmdb": "4176",
    "title": "Murder on the Orient Express",
    "type": "Movie",
