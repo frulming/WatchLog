@@ -30,15 +30,16 @@ MOVIES_CSV = os.path.join(DATA, "movies.csv")
 TV_CSV = os.path.join(DATA, "tv.csv")
 MOVIE_HEADER = ["Movie Name", "Year", "Decade", "Rating", "Country of Origin", "Notes",
                 "IMDb ID", "Poster", "Date Watched", "Genre", "Director", "Actors", "Runtime", "IMDb Rating",
-                "Start Date", "State", "My Notes"]
+                "Start Date", "State", "My Notes", "Watched On"]
 MOVIE_BASE = 9          # columns you fill in; the next 5 come from OMDb
 # State: blank or "Finished" = watched (counts on Date Watched); "Watching" = started, not finished yet.
 # "Notes" holds the watch status (New / Rewatch / Unsure); "My Notes" is your own free-text note.
 TV_HEADER = ["Show", "Season", "Start Date", "Finish Date", "State", "Rating",
-             "Country of Origin", "Notes", "Years Aired", "IMDb ID", "Poster", "Genre", "IMDb Rating", "My Notes"]
+             "Country of Origin", "Notes", "Years Aired", "IMDb ID", "Poster", "Genre", "IMDb Rating", "My Notes", "Watched On"]
 TV_BASE = 11
 STATUSES = {"New", "Rewatch", "Unsure"}
 M_NOTE, T_NOTE = 16, 13      # where "My Notes" sits in movies.csv / tv.csv
+M_ON, T_ON = 17, 14          # "Watched On": the service (or Theater / Other) you watched it on, from Dec 2026 on
 
 
 def my_note(form, old=""):
@@ -49,6 +50,13 @@ def my_note(form, old=""):
     if len(n) > 500:
         raise Problem("Keep the note under 500 characters.")
     return n
+def my_on(form, old=""):
+    """Where you watched it. Keeps the old value when the form doesn't have the field (an older page)."""
+    if "Watched On" not in form:
+        return old
+    return " ".join(form.get("Watched On", "").split())[:60]
+
+
 STATES = {"Watching", "Finished", "Dropped"}
 NO_RESPONSE = "_No response_"
 OMDB_KEY = os.environ.get("OMDB_API_KEY", "").strip()
@@ -303,7 +311,7 @@ def kind_of(issue):
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
                          ("delete to watch:", "delete-towatch"), ("update settings:", "settings"),
-                         ("dismiss suggestion:", "dismiss-suggestion"), ("unhide suggestion:", "unhide-suggestion"), ("save list:", "save-list"),
+                         ("dismiss suggestion:", "dismiss-suggestion"), ("unhide suggestion:", "unhide-suggestion"), ("save push:", "save-push"), ("save list:", "save-list"),
                          ("delete list:", "delete-list"), ("save likes:", "save-likes"),
                          ("import letterboxd:", "import-letterboxd")):
         if title.startswith(prefix):
@@ -361,7 +369,7 @@ def add_movie(form):
     rows.append([name, year, decade_of(year), rating, country, status,
                  match["imdb"] if match else "", (match["poster"] or "-") if match and match["imdb"] else "",
                  watched.isoformat() if watched else ""] + movie_extras(match)
-                + ([start.isoformat(), "Watching"] if watching else ["", ""]) + [my_note(form)])
+                + ([start.isoformat(), "Watching"] if watching else ["", ""]) + [my_note(form), my_on(form)])
     write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
 
     if watching:
@@ -401,6 +409,7 @@ def finish_movie(form):
     row[3] = parse_rating(form.get("Rating", ""))
     row[8], row[15] = finish.isoformat(), "Finished"
     row[M_NOTE] = my_note(form, row[M_NOTE])
+    row[M_ON] = my_on(form, row[M_ON])
     write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
     days = (finish - start).days + 1
     return (f"✅ Finished **{row[0]}** on {finish:%b %-d, %Y} — rating {row[3]}."
@@ -458,7 +467,7 @@ def add_tv(form):
 
     rows.append([show, season, start.isoformat(), finish.isoformat() if finish else "", state, rating,
                  country, status, match["years"] if match else "", match["imdb"] if match else "",
-                 (match["poster"] or "-") if match and match["imdb"] else ""] + tv_extras(match) + [my_note(form)])
+                 (match["poster"] or "-") if match and match["imdb"] else ""] + tv_extras(match) + [my_note(form), my_on(form)])
     write_csv(TV_CSV, TV_HEADER, rows)
 
     if state == "Watching":
@@ -489,6 +498,7 @@ def finish_tv(form):
         raise Problem(f"Finish Date ({finish}) is before the Start Date ({start}).")
     row[3], row[4], row[5] = finish.isoformat(), outcome, rating
     row[T_NOTE] = my_note(form, row[T_NOTE])
+    row[T_ON] = my_on(form, row[T_ON])
     write_csv(TV_CSV, TV_HEADER, rows)
 
     days = (finish - start).days + 1
@@ -571,9 +581,9 @@ def edit_movie(form):
 
     rows[i] = [name, year, decade_of(year), rating, country, status, imdb, poster,
                watched.isoformat() if watched else ""] + (movie_extras(match) if match else (movie_extras(None, old) if imdb else ["", "", "", "", ""])) \
-        + list(old[14:16]) + [my_note(form, old[M_NOTE])]  # keep Start Date / State
+        + list(old[14:16]) + [my_note(form, old[M_NOTE]), my_on(form, old[M_ON])]  # keep Start Date / State
     write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
-    changes = [MOVIE_HEADER[j] for j in list(range(MOVIE_BASE)) + [M_NOTE] if norm(old[j]) != norm(rows[i][j]) and MOVIE_HEADER[j] != "Decade"]
+    changes = [MOVIE_HEADER[j] for j in list(range(MOVIE_BASE)) + [M_NOTE, M_ON] if norm(old[j]) != norm(rows[i][j]) and MOVIE_HEADER[j] != "Decade"]
     msg = f"✅ Updated **{name}** ({year})" + (f": changed {', '.join(changes)}." if changes else ". Nothing changed.")
     if researched and not match:
         msg += f"\n\nI searched IMDb again for “{name}” ({year}) but found no match, so the old IMDb link was removed. Paste the right IMDb link to add one."
@@ -626,9 +636,9 @@ def edit_tv(form):
 
     rows[i] = [show, season, start.isoformat(), finish.isoformat() if finish else "", state, rating,
                country, status, aired, imdb, poster] + (tv_extras(match) if match else (tv_extras(None, old) if imdb else ["", ""])) \
-        + [my_note(form, old[T_NOTE])]
+        + [my_note(form, old[T_NOTE]), my_on(form, old[T_ON])]
     write_csv(TV_CSV, TV_HEADER, rows)
-    changes = [TV_HEADER[j] for j in list(range(TV_BASE)) + [T_NOTE] if norm(old[j]) != norm(rows[i][j])]
+    changes = [TV_HEADER[j] for j in list(range(TV_BASE)) + [T_NOTE, T_ON] if norm(old[j]) != norm(rows[i][j])]
     msg = f"✅ Updated **{show}** season {season}" + (f": changed {', '.join(changes)}." if changes else ". Nothing changed.")
     return msg + (matched_note(match, "data/tv.csv") if match else "")
 
@@ -767,8 +777,31 @@ def load_settings():
 
 def update_settings(form):
     settings = load_settings()
+    if "Friends" in form and "Services" not in form:          # just the friends list
+        names = [x.strip().strip("@") for x in re.split(r"[;,\n]", form.get("Friends", "")) if x.strip()]
+        names = [x for x in names if re.fullmatch(r"[A-Za-z0-9-]{1,39}(/[\w.-]{1,100})?", x)]
+        settings["friends"] = list(dict.fromkeys(names))[:20]
+        save_settings(settings)
+        return f"✅ Saved your friends ({len(settings['friends'])}): {', '.join(settings['friends']) or 'none'}."
     services = [canon_service(x) for x in re.split(r"[;\n]", form.get("Services", "")) if x.strip()]
     settings["services"] = list(dict.fromkeys(services))
+    if "Prices" in form:          # {service: {"price": 17.99, "shared": true}}; blank / 0 = free
+        try:
+            raw = json.loads(form.get("Prices") or "{}")
+        except ValueError:
+            raw = {}
+        prices = {}
+        for k, v in (raw.items() if isinstance(raw, dict) else []):
+            k = canon_service(k)
+            if not isinstance(v, dict) or k not in settings["services"]:
+                continue
+            try:
+                price = round(max(0.0, min(500.0, float(v.get("price") or 0))), 2)
+            except (TypeError, ValueError):
+                price = 0.0
+            if price or v.get("shared"):
+                prices[k] = {"price": price, "shared": bool(v.get("shared"))}
+        settings["prices"] = prices
     save_settings(settings)
     # Suggestions only ever show services you have: trim them to the new list right away.
     mine = {norm(x) for x in settings["services"]}
@@ -1369,7 +1402,7 @@ def from_issue():
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
                "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch,
-               "settings": update_settings, "dismiss-suggestion": dismiss_suggestion, "unhide-suggestion": unhide_suggestion,
+               "settings": update_settings, "dismiss-suggestion": dismiss_suggestion, "unhide-suggestion": unhide_suggestion, "save-push": save_push,
                "save-list": save_list, "delete-list": delete_list, "save-likes": save_likes,
                "import-letterboxd": import_letterboxd}.get(kind)
     try:
@@ -1410,7 +1443,7 @@ def detail_key(imdb_id="", kind="movie", tmdb_id=""):
     return f"tmdb:{kind}:{tmdb_id}" if tmdb_id else ""
 
 
-DETAILS_VERSION = 3      # 2 = also awards, critic scores, age rating, writers, keywords, collection, seasons/episodes
+DETAILS_VERSION = 4      # 2 = also awards, critic scores, age rating, writers, keywords, collection, seasons/episodes
                          # 3 = also the backdrop image and "More like this" (TMDB only)
 
 
@@ -1428,6 +1461,9 @@ def tmdb_extras(kind, d):
                     "p": f"https://image.tmdb.org/t/p/w185{r['poster_path']}" if r.get("poster_path") else ""})
     if sim:
         out["similar"] = sim
+    g = [x["name"] for x in d.get("genres") or [] if x.get("name")]
+    if g:
+        out["g"] = g          # (v4) genres, for Pick for me's moods on To Watch titles
     return out
 
 
@@ -1626,7 +1662,7 @@ def details(limit=DETAILS_PER_RUN):
     # v2 → v3 needs only TMDB (backdrop, More like this), so these go quicker and use no OMDb lookups.
     patched = 0
     if "--upgrade" in sys.argv:
-        for k in [k for k in wanted if k in store and store[k].get("v") == 2][:PATCHES_PER_RUN]:
+        for k in [k for k in wanted if k in store and store[k].get("v") in (2, 3)][:PATCHES_PER_RUN]:
             store[k] = patch_v3(store[k]); patched += 1
             time.sleep(0.03)
     added = missed = 0
@@ -2089,6 +2125,227 @@ def leaving():
     print(f"Leaving soon: {len(out['leaving'])} titles; arriving: {len(out['arriving'])} ({used} API requests).")
     for n in notes:
         print("  " + n)
+
+
+# ---------- Phone notifications (Web Push) ----------
+# The installed app can get notifications: a week before a To Watch title leaves one of your services, and when a new
+# season you're waiting for comes out. Needs the VAPID_PRIVATE_KEY secret (made once on the Mac; see the README).
+# Subscriptions (one per device) are in data/push-subs.json; what's been sent in data/push-sent.json.
+PUSH_SUBS_JSON = os.path.join(DATA, "push-subs.json")
+PUSH_SENT_JSON = os.path.join(DATA, "push-sent.json")
+PUSH_KEY_JSON = os.path.join(DATA, "push-key.json")
+PUSH_MAX_PER_RUN = 4
+
+
+def b64u(b):
+    import base64
+    return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+
+
+def unb64u(s):
+    import base64
+    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+
+
+def vapid_key():
+    """The private key from the VAPID_PRIVATE_KEY secret, or None."""
+    pem = os.environ.get("VAPID_PRIVATE_KEY", "").strip()
+    if not pem:
+        return None
+    from cryptography.hazmat.primitives.serialization import load_pem_private_key
+    if "BEGIN" not in pem:                       # pasted without the header lines
+        pem = "-----BEGIN PRIVATE KEY-----\n" + pem + "\n-----END PRIVATE KEY-----"
+    return load_pem_private_key(pem.encode(), password=None)
+
+
+def vapid_public(key):
+    from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+    return b64u(key.public_key().public_bytes(Encoding.X962, PublicFormat.UncompressedPoint))
+
+
+def push_setup():
+    """Publish the public half of the key so the page can subscribe (data/push-key.json)."""
+    key = vapid_key()
+    if not key:
+        print("VAPID_PRIVATE_KEY isn't set; phone notifications are off.")
+        return None
+    pub = vapid_public(key)
+    if (load_json(PUSH_KEY_JSON) or {}).get("key") != pub:
+        with open(PUSH_KEY_JSON, "w", encoding="utf-8") as f:
+            json.dump({"key": pub}, f)
+            f.write("\n")
+        print("Saved the notifications key for the page.")
+    return key
+
+
+def push_encrypt(sub, payload):
+    """RFC 8291 (aes128gcm) encryption of the payload for one subscription. Returns the request body."""
+    import hmac, hashlib
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+    ua_pub = unb64u(sub["keys"]["p256dh"])
+    auth = unb64u(sub["keys"]["auth"])
+    ua_key = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), ua_pub)
+    as_key = ec.generate_private_key(ec.SECP256R1())
+    as_pub = as_key.public_key().public_bytes(Encoding.X962, PublicFormat.UncompressedPoint)
+    shared = as_key.exchange(ec.ECDH(), ua_key)
+    salt = os.urandom(16)
+    hm = lambda k, m: hmac.new(k, m, hashlib.sha256).digest()
+    prk_key = hm(auth, shared)
+    ikm = hm(prk_key, b"WebPush: info\x00" + ua_pub + as_pub + b"\x01")
+    prk = hm(salt, ikm)
+    cek = hm(prk, b"Content-Encoding: aes128gcm\x00\x01")[:16]
+    nonce = hm(prk, b"Content-Encoding: nonce\x00\x01")[:12]
+    body = AESGCM(cek).encrypt(nonce, payload + b"\x02", None)
+    return salt + (4096).to_bytes(4, "big") + bytes([len(as_pub)]) + as_pub + body
+
+
+def vapid_header(key, endpoint):
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+    u = urllib.parse.urlparse(endpoint)
+    owner = (os.environ.get("GITHUB_REPOSITORY", "") or "watchlog/x").split("/")[0]
+    claims = {"aud": f"{u.scheme}://{u.netloc}", "exp": int(time.time()) + 12 * 3600, "sub": f"https://{owner}.github.io/"}
+    head = b64u(json.dumps({"typ": "JWT", "alg": "ES256"}, separators=(",", ":")).encode())
+    body = b64u(json.dumps(claims, separators=(",", ":")).encode())
+    r, s_ = decode_dss_signature(key.sign(f"{head}.{body}".encode(), ec.ECDSA(hashes.SHA256())))
+    sig = b64u(r.to_bytes(32, "big") + s_.to_bytes(32, "big"))
+    return f"vapid t={head}.{body}.{sig}, k={vapid_public(key)}"
+
+
+def push_send(key, sub, note):
+    """Send one notification. Returns "ok", "gone" (the device unsubscribed) or an error."""
+    data = push_encrypt(sub, json.dumps(note).encode())
+    req = urllib.request.Request(sub["endpoint"], data=data, method="POST", headers={
+        "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", "TTL": "86400", "Urgency": "normal",
+        "Authorization": vapid_header(key, sub["endpoint"])})
+    try:
+        with urllib.request.urlopen(req, timeout=20):
+            return "ok"
+    except urllib.error.HTTPError as e:
+        return "gone" if e.code in (404, 410) else f"HTTP {e.code}"
+    except Exception as e:
+        return str(e)
+
+
+def save_push(form):
+    """A device turned notifications on (or off)."""
+    subs = (load_json(PUSH_SUBS_JSON) or {}).get("subs") or []
+    if form.get("Remove", "").strip():
+        ep = form["Remove"].strip()
+        subs = [x for x in subs if x.get("endpoint") != ep]
+        msg = "✅ Notifications turned off on that device."
+    else:
+        try:
+            sub = json.loads(form.get("Subscription") or "")
+            ep, keys = sub["endpoint"], sub["keys"]
+            assert ep.startswith("https://") and keys.get("p256dh") and keys.get("auth")
+        except (ValueError, KeyError, TypeError, AssertionError):
+            raise Problem("That notification subscription didn't look right. Try turning notifications on again.")
+        subs = [x for x in subs if x.get("endpoint") != ep]
+        subs.append({"endpoint": ep, "keys": {"p256dh": keys["p256dh"], "auth": keys["auth"]},
+                     "device": (form.get("Device") or "")[:60], "added": today().isoformat()})
+        msg = "✅ Notifications are on for this device."
+        try:
+            key = vapid_key()
+            if key:
+                r = push_send(key, subs[-1], {"title": "WatchLog", "body": "Notifications are on. You'll hear about titles leaving and new seasons.", "url": "./", "tag": "welcome"})
+                if r != "ok":
+                    msg += f" (The test notification didn't go through: {r}.)"
+            else:
+                msg += " They start once the VAPID_PRIVATE_KEY secret is set."
+        except Exception as e:          # saving the device matters more than the test notification
+            msg += f" (Couldn't send a test notification: {e}.)"
+    with open(PUSH_SUBS_JSON, "w", encoding="utf-8") as f:
+        json.dump({"subs": subs}, f, indent=1)
+        f.write("\n")
+    return msg
+
+
+def notify():
+    """Daily: send what's new to every subscribed device, each thing once."""
+    key = push_setup()
+    subs = (load_json(PUSH_SUBS_JSON) or {}).get("subs") or []
+    if not key or not subs:
+        print("Notifications: nothing to do (no key or no devices).")
+        return
+    sent = load_json(PUSH_SENT_JSON) or {}
+    now = today()
+    sent = {k: v for k, v in sent.items() if v >= (now - datetime.timedelta(days=90)).isoformat()}
+    settings = load_settings()
+    mine = {norm(x) for x in settings.get("services", [])} | {"jellyfin"}
+    notes = []
+    # 1. To Watch titles leaving one of your services within a week (unless they're on another of yours too).
+    lv = load_json(LEAVING_JSON) or {}
+    tw = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    def on_list(x):
+        for r in tw:
+            if (x.get("imdb") and r[5] == x["imdb"]) or (x.get("tmdb") and r[6] == x["tmdb"]) or (norm(r[0]) == norm(x["title"]) and (not x.get("year") or not r[2] or r[2] == x["year"])):
+                return r
+        return None
+    for x in lv.get("leaving") or []:
+        try:
+            days = (datetime.date.fromisoformat(x["date"]) - now).days
+        except (KeyError, ValueError):
+            continue
+        r = on_list(x) if 0 <= days <= 7 else None
+        if not r:
+            continue
+        others = [s_ for s_ in (r[8].split("; ") if len(r) > 8 else []) if s_ and norm(s_) in mine and s_ != x["service"]]
+        if others:
+            continue
+        k = f"leave:{x.get('imdb') or x.get('tmdb') or x['title']}:{x['service']}:{x['date']}"
+        if k in sent:
+            continue
+        when = "today" if days == 0 else "tomorrow" if days == 1 else datetime.date.fromisoformat(x["date"]).strftime("%a %b %-d")
+        notes.append((k, {"title": "Leaving soon", "body": f"{x['title']} leaves {x['service']} {when}. It's on your To Watch list.", "url": "./#view=leaving", "tag": k[:60]}))
+    # 2. New seasons that came out in the last few days.
+    ns = (load_json(SEASONS_JSON) or {}).get("shows") or {}
+    for e in ns.values():
+        if e.get("status") != "out":
+            continue
+        try:
+            if (now - datetime.date.fromisoformat(e.get("date") or e.get("since") or "")).days > 3:
+                continue
+        except ValueError:
+            continue
+        k = f"season:{e.get('tmdb') or e.get('show')}:{e.get('season')}"
+        if k in sent:
+            continue
+        notes.append((k, {"title": "New season out", "body": f"{e.get('show')} season {e.get('season')} is out.", "url": "./#view=tv", "tag": k[:60]}))
+    if not notes:
+        print("Notifications: nothing new.")
+        return
+    if len(notes) > PUSH_MAX_PER_RUN:          # don't flood the phone: the rest go in one summary
+        extra = notes[PUSH_MAX_PER_RUN - 1:]
+        notes = notes[:PUSH_MAX_PER_RUN - 1] + [("|".join(k for k, _ in extra), {"title": "WatchLog", "body": f"{len(extra)} more: " + "; ".join(n["body"].split(" leaves ")[0].split(" season ")[0] for _, n in extra[:6]) + ("…" if len(extra) > 6 else ""), "url": "./#view=leaving", "tag": "more"})]
+    keep, delivered = [], 0
+    for sub in subs:
+        gone = False
+        for _, note in notes:
+            r = push_send(key, sub, note)
+            if r == "gone":
+                gone = True
+                break
+            if r == "ok":
+                delivered += 1
+            else:
+                print(f"Notification to {sub.get('device') or 'a device'} failed: {r}", file=sys.stderr)
+        if not gone:
+            keep.append(sub)
+    for k, _ in notes:
+        for part in k.split("|"):
+            sent[part] = now.isoformat()
+    with open(PUSH_SENT_JSON, "w", encoding="utf-8") as f:
+        json.dump(sent, f, indent=1, sort_keys=True)
+        f.write("\n")
+    if len(keep) != len(subs):
+        with open(PUSH_SUBS_JSON, "w", encoding="utf-8") as f:
+            json.dump({"subs": keep}, f, indent=1)
+            f.write("\n")
+    print(f"Notifications: {len(notes)} sent to {len(keep)} device(s) ({delivered} delivered); {len(subs) - len(keep)} removed.")
 
 
 # ---------- New seasons ----------
@@ -2613,6 +2870,8 @@ if __name__ == "__main__":
         new_seasons()
     elif "--people" in sys.argv:
         people()
+    elif "--notify" in sys.argv:
+        notify()
     elif "--hidden" in sys.argv:
         hidden_backfill()
     elif "--details-extra" in sys.argv:
