@@ -7005,6 +7005,112 @@
 "Bruce Feirstein"
 ]
 },
+"tt0120536": {
+"backdrop": "https://image.tmdb.org/t/p/w780/xN7NnkNvgL41OI3NDhQy0cFrtBH.jpg",
+"cast": [
+"Dave Foley",
+"David Anthony Higgins",
+"Jennifer Tilly",
+"Joe Flaherty",
+"Dan Redican",
+"Alan Scarfe",
+"Kenneth Welsh",
+"Enrico Colantoni"
+],
+"crew": [
+"David Steinberg"
+],
+"fetched": "2026-12-08",
+"keywords": [
+"mistaken identity",
+"killer",
+"independent film",
+"comedy thriller"
+],
+"plot": "Nelson Hibbert expects to become the new president of Nagel Industries, but Mr. Nagel gives the promotion to another employee. When Nelson barges into Nagel's office to confront him, he finds Nagel's been murdered. Fearing that he will be implicated, Nelson decides to run from the law...despite the fact that the police already know the killer's identity.",
+"rated": "PG-13",
+"similar": [
+{
+"id": "1172009",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/kn28W24slBLyGr8ZIZnxNE5YZrY.jpg",
+"t": "The Black Book",
+"y": "2023"
+},
+{
+"id": "33152",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/udHRTgyZa1Fh2ryrUbInDviJl6T.jpg",
+"t": "Who Is Cletis Tout?",
+"y": "2001"
+},
+{
+"id": "512239",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/elf6HOIOAwMlxc4ZBsprEc5VQHc.jpg",
+"t": "The Corrupted",
+"y": "2019"
+},
+{
+"id": "1449400",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/76jjEatL53KYooIrDQK9wsk4rm1.jpg",
+"t": "Reckless",
+"y": "2026"
+},
+{
+"id": "808023",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/vXHzO26mJaOt4VO7ZFiM6No5ScT.jpg",
+"t": "The Virtuoso",
+"y": "2021"
+},
+{
+"id": "1312150",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/u54OhdSaaLBh02Y4Nf5cETkh8Ku.jpg",
+"t": "Ricky Gervais: Mortality",
+"y": "2025"
+},
+{
+"id": "1227816",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/vfEG79SQIg3p6B8rBLVeIo2BBhb.jpg",
+"t": "Red Right Hand",
+"y": "2024"
+},
+{
+"id": "227300",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/pLmIFQu2fFB6YkYuYzBotKMFGqZ.jpg",
+"t": "Stretch",
+"y": "2014"
+},
+{
+"id": "931642",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/gCOSDDyN0qA8rGoVwsZc72v3RuZ.jpg",
+"t": "Lights Out",
+"y": "2024"
+},
+{
+"id": "656940",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/fNQUUrtlN79pDIMAPigX8NUvNW2.jpg",
+"t": "Body Brokers",
+"y": "2021"
+}
+],
+"tagline": "A fugitive in his own mind.",
+"tmdb": "movie/15313",
+"trailer": "https://www.youtube.com/watch?v=Rtkh3iQ7X2c",
+"v": 3,
+"writers": [
+"Dave Foley",
+"David Anthony Higgins",
+"Jay Kogen"
+]
+},
 "tt0120591": {
 "awards": "Nominated for 4 Oscars. 15 wins & 41 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/1cO6OQJxz7YhTZ4V1OlkYfebeJa.jpg",
