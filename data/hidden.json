@@ -291,6 +291,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "1317672",
+   "title": "Love Me Love Me",
+   "type": "Movie",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/jfwHKRHRE2X4NTexdzblaioHH51.jpg",
+   "date": "2026-12-09"
+  },
+  {
    "tmdb": "205715",
    "title": "Gen V",
    "type": "TV",
