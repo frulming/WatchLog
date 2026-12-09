@@ -1061,30 +1061,6 @@
 }
 ]
 },
-"489724": {
-"fetched": "2026-12-09",
-"name": "The Trolls Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/9VlK2j0THZWzhQPq0W3Oc0IIdBB.jpg",
-"title": "Trolls",
-"tmdb": "136799",
-"year": "2016"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/7W0G3YECgDAfnuiHG91r8WqgIOe.jpg",
-"title": "Trolls World Tour",
-"tmdb": "446893",
-"year": "2020"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/bkpPTZUdq31UGDovmszsg2CchiI.jpg",
-"title": "Trolls Band Together",
-"tmdb": "901362",
-"year": "2023"
-}
-]
-},
 "496796": {
 "fetched": "2026-12-09",
 "name": "Sicario Collection",

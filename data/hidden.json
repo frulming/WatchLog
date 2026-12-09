@@ -307,6 +307,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "136799",
+   "title": "Trolls",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/9VlK2j0THZWzhQPq0W3Oc0IIdBB.jpg",
+   "date": "2026-12-09"
+  },
+  {
    "tmdb": "951491",
    "title": "Saw X",
    "type": "Movie",
