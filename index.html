@@ -2229,7 +2229,7 @@ async function renderFriends() {
 
 // ---------- Watched on Jellyfin (queue to log) ----------
 // data/jellyfin-plays.json comes from the Mac every evening: movies you finished on the server, and seasons with
-// every episode played. Each shows here until you log it (Log it… opens the usual form, filled in) or say Not me.
+// every episode played. Each shows here until you log it (Log it… opens the usual form, filled in), Ignore, or Not me.
 let jfPlays = [];
 const JF_IGN = "watchlog-jf-ignore";
 const jfIgnored = () => { const s = new Set((settings.jfIgnore || []).map(String)); try { (JSON.parse(localStorage.getItem(JF_IGN) || "[]") || []).forEach(k => s.add(k)); } catch {} return s; };
@@ -2259,19 +2259,19 @@ function renderJfQueue() {
   el.hidden = !q.length || !slug;
   if (el.hidden) return;
   const when = d => { const n = daysUntil(parseISO(d)); return n === 0 ? "today" : n === -1 ? "yesterday" : fmtDate(parseISO(d)); };
-  el.innerHTML = `<div class="card-head"><div><h2>Watched on Jellyfin · ${q.length} to log</h2><p class="note">From your Mac's nightly check. Log it to add a rating; Not me if someone else watched it.</p></div></div>
+  el.innerHTML = `<div class="card-head"><div><h2>Watched on Jellyfin · ${q.length} to log</h2><p class="note">From your Mac's nightly check. Log it to add a rating. Ignore if you only watched part of it; Not me if someone else watched it.</p></div></div>
     ${q.map((x, n) => `<div class="go-row">
       <button class="pbtn" type="button" ${openAttrs(x.item)} tabindex="-1" aria-hidden="true">${posterOk(x.item.poster) ? `<img src="${esc(x.item.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <div class="go-main"><button class="tlink" type="button" ${openAttrs(x.item)}>${esc(x.item.title)}${x.p.type === "TV" ? ` · Season ${x.p.season}` : ""}</button>
         <small>${esc([x.p.type === "Movie" && x.p.year ? x.p.year : "", `${x.p.type === "TV" ? "Finished the season" : "Finished"} ${when(x.p.date)}`, x.sub].filter(Boolean).join(" · "))}</small></div>
-      <div class="go-acts"><button class="btn" type="button" data-jflog="${n}">Log it…</button><button class="btn ghost" type="button" data-jfno="${n}" title="Someone else watched it">Not me</button></div>
+      <div class="go-acts"><button class="btn" type="button" data-jflog="${n}">Log it…</button><button class="btn ghost" type="button" data-jfno="${n}" data-why="ignore" title="Only watched part of it">Ignore</button><button class="btn ghost" type="button" data-jfno="${n}" data-why="not me" title="Someone else watched it">Not me</button></div>
     </div>`).join("")}`;
   el.querySelectorAll("[data-jflog]").forEach(b => b.onclick = () => logJfPlay(q[+b.dataset.jflog]));
   el.querySelectorAll("[data-jfno]").forEach(b => b.onclick = async () => {
     const x = q[+b.dataset.jfno];
     try { const l = JSON.parse(localStorage.getItem(JF_IGN) || "[]"); l.push(x.p.k); localStorage.setItem(JF_IGN, JSON.stringify(l.slice(-200))); } catch {}
     renderJfQueue();
-    try { await submitIssue("Update settings: Jellyfin not me", null, [["Jellyfin Ignore", x.p.k]], `hiding ${x.p.title}`); } catch (ex) { alertBox(esc(ex.message)); }
+    try { await submitIssue(`Update settings: Jellyfin ${b.dataset.why}`, null, [["Jellyfin Ignore", x.p.k]], `hiding ${x.p.title}`); } catch (ex) { alertBox(esc(ex.message)); }
   });
 }
 function logJfPlay(x) {
