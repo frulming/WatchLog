@@ -42,6 +42,7 @@ jobs:
         startsWith(github.event.issue.title, 'Update settings:') ||
         startsWith(github.event.issue.title, 'Dismiss suggestion:') ||
         startsWith(github.event.issue.title, 'Unhide suggestion:') ||
+        startsWith(github.event.issue.title, 'Save push:') ||
         startsWith(github.event.issue.title, 'Save list:') ||
         startsWith(github.event.issue.title, 'Delete list:') ||
         startsWith(github.event.issue.title, 'Save likes:') ||
@@ -64,6 +65,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install the notifications library
+        continue-on-error: true
+        run: pip install --quiet cryptography
+
       - name: Save to CSV
         id: save
         env:
@@ -73,6 +78,7 @@ jobs:
           RESULT_FILE: ${{ runner.temp }}/result.txt
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # streaming info for To Watch (JustWatch data via TMDB)
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}   # phone notifications (optional)
           WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}   # "today" for blank dates
         run: |
           if [ "${{ github.event_name }}" = workflow_dispatch ]; then
@@ -159,7 +165,7 @@ jobs:
         run: |
           next=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --author "$OWNER" --limit 100 --json number,title,comments \
             | jq -r --argjson me "$ISSUE" '[.[] | select(.number != $me and (.comments | length) == 0)
-                | select(.title | test("^(Add movie|Add TV|Finish TV|Finish movie|Edit movie|Delete movie|Edit TV|Delete TV|Add to watch|Edit to watch|Delete to watch|Update settings|Dismiss suggestion|Unhide suggestion|Save list|Delete list|Save likes|Import Letterboxd):"))]
+                | select(.title | test("^(Add movie|Add TV|Finish TV|Finish movie|Edit movie|Delete movie|Edit TV|Delete TV|Add to watch|Edit to watch|Delete to watch|Update settings|Dismiss suggestion|Unhide suggestion|Save push|Save list|Delete list|Save likes|Import Letterboxd):"))]
                 | sort_by(.number) | .[0].number // empty')
           [ -z "$next" ] && { echo "Nothing waiting."; exit 0; }
           echo "#$next is still waiting; starting it."

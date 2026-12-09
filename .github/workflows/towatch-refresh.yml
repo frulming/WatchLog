@@ -98,6 +98,14 @@ jobs:
           WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --people
 
+      - name: Phone notifications (leaving soon, new seasons)
+        continue-on-error: true
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
+        run: |
+          if [ -n "$VAPID_PRIVATE_KEY" ]; then pip install --quiet cryptography && python scripts/watchlog.py --notify; else echo "VAPID_PRIVATE_KEY isn't set; phone notifications are off."; fi
+
       - name: Commit and push
         run: |
           git config user.name  "github-actions[bot]"
