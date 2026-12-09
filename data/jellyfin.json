@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06",
+ "checked": "2026-12-09",
  "items": {
   "tt0158714": {
    "id": "b3ab61cc298cecdb5a7e2fa7b5ceec78",
@@ -19,6 +19,41 @@
   "tt0070047": {
    "id": "4688e11aaa731cb096bbe355b561b336",
    "title": "The Exorcist",
+   "type": "Movie"
+  },
+  "tt44822485": {
+   "id": "085f835ad0a7e921a39fbb0d729b8aec",
+   "title": "Norm: The Tale of Norm Macdonald",
+   "type": "Movie"
+  },
+  "tt0104254": {
+   "id": "d75b494c00c1300263f07b9c4213f5ef",
+   "title": "FernGully: The Last Rainforest",
+   "type": "Movie"
+  },
+  "tt0405296": {
+   "id": "ede01d2d4c8019e0a5e5f6de2bc68c23",
+   "title": "A Scanner Darkly",
+   "type": "Movie"
+  },
+  "tt0992911": {
+   "id": "9052561c2797239b5b851df1fd617d17",
+   "title": "Flash Point",
+   "type": "Movie"
+  },
+  "tt38682795": {
+   "id": "7c75af189f47ea14d89d39a5dcfad585",
+   "title": "Ip Man: Kung Fu Legend",
+   "type": "Movie"
+  },
+  "tt4686844": {
+   "id": "befeb1d85e9836b1b184f260f337ea0a",
+   "title": "The Death of Stalin",
+   "type": "Movie"
+  },
+  "tt0107688": {
+   "id": "70630f76c98ab64f2619727f8eeef753",
+   "title": "The Nightmare Before Christmas",
    "type": "Movie"
   },
   "tt0099674": {
@@ -45,15 +80,6 @@
    "imdb": "tt0992911",
    "tmdb": "35854",
    "added": "2026-12-06T05:27:08.9024086Z"
-  },
-  {
-   "id": "817e3cedbfadd1e8c9318c0c6ef14a6e",
-   "title": "Street Fighter",
-   "year": 2026,
-   "type": "Movie",
-   "imdb": "tt27419420",
-   "tmdb": "1153576",
-   "added": "2026-12-06T04:55:15.1934049Z"
   },
   {
    "id": "587afb38a2b686310f4842cb627105aa",
