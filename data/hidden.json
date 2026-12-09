@@ -275,6 +275,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "814338",
+   "title": "Lady Chatterley's Lover",
+   "type": "Movie",
+   "year": "2022",
+   "poster": "https://image.tmdb.org/t/p/w342/aSgl2DxPG3DuQXoaHr500KeULmT.jpg",
+   "date": "2026-12-08"
+  },
+  {
    "tmdb": "9903",
    "title": "The Hoax",
    "type": "Movie",
