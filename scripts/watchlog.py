@@ -777,6 +777,12 @@ def load_settings():
 
 def update_settings(form):
     settings = load_settings()
+    if "Jellyfin Ignore" in form and "Services" not in form:   # a Jellyfin play that wasn't you
+        k = (form.get("Jellyfin Ignore") or "").strip()[:120]
+        if k:
+            settings["jfIgnore"] = (list(dict.fromkeys([*settings.get("jfIgnore", []), k])))[-300:]
+            save_settings(settings)
+        return "✅ Hidden from Watched on Jellyfin."
     if "Friends" in form and "Services" not in form:          # just the friends list
         names = [x.strip().strip("@") for x in re.split(r"[;,\n]", form.get("Friends", "")) if x.strip()]
         names = [x for x in names if re.fullmatch(r"[A-Za-z0-9-]{1,39}(/[\w.-]{1,100})?", x)]
