@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "38472",
+   "title": "Marvel's Jessica Jones",
+   "type": "TV",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/oxnWofiE9fHOgUfs9NJa6nG6NTR.jpg",
+   "date": "2026-12-09"
+  },
+  {
    "tmdb": "68812",
    "title": "The Iceman",
    "type": "Movie",
