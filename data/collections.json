@@ -149,6 +149,24 @@
 }
 ]
 },
+"125574": {
+"fetched": "2026-12-09",
+"name": "The Amazing Spider-Man Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/3zbb5XD0hEA8IpAcUmv1J9Rej3B.jpg",
+"title": "The Amazing Spider-Man",
+"tmdb": "1930",
+"year": "2012"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/bU7nTmvmy0h3VUP01v1T2imgH6N.jpg",
+"title": "The Amazing Spider-Man 2",
+"tmdb": "102382",
+"year": "2014"
+}
+]
+},
 "1262937": {
 "fetched": "2026-12-07",
 "name": "Sisu Collection",
@@ -1043,6 +1061,30 @@
 }
 ]
 },
+"496796": {
+"fetched": "2026-12-09",
+"name": "Sicario Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg",
+"title": "Sicario",
+"tmdb": "273481",
+"year": "2015"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/OdD7A0LgLXPjqzmfcEl9sTYVPo.jpg",
+"title": "Sicario: Day of the Soldado",
+"tmdb": "400535",
+"year": "2018"
+},
+{
+"poster": "",
+"title": "Sicario 3",
+"tmdb": "1786818",
+"year": ""
+}
+]
+},
 "528": {
 "fetched": "2026-12-07",
 "name": "The Terminator Collection",
@@ -1418,6 +1460,36 @@
 "title": "Untitled James Bond Film",
 "tmdb": "1184696",
 "year": ""
+}
+]
+},
+"70068": {
+"fetched": "2026-12-09",
+"name": "Ip Man Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/9bUIrDKnesNbBL1nAl1nt7gtocE.jpg",
+"title": "Ip Man",
+"tmdb": "14756",
+"year": "2008"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/wMcyFfKcJneVgcHxWYiQNUNHUsq.jpg",
+"title": "Ip Man 2",
+"tmdb": "37472",
+"year": "2010"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/8PvinaGEqzf1rrfFAxiXujJnCtI.jpg",
+"title": "Ip Man 3",
+"tmdb": "365222",
+"year": "2015"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/b5cz6BoyHrgBnhfDHOW5hXRWbln.jpg",
+"title": "Ip Man 4: The Finale",
+"tmdb": "449924",
+"year": "2019"
 }
 ]
 },
