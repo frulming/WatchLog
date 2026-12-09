@@ -180,5 +180,8 @@
       "shared": false,
       "free": true
     }
-  }
+  },
+  "jfIgnore": [
+    "m:76af4d51a8fc256c8483d143f05ff93e:2026-11-16"
+  ]
 }
