@@ -323,6 +323,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "1639",
+   "title": "Heroes",
+   "type": "TV",
+   "year": "2006",
+   "poster": "https://image.tmdb.org/t/p/w342/lf0TcOkheYUZKpeh7c8lqJHNk5O.jpg",
+   "date": "2026-12-09"
+  },
+  {
    "tmdb": "136799",
    "title": "Trolls",
    "type": "Movie",
