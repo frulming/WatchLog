@@ -164,6 +164,21 @@
     "Peacock": {
       "price": 5.0,
       "shared": false
+    },
+    "Plex": {
+      "price": 0.0,
+      "shared": false,
+      "free": true
+    },
+    "Tubi": {
+      "price": 0.0,
+      "shared": false,
+      "free": true
+    },
+    "YouTube Free": {
+      "price": 0.0,
+      "shared": false,
+      "free": true
     }
   }
 }
