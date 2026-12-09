@@ -108,6 +108,19 @@
   .act img { width: 40px; border-radius: 4px; flex: none; }
   .act .txt { flex: 1; } .act .txt a { color: var(--series-1); }
   .act .dim { color: var(--text-secondary); }
+  /* Locked (no token): only the gate shows */
+  #gate { display: none; }
+  html.locked body > *:not(#gate):not(script) { display: none !important; }
+  html.locked #gate { display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  html.locked body { background: #0e0e0e; }
+  .gate-card { width: min(420px, 100%); text-align: center; }
+  .gate-card img { width: 100%; max-width: 320px; height: auto; border-radius: 12px; display: block; margin: 0 auto 18px; }
+  .gate-card h1 { margin: 0 0 6px; font-size: 26px; }
+  .gate-card p { color: var(--text-secondary); font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
+  #gate-form { display: flex; gap: 8px; }
+  #gate-form input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-1); color: inherit; font: inherit; }
+  .gate-msg { color: #ff8a89 !important; margin-top: 10px !important; }
+  .gate-help { font-size: 12.5px !important; margin-top: 14px !important; }
   .act { transition: opacity .4s, transform .4s; } .act.fading { opacity: 0; transform: translateY(-6px); }
   .x { background: none; border: 0; color: var(--text-secondary); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; }
 
@@ -813,8 +826,31 @@
     .who, .hl-link { padding: 3px 0; }
   }
 </style>
+<script>
+  // Private: on the live site, a browser without the GitHub token sees only the "magic word" gate, not the log.
+  (function () {
+    try {
+      if (!/\.github\.io$/.test(location.hostname)) return;
+      const has = localStorage.getItem("watchlog-token") || Object.keys(localStorage).some(k => k.startsWith("movie-log-token:"));
+      if (!has) document.documentElement.classList.add("locked");
+    } catch (e) {}
+  })();
+</script>
 </head>
-<body class="bg-mosaic"><!-- background: bg-mosaic (your posters), bg-bars-full (colour bars) or bg-bars-top -->
+<body class="bg-mosaic">
+<div id="gate" aria-live="polite">
+  <div class="gate-card">
+    <img src="magic-word.gif" alt="Ah ah ah, you didn't say the magic word" width="320">
+    <h1>WatchLog</h1>
+    <p>This WatchLog is private. Enter the GitHub token for this repository to open it in this browser.</p>
+    <form id="gate-form" autocomplete="off">
+      <input id="gate-tok" type="password" placeholder="github_pat_…" aria-label="GitHub token" required>
+      <button class="btn primary" type="submit">Unlock</button>
+    </form>
+    <p class="gate-msg" id="gate-msg" hidden></p>
+    <p class="gate-help">It's the fine-grained token for this repository (Issues: Read and write). It stays in this browser only.</p>
+  </div>
+</div><!-- background: bg-mosaic (your posters), bg-bars-full (colour bars) or bg-bars-top -->
 <div id="mosaic" aria-hidden="true"></div>
 <div class="wrap">
   <header>
@@ -3151,11 +3187,20 @@ function handleGhError(e, el) {
 
 if (slug) { $("#add-btn").hidden = false; $("#repo-name").textContent = slug.split("/")[1]; }
 
+// A token counts only if it can reach this repo's issues and belongs to someone who can change the repo
+// (so a token for some other repo, or a visitor's own token, doesn't unlock it).
+async function checkToken() {
+  const repo = await gh("");
+  if (repo && repo.permissions && !(repo.permissions.push || repo.permissions.admin || repo.permissions.maintain)) {
+    const e = new Error(`this token's account can't change ${slug}`); e.status = 403; throw e;
+  }
+  await gh("/issues?per_page=1");
+}
 tokenForm.onsubmit = async e => {
   e.preventDefault();
   const t = $("#tok").value.trim(); if (!t) return;
   setToken(t);
-  try { await gh("/issues?per_page=1"); $("#tok").value = ""; if (pending && pending !== tokenForm) openDlg(pending); else { dlg.close(); alertBox("Token saved. You can add and change things on this device now.", true); } }
+  try { await checkToken(); $("#tok").value = ""; if (pending && pending !== tokenForm) openDlg(pending); else { dlg.close(); alertBox("Token saved. You can add and change things on this device now.", true); } }
   catch (ex) { setToken(""); err($("#tok-msg"), `That token didn't work: ${esc(ex.message)}. Check it's for <b>${esc(slug)}</b> with Issues: Read and write.`); }
 };
 
@@ -4774,7 +4819,21 @@ function renderMosaic() {
 }
 
 // ---------- Start ----------
-loadData().then(() => {
+const LOCKED = document.documentElement.classList.contains("locked");
+if (LOCKED) {
+  document.title = "WatchLog";
+  $("#gate-form").onsubmit = async e => {
+    e.preventDefault();
+    const t = $("#gate-tok").value.trim(), msg = $("#gate-msg"), btn = e.target.querySelector("button");
+    if (!t) return;
+    btn.disabled = true; msg.hidden = true;
+    setToken(t);
+    try { await checkToken(); location.reload(); }
+    catch (ex) { setToken(""); btn.disabled = false; msg.hidden = false; msg.textContent = `That token didn't work: ${ex.message}.`; }
+  };
+  setTimeout(() => $("#gate-tok").focus(), 50);
+}
+(LOCKED ? new Promise(() => {}) : loadData()).then(() => {
   if (sharedText) openShared(sharedText);
   // Visiting without the GitHub token: "Ah ah ah!", then a chance to enter it. Once per browser session.
   else if (slug && !getToken()) {

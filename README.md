@@ -21,9 +21,13 @@ Your dashboard is at **https://YOUR-GITHUB-NAME.github.io/WatchLog/** (the repo 
 5. **Turn on the dashboard:** **Settings → Pages** → under "Build and deployment", Source: **GitHub Actions**.
    Then the **Actions** tab (if it asks, click **I understand my workflows, go ahead and enable them**) → **Deploy dashboard** → **Run workflow**.
    After about a minute your dashboard is live at the address above.
-6. **Let the dashboard save for you:** open your dashboard and click the **VHS tape** (top right). The first time, it walks you
-   through making a GitHub token (WatchLog only, **Issues: Read and write**) and pasting it in. It's kept in that browser only;
-   on another device or the installed phone app, it asks once more.
+6. **Unlock the dashboard:** the dashboard is private. A browser without your GitHub token sees only the "magic word" screen
+   and a box for the token, never your log. Make a fine-grained token (GitHub → your picture → **Settings → Developer settings →
+   Personal access tokens → Fine-grained tokens → Generate new token**; repository access **Only select repositories → WatchLog**;
+   permissions **Issues: Read and write**) and paste it in. It only unlocks for an account that can change this repository.
+   It's kept in that browser only; on another device or the installed phone app, it asks once more. The same token lets the
+   dashboard save for you.
+   (This hides the dashboard; the data files themselves are still in a public repository.)
 7. **Pick your streaming services:** dashboard → **To Watch → My services**.
 
 Optional:
