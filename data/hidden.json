@@ -291,6 +291,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "205715",
+   "title": "Gen V",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/tEv842Nd5uMSavURG4aQO1pNtst.jpg",
+   "date": "2026-12-09"
+  },
+  {
    "tmdb": "228326",
    "title": "The Book of Life",
    "type": "Movie",
