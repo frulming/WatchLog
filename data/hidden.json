@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "4604",
+   "title": "Smallville",
+   "type": "TV",
+   "year": "2001",
+   "poster": "https://image.tmdb.org/t/p/w342/pUhJGETy2sec4vEkiqJ9eGeIywc.jpg",
+   "date": "2026-12-09"
+  },
+  {
    "tmdb": "38472",
    "title": "Marvel's Jessica Jones",
    "type": "TV",
