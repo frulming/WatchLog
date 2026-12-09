@@ -799,7 +799,9 @@ def update_settings(form):
                 price = round(max(0.0, min(500.0, float(v.get("price") or 0))), 2)
             except (TypeError, ValueError):
                 price = 0.0
-            if price or v.get("shared"):
+            if v.get("free"):
+                prices[k] = {"price": 0.0, "shared": bool(v.get("shared")), "free": True}
+            elif price or v.get("shared"):
                 prices[k] = {"price": price, "shared": bool(v.get("shared"))}
         settings["prices"] = prices
     save_settings(settings)
