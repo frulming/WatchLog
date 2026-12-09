@@ -315,6 +315,7 @@
   .svc-prices { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; }
   .svc-prices-head { font-size: 13.5px; margin-bottom: 6px; } .svc-prices-head .hint { color: var(--text-secondary); font-size: 12px; }
   .sp-row { display: grid; grid-template-columns: 1fr 96px auto; gap: 10px; align-items: center; padding: 4px 0; font-size: 14px; }
+  .sp-opts { display: flex; gap: 12px; } .sp-row.is-free .sp-in { opacity: .4; }
   .sp-row .sp-in { display: flex; align-items: center; gap: 4px; } .sp-row input[type=number] { width: 78px; padding: 5px 7px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-0); color: inherit; font: inherit; }
   .sp-row label { font-size: 12.5px; color: var(--text-secondary); white-space: nowrap; display: flex; gap: 5px; align-items: center; }
   .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 12px; max-height: 300px; overflow: auto; }
@@ -1387,7 +1388,7 @@
     <div class="svc-grid" id="svc-grid"></div>
     <div class="field" style="margin-top:12px"><label for="svc-other">Other <span class="hint">optional, separate with commas</span></label><input id="svc-other" maxlength="300" placeholder="e.g. Criterion Channel"></div>
     <div class="svc-prices">
-      <div class="svc-prices-head"><b>Monthly price</b> <span class="hint">optional · update it whenever it changes · leave blank if you don't want it counted · Shared login = a friend's account (counts as $0)</span></div>
+      <div class="svc-prices-head"><b>Monthly price</b> <span class="hint">optional · update it whenever it changes · tick Free for free ones · Shared login = a friend's account (counts as $0)</span></div>
       <div id="svc-prices"></div>
     </div>
     <div class="dlg-actions"><span></span><button class="btn" type="submit">Save</button></div>
@@ -1987,7 +1988,8 @@ function renderSvcReport() {
     const tw = towatch.filter(i => i.streaming.some(x => x.toLowerCase() === lc));
     const leaving = tw.filter(i => liveLeaving().some(x => x.service === sv && sameTitle(x, i))).length;
     const shared = !!(prices[sv] && prices[sv].shared), price = cost(sv);
-    return { sv, watched, tw: tw.length, leaving, price, shared, free: FREE_SERVICES.has(lc), unknown: !price && !shared && !FREE_SERVICES.has(lc) };
+    const free = !!(prices[sv] && prices[sv].free) || (!(sv in prices) && FREE_SERVICES.has(lc));
+    return { sv, watched, tw: tw.length, leaving, price: free ? 0 : price, shared, free, unknown: !price && !shared && !free };
   }).sort((a, b) => b.watched - a.watched || b.tw - a.tw || a.sv.localeCompare(b.sv));
   const total = rows.reduce((t, r) => t + r.price, 0), shared = rows.filter(r => r.shared).length;
   const money = n => `$${n % 1 ? n.toFixed(2) : n}`;
@@ -3866,20 +3868,27 @@ $("#my-services-btn").onclick = () => {
 function renderPriceRows() {
   const box = $("#svc-prices"), prices = settings.prices || {};
   const cur = {};          // keep what's typed while ticking boxes
-  box.querySelectorAll(".sp-row").forEach(r => { cur[r.dataset.svc] = { price: r.querySelector("input[type=number]").value, shared: r.querySelector("input[type=checkbox]").checked }; });
+  box.querySelectorAll(".sp-row").forEach(r => { cur[r.dataset.svc] = { price: r.querySelector("input[type=number]").value, shared: r.querySelector(".sp-shared").checked, free: r.querySelector(".sp-free").checked }; });
   const picked = [...servicesForm.querySelectorAll("#svc-grid input:checked")].map(x => x.value);
   box.innerHTML = picked.length ? picked.map(sv => {
-    const v = cur[sv] || { price: prices[sv] && prices[sv].price ? prices[sv].price : "", shared: !!(prices[sv] && prices[sv].shared) };
-    return `<div class="sp-row" data-svc="${esc(sv)}"><span>${esc(sv)}</span>
-      <span class="sp-in">$<input type="number" min="0" max="500" step="0.01" inputmode="decimal" value="${esc(String(v.price))}" aria-label="${esc(sv)} monthly price"></span>
-      <label><input type="checkbox" ${v.shared ? "checked" : ""}> Shared login</label></div>`;
+    const p = prices[sv] || {};
+    const v = cur[sv] || { price: p.price ? p.price : "", shared: !!p.shared, free: !!p.free || (!(sv in prices) && FREE_SERVICES.has(sv.toLowerCase())) };
+    return `<div class="sp-row${v.free ? " is-free" : ""}" data-svc="${esc(sv)}"><span>${esc(sv)}</span>
+      <span class="sp-in">$<input type="number" min="0" max="500" step="0.01" inputmode="decimal" value="${esc(String(v.price))}" aria-label="${esc(sv)} monthly price" ${v.free ? "disabled" : ""}></span>
+      <span class="sp-opts"><label><input type="checkbox" class="sp-free" ${v.free ? "checked" : ""}> Free</label>
+      <label><input type="checkbox" class="sp-shared" ${v.shared ? "checked" : ""}> Shared login</label></span></div>`;
   }).join("") : `<p class="tiny">Tick a service to add its price.</p>`;
+  box.querySelectorAll(".sp-free").forEach(c => c.onchange = () => {
+    const row = c.closest(".sp-row"), inp = row.querySelector("input[type=number]");
+    row.classList.toggle("is-free", c.checked); inp.disabled = c.checked; if (c.checked) inp.value = "";
+  });
 }
 const pricesFromForm = () => {
   const out = {};
   $("#svc-prices").querySelectorAll(".sp-row").forEach(r => {
-    const price = parseFloat(r.querySelector("input[type=number]").value) || 0, shared = r.querySelector("input[type=checkbox]").checked;
-    if (price || shared) out[r.dataset.svc] = { price: Math.round(price * 100) / 100, shared };
+    const free = r.querySelector(".sp-free").checked, shared = r.querySelector(".sp-shared").checked;
+    const price = free ? 0 : parseFloat(r.querySelector("input[type=number]").value) || 0;
+    if (price || shared || free) out[r.dataset.svc] = { price: Math.round(price * 100) / 100, shared, free };
   });
   return out;
 };
