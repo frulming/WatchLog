@@ -463,6 +463,26 @@
   #lv-toggle .tab, .look-toggle .tab { white-space: nowrap; }
   .hid-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
   #hid-body { max-height: 60vh; overflow: auto; }
+  /* Watched on Jellyfin, stale list, taste, quick add */
+  #jfq .card-head { margin-bottom: 4px; }
+  .stale { margin-top: 18px; padding-top: 6px; border-top: 1px solid var(--border); } .stale .still-toggle h3 { margin: 0; font-size: 15px; }
+  .taste-svg { width: 100%; max-width: 760px; height: auto; display: block; }
+  .taste-svg .tg { stroke: var(--border); stroke-width: 1; } .taste-svg .tl { fill: var(--text-secondary); font-size: 12px; } .taste-svg .tg2 { fill: var(--text-secondary); font-size: 10.5px; opacity: .8; }
+  .taste-svg .tline { fill: none; stroke: var(--series-1); stroke-width: 2.5; stroke-linejoin: round; }
+  .taste-svg .tpt circle { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; } .taste-svg .tpt:hover circle { r: 7; }
+  #qa { padding: 0; border: 0; background: transparent; width: min(560px, calc(100vw - 24px)); margin-top: 12vh; }
+  #qa::backdrop { background: rgba(0,0,0,.55); }
+  .qa-box { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .qa-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .qa-top input { flex: 1; border: 0; background: transparent; color: inherit; font: inherit; font-size: 17px; outline: none; }
+  .qa-top kbd, .qa-list kbd { font-size: 11px; border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; color: var(--text-secondary); }
+  .qa-list { max-height: 60vh; overflow: auto; padding: 6px; }
+  .qa-row { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 9px; cursor: pointer; }
+  .qa-row.hl { background: var(--surface-0); }
+  .qa-row img, .qa-row .thumb { width: 30px; height: 45px; object-fit: cover; border-radius: 4px; flex: none; background: var(--surface-0); }
+  .qa-plus { display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--text-secondary); }
+  .qa-main { flex: 1; min-width: 0; } .qa-main b { font-weight: 600; } .qa-main small { display: block; color: var(--text-secondary); font-size: 12.5px; }
+  .qa-row .btn { padding: 4px 9px; font-size: 12.5px; }
   /* Your services */
   .sr-wrap { overflow-x: auto; }
   .sr-table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -952,6 +972,7 @@
 
   <div id="error" class="error" hidden></div>
   <div class="activity" id="activity"></div>
+  <section class="card" id="jfq" hidden></section>
   <section class="card favs" id="favs" hidden></section>
   <section class="card summary" id="summary">
     <div class="kpis" id="kpis"></div>
@@ -960,6 +981,7 @@
   <section class="card review" id="review" hidden></section>
   <section class="card review" id="vsimdb" hidden></section>
   <section class="card review" id="diary" hidden></section>
+  <section class="card review" id="taste" hidden></section>
   <section class="card review" id="svcrep" hidden></section>
   <section class="card review" id="friends" hidden></section>
 
@@ -1069,6 +1091,7 @@
     <div class="list-scroll"><table id="tw-table"></table></div>
     <div id="tw-grid" class="lgrid-items" hidden></div>
     <div id="tw-cal" hidden></div>
+    <div class="stale" id="stale" hidden></div>
     <div class="hid-btns" id="hid-btns"></div>
     <p class="credit">Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>,
       via <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Subscription and free services only; rentals aren't listed.
@@ -1097,6 +1120,12 @@
   </section>
 </div>
 <footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="lbx-link">⇄ Letterboxd import / export</button> <button class="link" type="button" id="install-link" hidden>📲 Install app</button> <button class="link" type="button" id="notif-link" hidden>🔔 Notifications</button></footer>
+<dialog id="qa" aria-label="Quick add">
+  <div class="qa-box">
+    <div class="qa-top"><span aria-hidden="true">🔎</span><input id="qa-in" placeholder="Find a title to log or add…" autocomplete="off" aria-label="Find a title"><kbd>esc</kbd></div>
+    <div id="qa-list" class="qa-list"></div>
+  </div>
+</dialog>
 <dialog id="notif" aria-labelledby="nt-title">
   <div class="dlg">
     <div class="dlg-head"><h2 id="nt-title">Notifications</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
@@ -1790,7 +1819,8 @@ function render() {
   renderFavs();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
-  ["#diary", "#svcrep", "#friends"].forEach(id => { $(id).hidden = state.view !== "overview"; });
+  ["#diary", "#taste", "#svcrep", "#friends"].forEach(id => { $(id).hidden = state.view !== "overview"; });
+  renderJfQueue();
   $("#charts").hidden = state.view !== "overview";
   $("#listcard").hidden = !isList;
   $("#towatch").hidden = state.view !== "towatch";
@@ -1808,7 +1838,7 @@ function render() {
   if (state.view === "leaving") { renderLeaving(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderSvcReport(); renderFriends(); renderWall(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderSvcReport(); renderFriends(); renderWall(); }
   if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
@@ -1935,7 +1965,7 @@ function renderReview() {
 let rvScope = "all";     // Year in review: All / Movies / TV Shows
 
 // Overview sections fold up; all start closed each time the page loads.
-const secOpen = { review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false };
+const secOpen = { review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false };
 function secHead(key, title, summary, id = "") {
   return `<button class="still-toggle sec-toggle" type="button" data-sec="${key}" aria-expanded="${secOpen[key]}">
     <h2${id ? ` id="${id}"` : ""}>${esc(title)}</h2><span class="still-sum">${esc(summary)}</span><span class="chev" aria-hidden="true">▸</span></button>`;
@@ -2197,6 +2227,245 @@ async function renderFriends() {
   }
 }
 
+// ---------- Watched on Jellyfin (queue to log) ----------
+// data/jellyfin-plays.json comes from the Mac every evening: movies you finished on the server, and seasons with
+// every episode played. Each shows here until you log it (Log it… opens the usual form, filled in) or say Not me.
+let jfPlays = [];
+const JF_IGN = "watchlog-jf-ignore";
+const jfIgnored = () => { const s = new Set((settings.jfIgnore || []).map(String)); try { (JSON.parse(localStorage.getItem(JF_IGN) || "[]") || []).forEach(k => s.add(k)); } catch {} return s; };
+function jfQueue() {
+  const ign = jfIgnored();
+  return jfPlays.filter(p => !ign.has(p.k)).map(p => {
+    const item = { kind: "listitem", type: p.type, title: p.title, year: p.year, imdb: /^tt\d+$/.test(p.imdb || "") ? p.imdb : "", tmdb: p.tmdb, poster: "" };
+    const playDay = parseISO(p.date);
+    if (p.type === "Movie") {
+      const logs = movies.filter(m => sameMovie(m, item));
+      if (logs.some(m => m.date && m.date >= new Date(playDay - 86400000))) return null;     // already logged
+      const watching = moviesWatching.find(m => sameMovie(m, item));
+      const listed = towatch.find(t => t.type === "Movie" && sameMovie(t, item));
+      const poster = (logs[0] || listed || watching || {}).poster || "";
+      return { p, item: { ...item, poster }, rewatch: logs.length > 0, watching, listed, sub: watching ? "you're watching it" : listed ? "on your To Watch" : logs.length ? `rewatch (in your log${logs[0].date ? ` from ${logs[0].date.getFullYear()}` : ""})` : "" };
+    }
+    const same = seasons.filter(s => s.title.toLowerCase() === p.title.toLowerCase() || (item.imdb && s.imdb === item.imdb));
+    if (same.some(s => s.season === p.season && s.state === "Finished")) return null;
+    const watching = same.find(s => s.season === p.season && s.state === "Watching");
+    const poster = (same[0] || towatch.find(t => t.type === "TV" && sameShow(t, item)) || {}).poster || "";
+    return { p, item: { ...item, poster, title: (same[0] && same[0].title) || p.title }, watching, sub: watching ? `you're watching season ${p.season}` : same.length ? `you've logged season ${Math.max(...same.map(s => s.season))}` : "" };
+  }).filter(Boolean);
+}
+function renderJfQueue() {
+  const el = $("#jfq"), show = ["overview", "all", "movies", "tv"].includes(state.view);
+  const q = show ? jfQueue().filter(x => state.view === "movies" ? x.p.type === "Movie" : state.view === "tv" ? x.p.type === "TV" : true) : [];
+  el.hidden = !q.length || !slug;
+  if (el.hidden) return;
+  const when = d => { const n = daysUntil(parseISO(d)); return n === 0 ? "today" : n === -1 ? "yesterday" : fmtDate(parseISO(d)); };
+  el.innerHTML = `<div class="card-head"><div><h2>Watched on Jellyfin · ${q.length} to log</h2><p class="note">From your Mac's nightly check. Log it to add a rating; Not me if someone else watched it.</p></div></div>
+    ${q.map((x, n) => `<div class="go-row">
+      <button class="pbtn" type="button" ${openAttrs(x.item)} tabindex="-1" aria-hidden="true">${posterOk(x.item.poster) ? `<img src="${esc(x.item.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
+      <div class="go-main"><button class="tlink" type="button" ${openAttrs(x.item)}>${esc(x.item.title)}${x.p.type === "TV" ? ` · Season ${x.p.season}` : ""}</button>
+        <small>${esc([x.p.type === "Movie" && x.p.year ? x.p.year : "", `${x.p.type === "TV" ? "Finished the season" : "Finished"} ${when(x.p.date)}`, x.sub].filter(Boolean).join(" · "))}</small></div>
+      <div class="go-acts"><button class="btn" type="button" data-jflog="${n}">Log it…</button><button class="btn ghost" type="button" data-jfno="${n}" title="Someone else watched it">Not me</button></div>
+    </div>`).join("")}`;
+  el.querySelectorAll("[data-jflog]").forEach(b => b.onclick = () => logJfPlay(q[+b.dataset.jflog]));
+  el.querySelectorAll("[data-jfno]").forEach(b => b.onclick = async () => {
+    const x = q[+b.dataset.jfno];
+    try { const l = JSON.parse(localStorage.getItem(JF_IGN) || "[]"); l.push(x.p.k); localStorage.setItem(JF_IGN, JSON.stringify(l.slice(-200))); } catch {}
+    renderJfQueue();
+    try { await submitIssue("Update settings: Jellyfin not me", null, [["Jellyfin Ignore", x.p.k]], `hiding ${x.p.title}`); } catch (ex) { alertBox(esc(ex.message)); }
+  });
+}
+function logJfPlay(x) {
+  const p = x.p, d = p.date;
+  if (p.type === "Movie") {
+    if (x.watching) { openFinishMovie(x.watching, "Finished"); $("#f-date").value = d; fillOn("#f-on", JF); return; }
+    openWatched(x.listed || { ...x.item, notes: x.rewatch ? "Rewatch" : "" });
+    $("#m-date").value = d; fillOn("#m-on", JF);
+    $("#m-status").value = x.rewatch ? "Rewatch" : "New";
+    return;
+  }
+  if (x.watching) { openFinish(x.watching.title, p.season, "Finished"); $("#f-date").value = d; fillOn("#f-on", JF); return; }
+  openWatched({ ...x.item, type: "TV" });
+  $("#t-season").value = p.season; $("#t-progress").value = "Finished";
+  $("#t-start").value = d; $("#t-finish").value = d; fillOn("#t-on", JF);
+  syncAdd();
+  setTimeout(() => $("#t-rating").focus(), 40);
+}
+
+// ---------- Been on your list a while (bottom of To Watch) ----------
+// Titles added over 6 months ago, five at a time: ★ Next up, Keep (snooze 6 months on this device) or Remove.
+const STALE_KEY = "watchlog-stale-snooze";
+const staleSnoozed = () => { try { return JSON.parse(localStorage.getItem(STALE_KEY) || "{}") || {}; } catch { return {}; } };
+let staleOpen = false;
+function renderStale() {
+  const el = $("#stale"), cut = new Date(Date.now() - 182 * 86400000), sn = staleSnoozed(), now = Date.now();
+  const keyOf = i => (/^tt\d+$/.test(i.imdb || "") ? i.imdb : `${i.type}:${i.title.toLowerCase()}`);
+  const list = towatch.filter(i => i.added && i.added < cut && !i.next && !(sn[keyOf(i)] > now)).sort((a, b) => a.added - b.added);
+  el.hidden = !list.length || !slug;
+  if (el.hidden) return;
+  const mine = myServices();
+  const top = list.slice(0, 5);
+  el.innerHTML = `<button class="still-toggle" type="button" id="stale-toggle" aria-expanded="${staleOpen}"><h3>Been on your list a while <small>· ${list.length}</small></h3>
+      <span class="still-sum">added over 6 months ago · keep, remove or make it Next up</span><span class="chev" aria-hidden="true">▸</span></button>
+    ${staleOpen ? top.map(i => {
+      const onMine = i.streaming.filter(sv => mine.has(sv.toLowerCase()));
+      return `<div class="go-row">
+        <button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
+        <div class="go-main"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
+          <small>${esc([i.year, `added ${fmtDate(i.added, true)}`, onMine.length ? `on ${onMine.slice(0, 2).join(", ")}` : "not on your services"].filter(Boolean).join(" · "))}</small></div>
+        <div class="go-acts"><button class="btn ghost" type="button" data-stnext="${i.row}">★ Next up</button><button class="btn ghost" type="button" data-stkeep="${esc(keyOf(i))}">Keep</button><button class="btn ghost" type="button" data-strm="${i.row}">Remove</button></div>
+      </div>`; }).join("") + (list.length > 5 ? `<p class="tiny" style="margin-top:6px">${list.length - 5} more after these.</p>` : "") : ""}`;
+  el.querySelector("#stale-toggle").onclick = () => { staleOpen = !staleOpen; renderStale(); };
+  el.querySelectorAll("[data-stnext]").forEach(b => b.onclick = () => toggleNext(towatch[+b.dataset.stnext], b));
+  el.querySelectorAll("[data-stkeep]").forEach(b => b.onclick = () => {
+    const s = staleSnoozed(); s[b.dataset.stkeep] = Date.now() + 182 * 86400000;
+    try { localStorage.setItem(STALE_KEY, JSON.stringify(s)); } catch {}
+    renderStale();
+  });
+  el.querySelectorAll("[data-strm]").forEach(b => b.onclick = async () => {
+    const i = towatch[+b.dataset.strm];
+    if (!confirm(`Remove ${i.title} from your To Watch list?`)) return;
+    b.disabled = true;
+    try {
+      await submitIssue(`Delete to watch: ${i.title}`, null, [["Row", String(i.row)], ["Original", JSON.stringify(i.orig)]], `removing ${i.title}`);
+      const s = staleSnoozed(); s[keyOf(i)] = Date.now() + 3 * 86400000; try { localStorage.setItem(STALE_KEY, JSON.stringify(s)); } catch {}   // hide while it saves
+      renderStale();
+    } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
+  });
+}
+
+// ---------- Taste over time (Overview) ----------
+// Average rating and the most-watched genre per year (all your logs) or per month (logs with a watch date).
+let tasteBy = "";
+function renderTaste() {
+  const el = $("#taste"), all = [...movies, ...seasons.filter(s => s.state === "Finished")];
+  if (!tasteBy) {      // by year once there are 2+ years; until then by month if there are dated logs
+    const years = new Set(all.map(i => (i.date ? i.date.getFullYear() : i.countYear)));
+    tasteBy = years.size >= 2 || all.filter(i => i.date).length < 6 ? "year" : "month";
+  }
+  const groups = new Map();
+  for (const i of all) {
+    const k = tasteBy === "year" ? (i.date ? i.date.getFullYear() : i.countYear) : (i.date ? `${i.date.getFullYear()}-${pad(i.date.getMonth() + 1)}` : null);
+    if (k == null || (tasteBy === "month" && !k)) continue;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(i);
+  }
+  let keys = [...groups.keys()].sort();
+  if (tasteBy === "month") keys = keys.slice(-18);
+  const pts = keys.map(k => {
+    const its = groups.get(k), rated = its.filter(i => Number.isFinite(i.rating));
+    const g = [...countBy(its, i => (i.genres && i.genres.length ? i.genres : null))].sort((a, b) => b[1] - a[1])[0];
+    return { k, n: its.length, avg: rated.length ? rated.reduce((t, i) => t + i.rating, 0) / rated.length / 2 : null, genre: g ? g[0] : "" };
+  }).filter(p => p.avg !== null);
+  const head = secHead("taste", "Taste over time", pts.length >= 2 ? `average ${pts[pts.length - 1].avg.toFixed(1)}★ in ${tasteBy === "year" ? pts[pts.length - 1].k : "the latest month"}` : "needs a little more history");
+  if (!secOpen.taste) { el.innerHTML = head; wireSec(el, "taste", renderTaste); return; }
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const label = k => tasteBy === "year" ? String(k) : `${MON[+String(k).slice(5) - 1]}${String(k).slice(5) === "01" || k === pts[0].k ? ` '${String(k).slice(2, 4)}` : ""}`;
+  const W = 640, H = 210, L = 44, R = 40, T = 14, B = 52, lo = 2, hi = 5;
+  const x = n => pts.length === 1 ? (L + W - R) / 2 : L + n * (W - L - R) / (pts.length - 1), y = v => T + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * (H - T - B);
+  const grid = [2, 3, 4, 5].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="tg"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="tl">${v}★</text>`).join("");
+  const line = pts.map((p, n) => `${x(n)},${y(p.avg)}`).join(" ");
+  const step = Math.ceil(pts.length / 12);
+  const svg = pts.length >= 2 ? `<svg viewBox="0 0 ${W} ${H}" class="taste-svg" role="img" aria-label="Average rating ${tasteBy === "year" ? "per year" : "per month"}">
+      ${grid}<polyline points="${line}" class="tline"/>
+      ${pts.map((p, n) => `<g class="tpt"><circle cx="${x(n)}" cy="${y(p.avg)}" r="5"/><title>${label(p.k)}: ${p.avg.toFixed(2)}★ average · ${plural(p.n, "title")}${p.genre ? ` · mostly ${p.genre}` : ""}</title></g>`).join("")}
+      ${pts.map((p, n) => n % step ? "" : `<text x="${x(n)}" y="${H - B + 18}" text-anchor="middle" class="tl">${esc(label(p.k))}</text><text x="${x(n)}" y="${H - B + 34}" text-anchor="middle" class="tg2">${esc(p.genre)}</text>`).join("")}
+    </svg>` : pts.length === 1 ? (() => {       // one period so far: a summary instead of a one-dot chart
+      const its = groups.get(pts[0].k), top = [...countBy(its, i => (i.genres && i.genres.length ? i.genres : null))].sort((a, b) => b[1] - a[1]).slice(0, 4).map(g => g[0]);
+      return `<div class="empty">${esc(label(pts[0].k))}: ${pts[0].avg.toFixed(1)}★ average across ${plural(its.length, "title")}${top.length ? `; mostly ${esc(top.join(", "))}` : ""}.
+        The chart starts once there's a second ${tasteBy === "year" ? "year" : "month with watch dates"}.</div>`; })()
+    : `<div class="empty">Not enough ${tasteBy === "month" ? "logs with a watch date" : "rated logs"} yet.</div>`;
+  // Genres rising / falling: latest period vs the one before (share of titles).
+  let shifts = "";
+  if (pts.length >= 2) {
+    const a = groups.get(pts[pts.length - 2].k), b = groups.get(pts[pts.length - 1].k);
+    const share = its => { const m = new Map(); its.forEach(i => (i.genres || []).forEach(g => m.set(g, (m.get(g) || 0) + 1 / its.length))); return m; };
+    const sa = share(a), sb = share(b), all = new Set([...sa.keys(), ...sb.keys()]);
+    const d = [...all].map(g => [g, Math.round(((sb.get(g) || 0) - (sa.get(g) || 0)) * 100)]).filter(([, v]) => Math.abs(v) >= 3).sort((p, q) => q[1] - p[1]);
+    const up = d.filter(([, v]) => v > 0).slice(0, 3), down = d.filter(([, v]) => v < 0).slice(-3).reverse();
+    if (up.length || down.length) shifts = `<p class="tiny" style="margin-top:6px">Compared with ${esc(label(pts[pts.length - 2].k))}: ${[...up.map(([g, v]) => `${g} ↑ ${v} pts`), ...down.map(([g, v]) => `${g} ↓ ${-v} pts`)].map(esc).join(" · ")} (share of what you watched)</p>`;
+  }
+  el.innerHTML = head + `<div class="card-head sec-sub"><p class="note">Your average rating ${tasteBy === "year" ? "per year" : "per month"}, with the genre you watched most under each. Hover a dot for details.</p>
+      <div class="tabs mini" role="tablist" aria-label="Group by">${[["year", "By year"], ["month", "By month"]].map(([k, n]) => `<button class="tab" role="tab" data-taste="${k}" aria-selected="${tasteBy === k}">${n}</button>`).join("")}</div></div>
+    ${svg}${shifts}`;
+  wireSec(el, "taste", renderTaste);
+  el.querySelectorAll("[data-taste]").forEach(b => b.onclick = () => { tasteBy = b.dataset.taste; renderTaste(); });
+}
+
+// ---------- Quick add: press / or ⌘K anywhere ----------
+// Searches what WatchLog knows (your log, To Watch, Suggested, New this week, Leaving soon). ↵ logs it, ⇧↵ adds to To Watch.
+const qa = { list: [], at: 0 };
+function qaPool() {
+  const seen = new Set(), out = [];
+  const push = (i, where) => {
+    const k = `${i.type || (i.kind === "season" ? "TV" : "Movie")}|${(/^tt\d+$/.test(i.imdb || "") ? i.imdb : i.title.toLowerCase() + (i.year || ""))}`;
+    if (seen.has(k)) return; seen.add(k);
+    out.push({ i, where, type: i.type || (i.kind === "season" || i.kind === "show" ? "TV" : "Movie") });
+  };
+  towatch.forEach(i => push(i, "on your To Watch"));
+  movies.forEach(i => push({ ...i, type: "Movie" }, "in your log"));
+  seasons.forEach(i => push({ ...i, type: "TV" }, "in your log"));
+  visibleSuggestions().forEach(i => push(i, "suggested"));
+  (typeof arrivals !== "undefined" ? arrivals : []).forEach(i => push(i, "new this week"));
+  leavingItems.forEach(i => push(i, `leaving ${i.service}`));
+  return out;
+}
+function openQuickAdd() {
+  if (!slug || $("#qa").open || document.querySelector("dialog[open]")) return;
+  $("#qa-in").value = ""; qa.at = 0; renderQA(); $("#qa").showModal(); setTimeout(() => $("#qa-in").focus(), 20);
+}
+function renderQA() {
+  const q = $("#qa-in").value.trim().toLowerCase(), box = $("#qa-list");
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, "");
+  qa.list = q ? qaPool().filter(r => norm(r.i.title).includes(norm(q))).sort((a, b) => (norm(b.i.title).startsWith(norm(q)) - norm(a.i.title).startsWith(norm(q))) || a.i.title.length - b.i.title.length).slice(0, 8) : [];
+  qa.at = Math.min(qa.at, Math.max(0, qa.list.length));
+  const row = (r, n) => `<div class="qa-row${n === qa.at ? " hl" : ""}" data-qai="${n}">
+      ${posterOk(r.i.poster) ? `<img src="${esc(r.i.poster)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">` : `<span class="thumb"></span>`}
+      <div class="qa-main"><b>${esc(r.i.title)}</b><small>${esc([r.i.kind === "season" ? `Season ${r.i.season}` : r.i.year, r.type === "TV" ? "TV" : "Movie", r.where].filter(Boolean).join(" · "))}</small></div>
+      <button class="btn ghost" type="button" data-qalog="${n}">Log it</button>${r.where === "on your To Watch" || r.where === "in your log" ? "" : `<button class="btn ghost" type="button" data-qatw="${n}">+ To Watch</button>`}</div>`;
+  box.innerHTML = qa.list.map(row).join("")
+    + (q ? `<div class="qa-row${qa.at === qa.list.length ? " hl" : ""}" data-qai="${qa.list.length}"><span class="thumb qa-plus">+</span><div class="qa-main"><b>Add “${esc($("#qa-in").value.trim())}” as new…</b><small>opens the add form</small></div></div>`
+      : `<p class="tiny" style="padding:10px">Type a title. ↑ ↓ to move, ↵ to log it, ⇧↵ to add to To Watch.</p>`);
+  box.querySelectorAll("[data-qai]").forEach(el => el.onclick = e => { if (e.target.closest("button")) return; qa.at = +el.dataset.qai; qaGo(false); });
+  box.querySelectorAll("[data-qalog]").forEach(b => b.onclick = () => { qa.at = +b.dataset.qalog; qaGo(false); });
+  box.querySelectorAll("[data-qatw]").forEach(b => b.onclick = () => { qa.at = +b.dataset.qatw; qaGo(true); });
+}
+async function qaGo(toWatch) {
+  const r = qa.list[qa.at], d = $("#qa");
+  if (!r) {          // "Add … as new"
+    const t = $("#qa-in").value.trim(); if (!t) return;
+    d.close(); $("#add-btn").click();
+    setTimeout(() => { if (toWatch) { addForm.querySelector("input[name=kind][value=towatch]").checked = true; syncAdd(); $("#w-title").value = t; } else { $("#m-name").value = t; } }, 30);
+    return;
+  }
+  if (toWatch) {
+    if (r.where === "on your To Watch") return;
+    d.close();
+    try { await addToWatchQuick(r.i); } catch (ex) { alertBox(esc(ex.message)); }
+    return;
+  }
+  d.close();
+  if (r.i.kind === "season") { openWatched({ ...r.i, type: "TV" }); $("#t-season").value = r.i.season + 1; return; }
+  const logged = r.where === "in your log";
+  openWatched(r.where === "on your To Watch" ? r.i : { ...r.i, notes: logged ? "Rewatch" : "" });
+}
+{
+  const d = $("#qa"), inp = $("#qa-in");
+  inp.addEventListener("input", () => { qa.at = 0; renderQA(); });
+  inp.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); qa.at = Math.min(qa.at + 1, qa.list.length); renderQA(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); qa.at = Math.max(0, qa.at - 1); renderQA(); }
+    else if (e.key === "Enter") { e.preventDefault(); qaGo(e.shiftKey); }
+  });
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  document.addEventListener("keydown", e => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName) || (document.activeElement && document.activeElement.isContentEditable);
+    if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey)) {
+      if (document.documentElement.classList.contains("locked")) return;
+      e.preventDefault(); openQuickAdd();
+    }
+  });
+}
+
 // ---------- Phone notifications ----------
 // The daily refresh sends them (Web Push); this turns them on for this device. On iPhone they only work in the
 // installed app (Home Screen). The public key comes from data/push-key.json once the VAPID_PRIVATE_KEY secret is set.
@@ -2439,7 +2708,7 @@ function twCompare(info) {
   };
 }
 function renderToWatch() {
-  renderHiddenButtons();
+  renderHiddenButtons(); renderStale();
   const q = $("#tw-search").value.trim().toLowerCase(), mine = myServices(), hasMine = mine.size > 0;
   const ofType = towatch.filter(i => tw.type === "all" || i.type === tw.type);
   const info = new Map(ofType.map(i => [i, twInfo(i, mine)]));
@@ -3422,11 +3691,11 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
     fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => ""),
     fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => ""), fetchText("data/collections.json").catch(() => ""),
-    fetchText("data/theaters.json").catch(() => ""), fetchText("data/likes.json").catch(() => ""), fetchText("data/leaving.json").catch(() => ""), fetchText("data/hidden.json").catch(() => "")]);
+    fetchText("data/theaters.json").catch(() => ""), fetchText("data/likes.json").catch(() => ""), fetchText("data/leaving.json").catch(() => ""), fetchText("data/hidden.json").catch(() => ""), fetchText("data/jellyfin-plays.json").catch(() => "")]);
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -3441,6 +3710,7 @@ async function loadData() {
   try { collectionsData = JSON.parse(ct || "{}") || {}; } catch { collectionsData = {}; }
   try { const tj = JSON.parse(th || "{}") || {}; theaterData = tj.movies || {}; theaterShows = tj.shows || {}; } catch { theaterData = {}; theaterShows = {}; }
   try { leavingData = JSON.parse(lv || "{}") || {}; } catch { leavingData = {}; }
+  try { jfPlays = (JSON.parse(jp || "{}") || {}).plays || []; } catch { jfPlays = []; }
   try { const hj = JSON.parse(hd || "{}") || {}; hiddenData = { seen: hj.seen || [], dismissed: hj.dismissed || [] }; } catch { hiddenData = { seen: [], dismissed: [] }; }
   leavingItems = (leavingData.leaving || []).map((x, n) => ({ kind: "leaving", row: n, title: x.title, type: x.type === "TV" ? "TV" : "Movie", year: x.year,
     imdb: x.imdb, tmdb: x.tmdb, poster: x.poster, streaming: [canonService(x.service)], service: canonService(x.service), link: x.link, date: parseISO(x.date), tmdbRating: x.rating }));
@@ -3453,7 +3723,7 @@ async function loadData() {
     because: get("because").split(";").map(x => x.trim()).filter(Boolean), generated: parseISO(get("generated")),
   }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
-  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct + "\u0000" + th + "\u0000" + lk + "\u0000" + lv + "\u0000" + hd;
+  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct + "\u0000" + th + "\u0000" + lk + "\u0000" + lv + "\u0000" + hd + "\u0000" + jp;
   const allMovies = toMovies(mt);
   movies = allMovies.filter(m => m.state !== "Watching");          // only finished movies count anywhere
   moviesWatching = allMovies.filter(m => m.state === "Watching");

@@ -79,6 +79,9 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | See the year's highlights | **Overview** → year in review (top rated, favourite genre/director, you vs. IMDb) |
 | Install it as an app | Tap **Install** on the banner (phones) or **📲 Install app** at the bottom of the page. On iPhone it shows the steps: **Share → Add to Home Screen**. Chrome and Android install with one tap; Mac Safari uses **File → Add to Dock**. The installed app works offline with the last data it loaded, refreshes itself when you come back to it, and has a **↻** button. It keeps its own storage, so it asks for the GitHub token once more |
 | Log something from my To Watch list | **To Watch** tab → **Watched it** (it's then removed from the list) |
+| Log or add something fast | Press **/** or **⌘K** anywhere: type a title from your log, To Watch, Suggested, New this week or Leaving soon. **↵** logs it (a rewatch if it's already in your log), **⇧↵** adds it to To Watch, or pick **Add "…" as new** for anything else |
+| Tidy up an old To Watch list | **To Watch**, near the bottom: **Been on your list a while** shows titles added over 6 months ago, five at a time: **★ Next up**, **Keep** (hidden from this for 6 months on that device) or **Remove** |
+| See how my taste changes | **Overview → Taste over time**: your average rating per year (or per month, for logs with a watch date) with the genre you watched most each time, and which genres went up or down |
 | Decide what to watch tonight | **To Watch → 🎲 Pick for me**. Picks at random from your list (on your services by default; Next up titles come up 3× as often). Filter by type, length or Next up, pick a **mood** (Light, Funny, Tense, Epic, Thoughtful, from the title's genres) or **👥 With others** (PG-13 / TV-14 or lower), and hit **Pick again** |
 | Record where I watched something | **Watched on** in the add, edit and finish forms: one of your services, Jellyfin, Theater or Other. Filled in for you when the title is on one of your services. Counted from Dec 2026 on |
 | See which services I actually use | **Overview → Your services**: per service, what you watched on it this year, how many To Watch titles it has (click to see them) and what's leaving, with its monthly price and a verdict (Keep / $ per title / Not used). Add prices in **To Watch → My services**; tick **Shared login** for a friend's account (counts as $0) |
@@ -154,6 +157,10 @@ that are on the server, plus what was added to the server that week. Neither the
 - counts Jellyfin as one of **My services**, for sorting, **On my services** and **🎲 Pick for me**.
 - emails you (**Actions → Jellyfin update**) when something on your To Watch list newly shows up on the server.
 - lists what was added to the server that week under **Suggested → New this week** (this part does publish those titles).
+- **every evening**, sends what you finished watching on the server in the last 30 days (movies, and seasons with every episode played) to
+  `data/jellyfin-plays.json`. They show at the top of Overview, Movies and TV as **Watched on Jellyfin**: **Log it…** opens the usual form with
+  the date and **Watched on: Jellyfin** filled in (finishing it if you'd started it, marking a rewatch), and **Not me** hides plays by someone else.
+  Already-installed Macs need `bash mac/install.sh` once more to get this (press Return to keep each answer, and N to keep the saved password and token).
 
 **Setup (once, on the Mac):**
 1. Make a GitHub token for uploading: GitHub → your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
