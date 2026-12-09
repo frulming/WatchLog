@@ -29562,6 +29562,121 @@
 "Rhett Reese"
 ]
 },
+"tt5114356": {
+"awards": "Nominated for 1 Primetime Emmy. 2 wins & 32 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/2t9ROV4QPkJF7iBAW8z0ReqDUoB.jpg",
+"cast": [
+"Dan Stevens",
+"Rachel Keller",
+"Aubrey Plaza",
+"Jeremie Harris",
+"Amber Midthunder",
+"Bill Irwin",
+"Hamish Linklater",
+"Jean Smart"
+],
+"crew": [
+"Noah Hawley"
+],
+"ep_runtime": 50,
+"episodes": {
+"1": 8,
+"2": 11,
+"3": 8
+},
+"fetched": "2026-12-08",
+"keywords": [
+"mutant",
+"superhero",
+"based on comic",
+"memory",
+"mental institution",
+"psychological thriller",
+"super power",
+"mental illness",
+"reality vs fantasy",
+"unreliable narrator"
+],
+"plot": "David Haller, AKA Legion, is a troubled young man who may be more than human. Diagnosed as schizophrenic, David has been in and out of psychiatric hospitals for years. But after a strange encounter with a fellow patient, he’s confronted with the possibility that the voices he hears and the visions he sees might be real.",
+"rated": "TV-MA",
+"seasons": 3,
+"similar": [
+{
+"id": "71663",
+"k": "tv",
+"p": "https://image.tmdb.org/t/p/w185/h1xbvvO6oqchfLe6xh0yLNnQxeM.jpg",
+"t": "Black Lightning",
+"y": "2018"
+},
+{
+"id": "93484",
+"k": "tv",
+"p": "https://image.tmdb.org/t/p/w185/9yxep7oJdkj3Pla9TD9gKflRApY.jpg",
+"t": "Jupiter's Legacy",
+"y": "2021"
+},
+{
+"id": "88987",
+"k": "tv",
+"p": "https://image.tmdb.org/t/p/w185/5QmcKsepYpO9XYsWNLwsiULoaAu.jpg",
+"t": "Helstrom",
+"y": "2020"
+},
+{
+"id": "1639",
+"k": "tv",
+"p": "https://image.tmdb.org/t/p/w185/lf0TcOkheYUZKpeh7c8lqJHNk5O.jpg",
+"t": "Heroes",
+"y": "2006"
+},
+{
+"id": "38472",
+"k": "tv",
+"p": "https://image.tmdb.org/t/p/w185/oxnWofiE9fHOgUfs9NJa6nG6NTR.jpg",
+"t": "Marvel's Jessica Jones",
+"y": "2015"
+},
+{
+"id": "60708",
+"k": "tv",
+"p": "https://image.tmdb.org/t/p/w185/zLpSNnVoL2bjQdc1PcaHUPUzttP.jpg",
+"t": "Gotham",
+"y": "2014"
+},
+{
+"id": "66190",
+"k": "tv",
+"p": "https://image.tmdb.org/t/p/w185/pYnRJuBPEqZO1o4fcxBTgmKNHfy.jpg",
+"t": "Marvel's Cloak & Dagger",
+"y": "2018"
+},
+{
+"id": "205715",
+"k": "tv",
+"p": "https://image.tmdb.org/t/p/w185/tEv842Nd5uMSavURG4aQO1pNtst.jpg",
+"t": "Gen V",
+"y": "2023"
+},
+{
+"id": "1310",
+"k": "tv",
+"p": "https://image.tmdb.org/t/p/w185/7KIBYETkRSfHNsfWAWAt7uq7oGm.jpg",
+"t": "Sanctuary",
+"y": "2008"
+},
+{
+"id": "4604",
+"k": "tv",
+"p": "https://image.tmdb.org/t/p/w185/pUhJGETy2sec4vEkiqJ9eGeIywc.jpg",
+"t": "Smallville",
+"y": "2001"
+}
+],
+"tagline": "Open your third eye.",
+"tmdb": "tv/67195",
+"trailer": "https://www.youtube.com/watch?v=bybp0iQpzIs",
+"v": 3
+},
 "tt52900445": {
 "backdrop": "https://image.tmdb.org/t/p/w780/sriVc8FOjlZgTE7HRMBoLVFy9AB.jpg",
 "cast": [
