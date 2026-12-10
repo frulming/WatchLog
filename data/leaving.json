@@ -15,81 +15,9 @@
   "Plex",
   "Tubi"
  ],
- "requests": 74,
+ "requests": 73,
  "notes": [],
  "leaving": [
-  {
-   "title": "Defiance",
-   "type": "TV",
-   "year": "2013",
-   "imdb": "tt2189221",
-   "tmdb": "51704",
-   "poster": "https://cdn.movieofthenight.com/show/1141/poster/vertical/en/240.jpg?Expires=1820710600&Signature=FoVksw5sNQB1Uzm~nTSAkf95o9o7cP30bnjDxuFXR0kAU9jjl~Igb9YLgxwmzCgw~kWZSlRB1V30HFTt9hWcqCuB6M7WOK~SUlk-A97cnj~mRMavhjFT0qLNnZdvuWGl1WkHxZwICtXJlfe8IYGenSqiUzQ7om72ShByPlIq4aKaIfwaME0QIk1hFaC2pHrI9Vs8l~c0ebPR8m7cfj4sPNaFEhwRrR3~6jx7kGiWU2nXaHouTq8~R67hKgKpXatfjAYarS-rEOumpSoBcECYj8q3~yytagw2Ax8HlFdMZgGmC16WrYDtzaCEwW3L-QE5iPJ-N9bWDxGDgCn3TAtVdw__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Peacock",
-   "date": "2026-12-09",
-   "link": "https://www.peacocktv.com/watch/asset/tv/defiance/7296020182887366112",
-   "rating": 69
-  },
-  {
-   "title": "Destination Truth",
-   "type": "TV",
-   "year": "2007",
-   "imdb": "tt0941372",
-   "tmdb": "4706",
-   "poster": "https://cdn.movieofthenight.com/show/8906/poster/vertical/en/240.jpg?Expires=1821965634&Signature=dMK8UC9DkjWdw7LMITKOizuWqo5lQbw8qGTGv-IDzB9HR9GaCj2TfTuWZjrs3fKjGB2S9UinhbRq6y2q1XjWSOLcjbWik8gHwVay93ye0l5gfDFW2Io23PrqFpy0DZWsMk-3F5BQ-hpZKXKfMnL7tvwYnIKBI4rJKTTDBmmtkaMToB5w5nuCV6eafnvlubgHemKrphEGsb8X6fRrIz57YEUjfkJbUdZ3JUKfyxa17w0ec7UwdxPQAS3GGnOLIe42-TSbFhHMzhia5RoGR-AiPLmegSW6YIs5plP84T9W3Ij8BFLzxUEzwU8LTparTTGO0hJhVTWjzvXDsN0VfaF8DA__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Peacock",
-   "date": "2026-12-09",
-   "link": "https://www.peacocktv.com/watch/asset/tv/destination-truth/8621560946488324112",
-   "rating": 61
-  },
-  {
-   "title": "Gunsmoke",
-   "type": "TV",
-   "year": "1955",
-   "imdb": "tt0047736",
-   "tmdb": "3713",
-   "poster": "https://cdn.movieofthenight.com/show/4767/poster/vertical/en/240.jpg?Expires=1820582204&Signature=GiISVvgjgaD0kz6Hh1kryB-IX9l22qL7obEGs0iN1AIRKKLZDXzV6ph~YbKl5wiW5a42WhyQyf2DrRb0OEc8X95Qju8XIzzXidOASV2I7F83ITKPdgSozCfi08T0UA5XPH4JOqka3LcAW7rLIQxQJ0CEMxrCGX4y~ugmDNh3gwLWwsdbHAaDJxqV1nfuEfIhhQ2p723DLJNgAMfqrvLNY8QgfDBJ6wLZgPW0cUz~48epeCA4Hl~hkeHPF2z7MKi7ofecQHvKrcLwNUBipuUJ-gsoVEsFNfCn5AbN3ZYXtPCochqXoULcMz~FzEAsASYcxbhBVp5Uh0cDTfDuIgQe4Q__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Peacock",
-   "date": "2026-12-09",
-   "link": "https://www.peacocktv.com/watch/asset/tv/gunsmoke/8237281418065786112",
-   "rating": 64
-  },
-  {
-   "title": "Laal Kaptaan",
-   "type": "Movie",
-   "year": "2019",
-   "imdb": "tt9052960",
-   "tmdb": "621003",
-   "poster": "https://cdn.movieofthenight.com/show/33612/poster/vertical/en/240.jpg?Expires=1820625161&Signature=Fyz65oshnmQyG-OPkWOCyHC1zq9U3FOlLbeQfWVU~I22cn2LEiF--S1w1EFepBhiDkmt-ll~w5iSM8Uvm8KxUf0GvvJwQxEn9H045UQhBf7FQ7YrSZWMa4F~XEd~-9nm6VD3WDZUp9MGd3AjhPe2kiQkSt91vvKpYA4bQ9~4C0Df6XHIMVKoJwszg3piSsZbA5sPdvCXSI2d98SZs779MRW1lZBI9nVTndWJYWrpJJkBbOZc9fxc8Qme7Sukd6xUOhTjmOcrrkRwjyQOQ6wyGbLFmt~rQ91lTlFlM~t~XjNvsNKk4z7X26faPgRV4FaM5Hwp8L6tDBZlmrXJtGeApA__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-09",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.48b7513a-4895-e058-000b-dd6836e0a21f",
-   "rating": 54
-  },
-  {
-   "title": "Lipstick Jungle",
-   "type": "TV",
-   "year": "2008",
-   "imdb": "tt0489606",
-   "tmdb": "5269",
-   "poster": "https://cdn.movieofthenight.com/show/4735/poster/vertical/en/240.jpg?Expires=1822181991&Signature=P3DbX4r9LM2z6JML90z6v3HrlgRKNNJG1T0EpfGFwDe12~1b0wNP3BYmsENVuxLZiF~G9iZGiaftF9WCoRYDIA~lEh6~Gv0JYgf8zWFjQkedIbJurOC2ar0JeQvJTmSyeSNFo-80xjipZo2Qy2Qis9n-NupID06Dq7oDx6rfCscskfd13EnXslWK1qC9XnfYjzzUKYwqBGgGfb5ZwhU20VbxsodEDQZshUiX4qCfyU1yRAI0NoZJjgRfJ2CAkiEgeCIn0bb8mhRj6NYNgZAONKV-~jyR~qnMyZDL9k1-Odv~S9~n8nToWL4GV0G2avLHtqLfv~1j1v5eBBlD3oEoXQ__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Peacock",
-   "date": "2026-12-09",
-   "link": "https://www.peacocktv.com/watch/asset/tv/lipstick-jungle/5994420492050715112",
-   "rating": 64
-  },
-  {
-   "title": "Renfield",
-   "type": "Movie",
-   "year": "2023",
-   "imdb": "tt11358390",
-   "tmdb": "649609",
-   "poster": "https://cdn.movieofthenight.com/show/1866252/poster/vertical/en/240.jpg?Expires=1821438265&Signature=ZS-BYfUpbxkCy546mJI1uQvY-FItap55fHH1d1EU6NiYv-Vm6vxZgOHUqhiaeP3f6i579xOTEbmvXerMBRBvZyIGIBoD2FdL7Azay89qEGrlM0aZPTM7TQstHcF74xUTvk2CV2dJiZ08U~t0SIS8ew9NvB67dXcyJ08dsJ5~FKqsyaPCPrxxAYVeJGoGR0F84~z2oUUQ8hu66EQG-WHrM6PEMInniUQtmVRWvm1fqvBJyO2FpL7ugomfccEpIGrr3DCooRrh84o6vd8FNM-iD8eGJYjIAlGGrPahkrDSr6N56C10QRO8lRa7iKrES4RoEezLUC1xbukCDAKZDlESow__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Peacock",
-   "date": "2026-12-09",
-   "link": "https://www.peacocktv.com/watch/asset/movies/renfield/c75f96b0-9daa-3251-a790-3c406ea53a35",
-   "rating": 64
-  },
   {
    "title": "Stars of the Silver Screen",
    "type": "TV",
@@ -113,18 +41,6 @@
    "date": "2026-12-09",
    "link": "https://tubitv.com/movies/100049265/american-boogeyman",
    "rating": 46
-  },
-  {
-   "title": "The Bionic Woman",
-   "type": "TV",
-   "year": "1976",
-   "imdb": "tt0073965",
-   "tmdb": "2275",
-   "poster": "https://cdn.movieofthenight.com/show/4757/poster/vertical/en/240.jpg?Expires=1821939659&Signature=Vi8-IFHa-tuqH05v9m62nCx3dj-BkD3RDCkGR8UVPaGcMRpG~tYzR4WygLqkyTmqPLKQ1qwYHMg2vNiJH1Ww7AZhD791tzsRuV3NuVYt7hiigVsdX5N0lLB2FCiHF309Yof5U1yHuYNqadt53DGoBHHPshI2uENPf56IZSkxIFQTFwgPS-QS3dyiwCVmIBEiiOmIRsXZjHjOcNVQclG5o8Qs7Ym9f68hTzRQAigJ~XD9PtLrgzyNbKe3kLfMsA8BPd4Mw8amVjpLgu8zK8ReCBD-SEAfpIY9cMpzUZVYCvgC71~E0~tUIvSdkgKrozGqlUKu0FJvku5L~0HAanELsQ__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Peacock",
-   "date": "2026-12-09",
-   "link": "https://www.peacocktv.com/watch/asset/tv/the-bionic-woman/6421353749210192112",
-   "rating": 67
   },
   {
    "title": "Vampires: Out for Blood",
@@ -197,18 +113,6 @@
    "date": "2026-12-10",
    "link": "https://tubitv.com/movies/100049309/bang-bang",
    "rating": 0
-  },
-  {
-   "title": "Better Man",
-   "type": "Movie",
-   "year": "2024",
-   "imdb": "tt14260836",
-   "tmdb": "799766",
-   "poster": "https://cdn.movieofthenight.com/show/8857280/poster/vertical/en/240.jpg?Expires=1819943727&Signature=JZhwxL6l6IBTCH87LpnfSSuP721WyJV39O5o7ck528JDIZtVfztNLGVFSI7RdFgkxUxCFIZoIIoxCW3JZLPR8rtKd52g0P9c3JwDk~-p~~VuJFGRzriehFAypjWwhaIy0P9YvBzR74tROwjwMSwHqRXqk65K6QIONPfU4~9lnZYP4onMHOYb-QiyvDINIxzBLGg4XKOThZX2mb1oaGHZF7Yv3iQdL2e5HWuHBbOC79bKrei4K57KKAnqhRUv-y8jdR-o6UBnBhejw-qpAFJvIOEAX~aTzQ6sjakFK8kVV1CpykKsVakGbS37L~YhDFOG-r0hlr7sMWwGsaM3F3ufjA__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Paramount+",
-   "date": "2026-12-10",
-   "link": "https://www.paramountplus.com/movies/video/xTaqM7R58hq7PDgwbzbPDpaLc5UN5sew/",
-   "rating": 75
   },
   {
    "title": "Bloody Eyes",
@@ -439,6 +343,18 @@
    "rating": 77
   },
   {
+   "title": "Karakuri Circus",
+   "type": "TV",
+   "year": "2018",
+   "imdb": "tt9050366",
+   "tmdb": "83054",
+   "poster": "https://cdn.movieofthenight.com/show/27050/poster/vertical/en/240.jpg?Expires=1821507923&Signature=NZeXDnRmjMYDV78vkAt2fcq~8ekYN6lMWOsdhi7TfC7ecqG9Mnvr5ERB4RaPvwouaci4eof42SySKRy-Gl04SjVD~09puhSlmLYJjkboTrJtlY7skJrLUQTcvWKtVzXm9votgu2zrXRr3Vm-Mwry-9IVnOxl0-Y6UreKR-57eoKx7PvbEGb0L55bqzx~XfRHfcnmwh45VG9vlFucFZ7ePTJMvlWgnVuk9KyfYY5JN2ofoxE9dVelOLnbFwMPH6QErslgRUipcSYURTjWMYNlso2XXtbkWj3oxx57MBUwHf0xIdk2-3a0dwWWN9oa3WdE5mV~Bil1kLgJMCp-~ZGQbg__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-10",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.d2b32e1f-0a2d-67cc-6187-f86d8ed91099",
+   "rating": 54
+  },
+  {
    "title": "Medium Raw",
    "type": "Movie",
    "year": "2010",
@@ -545,18 +461,6 @@
    "date": "2026-12-11",
    "link": "https://watch.plex.tv/movie/life-101-angels-secret-2009",
    "rating": 0
-  },
-  {
-   "title": "Mapplethorpe",
-   "type": "Movie",
-   "year": "2019",
-   "imdb": "tt1389098",
-   "tmdb": "434072",
-   "poster": "https://cdn.movieofthenight.com/show/66125/poster/vertical/en/240.jpg?Expires=1820682306&Signature=GW~sIa0xOtpKFqu-BJLWT-K2clnXGzjA5zC2jq-XbvSTwZ-1nujV0~TsrRhMINJy77wKwneh~gzQEsnHTJaOOi~i-A-7AeWe7L3JDlZBZplFVoV~JpKvlOD2eoF7ykQF8VAd6zG4QuD23f-OSXNpMTURrcHdBtkqfQ79v6Ww-cobOpdA-lcvZ3xAvLyfoC8kuDhf-2J5tqX~DD7yYs5TpLQcWr~Ow7pEp42zA4MVCuxOddGLAut-xl9bQmM5tmzAI~0Z5WN7iUR2B5ZZjwKocDEbuPJeZHGDxaY9oCjWeShW4X2kfZYDj6Q6pdZhKNgUC~Sh52iNF30TdIhzC9NSVQ__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Netflix",
-   "date": "2026-12-11",
-   "link": "https://www.netflix.com/title/81017021",
-   "rating": 60
   },
   {
    "title": "NBC Nightly News",
@@ -1000,7 +904,7 @@
    "service": "Tubi",
    "date": "2026-12-14",
    "link": "https://tubitv.com/series/300002308/holmes-in-new-orleans",
-   "rating": 44
+   "rating": 0
   },
   {
    "title": "Holmes Makes It Right",
@@ -1156,7 +1060,7 @@
    "service": "Tubi",
    "date": "2026-12-14",
    "link": "https://tubitv.com/series/300002494/nomads-of-the-serengeti",
-   "rating": 50
+   "rating": 0
   },
   {
    "title": "Orangutan Jungle School",
@@ -1732,7 +1636,7 @@
    "service": "Tubi",
    "date": "2026-12-14",
    "link": "https://tubitv.com/movies/100046763/witches-of-the-caribbean",
-   "rating": 27
+   "rating": 26
   },
   {
    "title": "Yes, Madam!",
@@ -1996,7 +1900,7 @@
    "service": "Tubi",
    "date": "2026-12-15",
    "link": "https://tubitv.com/movies/100047287/gobblefoot",
-   "rating": 50
+   "rating": 39
   },
   {
    "title": "In a Spiral State",
@@ -5551,18 +5455,6 @@
    "rating": 62
   },
   {
-   "title": "Bauhaus: A New Era",
-   "type": "TV",
-   "year": "2019",
-   "imdb": "tt10059744",
-   "tmdb": "92999",
-   "poster": "https://cdn.movieofthenight.com/show/23758/poster/vertical/en/240.jpg?Expires=1821535963&Signature=F9AIHOnHEq~TnvjRy0nhr58ECaTufdWi74YaDXgOijm0-cKMyMZWBfa2J8-eZqhhoSrHr9ALn8Xf8xA~Zz~slv61iJMymO4QgBdaLYieu9D0-3GY-b0wlOHbDd5UusdgQWB8VS95zLkEp0GgBk~Q~CF6gPmsiW5NNkaKewuMDCugpOq2KLms0zSMGFDQ~Wxp2IjHMWuirRHIVAmxFSVBJllyUTcEFk42E7UA-wvfb4ksw16qY4iO9CMdnx3Hatg9FFTZUoga7fxuFOMyAEfYQs70pYYyvTt6kxTe~EFJHi6wQnKKbqGWLLklE36OsaxLcs3qfS-c6uXClDyit3CJ5g__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Plex",
-   "date": "2026-12-31",
-   "link": "https://watch.plex.tv/show/bauhaus-a-new-era",
-   "rating": 55
-  },
-  {
    "title": "Beavis and Butt-Head Do America",
    "type": "Movie",
    "year": "1996",
@@ -5980,7 +5872,7 @@
    "service": "HBO Max",
    "date": "2026-12-31",
    "link": "https://play.hbomax.com/movie/d210be7f-6b1e-47e8-9b9e-250c47193d6f",
-   "rating": 70
+   "rating": 61
   },
   {
    "title": "Dinner at Eight",
@@ -6713,6 +6605,18 @@
    "date": "2026-12-31",
    "link": "https://play.hbomax.com/movie/c917508e-7a05-4bb1-a919-ab79769963dc",
    "rating": 62
+  },
+  {
+   "title": "In Time",
+   "type": "Movie",
+   "year": "2011",
+   "imdb": "tt1637688",
+   "tmdb": "49530",
+   "poster": "https://cdn.movieofthenight.com/show/843/poster/vertical/en/240.jpg?Expires=1818351088&Signature=csvD~NGvOcvnfnAgbZQ5~xIHuNOrW2SmzdtpCgZ~J1JMNRe58r0qQ~Y-IRbHzzEBS64n3Q6GIkB2lpIDIfxm-k07XNnXgsLLmIlALFJhm5D0xd9r-DgfNNjF~PZgabqn21XR0b9gaTfFMWKpT7rZTZVtPyIW-ZTksy3Hxyg4sx5fpX1a0zCtPI1VMORmBlkTXGe3Rj0gX7uDajdNSR0-l1SfmrnMTxtoo9ugWZFCm-GXrP0R2NOD0jzlG3plC3K4uagViCo84zgOcih0uvWWVlW-prC21lzZzaF6~7H7IHtsnrkCS9zkfu-7E7dTWqEYzOqacGGDhTponDrTKniMRg__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Paramount+",
+   "date": "2026-12-31",
+   "link": "https://www.paramountplus.com/movies/video/ALVE01M5FZ89E8E7JA1CB2H02VVKHG/",
+   "rating": 67
   },
   {
    "title": "Indestructible Man",
@@ -9487,6 +9391,18 @@
    "rating": 71
   },
   {
+   "title": "A Bad Moms Christmas",
+   "type": "Movie",
+   "year": "2017",
+   "imdb": "tt6359956",
+   "tmdb": "431530",
+   "poster": "https://cdn.movieofthenight.com/show/7617/poster/vertical/en/240.jpg?Expires=1819364062&Signature=gGGqGo6tHbtvL~nDzkRzV3P0Wkr~yrSDYCOSNm7EHpTt68f2nK2lJYFZx2tCSGAwdh-p9hkNN7BBtSyyHAFqRuLuK8WPvHy4i44O-cQsHOYcdS63bDlzoCVnnwKeALs6T55vTKIKMGUZ0W59ME53LdW0JJFpAhhtDr64HBJPZf3F144uDrRNipM1HdkiS89If0Q5y4vP8YzS5Jx2RJRUN3S091OeHRJ91TqXW7nRPVOBbqCXCj5YMJzI5yBiK2vttAhcfQaI1i9tX0Q~QfK7sLj3~N4MwChhJOHBN~ZxQvZgXGRcI8moShackBYVOa9UYDaLFvEPYRHQarr-wHc4Vw__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2027-01-01",
+   "link": "https://www.peacocktv.com/watch/asset/movies/a-bad-moms-christmas/826c10cf-70a9-3114-9b86-b2df37723030",
+   "rating": 57
+  },
+  {
    "title": "A Christmas Cruise",
    "type": "Movie",
    "year": "2017",
@@ -9520,7 +9436,7 @@
    "service": "Peacock",
    "date": "2027-01-01",
    "link": "https://www.peacocktv.com/watch/asset/movies/a-christmas-mystery/7514101c-a705-380f-b333-a1797006b5a0",
-   "rating": 50
+   "rating": 51
   },
   {
    "title": "A Christmas Proposal",
@@ -9679,6 +9595,18 @@
    "rating": 52
   },
   {
+   "title": "All Roads Lead to Rome",
+   "type": "Movie",
+   "year": "2016",
+   "imdb": "tt4119278",
+   "tmdb": "298583",
+   "poster": "https://cdn.movieofthenight.com/show/29405/poster/vertical/en/240.jpg?Expires=1821745391&Signature=ivnBwSpyk1C5y5NhGb8Vrxj2NmShlMhgUnnY~gVBgumEHMd0MC2bBVspAfjgKcrTLHfuXQW5hgLuKh~xAQ9wzM61zzfQPDK1peUZbVrIgt261iG1mdFTMPWBIumkZlw9mVHdTYlbdGRZH2W2XJh00EfXVv-2TXmgi3-o5S-UjRLo3nvT5LThxi4BhQ14kZ0kDObbI7Y8UuyOpXdzML3gtg-KmVxBWi4KAXcUcI18JvmzvhEnhssn4wztwPY~aVVEj-Mk-U6DQlhLp8fu-TInRdwN0eHOIKt3lLqZy-mCDvbDqa0I2yechIb9eAJesr8LywjqJrNkOQQNM4UtFYknhg__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2027-01-01",
+   "link": "https://www.peacocktv.com/watch/asset/movies/all-roads-lead-to-rome/4a71b2ef-39e2-3389-a0bc-46185123c6d8",
+   "rating": 49
+  },
+  {
    "title": "An Unexpected Killer",
    "type": "TV",
    "year": "2019",
@@ -9749,6 +9677,18 @@
    "date": "2027-01-01",
    "link": "https://www.peacocktv.com/watch/asset/movies/broadcasting-christmas/f8901432-5c8e-3bc4-8fe5-a5fee5b51a58",
    "rating": 59
+  },
+  {
+   "title": "Chewing Gum",
+   "type": "TV",
+   "year": "2015",
+   "imdb": "tt5097050",
+   "tmdb": "64339",
+   "poster": "https://cdn.movieofthenight.com/show/3901/poster/vertical/en/240.jpg?Expires=1819920182&Signature=EprUZeT8m8G3sYJpBvljq9NVXtROVVZZ6q~3ArdfFjzH6OlmrVO4qiwfUBC03jbsNtHmUntont0lfUW2UOGq72pcDWiu59Zir-lGqpjdSkAeaTKMaYNT0ewi7javuIu5o5SOklmOuymmWh2yj5GKIbjcUrqsNEzATHjUe5-PuAfHZim~ZUFXJJ23Nk24lZSlY6DVC0gdKg7Fi08xurGbrkCBEev3F5nKa99D4p3FMjMJOduyV3-XYOpbPy4kVfLOBovqnd6vk32vmj9tggkHYmqaR9W3T3hiZTD84XLONhJLhpqbYmmTd13vOyjnhwCJLOLJeCLo6nLxN2EKLyySVw__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2027-01-01",
+   "link": "https://www.peacocktv.com/watch/asset/tv/chewing-gum/8947933441569994112",
+   "rating": 67
   },
   {
    "title": "Chief Daddy",
@@ -9917,18 +9857,6 @@
    "date": "2027-01-01",
    "link": "https://www.peacocktv.com/watch/asset/movies/dear-secret-santa/26dff98f-4922-365d-bf34-f9ec52317e0a",
    "rating": 55
-  },
-  {
-   "title": "Despicable Me",
-   "type": "Movie",
-   "year": "2010",
-   "imdb": "tt1323594",
-   "tmdb": "20352",
-   "poster": "https://cdn.movieofthenight.com/show/546/poster/vertical/en/240.jpg?Expires=1818351405&Signature=MKWcmTbPZ~mggmk5ffsL6asaR8NzqnYyxAKwlogBGpcviSP65rEnDZgUt7dFj4HY2bjASY2uZyWG3UBhsPu-cIUSjnIQY6FJuQ89lTyUKACFQOnynsr4uCs7oHmSItvenVfYZTwCaWpLJl1xw0mLaEKhvifX0TMNwF~cgNRmkRJBjmMK6P5w3N5nrcyB~B9yU~vVHta3RLKb-K72LqBImvWGJoI7TI61xoqKf7e4Z8kS-ZYRer6s0~3oPnV9Z-s2TZQJlg4XPn~w5uAcmF43K0zNjXoMGrM0XYjP9HRWraJybpkCTEU8XHPaMm0zbGK6XmlqcmAzSu7LhJV~9zEitQ__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Peacock",
-   "date": "2027-01-01",
-   "link": "https://www.peacocktv.com/watch/asset/movies/despicable-me-3d/7245a783-9966-3003-92eb-4950b527a26f",
-   "rating": 75
   },
   {
    "title": "Dognapped: Hound for the Holidays",
@@ -10303,6 +10231,30 @@
    "rating": 39
   },
   {
+   "title": "John Wick",
+   "type": "Movie",
+   "year": "2014",
+   "imdb": "tt2911666",
+   "tmdb": "245891",
+   "poster": "https://cdn.movieofthenight.com/show/434/poster/vertical/en/240.jpg?Expires=1817434015&Signature=iLHov7i25kPWZp4iG6La9fgE6UODZ2SCAe-vdKASs1in54zgYNfC9Fb1gD17aJAKXGBsU1gGirwVsVAxOyB-gCCVyOrH2AYGuFpCSFRTlsR0qgZBr~TQg6n1m0BN4lBTxjD8-CgIgW6B21FO9S6emg7qHpVrIUtEWxaUrg4FiawvCgwcJPOaVj~TIMKZfneLRarvrl-f1oeBj03bezy7o1~detz~8~88j70CGUC6Se1P-xjLNV7-VzXMPfodKFc~T76voU3cy34RLKdTL6GNpAc6YFLVRv5Y~KN15ZlhSULIsHs3gd70woshDKTSFRaWbIFyJMts8~4B1KEblqdCYA__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2027-01-01",
+   "link": "https://www.peacocktv.com/watch/asset/movies/john-wick/c3f59991-db94-370e-a489-ab7da24d3cef",
+   "rating": 74
+  },
+  {
+   "title": "John Wick: Chapter 4",
+   "type": "Movie",
+   "year": "2023",
+   "imdb": "tt10366206",
+   "tmdb": "603692",
+   "poster": "https://cdn.movieofthenight.com/show/1693512/poster/vertical/en/240.jpg?Expires=1821440153&Signature=eK9EuuWqQFMrpszljvIKfLDy~2vxUiBHMtflvHsAMBQJczIDHcxKs1n2t7ZCEtnUMHsGYOOOcOzK4N4mDFaK4pEqviw6wrrjfej6bw8RPo1bA0CStEglGO~zykkqMEbiaAXdfq~Ki9zGzKZeRMuPAb2p10ybJzm98ESSvHLoiksaCPo47DevAt7odUnrCNlg7x6wipAW3PueWj2PB11lRUIMWaH~BPbsGE5wNAB820PC1y5~9uQ7YAhadkkEyYGfrhVDLt2tTHsC0kBHFSHuLbIkF72tcxvuBnR~yCJLRMjj7rp47-BieT0Nid38ktJCsNlSv2NKkW313j8qmXiNIQ__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2027-01-01",
+   "link": "https://www.peacocktv.com/watch/asset/movies/john-wick-chapter-4/4c8e1953-cd65-3e81-8fca-ab2cd1244943",
+   "rating": 76
+  },
+  {
    "title": "Jurassic Park",
    "type": "Movie",
    "year": "1993",
@@ -10444,7 +10396,7 @@
    "service": "Peacock",
    "date": "2027-01-01",
    "link": "https://www.peacocktv.com/watch/asset/movies/lego-batman-be-leaguered/892444fa-7824-3ccc-b2d9-097942dcddd9",
-   "rating": 64
+   "rating": 59
   },
   {
    "title": "LEGO Hidden Side: Night of the Harbinger",
@@ -10637,6 +10589,18 @@
    "date": "2027-01-01",
    "link": "https://www.netflix.com/title/70128699",
    "rating": 46
+  },
+  {
+   "title": "Mathis Court With Judge Mathis",
+   "type": "TV",
+   "year": "2023",
+   "imdb": "tt26770420",
+   "tmdb": "232435",
+   "poster": "https://cdn.movieofthenight.com/show/7910797/poster/vertical/en/240.jpg?Expires=1821397816&Signature=Rvjnp9YV1psPXp-3f13if87yZqlGZ3T8-6vdWq9NdiFsGjYkQulB~iHcIDuQMUJdZOp81kHtCZ0frguI7akYn4f2rI5MacqwO4xzLdSP~LTBw75QH0V39xO0CLzS5-JKbI5mGifcze~dnIe~c-KGGNg8YL~Tm8xaFBsySFau~KLKc6E6QzzyKSgPqhhvjVQhiA3njGe9m8ppnS5XxQdaqNqPeBxw709DFJ0mMtAeC8PwtRkA3SaAslBhpwPRhikftH~ERhl-x2gum852uxYL0Gov~Ea7TZ7PG2dWtCFKjJEZoCiaULrSfj2ZSzSrjkDwXyn3Q~ISE5tg9KcKh3ZfDA__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2027-01-01",
+   "link": "https://www.peacocktv.com/watch/asset/tv/mathis-court-with-judge-mathis/8299145679926007112",
+   "rating": 0
   },
   {
    "title": "Meet the Fockers",
@@ -10879,6 +10843,30 @@
    "rating": 71
   },
   {
+   "title": "Requiem for a Dream",
+   "type": "Movie",
+   "year": "2000",
+   "imdb": "tt0180093",
+   "tmdb": "641",
+   "poster": "https://cdn.movieofthenight.com/show/241/poster/vertical/en/240.jpg?Expires=1816220222&Signature=JZji-WOmJ~-VuQ7gzioHYQaEM~EavvjHtljInnuwVO2LuAXPQyHQbWdpnyl~4tzrZrcGvX0u0xGncE2tdh3D5IYdFLkkWH2kiKPSEDs12xvgXwMliIt6xkfqK5k~ofU20hUcEQYlE0lyZqyJMm1MWaSUswV7BXmFP4oUaKv5TDbI5odp70OgbVxFpKKijMRq4nP6ofQZsdoPKvClH2bSH2UaLLdR~UvjK~pJ1N0Q9ehqjZOexiWCRKkiJ0s4dHvqTMaQX~0ZZzDbtCRIxhXhSzCjDdUBAKAtkP9uAqdWspJRdaHWVakMHpwBEuR~nODSn7LKh4~udypm6QC3eogb9Q__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2027-01-01",
+   "link": "https://www.peacocktv.com/watch/asset/movies/requiem-for-a-dream/349096a1-b62c-377a-8572-ed6df0203309",
+   "rating": 82
+  },
+  {
+   "title": "Richard the Stork and the Mystery of the Great Jewel",
+   "type": "Movie",
+   "year": "2023",
+   "imdb": "tt14514964",
+   "tmdb": "1061855",
+   "poster": "https://cdn.movieofthenight.com/show/1688191/poster/vertical/en/240.jpg?Expires=1824245013&Signature=O1WorCHmEz10qJavIldZj9Y6IKQ9bFn8Jm-X1EWGj2YtD0IZAIZANEKXCToOjw4uQz62zLLvEcUGr65xNr8CDukZTc0RHfXAjo14V1L6QBt0zMtQoAnOnvsCHs503v8SJDQJSftPKfHulswUOXgEA9~yW4hlRvSzzWDxGJF5GQqML9KPo43eLV3ATYebJelXsbTJ6JXHANhz09VgahJh1qKbHKM0QPfjh7Y~9Tth~qnQuBe4OamoDmZLGjv481WuSf2JLyeI6PyBN-RgJRXTd07WtJF2wZmcejuIvBEO6iNxgWCzvgnASIdZ7CVH3ejBK7nbXm5B270PgAyezR5gAg__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2027-01-01",
+   "link": "https://www.peacocktv.com/watch/asset/movies/a-storks-journey-2/31b55fb4-c515-3c9d-82e2-7622bdf49912",
+   "rating": 54
+  },
+  {
    "title": "Ride Along",
    "type": "Movie",
    "year": "2014",
@@ -10899,7 +10887,7 @@
    "poster": "https://cdn.movieofthenight.com/show/6925/poster/vertical/en/240.jpg?Expires=1820802838&Signature=ghICGDwcWbt2W9DDhRR41HrF5HiSPcYloOSZG2XiOJPHVsB4M70ONCbYwx~oMUGJAMLyoDSrQZ9UQ-S~jMDnOoWd0qwNY6fvSExPjWSBvyu9-ZbBT7HXMOxoY9FpxEmNAdGmaoHfGBLyT2xVrbwBliU~9GG261fLHxfOJkO8jv7UcLTxeB7BEIKU3SXscRAQVa5~8o72Heho-jD7xBRULBJvUHYLVVsl51iQCzHibo3WlbDOUdGHINq5QLi7aWS3L0rroeRYIobP8rR6UPQv3oTM6Y30wMhiZWgQTW8zqof-JnFIUT1fblWN~zB82coEWXLpZ4Sbm2S4vJZOeHqQ-w__&Key-Pair-Id=KK4HN3OO4AT5R",
    "service": "Peacock",
    "date": "2027-01-01",
-   "link": "https://www.peacocktv.com/watch/asset/movies/ride-along-2/9581e18b-3f3f-36dc-bb9b-e4b50bcf7dcf",
+   "link": "https://www.peacocktv.com/watch/asset/movies/ride-along-2/4899c6cb-7424-3983-9938-ca2ff2bea5ea",
    "rating": 59
   },
   {
@@ -10960,7 +10948,7 @@
    "service": "Peacock",
    "date": "2027-01-01",
    "link": "https://www.peacocktv.com/watch/asset/movies/school-for-scoundrels/186c693c-f3e7-39db-95c5-6ff40519aa74",
-   "rating": 58
+   "rating": 57
   },
   {
    "title": "Sex Tape",
@@ -11215,6 +11203,18 @@
    "rating": 64
   },
   {
+   "title": "The Avengers",
+   "type": "TV",
+   "year": "1961",
+   "imdb": "tt0054518",
+   "tmdb": "2473",
+   "poster": "https://cdn.movieofthenight.com/show/4495/poster/vertical/en/240.jpg?Expires=1821944124&Signature=US~ZM--SDhk4~v1AehZnzi-N4cW22MI9ED9Y6lLHK379XIlhsDYu4hpp7zZiev3le~l-UavIY0VGmH5QAmTL7A3fvLfKFHtA3qnD6DwFCpalbTE36NIWBhUCK5EXsBfYhZ~rAcxTmnhlAaEhe23Y0JamwaAr3eFHEYIR0z0qT1wbACR1MZRgNTbM23YUme-eRpmvmRoTOFhY-Y3jaD6VKhYox7owH~woyrr4MguazrXu-SGME3mxjx-C7cKVcQ4ZXCL3ootzK2JAklz~bmwAd5e3h5b30keFo0kL4AJbkt04LPr5p~BlESg0pa7WWgdH2CI9kbc4cgP2p9c1CfGHrg__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2027-01-01",
+   "link": "https://www.peacocktv.com/watch/asset/tv/the-avengers/7290750083616891112",
+   "rating": 63
+  },
+  {
    "title": "The Bad Guys",
    "type": "Movie",
    "year": "2022",
@@ -11345,18 +11345,6 @@
    "date": "2027-01-01",
    "link": "https://www.peacocktv.com/watch/asset/movies/the-dog-who-saved-the-holidays/5d42b5f4-2cdb-3a2f-ab71-6643b1a50eea",
    "rating": 44
-  },
-  {
-   "title": "The Dresden Files",
-   "type": "TV",
-   "year": "2007",
-   "imdb": "tt0486657",
-   "tmdb": "4955",
-   "poster": "https://cdn.movieofthenight.com/show/3613/poster/vertical/en/240.jpg?Expires=1820627078&Signature=ZgAeaR1THyLtDhLk2MeyHm8RkUKAHBHzuy7bYD6XACfUKmGdeWWNo91alDFTkHV~T0THN5oC3xPZFgdoKIBE2bbTRzJXjJRvWsJ1T~6BJVMgCMz4Gf6OFVCOOqfK6wxC1DkQUyO0tv5LsQhKwPQhJori1RIT9pX8V95Lz0nxCzaApHtLXq6aq3RzVjDItQKQCBvsn0kKhAuQZAK5DA9UlZG~iGVVkrKAsXNcbVKWom09Vh636onHxzG9RG4Qkqlu5-ATkmuJA6Nr36ia20kNikDWQgcJHV3AnuFNlUREqEJnnHX5pHg9UdEwa8yF72EEN9ERJYztrmBccg8o2MYhdg__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Peacock",
-   "date": "2027-01-01",
-   "link": "https://www.peacocktv.com/watch/asset/tv/the-dresden-files/6483736711546802112",
-   "rating": 66
   },
   {
    "title": "The Great Outdoors",
@@ -11561,6 +11549,18 @@
    "date": "2027-01-01",
    "link": "https://www.peacocktv.com/watch/asset/movies/the-perfect-holiday/60a73c58-9207-33bb-89a5-54d450a2474f",
    "rating": 50
+  },
+  {
+   "title": "The Preacher's Wife",
+   "type": "Movie",
+   "year": "1996",
+   "imdb": "tt0117372",
+   "tmdb": "21539",
+   "poster": "https://cdn.movieofthenight.com/show/18853/poster/vertical/en/240.jpg?Expires=1821629976&Signature=guoVJjiTYJBkjKXc9Ry3Mp4b9sZS-FLnilwNx8yU4O4gSQrYgAJkAKi-LtJj3-trfoPNp-qGuNotqAk9MmVUVqT8X6Z03SodCRDSw1NYjn06WXqnpCp6pHbanjllfxF7FgaBTtHeWdjFSvoPSPVBlDw9SHcqasP3vziL7h8WsXj97DtxnmP2sTXValmmUYvwd4jQ3VA-VuXNjC-~vSf4rFLv5u5mnD2H3BxwQExTpGcz0kPolMZ9F~cAIFCaFOcWbDsxqm~gjPFzP-GFs6jkxIGoFxBJOt91Ug8abwxd9tAiMBkPnbZazyTJxHr-FRFjdTqvcZVoBnS7aEvrT11aQA__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2027-01-01",
+   "link": "https://www.peacocktv.com/watch/asset/movies/the-preachers-wife/59c629fc-67ff-3751-b3a6-6c82a5f8db7e",
+   "rating": 58
   },
   {
    "title": "The Prestige",
@@ -11875,18 +11875,6 @@
    "rating": 62
   },
   {
-   "title": "What the Fit",
-   "type": "TV",
-   "year": "2018",
-   "imdb": "tt7395586",
-   "tmdb": "198205",
-   "poster": "https://cdn.movieofthenight.com/show/52988/poster/vertical/en/240.jpg?Expires=1820596553&Signature=NERYc9IIZf3QaRjZyAxFwqaSf9vnoGCw0i~FCx~ze2o8BNPvSse-uGBBNCKrSHbGiVLyVT5gnBcDjifI51t6lcXTOS5qt7f3P~1vqf-qt9wEKZKLsYLP2WBJ8aIx2RvcWABcpYGDXXONGt9M26VtgaiGUBx4zuU2irQu2Kshcy6PZJ3fhZ25402IAANW-7Zphe4xnS53WE1if1s5-92q-w4QvalT~zVthT52qfeC0lDtCIlr5HYZMxla0rswZpivYvb20lZtBFtc~g~Gf~81ZNaoBDdoFMMrZW9HhKWcgR2pECW4YR14afCHF1ONYmA9K2GGBfIvhoN5XREDs-MYlQ__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Peacock",
-   "date": "2027-01-01",
-   "link": "https://www.peacocktv.com/watch/asset/tv/kevin-hart-what-the-fit/6533286368972900112",
-   "rating": 47
-  },
-  {
    "title": "White Chicks",
    "type": "Movie",
    "year": "2004",
@@ -11982,7 +11970,7 @@
    "service": "Netflix",
    "date": "2026-12-10",
    "link": "https://www.netflix.com/title/82811453",
-   "rating": 58
+   "rating": 57
   },
   {
    "title": "John Doe",
@@ -12290,7 +12278,7 @@
    "year": "2026",
    "imdb": "tt39385923",
    "tmdb": "1620662",
-   "poster": "https://www.movieofthenight.com/media/image.svg?title=The+Champs&width=240&direction=vertical",
+   "poster": "https://cdn.movieofthenight.com/show/27719098/poster/vertical/en/240.jpg?Expires=1828430497&Signature=JkR4VFJvRPkb21-tTANuHdpxDBsgg8OSMXcDkBBpFdLVHa3CT5buURa-xdufYpsdhBnh4l3GFgp~U36eUMbOPS1qbsRykQShfllutTmC9zMCLA9W23xeJHKYaOyo5VUyBYT4Cu9zMjS9U6Z1Cbj5NcKrRGkMm4TJ27tgKXvVqNtCCDyecvYF4peatTDls5ByjZZCTY0PAqqGBAiMxoOMt3zN0EnGv9Tx02HXqfQUb8fEP67mqmr-BlKKnGsrcBEcu6o2ujh86VpFz0JNhZxLMa7dOuA2FEZTGX4YUBhzNdFXd1hgDbljGatu05o1h0nxlfnbsbNgkCt065dOz1h54w__&Key-Pair-Id=KK4HN3OO4AT5R",
    "service": "Netflix",
    "date": "2026-12-15",
    "link": "https://www.netflix.com/title/81978595",
@@ -12570,7 +12558,7 @@
    "service": "Netflix",
    "date": "2026-12-18",
    "link": "https://www.netflix.com/title/81756797",
-   "rating": 66
+   "rating": 65
   },
   {
    "title": "Anatolian Trip",
@@ -12873,6 +12861,18 @@
    "rating": 0
   },
   {
+   "title": "Dyketactics",
+   "type": "Movie",
+   "year": "1974",
+   "imdb": "tt0071450",
+   "tmdb": "258907",
+   "poster": "https://cdn.movieofthenight.com/show/125541/poster/vertical/en/240.jpg?Expires=1824964053&Signature=ZPCbc3ln9w0criLjj1X8zA5xE0eexNolEM4x-XmuO0A38ivAmX8wIXJVxhqWibdtLYk~07k42oihtxHFtjPC2qVjj-94FFovfKVp~5FdCwOCUTO23ZWEGJhC2JCv~j4ui~Lw1WGY-U2X9Dtp7uAz0PaZxQ~4rrUhVxGwFVVRRC6CcfU9Hqa8ha3VWKyp3x1--UU4tt0lKve5cLCpm6VTNzwP~L2ilqCoHTjr1VQB80zrTi4qoTSclyOofVK2aSdPVp~-xE-9hDx-vfiUnSde-i295q7F75NcytBFZwvyNZCTUU5s7XEaU5YbbycYqtTRIWRXLbVnXW0bADMLmytNKQ__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Mubi",
+   "date": "2027-01-08",
+   "link": "https://mubi.com/films/dyketactics",
+   "rating": 50
+  },
+  {
    "title": "Ink",
    "type": "Movie",
    "year": "2026",
@@ -12894,6 +12894,18 @@
    "service": "Amazon Prime Video",
    "date": "2027-01-08",
    "link": "",
+   "rating": 0
+  },
+  {
+   "title": "Women I Love",
+   "type": "Movie",
+   "year": "1976",
+   "imdb": "tt0261420",
+   "tmdb": "371688",
+   "poster": "https://cdn.movieofthenight.com/show/253059/poster/vertical/en/240.jpg?Expires=1822033130&Signature=Ic~twdtwhlAwD~A0P2ya23if25UQLM4VTNG57xuf3Iipb5gL3aycKOF-1DHl5ebMkzVFC-EkH1zybhTSWjicyO4SvXDoV~nmPrLw6KJjzFJD0TXfEVzd2iPCVjBiF5PUBZT0Cp6w5CbBPdigHxf0ysbEK72TkOowiKHrJon9zsqBbeVGUXGIaSCVPKY6sEAuAFTOtAr5QYKSHIltyRjF7WpC52o0G84xZZ79G3fPCVL~bImQeP-6AYyKf2WBq5l3pFQKjHQ-79MN7hcxdvAoVCc1J-Oon3W2dT~GjUMR9RGAh46N0XghS80AxwmP5S6KyvItDo38YMOKdIQaZpLPIA__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Mubi",
+   "date": "2027-01-08",
+   "link": "https://mubi.com/films/women-i-love",
    "rating": 0
   }
  ]
