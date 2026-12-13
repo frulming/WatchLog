@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "days": 30,
  "services": [
   "Amazon Prime Video",
@@ -18,90 +18,6 @@
  "requests": 75,
  "notes": [],
  "leaving": [
-  {
-   "title": "Headhunters",
-   "type": "Movie",
-   "year": "2011",
-   "imdb": "tt1614989",
-   "tmdb": "70670",
-   "poster": "https://cdn.movieofthenight.com/show/4488/poster/vertical/en/240.jpg?Expires=1814479878&Signature=G45icN8mZPXu01Y6yUz86g8IO4nLLUdI3IlT5b6A-L1xV5IUIZu2GYM5VhluaOLwYePoAvQbdqxj8z~UvgwJLCmUktodh2MhPluMAbVf17cTyTh7uT2hFaig5dxOiSNhqE3pxV-R3Xyqf3ONgPB3xTi0ILr5FzKyb0sKpVq9QHVEUZI57XoxwVrnGImidOHvgJ1RGYDCgmBHbNO3UGWhps55Oi68yBNFUyCZWUexx9DIG0-Czt11e2qTBSjZLh~grdaE~LI0neHbMM~UsFoJFxSQTxtFqdkn56k10v0Un1EiMjkb5V5ssFaOwQmjZFMWBoxNWspgjk9U8bpyiEGsPg__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Tubi",
-   "date": "2026-12-11",
-   "link": "https://tubitv.com/movies/463015/headhunters",
-   "rating": 74
-  },
-  {
-   "title": "Spinal Tap II: The End Continues",
-   "type": "Movie",
-   "year": "2025",
-   "imdb": "tt20222166",
-   "tmdb": "975225",
-   "poster": "https://cdn.movieofthenight.com/show/17337939/poster/vertical/en/240.jpg?Expires=1827305080&Signature=QKVM9iqPMKx5MsaCvmXU2NSHXCpTgOOua57EJn1P5vKHPKc38UvzYoaav97axam99IT2cTSjEWVtDYq~RO6PyucNyO6S2OKzrKpOHiKY61ajghXkXQ7vPbcEQf2DGJoG758hCAKMmvzWShIp9zaBgfMPu4dN4-ymaAaZZSkK1tXUfl9LBH-CNySmEzj5RPmTh0iXkwjk1Wcv9rKRdAIM1BoAujIjglJJDzRGAFZkQVcBszUyomAiYUByhhUxGj8tGD9KnIejNSuvZdXaqmYe6-ACqBKAzd-0WBl6ZYFz0AvDQLLMpJwAFt4OAJHRnm2TRPlCldFGOj17ZIBuZLdK7g__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "HBO Max",
-   "date": "2026-12-11",
-   "link": "https://play.hbomax.com/movie/f3bf7c8f-1c44-4a35-9bb2-8f583c5e90bb",
-   "rating": 63
-  },
-  {
-   "title": "The Gospel According to André",
-   "type": "Movie",
-   "year": "2018",
-   "imdb": "tt7218804",
-   "tmdb": "491052",
-   "poster": "https://cdn.movieofthenight.com/show/100058/poster/vertical/en/240.jpg?Expires=1818633787&Signature=KSVp4QHMSpTHu4zEh50No95HKuVJQpYTK1WwRgzyblQcdgVbEIkddqR~MW~v-3UStgIb1ZQ~2MwYXIXzQh~ix1ZjkUVpLX7o2uM2Fw8YDaZwFolQYtZI4NjvDfEIIdceI0T0YLERz0e7tUSeSvs6DMQTrg-ylAFnRnj8tR-RuhbFMTFZC8Ks0RISLR91-pE5xnFvQJ6O-ZpaGffFPpM3QZ3zoUvxWHi25n8HjUJ4nCMU3DF5U3dTWcaLyyzibEFXyY0R7XF1b~mchkyxkRRH-sFBwa3y8cYqu7VOOFrNRw4SO~kWNzL7OQAoi~6MV52kfsb3OG0TXL8jsf-V0sy5YQ__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Tubi",
-   "date": "2026-12-11",
-   "link": "https://tubitv.com/movies/591153/the-gospel-according-to-andr",
-   "rating": 56
-  },
-  {
-   "title": "Apocalypse Later: Harold Camping vs The End of the World",
-   "type": "Movie",
-   "year": "2013",
-   "imdb": "tt2488036",
-   "tmdb": "270606",
-   "poster": "https://cdn.movieofthenight.com/show/279111/poster/vertical/en/240.jpg?Expires=1821657805&Signature=Cwob2USFRz9qfqZjKJGfMTCppYh62UFllx~xoNSIxCKorjNZlqKzwKsMeKBQm7KK8Z7AjCh4PkTbPimScjB5mXFCRfa3U0vXOJLZhBRR~-2t4PdyqYw4CLOybJwj5kytPR0CNfpMvdd0x5lldr6xeGQZZqOXaSpMo-P5tMSKs4Da1TarAZ9eNqM0h~V0cdtPbJXygoDUIzple~RyUrVCaNela-okmQ8ONq4B6lts5lN~uWZx-Re4jrRM31uBgMh0GGxw3rX-0vGkBOh~6YvQ181~CNqxFHo7-WeJQjfsSsXLl52HQmP8rrWQ2LlyHQ2xuEx5gQBTsKKz5qfyFhO3IQ__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Tubi",
-   "date": "2026-12-12",
-   "link": "https://tubitv.com/movies/286022/apocalypse-later",
-   "rating": 0
-  },
-  {
-   "title": "Hannah",
-   "type": "Movie",
-   "year": "2018",
-   "imdb": "tt4432006",
-   "tmdb": "468287",
-   "poster": "https://cdn.movieofthenight.com/show/75570/poster/vertical/en/240.jpg?Expires=1819936466&Signature=kRFQKb~0HGHyG~fc7I-6WA54i-Bu7YAGHLTvz3GiY8go0c0pGFEk0fXIROruVmk4jaMwnakCtmPcVxHZIeq6bL4lpP~wYIX0UWBtN4UwExDzMuUeL-cTl5w7FOZp5j8pe~Zh9Pu208B-5eUXIbK623WLusvHNI~75QY4910RvhVQjkwsvF5BVBOTzA7bP3i~8FFXMceDtTuQYh4CKx5nw5XMsJ2Bd5KTHy-FDAIDdo7Zll93QF2IM9W01JBbCt3K2BlqrRlvWeSFSgNtNvhiKOKoB~P0QaZyGQAXA-i9qmpl9t6hP3W53Q5riqPIANbQFRa9teHvOUF6-ahjTBsvvw__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Tubi",
-   "date": "2026-12-12",
-   "link": "https://tubitv.com/movies/501864/hannah",
-   "rating": 58
-  },
-  {
-   "title": "House of Knives",
-   "type": "TV",
-   "year": "2025",
-   "imdb": "tt35667442",
-   "tmdb": "284889",
-   "poster": "https://cdn.movieofthenight.com/show/16253349/poster/vertical/en/240.jpg?Expires=1824272593&Signature=OYsccCVKbcMMN-OEisBDQd-47ca~-nA9T9Yp59A4z4lEEAWqruDrzu86dGFAaEIuKIDZOdIiJ~NWG6JIyk-we7ANXMLbDYtHgHTh7tau88YkHQ93-R~kni3vbUeEEAUQ3SdrUVqEPfd4yT8S-lGBIqHB1KkfAd8RdMhejKPJqLVnErZDtbqTheZHFj8Z48TEmCwUJSJfe9TPX0-Qs4s8JI6NK-yE-XpHRf3aDyYlwIn84QaQ~ctLtt6Ejo7x2uHH1lA~Tq-WbvPpjK4NkbBWKPxSxtYl3po96iMCAam3Pakt9OEAuTzff7XnUgvWxYEKGFQvlv0mW61dTi1ndXH7ig__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Hulu",
-   "date": "2026-12-12",
-   "link": "https://www.hulu.com/series/house-of-knives-df8d6917-c88a-4163-b529-e0fe57d77741",
-   "rating": 51
-  },
-  {
-   "title": "JAPAN SINKS: People of Hope",
-   "type": "TV",
-   "year": "2021",
-   "imdb": "tt15569106",
-   "tmdb": "135144",
-   "poster": "https://cdn.movieofthenight.com/show/22094/poster/vertical/en/240.jpg?Expires=1820198110&Signature=TWH8HxHkbG0BHw5Prk~74iLlZ0JzHwb~BmRACpNI54jTY-k6USFfY5pMLQNUAmkZA-MeFEQekcooQnb0cU5tjFvU8vpjcKj1weKzp98vXZ4G2tG3WjLtPduJHlNU8wR92eI5m00B2m79Ukoi1Oixt4O5dA4QzkPIdVWfp4zNWuk6odJYAozrrDg~wxDqMqZCeD3xwwv5znXUqxZUafjeJ6TltZ1~g~G9HZNyIYQUu2oOXhM6pf4l2t6qvYYdav0cgzpfPsgAYZVKxmX6kZf5g2~pS9McO8FajGelIDzSG3hAFA7KgGXCJHxgXBv-Schl~ZzbSgYSz1wBIGmzp00AHg__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Netflix",
-   "date": "2026-12-12",
-   "link": "https://www.netflix.com/title/81477445",
-   "rating": 56
-  },
   {
    "title": "Top Gear America",
    "type": "TV",
@@ -151,6 +67,18 @@
    "rating": 53
   },
   {
+   "title": "Love Spell",
+   "type": "Movie",
+   "year": "2021",
+   "imdb": "tt9122672",
+   "tmdb": "671119",
+   "poster": "https://cdn.movieofthenight.com/show/185238/poster/vertical/en/240.jpg?Expires=1820598950&Signature=QqHch0JADKTCruGEA~TycwsuEE~XAI2cKnE4tJjdyi2WtpYaBxZnHqzUhZHGPnpENGuJwSfDIi~~Y8lczJkq96yKgdaYXqPYggABKJbZGih5Pxwi3XoczZ43-Is9blwKKbfea-d60Uub5JSZyxr2ODdE7KaVoDiANKbVvy9KzATGJZQRPwCoyJULKfzEabquYLl61eyNDw8505859ZlivqWpazBOwPNAWrKhn9F5dvdkoQ0t7pqPluiNBVaHMqF-3EoHL55jFukxeBeNa2jzCCCr1l6hoNkgQDHM-D~fBBeJatdOQgg6MzgXPz~4C1zigKbKwNsGHY1tAgsK8bNX4A__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-13",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.e3936c87-867d-43fa-a6b3-329f29a81bcf",
+   "rating": 49
+  },
+  {
    "title": "Mack & Rita",
    "type": "Movie",
    "year": "2022",
@@ -161,18 +89,6 @@
    "date": "2026-12-13",
    "link": "https://www.hulu.com/movie/mack-&-rita-847ecdfc-42dc-4679-92fd-7ddfb1ac017d",
    "rating": 49
-  },
-  {
-   "title": "NBC Nightly News",
-   "type": "TV",
-   "year": "1970",
-   "imdb": "tt0231035",
-   "tmdb": "826",
-   "poster": "https://cdn.movieofthenight.com/show/27805269/poster/vertical/en/240.jpg?Expires=1827698771&Signature=CdOAf7sXMG7Pmgd744895UjbWqmbSRymu7OHC1lfoA20w9kkfgqtXC8DTWq0GIl8i7UtfcGokeuqRVmbwKDyfX-afkQJ5tnhwA~uy0J9mchwFQlwLoMgF0k560drfWLjf1XIzb7KHQDKmikRQrHjZ4omWkjUYIwu2PHCc5-hwUtMhSUWW3kONIoRnWqUSuCiJKdbSGkGcvcN8Reatu7Nzorpul~kFUgdm-QTmTF0-BuX~Vdhpdf4vYng5D5Xms2cjzNb9uyDG87dFeT6Vg5yFZ1vVn5wgCiNiQcNHkspodpNJ3R0x1-y~XddI~I0h24iMq5~8FDWrwkS1Od1yPqMnw__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Peacock",
-   "date": "2026-12-13",
-   "link": "https://www.peacocktv.com/watch/asset/tv/nbc-nightly-news-with-tom-llamas/5179882095261176112",
-   "rating": 53
   },
   {
    "title": "Smash His Camera",
@@ -209,6 +125,18 @@
    "date": "2026-12-13",
    "link": "https://www.netflix.com/title/80091880",
    "rating": 60
+  },
+  {
+   "title": "Tommy's Honour",
+   "type": "Movie",
+   "year": "2017",
+   "imdb": "tt3467914",
+   "tmdb": "399217",
+   "poster": "https://cdn.movieofthenight.com/show/77712/poster/vertical/en/240.jpg?Expires=1819416633&Signature=ZfDKlCjnIz1wN90UaiEOUkgObTt7169jZTpZMDABmMsfvocs5HBtvQkHnWD9bE9WVeLlC8iH4aOrKyQxrC0xVfy58xDro55WNi0wyGENmyPfRIWMu8OlbcUZkvLqFp85wNEaoLJh8MxwMny-oRzfNGfLx0bXF9LKWC5zM8qH0aAJe8bpAvC4VlBWm2-v6ViDlqARRhwdkNRZch9XJNnpNAE7dX7sDrp5eR1NWGXoMmBB9gc1El8L~lb3wTI0DFz87924uuJjj2V2U6GoJmKW6z2agDWYWWiUmFxC9pDJFDMZTU1dVsQUjk0CL2JMZlGSUzwJkqeAGYNdVcqwGDi60w__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-13",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.963892dc-7525-4809-bb6a-de52e614c245",
+   "rating": 58
   },
   {
    "title": "America's Funniest Home Videos",
@@ -256,7 +184,7 @@
    "service": "Tubi",
    "date": "2026-12-14",
    "link": "https://tubitv.com/movies/497646/attack-from-space",
-   "rating": 37
+   "rating": 38
   },
   {
    "title": "Bar 20 Rides Again",
@@ -305,6 +233,18 @@
    "date": "2026-12-14",
    "link": "https://play.hbomax.com/show/550ba4e1-d2cd-48e6-8018-188a9eb1df22",
    "rating": 72
+  },
+  {
+   "title": "Crazy Inventions and Daredevil Stunts",
+   "type": "Movie",
+   "year": "2014",
+   "imdb": "tt37946653",
+   "tmdb": "1634571",
+   "poster": "https://cdn.movieofthenight.com/show/27810429/poster/vertical/en/240.jpg?Expires=1828069948&Signature=AMQ-wpoNl0W6xGhbKYUuZ6dDF74fytwnSSlKB7jBtbpvq-dY3BMNy41bimCbGqc5qgx0Zze49AmxyFMJ4Imz47exQi7bekSHc6yOMmAku3ff7mfOsX1nngnrUk6mjvo43FxtiDbXQ36B5n-I6ytGpMUTR33-NfOuu2j9Na734xgzZZz45jwX-8HvkNo0YTQn4yvYG1NZbCGXqt9rq8YvWRxTWu~Jl5YnR-7h~-O0lxCRJmdrILHdCJvwBxYSH5AvScQeqnkM~fmRP8PHm8NlXSFX6tHC3qYSwkuho1KB6WW428imBzN0j-UmcodSMw2scDzuMc6VbvBgSz8AJXyGqQ__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Tubi",
+   "date": "2026-12-14",
+   "link": "https://tubitv.com/movies/697532/crazy-inventions-and-daredevil-stunts-risking-lives-and-credibility-for-the-cameras",
+   "rating": 0
   },
   {
    "title": "CyberTracker",
@@ -460,7 +400,7 @@
    "service": "Tubi",
    "date": "2026-12-14",
    "link": "https://tubitv.com/series/300002309/holmes-on-homes",
-   "rating": 64
+   "rating": 54
   },
   {
    "title": "Hop-a-long Cassidy",
@@ -559,18 +499,6 @@
    "rating": 45
   },
   {
-   "title": "Love Spell",
-   "type": "Movie",
-   "year": "2021",
-   "imdb": "tt9122672",
-   "tmdb": "671119",
-   "poster": "https://cdn.movieofthenight.com/show/185238/poster/vertical/en/240.jpg?Expires=1820598950&Signature=QqHch0JADKTCruGEA~TycwsuEE~XAI2cKnE4tJjdyi2WtpYaBxZnHqzUhZHGPnpENGuJwSfDIi~~Y8lczJkq96yKgdaYXqPYggABKJbZGih5Pxwi3XoczZ43-Is9blwKKbfea-d60Uub5JSZyxr2ODdE7KaVoDiANKbVvy9KzATGJZQRPwCoyJULKfzEabquYLl61eyNDw8505859ZlivqWpazBOwPNAWrKhn9F5dvdkoQ0t7pqPluiNBVaHMqF-3EoHL55jFukxeBeNa2jzCCCr1l6hoNkgQDHM-D~fBBeJatdOQgg6MzgXPz~4C1zigKbKwNsGHY1tAgsK8bNX4A__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-14",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.e3936c87-867d-43fa-a6b3-329f29a81bcf",
-   "rating": 49
-  },
-  {
    "title": "Master Samurai",
    "type": "Movie",
    "year": "1974",
@@ -581,6 +509,18 @@
    "date": "2026-12-14",
    "link": "https://tubitv.com/movies/536580/master-samurai",
    "rating": 0
+  },
+  {
+   "title": "NBC Nightly News",
+   "type": "TV",
+   "year": "1970",
+   "imdb": "tt0231035",
+   "tmdb": "826",
+   "poster": "https://cdn.movieofthenight.com/show/27805269/poster/vertical/en/240.jpg?Expires=1827698771&Signature=CdOAf7sXMG7Pmgd744895UjbWqmbSRymu7OHC1lfoA20w9kkfgqtXC8DTWq0GIl8i7UtfcGokeuqRVmbwKDyfX-afkQJ5tnhwA~uy0J9mchwFQlwLoMgF0k560drfWLjf1XIzb7KHQDKmikRQrHjZ4omWkjUYIwu2PHCc5-hwUtMhSUWW3kONIoRnWqUSuCiJKdbSGkGcvcN8Reatu7Nzorpul~kFUgdm-QTmTF0-BuX~Vdhpdf4vYng5D5Xms2cjzNb9uyDG87dFeT6Vg5yFZ1vVn5wgCiNiQcNHkspodpNJ3R0x1-y~XddI~I0h24iMq5~8FDWrwkS1Od1yPqMnw__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Peacock",
+   "date": "2026-12-14",
+   "link": "https://www.peacocktv.com/watch/asset/tv/nbc-nightly-news-with-tom-llamas/5179882095261176112",
+   "rating": 53
   },
   {
    "title": "Nomads of the Serengeti",
@@ -955,6 +895,18 @@
    "rating": 28
   },
   {
+   "title": "The John Wayne Story - The Later Years",
+   "type": "Movie",
+   "year": "1993",
+   "imdb": "tt35655968",
+   "tmdb": "284330",
+   "poster": "https://cdn.movieofthenight.com/show/27843030/poster/vertical/en/240.jpg?Expires=1828212532&Signature=lN1IS4qJBxvhiwbTvbBIjQVlp7BIFadq1Nf19OvspE4T3jslCHvowrvOYjhWeaIWnbGt~vErBG7WS1r8q7CTcAYKZndzKwIrlcucBV9wqhcU2G6seTFlar-2aXcXVUtshNAti6SRtTGcBhYKmS1NR0iP3~QshSB3hu1qIxUz3PjhUmv6CiQiwCf2P4TrhhZ2jfchpivmZG-GztVzT9EySj8jcvp~E~or4xLYKLrqabYRcOeTp3CV7~G~TzkWLi-GCSvgoF6BKC4IHJUsxpAUF7i~yNkerMmvUSli4UXi4vyTyfqGTr9u-jjNkCDuH3Rr9WuytiAanNELYPbMGgpciw__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Tubi",
+   "date": "2026-12-14",
+   "link": "https://tubitv.com/movies/494687/the-john-wayne-story-the-early-years",
+   "rating": 0
+  },
+  {
    "title": "The Lion Tree",
    "type": "Movie",
    "year": "2010",
@@ -1049,18 +1001,6 @@
    "date": "2026-12-14",
    "link": "https://tubitv.com/movies/494686/to-catch-a-yeti",
    "rating": 24
-  },
-  {
-   "title": "Tommy's Honour",
-   "type": "Movie",
-   "year": "2017",
-   "imdb": "tt3467914",
-   "tmdb": "399217",
-   "poster": "https://cdn.movieofthenight.com/show/77712/poster/vertical/en/240.jpg?Expires=1819416633&Signature=ZfDKlCjnIz1wN90UaiEOUkgObTt7169jZTpZMDABmMsfvocs5HBtvQkHnWD9bE9WVeLlC8iH4aOrKyQxrC0xVfy58xDro55WNi0wyGENmyPfRIWMu8OlbcUZkvLqFp85wNEaoLJh8MxwMny-oRzfNGfLx0bXF9LKWC5zM8qH0aAJe8bpAvC4VlBWm2-v6ViDlqARRhwdkNRZch9XJNnpNAE7dX7sDrp5eR1NWGXoMmBB9gc1El8L~lb3wTI0DFz87924uuJjj2V2U6GoJmKW6z2agDWYWWiUmFxC9pDJFDMZTU1dVsQUjk0CL2JMZlGSUzwJkqeAGYNdVcqwGDi60w__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-14",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.963892dc-7525-4809-bb6a-de52e614c245",
-   "rating": 58
   },
   {
    "title": "Tornado Warning",
@@ -1289,18 +1229,6 @@
    "date": "2026-12-15",
    "link": "https://www.hulu.com/movie/bones-of-crows-615ef0f2-652f-42b9-b2ad-d74401765b27",
    "rating": 57
-  },
-  {
-   "title": "Bunty Aur Babli 2",
-   "type": "Movie",
-   "year": "2021",
-   "imdb": "tt10569922",
-   "tmdb": "666390",
-   "poster": "https://cdn.movieofthenight.com/show/37999/poster/vertical/en/240.jpg?Expires=1820562682&Signature=Shusb7lKSnUTx9PPH47w3gDhBQ3~WH6nroew3CFlDNMxzhy1Ek2LGTaXNG8j8G8h2PrJh6bbebbPQI4KU1hHb~awRdTB8Q0cLc89A~uh5fegWpOfTjRPaGl-UbqYI25eVkYaDA7Bs2V7ITcaB4oxhDBuVXaqz7HsNglUpCuVrPfGTZ~2Zd2Yx~~Krj7wHfTD6OH46x6N-5-Gt49GdAamHCZGCpdRViqO3Aqtbqv2ePTXzbYmlkRAYDBjQbRobZbe7yYTa4KsqQSz-MVkIOaXgoo~XrJAGG5cSHk6MBc8nDdurZjPKG~~nN~LOJf9JtgNdpbR3T4ITsT0JxLMxLsouQ__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-15",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.cd680b9e-4c8a-45e0-bfbb-d36ffea8e02e",
-   "rating": 42
   },
   {
    "title": "Casting Crowns: Home by Sunday",
@@ -1744,7 +1672,7 @@
    "service": "Tubi",
    "date": "2026-12-15",
    "link": "https://tubitv.com/movies/100049203/queen-the-story-of-bohemian-rhapsody",
-   "rating": 57
+   "rating": 48
   },
   {
    "title": "The Wives He Forgot",
@@ -1853,6 +1781,18 @@
    "date": "2026-12-16",
    "link": "https://www.netflix.com/title/80099092",
    "rating": 59
+  },
+  {
+   "title": "Bunty Aur Babli 2",
+   "type": "Movie",
+   "year": "2021",
+   "imdb": "tt10569922",
+   "tmdb": "666390",
+   "poster": "https://cdn.movieofthenight.com/show/37999/poster/vertical/en/240.jpg?Expires=1820562682&Signature=Shusb7lKSnUTx9PPH47w3gDhBQ3~WH6nroew3CFlDNMxzhy1Ek2LGTaXNG8j8G8h2PrJh6bbebbPQI4KU1hHb~awRdTB8Q0cLc89A~uh5fegWpOfTjRPaGl-UbqYI25eVkYaDA7Bs2V7ITcaB4oxhDBuVXaqz7HsNglUpCuVrPfGTZ~2Zd2Yx~~Krj7wHfTD6OH46x6N-5-Gt49GdAamHCZGCpdRViqO3Aqtbqv2ePTXzbYmlkRAYDBjQbRobZbe7yYTa4KsqQSz-MVkIOaXgoo~XrJAGG5cSHk6MBc8nDdurZjPKG~~nN~LOJf9JtgNdpbR3T4ITsT0JxLMxLsouQ__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-16",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.cd680b9e-4c8a-45e0-bfbb-d36ffea8e02e",
+   "rating": 42
   },
   {
    "title": "Castle Rock",
@@ -2237,18 +2177,6 @@
    "date": "2026-12-17",
    "link": "https://tubitv.com/movies/100049338/meosha",
    "rating": 0
-  },
-  {
-   "title": "Produced by George Martin",
-   "type": "Movie",
-   "year": "2012",
-   "imdb": "tt1919404",
-   "tmdb": "132593",
-   "poster": "https://cdn.movieofthenight.com/show/144920/poster/vertical/en/240.jpg?Expires=1821616099&Signature=jo~i7OFku9YGYB9Oz54SanknHS24LAK8HoNlU8oATZDjFzAXDN~-d16rq6z3b~gBZG8ZQhIKOBOjDSQosQOeI4pDiia-tbOJKllLS8m-2kuug79bipOCl5ZkrsmyGJSjBU5Ck8XjbIZkLRQOKUTcUskO82tMVoKwB~wABzi3e~ioEIFZ97eXSqo-wULXe1Z0S8XJ1P4ZTA4lBO1cJd60HREDuMC8C6~J2aXqPxKl4M3JUzUrBtrvHW2DislPAu0riQrw6JaB2~9IZwkpDY-a-M9eQmZkXDXguMDBN9U5F-b-X7chp-JlKkf6kXuJPpvf2SNgsvO3MHgxnlzEyScP5A__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Tubi",
-   "date": "2026-12-17",
-   "link": "https://tubitv.com/movies/494156/produced-by-george-martin",
-   "rating": 50
   },
   {
    "title": "Saturated Fats",
@@ -2947,6 +2875,18 @@
    "rating": 49
   },
   {
+   "title": "Daryn's Gym",
+   "type": "Movie",
+   "year": "2022",
+   "imdb": "tt13582950",
+   "tmdb": "924124",
+   "poster": "https://cdn.movieofthenight.com/show/335283/poster/vertical/en/240.jpg?Expires=1819922891&Signature=RI74BPBTg2zX93CcJOGkK8MTGbEayNPW-fWSPw8jIVdyUSvYc6KPTeEU01JPMUkwoI75M90X6XX6CvU87dmFZXXZUcAuhhYxp4zdZKklFKOQn0lJVPscKrMv3dWVvJrFd5Z4XcMCw9RafRTDB0yQFtCr7-6OZzBeAjvDl86-OzjQCUrhdZq6DPm~tGD5MIEPHLtYTOaYGvsuX3MTJkFl49qSR~5G8DWOKXbRlnLyJLojRehnIuUIsZYiWtb-XY3IL2llOmQeuO~YNb6JZYx92tdv9qnzcgXZVqITKxldHDl4ZHP3-TAPXPEoU97ms4ZCq6F8~jpdPPePd4KvhSwwJQ__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-23",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.df8a37a1-b5b0-45b9-9307-e94ffa471f09",
+   "rating": 0
+  },
+  {
    "title": "Into the White",
    "type": "Movie",
    "year": "2012",
@@ -2993,6 +2933,18 @@
    "date": "2026-12-23",
    "link": "https://www.netflix.com/title/81511780",
    "rating": 67
+  },
+  {
+   "title": "Surviving Gaza",
+   "type": "Movie",
+   "year": "2022",
+   "imdb": "tt20834068",
+   "tmdb": "1027458",
+   "poster": "https://cdn.movieofthenight.com/show/1135289/poster/vertical/en/240.jpg?Expires=1820223071&Signature=UqBcqYxA0ROHS0GYBF6e7flnxXLnLHFdPRpsQkU1SKjZV71UXi8nC2zc5L5fQ8ranHxU1XdC~SjWiGJGYmLGhT44NIsschdxYSP53ZNB3UCo-pvbsz8JQnUkedKMpEzK6L~oaRKUF9xgcmDPUPnPQARaqewQKEmlRmnJJaVfRfdWmEeHM8orTxqc7ulzTLezKRxsgU5bf-4r5kSWfX7-Odw9sYPlkzMNGofUsC4E6kTUAIf1EiyBH8O0MVB~jv6Zidnkzx-9vmxmysBKJ2T4y4vOv-8DsajidoftKCmCen6N66lhSH8nOKPUrUGQlpWKlGsKiT20oPwZU1teZeHp4Q__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-23",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.5ba56ee0-b911-4303-bcc3-e0f45e387f1a",
+   "rating": 0
   },
   {
    "title": "The Good Mother",
@@ -3352,7 +3304,7 @@
    "service": "Tubi",
    "date": "2026-12-26",
    "link": "https://tubitv.com/movies/100057448/cut-n-it-up-chicago",
-   "rating": 47
+   "rating": 0
   },
   {
    "title": "Danika",
@@ -3964,7 +3916,7 @@
    "service": "Plex",
    "date": "2026-12-30",
    "link": "https://watch.plex.tv/movie/adios-sabata-1970",
-   "rating": 60
+   "rating": 58
   },
   {
    "title": "American Ninja",
@@ -5464,7 +5416,7 @@
    "service": "HBO Max",
    "date": "2026-12-31",
    "link": "https://play.hbomax.com/movie/95d4f095-93b6-4b03-b198-c55822b0fec8",
-   "rating": 71
+   "rating": 61
   },
   {
    "title": "Catch Me If You Can",
@@ -5887,6 +5839,18 @@
    "rating": 28
   },
   {
+   "title": "ETs Among Us 6: My Cosmic Journey - Revelations of a Psychic CEO",
+   "type": "Movie",
+   "year": "2020",
+   "imdb": "tt13108806",
+   "tmdb": "787450",
+   "poster": "https://cdn.movieofthenight.com/show/261164/poster/vertical/en/240.jpg?Expires=1820694406&Signature=k9ibQYQ8W~BVMq-2Auee~8vkHMHhrMtBWeAv8DtROn8t95A6ERD7BvpuwQq2yw7rxdbjdenL-UEEVVLCPMRZSUOyGNTWk-gAhO4sDqCaebJikwR1yKAZkWQuJ3KtEkv15ics57dDIRneXPHHuFtt~45U-hM6AUlCDFBdVFnEWNcaW7WceAUaqDmf3s92NIwggojdCveWxPgpmO5qWaPDhAzoFUCbhKeIR7KQKAok23GQG973N~nA13sGGPSmmuJOyLJjEVJktm5aQe7ME4-DGY~BSvF4wlwpb7AArdL9u1s-FJf25rvtw9UDE7SsWrAcV7P7SRTPo2Q5p79EihfQGA__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Tubi",
+   "date": "2026-12-31",
+   "link": "https://tubitv.com/movies/578833/ets-among-us-6-my-cosmic-journey-revelations-of-a-psychic-ceo",
+   "rating": 0
+  },
+  {
    "title": "Far from the Madding Crowd",
    "type": "Movie",
    "year": "1967",
@@ -5969,6 +5933,18 @@
    "date": "2026-12-31",
    "link": "https://play.hbomax.com/movie/a5214570-8669-454e-8527-b06857eff98d",
    "rating": 60
+  },
+  {
+   "title": "Foreign Letters",
+   "type": "Movie",
+   "year": "2012",
+   "imdb": "tt1492841",
+   "tmdb": "176069",
+   "poster": "https://cdn.movieofthenight.com/show/140378/poster/vertical/en/240.jpg?Expires=1822118395&Signature=CKpNMCMcT5I7rldP56ug2bQFX8oyXqgHjJ3nfTW5fVhPp2DaJrU2TYf9DopOQVa9bfu5CkHpjd8fub37cEqT3xzbq69vtF4~kvt-94ZdY18-oZj~sDTA2QKwb1oPgho21BsRCj3flY5n9VcxJOk-MsJ~83mHQvb72bdoWERSATCdp7YCs9~5Ll5qesRhGmfNv41YLxaR8w5T0jmdls-jf1iQybf5JeCyjYmga~xCZE8vefEaFVC1IFrx1uw0kP4LuJrUZxLjzbqdQleCCUQaYIfem82ssAsR~04G4QZoDM3paSQhRFM7VVW6F4HLaeIuZpCHa95lHc1XRJ~HIz~jdA__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Tubi",
+   "date": "2026-12-31",
+   "link": "https://tubitv.com/movies/460185/foreign-letters",
+   "rating": 50
   },
   {
    "title": "Four Christmases",
@@ -7267,6 +7243,18 @@
    "rating": 76
   },
   {
+   "title": "Ocean's Eleven",
+   "type": "Movie",
+   "year": "1960",
+   "imdb": "tt0054135",
+   "tmdb": "299",
+   "poster": "https://cdn.movieofthenight.com/show/12928/poster/vertical/en/240.jpg?Expires=1821918847&Signature=A1ep71cDtWwvbQXMZc0A-FTNk-TNpN2uegwPo~j0evBEHtzOuuDoH5hLq5rfAKL8C2-LouCakge7xjb40T1v8d-mKhQAt0lDQ4peAEv8Vw2Rbt7ZV4VuDxrx9AoJTRUZFx0aK1UMgferlqkxDHauFSe536YXnXAoH3UxP-QaWt3a2nQlrQl5mCw6e~sJsZtOYq7clRsgsVrToCZpv4l1n3Yfub8atT8pt4vGvXn6hwC2ik0ULsPqKA91lEv2wbe9H7EZT1-4~6hGH6dpLfrQGUwsXozYNz5QOhWRhG~sL0zKJMgRsTwrrKOmkGgFajOZr5pCQgmc79y4mxqGmd6C9Q__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "HBO Max",
+   "date": "2026-12-31",
+   "link": "https://play.hbomax.com/movie/faabf574-5f1e-40f4-84e3-c5940f11e412",
+   "rating": 64
+  },
+  {
    "title": "Ocean's Thirteen",
    "type": "Movie",
    "year": "2007",
@@ -7793,6 +7781,18 @@
    "date": "2026-12-31",
    "link": "https://watch.plex.tv/movie/second-best-1994",
    "rating": 58
+  },
+  {
+   "title": "Seconds to Spare",
+   "type": "Movie",
+   "year": "2002",
+   "imdb": "tt0304680",
+   "tmdb": "123158",
+   "poster": "https://cdn.movieofthenight.com/show/134207/poster/vertical/en/240.jpg?Expires=1820727799&Signature=fPdW~o9mGwXEMQvoOEANVsFSCSVqNAX~n5QdHaQ5uLz3TOFEqeYun-J1b9vYhM0dmZXno52bgl-kbk2CiYHEF9KRFXLlf3QLIq4vsWZ1b4yTvnai2vLsCngCKaVFRLZpkKXkwv9zjdi1lx-VrobqAmbYpPolZEiQ3cTZZkIQ~N5Hxvy7z7BAuP6vBAUvql02mZTO8zpE1X6F8BVvQG~xEC6nD4MMC6JxRpcMrJeRpK0wrHYfLXJ1cODlsYYDnZbU1brFIQJNBxz9HJ2vxEI6ybc7ZoIl77EFo7a7gprAP0GUZeOIhgCFCd7bS7a6VrZnKcSizbFeO03-jWmzgLAIVg__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Tubi",
+   "date": "2026-12-31",
+   "link": "https://tubitv.com/movies/100021172/seconds-to-spare",
+   "rating": 47
   },
   {
    "title": "Secrets of the Royal Servants",
@@ -11849,45 +11849,9 @@
    "date": "2027-01-04",
    "link": "https://www.netflix.com/title/81598066",
    "rating": 70
-  },
-  {
-   "title": "Cocote",
-   "type": "Movie",
-   "year": "2017",
-   "imdb": "tt5708028",
-   "tmdb": "467398",
-   "poster": "https://cdn.movieofthenight.com/show/130386/poster/vertical/en/240.jpg?Expires=1819335335&Signature=W732wXZe~kVnS9pYRbewPjbTLdgsfcXIjCfntLVaJ~qJ5MYgLxnDPHfeE7xVaSxIJ3umY4QDXqBxpRYni-IeEEDqgoJHzMMBl20dXpHF8Nh2iC5aDvsUvg6PZ19dSmWdAtmwCoMkbGxL~kuU7IbDw0iZ~2Y159WJILkMCsWdb3ySaoY6Qu1Fwk2o-adVfpb~wJ4RFD~Lq9nl0IqO5z8ADTL9PT2efpvqIrZCpTEmDSdsAmhZ5lcA2z0HdiKDzJAm-NJUYoUCtK2NuCa1RHKH~WzrXNpfk9Gn1wQjHuTd828AScXvpQlKkT6czkYU0fcAD8M61Us5Rb9dZ57uTtzdBg__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Mubi",
-   "date": "2027-01-10",
-   "link": "https://mubi.com/films/cocote",
-   "rating": 53
   }
  ],
  "arriving": [
-  {
-   "title": "Eastbound & Down",
-   "type": "TV",
-   "year": "2009",
-   "imdb": "tt0866442",
-   "tmdb": "8624",
-   "poster": "https://cdn.movieofthenight.com/show/850/poster/vertical/en/240.jpg?Expires=1820656177&Signature=AaoU4R4Rlu7BTBy3XMmdxiS20tnSHTdiZmNf5ApwFfJSPkoimA7hxulfhMzUVbKr2uNmUV3aIV2diu0S1NE37i1cQXfXVuoXo8k0amkCeKMBCaAk~5B7cgEH9QGX0NW8PBiZc80Pr67TS4sapGJrtKI8wiv4Owf99labpGilMi30Ni9-1r8IXyo~-x0bnBDi5tMttHKA~1-yiqfgcYFMxG6acbVW9WfPb7tHTryhfuxcJlbCKjSR58wKfeoJYRDM2EWVJxR2ahqQhmUAM~-I-tWIMONsm8vE7bJwmqJ5f4MUyiWKthxBqGFCxmamoUbsgXuWD01kGudJJmiGOuyq7Q__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Netflix",
-   "date": "2026-12-12",
-   "link": "https://www.netflix.com/title/70157439",
-   "rating": 74
-  },
-  {
-   "title": "Phoenix Jones: The Rise and Fall of a Real Life Superhero",
-   "type": "Movie",
-   "year": "2026",
-   "imdb": "tt39367996",
-   "tmdb": "1629043",
-   "poster": "https://cdn.movieofthenight.com/show/24975434/poster/vertical/en/240.jpg?Expires=1821956535&Signature=LPxsDipG03UK6KFgxZDO7gPnPJNMoK9-6KocQ~0Z2qX-Qy~TMlUmdWOEvhGAu6wXxYxCkTNeg-d7AIAtrfBAmyq~IsjY7WhJN0WvFW2qbSGUJ6cqWQ5G6qfcK-GTgSC6pvwW9SadJWNqOBjeFbxefUX0tzuuTWoUHhWhaF4O5Cc~YiIobI2xkk52A~Necq7J7P~dotLZ2Lns7~Tbil5ZvcCvS9qRhVaNO6ZqUh4L4pBNsUNSX0Utq1Ght20jLp7tXJkMWjWpct0DGLz4HMEeuc6dOrFmVnY6socuAyRPRValEqRqBxv3vdRR8q7UCm75kvxsUFgySroGwmr~sfpL6g__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Netflix",
-   "date": "2026-12-12",
-   "link": "https://www.netflix.com/title/83242572",
-   "rating": 0
-  },
   {
    "title": "Girls Like Girls",
    "type": "Movie",
