@@ -28228,6 +28228,125 @@
 "Kevin Lefler"
 ]
 },
+"tt35538033": {
+"backdrop": "https://image.tmdb.org/t/p/w780/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
+"cast": [
+"Austin Abrams",
+"Zach Cherry",
+"Kali Reis",
+"Paul Walter Hauser",
+"Will Merrick",
+"Andrea Miltner",
+"Karel Dobrý",
+"Zoé Bellas"
+],
+"crew": [
+"Zach Cregger"
+],
+"fetched": "2026-12-13",
+"g": [
+"Horror",
+"Science Fiction",
+"Adventure"
+],
+"keywords": [
+"isolation",
+"infection",
+"outbreak",
+"survival",
+"decapitation",
+"snow",
+"zombie",
+"based on video game",
+"survival horror",
+"reboot",
+"zombie apocalypse",
+"courier service"
+],
+"plot": "Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.",
+"rated": "R",
+"rt": "96%",
+"similar": [
+{
+"id": "1141182",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/dQdIj2OYELhLzECWONY932wGRxA.jpg",
+"t": "Die Alone",
+"y": "2024"
+},
+{
+"id": "170",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/sQckQRt17VaWbo39GIu0TMOiszq.jpg",
+"t": "28 Days Later",
+"y": "2002"
+},
+{
+"id": "9599",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/n6nT4SMY6fLozm7AuGySpXUmjry.jpg",
+"t": "The Blob",
+"y": "1988"
+},
+{
+"id": "106845",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/iPunx6eRmwxCDuDGB0N0o1jqADP.jpg",
+"t": "Re-Kill",
+"y": "2015"
+},
+{
+"id": "123105",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/fnmYgr4AOOE09zKa7omPW1FWT8K.jpg",
+"t": "The Bay",
+"y": "2012"
+},
+{
+"id": "11683",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/xxp0qcZ3n2YA53SIzWilDSfIaA4.jpg",
+"t": "Land of the Dead",
+"y": "2005"
+},
+{
+"id": "338676",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/zwIDreu9pYCqKpv4jomqVM9yX1e.jpg",
+"t": "Extinction",
+"y": "2015"
+},
+{
+"id": "1576",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/lYz5UzMJX6pNtu8yAOBxQ32L9Nm.jpg",
+"t": "Resident Evil",
+"y": "2002"
+},
+{
+"id": "23963",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/4wWMvurzg1AoArX57pqsPWwhps2.jpg",
+"t": "Pontypool",
+"y": "2009"
+},
+{
+"id": "399894",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/nHVRzCZe3uHyh3DXhhMT9VcNyoX.jpg",
+"t": "Daylight's End",
+"y": "2016"
+}
+],
+"tagline": "A new era of evil.",
+"tmdb": "movie/1423191",
+"trailer": "https://www.youtube.com/watch?v=mNd1gb19A-c",
+"v": 4,
+"writers": [
+"Shay Hatten",
+"Zach Cregger"
+]
+},
 "tt36463894": {
 "awards": "Nominated for 1 Primetime Emmy. 3 wins & 11 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/3AGZKVr2DPT9H53gYtkSEC1tK1E.jpg",
