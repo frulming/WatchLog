@@ -1,6 +1,806 @@
 {
  "seen": [
   {
+   "tmdb": "300424",
+   "title": "LEGO DC Comics Super Heroes: Batman Be-Leaguered",
+   "type": "Movie",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/7JmTzxQx78PfRKVuQjpG80jjXoM.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "616",
+   "title": "The Last Samurai",
+   "type": "Movie",
+   "year": "2003",
+   "poster": "https://image.tmdb.org/t/p/w342/a8jmJPs5eZBARmnuEEvZwbjwyz4.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "4944",
+   "title": "Burn After Reading",
+   "type": "Movie",
+   "year": "2008",
+   "poster": "https://image.tmdb.org/t/p/w342/jdwSkQu3XirmX18MNj8CqFWsCk.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "13811",
+   "title": "Knowing",
+   "type": "Movie",
+   "year": "2009",
+   "poster": "https://image.tmdb.org/t/p/w342/nO9gTGDNdYnPr9ILKNQmk6EVTVR.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "251516",
+   "title": "Kung Fury",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/f1QpIlCqlFXp1hjnLplXb5irxip.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "4995",
+   "title": "Boogie Nights",
+   "type": "Movie",
+   "year": "1997",
+   "poster": "https://image.tmdb.org/t/p/w342/wnE24UPCPQsQnbBOu4zVE2qaDNm.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "9502",
+   "title": "Kung Fu Panda",
+   "type": "Movie",
+   "year": "2008",
+   "poster": "https://image.tmdb.org/t/p/w342/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "170657",
+   "title": "Journey to the West: Conquering the Demons",
+   "type": "Movie",
+   "year": "2013",
+   "poster": "https://image.tmdb.org/t/p/w342/qhsCEEjT8yOSdFh6pcGHmUGAQiO.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "4858",
+   "title": "The Invasion",
+   "type": "Movie",
+   "year": "2007",
+   "poster": "https://image.tmdb.org/t/p/w342/oS5rMuJXwNZZPx0ojhvjgduglD2.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "20766",
+   "title": "The Road",
+   "type": "Movie",
+   "year": "2009",
+   "poster": "https://image.tmdb.org/t/p/w342/qLaXnLzqleBWQtjvZ6JGVSaKoC3.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "7551",
+   "title": "Déjà Vu",
+   "type": "Movie",
+   "year": "2006",
+   "poster": "https://image.tmdb.org/t/p/w342/wJAz3m9kTbdTWfQ2ZJEFojWKeoj.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "41479",
+   "title": "The Joneses",
+   "type": "Movie",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/5YINGouZK9pmPdMPAHv158eQf3o.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "127380",
+   "title": "Finding Dory",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/3UVe8NL1E2ZdUZ9EDlKGJY5UzE.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "449997",
+   "title": "Netflix Live",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/4Ghn0LSESaPZUFIhgQKrCMfluwm.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "87825",
+   "title": "Trouble with the Curve",
+   "type": "Movie",
+   "year": "2012",
+   "poster": "https://image.tmdb.org/t/p/w342/zLZQVmxOj5kICbS5Pq7rB1cbPvP.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "267935",
+   "title": "The BFG",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/w17Mc2x2olB5CtewznUFxgpvne0.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "607207",
+   "title": "World War II Spy School",
+   "type": "Movie",
+   "year": "",
+   "poster": "https://image.tmdb.org/t/p/w342/6UDh1zMeVtBZmhQvgq6j9fNXHIr.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "8961",
+   "title": "Bad Boys II",
+   "type": "Movie",
+   "year": "2003",
+   "poster": "https://image.tmdb.org/t/p/w342/yCvB5fG5aEPqa1St7ihY6KEAsHD.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "391719",
+   "title": "The Secret Rules of Modern Living: Algorithms",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/17AEcWyF7zhVtmVOSoMhxIaNchC.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "412117",
+   "title": "The Secret Life of Pets 2",
+   "type": "Movie",
+   "year": "2019",
+   "poster": "https://image.tmdb.org/t/p/w342/s9xg4V5EDKiphgIksVJ9gewBM11.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "140300",
+   "title": "Kung Fu Panda 3",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/oajNi4Su39WAByHI6EONu8G8HYn.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "10865",
+   "title": "Atlantis: The Lost Empire",
+   "type": "Movie",
+   "year": "2001",
+   "poster": "https://image.tmdb.org/t/p/w342/oK8yR6xSQreWf1ouP1VpXKwoop5.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "402582",
+   "title": "Handsome: A Netflix Mystery Movie",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/yc1GQhNw5MvznrtPmPY52dKsdrm.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "1255",
+   "title": "The Host",
+   "type": "Movie",
+   "year": "2006",
+   "poster": "https://image.tmdb.org/t/p/w342/dEDLY3KeghKFzks5nTDWdigVikr.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "389627",
+   "title": "Nerdland",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/lBzgtwaSWHdcuqvXpfkqGPq7uvr.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "23759",
+   "title": "Centurion",
+   "type": "Movie",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/9ZdfrcP2QCqoRSk7JF06tDWtrhP.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "9798",
+   "title": "Enemy of the State",
+   "type": "Movie",
+   "year": "1998",
+   "poster": "https://image.tmdb.org/t/p/w342/xWGLT3AHPcqCrj1G11pwEO5nyNv.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "1124",
+   "title": "The Prestige",
+   "type": "Movie",
+   "year": "2006",
+   "poster": "https://image.tmdb.org/t/p/w342/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "411405",
+   "title": "Small Crimes",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/z7jmLmrs0pLlDU4GI6ItaJeqlET.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "240916",
+   "title": "Reasonable Doubt",
+   "type": "Movie",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/n0BUpxa6E8PYoZWbx5g6CxbdalX.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "400617",
+   "title": "Phantom Thread",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/hgoWjp9Sh0MI97eAMZCnIoVfgvq.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "11558",
+   "title": "Silver Streak",
+   "type": "Movie",
+   "year": "1976",
+   "poster": "https://image.tmdb.org/t/p/w342/gY1a4k9dalGx83D7TJ2C76xBprS.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "307081",
+   "title": "Southpaw",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/kSQ49Fi3NVTqGGXILmxV2T2pdkG.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "333663",
+   "title": "War on Everyone",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/iJAe5fBN90JbFj7AhZpyorY2W7i.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "223702",
+   "title": "Sausage Party",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/vNgdPJQ5CI60oEiiHLKRNrsDhMy.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "152792",
+   "title": "Devil's Knot",
+   "type": "Movie",
+   "year": "2013",
+   "poster": "https://image.tmdb.org/t/p/w342/8DMDx7XMylIL7lpBEOMzIjuwhw0.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "457962",
+   "title": "Shimmer Lake",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/bQHhpTHiys0CZRrdDRKvXBmM5KL.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "94380",
+   "title": "Bad Ass",
+   "type": "Movie",
+   "year": "2012",
+   "poster": "https://image.tmdb.org/t/p/w342/d3b6f3OBRKTN6sOULUCQGNlIfBp.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "11983",
+   "title": "Proof of Life",
+   "type": "Movie",
+   "year": "2000",
+   "poster": "https://image.tmdb.org/t/p/w342/yw8x2i3vaHZZzpvqvF75E8q2N6M.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "376134",
+   "title": "The Discovery",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/nLIDouFvreSrs8xK62zuvpEPDw0.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "10336",
+   "title": "Spawn",
+   "type": "Movie",
+   "year": "1997",
+   "poster": "https://image.tmdb.org/t/p/w342/3svvunKXkhRvEKByGDua1Qu0otq.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "85444",
+   "title": "Wrinkles",
+   "type": "Movie",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/9aamZ9pJpWnPjYvQz68dsX15YwZ.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "20720",
+   "title": "Gabriel Iglesias: Hot and Fluffy",
+   "type": "Movie",
+   "year": "2007",
+   "poster": "https://image.tmdb.org/t/p/w342/hYYiubXgtEmWvsaKVp3ssAzUr9l.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "27169",
+   "title": "Gabriel Iglesias: I'm Not Fat... I'm Fluffy",
+   "type": "Movie",
+   "year": "2009",
+   "poster": "https://image.tmdb.org/t/p/w342/MUi4MsIJpoR0ruWqGtw1HTBSAo.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "49948",
+   "title": "Fantasia 2000",
+   "type": "Movie",
+   "year": "2000",
+   "poster": "https://image.tmdb.org/t/p/w342/5rwAtUaKEK48CPUijVfVU0IPKPZ.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "432615",
+   "title": "Chasing Coral",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/AvRHRqI4ahmEwscylU10iaNo5RY.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "301355",
+   "title": "Message from the King",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/btEH0gxtMPg1B3cr3xTZ2eF1Z3Y.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "243568",
+   "title": "Lizzie Borden Took an Ax",
+   "type": "Movie",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/4uFVWUQsKPVSA11QXh4X8pSSKGC.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "56415",
+   "title": "A Gang Story",
+   "type": "Movie",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/nN3osmlYWNZZtg8vtXrt8c5t8ET.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "406990",
+   "title": "What Happened to Monday",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/atOgZMJpMrTdpqvPiHVPfBhR61l.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "351460",
+   "title": "Death Note",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/8xRQ0KG9ZZzjEiFa5fgEaTKhc0d.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "256490",
+   "title": "Titanic's Final Mystery",
+   "type": "Movie",
+   "year": "2012",
+   "poster": "https://image.tmdb.org/t/p/w342/txvOiD0NSPzdMwipS8ZoE822mCA.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "1450320",
+   "title": "The Complete History of the Philadelphia Eagles",
+   "type": "Movie",
+   "year": "",
+   "poster": "",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "83542",
+   "title": "Cloud Atlas",
+   "type": "Movie",
+   "year": "2012",
+   "poster": "https://image.tmdb.org/t/p/w342/8naVv2Xu3rWI5JKHz0vCujx6GaJ.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "1315772",
+   "title": "Minions & Monsters",
+   "type": "Movie",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/4LwvU9SZc8QQzW1X1FAPhNbXnEU.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "330459",
+   "title": "Rogue One: A Star Wars Story",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/1zoZ0e2q34FUnT7xuEnGazBFrbL.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "383200",
+   "title": "Bitcoin Heist",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/graz8HWThxaS88OkU5VEooR1FB7.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "864",
+   "title": "Cool Runnings",
+   "type": "Movie",
+   "year": "1993",
+   "poster": "https://image.tmdb.org/t/p/w342/6fXuGEb7EqGmAeUodxm7l5ELPZ.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "42807",
+   "title": "The Newton Boys",
+   "type": "Movie",
+   "year": "1998",
+   "poster": "https://image.tmdb.org/t/p/w342/v3VuDClmFZNjfI6YLTkeinae9HK.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "368304",
+   "title": "LEGO Marvel Super Heroes: Avengers Reassembled!",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/2PMcA3X5rhBuQbiavLQLDqkXYfi.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "573531",
+   "title": "Halo Legends",
+   "type": "Movie",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/cO3iAp2pPNdWE9eqS4pTEY5HghY.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "356296",
+   "title": "Suburra",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/ml6iNvTVrWxDusMhbizphQjCHPw.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "435023",
+   "title": "UFO Chronicles: Alien Arrivals",
+   "type": "Movie",
+   "year": "2013",
+   "poster": "https://image.tmdb.org/t/p/w342/6YKLma6lKwwtzwF99AxlXuR3ye.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "18476",
+   "title": "Horsemen",
+   "type": "Movie",
+   "year": "2009",
+   "poster": "https://image.tmdb.org/t/p/w342/sIVBGmRXsPuI1TES9sKUImMOw2Q.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "151368",
+   "title": "Open Windows",
+   "type": "Movie",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/dHA9jV7xKWjOvv2lYWxDwAmZjhk.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "408626",
+   "title": "City of Tiny Lights",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/eX9iEZdU2w1elGQhNY50DmKqiaE.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "252822",
+   "title": "In Order of Disappearance",
+   "type": "Movie",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/ujlJLvzWRh2hR0UoHypv9QLZ2os.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "196750",
+   "title": "Ghost in the Shell: Arise - Border 1: Ghost Pain",
+   "type": "Movie",
+   "year": "2013",
+   "poster": "https://image.tmdb.org/t/p/w342/p0kHK9nJoLzpqa6tqOzPgPkdxYN.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "86828",
+   "title": "Absolutely Anything",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/8tkhYdm324iCX1LaUc1EmY2Pth7.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "6145",
+   "title": "Fracture",
+   "type": "Movie",
+   "year": "2007",
+   "poster": "https://image.tmdb.org/t/p/w342/qNen8x5gaikjIg9CFihgxYcJwQe.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "339103",
+   "title": "Gotti",
+   "type": "Movie",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/6vdCoMp68u6JbnlqeXEvxrTNPSm.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "27",
+   "title": "9 Songs",
+   "type": "Movie",
+   "year": "2004",
+   "poster": "https://image.tmdb.org/t/p/w342/91O7z0vo7MiNWd5xD2BoivwbQsb.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "732816",
+   "title": "Secrets of Underground London",
+   "type": "Movie",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/oR7jawj46XiqRF8dIivNtI3RYbm.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "17578",
+   "title": "The Adventures of Tintin",
+   "type": "Movie",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/fQZ3sLR1Fi63NMsNRbjm9q5qODJ.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "271110",
+   "title": "Captain America: Civil War",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "460846",
+   "title": "Security",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/9FN5n8wGYrfSJaKGF9uObdKimIh.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "1696254",
+   "title": "Identity V STAGE Episode 5 [Break the Golden Night]",
+   "type": "Movie",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/pB4Mp0nb8VxY8cALa9VuRB43Ut5.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "403605",
+   "title": "Headshot",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/lGamnocYl4omp1txOs21OjEmgux.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "320882",
+   "title": "The Seven Five",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/prCuFhowUc6YmcyJvd2AP1E50WA.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "198184",
+   "title": "Chappie",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/uuDUpzlMFomdSfNWlpEPS9nVZWV.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "77948",
+   "title": "The Cold Light of Day",
+   "type": "Movie",
+   "year": "2012",
+   "poster": "https://image.tmdb.org/t/p/w342/jLmKMhibZjHUYtsHQLIa5UBwqcc.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "2034",
+   "title": "Training Day",
+   "type": "Movie",
+   "year": "2001",
+   "poster": "https://image.tmdb.org/t/p/w342/bUeiwBQdupBLQthMCHKV7zv56uv.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "324670",
+   "title": "Spectral",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/5yprxs7ZyBr58RsTQJrKCVmqk8X.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "427451",
+   "title": "Banking on Bitcoin",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/qW3vsno24UBawZjnrKfQ1qHRPD6.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "393345",
+   "title": "Cult of Chucky",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/r5JUiMYfatwYeDkxkLWYUx5GIjY.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "449574",
+   "title": "Godzilla: Planet of the Monsters",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/hAuZ7g6TqDLv5fOqXIPgYRguOkm.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "941",
+   "title": "Lethal Weapon",
+   "type": "Movie",
+   "year": "1987",
+   "poster": "https://image.tmdb.org/t/p/w342/6gt44oqb4nE8vflPElffeGwsHVl.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "75638",
+   "title": "Red Lights",
+   "type": "Movie",
+   "year": "2012",
+   "poster": "https://image.tmdb.org/t/p/w342/sukxYMaUTNizM7bcEJ4YeH80e8h.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "189",
+   "title": "Sin City: A Dame to Kill For",
+   "type": "Movie",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/50kALxDX4mmzIRljbNbPY0u4cie.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "391710",
+   "title": "A Futile and Stupid Gesture",
+   "type": "Movie",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/kyHBeRgbbhs7kVrZYblVj9u2Xbd.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "254",
+   "title": "King Kong",
+   "type": "Movie",
+   "year": "2005",
+   "poster": "https://image.tmdb.org/t/p/w342/6a2HY6UmD7XiDD3NokgaBAXEsD2.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "88794",
+   "title": "J. Edgar",
+   "type": "Movie",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/gltciP2dIaEQmm4JeYfB088k40n.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "456193",
+   "title": "Norm Macdonald: Hitler's Dog, Gossip & Trickery",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/w7Ui75b2WHslxIpgNdVIDLPWnPu.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "426285",
+   "title": "Fullmetal Alchemist",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/kWJtS0XFHxH2ADkWX8P7WISDnX3.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "272",
+   "title": "Batman Begins",
+   "type": "Movie",
+   "year": "2005",
+   "poster": "https://image.tmdb.org/t/p/w342/sPX89Td70IDDjVr85jdSBb4rWGr.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "2157",
+   "title": "Lost in Space",
+   "type": "Movie",
+   "year": "1998",
+   "poster": "https://image.tmdb.org/t/p/w342/fCocPDUFuKswY2GxDdfYsT9BXMd.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "401371",
+   "title": "Mute",
+   "type": "Movie",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/ihGg1xndLl3MW34Km332pNkyLH7.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "12573",
+   "title": "A Serious Man",
+   "type": "Movie",
+   "year": "2009",
+   "poster": "https://image.tmdb.org/t/p/w342/5gGxDS8WmrebPlMHexVS8EVehiP.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "46529",
+   "title": "I Am Number Four",
+   "type": "Movie",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/tPxc7Bb5ZTSFMlCjYxzVWOVy8gD.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "334524",
+   "title": "Gold",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/ukMXAdr325Tn1mLGkxdG8Lab16l.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "162903",
    "title": "The Fifth Estate",
    "type": "Movie",
