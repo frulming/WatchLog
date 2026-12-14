@@ -212,7 +212,8 @@
    "type": "Movie",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 10.0
   },
   {
    "tmdb": "37472",
