@@ -365,7 +365,8 @@
    "type": "Movie",
    "year": "2019",
    "poster": "https://image.tmdb.org/t/p/w342/a7dVwEBU3vupg3hZQMeyL6ksz0F.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rating": 7.0
   },
   {
    "tmdb": "97",
