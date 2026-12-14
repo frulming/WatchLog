@@ -102,7 +102,17 @@
   .empty { color: var(--text-secondary); text-align: center; padding: 36px 20px; }
 
   /* Activity (saving progress) */
-  .activity { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  /* Notices sit at the bottom of the screen. Two or more at once fold into one bar (errors always show on their own). */
+  .dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px)); z-index: 50;
+          width: min(560px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .dock > * { pointer-events: auto; }
+  .activity { display: flex; flex-direction: column-reverse; gap: 8px; max-height: 55vh; overflow: auto; overscroll-behavior: contain; }
+  .activity:empty { display: none; }
+  .dock .act { box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .activity:not(.open) .act.folded { display: none; }
+  .act-sum { align-items: center; }
+  .act-sum[hidden] { display: none; }
+  .act-sum .lnk { background: none; border: 0; padding: 0 4px; color: var(--series-1); font: inherit; cursor: pointer; }
   .act { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--surface-1); border: 1px solid var(--border); font-size: 13.5px; }
   .act.ok { border-color: var(--good); } .act.err { border-color: var(--bad); }
   .act img { width: 40px; border-radius: 4px; flex: none; }
@@ -121,7 +131,7 @@
   #gate-form input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-1); color: inherit; font: inherit; }
   .gate-msg { color: #ff8a89 !important; margin-top: 10px !important; }
   .gate-help { font-size: 12.5px !important; margin-top: 14px !important; }
-  .act { transition: opacity .4s, transform .4s; } .act.fading { opacity: 0; transform: translateY(-6px); }
+  .act { transition: opacity .4s, transform .4s; } .act.fading { opacity: 0; transform: translateY(6px); }
   .x { background: none; border: 0; color: var(--text-secondary); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; }
 
   /* Watching now */
@@ -971,7 +981,10 @@
   </div>
 
   <div id="error" class="error" hidden></div>
-  <div class="activity" id="activity"></div>
+  <div class="dock" id="dock" aria-live="polite">
+    <div class="activity" id="activity"></div>
+    <div class="act act-sum" id="act-sum" hidden><div class="txt"></div><button class="lnk" type="button" id="act-more">Show</button><button class="x" type="button" aria-label="Dismiss all">×</button></div>
+  </div>
   <section class="card" id="jfq" hidden></section>
   <section class="card favs" id="favs" hidden></section>
   <section class="card summary" id="summary">
@@ -3416,6 +3429,28 @@ function alertBox(html, ok) {
   box.innerHTML = `<div class="txt">${html}</div><button class="x" type="button" aria-label="Dismiss">×</button>`;
   box.querySelector(".x").onclick = () => box.remove(); $("#activity").prepend(box);
   if (ok) autoHide(box);
+}
+// Two or more notices at once fold into one bar at the bottom: "Saving 7 changes… · 2 saved", with Show to open the list.
+// Errors never fold, so they can't be missed.
+{
+  const feed = $("#activity"), sum = $("#act-sum"), more = $("#act-more");
+  const update = () => {
+    const boxes = [...feed.querySelectorAll(":scope > .act")].filter(b => !b.classList.contains("fading"));
+    const quiet = boxes.filter(b => !b.classList.contains("err"));
+    const saving = quiet.filter(b => !b.classList.contains("ok")).length, saved = quiet.length - saving;
+    const fold = quiet.length > 1;
+    boxes.forEach(b => b.classList.toggle("folded", fold && !b.classList.contains("err")));
+    sum.hidden = !fold;
+    if (!fold) { feed.classList.remove("open"); more.textContent = "Show"; return; }
+    const n = k => `${k} change${k === 1 ? "" : "s"}`;
+    sum.className = "act act-sum" + (saving ? "" : " ok");
+    sum.querySelector(".txt").innerHTML = saving
+      ? `Saving <b>${n(saving)}</b>… <span class="dim">about a minute${saved ? ` · ${saved} saved` : ""}</span>`
+      : `✅ <b>${n(saved)} saved</b>`;
+  };
+  new MutationObserver(update).observe(feed, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  more.onclick = () => { const o = feed.classList.toggle("open"); more.textContent = o ? "Hide" : "Show"; };
+  sum.querySelector(".x").onclick = () => { feed.querySelectorAll(":scope > .act:not(.err)").forEach(b => b.remove()); };
 }
 // Success messages clear themselves after 10 seconds (the timer pauses while the pointer is on one).
 // Errors stay until dismissed so they aren't missed.
