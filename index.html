@@ -223,6 +223,7 @@
   .dz-sub { color: var(--text-secondary); font-size: 11.5px; line-height: 1.35; }
   .dz-svcs { display: flex; flex-wrap: wrap; gap: 4px; } .dz-svcs .svc { font-size: 11px; }
   .dz-add { padding: 3px 8px; font-size: 12px; align-self: flex-start; }
+  .dz-more { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11.5px; } .dz-more .lnk { background: none; border: 0; padding: 0; color: var(--series-1); font: inherit; cursor: pointer; }
   .dz-win { position: absolute; top: 4px; right: 4px; font-size: 16px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
   .dz-h { font-size: 14px; margin: 14px 0 8px; } .dz-h small { color: var(--text-secondary); font-weight: 400; }
   .aw-bar { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .aw-bar .eprog-bar { flex: 0 1 240px; margin: 0; }
@@ -247,6 +248,25 @@
   .ls-switch { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; } .ls-switch::-webkit-scrollbar { display: none; }
   .ls-switch .tab { white-space: nowrap; flex: none; }
   .ls-sum { margin: 0 0 10px; }
+  .top-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .top-row { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-1); }
+  .top-row[draggable=true] { cursor: grab; } .top-row.dragging { opacity: .4; } .top-row.over { border-color: var(--series-1); box-shadow: 0 0 0 2px color-mix(in srgb, var(--series-1) 40%, transparent); }
+  .top-row .thumb, .top-row img { width: 34px; height: 51px; border-radius: 4px; object-fit: cover; }
+  .top-n { width: 24px; text-align: center; font-size: 16px; color: var(--text-secondary); } .top-n.podium { color: #e0a030; }
+  .top-t { flex: 1; min-width: 0; display: flex; flex-direction: column; } .top-t small { color: var(--text-secondary); }
+  .top-acts { display: flex; gap: 2px; align-items: center; }
+  .top-acts .ib { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border); background: none; color: var(--text-primary); cursor: pointer; font: inherit; }
+  .top-acts .ib:disabled { opacity: .3; cursor: default; }
+  .top-grip { color: var(--text-secondary); padding: 0 4px; letter-spacing: -2px; }
+  .top-foot { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; } .top-foot select { max-width: 320px; }
+  .hr-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 8px; }
+  .hr-top .value small { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+  .hr-chart { display: flex; gap: 6px; align-items: flex-end; height: 170px; margin: 12px 0 6px; }
+  .hr-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; height: 100%; min-width: 0; }
+  .hr-bars { flex: 1; width: 100%; max-width: 44px; display: flex; flex-direction: column-reverse; gap: 2px; }
+  .hr-bars span { display: block; width: 100%; border-radius: 3px; } .hr-col small { color: var(--text-secondary); font-size: 11px; } .hr-v { font-weight: 600; }
+  .hr-m { background: var(--series-1); } .hr-s { background: #2a9a7a; }
+  .hr-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-left: 4px; }
   .eprog { margin-top: 5px; } .eprog small { color: var(--text-secondary); font-size: 12px; }
   .eprog-bar { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; margin-bottom: 3px; max-width: 220px; }
   .eprog-bar span { display: block; height: 100%; background: var(--series-1); border-radius: 3px; }
@@ -553,6 +573,16 @@
   .ps-add { border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); border-radius: 6px; font: inherit; font-size: 11.5px; padding: 3px 6px; cursor: pointer; }
   .ps-add:hover { border-color: var(--series-1); }
   .ps-acts { display: flex; gap: 4px; flex-wrap: wrap; }
+  .ps-tile.skip img, .ps-tile.skip .wph { opacity: .25; filter: grayscale(1); }
+  .ps-tile .lcheck.skipx { background: #555; }
+  .ps-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 0; flex-wrap: wrap; }
+  .ps-grid.picking .ps-tile { cursor: pointer; }
+  .ps-grid.picking .pick-tile img, .ps-grid.picking .pick-tile .wph { outline: 3px solid transparent; outline-offset: 2px; }
+  .ps-grid.picking .ps-tile.picked .pick-tile img, .ps-grid.picking .ps-tile.picked .pick-tile .wph { outline-color: var(--series-1); opacity: 1; }
+  .ps-tile .lsel { top: 6px; right: 6px; z-index: 2; } .ps-tile.picked .lsel { background: var(--series-1); border-color: var(--series-1); }
+  .ps-selbar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; padding: 8px 10px;
+               background: var(--surface-1); border: 1px solid var(--series-1); border-radius: 10px; box-shadow: 0 -6px 18px rgba(0,0,0,.25); }
+  .ps-selbar .btn { padding: 5px 10px; font-size: 13px; }
   .ps-undo { color: var(--text-secondary); }
   .ps-tile .lcheck.marked { background: rgba(0,0,0,.45); border: 2px solid var(--good); color: var(--good); }
   /* People pages */
@@ -1101,6 +1131,8 @@
     <div class="watching" id="watching" hidden></div>
   </section>
   <section class="card review" id="review" hidden></section>
+  <section class="card review" id="top10" hidden></section>
+  <section class="card review" id="hours" hidden></section>
   <section class="card review" id="vsimdb" hidden></section>
   <section class="card review" id="diary" hidden></section>
   <section class="card review" id="taste" hidden></section>
@@ -1943,7 +1975,7 @@ function render() {
   renderFavs();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
-  ["#diary", "#taste", "#friends", "#awards", "#fixups"].forEach(id => { $(id).hidden = state.view !== "overview"; });
+  ["#diary", "#taste", "#friends", "#awards", "#fixups", "#top10", "#hours"].forEach(id => { $(id).hidden = state.view !== "overview"; });
   renderJfQueue();
   $("#charts").hidden = state.view !== "overview";
   $("#listcard").hidden = !isList;
@@ -1962,7 +1994,7 @@ function render() {
   if (state.view === "leaving") { renderLeaving(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderAwards(); renderFixups(); renderFriends(); renderWall(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderFriends(); renderWall(); }
   if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
@@ -2089,7 +2121,7 @@ function renderReview() {
 let rvScope = "all";     // Year in review: All / Movies / TV Shows
 
 // Overview sections fold up; all start closed each time the page loads.
-const secOpen = { review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false, franch: false, awards: false, coming: false, directors: false, rewatch: false, fixups: false };
+const secOpen = { review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false, top10: false, hours: false, franch: false, awards: false, coming: false, directors: false, rewatch: false, fixups: false };
 // Sections shown on the Lists tab are always open, with no fold-up heading (Lists has its own switch).
 const SEC_FLAT = new Set(["coming", "directors", "rewatch", "svcrep"]);
 function secHead(key, title, summary, id = "") {
@@ -2621,7 +2653,7 @@ function renderFranchises() {
 // Everything you've entered (logs, To Watch, lists, likes, settings, what you've hidden) in one .zip, the same files
 // as the repo's data folder. Lookups that rebuild themselves (details, people, leaving dates…) are left out.
 const BACKUP_SKIP = /^(details|details-extra|people|leaving|collections|theaters|jellyfin|new-arrivals|arrivals-seen|new-seasons|suggestions|push-subs|push-sent|push-key)\.(json|csv)$/;
-const BACKUP_FALLBACK = ["movies.csv", "tv.csv", "towatch.csv", "settings.json", "hidden.json", "lists.json", "likes.json", "jellyfin-plays.json"];
+const BACKUP_FALLBACK = ["movies.csv", "tv.csv", "towatch.csv", "settings.json", "hidden.json", "lists.json", "likes.json", "jellyfin-plays.json", "top10.json"];
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
 function makeZip(files) {           // [{ name, text }] → Blob (stored, no compression: tiny files, no library needed)
@@ -2663,13 +2695,162 @@ async function backup(btn) {
 }
 $("#backup-link").onclick = e => backup(e.currentTarget);
 
+// ---------- Top 10 of the year (Overview) ----------
+// Starts as your 10 highest-rated titles of the year; drag (or ↑ ↓) to rank, × to drop one, ＋ to add. Save keeps it in
+// data/top10.json, movies and TV apart. Share image makes a card like Year in review.
+let topData = {}, topKind = "movies", topDraft = null;          // topDraft: { y, kind, keys } while editing
+const topKey = i => i.kind === "season" ? `${/^tt\d+$/.test(i.imdb || "") ? i.imdb : normTitle(i.title)}|S${i.season}`
+  : (/^tt\d+$/.test(i.imdb || "") ? i.imdb : `m:${normTitle(i.title)}|${i.year || ""}`);
+function topPool(kind, y) {
+  const src = kind === "tv" ? seasons.filter(s => s.state === "Finished" && s.countYear === y) : movies.filter(m => m.countYear === y && m.state !== "Watching");
+  const best = new Map();
+  for (const i of src) { const k = topKey(i), b = best.get(k); if (!b || (i.rating || 0) > (b.rating || 0)) best.set(k, i); }
+  return [...best.values()].sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.date || 0) - (a.date || 0));
+}
+function topCurrent(kind, y) {
+  const pool = topPool(kind, y), byKey = new Map(pool.map(i => [topKey(i), i]));
+  const saved = ((topData[y] || {})[kind] || []).map(e => byKey.get(e.k)).filter(Boolean);
+  const keys = topDraft && topDraft.y === y && topDraft.kind === kind ? topDraft.keys
+    : saved.length ? saved.map(topKey) : pool.slice(0, 10).map(topKey);
+  return { pool, list: keys.map(k => byKey.get(k)).filter(Boolean), saved: saved.length > 0, dirty: !!(topDraft && topDraft.y === y && topDraft.kind === kind) };
+}
+function renderTop10() {
+  const el = $("#top10"), y = state.year;
+  const mv = topCurrent("movies", y), tv = topCurrent("tv", y);
+  el.hidden = !mv.pool.length && !tv.pool.length;
+  if (el.hidden) return;
+  if (!(topKind === "tv" ? tv : mv).pool.length) topKind = topKind === "tv" ? "movies" : "tv";
+  const cur = topKind === "tv" ? tv : mv;
+  const head = secHead("top10", `Top 10 of ${y}`, [mv.saved ? "movies ranked" : "", tv.saved ? "TV ranked" : ""].filter(Boolean).join(" · ") || "not ranked yet");
+  if (!secOpen.top10) { el.innerHTML = head; wireSec(el, "top10", renderTop10); return; }
+  const setDraft = keys => { topDraft = { y, kind: topKind, keys }; renderTop10(); };
+  const keys = cur.list.map(topKey), rest = cur.pool.filter(i => !keys.includes(topKey(i)));
+  const label = i => i.kind === "season" ? `${i.title} · Season ${i.season}` : i.title;
+  el.innerHTML = head + `<div class="card-head sec-sub"><p class="note">${cur.saved || cur.dirty ? "Drag to reorder, or use ↑ ↓." : `Starting from your highest-rated ${topKind === "tv" ? "seasons" : "movies"} of ${y}. Drag to reorder, then Save.`}</p>
+      <div class="tw-acts" style="gap:8px;flex-wrap:wrap"><div class="tabs mini" role="tablist" aria-label="Top 10 of">
+        <button class="tab" role="tab" data-topk="movies" aria-selected="${topKind === "movies"}"${mv.pool.length ? "" : " disabled"}>Movies</button>
+        <button class="tab" role="tab" data-topk="tv" aria-selected="${topKind === "tv"}"${tv.pool.length ? "" : " disabled"}>TV</button></div>
+        <button class="btn ghost" type="button" id="top-share"${cur.list.length ? "" : " disabled"}>Share image</button></div></div>
+    <ol class="top-list">${cur.list.map((i, n) => `<li class="top-row" draggable="${!!slug}" data-topi="${n}">
+      <b class="top-n${n < 3 ? " podium" : ""}">${n + 1}</b>
+      <button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
+      <span class="top-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(label(i))}</button><small>${starsHTML(i.rating)}${i.year && i.kind === "movie" ? ` · ${esc(i.year)}` : ""}</small></span>
+      ${slug ? `<span class="top-acts"><button class="ib" type="button" data-topup="${n}" aria-label="Move up"${n ? "" : " disabled"}>↑</button><button class="ib" type="button" data-topdn="${n}" aria-label="Move down"${n < cur.list.length - 1 ? "" : " disabled"}>↓</button><button class="ib" type="button" data-toprm="${n}" aria-label="Remove">×</button><span class="top-grip" aria-hidden="true">⋮⋮</span></span>` : ""}
+    </li>`).join("")}</ol>
+    ${slug ? `<div class="top-foot">${cur.list.length < 10 && rest.length ? `<select id="top-add" aria-label="Add a title"><option value="">＋ Add a title…</option>${rest.map(i => `<option value="${esc(topKey(i))}">${esc(label(i))} (${i.rating ?? "–"})</option>`).join("")}</select>` : ""}
+      <span style="flex:1"></span>${cur.dirty ? `<button class="btn ghost" type="button" id="top-reset">Discard changes</button>` : ""}
+      ${cur.dirty || !cur.saved ? `<button class="btn" type="button" id="top-save"${cur.list.length ? "" : " disabled"}>Save</button>` : `<span class="tiny">Saved ✓</span>`}</div>` : ""}`;
+  wireSec(el, "top10", renderTop10);
+  el.querySelectorAll("[data-topk]").forEach(b => b.onclick = () => { topKind = b.dataset.topk; renderTop10(); });
+  const move = (from, to) => { const k = [...keys]; const [x] = k.splice(from, 1); k.splice(to, 0, x); setDraft(k); };
+  el.querySelectorAll("[data-topup]").forEach(b => b.onclick = () => move(+b.dataset.topup, +b.dataset.topup - 1));
+  el.querySelectorAll("[data-topdn]").forEach(b => b.onclick = () => move(+b.dataset.topdn, +b.dataset.topdn + 1));
+  el.querySelectorAll("[data-toprm]").forEach(b => b.onclick = () => setDraft(keys.filter((_, n) => n !== +b.dataset.toprm)));
+  let dragFrom = null;
+  el.querySelectorAll(".top-row[draggable=true]").forEach(r => {
+    r.ondragstart = e => { dragFrom = +r.dataset.topi; r.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", r.dataset.topi); } catch {} };
+    r.ondragend = () => r.classList.remove("dragging");
+    r.ondragover = e => { e.preventDefault(); r.classList.add("over"); };
+    r.ondragleave = () => r.classList.remove("over");
+    r.ondrop = e => { e.preventDefault(); r.classList.remove("over"); if (dragFrom !== null && dragFrom !== +r.dataset.topi) move(dragFrom, +r.dataset.topi); dragFrom = null; };
+  });
+  const add = el.querySelector("#top-add"); if (add) add.onchange = () => { if (add.value) setDraft([...keys, add.value]); };
+  const reset = el.querySelector("#top-reset"); if (reset) reset.onclick = () => { topDraft = null; renderTop10(); };
+  const save = el.querySelector("#top-save");
+  if (save) save.onclick = async () => {
+    if (!getToken()) { openDlg(addForm); return; }
+    const kind = topKind, items = cur.list.map(i => ({ k: topKey(i), t: label(i) })), before = (topData[y] || {})[kind];
+    topData[y] = { ...(topData[y] || {}), [kind]: items }; topDraft = null; renderTop10();
+    try { await submitIssue(`Save top: ${y} ${kind === "tv" ? "TV" : "movies"}`, null, [["Year", String(y)], ["Kind", kind], ["Items", JSON.stringify(items)]], `your ${y} top 10 (${kind === "tv" ? "TV" : "movies"})`, { undo: true }); }
+    catch (ex) { topData[y][kind] = before; if (!before) delete topData[y][kind]; topDraft = { y, kind, keys: items.map(x => x.k) }; renderTop10(); alertBox(`Couldn't save your top 10: ${esc(ex.message)}`); }
+  };
+  el.querySelector("#top-share").onclick = () => {
+    topShare = { y, kind: topKind, items: cur.list.map(i => ({ title: label(i), poster: i.poster, rating: i.rating })) };
+    shareMode = "top"; $("#sh-title").textContent = `Share your top 10`;
+    shDlg.showModal(); renderShare();
+  };
+}
+async function drawTopShare(size) {
+  const t = topShare, W = 1080, H = size === "story" ? 1920 : 1080, M = 64, story = size === "story";
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d"), font = getComputedStyle(document.body).fontFamily, F = (w, px) => `${w} ${px}px ${font}`;
+  const imgs = await Promise.all(t.items.map(i => loadImg(i.poster)));
+  c.fillStyle = "#121212"; c.fillRect(0, 0, W, H);
+  if (imgs[0]) { c.save(); c.globalAlpha = .2; c.filter = "blur(30px)"; c.drawImage(imgs[0], -60, -60, W + 120, H * .6); c.restore(); }
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(18,18,18,.3)"); g.addColorStop(.5, "rgba(18,18,18,.85)"); g.addColorStop(1, "#121212");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  let y = story ? 140 : 84;
+  c.fillStyle = "#8fb8ff"; c.font = F(700, story ? 30 : 24); c.fillText("WATCHLOG", M, y);
+  y += story ? 84 : 62; c.fillStyle = "#fff"; c.font = F(800, story ? 78 : 56);
+  c.fillText(`My top 10 of ${t.y}`, M, y);
+  y += story ? 56 : 44; c.fillStyle = "#b4b2a9"; c.font = F(500, story ? 34 : 28); c.fillText(t.kind === "tv" ? "TV" : "Movies", M, y);
+  const cols = 5, rows = 2, gap = story ? 22 : 18, top = y + (story ? 60 : 36);
+  const tw = (W - 2 * M - gap * (cols - 1)) / cols, th = tw * 1.5, labelH = story ? 100 : 64;
+  t.items.slice(0, 10).forEach((it, n) => {
+    const col = n % cols, row = Math.floor(n / cols), x = M + col * (tw + gap), yy = top + row * (th + labelH + gap);
+    c.save(); roundRect(c, x, yy, tw, th, 12); c.clip();
+    if (imgs[n]) c.drawImage(imgs[n], x, yy, tw, th);
+    else { c.fillStyle = "#2a2a2a"; c.fillRect(x, yy, tw, th); c.fillStyle = "#ddd"; c.font = F(600, 22); wrapText(c, it.title, tw - 24, 4).forEach((l, k) => c.fillText(l, x + 12, yy + 40 + k * 28)); }
+    c.restore();
+    c.fillStyle = n < 3 ? "#e0a030" : "rgba(0,0,0,.7)"; c.beginPath(); c.arc(x + 26, yy + 26, 22, 0, Math.PI * 2); c.fill();
+    c.fillStyle = n < 3 ? "#111" : "#fff"; c.font = F(800, 22); c.textAlign = "center"; c.fillText(String(n + 1), x + 26, yy + 34); c.textAlign = "left";
+    c.fillStyle = "#eee"; c.font = F(600, story ? 24 : 19);
+    wrapText(c, it.title, tw, story ? 3 : 2).forEach((l, k) => c.fillText(l, x, yy + th + (story ? 32 : 26) + k * (story ? 29 : 23)));
+  });
+  return cv;
+}
+
+// ---------- Hours watched (Overview) ----------
+// Movie runtimes plus finished seasons (episodes × episode length), for the year; by month where there's a date.
+function titleMins(i) {
+  if (i.kind === "season") return seasonMins(i);
+  return i.runtime || detailOf(i).runtime || null;
+}
+function hoursFor(y) {
+  const ms = movies.filter(m => m.countYear === y && m.state !== "Watching"), ss = seasons.filter(s => s.state === "Finished" && s.countYear === y);
+  let mMin = 0, sMin = 0, unknown = 0;
+  const months = Array.from({ length: 12 }, () => ({ m: 0, s: 0 }));
+  for (const i of [...ms, ...ss]) {
+    const min = titleMins(i);
+    if (!min) { unknown++; continue; }
+    if (i.kind === "season") sMin += min; else mMin += min;
+    if (i.date && i.date.getFullYear() === y) months[i.date.getMonth()][i.kind === "season" ? "s" : "m"] += min;
+  }
+  return { mMin, sMin, total: mMin + sMin, unknown, months, n: ms.length + ss.length };
+}
+function renderHours() {
+  const el = $("#hours"), y = state.year, h = hoursFor(y);
+  el.hidden = !h.total;
+  if (el.hidden) return;
+  const hrs = m => Math.round(m / 60), prev = hoursFor(y - 1);
+  const head = secHead("hours", "Hours watched", `${fmt(hrs(h.total))} hours in ${y}`);
+  if (!secOpen.hours) { el.innerHTML = head; wireSec(el, "hours", renderHours); return; }
+  const now = new Date(), weeks = y === now.getFullYear() ? Math.max(1, (now - new Date(y, 0, 1)) / (7 * 86400000)) : 52.14;
+  const dated = h.months.reduce((t, x) => t + x.m + x.s, 0), max = Math.max(1, ...h.months.map(x => x.m + x.s));
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const lastMonth = y === now.getFullYear() ? now.getMonth() : 11;
+  el.innerHTML = head + `<div class="hr-top sec-sub">
+      <div class="kpi"><div class="label">Total</div><div class="value">${fmt(hrs(h.total))}<small> hrs</small></div></div>
+      <div class="kpi"><div class="label">Movies</div><div class="value">${fmt(hrs(h.mMin))}<small> hrs</small></div></div>
+      <div class="kpi"><div class="label">TV</div><div class="value">${fmt(hrs(h.sMin))}<small> hrs</small></div></div>
+      <div class="kpi"><div class="label">Per week</div><div class="value">${(h.total / 60 / weeks).toFixed(1)}<small> hrs</small></div></div></div>
+    ${prev.total ? `<p class="tiny">${y - 1}: ${fmt(hrs(prev.total))} hours${y === now.getFullYear() ? " in the whole year" : ""}.</p>` : ""}
+    ${dated ? `<div class="hr-chart" role="img" aria-label="Hours watched per month in ${y}">${MON.slice(0, lastMonth + 1).map((m, n) => { const x = h.months[n];
+        return `<div class="hr-col" title="${m}: ${hrs(x.m)} hrs of movies, ${hrs(x.s)} hrs of TV"><div class="hr-bars"><span class="hr-s" style="height:${(x.s / max * 100).toFixed(1)}%"></span><span class="hr-m" style="height:${(x.m / max * 100).toFixed(1)}%"></span></div>
+          <small>${m}</small><small class="hr-v">${hrs(x.m + x.s) || ""}</small></div>`; }).join("")}</div>
+      <p class="tiny"><span class="hr-key hr-m"></span> Movies <span class="hr-key hr-s"></span> TV · ${dated < h.total ? `${fmt(hrs(h.total - dated))} hours come from logs without a watch date, so they're in the total but not the months.` : ""}</p>`
+      : `<p class="tiny">The month-by-month chart needs watch dates; your logs so far don't have them, so only the total is shown.</p>`}
+    ${h.unknown ? `<p class="tiny">${plural(h.unknown, "title")} without a known length ${h.unknown === 1 ? "isn't" : "aren't"} counted.</p>` : ""}`;
+  wireSec(el, "hours", renderHours);
+}
+
 // ---------- Shared bits for the Overview discovery sections ----------
 let awardsData = {}, rewatchData = {};
 const loggedImdb = id => /^tt\d+$/.test(id || "") && movies.some(m => m.imdb === id);
 const onToWatch = x => towatch.some(t => (/^tt\d+$/.test(x.imdb || "") && t.imdb === x.imdb) || (x.tmdb && String(t.tmdb || "") === String(x.tmdb))
   || (normTitle(t.title) === normTitle(x.title) && (!x.year || !t.year || String(t.year) === String(x.year))));
 const tmdbPoster = p => !p ? "" : /^https?:/.test(p) ? p : `https://image.tmdb.org/t/p/w342${p}`;
-function discoTile(x, { seen = false, badge = "", sub = "", svcs = "", add = true, ref = "" } = {}) {
+function discoTile(x, { seen = false, badge = "", sub = "", svcs = "", add = true, ref = "", extra = "" } = {}) {
   const listed = !seen && onToWatch(x);
   return `<div class="dz-tile${seen ? " dz-seen" : ""}">
     <button class="pick-tile" type="button" data-dz="${esc(ref)}" title="${esc(x.title)}${x.year ? ` (${x.year})` : ""}">
@@ -2677,7 +2858,7 @@ function discoTile(x, { seen = false, badge = "", sub = "", svcs = "", add = tru
       ${seen ? `<span class="lcheck" title="You've seen it">✓</span>` : ""}${badge}</button>
     <div class="dz-t">${esc(x.title)}${x.year ? ` <small>${esc(x.year)}</small>` : ""}</div>
     ${sub ? `<div class="dz-sub">${sub}</div>` : ""}${svcs ? `<div class="dz-svcs">${svcs}</div>` : ""}
-    ${seen ? "" : listed ? `<span class="tiny">On To Watch</span>` : add && slug ? `<button class="btn ghost dz-add" type="button" data-dzadd="${esc(ref)}">＋ To Watch</button>` : ""}</div>`;
+    ${seen ? "" : listed ? `<span class="tiny">On To Watch</span>` : add && slug ? `<button class="btn ghost dz-add" type="button" data-dzadd="${esc(ref)}">＋ To Watch</button>` : ""}${extra}</div>`;
 }
 // Wires a section's tiles: click → details, ＋ To Watch → add. items: Map ref → item.
 function wireDisco(el, items) {
@@ -2782,7 +2963,7 @@ function renderDirectors() {
   if (needPeople(el, renderDirectors)) return;
   const yNow = new Date().getFullYear();
   const rows = Object.entries(peopleData).filter(([, p]) => p.dept === "Directing").map(([name, p]) => {
-    const films = (p.credits || []).filter(c => c.k === "movie" && c.y && +c.y <= yNow);
+    const films = (p.credits || []).filter(c => c.k === "movie" && c.y && +c.y <= yNow && !skipCredit(c));
     const seen = films.filter(seenCredit);
     const missed = films.filter(c => !seenCredit(c)).sort((a, b) => (b.r || 0) - (a.r || 0)).slice(0, 4);
     return { name, p, total: films.length, seen: seen.length, missed };
@@ -2798,7 +2979,7 @@ function renderDirectors() {
         <button class="dir-name" type="button" data-dir="${esc(r.name)}" title="Their filmography">${esc(r.name)}</button>
         <span class="fr-n">${r.seen} of ${r.total} films</span><span class="eprog-bar fr-bar"><span style="width:${(r.seen / r.total * 100).toFixed(1)}%"></span></span></div>
       ${!open ? "" : `<div class="dir-missed">${r.missed.map(c => { const x = { kind: "listitem", type: "Movie", title: c.t, year: c.y, tmdb: c.id, poster: tmdbPoster(c.p) }, ref = `m:${c.id}`; items.set(ref, x);
-        return discoTile(x, { ref, sub: c.r ? `★ ${c.r.toFixed(1)}` : "" }); }).join("") || `<span class="tiny">You've seen them all.</span>`}</div>`}</div>`; }).join("")}</div>`);
+        return discoTile(x, { ref, sub: c.r ? `★ ${c.r.toFixed(1)}` : "", extra: slug ? `<span class="dz-more"><button class="lnk" type="button" data-dzhide="${esc(ref)}" data-why="seen">✓ Seen it</button><button class="lnk" type="button" data-dzhide="${esc(ref)}" data-why="dismissed">Not interested</button></span>` : "" }); }).join("") || `<span class="tiny">You've seen them all.</span>`}</div>`}</div>`; }).join("")}</div>`);
   wireDisco(el, items);
   el.querySelectorAll("[data-dir]").forEach(b => b.onclick = () => openPerson(b.dataset.dir));
   el.querySelectorAll("[data-dirtog]").forEach(t => {
@@ -2806,6 +2987,16 @@ function renderDirectors() {
     t.onclick = go2; t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go2(e); } };
   });
   el.querySelector("#dir-all").onclick = () => { if (allOpen) dirOpen.clear(); else rows.forEach(r => dirOpen.add(r.name)); renderDirectors(); };
+  // ✓ Seen it / Not interested on a film you haven't seen: the next one moves up; 5 seconds to Undo.
+  el.querySelectorAll("[data-dzhide]").forEach(b => b.onclick = async () => {
+    const x = items.get(b.dataset.dzhide), why = b.dataset.why; if (!x) return;
+    if (!getToken()) { openDlg(addForm); return; }
+    noteHidden(x, why); renderDirectors(); renderHiddenButtons();
+    try {
+      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Reason", why === "seen" ? "seen" : "not interested"],
+        ["Type", "Movie"], ["Year", String(x.year || "")], ["Poster", x.poster || ""]], why === "seen" ? `${x.title} (seen it)` : `${x.title} (not interested)`, { undo: true });
+    } catch (ex) { unNoteHidden(x.tmdb); renderDirectors(); renderHiddenButtons(); alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
+  });
 }
 
 // ---------- Rewatch picks ----------
@@ -3768,21 +3959,25 @@ async function renderShare() {
   const prev = $("#sh-preview"), st = $("#sh-status");
   shDlg.querySelectorAll("[data-shsize]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.shsize === shareSize)));
   prev.className = `sh-preview ${shareSize}`; st.textContent = "Making the image…"; prev.removeAttribute("src");
-  const cv = await drawShare(shareSize);
+  const cv = await (shareMode === "top" ? drawTopShare(shareSize) : drawShare(shareSize));
   const blob = await new Promise(res => { try { cv.toBlob(res, "image/png"); } catch { res(null); } });
   if (!blob) {            // a poster without CORS "taints" the canvas; redraw with title tiles instead
-    reviewShare.top = reviewShare.top.map(i => ({ ...i, poster: "" }));
+    if (shareMode === "top") topShare.items = topShare.items.map(i => ({ ...i, poster: "" }));
+    else reviewShare.top = reviewShare.top.map(i => ({ ...i, poster: "" }));
     return renderShare();
   }
   if (shDlg._url) URL.revokeObjectURL(shDlg._url);
   shDlg._blob = blob; shDlg._url = URL.createObjectURL(blob); prev.src = shDlg._url;
-  const file = new File([blob], `watchlog-${reviewShare.y}-${shareSize}.png`, { type: "image/png" });
+  const file = new File([blob], shareName(), { type: "image/png" });
   const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
   $("#sh-share").hidden = !canShare;
   st.textContent = canShare ? "" : "Download it, then post it anywhere.";
 }
+let shareMode = "review", topShare = null;
+const shareName = () => shareMode === "top" ? `watchlog-top10-${topShare.y}-${topShare.kind}-${shareSize}.png` : `watchlog-${reviewShare.y}-${shareSize}.png`;
 function openShare() {
   if (!reviewShare) return;
+  shareMode = "review"; $("#sh-title").textContent = "Share your year";
   shDlg.showModal(); renderShare();
 }
 shDlg.querySelectorAll("[data-shsize]").forEach(b => b.onclick = () => { shareSize = b.dataset.shsize; renderShare(); });
@@ -3790,12 +3985,12 @@ shDlg.querySelector("[data-close]").onclick = () => shDlg.close();
 shDlg.addEventListener("click", e => { if (e.target === shDlg) shDlg.close(); });
 $("#sh-download").onclick = () => {
   if (!shDlg._url) return;
-  const a = Object.assign(document.createElement("a"), { href: shDlg._url, download: `watchlog-${reviewShare.y}-${shareSize}.png` });
+  const a = Object.assign(document.createElement("a"), { href: shDlg._url, download: shareName() });
   document.body.appendChild(a); a.click(); a.remove();
 };
 $("#sh-share").onclick = async () => {
-  const file = new File([shDlg._blob], `watchlog-${reviewShare.y}-${shareSize}.png`, { type: "image/png" });
-  try { await navigator.share({ files: [file], title: `My ${reviewShare.y} on WatchLog` }); } catch {}
+  const file = new File([shDlg._blob], shareName(), { type: "image/png" });
+  try { await navigator.share({ files: [file], title: shareMode === "top" ? `My top 10 of ${topShare.y}` : `My ${reviewShare.y} on WatchLog` }); } catch {}
 };
 
 // ---------- To Watch: Streaming dropdown ----------
@@ -4356,12 +4551,12 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp, aw, rw] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp, aw, rw, tp] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
     fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => ""),
     fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => ""), fetchText("data/collections.json").catch(() => ""),
     fetchText("data/theaters.json").catch(() => ""), fetchText("data/likes.json").catch(() => ""), fetchText("data/leaving.json").catch(() => ""), fetchText("data/hidden.json").catch(() => ""), fetchText("data/jellyfin-plays.json").catch(() => ""),
-    fetchText("data/awards.json").catch(() => ""), fetchText("data/rewatch.json").catch(() => "")]);
+    fetchText("data/awards.json").catch(() => ""), fetchText("data/rewatch.json").catch(() => ""), fetchText("data/top10.json").catch(() => "")]);
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -4379,6 +4574,7 @@ async function loadData() {
   try { const j = JSON.parse(jp || "{}") || {}; jfPlays = j.plays || []; jfProgress = j.progress || []; } catch { jfPlays = []; jfProgress = []; }
   try { awardsData = JSON.parse(aw || "{}") || {}; } catch { awardsData = {}; }
   try { rewatchData = JSON.parse(rw || "{}") || {}; } catch { rewatchData = {}; }
+  try { topData = JSON.parse(tp || "{}") || {}; } catch { topData = {}; }
   try { const hj = JSON.parse(hd || "{}") || {}; hiddenData = { seen: hj.seen || [], dismissed: hj.dismissed || [] }; } catch { hiddenData = { seen: [], dismissed: [] }; }
   leavingItems = (leavingData.leaving || []).map((x, n) => ({ kind: "leaving", row: n, title: x.title, type: x.type === "TV" ? "TV" : "Movie", year: x.year,
     imdb: x.imdb, tmdb: x.tmdb, poster: x.poster, streaming: [canonService(x.service)], service: canonService(x.service), link: x.link, date: parseISO(x.date), tmdbRating: x.rating }));
@@ -5756,7 +5952,7 @@ async function loadPeople() {
   return peopleData;
 }
 const personDlg = $("#person");
-let personState = { name: "", filter: "all" };
+let personState = { name: "", filter: "all" }, psSel = null;
 // Marked "Seen it" (watched before you kept this log): on the Seen it list, by TMDB ID and type.
 function markedSeen(c) {
   const type = c.k === "tv" ? "TV" : "Movie", id = String(c.id);
@@ -5765,6 +5961,12 @@ function markedSeen(c) {
 function seenCredit(c) {
   return loggedCredit(c) || markedSeen(c);
 }
+// Marked "Not interested": left out of a person's count (unless you've logged it anyway).
+function markedNo(c) {
+  const type = c.k === "tv" ? "TV" : "Movie", id = String(c.id);
+  return hiddenLists().dismissed.some(e => String(e.tmdb) === id && (!e.type || e.type === type));
+}
+const skipCredit = c => !loggedCredit(c) && !markedSeen(c) && markedNo(c);
 function loggedCredit(c) {
   if (c.k === "tv") return seasons.some(s => detailOf(s).tmdb === `tv/${c.id}` || (!detailOf(s).tmdb && normTitle(s.title) === normTitle(c.t)));
   return movies.some(m => detailOf(m).tmdb === `movie/${c.id}` || (normTitle(m.title) === normTitle(c.t) && String(m.year) === c.y));
@@ -5788,26 +5990,37 @@ function renderPerson() {
   const role = p ? ({ Directing: "Director", Writing: "Writer", Acting: "Actor" })[p.dept] || "" : "";
   const mine = localTitlesWith(name);
   const credits = p && p.credits && p.credits.length ? p.credits : null;
+  const sel = psSel && psSel.name === name ? psSel.set : null;
   const tile = (c, n) => {
-    const logged = loggedCredit(c), marked = !logged && markedSeen(c), seen = logged || marked, src = c.p ? `https://image.tmdb.org/t/p/w185${c.p}` : "";
-    const out = c.y && +c.y <= new Date().getFullYear();
-    return `<div class="ps-tile${seen ? " seen" : ""}"><button class="pick-tile" type="button" data-pc="${n}" title="${esc(c.t)}${c.y ? ` (${c.y})` : ""}">
+    const logged = loggedCredit(c), marked = !logged && markedSeen(c), skip = !logged && !marked && markedNo(c), seen = logged || marked, src = c.p ? `https://image.tmdb.org/t/p/w185${c.p}` : "";
+    const out = c.y && +c.y <= new Date().getFullYear(), picked = sel && sel.has(n);
+    return `<div class="ps-tile${seen ? " seen" : ""}${skip ? " skip" : ""}${picked ? " picked" : ""}" data-psi="${n}">${sel && !logged ? `<span class="lsel" aria-hidden="true">${picked ? "✓" : ""}</span>` : ""}<button class="pick-tile" type="button" data-pc="${n}" title="${esc(c.t)}${c.y ? ` (${c.y})` : ""}">
       ${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(c.t)}</span>`}
-      ${logged ? `<span class="lcheck" title="In your log">✓</span>` : marked ? `<span class="lcheck marked" title="Marked as seen">✓</span>` : ""}
+      ${logged ? `<span class="lcheck" title="In your log">✓</span>` : marked ? `<span class="lcheck marked" title="Marked as seen">✓</span>` : skip ? `<span class="lcheck skipx" title="Not interested">✕</span>` : ""}
       <span class="pick-t">${esc(c.t)}${c.y ? ` <small>${esc(c.y)}</small>` : ""}${c.k === "tv" ? ` <small>· TV</small>` : ""}</span></button>
-      ${!slug || logged ? "" : marked ? `<button class="ps-add ps-undo" type="button" data-punseen="${n}" title="Take it off your Seen it list">Not seen after all</button>`
+      ${!slug || logged || sel ? "" : marked || skip ? `<button class="ps-add ps-undo" type="button" data-punseen="${n}" title="Put it back">${marked ? "Not seen after all" : "Interested after all"}</button>`
         : `<div class="ps-acts">${!towatch.some(t => normTitle(t.title) === normTitle(c.t)) ? `<button class="ps-add" type="button" data-padd="${n}" title="Add to To Watch">+ To Watch</button>` : ""}
-          ${out ? `<button class="ps-add" type="button" data-pseen="${n}" title="You've seen it, just not since you started this log">✓ Seen it</button>` : ""}</div>`}</div>`;
+          ${out ? `<button class="ps-add" type="button" data-pseen="${n}" title="You've seen it, just not since you started this log">✓ Seen it</button>` : ""}
+          <button class="ps-add" type="button" data-pno="${n}" title="Leave it out of their count; it won't be suggested">Not interested</button></div>`}</div>`;
   };
   let html = `<div class="ps-head">${p && p.photo ? `<img class="ps-photo" src="${esc(p.photo)}" alt="" referrerpolicy="no-referrer">` : ""}
     <div><p class="tiny">${esc(role)}</p>`;
   if (credits) {
-    const n = credits.filter(seenCredit).length, pct = Math.round(n / credits.length * 100);
-    html += `<div class="lprog"><span class="lbar"><span style="width:${pct}%"></span></span><span>You've seen ${n} of ${credits.length}${credits.length >= 60 ? " best-known" : ""}</span></div></div></div>
-      <div class="tabs mini" role="tablist" aria-label="Show" style="margin:12px 0 0">${[["all", "All"], ["seen", "Seen"], ["unseen", "Not seen"]].map(([k, l]) =>
-        `<button class="tab" role="tab" data-pf="${k}" aria-selected="${filter === k}">${l}</button>`).join("")}</div>`;
+    const skipped = credits.filter(skipCredit).length, total = credits.length - skipped;
+    const n = credits.filter(seenCredit).length, pct = total ? Math.round(n / total * 100) : 0;
+    html += `<div class="lprog"><span class="lbar"><span style="width:${pct}%"></span></span><span>You've seen ${n} of ${total}${credits.length >= 60 ? " best-known" : ""}${skipped ? ` <small class="tiny">(${skipped} not interested)</small>` : ""}</span></div></div></div>
+      <div class="ps-bar"><div class="tabs mini" role="tablist" aria-label="Show">${[["all", "All"], ["seen", "Seen"], ["unseen", "Not seen"]].map(([k, l]) =>
+        `<button class="tab" role="tab" data-pf="${k}" aria-selected="${filter === k}">${l}</button>`).join("")}</div>
+        ${slug ? `<button class="chip ${sel ? "on" : "off"}" type="button" id="ps-select" aria-pressed="${!!sel}">☑ Select</button>` : ""}</div>`;
     const list = credits.map((c, i) => [c, i]).filter(([c]) => filter === "all" || (filter === "seen") === seenCredit(c));
-    html += `<div class="pick-grid ps-grid">${list.map(([c, i]) => tile(c, i)).join("") || `<p class="tiny">Nothing here.</p>`}</div>`;
+    html += `<div class="pick-grid ps-grid${sel ? " picking" : ""}">${list.map(([c, i]) => tile(c, i)).join("") || `<p class="tiny">Nothing here.</p>`}</div>`;
+    if (sel) {
+      const notSeen = credits.map((c, i) => [c, i]).filter(([c]) => !seenCredit(c) && !skipCredit(c)).map(([, i]) => i);
+      const allOn = notSeen.length && notSeen.every(i => sel.has(i));
+      html += `<div class="ps-selbar"><b>${sel.size ? `${sel.size} selected` : "Pick titles"}</b><button class="lnk" type="button" id="ps-all">${allOn ? "Clear" : `Select all not seen (${notSeen.length})`}</button><span style="flex:1"></span>
+        <button class="btn ghost" type="button" data-psb="towatch"${sel.size ? "" : " disabled"}>＋ To Watch</button><button class="btn ghost" type="button" data-psb="seen"${sel.size ? "" : " disabled"}>✓ Seen it</button>
+        <button class="btn ghost" type="button" data-psb="dismissed"${sel.size ? "" : " disabled"}>Not interested</button><button class="btn" type="button" id="ps-done">Done</button></div>`;
+    }
   } else {
     html += `<p class="tiny">${mine.length ? `In your log ${mine.length === 1 ? "once" : `${mine.length} times`}. Their full filmography appears here once you've seen ${role === "Actor" ? "3" : "2"} of their titles (it's fetched with the daily refresh).` : ""}</p></div></div>
       <div class="pick-grid ps-grid">${mine.map((i, n) => `<button class="pick-tile" type="button" data-pmine="${n}" title="${esc(i.title)}">${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(i.title)}</span>`}
@@ -5825,16 +6038,49 @@ function renderPerson() {
     b.disabled = true;
     try { await addToWatchQuick(asItem(c)); b.textContent = "Added ✓"; } catch (ex) { b.disabled = false; alertBox(`Couldn't add ${esc(c.t)}: ${esc(ex.message)}`); }
   });
-  // ✓ Seen it: on your Seen it list (bottom of To Watch); counts here, on Directors and in Franchises.
-  body.querySelectorAll("[data-pseen]").forEach(b => b.onclick = async () => {
-    const c = credits[+b.dataset.pseen], x = asItem(c);
+  // ✓ Seen it / Not interested: on your lists at the bottom of To Watch; they count here, on Directors and in Franchises.
+  body.querySelectorAll("[data-pseen], [data-pno]").forEach(b => b.onclick = async () => {
+    const why = b.dataset.pseen !== undefined ? "seen" : "dismissed", c = credits[+(b.dataset.pseen ?? b.dataset.pno)], x = asItem(c);
     if (!getToken()) { personDlg.close(); openDlg(addForm); return; }
-    noteHidden(x, "seen"); renderPerson(); renderHiddenButtons();
+    noteHidden(x, why); renderPerson(); renderHiddenButtons();
     try {
-      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(c.id)], ["Reason", "seen"],
-        ["Type", x.type], ["Year", String(x.year || "")], ["Poster", x.poster || ""]], `${x.title} (seen it)`);
+      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(c.id)], ["Reason", why === "seen" ? "seen" : "not interested"],
+        ["Type", x.type], ["Year", String(x.year || "")], ["Poster", x.poster || ""]], why === "seen" ? `${x.title} (seen it)` : `${x.title} (not interested)`);
     } catch (ex) { unNoteHidden(c.id); renderPerson(); renderHiddenButtons(); alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
   });
+  // Select: pick several, then one save for all of them.
+  const sb = body.querySelector("#ps-select");
+  if (sb) sb.onclick = () => { psSel = psSel && psSel.name === name ? null : { name, set: new Set() }; renderPerson(); };
+  if (sel) {
+    body.querySelector(".ps-grid").addEventListener("click", e => {
+      const t = e.target.closest("[data-psi]"); if (!t) return;
+      e.preventDefault(); e.stopPropagation();
+      const i = +t.dataset.psi; if (loggedCredit(credits[i])) return;
+      sel.has(i) ? sel.delete(i) : sel.add(i); renderPerson();
+    }, true);
+    body.querySelector("#ps-done").onclick = () => { psSel = null; renderPerson(); };
+    body.querySelector("#ps-all").onclick = () => {
+      const notSeen = credits.map((c, i) => [c, i]).filter(([c]) => !seenCredit(c) && !skipCredit(c)).map(([, i]) => i);
+      const allOn = notSeen.every(i => sel.has(i));
+      notSeen.forEach(i => allOn ? sel.delete(i) : sel.add(i)); renderPerson();
+    };
+    body.querySelectorAll("[data-psb]").forEach(b => b.onclick = async () => {
+      if (!getToken()) { personDlg.close(); openDlg(addForm); return; }
+      const action = b.dataset.psb;
+      let picks = [...sel].map(i => credits[i]).filter(c => c && !loggedCredit(c));
+      if (action === "seen") picks = picks.filter(c => c.y && +c.y <= new Date().getFullYear());
+      if (action === "towatch") picks = picks.filter(c => !towatch.some(t => normTitle(t.title) === normTitle(c.t)));
+      if (!picks.length) return;
+      const xs = picks.map(asItem), n = xs.length;
+      const items = xs.map(x => ({ title: x.title, type: x.type, year: String(x.year || "").slice(0, 4), tmdb: String(x.tmdb), imdb: "", poster: x.poster || "", notes: `From ${name}'s filmography` }));
+      if (action !== "towatch") xs.forEach(x => noteHidden(x, action));
+      psSel = null; renderPerson(); renderHiddenButtons();
+      try {
+        await submitIssue(`Bulk suggestions: ${action} ${plural(n, "title")}`, null, [["Action", action], ["Items", JSON.stringify(items)]],
+          { towatch: `adding ${plural(n, "title")} to To Watch`, seen: `marking ${plural(n, "title")} as seen`, dismissed: `${plural(n, "title")} (not interested)` }[action]);
+      } catch (ex) { if (action !== "towatch") xs.forEach(x => unNoteHidden(x.tmdb)); renderPerson(); renderHiddenButtons(); alertBox(`Couldn't update ${plural(n, "title")}: ${esc(ex.message)}`); }
+    });
+  }
   body.querySelectorAll("[data-punseen]").forEach(b => b.onclick = async () => {
     const c = credits[+b.dataset.punseen], t = String(c.id);
     if (!getToken()) { personDlg.close(); openDlg(addForm); return; }
