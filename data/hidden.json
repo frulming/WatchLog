@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "1233413",
+   "title": "Sinners",
+   "type": "Movie",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg",
+   "date": "2026-12-14",
+   "rating": 7.0
+  },
+  {
    "tmdb": "69735",
    "title": "Batman: Year One",
    "type": "Movie",
