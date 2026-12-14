@@ -341,7 +341,8 @@
    "type": "Movie",
    "year": "1995",
    "poster": "https://image.tmdb.org/t/p/w342/gziIkUSnYuj9ChCi8qOu2ZunpSC.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rating": 10.0
   },
   {
    "tmdb": "9437",
