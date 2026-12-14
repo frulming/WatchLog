@@ -2694,6 +2694,7 @@ def save_likes(form):
 # can say "you've seen 14 of 32". Loaded by the page only when you open someone.
 PEOPLE_JSON = os.path.join(DATA, "people.json")
 PEOPLE_PER_RUN = 60
+PEOPLE_V = 2                 # 2 = also ratings ("r") and what's coming next ("soon")
 PEOPLE_MIN = {"Directing": 2, "Writing": 2, "Acting": 3}
 SKIP_GENRES = {99, 10763, 10764, 10767}          # documentary, news, reality, talk
 
@@ -2730,10 +2731,11 @@ def people():
     want = frequent_people()
     def stale(p):
         try:
-            return (now - datetime.date.fromisoformat(p.get("fetched", ""))).days > 30
+            return (now - datetime.date.fromisoformat(p.get("fetched", ""))).days > 21
         except ValueError:
             return True
-    todo = [n for n in sorted(want) if n not in have or stale(have[n]) or have[n].get("dept") != want[n]]
+    todo = [n for n in sorted(want) if n not in have or stale(have[n]) or have[n].get("dept") != want[n] or have[n].get("v") != PEOPLE_V]
+    todo.sort(key=lambda n: n in have and have[n].get("v") == PEOPLE_V)      # new and old-format first
     out = {n: have[n] for n in want if n in have}
     done = 0
     for name in todo[:PEOPLE_PER_RUN]:
@@ -2751,7 +2753,7 @@ def people():
         rows = (cc.get("cast") or []) if dept == "Acting" else [c for c in cc.get("crew") or [] if c.get("job") in jobs[dept]]
         if dept == "Directing":   # directors who also created shows: count those too
             rows += [c for c in cc.get("crew") or [] if c.get("job") == "Creator"]
-        credits, ids = [], set()
+        credits, ids, soon = [], set(), []
         for c in rows:
             kind = c.get("media_type")
             if kind not in ("movie", "tv") or not c.get("id") or (kind, c["id"]) in ids:
@@ -2762,21 +2764,177 @@ def people():
             if dept == "Acting" and (re.search(r"\b(self|himself|herself|themselves|narrator)\b", ch) or (kind == "tv" and (c.get("episode_count") or 0) < 3)):
                 continue
             ids.add((kind, c["id"]))
-            credits.append({"id": str(c["id"]), "k": kind, "t": c.get("title") or c.get("name") or "",
-                            "y": (c.get("release_date") or c.get("first_air_date") or "")[:4],
-                            "p": c.get("poster_path") or "", "v": c.get("vote_count") or 0})
+            date = c.get("release_date") or c.get("first_air_date") or ""
+            item = {"id": str(c["id"]), "k": kind, "t": c.get("title") or c.get("name") or "", "y": date[:4],
+                    "p": c.get("poster_path") or "", "v": c.get("vote_count") or 0}
+            if (c.get("vote_count") or 0) >= 20 and c.get("vote_average"):
+                item["r"] = round(float(c["vote_average"]), 1)
+            if not date or date > now.isoformat():          # announced, not out yet
+                soon.append({**item, "d": date, "role": c.get("job") or ("acting" if dept == "Acting" else "")})
+            credits.append(item)
         credits = sorted(credits, key=lambda c: -c["v"])[:60]          # their best-known 60
         credits.sort(key=lambda c: c["y"] or "9999", reverse=True)
         for c in credits:
             c.pop("v", None)
         p = res[0]
-        out[name] = {"id": pid, "dept": dept, "fetched": now.isoformat(), "credits": credits,
+        soon.sort(key=lambda c: c["d"] or "9999")
+        for c in soon:
+            c.pop("v", None); c.pop("r", None)
+        out[name] = {"id": pid, "dept": dept, "fetched": now.isoformat(), "credits": credits, "v": PEOPLE_V, "soon": soon[:6],
                      "photo": f"https://image.tmdb.org/t/p/w185{p['profile_path']}" if p.get("profile_path") else ""}
         done += 1
     with open(PEOPLE_JSON, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         f.write("\n")
     print(f"People: {len(out)} saved, {done} looked up, {max(0, len(todo) - PEOPLE_PER_RUN)} left for next run.")
+
+
+# ---------- Awards season (Overview) ----------
+# Academy Award nominees from Wikidata (updated within a day or two of the announcement), with posters and where they
+# stream from TMDB. Shows the coming ceremony once nominations are out, else the last one. data/awards.json.
+AWARDS_JSON = os.path.join(DATA, "awards.json")
+WIKIDATA_SPARQL = "https://query.wikidata.org/sparql"
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def wikidata(query):
+    url = WIKIDATA_SPARQL + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
+    req = urllib.request.Request(url, headers={"Accept": "application/sparql-results+json",
+                                               "User-Agent": "WatchLog/1.0 (personal watch log; github.com)"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+# Academy Award categories on Wikidata (Best Picture, Director, the four acting awards, both screenplays, Animated,
+# International and Documentary Feature). Starting from these keeps the query fast.
+OSCAR_CATEGORIES = ["Q102427", "Q103360", "Q103916", "Q103618", "Q106291", "Q106301", "Q41417", "Q107258", "Q106800", "Q105304", "Q111332"]
+
+
+def oscar_nominees(ceremony, year):
+    """[{imdb, title, award, won, person}] for one ceremony, e.g. ('99th Academy Awards', 2027). A statement counts if
+    it names the ceremony ("statement is subject of") or is dated in the ceremony's year."""
+    q = """SELECT ?imdb ?filmLabel ?awardLabel ?won ?personLabel WHERE {
+      VALUES ?award { %s }
+      { ?film p:P1411 ?st . ?st ps:P1411 ?award . BIND(false AS ?won) }
+      UNION { ?film p:P166 ?st . ?st ps:P166 ?award . BIND(true AS ?won) }
+      UNION { ?person p:P1411 ?st . ?st ps:P1411 ?award ; pq:P1686 ?film . BIND(false AS ?won) }
+      UNION { ?person p:P166 ?st . ?st ps:P166 ?award ; pq:P1686 ?film . BIND(true AS ?won) }
+      { ?st pq:P805 ?cer . ?cer rdfs:label "%s"@en } UNION { ?st pq:P585 ?t . FILTER(YEAR(?t) = %d) }
+      ?film wdt:P345 ?imdb . FILTER(STRSTARTS(?imdb, "tt"))
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+    }""" % (" ".join("wd:" + c for c in OSCAR_CATEGORIES), ceremony, year)
+    rows = (wikidata(q).get("results") or {}).get("bindings") or []
+    val = lambda r, k: (r.get(k) or {}).get("value", "")
+    return [{"imdb": val(r, "imdb"), "title": val(r, "filmLabel"), "award": val(r, "awardLabel"),
+             "won": val(r, "won") == "true", "person": val(r, "personLabel")} for r in rows
+            if val(r, "awardLabel").startswith("Academy Award for")]
+
+
+def awards():
+    if not TMDB_KEY:
+        sys.exit("TMDB_API_KEY secret is not set.")
+    now = today()
+    have = load_json(AWARDS_JSON) or {}
+    # The ceremony is in late winter: until April, this year's; after that, next year's (nominations in January).
+    year = now.year if now.month <= 4 else now.year + 1
+    found = None
+    for y in (year, year - 1):
+        name = f"{ordinal(y - 1928)} Academy Awards"
+        try:
+            noms = oscar_nominees(name, y)
+        except Exception as e:                  # Wikidata busy: keep what we have
+            print(f"Awards: couldn't reach Wikidata ({e}).")
+            return
+        if len({n["imdb"] for n in noms}) >= 5:
+            found = (name, y, noms)
+            break
+    if not found:
+        print("Awards: no nominees found yet.")
+        return
+    name, y, noms = found
+    old = {f["imdb"]: f for f in have.get("films") or []} if have.get("ceremony") == name else {}
+    films = {}
+    for n in noms:
+        f = films.setdefault(n["imdb"], {"imdb": n["imdb"], "title": n["title"], "cats": []})
+        cat = n["award"].replace("Academy Award for ", "")
+        hit = next((c for c in f["cats"] if c["c"] == cat and c.get("who", "") == (n["person"] if n["person"] != n["title"] else "")), None)
+        if hit:
+            hit["won"] = hit["won"] or n["won"]
+        else:
+            f["cats"].append({"c": cat, "won": n["won"], **({"who": n["person"]} if n["person"] and n["person"] != n["title"] else {})})
+    looked = 0
+    for f in films.values():
+        o = old.get(f["imdb"]) or {}
+        f.update({k: o[k] for k in ("tmdb", "poster", "year", "streaming", "link", "runtime", "at") if k in o})
+        try:
+            fresh = (now - datetime.date.fromisoformat(f.get("at", ""))).days < 3
+        except ValueError:
+            fresh = False
+        if fresh or looked >= 120:
+            continue
+        kind, tid = tmdb_find(f["title"], "Movie", None, f["imdb"], f.get("tmdb", ""))
+        info = tmdb_details(kind, tid) if tid else None
+        looked += 1
+        if info:
+            f.update({"tmdb": tid, "poster": info["poster"], "year": info["year"], "title": info["title"] or f["title"],
+                      "streaming": [x for x in info["streaming"].split("; ") if x], "link": info["link"], "runtime": info["runtime"], "at": now.isoformat()})
+        time.sleep(0.05)
+    order = lambda f: (not any(c["c"] == "Best Picture" for c in f["cats"]), -len(f["cats"]), f["title"])
+    out = {"ceremony": name, "year": y, "checked": now.isoformat(), "films": sorted(films.values(), key=order)}
+    with open(AWARDS_JSON, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=0)
+        fh.write("\n")
+    print(f"Awards: {name}, {len(films)} nominated films, {looked} looked up on TMDB.")
+
+
+# ---------- Rewatch picks ----------
+# Movies you rated 9+ (4.5★) and haven't watched in 3+ years (or have no watch date): where they stream today. data/rewatch.json.
+REWATCH_JSON = os.path.join(DATA, "rewatch.json")
+REWATCH_MIN, REWATCH_YEARS, REWATCH_PER_RUN = 9.0, 3, 80
+
+
+def rewatch():
+    if not TMDB_KEY:
+        sys.exit("TMDB_API_KEY secret is not set.")
+    now = today()
+    cutoff = now.replace(year=now.year - REWATCH_YEARS).isoformat()
+    have = load_json(REWATCH_JSON) or {}
+    best = {}                                     # imdb -> latest watch date ("" = unknown)
+    for r in read_csv(MOVIES_CSV, MOVIE_HEADER):
+        iid = r[6].strip()
+        try:
+            rating = float(r[3])
+        except ValueError:
+            continue
+        if not re.fullmatch(r"tt\d+", iid) or r[15] == "Watching":
+            continue
+        last = max(best.get(iid, ("", 0))[0], r[8] or "")
+        best[iid] = (last, max(rating, best.get(iid, ("", 0))[1]))
+    # Undated logs (most of a spreadsheet-era log) count too: they're shown with the year they're logged in.
+    want = [i for i, (last, rating) in best.items() if rating >= REWATCH_MIN and (not last or last <= cutoff)]
+    out, looked = {}, 0
+    for iid in want:
+        o = have.get(iid) or {}
+        try:
+            fresh = (now - datetime.date.fromisoformat(o.get("at", ""))).days < 7
+        except ValueError:
+            fresh = False
+        if fresh or looked >= REWATCH_PER_RUN:
+            if o:
+                out[iid] = o
+            continue
+        kind, tid = tmdb_find("", "Movie", None, iid)
+        info = tmdb_details(kind, tid) if tid else None
+        looked += 1
+        out[iid] = {"streaming": [x for x in (info or {}).get("streaming", "").split("; ") if x], "link": (info or {}).get("link", ""), "at": now.isoformat()}
+        time.sleep(0.05)
+    with open(REWATCH_JSON, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        fh.write("\n")
+    print(f"Rewatch picks: {len(want)} favorites (9+, not watched in {REWATCH_YEARS}+ years or undated), {looked} looked up.")
 
 
 # ---------- Letterboxd import ----------
@@ -3060,6 +3218,10 @@ if __name__ == "__main__":
         new_arrivals(force="--force" in sys.argv)
     elif "--new-seasons" in sys.argv:
         new_seasons()
+    elif "--awards" in sys.argv:
+        awards()
+    elif "--rewatch" in sys.argv:
+        rewatch()
     elif "--people" in sys.argv:
         people()
     elif "--notify" in sys.argv:
