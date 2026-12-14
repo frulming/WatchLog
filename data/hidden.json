@@ -347,6 +347,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "477623",
+   "title": "Mother Krampus",
+   "type": "Movie",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/lqrbTwfvIlyDATcaSIXEZtXfi50.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "93484",
    "title": "Jupiter's Legacy",
    "type": "TV",
@@ -528,14 +536,6 @@
    "type": "TV",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/eh5ldhghLRmwkkWyuJZDXJiptcP.jpg",
-   "date": "2026-12-08"
-  },
-  {
-   "tmdb": "477623",
-   "title": "Mother Krampus",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/lqrbTwfvIlyDATcaSIXEZtXfi50.jpg",
    "date": "2026-12-08"
   },
   {
