@@ -297,6 +297,18 @@
   .dir-missed { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 110px)); gap: 10px; }
   @media (max-width: 640px) { .dir-row { grid-template-columns: 1fr; } }
   .fix-list { display: flex; flex-direction: column; }
+  .imp-opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .imp-opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+  .imp-opt input { margin-top: 3px; } .imp-opt span { display: flex; flex-direction: column; gap: 2px; } .imp-opt small { color: var(--text-secondary); }
+  .imp-more { margin: -4px 0 4px 12px; font-size: 13px; } .imp-more summary { color: var(--series-1); cursor: pointer; }
+  .imp-more ul { max-height: 220px; overflow: auto; margin: 6px 0; padding-left: 18px; } .imp-more small { color: var(--text-secondary); }
+  .dup-list { display: flex; flex-direction: column; gap: 4px; }
+  .dup-g { border-top: 1px solid var(--border); padding: 10px 4px; }
+  .dup-h small { color: var(--text-secondary); }
+  .dup-i { display: flex; align-items: center; gap: 10px; padding: 4px 0 4px 8px; }
+  .dup-i .pbtn { padding: 0; border: 0; background: none; } .dup-i img, .dup-i .thumb { width: 28px; height: 42px; border-radius: 4px; object-fit: cover; display: block; background: var(--surface-0); }
+  .dup-l { flex: 1; color: var(--text-secondary); font-size: 13px; }
+  .dup-del { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 50%, var(--border)) !important; padding: 4px 10px; font-size: 12.5px; }
   .fix-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border); }
   .fix-row small { color: var(--text-secondary); flex: 1; }
   #ls-body > .card-head { min-width: 0; } #ls-body > .card-head > * { min-width: 0; max-width: 100%; }
@@ -1389,7 +1401,7 @@
     <div id="list-grid" class="lgrid-items" hidden></div>
   </section>
 </div>
-<footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="lbx-link">⇄ Letterboxd import / export</button> <button class="link" type="button" id="install-link" hidden>📲 Install app</button> <button class="link" type="button" id="notif-link" hidden>🔔 Notifications</button> <button class="link" type="button" id="backup-link" hidden title="Download your logs, lists and settings as a .zip">⬇ Backup</button></footer>
+<footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="lbx-link">⇄ Letterboxd import / export</button> <button class="link" type="button" id="imp-link" hidden>⇪ Import watch history</button> <button class="link" type="button" id="install-link" hidden>📲 Install app</button> <button class="link" type="button" id="notif-link" hidden>🔔 Notifications</button> <button class="link" type="button" id="backup-link" hidden title="Download your logs, lists and settings as a .zip">⬇ Backup</button></footer>
 <dialog id="qa" aria-label="Quick add">
   <div class="qa-box">
     <div class="qa-top"><span aria-hidden="true">🔎</span><input id="qa-in" placeholder="Find a title to log or add…" autocomplete="off" aria-label="Find a title"><kbd>esc</kbd></div>
@@ -1416,6 +1428,15 @@
   <div class="dlg">
     <div class="dlg-head"><h2 id="ps-name"></h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
     <div id="ps-body"></div>
+  </div>
+</dialog>
+<dialog id="imp" aria-labelledby="imp-title">
+  <div class="dlg">
+    <div class="dlg-head"><h2 id="imp-title">Import watch history</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <p class="tiny">On netflix.com: <b>Account → your profile → Viewing activity → Download all</b>. Pick the file (NetflixViewingHistory.csv). Other services work too if their file has a title and a date column.</p>
+    <input type="file" id="imp-file" accept=".csv,text/csv">
+    <div id="imp-preview"></div>
+    <div class="msg" id="imp-msg" hidden></div>
   </div>
 </dialog>
 <dialog id="lbx" aria-labelledby="lbx-title">
@@ -2578,7 +2599,8 @@ function renderJfQueue() {
   const q = show ? jfQueue().filter(x => state.view === "movies" ? x.p.type === "Movie" : state.view === "tv" ? x.p.type === "TV" : true) : [];
   el.hidden = !q.length || !slug;
   if (el.hidden) return;
-  if (!extraState && q.some(x => !posterOk(x.item.poster))) loadExtraDetails().then(renderJfQueue);
+  q.forEach(x => { if (!posterOk(x.item.poster)) x.item.poster = playPosters[detailKey(x.item)] || x.item.poster; });
+  if (!ppState && q.some(x => !posterOk(x.item.poster))) loadPlayPosters().then(renderJfQueue);
   const when = d => { const n = daysUntil(parseISO(d)); return n === 0 ? "today" : n === -1 ? "yesterday" : fmtDate(parseISO(d)); };
   el.innerHTML = `<div class="card-head"><div><h2>Watched on Jellyfin · ${q.length} to log</h2><p class="note">From your Mac's nightly check. Log it to add a rating. Ignore if you only watched part of it; Not me if someone else watched it.</p></div></div>
     ${q.map((x, n) => `<div class="go-row">
@@ -3217,6 +3239,67 @@ function renderRewatch() {
   wireSec(el, "rewatch", renderRewatch); wireDisco(el, items);
 }
 
+// ---------- Fix-ups → Duplicates ----------
+// The same movie logged twice (not a marked Rewatch on another date), or a season both Watching and Finished / logged twice.
+const dupIgnored = () => new Set([...(settings.dupIgnore || []), ...(() => { try { return JSON.parse(localStorage.getItem("watchlog-dup-ignore") || "[]"); } catch { return []; } })()]);
+function findDuplicates() {
+  const ign = dupIgnored(), groups = new Map();
+  for (const m of movies) {
+    const k = `m:${/^tt\d+$/.test(m.imdb || "") ? m.imdb : normTitle(m.title) + "|" + (m.year || "")}`;
+    (groups.get(k) || groups.set(k, []).get(k)).push(m);
+  }
+  for (const s of seasons) {
+    const k = `s:${/^tt\d+$/.test(s.imdb || "") ? s.imdb : normTitle(s.title)}|${s.season}`;
+    (groups.get(k) || groups.set(k, []).get(k)).push(s);
+  }
+  const out = [];
+  for (const [key, list] of groups) {
+    if (list.length < 2 || ign.has(key)) continue;
+    if (key.startsWith("m:")) {
+      // Rewatches on different dates are fine; flag if two share a date (or both have none) or neither is marked Rewatch.
+      const dates = list.map(m => m.date ? isoOf(m.date) : ""), same = new Set(dates).size < dates.length;
+      if (!same && list.some(m => m.status === "Rewatch")) continue;
+      out.push({ key, title: list[0].title, year: list[0].year, why: same ? "logged twice on the same date" : "logged twice", items: list });
+    } else {
+      const states = list.map(s => s.state);
+      const why = states.includes("Watching") && states.includes("Finished") ? "both Watching and Finished" : "logged twice";
+      if (why === "logged twice" && new Set(list.map(s => s.finish ? isoOf(s.finish) : "")).size === list.length && list.every(s => s.finish)) continue;   // a real rewatch
+      out.push({ key, title: `${list[0].title} · Season ${list[0].season}`, year: "", why, items: list });
+    }
+  }
+  return out;
+}
+function dupListHTML(list) {
+  if (!list.length) return `<p class="tiny">No duplicates found.</p>`;
+  const line = i => i.kind === "season"
+    ? `${esc(i.state || "")}${i.start ? ` since ${fmtDate(i.start, true)}` : ""}${i.finish ? ` · finished ${fmtDate(i.finish, true)}` : ""}`
+    : `Movie${i.status ? ` · ${esc(i.status)}` : ""} · ${i.date ? fmtDate(i.date, true) : "no date"}`;
+  return `<p class="tiny">Real rewatches (marked Rewatch, on different dates) aren't flagged.</p><div class="dup-list">${list.map((g, gi) => `<div class="dup-g">
+      <div class="dup-h"><b>${esc(g.title)}</b>${g.year ? ` <small>(${esc(g.year)})</small>` : ""} <small>· ${esc(g.why)}</small></div>
+      ${g.items.map((i, ii) => `<div class="dup-i"><button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
+        <span class="dup-l">${line(i)}${Number.isFinite(i.rating) ? ` · ${starsHTML(i.rating)}` : ""}</span>
+        ${slug ? `<button class="edit-btn" type="button" data-dupedit="${gi}|${ii}" aria-label="Edit" title="Edit">✎</button><button class="btn ghost dup-del" type="button" data-dupdel="${gi}|${ii}">Delete</button>` : ""}</div>`).join("")}
+      ${slug ? `<button class="lnk" type="button" data-dupok="${gi}">Not a duplicate</button>` : ""}</div>`).join("")}</div>`;
+}
+function wireDups(el, list) {
+  const at = v => { const [g, i] = v.split("|").map(Number); return list[g].items[i]; };
+  el.querySelectorAll("[data-dupedit]").forEach(b => b.onclick = () => openEdit(at(b.dataset.dupedit)));
+  el.querySelectorAll("[data-dupdel]").forEach(b => b.onclick = async () => {
+    const i = at(b.dataset.dupdel), what = i.kind === "season" ? `${i.title} season ${i.season}` : i.title;
+    if (!getToken()) { openDlg(addForm); return; }
+    if (!confirm(`Delete this ${i.kind === "season" ? "season" : "movie"} entry for ${what}? The other one stays. (GitHub keeps the file's history if you ever need it back.)`)) return;
+    b.disabled = true;
+    try { await submitIssue(`Delete ${i.kind === "movie" ? "movie" : "TV"}: ${what}`, null, [["Row", String(i.row)], ["Original", JSON.stringify(i.orig)]], `deleting a duplicate of ${what}`); b.textContent = "Deleting…"; }
+    catch (ex) { b.disabled = false; alertBox(`Couldn't delete ${esc(what)}: ${esc(ex.message)}`); }
+  });
+  el.querySelectorAll("[data-dupok]").forEach(b => b.onclick = async () => {
+    const g = list[+b.dataset.dupok];
+    try { const l = JSON.parse(localStorage.getItem("watchlog-dup-ignore") || "[]"); l.push(g.key); localStorage.setItem("watchlog-dup-ignore", JSON.stringify(l.slice(-300))); } catch {}
+    renderFixups();
+    if (getToken()) submitIssue("Update settings: Duplicate ignore", null, [["Duplicate Ignore", g.key]], `${g.title} (not a duplicate)`, { undo: true }).catch(ex => { if (!ex.undone) alertBox(esc(ex.message)); });
+  });
+}
+
 // ---------- Fix-ups ----------
 // Log entries with something missing; ✎ opens the usual edit form.
 let fixKind = "";
@@ -3229,22 +3312,25 @@ function renderFixups() {
     ["cover", "No cover", i => !posterOk(i.poster)],
     ["date", "No watch date", i => i.kind === "movie" ? !i.date : !i.finish],
   ].map(([k, label, test]) => ({ k, label, list: done.filter(test) }));
-  const total = new Set(kinds.filter(x => x.k !== "date").flatMap(x => x.list)).size;
+  const dups = findDuplicates();
+  kinds.splice(3, 0, { k: "dup", label: "Duplicates", list: dups });
+  const total = new Set(kinds.filter(x => x.k !== "date" && x.k !== "dup").flatMap(x => x.list)).size + dups.length;
   el.hidden = !kinds.some(x => x.list.length);
   if (el.hidden) return;
-  const head = secHead("fixups", "Fix-ups", total ? `${fmt(total)} ${total === 1 ? "entry" : "entries"} missing a rating, match or cover` : "nothing missing but watch dates");
+  const head = secHead("fixups", "Fix-ups", total ? [dups.length ? plural(dups.length, "possible duplicate") : "", total - dups.length ? `${fmt(total - dups.length)} missing a rating, match or cover` : ""].filter(Boolean).join(" · ") : "nothing missing but watch dates");
   if (!secOpen.fixups) { el.innerHTML = head; wireSec(el, "fixups", renderFixups); return; }
   if (!fixKind || !kinds.find(x => x.k === fixKind).list.length) fixKind = (kinds.find(x => x.list.length && x.k !== "date") || kinds[3]).k;
   const cur = kinds.find(x => x.k === fixKind);
   el.innerHTML = head + `<div class="chips sec-sub">${kinds.map(x => `<button class="chip ${x.k === fixKind ? "on" : "off"}" type="button" data-fix="${x.k}" aria-pressed="${x.k === fixKind}"${x.list.length ? "" : " disabled"}>${esc(x.label)} · ${x.list.length}</button>`).join("")}</div>
     ${fixKind === "date" ? `<p class="tiny">Entries from before you tracked dates count toward the year they're logged in, so these are optional.</p>` : ""}
     ${fixKind === "cover" ? `<p class="tiny">Covers are filled in from TMDB by the daily refresh when it has one; ✎ lets you paste an IMDb link to rematch.</p>` : ""}
-    <div class="fix-list">${cur.list.slice(0, 60).map((i, n) => `<div class="fix-row">
+    ${fixKind === "dup" ? dupListHTML(cur.list) : `<div class="fix-list">${cur.list.slice(0, 60).map((i, n) => `<div class="fix-row">
       <button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button><small>${esc([i.kind === "season" ? `Season ${i.season}` : i.year, i.kind === "movie" ? "Movie" : "TV"].filter(Boolean).join(" · "))}</small>
       ${slug ? `<button class="edit-btn" type="button" data-fixed="${n}" aria-label="Edit ${esc(i.title)}" title="Edit">✎</button>` : ""}</div>`).join("")}</div>
-    ${cur.list.length > 60 ? `<p class="tiny">${cur.list.length - 60} more after these.</p>` : ""}`;
+    ${cur.list.length > 60 ? `<p class="tiny">${cur.list.length - 60} more after these.</p>` : ""}`}`;
   wireSec(el, "fixups", renderFixups);
+  if (fixKind === "dup") wireDups(el, cur.list);
   el.querySelectorAll("[data-fix]").forEach(b => b.onclick = () => { fixKind = b.dataset.fix; renderFixups(); });
   el.querySelectorAll("[data-fixed]").forEach(b => b.onclick = () => openEdit(cur.list[+b.dataset.fixed]));
 }
@@ -4826,6 +4912,7 @@ async function loadData() {
   $("#country-list").innerHTML = uniq([...movies, ...seasons].map(i => i.country)).map(c => `<option value="${esc(c)}">`).join("");
   $("#show-list").innerHTML = uniq(seasons.map(i => i.title)).map(c => `<option value="${esc(c)}">`).join("");
   render();
+  setTimeout(loadLeavingPosters, 400);   // after the first paint
   return lastText;
 }
 
@@ -5421,6 +5508,35 @@ async function loadExtraDetails() {
   try { extraDetails = JSON.parse(await fetchText("data/details-extra.json") || "{}") || {}; } catch { extraDetails = {}; }
   extraState = "done";
 }
+// data/details-similar.json: "More like this" for each title. Only the details window uses it, so it loads the first time one opens.
+let simData = {}, simState = "";
+async function loadSimilar() {
+  if (simState) return;
+  simState = "loading";
+  try { simData = JSON.parse(await fetchText("data/details-similar.json") || "{}") || {}; } catch { simData = {}; }
+  simState = "done";
+}
+const simOf = items => { for (const x of items) { const v = simData[detailKey(x)]; if (v && v.length) return v; } return []; };
+// data/leaving-posters.json: posters for Leaving soon, fetched once the page is showing (they're big signed links).
+// data/play-posters.json: posters for the Watched on Jellyfin queue (a small file; the full extra details load only when you open one).
+let playPosters = {}, ppState = "";
+async function loadPlayPosters() {
+  if (ppState) return;
+  ppState = "loading";
+  try { playPosters = JSON.parse(await fetchText("data/play-posters.json") || "{}") || {}; } catch { playPosters = {}; }
+  ppState = "done";
+}
+let lvPostersFor = "";
+async function loadLeavingPosters() {
+  const want = leavingData.checked || "";
+  if (!want || lvPostersFor === want || !leavingItems.length || leavingItems.every(x => x.poster)) return;
+  lvPostersFor = want;
+  let j = {};
+  try { j = JSON.parse(await fetchText("data/leaving-posters.json") || "{}") || {}; } catch {}
+  if (j.checked !== want || !Array.isArray(j.posters)) return;          // from another check: wait for the matching one
+  leavingItems.forEach((x, n) => { if (!x.poster && j.posters[n]) x.poster = j.posters[n]; });
+  render();
+}
 // Minutes of TV in a season: episodes × typical episode length (from the details), or null if unknown.
 function seasonMins(s) {
   const d = detailOf(s), n = d.episodes && d.episodes[String(s.season)];
@@ -5481,6 +5597,7 @@ function boxOfficeHTML(bo) {
 function openDetail(i) {
   lastDetail = i;
   if (needExtra(i)) loadExtraDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
+  if (!simState) loadSimilar().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   const { tv, logs, listed, sugg } = related(i);
   const all = [i, ...logs, listed, sugg].filter(Boolean);
   const pick = f => { for (const x of all) { const v = f(x); if (v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && !v.length) && !Number.isNaN(v)) return v; } return null; };
@@ -5547,7 +5664,7 @@ function openDetail(i) {
   if (editable && !listed && !sugg && !logs.length) acts.push(`<button class="btn" type="button" data-dnew>+ To Watch</button>`);
   if (editable) acts.push(`<button class="btn ghost" type="button" data-dtolist>＋ List</button>`);
 
-  const liked = isLiked(i), fav = isFav(i), sims = (d.similar || []).slice(0, 10);
+  const liked = isLiked(i), fav = isFav(i), sims = (d.similar || simOf(all)).slice(0, 10);
   const simSeen = c => seenCredit({ id: c.id, k: c.k, t: c.t, y: c.y });
   $("#detail-body").classList.toggle("has-bd", !!d.backdrop);
   $("#detail-body").style.setProperty("--bd", d.backdrop ? `url("${d.backdrop.replace(/"/g, "")}")` : "none");
@@ -6367,6 +6484,108 @@ async function addToWatchQuick(i) {
     ["Notes", ""], ["IMDb Link", /^tt\d+$/.test(i.imdb || "") ? i.imdb : ""], ["Priority", "none"], ...(i.tmdb ? [["TMDB ID", String(i.tmdb)]] : [])], `${i.title} (to your list)`);
 }
 
+// ---------- Import watch history (Netflix and similar) ----------
+// Reads a "Title,Date" history file, groups episodes into seasons, and offers to (a) add dates to log entries that have
+// none (only when the date is in the year the entry already counts toward, so your 2026 stays as you logged it) and
+// (b) put everything you haven't logged on Seen it. Nothing is saved until Import.
+const impDlg = $("#imp");
+let impPlan = null;
+function impDate(raw, dmy) {
+  raw = (raw || "").trim();
+  let m = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+  m = raw.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})$/);
+  if (!m) return "";
+  let [, a, b, y] = m; y = y.length === 2 ? `20${y}` : y;
+  const [mo, d] = dmy ? [b, a] : [a, b];
+  return +mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31 ? `${y}-${pad(+mo)}-${pad(+d)}` : "";
+}
+function readHistory(text) {
+  const rows = table(text).map(r => ({ title: r("title") || r("name") || r("show") || r("movie"), date: r("date") || r("watched") || r("watched date") || r("start time") }))
+    .filter(r => r.title && r.date && !/\b(trailer|teaser|clip|recap)\b/i.test(r.title));
+  const dmy = rows.some(r => { const m = r.date.match(/^(\d{1,2})[\/.]/); return m && +m[1] > 12; });
+  const prefix = new Map();
+  rows.forEach(r => { const p = r.title.split(": "); if (p.length >= 2) prefix.set(p[0], (prefix.get(p[0]) || 0) + 1); });
+  const loggedShows = new Set(seasons.map(s => normTitle(s.title)));
+  const shows = new Map(), films = new Map();
+  for (const r of rows) {
+    const date = impDate(r.date, dmy); if (!date) continue;
+    const parts = r.title.split(": ");
+    const si = parts.findIndex((p, n) => n > 0 && /^(season|series|part|volume|vol\.|book|chapter)\s+\d+$/i.test(p.trim()) || n > 0 && /^(limited series|miniseries|collection)$/i.test(p.trim()));
+    let show = null, season = 1;
+    if (si > 0) { show = parts.slice(0, si).join(": "); season = parseInt((parts[si].match(/\d+/) || ["1"])[0], 10); }
+    else if (parts.length >= 2 && (prefix.get(parts[0]) >= 3 || loggedShows.has(normTitle(parts[0])))) show = parts[0];   // episodes share the show's name ("Mission: Impossible" alone is a movie)
+    if (show) {
+      const k = `${normTitle(show)}|${season}`, e = shows.get(k) || { title: show, season, first: date, last: date, eps: 0 };
+      e.eps++; if (date < e.first) e.first = date; if (date > e.last) e.last = date; shows.set(k, e);
+    } else {
+      const k = normTitle(r.title), e = films.get(k) || { title: r.title, dates: [] };
+      e.dates.push(date); films.set(k, e);
+    }
+  }
+  const hl = hiddenLists(), seenTitles = new Set([...hl.seen, ...hl.dismissed].map(e => `${e.type === "TV" ? "TV" : "Movie"}|${normTitle(e.title)}`));
+  const plan = { dates: [], seen: [], already: 0, rows: rows.length, seasons: shows.size, films: films.size };
+  for (const f of films.values()) {
+    const logs = movies.filter(m => normTitle(m.title) === normTitle(f.title));
+    if (logs.length) {
+      const undated = logs.find(m => !m.date), inYear = undated && f.dates.filter(d => +d.slice(0, 4) === undated.countYear).sort().pop();
+      if (inYear) plan.dates.push({ k: "movie", title: f.title, date: inYear, label: `${f.title} → ${fmtDate(parseISO(inYear), true)}` });
+      else plan.already++;
+    } else if (!seenTitles.has(`Movie|${normTitle(f.title)}`)) plan.seen.push({ title: f.title, type: "Movie", last: f.dates.sort().pop() });
+    else plan.already++;
+  }
+  const seenShow = new Set();
+  for (const e of shows.values()) {
+    const logs = seasons.filter(s => normTitle(s.title) === normTitle(e.title));
+    const same = logs.find(s => String(s.season) === String(e.season));
+    if (same) {
+      if (same.state === "Finished" && !same.finish) plan.dates.push({ k: "season", title: e.title, season: e.season, start: same.start ? "" : e.first, end: e.last, label: `${e.title} S${e.season} → finished ${fmtDate(parseISO(e.last), true)}` });
+      else plan.already++;
+    } else if (logs.length) plan.already++;                                  // you log this show; that season just isn't in it
+    else if (!seenShow.has(normTitle(e.title)) && !seenTitles.has(`TV|${normTitle(e.title)}`)) { seenShow.add(normTitle(e.title)); plan.seen.push({ title: e.title, type: "TV", last: e.last }); }
+    else plan.already++;
+  }
+  return plan;
+}
+function renderImport() {
+  const p = impPlan, box = $("#imp-preview");
+  if (!p) { box.innerHTML = ""; return; }
+  if (!p.rows) { box.innerHTML = `<p class="tiny">No rows with a title and a date were found in that file.</p>`; return; }
+  const list = (arr, f) => `<details class="imp-more"><summary>Review</summary><ul>${arr.slice(0, 400).map(x => `<li>${f(x)}</li>`).join("")}${arr.length > 400 ? `<li>…and ${arr.length - 400} more</li>` : ""}</ul></details>`;
+  box.innerHTML = `<p class="tiny">${fmt(p.rows)} rows · ${fmt(p.films)} movies and ${fmt(p.seasons)} seasons after grouping episodes.</p>
+    <div class="imp-opts">
+      <label class="imp-opt"><input type="checkbox" id="imp-dates"${p.dates.length ? " checked" : " disabled"}><span><b>Add dates to ${fmt(p.dates.length)} log ${p.dates.length === 1 ? "entry" : "entries"}</b>
+        <small>They're in your log without a date. Only dates in the year each one already counts toward, so ${LEGACY_YEAR} stays as you logged it.</small></span></label>
+      ${p.dates.length ? list(p.dates, x => esc(x.label)) : ""}
+      <label class="imp-opt"><input type="checkbox" id="imp-seen"${p.seen.length ? " checked" : " disabled"}><span><b>Mark ${plural(p.seen.length, "title")} as Seen it</b>
+        <small>Not in your log: watched before you kept it. Each is matched on TMDB when it saves; you can rate them on your Seen it list after.</small></span></label>
+      ${p.seen.length ? list(p.seen, x => `${esc(x.title)} <small>${x.type === "TV" ? "TV · " : ""}${esc(x.last.slice(0, 4))}</small>`) : ""}
+      <p class="tiny">${plural(p.already, "title")} already in your log or lists ${p.already === 1 ? "is" : "are"} left alone.</p>
+    </div>
+    <div class="actions"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn primary" type="button" id="imp-go"${p.dates.length || p.seen.length ? "" : " disabled"}>Import</button></div>`;
+  box.querySelector("[data-close]").onclick = () => impDlg.close();
+  $("#imp-go").onclick = async () => {
+    if (!getToken()) { impDlg.close(); openDlg(addForm); return; }
+    const useDates = $("#imp-dates").checked && p.dates.length, useSeen = $("#imp-seen").checked && p.seen.length;
+    if (!useDates && !useSeen) return;
+    const go = $("#imp-go"); go.disabled = true; go.textContent = "Sending…";
+    // Big histories go in parts (GitHub issues have a size limit); each part saves on its own.
+    const parts = [];
+    if (useDates) for (let i = 0; i < p.dates.length; i += 150) parts.push({ dates: p.dates.slice(i, i + 150).map(({ label, ...x }) => x), seen: [] });
+    if (useSeen) for (let i = 0; i < p.seen.length; i += 120) parts.push({ dates: [], seen: p.seen.slice(i, i + 120).map(x => ({ title: x.title, type: x.type, year: x.last.slice(0, 4) })) });
+    try {
+      for (const [n, part] of parts.entries())
+        await submitIssue(`Import history: part ${n + 1} of ${parts.length}`, null, [["Source", "Netflix"], ["Items", JSON.stringify(part)]],
+          `importing history (${n + 1}/${parts.length}: ${part.dates.length ? plural(part.dates.length, "date") : plural(part.seen.length, "Seen it title")})`);
+      impDlg.close();
+      alertBox(`Import sent in ${plural(parts.length, "part")}. Seen it titles are matched on TMDB as they save; anything that can't be matched is listed on its GitHub issue.`, true);
+    } catch (ex) { go.disabled = false; go.textContent = "Import"; alertBox(`Couldn't send the import: ${esc(ex.message)}`); }
+  };
+}
+$("#imp-link").onclick = () => { impPlan = null; $("#imp-file").value = ""; renderImport(); impDlg.showModal(); };
+$("#imp-file").onchange = async e => { const f = e.target.files[0]; if (!f) return; impPlan = readHistory(await f.text()); renderImport(); };
+impDlg.addEventListener("click", e => { if (e.target === impDlg) impDlg.close(); });
+
 // ---------- Letterboxd import / export ----------
 const lbxDlg = $("#lbx");
 let lbxParsed = null;
@@ -6805,6 +7024,7 @@ function syncInstallUI() {
   const how = getToken() ? installHow() : "", standalone = isStandalone();
   $("#notif-link").hidden = !getToken() || !slug;
   $("#backup-link").hidden = !getToken() || !slug;
+  $("#imp-link").hidden = !getToken() || !slug;
   document.body.classList.toggle("standalone", standalone);
   $("#refresh-btn").hidden = !standalone;
   $("#install-link").hidden = standalone || !how;
