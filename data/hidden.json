@@ -131,7 +131,8 @@
    "type": "Movie",
    "year": "2016",
    "poster": "https://image.tmdb.org/t/p/w342/3E53WEZJqP6aM84D8CckXx4pIHw.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 9.0
   },
   {
    "tmdb": "920",
