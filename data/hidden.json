@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "75656",
+   "title": "Now You See Me",
+   "type": "Movie",
+   "year": "2013",
+   "poster": "https://image.tmdb.org/t/p/w342/tWsNYbrqy1p1w6K9zRk0mSchztT.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "293660",
    "title": "Deadpool",
    "type": "Movie",
