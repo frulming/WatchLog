@@ -140,7 +140,8 @@
    "type": "Movie",
    "year": "2006",
    "poster": "https://image.tmdb.org/t/p/w342/2Touk3m5gzsqr1VsvxypdyHY5ci.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 8.0
   },
   {
    "tmdb": "9740",
