@@ -1199,30 +1199,6 @@
 }
 ]
 },
-"496796": {
-"fetched": "2026-12-09",
-"name": "Sicario Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg",
-"title": "Sicario",
-"tmdb": "273481",
-"year": "2015"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/OdD7A0LgLXPjqzmfcEl9sTYVPo.jpg",
-"title": "Sicario: Day of the Soldado",
-"tmdb": "400535",
-"year": "2018"
-},
-{
-"poster": "",
-"title": "Sicario 3",
-"tmdb": "1786818",
-"year": ""
-}
-]
-},
 "528": {
 "fetched": "2026-12-07",
 "name": "The Terminator Collection",

@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "273481",
+   "title": "Sicario",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg",
+   "date": "2026-12-14",
+   "rating": 10.0
+  },
+  {
    "tmdb": "945961",
    "title": "Alien: Romulus",
    "type": "Movie",
@@ -449,15 +458,6 @@
    "year": "1995",
    "poster": "https://image.tmdb.org/t/p/w342/1E2uZPVGz69aikN6vIgygvYSwGt.jpg",
    "date": "2026-12-08"
-  },
-  {
-   "tmdb": "273481",
-   "title": "Sicario",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg",
-   "date": "2026-12-08",
-   "rating": 10.0
   },
   {
    "tmdb": "4607",
