@@ -73,11 +73,15 @@ P="Recursive=true&Filters=IsPlayed&SortBy=DatePlayed&SortOrder=Descending&Limit=
 pc1=$(jf_get "$TMP/played-movies.json" "IncludeItemTypes=Movie&$P")
 pc2=$(jf_get "$TMP/played-seasons.json" "IncludeItemTypes=Season&$P")
 if [ "$pc1" = 200 ] && [ "$pc2" = 200 ]; then
-  ids=$(jx seriesids "$TMP/played-seasons.json")
+  # Episodes played lately, for "Episode 6 of 10" on seasons you're partway through.
+  jf_get "$TMP/recent-eps.json" "IncludeItemTypes=Episode&Recursive=true&Filters=IsPlayed&SortBy=DatePlayed&SortOrder=Descending&Limit=300&EnableUserData=true&EnableImages=false" > /dev/null || echo '{}' > "$TMP/recent-eps.json"
+  sids=$(jx seasonids "$TMP/recent-eps.json" "$(date +%F)")
+  if [ -n "$sids" ]; then jf_get "$TMP/prog-seasons.json" "Ids=$sids&Fields=ChildCount&EnableUserData=true&EnableImages=false" > /dev/null; else echo '{}' > "$TMP/prog-seasons.json"; fi
+  ids=$(jx seriesids "$TMP/played-seasons.json" "$TMP/recent-eps.json")
   if [ -n "$ids" ]; then jf_get "$TMP/played-series.json" "Ids=$ids&Fields=ProviderIds,ProductionYear&EnableImages=false" > /dev/null; else echo '{}' > "$TMP/played-series.json"; fi
   RAWP="${WATCHLOG_RAW:-https://raw.githubusercontent.com}/$REPO/main/data/jellyfin-plays.json"
   curl -sSf -m 30 -o "$TMP/plays-current.json" "$RAWP" 2>/dev/null || echo '{}' > "$TMP/plays-current.json"
-  psum=$(jx plays "$TMP/played-movies.json" "$TMP/played-seasons.json" "$TMP/played-series.json" "$TMP/plays-current.json" "$TMP/jellyfin-plays.json" "$(date +%F)")
+  psum=$(jx plays "$TMP/played-movies.json" "$TMP/played-seasons.json" "$TMP/played-series.json" "$TMP/plays-current.json" "$TMP/jellyfin-plays.json" "$(date +%F)" "$TMP/recent-eps.json" "$TMP/prog-seasons.json")
   if [ "$(jx sameplays "$TMP/plays-current.json" "$TMP/jellyfin-plays.json")" = 1 ]; then
     log "Watched: no change ($psum)."
   else

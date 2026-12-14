@@ -88,7 +88,37 @@ function match(itemsJSON, towatchCSV, suggestCSV, date, since) {
 
 // ---- Plays: what you finished watching on the server (for "Watched on Jellyfin" in the dashboard) ----
 var PLAYS_DAYS = 30, PLAYS_KEEP = 60;
-function plays(moviesJSON, seasonsJSON, seriesJSON, currentJSON, date) {
+// Seasons you're partway through: episodes played of the episodes on the server, and the last one you watched.
+// From recently played episodes (last PROGRESS_DAYS) plus those seasons' counts. Replaced every run, not kept.
+var PROGRESS_DAYS = 45;
+function progress(episodesJSON, progSeasonsJSON, series, today) {
+  var parse = function (t) { try { return JSON.parse(t || "{}"); } catch (e) { return {}; } };
+  var seasons = {};
+  (parse(progSeasonsJSON).Items || []).forEach(function (s) { seasons[s.Id] = s; });
+  var out = {}, from = today - PROGRESS_DAYS * 86400000;
+  (parse(episodesJSON).Items || []).forEach(function (ep) {
+    var u = ep.UserData || {}, t = Date.parse(u.LastPlayedDate || "");
+    if (!u.Played || !ep.SeriesId || !ep.ParentIndexNumber || (t && t < from)) return;
+    var k = "p:" + ep.SeriesId + ":" + ep.ParentIndexNumber;
+    var p = out[k];
+    if (!p) {
+      var show = series[ep.SeriesId] || {}, pr = show.ProviderIds || {}, sn = seasons[ep.SeasonId] || {}, su = sn.UserData || {};
+      var have = sn.ChildCount || 0, left = su.UnplayedItemCount;
+      p = out[k] = { k: k, title: ep.SeriesName || show.Name || "", year: String(show.ProductionYear || ""), season: ep.ParentIndexNumber,
+                     imdb: String(pr.Imdb || pr.IMDB || "").toLowerCase(), tmdb: String(pr.Tmdb || pr.TMDB || ""),
+                     played: have && typeof left === "number" ? Math.max(0, have - left) : 0, have: have, last: 0, date: "", full: !!su.Played };
+    }
+    if ((ep.IndexNumber || 0) > p.last) p.last = ep.IndexNumber || 0;
+    var d = t ? new Date(t).toISOString().slice(0, 10) : "";
+    if (d > p.date) p.date = d;
+  });
+  return Object.keys(out).map(function (k) { return out[k]; })
+    .filter(function (p) { return !p.full && !(p.have && p.played >= p.have); })     // finished seasons are in "plays"
+    .map(function (p) { if (!p.played) p.played = p.last; delete p.full; return p; })
+    .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).slice(0, 40);
+}
+
+function plays(moviesJSON, seasonsJSON, seriesJSON, currentJSON, date, episodesJSON, progSeasonsJSON) {
   var parse = function (t) { try { return JSON.parse(t || "{}"); } catch (e) { return {}; } };
   var today = Date.parse(date + "T12:00:00Z"), from = today - PLAYS_DAYS * 86400000, keepFrom = today - PLAYS_KEEP * 86400000;
   var day = function (it) { var u = it.UserData || {}; var t = Date.parse(u.LastPlayedDate || ""); return t ? new Date(t).toISOString().slice(0, 10) : ""; };
@@ -115,7 +145,8 @@ function plays(moviesJSON, seasonsJSON, seriesJSON, currentJSON, date) {
                imdb: String(pr.Imdb || pr.IMDB || "").toLowerCase(), tmdb: String(pr.Tmdb || pr.TMDB || ""), date: d, jf: it.SeriesId };
   });
   var list = Object.keys(out).map(function (k) { return out[k]; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-  return { json: JSON.stringify({ checked: date, plays: list }, null, 1) + "\n",
+  var prog = episodesJSON ? progress(episodesJSON, progSeasonsJSON, series, today) : [];
+  return { json: JSON.stringify({ checked: date, plays: list, progress: prog }, null, 1) + "\n",
            summary: list.filter(function (p) { return Date.parse(p.date + "T12:00:00Z") >= from; }).length + " finished on Jellyfin in the last " + PLAYS_DAYS + " days" };
 }
 
@@ -135,17 +166,24 @@ function main(argv, io) {
     io.write(argv[4], r.json);
     return r.summary;
   }
+  if (mode === "seasonids") {      // seasons with an episode played lately (for their episode counts)
+    var eps = []; try { eps = JSON.parse(io.read(argv[1]) || "{}").Items || []; } catch (e) {}
+    var from = Date.parse(argv[2] + "T12:00:00Z") - PROGRESS_DAYS * 86400000, got = {};
+    return eps.filter(function (e) { var t = Date.parse((e.UserData || {}).LastPlayedDate || ""); return e.SeasonId && (!t || t >= from) && !got[e.SeasonId] && (got[e.SeasonId] = 1); })
+      .map(function (e) { return e.SeasonId; }).slice(0, 40).join(",");
+  }
   if (mode === "seriesids") {
     var its = []; try { its = JSON.parse(io.read(argv[1]) || "{}").Items || []; } catch (e) {}
+    if (argv[2]) try { its = its.concat(JSON.parse(io.read(argv[2]) || "{}").Items || []); } catch (e) {}
     var seen = {};
     return its.filter(function (it) { return it.SeriesId && (it.UserData || {}).Played && !seen[it.SeriesId] && (seen[it.SeriesId] = 1); }).map(function (it) { return it.SeriesId; }).slice(0, 80).join(",");
   }
   if (mode === "sameplays") {      // "1" when two plays files list the same plays (ignoring the date checked)
-    var pl = function (f) { try { return JSON.stringify(JSON.parse(io.read(f) || "{}").plays || []); } catch (e) { return "?" + f; } };
+    var pl = function (f) { try { var j = JSON.parse(io.read(f) || "{}"); return JSON.stringify([j.plays || [], j.progress || []]); } catch (e) { return "?" + f; } };
     return pl(argv[1]) === pl(argv[2]) ? "1" : "0";
   }
   if (mode === "plays") {
-    var p = plays(io.read(argv[1]), io.read(argv[2]), io.read(argv[3]), io.read(argv[4]), argv[6]);
+    var p = plays(io.read(argv[1]), io.read(argv[2]), io.read(argv[3]), io.read(argv[4]), argv[6], argv[7] ? io.read(argv[7]) : "", argv[8] ? io.read(argv[8]) : "");
     io.write(argv[5], p.json);
     return p.summary;
   }
@@ -158,4 +196,4 @@ function main(argv, io) {
 }
 
 function run(argv) { return main(argv, IO); }
-if (typeof module !== "undefined") module.exports = { main: main, match: match, plays: plays, parseCSV: parseCSV, keyOf: keyOf, normTitle: normTitle };
+if (typeof module !== "undefined") module.exports = { main: main, match: match, plays: plays, progress: progress, parseCSV: parseCSV, keyOf: keyOf, normTitle: normTitle };

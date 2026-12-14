@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sets up the weekly WatchLog ↔ Jellyfin sync on this Mac. Safe to run again (to change the password, token, etc.).
+# Sets up the WatchLog ↔ Jellyfin sync on this Mac (nightly: what you watched; weekly: your lists vs. the library). Safe to run again (to change the password, token, etc.).
 set -e
 SRC="$(cd "$(dirname "$0")" && pwd)"
 DIR="$HOME/Library/Application Support/WatchLog"
@@ -66,7 +66,8 @@ echo
 echo "Running the first sync now (you need to be on your home Wi-Fi)..."
 if bash "$DIR/watchlog-jellyfin.sh" --now; then
   echo
-  echo "All set. It will sync once a week on its own. To sync right away any time, run:"
+  echo "All set. Every evening it sends what you finished watching on Jellyfin (for 'Watched on Jellyfin'),"
+  echo "and once a week it matches your lists against the library. To sync right away any time, run:"
   echo "  bash ~/Library/Application\\ Support/WatchLog/watchlog-jellyfin.sh --now"
 else
   echo
