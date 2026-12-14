@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "9533",
+   "title": "Red Dragon",
+   "type": "Movie",
+   "year": "2002",
+   "poster": "https://image.tmdb.org/t/p/w342/S8ozwficrsdBF1V8glQyCMzGg5.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "2295",
    "title": "Clerks II",
    "type": "Movie",
