@@ -1578,67 +1578,6 @@
 "Ethan Coen"
 ]
 },
-"tt0094012": {
-"awards": "1 win total",
-"backdrop": "https://image.tmdb.org/t/p/w780/5j77rB8NRa7lXuu1Sgmm6wfgrzZ.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 22700000,
-"o": 1,
-"r": "1987-06-24",
-"u": 38119483,
-"w": 38120460
-},
-"cast": [
-"Bill Pullman",
-"Rick Moranis",
-"Mel Brooks",
-"John Candy",
-"Daphne Zuniga",
-"Dick Van Patten",
-"George Wyner",
-"Michael Winslow"
-],
-"collection": {
-"id": 1497153,
-"name": "Spaceballs Collection"
-},
-"crew": [
-"Mel Brooks"
-],
-"fetched": "2026-12-14",
-"g": [
-"Comedy",
-"Science Fiction"
-],
-"keywords": [
-"galaxy",
-"android",
-"space marine",
-"laser gun",
-"temple",
-"swordplay",
-"space battle",
-"space travel",
-"space mission",
-"satire",
-"altar",
-"magnet beam"
-],
-"mc": "46",
-"plot": "When the nefarious Dark Helmet hatches a plan to snatch Princess Vespa and steal her planet's air, space-bum-for-hire Lone Starr and his clueless sidekick fly to the rescue. Along the way, they meet Yogurt, who puts Lone Starr wise to the power of \"The Schwartz.\" Can he master it in time to save the day?",
-"rated": "PG",
-"rt": "53%",
-"tagline": "May the schwartz be with you.",
-"tmdb": "movie/957",
-"trailer": "https://www.youtube.com/watch?v=LYqTjnSrDuQ",
-"v": 4,
-"writers": [
-"Mel Brooks",
-"Thomas Meehan",
-"Ronny Graham"
-]
-},
 "tt0096061": {
 "awards": "Nominated for 1 Oscar. 1 win & 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/6Cld2xtKYfWnWK3w3gfJRRA82vd.jpg",

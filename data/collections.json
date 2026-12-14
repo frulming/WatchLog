@@ -365,24 +365,6 @@
 }
 ]
 },
-"1497153": {
-"fetched": "2026-12-14",
-"name": "Spaceballs Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/kNbaxEsnCyWBTfANVPHayujBsxp.jpg",
-"title": "Spaceballs",
-"tmdb": "957",
-"year": "1987"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/hpL58seyWxFiqYEA3zAN7CBJ37q.jpg",
-"title": "Spaceballs: The New One",
-"tmdb": "1306322",
-"year": "2027"
-}
-]
-},
 "1539140": {
 "fetched": "2026-12-14",
 "name": "Godzilla x Kong Collection",
