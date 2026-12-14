@@ -122,7 +122,8 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/tWsNYbrqy1p1w6K9zRk0mSchztT.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 9.0
   },
   {
    "tmdb": "293660",
