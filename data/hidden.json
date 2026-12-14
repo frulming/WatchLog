@@ -400,7 +400,8 @@
    "type": "TV",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "rating": 8.0
   },
   {
    "tmdb": "2316",
