@@ -22229,6 +22229,136 @@
 "trailer": "https://www.youtube.com/watch?v=irPcCNXji90",
 "v": 4
 },
+"tt14883538": {
+"awards": "Nominated for 1 Oscar. 12 wins & 52 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/7qSUxLjtgU97nSGNzvw8rdNJ0FT.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 10000000,
+"o": 1,
+"r": "2025-10-22",
+"u": 1046181,
+"w": 4570178
+},
+"cast": [
+"Margot Ringard Oldra",
+"Oscar Tresanini",
+"Nathanaël Perrot",
+"Alma Jodorowsky",
+"Swann Arlaud",
+"Vincent Macaigne",
+"Louis Garrel",
+"William Lebghil"
+],
+"crew": [
+"Ugo Bienvenu"
+],
+"fetched": "2026-12-14",
+"g": [
+"Animation",
+"Adventure",
+"Family",
+"Science Fiction"
+],
+"keywords": [
+"affectation",
+"time travel",
+"family relationships",
+"conspiracy theory",
+"absent parent",
+"environmental issues",
+"near future",
+"2070s",
+"independent film",
+"rainbow",
+"science fantasy",
+"male female friendship"
+],
+"mc": "72",
+"plot": "Ten-year-old Arco lives in a far future. During his first flight in his rainbow suit, he loses control and falls into the past. Iris, a girl his age from 2075, comes to his rescue and tries by any means to help send him back to his own era.",
+"rated": "PG",
+"rt": "93%",
+"similar": [
+{
+"id": "150540",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg",
+"t": "Inside Out",
+"y": "2015"
+},
+{
+"id": "594328",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/m5ZGqyTN8BMRO3OApuSWHBfyySg.jpg",
+"t": "Phineas and Ferb the Movie: Candace Against the Universe",
+"y": "2020"
+},
+{
+"id": "877269",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/a9x70QUXs6uEwtin1SGNKoFXoia.jpg",
+"t": "Strange World",
+"y": "2022"
+},
+{
+"id": "1022787",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/7z8jDiTZZco9moIKpTUImFtTy7o.jpg",
+"t": "Elio",
+"y": "2025"
+},
+{
+"id": "1154598",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/rDzig50dj7VpLwJ7SThbamETK1G.jpg",
+"t": "LEGO Marvel Avengers: Code Red",
+"y": "2023"
+},
+{
+"id": "82703",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/hPcImYndWESKHzT2GHVCDsUxzYg.jpg",
+"t": "Mr. Peabody & Sherman",
+"y": "2014"
+},
+{
+"id": "354857",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/p44RoW4naoE1nlSGOqqT0J2pc09.jpg",
+"t": "Regular Show: The Movie",
+"y": "2015"
+},
+{
+"id": "1267",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/naya0zF4kT401Sx15AtwB9vpcJr.jpg",
+"t": "Meet the Robinsons",
+"y": "2007"
+},
+{
+"id": "47296",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/wuDqKIf574BW2NhdxkbsPAcPzdg.jpg",
+"t": "Rainbow Brite and the Star Stealer",
+"y": "1985"
+},
+{
+"id": "22501",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/4ktdTOrJnSk7iCtX6Q2QR0sR9Je.jpg",
+"t": "Time Masters",
+"y": "1982"
+}
+],
+"tagline": "What if rainbows were people from the future traveling in time?",
+"tmdb": "movie/804370",
+"trailer": "https://www.youtube.com/watch?v=j7Tpaj-Iet8",
+"v": 4,
+"writers": [
+"Félix de Givry",
+"Ugo Bienvenu"
+]
+},
 "tt14998742": {
 "awards": "2 wins & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/w4d1jESRZK12oTMMgmh0IWqlHw.jpg",
