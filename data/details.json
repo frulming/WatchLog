@@ -24888,6 +24888,132 @@
 "Matthew Robbins"
 ]
 },
+"tt18382850": {
+"awards": "Nominated for 1 Oscar. 39 wins & 79 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/eLVKuHGx9k8JgLk5JINQDmh9tRH.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 1500000,
+"o": 1,
+"r": "2025-10-10",
+"u": 1091404,
+"w": 1709642
+},
+"cast": [
+"Rose Byrne",
+"Conan O'Brien",
+"A$AP Rocky",
+"Danielle Macdonald",
+"Delaney Quinn",
+"Mary Bronstein",
+"Ivy Wolk",
+"Mark Stolzenberg"
+],
+"crew": [
+"Mary Bronstein"
+],
+"fetched": "2026-12-14",
+"g": [
+"Drama"
+],
+"keywords": [
+"hotel",
+"therapist",
+"long island, new york",
+"female protagonist",
+"sick child",
+"motherhood",
+"woman director",
+"absent husband",
+"psychological drama",
+"mysterious illness",
+"montauk",
+"parenting stress"
+],
+"mc": "78",
+"plot": "With her life crashing down around her, Linda attempts to navigate her child's mysterious illness, her absent husband, a missing person, and an increasingly hostile relationship with her therapist.",
+"rated": "R",
+"rt": "92%",
+"similar": [
+{
+"id": "641",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/9BTwsLaMVHOGFlmsSlx5QYCaXb.jpg",
+"t": "Requiem for a Dream",
+"y": "2000"
+},
+{
+"id": "259958",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/6Ko4A0fC06dE40QQqw1wfKEao4r.jpg",
+"t": "Alex of Venice",
+"y": "2015"
+},
+{
+"id": "1435092",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/ygsMOnttVCekvJZgvmnvaemxPHA.jpg",
+"t": "Goodbye June",
+"y": "2025"
+},
+{
+"id": "855263",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/yW97MlBddOeiw17zUSf2iWvOmkr.jpg",
+"t": "A Thousand and One",
+"y": "2023"
+},
+{
+"id": "758679",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/6EtPToJlGpjyuIxkIoztnBXYFgJ.jpg",
+"t": "Mothers' Instinct",
+"y": "2024"
+},
+{
+"id": "17734",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/mb3mEfzAudrPpQIxRzpLM12aiMV.jpg",
+"t": "Thirteen Conversations About One Thing",
+"y": "2001"
+},
+{
+"id": "398181",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/nx4lUyQNEzJowcF55VAP0TQEaX0.jpg",
+"t": "You Were Never Really Here",
+"y": "2017"
+},
+{
+"id": "477657",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/nLhNcVOXWfYLP6XpUSPvtVdU4UP.jpg",
+"t": "My Zoe",
+"y": "2019"
+},
+{
+"id": "1731",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/wEs97E6NlySjkMEWsDYs0BhQ9Mw.jpg",
+"t": "Helen",
+"y": "2009"
+},
+{
+"id": "812025",
+"k": "movie",
+"p": "https://image.tmdb.org/t/p/w185/44zhSoVvpLDye6rJmU63TIpasUg.jpg",
+"t": "The Silent Twins",
+"y": "2022"
+}
+],
+"tagline": "Everything is under control.",
+"tmdb": "movie/1160360",
+"trailer": "https://www.youtube.com/watch?v=-oDLBRLkflo",
+"v": 4,
+"writers": [
+"Mary Bronstein"
+]
+},
 "tt18412256": {
 "awards": "Nominated for 1 Oscar. 16 wins & 57 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/iYqSQaWDttQIQzsxg9xHyg0bttG.jpg",
