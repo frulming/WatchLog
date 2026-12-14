@@ -215,6 +215,46 @@ def year_ok(omdb_year, year):
     return m and abs(int(m.group()) - year) <= 1
 
 
+def tmdb_poster(imdb_id, kind="movie"):
+    """TMDB's poster for an IMDb ID, or "" (for titles OMDb has no poster for)."""
+    if not TMDB_KEY or not re.fullmatch(r"tt\d+", imdb_id or ""):
+        return ""
+    hit = tmdb(f"/find/{imdb_id}", external_source="imdb_id") or {}
+    order = ("tv_results", "movie_results") if kind == "tv" else ("movie_results", "tv_results")
+    for key in order:
+        for r in hit.get(key) or []:
+            if r.get("poster_path"):
+                return f"https://image.tmdb.org/t/p/w342{r['poster_path']}"
+    return ""
+
+
+POSTER_FILLS_PER_RUN = 80
+
+
+def fill_posters():
+    """Log entries saved without a cover ("-": OMDb had none at the time) get TMDB's, once it has one."""
+    n = 0
+    for path, header, pcol, icol, kind in ((MOVIES_CSV, MOVIE_HEADER, 7, 6, "movie"), (TV_CSV, TV_HEADER, 10, 9, "tv")):
+        rows, changed = read_csv(path, header), False
+        found = {}
+        for r in rows:
+            if n >= POSTER_FILLS_PER_RUN:
+                break
+            if r[pcol].strip() not in ("", "-") or not re.fullmatch(r"tt\d+", r[icol].strip()):
+                continue
+            iid = r[icol].strip()
+            if iid not in found:
+                found[iid] = tmdb_poster(iid, kind)
+                n += 1
+                time.sleep(0.03)
+            if found[iid]:
+                r[pcol] = found[iid]
+                changed = True
+        if changed:
+            write_csv(path, header, rows)
+    return n
+
+
 def lookup(title="", year=None, imdb_id="", kind="movie"):
     """Best match as {imdb, title, year, years, country, poster}, or None."""
     data = None
@@ -247,6 +287,8 @@ def lookup(title="", year=None, imdb_id="", kind="movie"):
         return None
     m = re.match(r"\d{4}", data.get("Year", ""))
     na = lambda v: "" if (v or "N/A") == "N/A" else v
+    if not na(data.get("Poster", "")) and data.get("imdbID"):        # OMDb has none (often brand-new titles): try TMDB
+        data = {**data, "Poster": tmdb_poster(data["imdbID"], "tv" if kind == "series" else "movie") or "N/A"}
     return {
         "imdb": data.get("imdbID", ""),
         "title": data.get("Title", ""),
@@ -1730,6 +1772,7 @@ def details(limit=DETAILS_PER_RUN):
             missed += 1
         time.sleep(0.05)
     store = {k: store[k] for k in sorted(store) if k in wanted}      # drop titles no longer anywhere
+    bo = box_office(store, now)
     with open(DETAILS_JSON, "w", encoding="utf-8") as f:
         json.dump(store, f, ensure_ascii=False, indent=0, sort_keys=True)
         f.write("\n")
@@ -1737,7 +1780,57 @@ def details(limit=DETAILS_PER_RUN):
     cols = collections(store, now)
     print(f"Details: {added} added, {missed} not found, {left} left for next run, {len(store)} total"
           f" ({sum((v.get('v') or 1) < DETAILS_VERSION for v in store.values())} still to get the newer fields, {patched} given backdrops/More like this);"
-          f" {cols} collections looked up.")
+          f" {cols} collections looked up; box office for {bo}.")
+    try:
+        print(f"Covers: {fill_posters()} missing ones looked up on TMDB.")
+    except Exception as e:          # never let this stop the rest of the refresh
+        print(f"Covers: skipped ({e})")
+
+
+# Box office (budget and worldwide gross from TMDB, US & Canada gross from OMDb) for movies, kept in each details entry
+# as "bo". Movies out in the last 6 months are refreshed weekly while the numbers still grow; older ones are fetched once.
+BO_TMDB_PER_RUN, BO_OMDB_PER_RUN, BO_RECENT_DAYS, BO_REFRESH_DAYS = 120, 40, 183, 7
+
+
+def box_office(store, now):
+    def due(v):
+        bo = v.get("bo")
+        if not bo:
+            return True
+        try:
+            rel = datetime.date.fromisoformat(bo.get("r", ""))
+            at = datetime.date.fromisoformat(bo.get("at", ""))
+        except ValueError:
+            return False
+        return (now - rel).days <= BO_RECENT_DAYS and (now - at).days >= BO_REFRESH_DAYS
+    keys = [k for k, v in store.items() if str(v.get("tmdb", "")).startswith("movie/") and due(v)]
+    keys.sort(key=lambda k: bool(store[k].get("bo")))           # never-fetched first
+    done = omdb_used = 0
+    for k in keys[:BO_TMDB_PER_RUN]:
+        if re.fullmatch(r"tt\d+", k) and OMDB_KEY and omdb_used >= BO_OMDB_PER_RUN:
+            continue                                              # US gross needs OMDb: next run
+        d = tmdb(f"/{store[k]['tmdb']}") or {}
+        if not d:
+            continue
+        bo = {"at": now.isoformat(), "r": d.get("release_date") or ""}
+        if d.get("budget"):
+            bo["b"] = int(d["budget"])
+        if d.get("revenue"):
+            bo["w"] = int(d["revenue"])
+        if re.fullmatch(r"tt\d+", k) and omdb_used < BO_OMDB_PER_RUN and OMDB_KEY:
+            m = omdb({"i": k}) or {}
+            omdb_used += 1
+            us = re.sub(r"[^\d]", "", m.get("BoxOffice") or "")
+            if us:
+                bo["u"] = int(us)
+            elif (store[k].get("bo") or {}).get("u"):
+                bo["u"] = store[k]["bo"]["u"]
+        elif (store[k].get("bo") or {}).get("u"):
+            bo["u"] = store[k]["bo"]["u"]
+        store[k]["bo"] = bo
+        done += 1
+        time.sleep(0.03)
+    return done
 
 
 # Details for Leaving soon titles (and ones arriving), kept apart in data/details-extra.json so the page only loads
