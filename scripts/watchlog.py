@@ -352,7 +352,7 @@ def kind_of(issue):
     for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
-                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("save top:", "save-top"), ("rate seen:", "rate-seen"), ("update settings:", "settings"),
+                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("save top:", "save-top"), ("rate seen:", "rate-seen"), ("import history:", "import-history"), ("update settings:", "settings"),
                          ("dismiss suggestion:", "dismiss-suggestion"), ("unhide suggestion:", "unhide-suggestion"), ("save push:", "save-push"), ("save list:", "save-list"),
                          ("delete list:", "delete-list"), ("save likes:", "save-likes"),
                          ("import letterboxd:", "import-letterboxd")):
@@ -825,6 +825,12 @@ def update_settings(form):
             settings["jfIgnore"] = (list(dict.fromkeys([*settings.get("jfIgnore", []), k])))[-300:]
             save_settings(settings)
         return "✅ Hidden from Watched on Jellyfin."
+    if "Duplicate Ignore" in form and "Services" not in form:  # Fix-ups → Duplicates: "Not a duplicate"
+        k = (form.get("Duplicate Ignore") or "").strip()[:200]
+        if k:
+            settings["dupIgnore"] = (list(dict.fromkeys([*settings.get("dupIgnore", []), k])))[-300:]
+            save_settings(settings)
+        return "✅ Won't flag that pair as a duplicate again."
     if "Friends" in form and "Services" not in form:          # just the friends list
         names = [x.strip().strip("@") for x in re.split(r"[;,\n]", form.get("Friends", "")) if x.strip()]
         names = [x for x in names if re.fullmatch(r"[A-Za-z0-9-]{1,39}(/[\w.-]{1,100})?", x)]
@@ -1048,6 +1054,67 @@ def save_top(form):
     return f"✅ Saved your {year} top 10 ({'TV' if kind == 'tv' else 'movies'}): " + ", ".join(f"{n}. **{c['t']}**" for n, c in enumerate(clean, 1)) + "."
 
 
+IMPORT_SEEN_PER_ISSUE = 150
+
+
+def import_history(form):
+    """A part of a watch-history import (Netflix and similar): add dates to log entries that have none, and put titles
+    you haven't logged on Seen it (matched on TMDB)."""
+    try:
+        data = json.loads(form.get("Items", "") or "{}")
+    except ValueError:
+        raise Problem("The import couldn't be read. Try the import again.")
+    dates, seen = list(data.get("dates") or [])[:300], list(data.get("seen") or [])[:IMPORT_SEEN_PER_ISSUE]
+    if not dates and not seen:
+        raise Problem("Nothing to import in this part.")
+    iso = lambda v: v if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v or "")) else ""
+    dated, notes = 0, []
+    if dates:
+        mrows, trows = read_csv(MOVIES_CSV, MOVIE_HEADER), read_csv(TV_CSV, TV_HEADER)
+        for d in dates:
+            t = norm(d.get("title", ""))
+            if d.get("k") == "season":
+                r = next((r for r in trows if norm(r[0]) == t and str(r[1]).strip() == str(d.get("season")) and not r[3].strip() and r[4] == "Finished"), None)
+                if r and iso(d.get("end")):
+                    r[3] = d["end"]
+                    if not r[2].strip() and iso(d.get("start")):
+                        r[2] = d["start"]
+                    dated += 1
+            else:
+                r = next((r for r in mrows if norm(r[0]) == t and not r[8].strip()), None)
+                if r and iso(d.get("date")):
+                    r[8] = d["date"]
+                    dated += 1
+        write_csv(MOVIES_CSV, MOVIE_HEADER, mrows)
+        write_csv(TV_CSV, TV_HEADER, trows)
+    added, missed = 0, []
+    for x in seen:
+        title, typ = str(x.get("title") or "").strip(), "TV" if x.get("type") == "TV" else "Movie"
+        if not title:
+            continue
+        try:
+            kind, tid = tmdb_find(title, typ, None)
+            if not tid and re.fullmatch(r"\d{4}", str(x.get("year") or "")):
+                kind, tid = tmdb_find(title, typ, str(x["year"]))
+            info = tmdb_details(kind, tid) if tid else None
+            time.sleep(0.03)
+            if not info:
+                missed.append(title)
+                continue
+            dismiss_suggestion({"TMDB ID": str(tid), "Title": info.get("title") or title, "Reason": "seen", "Type": typ,
+                                "Year": info.get("year", ""), "Poster": info.get("poster", "")})
+            added += 1
+        except Problem as e:
+            missed.append(f"{title} ({e})")
+    parts = []
+    if dates:
+        parts.append(f"added dates to {dated} of {len(dates)} log entries")
+    if seen:
+        parts.append(f"put {added} of {len(seen)} titles on Seen it")
+    note = ("\n\nCouldn't match on TMDB: " + "; ".join(missed[:60]) + (f" and {len(missed) - 60} more" if len(missed) > 60 else "")) if missed else ""
+    return f"✅ {form.get('Source', 'History')} import: " + ", ".join(parts) + "." + note
+
+
 def clear_from_towatch(form):
     """After logging something you watched from the To Watch tab, take it off the list."""
     if not form.get("From To Watch"):
@@ -1173,16 +1240,28 @@ def suggest(force=False):
             seen_shows.add(r[9])
             tseeds.append(r if r[5] else r[:5] + ["7.5"] + r[6:])
     tseeds = tseeds[:8]
+    # Seeds as (title, imdb, tmdb, rating). Titles from your Seen it list that you rated 4★+ (8/10) count too.
+    mseeds = [(r[0], r[6], "", rating(r[3])) for r in mseeds]
+    tseeds = [(r[0], r[9], "", rating(r[5])) for r in tseeds]
+    for e in load_hidden()["seen"]:
+        rv = rating(str(e.get("rating", "")))
+        if rv >= 8 and str(e.get("tmdb", "")).isdigit():
+            (tseeds if e.get("type") == "TV" else mseeds).append((e.get("title", ""), "", str(e["tmdb"]), rv))
+    mseeds = sorted(mseeds, key=lambda x: x[3], reverse=True)[:16]
+    tseeds = sorted(tseeds, key=lambda x: x[3], reverse=True)[:10]
 
     scores, because, meta = {}, {}, {}
-    for kind, seeds, ti, ii, ri in (("movie", mseeds, 0, 6, 3), ("tv", tseeds, 0, 9, 5)):
-        for r in seeds:
-            hit = tmdb(f"/find/{r[ii]}", external_source="imdb_id") or {}
-            res = hit.get("movie_results" if kind == "movie" else "tv_results") or []
-            if not res:
-                continue
-            recs = (tmdb(f"/{kind}/{res[0]['id']}/recommendations") or {}).get("results") or []
-            weight = rating(r[ri]) / 10
+    for kind, seeds in (("movie", mseeds), ("tv", tseeds)):
+        for s_title, s_imdb, s_tmdb, s_rating in seeds:
+            sid = s_tmdb
+            if not sid:
+                hit = tmdb(f"/find/{s_imdb}", external_source="imdb_id") or {}
+                res = hit.get("movie_results" if kind == "movie" else "tv_results") or []
+                if not res:
+                    continue
+                sid = res[0]["id"]
+            recs = (tmdb(f"/{kind}/{sid}/recommendations") or {}).get("results") or []
+            weight = s_rating / 10
             for pos, c in enumerate(recs[:20]):
                 tid = f"{kind}:{c.get('id')}"
                 title = c.get("title") or c.get("name") or ""
@@ -1192,8 +1271,8 @@ def suggest(force=False):
                     continue
                 scores[tid] = scores.get(tid, 0) + weight * (20 - pos) / 20
                 because.setdefault(tid, [])
-                if r[ti] not in because[tid]:
-                    because[tid].append(r[ti])
+                if s_title not in because[tid]:
+                    because[tid].append(s_title)
                 meta[tid] = (kind, c.get("id"), title, date[:4])
             time.sleep(0.05)
 
@@ -1593,7 +1672,7 @@ def from_issue():
     handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv, "finish-movie": finish_movie,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
-               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions, "save-top": save_top, "rate-seen": rate_seen,
+               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions, "save-top": save_top, "rate-seen": rate_seen, "import-history": import_history,
                "settings": update_settings, "dismiss-suggestion": dismiss_suggestion, "unhide-suggestion": unhide_suggestion, "save-push": save_push,
                "save-list": save_list, "delete-list": delete_list, "save-likes": save_likes,
                "import-letterboxd": import_letterboxd}.get(kind)
@@ -1622,6 +1701,9 @@ def from_issue():
 
 # ---------- Details (plot, cast, trailer) ----------
 DETAILS_JSON = os.path.join(DATA, "details.json")
+SIMILAR_JSON = os.path.join(DATA, "details-similar.json")   # "More like this" lists, split out so the page loads faster
+LEAVING_POSTERS_JSON = os.path.join(DATA, "leaving-posters.json")
+PLAY_POSTERS_JSON = os.path.join(DATA, "play-posters.json")
 DETAILS_PER_RUN = 300           # new lookups per run; the rest are picked up next time
 DETAILS_RETRY_DAYS = 30         # titles TMDB/OMDb didn't know are retried after this
 UPGRADES_PER_RUN = 250          # older entries brought up to date per daily refresh (OMDb allows 1,000 lookups a day)
@@ -1827,6 +1909,9 @@ def details(limit=DETAILS_PER_RUN):
             store = json.load(f)
     except (FileNotFoundError, ValueError):
         store = {}
+    for k, sim in (load_json(SIMILAR_JSON) or {}).items():        # put "More like this" back while working
+        if k in store and "similar" not in store[k]:
+            store[k]["similar"] = sim
     wanted = {}                                     # key -> (kind, imdb, tmdb)
     def want(kind, imdb_id="", tmdb_id=""):
         k = detail_key(imdb_id, kind, tmdb_id)
@@ -1877,8 +1962,12 @@ def details(limit=DETAILS_PER_RUN):
         time.sleep(0.05)
     store = {k: store[k] for k in sorted(store) if k in wanted}      # drop titles no longer anywhere
     bo = box_office(store, now)
+    sims = {k: v.pop("similar") for k, v in store.items() if "similar" in v}
     with open(DETAILS_JSON, "w", encoding="utf-8") as f:
         json.dump(store, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write("\n")
+    with open(SIMILAR_JSON, "w", encoding="utf-8") as f:
+        json.dump(sims, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         f.write("\n")
     left = max(0, len(todo) - limit)
     cols = collections(store, now)
@@ -2048,6 +2137,16 @@ def details_extra():
     store = {k: store[k] for k in sorted(store) if k in wanted}
     with open(EXTRA_JSON, "w", encoding="utf-8") as f:
         json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        f.write("\n")
+    # Posters for the Watched on Jellyfin queue in a small file, so the page doesn't need all of the above for them.
+    pp = {}
+    for x in plays:
+        k = detail_key(x.get("imdb", ""), "tv" if x.get("type") == "TV" else "movie", x.get("tmdb", ""))
+        p = (main.get(k) or store.get(k) or {}).get("poster") if k else ""
+        if p:
+            pp[k] = p
+    with open(PLAY_POSTERS_JSON, "w", encoding="utf-8") as f:
+        json.dump(pp, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         f.write("\n")
     print(f"Extra details (Jellyfin, Coming soon, Franchises, Directors, Awards, Leaving soon): {added} looked up ({with_omdb} with IMDb ratings), {max(0, len(todo) - EXTRA_PER_RUN)} left, {len(store)} kept.")
 
@@ -2454,6 +2553,11 @@ def leaving():
             time.sleep(0.2)
     for b in out.values():
         b.sort(key=lambda x: (x["date"], x["title"].casefold()))
+    # The services' poster links are long signed URLs: they go in their own file, which the page loads after it's up.
+    posters = [x.pop("poster", "") for x in out["leaving"]]
+    with open(LEAVING_POSTERS_JSON, "w", encoding="utf-8") as f:
+        json.dump({"checked": today().isoformat(), "posters": posters}, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
     with open(LEAVING_JSON, "w", encoding="utf-8") as f:
         usage = {k: v for k, v in (prev.get("usage") or {}).items() if k >= (today() - datetime.timedelta(days=62)).strftime("%Y-%m")}
         usage[month] = month_used + used
