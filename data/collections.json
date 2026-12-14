@@ -167,24 +167,6 @@
 }
 ]
 },
-"125574": {
-"fetched": "2026-12-09",
-"name": "The Amazing Spider-Man Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/3zbb5XD0hEA8IpAcUmv1J9Rej3B.jpg",
-"title": "The Amazing Spider-Man",
-"tmdb": "1930",
-"year": "2012"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/bU7nTmvmy0h3VUP01v1T2imgH6N.jpg",
-"title": "The Amazing Spider-Man 2",
-"tmdb": "102382",
-"year": "2014"
-}
-]
-},
 "1262937": {
 "fetched": "2026-12-07",
 "name": "Sisu Collection",
