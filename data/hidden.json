@@ -393,14 +393,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "1419",
-   "title": "Castle",
-   "type": "TV",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/diXBeMzvfJb2iJg3G0kCUaMCzEc.jpg",
-   "date": "2026-12-08"
-  },
-  {
    "tmdb": "4607",
    "title": "Lost",
    "type": "TV",
@@ -929,14 +921,6 @@
    "type": "TV",
    "year": "2018",
    "poster": "https://image.tmdb.org/t/p/w342/u6HuWWohheyzAj5PUn4rBd0eH92.jpg",
-   "date": "2026-12-08"
-  },
-  {
-   "tmdb": "1419",
-   "title": "Castle",
-   "type": "TV",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/diXBeMzvfJb2iJg3G0kCUaMCzEc.jpg",
    "date": "2026-12-08"
   },
   {
