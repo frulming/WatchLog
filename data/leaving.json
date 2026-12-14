@@ -15,7 +15,7 @@
   "Plex",
   "Tubi"
  ],
- "requests": 74,
+ "requests": 73,
  "notes": [],
  "leaving": [
   {
@@ -343,18 +343,6 @@
    "rating": 45
   },
   {
-   "title": "Karakuri Circus",
-   "type": "TV",
-   "year": "2018",
-   "imdb": "tt9050366",
-   "tmdb": "83054",
-   "poster": "https://cdn.movieofthenight.com/show/27050/poster/vertical/en/240.jpg?Expires=1821507923&Signature=NZeXDnRmjMYDV78vkAt2fcq~8ekYN6lMWOsdhi7TfC7ecqG9Mnvr5ERB4RaPvwouaci4eof42SySKRy-Gl04SjVD~09puhSlmLYJjkboTrJtlY7skJrLUQTcvWKtVzXm9votgu2zrXRr3Vm-Mwry-9IVnOxl0-Y6UreKR-57eoKx7PvbEGb0L55bqzx~XfRHfcnmwh45VG9vlFucFZ7ePTJMvlWgnVuk9KyfYY5JN2ofoxE9dVelOLnbFwMPH6QErslgRUipcSYURTjWMYNlso2XXtbkWj3oxx57MBUwHf0xIdk2-3a0dwWWN9oa3WdE5mV~Bil1kLgJMCp-~ZGQbg__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-14",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.d2b32e1f-0a2d-67cc-6187-f86d8ed91099",
-   "rating": 54
-  },
-  {
    "title": "Lion Brothers: Cubs to Kings",
    "type": "Movie",
    "year": "2019",
@@ -649,34 +637,10 @@
    "imdb": "tt1392170",
    "tmdb": "70160",
    "poster": "https://cdn.movieofthenight.com/show/210/poster/vertical/en/240.jpg?Expires=1817393779&Signature=JmFsbIw92zmOjvlOKMmrCaDXcWBOVLFfBEPGOcX9cdI3J1i5s34KtNFPu5YVgwevhI6av59HuDS6dFzKip4Zsf4WM~1d326wjY6P6TWgiqvjqKjcyzjyHtQxrf5kz9i-Y7UWxm1YHeqLJn0LMfMCndNLh4YfLizXWR6EOXVgqYp2BZKrvz8eMlT5ZSoDQA7SvhIeMHpHV5W3mTx9hFzVpvk6JoXc6ipDdyUI6vNHhW3ro0fhErIF8v11EEqOfv7hHcDiKUEa20oT~tO1MW5xiSUgKcFcxeCWaHvksYFxWNYqgxNd9OHHxRhD9PprGU9wpC1HN5wmgSaEZW3einWdqA__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Hulu",
-   "date": "2026-12-14",
-   "link": "https://www.hulu.com/movie/the-hunger-games-70e4cfbe-6fdb-4eef-9fe7-4b49d2dc211d",
-   "rating": 72
-  },
-  {
-   "title": "The Hunger Games",
-   "type": "Movie",
-   "year": "2012",
-   "imdb": "tt1392170",
-   "tmdb": "70160",
-   "poster": "https://cdn.movieofthenight.com/show/210/poster/vertical/en/240.jpg?Expires=1817393779&Signature=JmFsbIw92zmOjvlOKMmrCaDXcWBOVLFfBEPGOcX9cdI3J1i5s34KtNFPu5YVgwevhI6av59HuDS6dFzKip4Zsf4WM~1d326wjY6P6TWgiqvjqKjcyzjyHtQxrf5kz9i-Y7UWxm1YHeqLJn0LMfMCndNLh4YfLizXWR6EOXVgqYp2BZKrvz8eMlT5ZSoDQA7SvhIeMHpHV5W3mTx9hFzVpvk6JoXc6ipDdyUI6vNHhW3ro0fhErIF8v11EEqOfv7hHcDiKUEa20oT~tO1MW5xiSUgKcFcxeCWaHvksYFxWNYqgxNd9OHHxRhD9PprGU9wpC1HN5wmgSaEZW3einWdqA__&Key-Pair-Id=KK4HN3OO4AT5R",
    "service": "Peacock",
    "date": "2026-12-14",
    "link": "https://www.peacocktv.com/watch/asset/movies/the-hunger-games/2a40b5bf-8698-3f31-a89b-1e420574f362",
    "rating": 72
-  },
-  {
-   "title": "The Hunger Games: Catching Fire",
-   "type": "Movie",
-   "year": "2013",
-   "imdb": "tt1951264",
-   "tmdb": "101299",
-   "poster": "https://cdn.movieofthenight.com/show/390/poster/vertical/en/240.jpg?Expires=1816851352&Signature=IFwF-Jgap2Mhu9YqikY20QMYpH0uwnEZrfry7IL72H8IhlGHYJEOPeJonyxxvEAX2dB8ueZXOjZqgxTFt~gxzOkbSx8STdpL~VJBYZHvrdcSic9KpsSfJfN2IquJl51eu-PB9W79XPih~hWCswSDPJhLTrpIrzja5g5xg-pHbbr1HaRzZizht2uSI68YhKhaBuieuql3hWC0MR5xOzhqrHqmDjLqQtCEKWRVjGUs0zNCdPhB008OVCGzy0j19ro54ENl9anaDWfon5HiVeq3cDaY14J-cbT7qlatSLBo8yekQoBJHXik9AH2mPL9lNyS5l5ceZWun6R13OVm~~nGyg__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Hulu",
-   "date": "2026-12-14",
-   "link": "https://www.hulu.com/movie/the-hunger-games:-catching-fire-2af9bcea-1cb4-4ff5-85f1-0ea3728399e8",
-   "rating": 74
   },
   {
    "title": "The Hunger Games: Catching Fire",
@@ -697,18 +661,6 @@
    "imdb": "tt1951265",
    "tmdb": "131631",
    "poster": "https://cdn.movieofthenight.com/show/716/poster/vertical/en/240.jpg?Expires=1815913680&Signature=iMLQXhfvawxBaWIUZdSL-jHTi7w5TyUpBlDZ07N-BxVMIBMKrgSfnGqfGP7L1w7M6f4YgnzgOx7kl8TEjCN2CWxr6gvQbp86R77pjmAIwUfIOB9YiWVUW6CKoZfmMWEgLOMEvamxmf7pndQifdPnEP0X1YD9ReL~vF-iBICHgV8b4Ru8sF7pfgzexDp~1hrUsS4oKUSoJM~EFnOZEGlZi4HeX01POO9M5QGtEb2WvwkaaultjQRWZUG1xbqzcVtPDISE3rga48q2TfdTGOmxyOIWOrKV-EIwonKtAlvaNr83gx7ZsWHd2XAN-2q740qZIjXo9y60zkH-S6BB5LZG8Q__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Hulu",
-   "date": "2026-12-14",
-   "link": "https://www.hulu.com/movie/the-hunger-games:-mockingjay---part-1-e593d5ec-ed65-4863-9cbf-bbd8cccee0f5",
-   "rating": 66
-  },
-  {
-   "title": "The Hunger Games: Mockingjay - Part 1",
-   "type": "Movie",
-   "year": "2014",
-   "imdb": "tt1951265",
-   "tmdb": "131631",
-   "poster": "https://cdn.movieofthenight.com/show/716/poster/vertical/en/240.jpg?Expires=1815913680&Signature=iMLQXhfvawxBaWIUZdSL-jHTi7w5TyUpBlDZ07N-BxVMIBMKrgSfnGqfGP7L1w7M6f4YgnzgOx7kl8TEjCN2CWxr6gvQbp86R77pjmAIwUfIOB9YiWVUW6CKoZfmMWEgLOMEvamxmf7pndQifdPnEP0X1YD9ReL~vF-iBICHgV8b4Ru8sF7pfgzexDp~1hrUsS4oKUSoJM~EFnOZEGlZi4HeX01POO9M5QGtEb2WvwkaaultjQRWZUG1xbqzcVtPDISE3rga48q2TfdTGOmxyOIWOrKV-EIwonKtAlvaNr83gx7ZsWHd2XAN-2q740qZIjXo9y60zkH-S6BB5LZG8Q__&Key-Pair-Id=KK4HN3OO4AT5R",
    "service": "Peacock",
    "date": "2026-12-14",
    "link": "https://www.peacocktv.com/watch/asset/movies/the-hunger-games-mockingjay-part-1/6c76f4cc-f888-3aa8-9cf7-a6cff3e8f5f6",
@@ -721,33 +673,9 @@
    "imdb": "tt1951266",
    "tmdb": "131634",
    "poster": "https://cdn.movieofthenight.com/show/1166/poster/vertical/en/240.jpg?Expires=1815911047&Signature=ZY5K9-i5-5NH~QRN9L8Kr~kN66SqBaOGq4PBvk-dgff742GS4NtV3HcDIkTVu8R0YA-lar2HbuLV69B7cw1OOkidIS6WYR1uQ5AGKkscUcCYd5g6WphUrHiFxvXIoTyfjMK5XtfVeXJKEO4bm94f6e2uGgQ-bkpp50XD63kbEpn7kxohtG1ohMrZQRuhkimY0ZFvYheqcsWUjpKwoe31R6~34kKpxGyoq5EACDPM9hGo6xQwmhKLdXT8wrX7XrhG2dOEtTqLIuCXDgnSLQop1mSAxyPfu2zYK9Cy5cpytC86l3MYoHrnB7SjE0eQio-l1tiHXw71boZik8IioFqIGQ__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Hulu",
-   "date": "2026-12-14",
-   "link": "https://www.hulu.com/movie/the-hunger-games:-mockingjay---part-2-e9c89abd-8942-41e4-80d6-42c9aaaacb15",
-   "rating": 66
-  },
-  {
-   "title": "The Hunger Games: Mockingjay - Part 2",
-   "type": "Movie",
-   "year": "2015",
-   "imdb": "tt1951266",
-   "tmdb": "131634",
-   "poster": "https://cdn.movieofthenight.com/show/1166/poster/vertical/en/240.jpg?Expires=1815911047&Signature=ZY5K9-i5-5NH~QRN9L8Kr~kN66SqBaOGq4PBvk-dgff742GS4NtV3HcDIkTVu8R0YA-lar2HbuLV69B7cw1OOkidIS6WYR1uQ5AGKkscUcCYd5g6WphUrHiFxvXIoTyfjMK5XtfVeXJKEO4bm94f6e2uGgQ-bkpp50XD63kbEpn7kxohtG1ohMrZQRuhkimY0ZFvYheqcsWUjpKwoe31R6~34kKpxGyoq5EACDPM9hGo6xQwmhKLdXT8wrX7XrhG2dOEtTqLIuCXDgnSLQop1mSAxyPfu2zYK9Cy5cpytC86l3MYoHrnB7SjE0eQio-l1tiHXw71boZik8IioFqIGQ__&Key-Pair-Id=KK4HN3OO4AT5R",
    "service": "Peacock",
    "date": "2026-12-14",
    "link": "https://www.peacocktv.com/watch/asset/movies/the-hunger-games-mockingjay-part-2/c86954eb-d2d8-3e36-b7d4-37017c2849fd",
-   "rating": 66
-  },
-  {
-   "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
-   "type": "Movie",
-   "year": "2023",
-   "imdb": "tt10545296",
-   "tmdb": "695721",
-   "poster": "https://cdn.movieofthenight.com/show/5459165/poster/vertical/en/240.jpg?Expires=1821438948&Signature=B3jxplXRDVvhiKo0w6a8vumY9VE2~C6lt2Vs01qISCzOsqJUvjqSo8yjQkuX0QfiU7uehzndcifEzcnDL~JmV-ERI-BOtPMZPrUqDENIXDkomnVgb9Wct-JySwIezVcXJNkAQo25HN-fo76~2W-fkBUbu857~ZBK7HXG~msLYs4cD3IzTIpoju1ONjuzJ97NsfJeORB3UlwdoxSKCV~CQx6dSDG~Amz50JJJtg5B2~SJEZ-i1QRqyuI5-QHE6ctp72CTAkL8-KgxwoZeM-Lj2hLKtZaSuH-6lf9KgFNn96CD9ljfcjyTnmE3WKqQaSGh26CeswzRqbu9Lm9HoIP~ZQ__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Hulu",
-   "date": "2026-12-14",
-   "link": "https://www.hulu.com/movie/the-hunger-games:-the-ballad-of-songbirds-and-snakes-d92c0774-861f-4af0-9a56-0722b011e0b6",
    "rating": 66
   },
   {
@@ -11805,30 +11733,6 @@
  ],
  "arriving": [
   {
-   "title": "Girls Like Girls",
-   "type": "Movie",
-   "year": "2026",
-   "imdb": "tt32432654",
-   "tmdb": "1397485",
-   "poster": "https://cdn.movieofthenight.com/show/24600430/poster/vertical/en/240.jpg?Expires=1821594188&Signature=P7NpovkeC0xQicd6ZkK54tgJPjqeNEBDQzhtOrpNGQjSw~Z1e0VnjKmpC9qX9H6HJkxzQUgM3kc93yR~suysU70oX6GAOd48oYmp6587v2tI~2zM3pQErX7botJGHvz8YjNV~yRuHZA6bI03pmf-a9GCk~sCTzyIctmOLRSkL6Dp2SR96cGfjiHO7F-IQxNjG-aEEoU7J~-gFq0Go6rH4HftZUpxomsEks8~h3EYP2BBt9wZOCM3w5gZTkT-~MqTlC~-iAe7mL56h0AcXm0XJp5sNfsVI33ggTl9B40C5nDkShEPxKUIEo1UnM~GxLhjsZbDKpvWWescmWpY0MuXpg__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Netflix",
-   "date": "2026-12-14",
-   "link": "https://www.netflix.com/title/82715249",
-   "rating": 66
-  },
-  {
-   "title": "Risa and the Wind Phone",
-   "type": "Movie",
-   "year": "2026",
-   "imdb": "tt38871399",
-   "tmdb": "1426451",
-   "poster": "https://cdn.movieofthenight.com/show/25206962/poster/vertical/en/240.jpg?Expires=1827417206&Signature=QwqF5JeCAemHiy0~JOuOj219rJBvvvibcr8MwM-j6CbX5g7esvpCmnrAZDLoQL51a1mXUXt8XBC6FS2FEpFxESE~oi81bKVI11KauliQSwuOulLtfBOhMmfDNn5eSUkMmM4CM-3Qd7nU3CGmfBRKufLSxtt68CbU2YaHOEd-4mIdv5-yjOwrBPymc3qsOi7T5j7BIg563omEq2Rg-UhGZGAwsM3u5KTMZVcMXVabEenGx7vH~9K1ryRibLqZDNkIVhca9JeV1Sb7JE63u83olmHr81Z66qIT-L34ubhBg1vtpTtzCyUC4gPH4UelYNNxPueUqlZ37a1FhZq7zXzi-g__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Mubi",
-   "date": "2026-12-14",
-   "link": "https://mubi.com/films/risa-and-the-wind-phone",
-   "rating": 56
-  },
-  {
    "title": "90 Day: Florida",
    "type": "TV",
    "year": "2026",
@@ -12654,6 +12558,30 @@
    "service": "Mubi",
    "date": "2027-01-08",
    "link": "https://mubi.com/films/women-i-love",
+   "rating": 0
+  },
+  {
+   "title": "Criminal",
+   "type": "TV",
+   "year": "2027",
+   "imdb": "tt27493572",
+   "tmdb": "243214",
+   "poster": "https://cdn.movieofthenight.com/show/27528713/poster/vertical/en/240.jpg?Expires=1826242905&Signature=BwPEsvyM9TJYIARPcGJmC94OE5Mb9-Px~VageSrJQB000msSQlF9sFdrRxLbRbsyY2x5yvVu8ZYGUwXDE-8KbnPCQz-k7tNI3yJtUKTh72NDjP6cEVh7lKYJ6PG6KxjD2Lfr2oCD4cJ5l7e5s2EiA6rTzk6uWqQY3Ob-CTv8D5puQ2kXvqY8MP9usS5IZ3IZ3wEe9GCtdMGtUoHmMHVnSRYPN35em8fTpCeZk7DiBlqU1u-hxG7azPREuv-w1~AX7aO8FEsoMtwbiirUHjictRm0VuZAsBz-HXj8-U7t-N9~dcO4qngemCVM72tmaSmFTbrFIbAwEB6V8-bAdeD-gQ__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2027-01-13",
+   "link": "",
+   "rating": 0
+  },
+  {
+   "title": "The Spot",
+   "type": "TV",
+   "year": "2027",
+   "imdb": "tt33270279",
+   "tmdb": "262788",
+   "poster": "https://www.movieofthenight.com/media/image.svg?title=The+Spot&width=240&direction=vertical",
+   "service": "Disney+",
+   "date": "2027-01-13",
+   "link": "https://www.disneyplus.com/browse/entity-c22c16a4-4d39-4ed4-b7bb-ab7fc7df0397",
    "rating": 0
   }
  ]
