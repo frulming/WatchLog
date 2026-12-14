@@ -78,7 +78,8 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/xcO8Uun0mfmE3N9CaiCy0tvjpiu.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 9.0
   },
   {
    "tmdb": "9533",
