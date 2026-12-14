@@ -14352,62 +14352,6 @@
 "Paul Reichelt"
 ]
 },
-"tt3460252": {
-"awards": "Won 1 Oscar. 46 wins & 116 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/7gfDVfaw0VaIkUGiEH13o3TIC7A.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 44000000,
-"o": 1,
-"r": "2015-12-25",
-"u": 54117416,
-"w": 155760117
-},
-"cast": [
-"Samuel L. Jackson",
-"Kurt Russell",
-"Jennifer Jason Leigh",
-"Walton Goggins",
-"Demián Bichir",
-"Tim Roth",
-"Michael Madsen",
-"Bruce Dern"
-],
-"crew": [
-"Quentin Tarantino"
-],
-"fetched": "2026-12-14",
-"g": [
-"Drama",
-"Mystery",
-"Western"
-],
-"keywords": [
-"bounty hunter",
-"wyoming, usa",
-"narration",
-"mountain",
-"hangman",
-"whodunit",
-"stagecoach",
-"blizzard",
-"post civil war",
-"19th century",
-"huis clos",
-"absurd"
-],
-"mc": "68",
-"plot": "Bounty hunters seek shelter from a raging blizzard and get caught up in a plot of betrayal and deception.",
-"rated": "R",
-"rt": "74%",
-"tagline": "No one comes up here without a damn good reason.",
-"tmdb": "movie/273248",
-"trailer": "https://www.youtube.com/watch?v=GRG7fAPksbg",
-"v": 4,
-"writers": [
-"Quentin Tarantino"
-]
-},
 "tt34611082": {
 "backdrop": "https://image.tmdb.org/t/p/w780/z1hekwU7a7FUP6XvqDwJjxAbrXJ.jpg",
 "bo": {
@@ -16967,69 +16911,6 @@
 "v": 4,
 "writers": [
 "Andrea Berloff"
-]
-},
-"tt6146586": {
-"awards": "20 wins & 29 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/vVpEOvdxVBP2aV166j5Xlvb5Cdc.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 55000000,
-"o": 1,
-"r": "2019-05-15",
-"u": 171015687,
-"w": 328349908
-},
-"cast": [
-"Keanu Reeves",
-"Halle Berry",
-"Ian McShane",
-"Laurence Fishburne",
-"Mark Dacascos",
-"Asia Kate Dillon",
-"Lance Reddick",
-"Anjelica Huston"
-],
-"collection": {
-"id": 404609,
-"name": "John Wick Collection"
-},
-"crew": [
-"Chad Stahelski"
-],
-"fetched": "2026-12-14",
-"g": [
-"Action",
-"Thriller",
-"Crime"
-],
-"keywords": [
-"new york city",
-"martial arts",
-"bratva (russian mafia)",
-"casablanca, morocco",
-"secret society",
-"secret organization",
-"black humor",
-"sahara desert",
-"sequel",
-"organized crime",
-"one man army",
-"code of honor"
-],
-"mc": "73",
-"plot": "Super-assassin John Wick returns with a $14 million price tag on his head and an army of bounty-hunting killers on his trail. After killing a member of the shadowy international assassin’s guild, the High Table, John Wick is excommunicado, but the world’s most ruthless hit men and women await his every turn.",
-"rated": "R",
-"rt": "89%",
-"tagline": "If you want peace, prepare for war.",
-"tmdb": "movie/458156",
-"trailer": "https://www.youtube.com/watch?v=pU8-7BX9uxs",
-"v": 4,
-"writers": [
-"Derek Kolstad",
-"Marc Abrams",
-"Chris Collins",
-"Shay Hatten"
 ]
 },
 "tt6334354": {
