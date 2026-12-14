@@ -1980,6 +1980,18 @@ def details_extra():
         if k and k not in main and k not in wanted:
             wanted[k] = (x["k"], "", x["id"])
             soon_keys.append(k)
+    # Lists → Franchises (every film in a series), Directors (their films) and Overview → Awards season: details for
+    # the ones not in your log or lists, so they open with a plot, trailer and IMDb link too.
+    more = [("movie", "", p.get("tmdb", "")) for c in (load_json(COLLECTIONS_JSON) or {}).values() for p in c.get("parts") or []]
+    more += [("movie", f.get("imdb", ""), f.get("tmdb", "")) for f in (load_json(AWARDS_JSON) or {}).get("films") or []]
+    more += [("tv" if c.get("k") == "tv" else "movie", "", str(c.get("id", ""))) for pp in (load_json(PEOPLE_JSON) or {}).values()
+             if pp.get("dept") == "Directing" for c in pp.get("credits") or [] if c.get("k") == "movie"]
+    more_keys, have_tmdb = set(), {str(v.get("tmdb", "")) for v in main.values() if v.get("tmdb")}
+    for kind, iid, tid in more:
+        k = detail_key(iid, kind, tid) if (iid or tid) else ""
+        if k and k not in main and k not in wanted and f"{kind}/{tid}" not in have_tmdb:      # in your log already
+            wanted[k] = (kind, iid, tid)
+            more_keys.add(k)
     now = today()
     todo = [k for k in wanted if k not in store or (not store[k].get("plot") and store[k].get("fetched", "") < (now - datetime.timedelta(days=DETAILS_RETRY_DAYS)).isoformat())]
     # Ones fetched without IMDb ratings (OMDb's daily share ran out) get them on a later run.
@@ -1989,7 +2001,9 @@ def details_extra():
     todo += [k for k in play_keys if k in store and k not in todo and not store[k].get("poster")]
     # Coming soon: new ones first after Jellyfin; ones without a trailer (or IMDb page) yet are checked again weekly.
     week_ago = (now - datetime.timedelta(days=7)).isoformat()
-    todo = [k for k in todo if k in play_keys] + [k for k in todo if k in soon_keys and k not in play_keys] + [k for k in todo if k not in play_keys and k not in soon_keys]
+    first = set(play_keys) | set(soon_keys) | more_keys      # what you'd open from your own pages before Leaving soon's long tail
+    todo = [k for k in todo if k in play_keys] + [k for k in todo if k in soon_keys and k not in play_keys] \
+        + [k for k in todo if k in more_keys and k not in play_keys and k not in soon_keys] + [k for k in todo if k not in first]
     todo += [k for k in soon_keys if k in store and k not in todo and (not store[k].get("trailer") or not store[k].get("imdb")) and store[k].get("fetched", "") < week_ago]
     added = with_omdb = 0
     for k in todo[:EXTRA_PER_RUN]:
@@ -2009,7 +2023,7 @@ def details_extra():
     with open(EXTRA_JSON, "w", encoding="utf-8") as f:
         json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         f.write("\n")
-    print(f"Extra details (Leaving soon, Jellyfin, Coming soon): {added} looked up ({with_omdb} with IMDb ratings), {max(0, len(todo) - EXTRA_PER_RUN)} left, {len(store)} kept.")
+    print(f"Extra details (Jellyfin, Coming soon, Franchises, Directors, Awards, Leaving soon): {added} looked up ({with_omdb} with IMDb ratings), {max(0, len(todo) - EXTRA_PER_RUN)} left, {len(store)} kept.")
 
 
 # ---------- New this week (titles newly showing up on your services) ----------
