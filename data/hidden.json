@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "945961",
+   "title": "Alien: Romulus",
+   "type": "Movie",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/2uSWRTtCG336nuBiG8jOTEUKSy8.jpg",
+   "date": "2026-12-14",
+   "rating": 8.0
+  },
+  {
    "tmdb": "1771",
    "title": "Captain America: The First Avenger",
    "type": "Movie",
