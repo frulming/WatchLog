@@ -1,6 +1,950 @@
 {
  "seen": [
   {
+   "tmdb": "30991",
+   "title": "Cowboy Bebop",
+   "type": "TV",
+   "year": "1998",
+   "poster": "https://image.tmdb.org/t/p/w342/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "3908",
+   "title": "The Last Breakthrough",
+   "type": "TV",
+   "year": "2004",
+   "poster": "https://image.tmdb.org/t/p/w342/AiNFJV2A9RBBYDJOgpWUAvy9tIB.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "87592",
+   "title": "Jack Whitehall: Training Days",
+   "type": "TV",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/4VUrAwssE44NH2zP25RaoMa6PQv.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "210916",
+   "title": "The Recruit",
+   "type": "TV",
+   "year": "2022",
+   "poster": "https://image.tmdb.org/t/p/w342/mLbFg0u2DPYuB5CILzwWk3kdI8b.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "83462",
+   "title": "Terrorism Close Calls",
+   "type": "TV",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/bLYSR6qHtt2kLxpgqRQ2hYUuVel.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "75415",
+   "title": "Galileo",
+   "type": "TV",
+   "year": "1998",
+   "poster": "https://image.tmdb.org/t/p/w342/VwqwId0kD9NIT0cTWx3Is6Jar5.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "67136",
+   "title": "This Is Us",
+   "type": "TV",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/huxmY6Dmzwpv5Q2hnNft0UMK7vf.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "248982",
+   "title": "Cassandra",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/62TJdt6GlzdRbyWY9RYWjljgg3b.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "244623",
+   "title": "Running Point",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/66EyhDRHAFqE6OQDasY7Nz2LXTw.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "108296",
+   "title": "Resident Evil",
+   "type": "TV",
+   "year": "2022",
+   "poster": "https://image.tmdb.org/t/p/w342/rmLvn4w4HMdxobPkjmIqrhJiXDO.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "1220",
+   "title": "The Graham Norton Show",
+   "type": "TV",
+   "year": "2007",
+   "poster": "https://image.tmdb.org/t/p/w342/vrbqaBXB8AALynQzpWz6JdCPEJS.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "4405",
+   "title": "Maalaala Mo Kaya",
+   "type": "TV",
+   "year": "1991",
+   "poster": "https://image.tmdb.org/t/p/w342/aXDUxPkMswvgmwWuNjkTe4UgzfL.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "216082",
+   "title": "Zero Day",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/odIyR46aAX59dvQ1ON4P53ow1aE.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "242054",
+   "title": "The Residence",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/cJZbg425I9LF3SlJVQDOg4nJEvq.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "109819",
+   "title": "Barbecue Showdown",
+   "type": "TV",
+   "year": "2020",
+   "poster": "https://image.tmdb.org/t/p/w342/4yf81AlYGP5sDKtAwluGmcPjMlU.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "203740",
+   "title": "Moonrise",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/mqok8du6LvnaigAJo5omAq1BPye.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "94244",
+   "title": "Obliterated",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/tWPAKr5RaZCQ1jaO2VRmvcIOrKh.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "251608",
+   "title": "Bad Thoughts",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/fekkWALV563XGUaBiwYHdV4UBQ6.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "119772",
+   "title": "The Devil Judge",
+   "type": "TV",
+   "year": "2021",
+   "poster": "https://image.tmdb.org/t/p/w342/41wc4n7juC0A4XNROYTDvlndi0E.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "156902",
+   "title": "Kaleidoscope",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/2nXJoSB5Y6R9ne7pjqL7Cs3zqY1.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "245703",
+   "title": "Dept. Q",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/8WdxigrmISyE84bxViHDX2hTI4T.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "283776",
+   "title": "Mad Unicorn",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/pKHgfFTsviq9C6NZmkQKciFH4Qc.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "37680",
+   "title": "Suits",
+   "type": "TV",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/vQiryp6LioFxQThywxbC6TuoDjy.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "33907",
+   "title": "Downton Abbey",
+   "type": "TV",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/cf9vkwFmwvdzBlcpAYEVQfsKoTp.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "61828",
+   "title": "Detectorists",
+   "type": "TV",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/5BCQaZ8HrLjq6diLsIQxZuzXqiK.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "286840",
+   "title": "The Diamond Heist",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/yhbwLnjKzTqTNEIrf88e2MI0Xyi.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "105489",
+   "title": "Fear City: New York vs The Mafia",
+   "type": "TV",
+   "year": "2020",
+   "poster": "https://image.tmdb.org/t/p/w342/jQntaJvCakqbGJs8ihahXV8xk9f.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "90802",
+   "title": "The Sandman",
+   "type": "TV",
+   "year": "2022",
+   "poster": "https://image.tmdb.org/t/p/w342/q54qEgagGOYCq5D1903eBVMNkbo.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "80308",
+   "title": "The Good Cop",
+   "type": "TV",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/dksu4Xhq5HE6MuR0NQdvxef6v35.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "88052",
+   "title": "Black Summer",
+   "type": "TV",
+   "year": "2019",
+   "poster": "https://image.tmdb.org/t/p/w342/d27fZpY8jSZDOs1k0JCL0RY0b94.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "248852",
+   "title": "UNTAMED",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/tclYY8RGieQwkJXDxZGf505Zybr.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "61628",
+   "title": "World Trigger",
+   "type": "TV",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/lchqxvVvOeSfkpuvVAIxaDm8Mth.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "123548",
+   "title": "Castlevania: Nocturne",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/4XJwo95ktJ7xupw1bCMuP91kyYr.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "320534",
+   "title": "The Hateful Eight",
+   "type": "TV",
+   "year": "2019",
+   "poster": "https://image.tmdb.org/t/p/w342/iT2aRe6StKlgshArWD11Kk2Xqbw.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "2171",
+   "title": "Cold Case",
+   "type": "TV",
+   "year": "2003",
+   "poster": "https://image.tmdb.org/t/p/w342/5dmiNE8UdAqIyjjwZZWsjMhhV0b.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "4613",
+   "title": "Band of Brothers",
+   "type": "TV",
+   "year": "2001",
+   "poster": "https://image.tmdb.org/t/p/w342/eLdcio9HBKzsdIJGeD80oObDfkr.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "31941",
+   "title": "Blue Mountain State",
+   "type": "TV",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/lPAOv8kE2AuD4jliyJ6ziKQIAGi.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "255752",
+   "title": "Haunted Hotel",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/4arTlVw8oceZDOhGv9GFrgGztUq.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "69740",
+   "title": "Ozark",
+   "type": "TV",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/pCGyPVrI9Fzw6rE1Pvi4BIXF6ET.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "249039",
+   "title": "Black Rabbit",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/4e9CraVtGY00jLP2YGwsuEtaIjR.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "30983",
+   "title": "Detective Conan",
+   "type": "TV",
+   "year": "1996",
+   "poster": "https://image.tmdb.org/t/p/w342/iHfA63x7rFaWbP2C832uCe2r0zy.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "110316",
+   "title": "Alice in Borderland",
+   "type": "TV",
+   "year": "2020",
+   "poster": "https://image.tmdb.org/t/p/w342/2iUyLK0QyTI6VlXOp3SZbBeR7UW.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "62560",
+   "title": "Mr. Robot",
+   "type": "TV",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/kv1nRqgebSsREnd7vdC2pSGjpLo.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "86893",
+   "title": "Tacoma FD",
+   "type": "TV",
+   "year": "2019",
+   "poster": "https://image.tmdb.org/t/p/w342/mH0d0dUdHYkmHLAkoTVXc1FUS9V.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "282201",
+   "title": "Surviving Black Hawk Down",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/K2pPWcpbkcnECZaUcgYVjPFMHL.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "118169",
+   "title": "Colin in Black and White",
+   "type": "TV",
+   "year": "2021",
+   "poster": "https://image.tmdb.org/t/p/w342/q1qnSWuSRG8OxRnn7c5We2bwNoQ.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "60059",
+   "title": "Better Call Saul",
+   "type": "TV",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/fC2HDm5t0kHl7mTm7jxMR31b7by.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "61222",
+   "title": "BoJack Horseman",
+   "type": "TV",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/6JFWzlChcGgLiIUo2COgNlWGFKy.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "245219",
+   "title": "Death by Lightning",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/d9w6mjuFkVTaMyuIc9Y3deNDHvw.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "29200",
+   "title": "G.I. Joe: A Real American Hero",
+   "type": "TV",
+   "year": "1983",
+   "poster": "https://image.tmdb.org/t/p/w342/nq3hyd68PeUbm1Wz3nQMkUUaYZ1.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "102349",
+   "title": "Middleditch & Schwartz",
+   "type": "TV",
+   "year": "2020",
+   "poster": "https://image.tmdb.org/t/p/w342/66peZcEggw4xJHLQeBqvIsKG87s.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "215866",
+   "title": "American Primeval",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/ff0s9OHGNSZL6cVteIb7LNvTnJD.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "66732",
+   "title": "Stranger Things",
+   "type": "TV",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "61664",
+   "title": "Sense8",
+   "type": "TV",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/kmyvlQ9QKzgdZY31rXaUlgCnzrB.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "39702",
+   "title": "House of Lies",
+   "type": "TV",
+   "year": "2012",
+   "poster": "https://image.tmdb.org/t/p/w342/xrrNWeMC9p2J0fEUCYYsyA67EdB.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "34967",
+   "title": "Falling Skies",
+   "type": "TV",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/uP6p0aWcIpYwA0HjY4bYR4naz5g.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "86831",
+   "title": "Love, Death & Robots",
+   "type": "TV",
+   "year": "2019",
+   "poster": "https://image.tmdb.org/t/p/w342/vL5BQvXH96cJzmNK5n7QliQxy90.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "64464",
+   "title": "11.22.63",
+   "type": "TV",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/1fH41ccMKvgDTbbcCxWWH6fznah.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "252193",
+   "title": "Last Samurai Standing",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/6t1G0Ugcj4vdBVFOgfwR26gyfRY.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "94225",
+   "title": "Just a Dash",
+   "type": "TV",
+   "year": "2019",
+   "poster": "https://image.tmdb.org/t/p/w342/9f2JN11EJVFy3DW1uLfqkk3Qc74.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "305062",
+   "title": "Karma",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/hhsoEvFlf8R4ivCWEsusaovmkMG.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "232766",
+   "title": "Mercy for None",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/AjL335mFBe7LgCqo3w0RNBSbbZU.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "292601",
+   "title": "Kill Tony",
+   "type": "TV",
+   "year": "",
+   "poster": "https://image.tmdb.org/t/p/w342/nLd29i24DdVoS2Ls13J7IkvEsXU.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "209110",
+   "title": "The Price of Confession",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/gPb8k63HrpvTxHc9yKWZEBR4Kml.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "271885",
+   "title": "As You Stood By",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/3ciqsMz21p8xp5udriFjRGM5OYs.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "207784",
+   "title": "Delicious in Dungeon",
+   "type": "TV",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/9t3DYdGxK3i4WRzKvIZwJd4kBnr.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "116799",
+   "title": "The Lincoln Lawyer",
+   "type": "TV",
+   "year": "2022",
+   "poster": "https://image.tmdb.org/t/p/w342/4jSaIqEU8CPBBNn4iVCK6wzPjSx.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "40632",
+   "title": "Fresh Meat",
+   "type": "TV",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/hXYuLWNrUIOt7j2BGruBS4JnCc9.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "68106",
+   "title": "Kim's Convenience",
+   "type": "TV",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/82Vue6MPuYZzlpggR65cvWdBdy.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "35305",
+   "title": "The Ricky Gervais Show",
+   "type": "TV",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/AuNH70Bqvo6KhMUYfo7kka0MpZ5.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "31153",
+   "title": "The Forsyte Saga",
+   "type": "TV",
+   "year": "1967",
+   "poster": "https://image.tmdb.org/t/p/w342/2ncPOmRNLB6RDx2orRjwfYtyKfY.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "302540",
+   "title": "The Bad Guys: The Series",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/1F19BFivPc2N3sXJ4461cWsrK33.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "306207",
+   "title": "Silent Truth",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/lQ61h2XUGn25sTzAv04NsvRrWti.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "74100",
+   "title": "Jack Whitehall: Travels with My Father",
+   "type": "TV",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/4YmLWIECW3OE7NiP9uwUK35i2uH.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "77240",
+   "title": "Captain Tsubasa",
+   "type": "TV",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/zHgc9nTXiP77qoy14BO7WUFTwkp.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "83639",
+   "title": "Girl from Nowhere",
+   "type": "TV",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/kb3O6BtHw4duUGbXBpPskuPTzd2.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "241138",
+   "title": "Rising Impact",
+   "type": "TV",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/i0jKVRkxf12hOUR1RZF62r9WdCk.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "59717",
+   "title": "Comedians in Cars Getting Coffee",
+   "type": "TV",
+   "year": "2012",
+   "poster": "https://image.tmdb.org/t/p/w342/hpK5MsFa7k7RQdClvRglBo0wAoT.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "306762",
+   "title": "Love Through a Prism",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/kAiyJdB6aPxTEmnXDqf6JMjdHf9.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "292044",
+   "title": "The Story Untold",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/vq4bNiDaWt4ikusrEBi4wWJwzFy.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "80230",
+   "title": "Black Monday",
+   "type": "TV",
+   "year": "2019",
+   "poster": "https://image.tmdb.org/t/p/w342/yidvzRidnDDpLxAXpO7aLNXRsS8.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "223500",
+   "title": "WIND BREAKER",
+   "type": "TV",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/h9IHHVR6piicaaWOgNLSsvRSC3r.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "71024",
+   "title": "Castlevania",
+   "type": "TV",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/WzFHnJY44uDERER0xi1jOdoafT.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "223386",
+   "title": "Man on Fire",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/9cZzmT8rhBXbZ1QFBPs3ggABYB3.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "45923",
+   "title": "SPEC ~ First Blood",
+   "type": "TV",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/mUYbksMk7IkvKWDUPr9zq76562K.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "4629",
+   "title": "Stargate SG-1",
+   "type": "TV",
+   "year": "1997",
+   "poster": "https://image.tmdb.org/t/p/w342/dQjmI7XxI47v8IM2MUysHG0LuU2.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "303405",
+   "title": "Sins of Kujo",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/jgmYNLdKLNBN5p2vPKuqlpLfeDS.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "277581",
+   "title": "Dekin no Mogura: The Earthbound Mole",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/vEEptvS90EWdYdcduLF0g6752hK.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "299141",
+   "title": "Apex Legends",
+   "type": "TV",
+   "year": "2019",
+   "poster": "https://image.tmdb.org/t/p/w342/iIfKOoFyudgiGftu8Qjh16RBaqS.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "112163",
+   "title": "High-Rise Invasion",
+   "type": "TV",
+   "year": "2021",
+   "poster": "https://image.tmdb.org/t/p/w342/5uXaWe0LXTpBQVBBXL1ynae1DED.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "206494",
+   "title": "Million-Follower Detective",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/4y4GeGlsbV1643PQLAmQoCeIOBK.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "57041",
+   "title": "Gintama",
+   "type": "TV",
+   "year": "2006",
+   "poster": "https://image.tmdb.org/t/p/w342/f7vK8pzZIqhyA8sYmBpWmp9Ae7.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "48891",
+   "title": "Brooklyn Nine-Nine",
+   "type": "TV",
+   "year": "2013",
+   "poster": "https://image.tmdb.org/t/p/w342/mpjlDzVjp7oyHUe2LaF9ltKe6f1.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "93219",
+   "title": "The Movies That Made Us",
+   "type": "TV",
+   "year": "2019",
+   "poster": "https://image.tmdb.org/t/p/w342/l7p40cVratmPTdWrx4UFjZbANKF.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "235930",
+   "title": "Devil May Cry",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/mX9tqfpjqwreONJHhap7SnSSowe.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "224941",
+   "title": "The Boroughs",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/oKxBWbXmnWFO2Wh1QRTtshdfIRa.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "205050",
+   "title": "Shangri-La Frontier",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/aCGdpgNkgz66R1winFkTFsMAhlC.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "259731",
+   "title": "HIS & HERS",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/cDSXLVQLkCSBIpBx3UW04TsfZ5c.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "218342",
+   "title": "A Good Girl's Guide to Murder",
+   "type": "TV",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/pVV62HbgLP7JsZv096XmjPZtjdP.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "285838",
+   "title": "If Wishes Could Kill",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/2CfTNVaR8kZQkWtWWE3Cntaiq33.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "219651",
+   "title": "Welcome to Samdal-ri",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/98IvA2i0PsTY8CThoHByCKOEAjz.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "156484",
+   "title": "The 8 Show",
+   "type": "TV",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/umBNBnKThMmF1QQZixZ7rsYOowq.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "219788",
+   "title": "Unstable",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/yiMhsbuMYygbWnsrPbdp7PiMvvP.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "217766",
+   "title": "Zom 100: Bucket List of the Dead",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/XzOeAppGpnsSAiK82idkg0BoCt.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "286360",
+   "title": "Notes from the Last Row",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/paRFCxAJRZOypfgnzYLo6KH5jjO.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "127366",
+   "title": "Splinter Cell: Deathwatch",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/38XJlQAYMcPjgqVhBO8VjkufSEx.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "255859",
+   "title": "Wayward",
+   "type": "TV",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/t6bk8g9DsITWZXwnw9jrA9RDdCB.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "246",
+   "title": "Avatar: The Last Airbender",
+   "type": "TV",
+   "year": "2005",
+   "poster": "https://image.tmdb.org/t/p/w342/yaGt4GIutpbXHsv48tWceWg6s56.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "46511",
+   "title": "Utopia",
+   "type": "TV",
+   "year": "2013",
+   "poster": "https://image.tmdb.org/t/p/w342/snOU6W5CU7aGVSVu29wBWzdzNzi.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "220998",
+   "title": "Quarterback",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/bKdElEIyuwrbdochxCXwlaUBFaR.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "89557",
+   "title": "The Chef Show",
+   "type": "TV",
+   "year": "2019",
+   "poster": "https://image.tmdb.org/t/p/w342/3TbekMkPD60JMKIhb8L6vigoV8a.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "279323",
+   "title": "The East Palace",
+   "type": "TV",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/yfYohBszGqoAW8oM0qydOtJ4kPh.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "888",
+   "title": "Spider-Man",
+   "type": "TV",
+   "year": "1994",
+   "poster": "https://image.tmdb.org/t/p/w342/1BX1HZZqDoLDx9Ry4oET6dA9293.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "129552",
+   "title": "The Night Agent",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/4c5yUNcaff4W4aPrkXE6zr7papX.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "249589",
+   "title": "Receiver",
+   "type": "TV",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/snVuizI42B08cB6DazARwg8CA60.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "99966",
+   "title": "All of Us Are Dead",
+   "type": "TV",
+   "year": "2022",
+   "poster": "https://image.tmdb.org/t/p/w342/738vdQ3diENL2NJ7XvST6kMd6D7.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "80564",
+   "title": "Banana Fish",
+   "type": "TV",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/d2TW5Rtd0uCasHlQygsDfWCROl2.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "247522",
+   "title": "Tires",
+   "type": "TV",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/cNHTFUV39qyEsm7edSaJdSqJYtJ.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "254528",
    "title": "The Hawk",
    "type": "TV",
