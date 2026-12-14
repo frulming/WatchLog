@@ -347,6 +347,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "287903",
+   "title": "Krampus",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/sAolMRD9rFSTU7tssfFuLEJJa7w.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "477623",
    "title": "Mother Krampus",
    "type": "Movie",
@@ -488,14 +496,6 @@
    "type": "TV",
    "year": "1992",
    "poster": "https://image.tmdb.org/t/p/w342/inQQEpHiaSy8BEd9XEFF2W39vO0.jpg",
-   "date": "2026-12-08"
-  },
-  {
-   "tmdb": "287903",
-   "title": "Krampus",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/sAolMRD9rFSTU7tssfFuLEJJa7w.jpg",
    "date": "2026-12-08"
   },
   {
