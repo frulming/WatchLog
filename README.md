@@ -85,6 +85,7 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Take back a click | One-click changes (Seen it, Not interested, Ignore, Next up, Remove…) wait 5 seconds with **Undo** before they're sent. Closing the page sends them right away |
 | See how far into a season I am | **Still watching** shows *6 of 10 episodes* with a bar, from your Mac's nightly Jellyfin check (seasons with an episode played in the last 45 days) |
 | Finish a film series | **Overview → Franchises**: series you've started, closest to done first, with **＋ Next:** to add the next one to To Watch |
+| See how a movie did at the box office | Its details show **Box office**: budget and worldwide gross (TMDB) and US & Canada gross (OMDb), filled in by the daily refresh a batch at a time. Movies from the last 6 months are updated weekly |
 | Back up my data | **⬇ Backup** at the bottom of the page downloads a .zip of your logs, lists and settings (the `data` files). Upload them back to `data/` to restore |
 | See how my taste changes | **Overview → Taste over time**: your average rating per year (or per month, for logs with a watch date) with the genre you watched most each time, and which genres went up or down |
 | Decide what to watch tonight | **To Watch → 🎲 Pick for me**. Picks at random from your list (on your services by default; Next up titles come up 3× as often). Filter by type, length or Next up, pick a **mood** (Light, Funny, Tense, Epic, Thoughtful, from the title's genres) or **👥 With others** (PG-13 / TV-14 or lower), and hit **Pick again** |
