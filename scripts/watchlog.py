@@ -1674,7 +1674,7 @@ def fetch_details(kind, imdb_id="", tmdb_id="", basics=False):
         if tmdb_id:
             credits = "aggregate_credits" if kind == "tv" else "credits"
             extra = "release_dates" if kind == "movie" else "content_ratings"
-            d = tmdb(f"/{kind}/{tmdb_id}", append_to_response=f"videos,{credits},keywords,{extra},recommendations") or {}
+            d = tmdb(f"/{kind}/{tmdb_id}", append_to_response=f"videos,{credits},keywords,{extra},recommendations" + (",external_ids" if basics else "")) or {}
             if d:
                 cast = (d.get(credits) or {}).get("cast") or []
                 crew = (d.get("credits") or {}).get("crew") or []
@@ -1705,7 +1705,12 @@ def fetch_details(kind, imdb_id="", tmdb_id="", basics=False):
                 col = d.get("belongs_to_collection") or {}
                 if col.get("id"):
                     out["collection"] = {"id": col["id"], "name": col.get("name", "")}
-                if basics:      # titles that aren't in your log or lists: genre, length and country come from here too
+                if basics:      # titles that aren't in your log or lists: genre, length, country and IMDb ID come from here too
+                    iid = d.get("imdb_id") or (d.get("external_ids") or {}).get("imdb_id") or ""
+                    if re.fullmatch(r"tt\d+", iid):
+                        out["imdb"] = iid
+                    if d.get("release_date") or d.get("first_air_date"):
+                        out["released"] = d.get("release_date") or d.get("first_air_date")
                     out["genres"] = [g["name"] for g in d.get("genres") or [] if g.get("name")]
                     out["runtime"] = d.get("runtime") or 0
                     if d.get("poster_path"):
@@ -1922,6 +1927,39 @@ EXTRA_PER_RUN = 400         # TMDB lookups per run
 EXTRA_OMDB_PER_RUN = 250    # of those, how many also get IMDb / Rotten Tomatoes ratings from OMDb (1,000 a day in all)
 
 
+COMING_MIN_AVG = 7.5         # same rule as the dashboard: people whose work you rate 7.5+ on average (2+ rated titles)
+
+
+def coming_soon_titles():
+    """[{k, id}] upcoming titles of people you rate highly (the dashboard's Lists → Coming soon)."""
+    people_data = load_json(PEOPLE_JSON) or {}
+    store = load_json(DETAILS_JSON) or {}
+    ratings = {}
+    for kind, path, header, idx, rcol in (("movie", MOVIES_CSV, MOVIE_HEADER, 6, 3), ("tv", TV_CSV, TV_HEADER, 9, 5)):
+        for r in read_csv(path, header):
+            try:
+                rating = float(r[rcol])
+            except ValueError:
+                continue
+            d = store.get(r[idx]) or {}
+            for n in set((d.get("crew") or []) + (d.get("cast") or []) + (d.get("writers") or [])):
+                ratings.setdefault(n, []).append(rating)
+    today_iso = today().isoformat()
+    out, seen = [], set()
+    for name, p in people_data.items():
+        rs = ratings.get(name) or []
+        if len(rs) < 2 or sum(rs) / len(rs) < COMING_MIN_AVG:
+            continue
+        for c in p.get("soon") or []:
+            if c.get("d") and c["d"] < today_iso:
+                continue
+            key = (c.get("k"), str(c.get("id")))
+            if key[1] and key not in seen:
+                seen.add(key)
+                out.append({"k": "tv" if c.get("k") == "tv" else "movie", "id": key[1]})
+    return out
+
+
 def details_extra():
     if not TMDB_KEY:
         sys.exit("TMDB_API_KEY secret is not set.")
@@ -1935,6 +1973,13 @@ def details_extra():
         k = detail_key(x.get("imdb", ""), kind, x.get("tmdb", ""))
         if k and k not in main and k not in wanted:
             wanted[k] = (kind, x.get("imdb", ""), x.get("tmdb", ""))
+    # Lists → Coming soon: upcoming titles from people you rate highly (from data/people.json).
+    soon_keys = []
+    for x in coming_soon_titles():
+        k = detail_key("", x["k"], x["id"])
+        if k and k not in main and k not in wanted:
+            wanted[k] = (x["k"], "", x["id"])
+            soon_keys.append(k)
     now = today()
     todo = [k for k in wanted if k not in store or (not store[k].get("plot") and store[k].get("fetched", "") < (now - datetime.timedelta(days=DETAILS_RETRY_DAYS)).isoformat())]
     # Ones fetched without IMDb ratings (OMDb's daily share ran out) get them on a later run.
@@ -1942,6 +1987,10 @@ def details_extra():
     play_keys = {detail_key(x.get("imdb", ""), "tv" if x.get("type") == "TV" else "movie", x.get("tmdb", "")) for x in plays}
     todo = [k for k in todo if k in play_keys] + [k for k in todo if k not in play_keys]      # Jellyfin plays first
     todo += [k for k in play_keys if k in store and k not in todo and not store[k].get("poster")]
+    # Coming soon: new ones first after Jellyfin; ones without a trailer (or IMDb page) yet are checked again weekly.
+    week_ago = (now - datetime.timedelta(days=7)).isoformat()
+    todo = [k for k in todo if k in play_keys] + [k for k in todo if k in soon_keys and k not in play_keys] + [k for k in todo if k not in play_keys and k not in soon_keys]
+    todo += [k for k in soon_keys if k in store and k not in todo and (not store[k].get("trailer") or not store[k].get("imdb")) and store[k].get("fetched", "") < week_ago]
     added = with_omdb = 0
     for k in todo[:EXTRA_PER_RUN]:
         kind, imdb_id, tmdb_id = wanted[k]
@@ -1960,7 +2009,7 @@ def details_extra():
     with open(EXTRA_JSON, "w", encoding="utf-8") as f:
         json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         f.write("\n")
-    print(f"Leaving soon details: {added} looked up ({with_omdb} with IMDb ratings), {max(0, len(todo) - EXTRA_PER_RUN)} left, {len(store)} kept.")
+    print(f"Extra details (Leaving soon, Jellyfin, Coming soon): {added} looked up ({with_omdb} with IMDb ratings), {max(0, len(todo) - EXTRA_PER_RUN)} left, {len(store)} kept.")
 
 
 # ---------- New this week (titles newly showing up on your services) ----------
