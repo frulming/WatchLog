@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "69735",
+   "title": "Batman: Year One",
+   "type": "Movie",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/mLZRhulJcDsxZWTdfx0trtk6y07.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "20526",
    "title": "TRON: Legacy",
    "type": "Movie",
