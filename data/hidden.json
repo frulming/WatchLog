@@ -145,14 +145,6 @@
    "date": "2026-12-08"
   },
   {
-   "tmdb": "13597",
-   "title": "Labyrinth",
-   "type": "Movie",
-   "year": "1986",
-   "poster": "https://image.tmdb.org/t/p/w342/pejayhTVBEL4w8YKSfrhOjjWVlH.jpg",
-   "date": "2026-12-08"
-  },
-  {
    "tmdb": "365222",
    "title": "Ip Man 3",
    "type": "Movie",
@@ -346,6 +338,14 @@
   }
  ],
  "dismissed": [
+  {
+   "tmdb": "13597",
+   "title": "Labyrinth",
+   "type": "Movie",
+   "year": "1986",
+   "poster": "https://image.tmdb.org/t/p/w342/pejayhTVBEL4w8YKSfrhOjjWVlH.jpg",
+   "date": "2026-12-14"
+  },
   {
    "tmdb": "287903",
    "title": "Krampus",
