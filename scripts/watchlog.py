@@ -831,6 +831,12 @@ def update_settings(form):
             settings["dupIgnore"] = (list(dict.fromkeys([*settings.get("dupIgnore", []), k])))[-300:]
             save_settings(settings)
         return "✅ Won't flag that pair as a duplicate again."
+    if "Unrated Skip" in form and "Services" not in form:      # Overview → Unrated: "Not now"
+        k = re.sub(r"\D", "", form.get("Unrated Skip") or "")[:12]
+        if k:
+            settings["unratedSkip"] = (list(dict.fromkeys([*settings.get("unratedSkip", []), k])))[-1000:]
+            save_settings(settings)
+        return "✅ Won't ask to rate that one in Unrated (you can still rate it on your Seen it list)."
     if "Friends" in form and "Services" not in form:          # just the friends list
         names = [x.strip().strip("@") for x in re.split(r"[;,\n]", form.get("Friends", "")) if x.strip()]
         names = [x for x in names if re.fullmatch(r"[A-Za-z0-9-]{1,39}(/[\w.-]{1,100})?", x)]
