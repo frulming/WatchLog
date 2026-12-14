@@ -237,6 +237,11 @@
   .fix-list { display: flex; flex-direction: column; }
   .fix-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border); }
   .fix-row small { color: var(--text-secondary); flex: 1; }
+  #ls-body > .card-head { min-width: 0; } #ls-body > .card-head > * { min-width: 0; max-width: 100%; }
+  @media (max-width: 700px) { #ls-body > .card-head { flex-direction: column; align-items: stretch; gap: 8px; } #ls-body > .card-head .tw-acts { justify-content: flex-start; } }
+  .ls-switch { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; } .ls-switch::-webkit-scrollbar { display: none; }
+  .ls-switch .tab { white-space: nowrap; flex: none; }
+  .ls-sum { margin: 0 0 10px; }
   .eprog { margin-top: 5px; } .eprog small { color: var(--text-secondary); font-size: 12px; }
   .eprog-bar { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; margin-bottom: 3px; max-width: 220px; }
   .eprog-bar span { display: block; height: 100%; background: var(--series-1); border-radius: 3px; }
@@ -1091,13 +1096,8 @@
   <section class="card review" id="vsimdb" hidden></section>
   <section class="card review" id="diary" hidden></section>
   <section class="card review" id="taste" hidden></section>
-  <section class="card review" id="franch" hidden></section>
   <section class="card review" id="awards" hidden></section>
-  <section class="card review" id="coming" hidden></section>
-  <section class="card review" id="directors" hidden></section>
-  <section class="card review" id="rewatch" hidden></section>
   <section class="card review" id="fixups" hidden></section>
-  <section class="card review" id="svcrep" hidden></section>
   <section class="card review" id="friends" hidden></section>
 
   <section class="card collapsed" id="wall" hidden>
@@ -1935,7 +1935,7 @@ function render() {
   renderFavs();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
-  ["#diary", "#taste", "#svcrep", "#friends"].forEach(id => { $(id).hidden = state.view !== "overview"; });
+  ["#diary", "#taste", "#friends", "#awards", "#fixups"].forEach(id => { $(id).hidden = state.view !== "overview"; });
   renderJfQueue();
   $("#charts").hidden = state.view !== "overview";
   $("#listcard").hidden = !isList;
@@ -1954,7 +1954,7 @@ function render() {
   if (state.view === "leaving") { renderLeaving(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderFranchises(); renderAwards(); renderComing(); renderDirectors(); renderRewatch(); renderFixups(); renderSvcReport(); renderFriends(); renderWall(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderAwards(); renderFixups(); renderFriends(); renderWall(); }
   if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
@@ -2082,7 +2082,10 @@ let rvScope = "all";     // Year in review: All / Movies / TV Shows
 
 // Overview sections fold up; all start closed each time the page loads.
 const secOpen = { review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false, franch: false, awards: false, coming: false, directors: false, rewatch: false, fixups: false };
+// Sections shown on the Lists tab are always open, with no fold-up heading (Lists has its own switch).
+const SEC_FLAT = new Set(["coming", "directors", "rewatch", "svcrep"]);
 function secHead(key, title, summary, id = "") {
+  if (SEC_FLAT.has(key)) { secOpen[key] = true; return summary && /\d/.test(summary) ? `<p class="note ls-sum">${esc(summary.charAt(0).toUpperCase() + summary.slice(1))}.</p>` : ""; }
   return `<button class="still-toggle sec-toggle" type="button" data-sec="${key}" aria-expanded="${secOpen[key]}">
     <h2${id ? ` id="${id}"` : ""}>${esc(title)}</h2><span class="still-sum">${esc(summary)}</span><span class="chev" aria-hidden="true">▸</span></button>`;
 }
@@ -2122,6 +2125,7 @@ function renderVs() {
 const FREE_SERVICES = new Set(["tubi", "plex", "pluto tv", "the roku channel", "youtube free", "freevee", "kanopy", "hoopla", "crackle", "fawesome", "jellyfin"]);
 function renderSvcReport() {
   const el = $("#svcrep"), y = state.year, prices = settings.prices || {};
+  if (!el) return;                                   // lives on Lists; not on screen
   const svcs = [...(settings.services || []).map(canonService), ...(hasJellyfin() ? [JF] : [])];
   if (!svcs.length) { el.innerHTML = secHead("svcrep", "Your services", "pick your services in To Watch → My services"); wireSec(el, "svcrep", renderSvcReport); return; }
   const logged = [...movies, ...seasons.filter(s => s.state === "Finished")].filter(i => i.on && i.countYear === y);
@@ -2520,8 +2524,8 @@ function renderTaste() {
 // ---------- Franchises (Overview) ----------
 // Series of films you've started (from data/collections.json): seen 4 of 7, closest to finished first, with the next one to add.
 let franchAll = false;
-function renderFranchises() {
-  const el = $("#franch"), yNow = new Date().getFullYear(), hl = hiddenLists();
+function franchiseRows() {
+  const yNow = new Date().getFullYear(), hl = hiddenLists();
   const hiddenSeen = new Set(hl.seen.map(e => String(e.tmdb))), hiddenNo = new Set(hl.dismissed.map(e => String(e.tmdb)));
   const rows = Object.entries(collectionsData).map(([cid, c]) => {
     const parts = (c.parts || []).map((p, n) => {
@@ -2532,14 +2536,19 @@ function renderFranchises() {
     const next = released.find(x => !x.seen);
     return { cid, name: c.name.replace(/\s+Collection$/, ""), parts, total: released.length, seen, next };
   }).filter(r => r.parts.some(x => x.logged) && r.total >= 2).sort((a, b) => (a.seen === a.total) - (b.seen === b.total) || b.seen / b.total - a.seen / a.total || b.total - a.total);
-  el.hidden = !rows.length;
-  if (el.hidden) return;
+  return rows;
+}
+// Lists → Franchises (renders into #franch inside the Lists tab).
+function renderFranchises() {
+  const el = $("#franch");
+  if (!el) return;
+  const rows = franchiseRows();
+  if (!rows.length) { el.innerHTML = `<div class="sg-empty">Film series show up here once you've logged a movie that's part of one (Bond, Fast &amp; Furious…).</div>`; return; }
   const going = rows.filter(r => r.seen < r.total).length;
-  const head = secHead("franch", "Franchises", [going ? `${going} in progress` : "", rows.length - going ? `${rows.length - going} finished` : ""].filter(Boolean).join(" · "));
-  if (!secOpen.franch) { el.innerHTML = head; wireSec(el, "franch", renderFranchises); return; }
-  const shown = franchAll ? rows : rows.slice(0, 8);
+  const head = `<p class="note">${[going ? `${going} in progress` : "", rows.length - going ? `${rows.length - going} finished` : ""].filter(Boolean).join(" · ")}. Closest to finished first.</p>`;
+  const shown = franchAll ? rows : rows.slice(0, 12);
   const listed = x => towatch.some(t => t.type === "Movie" && (String(t.tmdb || "") === x.p.tmdb || (normTitle(t.title) === normTitle(x.p.title) && String(t.year) === x.p.year)));
-  el.innerHTML = head + `<p class="note sec-sub">Film series you've started. Click a poster for details; ✓ means you've logged it.</p>
+  el.innerHTML = head + `<p class="note sec-sub">Film series you've started. Click a poster for details; hover one (or tap ⋯) for To Watch, Seen it or Not interested. ✓ means you've logged it.</p>
     <div class="fr-list">${shown.map(r => {
       const nx = r.next, nxOn = nx && listed(nx);
       return `<div class="fr-row"><div class="fr-top"><b>${esc(r.name)}</b><span class="fr-n">${r.seen} of ${r.total}</span>
@@ -2559,8 +2568,7 @@ function renderFranchises() {
           <button class="pick-tile${x.seen ? " seen" : ""}${x.out ? "" : " soon"}" type="button" data-dk="colpart" data-dr="${esc(ref)}" title="${esc(x.p.title)}${x.p.year ? ` (${x.p.year})` : " (coming)"}${x.marked ? " · marked as seen" : x.skip ? " · not interested" : ""}">
           ${posterOk(x.p.poster) ? `<img src="${esc(x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(x.p.title)}</span>`}
           ${x.logged ? `<span class="lcheck" title="Watched">✓</span>` : x.marked ? `<span class="lcheck marked" title="Marked as seen">✓</span>` : x.skip ? `<span class="lcheck skipx" title="Not interested">✕</span>` : ""}</button>${menu}</div>`; }).join("")}</div></div>`; }).join("")}</div>
-    ${rows.length > 8 ? `<button class="link" type="button" id="fr-more">${franchAll ? "Show fewer" : `Show all ${rows.length}`}</button>` : ""}`;
-  wireSec(el, "franch", renderFranchises);
+    ${rows.length > 12 ? `<button class="link" type="button" id="fr-more">${franchAll ? "Show fewer" : `Show all ${rows.length}`}</button>` : ""}`;
   const m = el.querySelector("#fr-more"); if (m) m.onclick = () => { franchAll = !franchAll; renderFranchises(); };
   el.querySelectorAll("[data-fradd2]").forEach(b => b.onclick = async () => {
     if (!getToken()) { openDlg(addForm); return; }
@@ -2724,6 +2732,7 @@ function needPeople(el, render) {
 }
 function renderComing() {
   const el = $("#coming");
+  if (!el) return;                                   // lives on Lists; not on screen
   el.hidden = false;
   const head = secHead("coming", "Coming from people you like", "new and announced titles from directors and actors you rate highly");
   if (!secOpen.coming) { el.innerHTML = head; wireSec(el, "coming", renderComing); return; }
@@ -2751,6 +2760,7 @@ function renderComing() {
 let dirAll = false;
 function renderDirectors() {
   const el = $("#directors");
+  if (!el) return;                                   // lives on Lists; not on screen
   el.hidden = false;
   const head = secHead("directors", "Directors", "how much of each filmmaker's work you've seen");
   if (!secOpen.directors) { el.innerHTML = head; wireSec(el, "directors", renderDirectors); return; }
@@ -2783,6 +2793,7 @@ function renderDirectors() {
 // Movies you rated 9+ (4.5★) that you haven't watched in 3+ years (or have no date for), streaming on your services now.
 function renderRewatch() {
   const el = $("#rewatch"), mine = myServices(), cutoff = new Date(); cutoff.setFullYear(cutoff.getFullYear() - 3);
+  if (!el) return;                                   // lives on Lists; not on screen
   const best = new Map();                  // one entry per movie: best rating, latest watch
   for (const m of movies) {
     if (!/^tt\d+$/.test(m.imdb || "") || !Number.isFinite(m.rating)) continue;
@@ -5363,6 +5374,16 @@ function asListItem(i) {
     poster: pick(x => posterOk(x.poster) ? x.poster : ""), fresh: true };
 }
 
+// The switch on Lists: [key, label, heading, render, shown when there's nothing yet].
+const LS_TABS = [
+  ["mine", "My lists", "Lists"],
+  ["franch", "Franchises", "Franchises", () => renderFranchises(), "Film series show up here once you've logged a movie that's part of one."],
+  ["directors", "Directors", "Directors", () => renderDirectors(), "This fills in once you've seen 2 or more films by the same director."],
+  ["coming", "Coming soon", "Coming from people you like", () => renderComing(), "Nothing announced yet."],
+  ["rewatch", "Rewatch", "Rewatch picks", () => renderRewatch(), "No favorites (4.5★+) streaming on your services right now. This is checked daily."],
+  ["svcrep", "Your services", "Your services", () => renderSvcReport(), "Pick your services in To Watch → My services."],
+];
+let lsTab = (() => { try { return localStorage.getItem("watchlog-lists-tab") || "mine"; } catch { return "mine"; } })();
 function renderLists() {
   const box = $("#ls-body"), l = lists.find(x => x.id === openListId);
   if (!l) { openListId = null; renderListIndex(box); } else renderListPage(box, l);
@@ -5376,9 +5397,21 @@ function renderListIndex(box) {
         <span class="lbar" role="img" aria-label="${p.d} of ${p.n} watched"><span style="width:${p.pct}%"></span></span>
         <small>${p.n ? `${p.d} of ${plural(p.n, "title")} watched` : "Empty"}${p.n && p.d === p.n ? " · done 🎉" : ""}</small></span></button>`;
   };
-  box.innerHTML = `<div class="card-head"><div><h2>Lists</h2><p class="note">Your own collections, like a marathon or a theme. Add titles from any title's details (＋ List) or here.</p></div>
-      ${slug ? `<button class="btn" type="button" id="ls-new">＋ New list</button>` : ""}</div>
-    ${lists.length ? `<div class="lgrid">${lists.map(card).join("")}</div>` : `<div class="sg-empty">No lists yet.${slug ? " Click <b>＋ New list</b> to make one, e.g. <i>Bond marathon</i> or <i>Comedy specials</i>." : ""}</div>`}`;
+  const tab = LS_TABS.find(t => t[0] === lsTab) || LS_TABS[0], mine = tab[0] === "mine";
+  const counts = { mine: lists.length, franch: franchiseRows().length };
+  const sw = `<div class="tabs mini ls-switch" role="tablist" aria-label="Show">${LS_TABS.map(([k, label]) =>
+      `<button class="tab" role="tab" data-lstab="${k}" aria-selected="${k === tab[0]}">${label}${counts[k] ? `<span class="tab-n">${counts[k]}</span>` : ""}</button>`).join("")}</div>`;
+  box.innerHTML = `<div class="card-head"><div><h2>${mine ? "Lists" : tab[2]}</h2><p class="note">${mine ? "Your own collections, like a marathon or a theme. Add titles from any title's details (＋ List) or here." : ""}</p></div>
+      <div class="tw-acts" style="gap:8px;flex-wrap:wrap">${sw}${slug && mine ? `<button class="btn" type="button" id="ls-new">＋ New list</button>` : ""}</div></div>
+    ${!mine ? `<div id="${tab[0]}"></div>` : lists.length ? `<div class="lgrid">${lists.map(card).join("")}</div>` : `<div class="sg-empty">No lists yet.${slug ? " Click <b>＋ New list</b> to make one, e.g. <i>Bond marathon</i> or <i>Comedy specials</i>." : ""}</div>`}`;
+  box.querySelectorAll("[data-lstab]").forEach(b => b.onclick = () => { lsTab = b.dataset.lstab; try { localStorage.setItem("watchlog-lists-tab", lsTab); } catch {} renderLists(); });
+  if (!mine) {
+    tab[3]();
+    const el = $(`#${tab[0]}`);
+    if (el && (el.hidden || !el.innerHTML.trim())) { el.hidden = false; el.innerHTML = `<div class="sg-empty">${tab[4]}</div>`; }
+    const sw2 = box.querySelector(".ls-switch"), act = sw2 && sw2.querySelector("[aria-selected=true]");
+    if (act && sw2.scrollWidth > sw2.clientWidth) sw2.scrollLeft = act.offsetLeft - sw2.offsetLeft - 8;   // keep the current one in view on a phone
+  }
   box.querySelectorAll("[data-lopen]").forEach(b => b.onclick = () => { openListId = b.dataset.lopen; listFilter = "all"; listEditing = false; render(); window.scrollTo({ top: 0 }); });
   const nb = $("#ls-new"); if (nb) nb.onclick = () => openListDlg(null);
 }
