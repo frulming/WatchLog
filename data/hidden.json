@@ -158,7 +158,8 @@
    "type": "Movie",
    "year": "1994",
    "poster": "https://image.tmdb.org/t/p/w342/9IiSgiq4h4siTIS9H3o4nZ3h5L9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 10.0
   },
   {
    "tmdb": "840326",
