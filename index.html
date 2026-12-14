@@ -182,7 +182,7 @@
   .wrow .t a { color: inherit; text-decoration: none; } .wrow .t a:hover { color: var(--series-1); }
   .wrow .s { color: var(--text-secondary); font-size: 12.5px; }
   .wrow .acts { display: flex; flex-direction: column; gap: 6px; }
-  .fr-list { display: flex; flex-direction: column; gap: 14px; }
+  .fr-list { display: flex; flex-direction: column; gap: 0; }
   #franch .fr-row { display: block; border-top: 1px solid var(--border); padding-top: 12px; }
   .fr-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
   .fr-n { color: var(--text-secondary); font-size: 13px; }
@@ -226,12 +226,17 @@
   .dz-win { position: absolute; top: 4px; right: 4px; font-size: 16px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
   .dz-h { font-size: 14px; margin: 14px 0 8px; } .dz-h small { color: var(--text-secondary); font-weight: 400; }
   .aw-bar { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .aw-bar .eprog-bar { flex: 0 1 240px; margin: 0; }
-  .dir-list { display: flex; flex-direction: column; gap: 12px; }
-  .dir-row { display: grid; grid-template-columns: 220px 1fr; gap: 12px; border-top: 1px solid var(--border); padding-top: 12px; align-items: start; }
-  .dir-who { display: flex; gap: 10px; align-items: center; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .dir-who img, .dir-ph { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--border); flex: none; }
-  .dir-who > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .dir-who small { color: var(--text-secondary); }
-  .dir-who .eprog-bar { width: 140px; margin: 0; }
+  .dir-list { display: flex; flex-direction: column; }
+  .dir-row { border-top: 1px solid var(--border); padding: 8px 0; }
+  .dir-top, .fr-top { cursor: pointer; user-select: none; }
+  .dir-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .dir-top .chev, .fr-top .chev { color: var(--text-secondary); font-size: 11px; transition: transform .15s; display: inline-block; width: 10px; }
+  .dir-row.open .chev, .fr-row.open .chev { transform: rotate(90deg); }
+  .dir-img, .dir-ph { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--border); flex: none; }
+  .dir-name { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--text-primary); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .dir-row.open .dir-missed { margin: 10px 0 4px 20px; }
+  .fold-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  #franch .fr-row { padding: 8px 0; } #franch .fr-top { margin-bottom: 0; } #franch .fr-row.open .fr-top { margin-bottom: 8px; }
   .dir-missed { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 110px)); gap: 10px; }
   @media (max-width: 640px) { .dir-row { grid-template-columns: 1fr; } }
   .fix-list { display: flex; flex-direction: column; }
@@ -547,6 +552,9 @@
   .ps-tile.seen img { opacity: .55; }
   .ps-add { border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); border-radius: 6px; font: inherit; font-size: 11.5px; padding: 3px 6px; cursor: pointer; }
   .ps-add:hover { border-color: var(--series-1); }
+  .ps-acts { display: flex; gap: 4px; flex-wrap: wrap; }
+  .ps-undo { color: var(--text-secondary); }
+  .ps-tile .lcheck.marked { background: rgba(0,0,0,.45); border: 2px solid var(--good); color: var(--good); }
   /* People pages */
   .ps-head { display: flex; gap: 16px; align-items: center; }
   .ps-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
@@ -2523,7 +2531,6 @@ function renderTaste() {
 
 // ---------- Franchises (Overview) ----------
 // Series of films you've started (from data/collections.json): seen 4 of 7, closest to finished first, with the next one to add.
-let franchAll = false;
 function franchiseRows() {
   const yNow = new Date().getFullYear(), hl = hiddenLists();
   const hiddenSeen = new Set(hl.seen.map(e => String(e.tmdb))), hiddenNo = new Set(hl.dismissed.map(e => String(e.tmdb)));
@@ -2538,24 +2545,28 @@ function franchiseRows() {
   }).filter(r => r.parts.some(x => x.logged) && r.total >= 2).sort((a, b) => (a.seen === a.total) - (b.seen === b.total) || b.seen / b.total - a.seen / a.total || b.total - a.total);
   return rows;
 }
-// Lists → Franchises (renders into #franch inside the Lists tab).
+// Lists → Franchises (renders into #franch inside the Lists tab). Each series folds; all closed when the page loads.
+const frOpen = new Set(), dirOpen = new Set();
 function renderFranchises() {
   const el = $("#franch");
   if (!el) return;
   const rows = franchiseRows();
   if (!rows.length) { el.innerHTML = `<div class="sg-empty">Film series show up here once you've logged a movie that's part of one (Bond, Fast &amp; Furious…).</div>`; return; }
   const going = rows.filter(r => r.seen < r.total).length;
-  const head = `<p class="note">${[going ? `${going} in progress` : "", rows.length - going ? `${rows.length - going} finished` : ""].filter(Boolean).join(" · ")}. Closest to finished first.</p>`;
-  const shown = franchAll ? rows : rows.slice(0, 12);
+  const allOpen = rows.every(r => frOpen.has(r.cid));
+  const head = `<div class="fold-head"><p class="note">${[going ? `${going} in progress` : "", rows.length - going ? `${rows.length - going} finished` : ""].filter(Boolean).join(" · ")}. Closest to finished first.</p>
+    <button class="link" type="button" id="fr-all">${allOpen ? "Collapse all" : "Expand all"}</button></div>`;
+  const shown = rows;
   const listed = x => towatch.some(t => t.type === "Movie" && (String(t.tmdb || "") === x.p.tmdb || (normTitle(t.title) === normTitle(x.p.title) && String(t.year) === x.p.year)));
   el.innerHTML = head + `<p class="note sec-sub">Film series you've started. Click a poster for details; hover one (or tap ⋯) for To Watch, Seen it or Not interested. ✓ means you've logged it.</p>
     <div class="fr-list">${shown.map(r => {
       const nx = r.next, nxOn = nx && listed(nx);
-      return `<div class="fr-row"><div class="fr-top"><b>${esc(r.name)}</b><span class="fr-n">${r.seen} of ${r.total}</span>
+      const open = frOpen.has(r.cid);
+      return `<div class="fr-row${open ? " open" : ""}"><div class="fr-top" data-frtog="${esc(r.cid)}" role="button" tabindex="0" aria-expanded="${open}"><span class="chev" aria-hidden="true">▸</span><b>${esc(r.name)}</b><span class="fr-n">${r.seen} of ${r.total}</span>
           <div class="eprog-bar fr-bar"><span style="width:${(r.seen / r.total * 100).toFixed(1)}%"></span></div>
           ${!nx ? `<span class="pill ok-pill">All seen ✓</span>` : nxOn ? `<span class="tiny">Next: ${esc(nx.p.title)} · on To Watch</span>`
             : slug ? `<button class="btn ghost fr-add" type="button" data-fradd2="${esc(r.cid)}|${nx.n}" title="Add ${esc(nx.p.title)} to To Watch">＋ Next: ${esc(nx.p.title)}</button>` : `<span class="tiny">Next: ${esc(nx.p.title)}</span>`}</div>
-        <div class="fr-strip">${r.parts.map(x => {
+        ${!open ? "" : `<div class="fr-strip">${r.parts.map(x => {
           const ref = `${r.cid}|${x.n}`, onList = listed(x);
           // Hover (or ⋯ on touch) for anything not logged: + To Watch, Seen it, Not interested, or undo those.
           const menu = !slug || x.logged ? "" : `<div class="fr-menu" role="menu">
@@ -2567,9 +2578,12 @@ function renderFranchises() {
           return `<div class="fr-part${x.skip ? " skip" : ""}">
           <button class="pick-tile${x.seen ? " seen" : ""}${x.out ? "" : " soon"}" type="button" data-dk="colpart" data-dr="${esc(ref)}" title="${esc(x.p.title)}${x.p.year ? ` (${x.p.year})` : " (coming)"}${x.marked ? " · marked as seen" : x.skip ? " · not interested" : ""}">
           ${posterOk(x.p.poster) ? `<img src="${esc(x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(x.p.title)}</span>`}
-          ${x.logged ? `<span class="lcheck" title="Watched">✓</span>` : x.marked ? `<span class="lcheck marked" title="Marked as seen">✓</span>` : x.skip ? `<span class="lcheck skipx" title="Not interested">✕</span>` : ""}</button>${menu}</div>`; }).join("")}</div></div>`; }).join("")}</div>
-    ${rows.length > 12 ? `<button class="link" type="button" id="fr-more">${franchAll ? "Show fewer" : `Show all ${rows.length}`}</button>` : ""}`;
-  const m = el.querySelector("#fr-more"); if (m) m.onclick = () => { franchAll = !franchAll; renderFranchises(); };
+          ${x.logged ? `<span class="lcheck" title="Watched">✓</span>` : x.marked ? `<span class="lcheck marked" title="Marked as seen">✓</span>` : x.skip ? `<span class="lcheck skipx" title="Not interested">✕</span>` : ""}</button>${menu}</div>`; }).join("")}</div>`}</div>`; }).join("")}</div>`;
+  el.querySelectorAll("[data-frtog]").forEach(t => {
+    const go2 = e => { if (e.target.closest("button, a")) return; const k = t.dataset.frtog; frOpen.has(k) ? frOpen.delete(k) : frOpen.add(k); renderFranchises(); };
+    t.onclick = go2; t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go2(e); } };
+  });
+  el.querySelector("#fr-all").onclick = () => { if (allOpen) frOpen.clear(); else rows.forEach(r => frOpen.add(r.cid)); renderFranchises(); };
   el.querySelectorAll("[data-fradd2]").forEach(b => b.onclick = async () => {
     if (!getToken()) { openDlg(addForm); return; }
     b.disabled = true;
@@ -2757,7 +2771,6 @@ function renderComing() {
     <div class="dz-grid">${list.slice(0, 30).map(e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}<br>${e.who.slice(0, 2).map(esc).join(", ")}` })).join("")}</div>`);
   wireDisco(el, items);
 }
-let dirAll = false;
 function renderDirectors() {
   const el = $("#directors");
   if (!el) return;                                   // lives on Lists; not on screen
@@ -2776,17 +2789,23 @@ function renderDirectors() {
   }).filter(r => r.seen >= 2 && r.total >= 3).sort((a, b) => b.seen - a.seen || b.seen / b.total - a.seen / a.total);
   if (!rows.length) { el.insertAdjacentHTML("beforeend", `<p class="tiny">This fills in once you've seen 2 or more films by the same director.</p>`); return; }
   const items = new Map();
-  const shown = dirAll ? rows : rows.slice(0, 8);
-  el.insertAdjacentHTML("beforeend", `<p class="note sec-sub">Directors you've seen 2+ films by, with their best-rated ones you haven't (TMDB rating).</p>
-    <div class="dir-list">${shown.map(r => `<div class="dir-row">
-      <button class="dir-who" type="button" data-dir="${esc(r.name)}">${r.p.photo ? `<img src="${esc(r.p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="dir-ph"></span>`}
-        <span><b>${esc(r.name)}</b><small>${r.seen} of ${r.total} films</small><span class="eprog-bar"><span style="width:${(r.seen / r.total * 100).toFixed(1)}%"></span></span></span></button>
-      <div class="dir-missed">${r.missed.map(c => { const x = { kind: "listitem", type: "Movie", title: c.t, year: c.y, tmdb: c.id, poster: tmdbPoster(c.p) }, ref = `m:${c.id}`; items.set(ref, x);
-        return discoTile(x, { ref, sub: c.r ? `★ ${c.r.toFixed(1)}` : "" }); }).join("") || `<span class="tiny">You've seen them all.</span>`}</div></div>`).join("")}</div>
-    ${rows.length > 8 ? `<button class="link" type="button" id="dir-more">${dirAll ? "Show fewer" : `Show all ${rows.length}`}</button>` : ""}`);
+  const allOpen = rows.every(r => dirOpen.has(r.name));
+  el.insertAdjacentHTML("beforeend", `<div class="fold-head"><p class="note">${plural(rows.length, "director")} you've seen 2+ films by. Open one for their best-rated films you haven't seen (TMDB rating); click a name for the full filmography.</p>
+      <button class="link" type="button" id="dir-all">${allOpen ? "Collapse all" : "Expand all"}</button></div>
+    <div class="dir-list">${rows.map(r => { const open = dirOpen.has(r.name); return `<div class="dir-row${open ? " open" : ""}">
+      <div class="dir-top" data-dirtog="${esc(r.name)}" role="button" tabindex="0" aria-expanded="${open}"><span class="chev" aria-hidden="true">▸</span>
+        ${r.p.photo ? `<img class="dir-img" src="${esc(r.p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="dir-ph"></span>`}
+        <button class="dir-name" type="button" data-dir="${esc(r.name)}" title="Their filmography">${esc(r.name)}</button>
+        <span class="fr-n">${r.seen} of ${r.total} films</span><span class="eprog-bar fr-bar"><span style="width:${(r.seen / r.total * 100).toFixed(1)}%"></span></span></div>
+      ${!open ? "" : `<div class="dir-missed">${r.missed.map(c => { const x = { kind: "listitem", type: "Movie", title: c.t, year: c.y, tmdb: c.id, poster: tmdbPoster(c.p) }, ref = `m:${c.id}`; items.set(ref, x);
+        return discoTile(x, { ref, sub: c.r ? `★ ${c.r.toFixed(1)}` : "" }); }).join("") || `<span class="tiny">You've seen them all.</span>`}</div>`}</div>`; }).join("")}</div>`);
   wireDisco(el, items);
   el.querySelectorAll("[data-dir]").forEach(b => b.onclick = () => openPerson(b.dataset.dir));
-  const m = el.querySelector("#dir-more"); if (m) m.onclick = () => { dirAll = !dirAll; renderDirectors(); };
+  el.querySelectorAll("[data-dirtog]").forEach(t => {
+    const go2 = e => { if (e.target.closest("button, a")) return; const k = t.dataset.dirtog; dirOpen.has(k) ? dirOpen.delete(k) : dirOpen.add(k); renderDirectors(); };
+    t.onclick = go2; t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go2(e); } };
+  });
+  el.querySelector("#dir-all").onclick = () => { if (allOpen) dirOpen.clear(); else rows.forEach(r => dirOpen.add(r.name)); renderDirectors(); };
 }
 
 // ---------- Rewatch picks ----------
@@ -5738,7 +5757,15 @@ async function loadPeople() {
 }
 const personDlg = $("#person");
 let personState = { name: "", filter: "all" };
+// Marked "Seen it" (watched before you kept this log): on the Seen it list, by TMDB ID and type.
+function markedSeen(c) {
+  const type = c.k === "tv" ? "TV" : "Movie", id = String(c.id);
+  return hiddenLists().seen.some(e => String(e.tmdb) === id && (!e.type || e.type === type));
+}
 function seenCredit(c) {
+  return loggedCredit(c) || markedSeen(c);
+}
+function loggedCredit(c) {
   if (c.k === "tv") return seasons.some(s => detailOf(s).tmdb === `tv/${c.id}` || (!detailOf(s).tmdb && normTitle(s.title) === normTitle(c.t)));
   return movies.some(m => detailOf(m).tmdb === `movie/${c.id}` || (normTitle(m.title) === normTitle(c.t) && String(m.year) === c.y));
 }
@@ -5762,12 +5789,15 @@ function renderPerson() {
   const mine = localTitlesWith(name);
   const credits = p && p.credits && p.credits.length ? p.credits : null;
   const tile = (c, n) => {
-    const seen = seenCredit(c), src = c.p ? `https://image.tmdb.org/t/p/w185${c.p}` : "";
+    const logged = loggedCredit(c), marked = !logged && markedSeen(c), seen = logged || marked, src = c.p ? `https://image.tmdb.org/t/p/w185${c.p}` : "";
+    const out = c.y && +c.y <= new Date().getFullYear();
     return `<div class="ps-tile${seen ? " seen" : ""}"><button class="pick-tile" type="button" data-pc="${n}" title="${esc(c.t)}${c.y ? ` (${c.y})` : ""}">
       ${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(c.t)}</span>`}
-      ${seen ? `<span class="lcheck" title="Seen">✓</span>` : ""}
+      ${logged ? `<span class="lcheck" title="In your log">✓</span>` : marked ? `<span class="lcheck marked" title="Marked as seen">✓</span>` : ""}
       <span class="pick-t">${esc(c.t)}${c.y ? ` <small>${esc(c.y)}</small>` : ""}${c.k === "tv" ? ` <small>· TV</small>` : ""}</span></button>
-      ${!seen && slug && !towatch.some(t => normTitle(t.title) === normTitle(c.t)) ? `<button class="ps-add" type="button" data-padd="${n}" title="Add to To Watch">+ To Watch</button>` : ""}</div>`;
+      ${!slug || logged ? "" : marked ? `<button class="ps-add ps-undo" type="button" data-punseen="${n}" title="Take it off your Seen it list">Not seen after all</button>`
+        : `<div class="ps-acts">${!towatch.some(t => normTitle(t.title) === normTitle(c.t)) ? `<button class="ps-add" type="button" data-padd="${n}" title="Add to To Watch">+ To Watch</button>` : ""}
+          ${out ? `<button class="ps-add" type="button" data-pseen="${n}" title="You've seen it, just not since you started this log">✓ Seen it</button>` : ""}</div>`}</div>`;
   };
   let html = `<div class="ps-head">${p && p.photo ? `<img class="ps-photo" src="${esc(p.photo)}" alt="" referrerpolicy="no-referrer">` : ""}
     <div><p class="tiny">${esc(role)}</p>`;
@@ -5795,6 +5825,25 @@ function renderPerson() {
     b.disabled = true;
     try { await addToWatchQuick(asItem(c)); b.textContent = "Added ✓"; } catch (ex) { b.disabled = false; alertBox(`Couldn't add ${esc(c.t)}: ${esc(ex.message)}`); }
   });
+  // ✓ Seen it: on your Seen it list (bottom of To Watch); counts here, on Directors and in Franchises.
+  body.querySelectorAll("[data-pseen]").forEach(b => b.onclick = async () => {
+    const c = credits[+b.dataset.pseen], x = asItem(c);
+    if (!getToken()) { personDlg.close(); openDlg(addForm); return; }
+    noteHidden(x, "seen"); renderPerson(); renderHiddenButtons();
+    try {
+      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(c.id)], ["Reason", "seen"],
+        ["Type", x.type], ["Year", String(x.year || "")], ["Poster", x.poster || ""]], `${x.title} (seen it)`);
+    } catch (ex) { unNoteHidden(c.id); renderPerson(); renderHiddenButtons(); alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
+  });
+  body.querySelectorAll("[data-punseen]").forEach(b => b.onclick = async () => {
+    const c = credits[+b.dataset.punseen], t = String(c.id);
+    if (!getToken()) { personDlg.close(); openDlg(addForm); return; }
+    const before = JSON.stringify(hidPending());
+    const p = hidPending(); p.add = p.add.filter(a => a.tmdb !== t); p.undo = p.undo.filter(u => u.tmdb !== t); p.undo.push({ tmdb: t, t: Date.now() }); saveHidPending(p);
+    renderPerson(); renderHiddenButtons();
+    try { await submitIssue(`Unhide suggestion: ${c.t}`, null, [["Title", c.t], ["TMDB ID", t]], `${c.t} (not seen)`); }
+    catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} renderPerson(); renderHiddenButtons(); alertBox(`Couldn't update ${esc(c.t)}: ${esc(ex.message)}`); }
+  });
   $("#ps-search").onclick = () => { personDlg.close(); closeOverlays(); detailDlg.open && detailDlg.close(); searchFor(name); };
 }
 function itemForCredit(c) {
@@ -5803,6 +5852,7 @@ function itemForCredit(c) {
 }
 personDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => personDlg.close());
 personDlg.addEventListener("click", e => { if (e.target === personDlg) personDlg.close(); });
+personDlg.addEventListener("close", () => { if (state.view === "lists") renderLists(); });     // Directors counts follow Seen it
 async function addToWatchQuick(i) {
   await submitIssue(`Add to watch: ${i.title}`, null, [["Title", i.title], ["Type", i.type === "TV" ? "TV" : "Movie"], ["Year", String(i.year || "").slice(0, 4)],
     ["Notes", ""], ["IMDb Link", /^tt\d+$/.test(i.imdb || "") ? i.imdb : ""], ["Priority", "none"], ...(i.tmdb ? [["TMDB ID", String(i.tmdb)]] : [])], `${i.title} (to your list)`);
