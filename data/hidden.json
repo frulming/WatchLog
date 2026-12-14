@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "10719",
+   "title": "Elf",
+   "type": "Movie",
+   "year": "2003",
+   "poster": "https://image.tmdb.org/t/p/w342/oOleziEempUPu96jkGs0Pj6tKxj.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "2207",
    "title": "16 Blocks",
    "type": "Movie",
@@ -118,14 +126,6 @@
    "type": "TV",
    "year": "1995",
    "poster": "https://image.tmdb.org/t/p/w342/1E2uZPVGz69aikN6vIgygvYSwGt.jpg",
-   "date": "2026-12-08"
-  },
-  {
-   "tmdb": "10719",
-   "title": "Elf",
-   "type": "Movie",
-   "year": "2003",
-   "poster": "https://image.tmdb.org/t/p/w342/oOleziEempUPu96jkGs0Pj6tKxj.jpg",
    "date": "2026-12-08"
   },
   {
