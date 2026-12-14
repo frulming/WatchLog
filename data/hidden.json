@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "318846",
+   "title": "The Big Short",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/scVEaJEwP8zUix8vgmMoJJ9Nq0w.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "10719",
    "title": "Elf",
    "type": "Movie",
@@ -142,14 +150,6 @@
    "type": "Movie",
    "year": "1986",
    "poster": "https://image.tmdb.org/t/p/w342/pejayhTVBEL4w8YKSfrhOjjWVlH.jpg",
-   "date": "2026-12-08"
-  },
-  {
-   "tmdb": "318846",
-   "title": "The Big Short",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/scVEaJEwP8zUix8vgmMoJJ9Nq0w.jpg",
    "date": "2026-12-08"
   },
   {
