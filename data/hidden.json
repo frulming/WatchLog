@@ -551,6 +551,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "447273",
+   "title": "Snow White",
+   "type": "Movie",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/oLxWocqheC8XbXbxqJ3x422j9PW.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "83533",
    "title": "Avatar: Fire and Ash",
    "type": "Movie",
