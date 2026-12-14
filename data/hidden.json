@@ -435,6 +435,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "18759",
+   "title": "The Cell 2",
+   "type": "Movie",
+   "year": "2009",
+   "poster": "https://image.tmdb.org/t/p/w342/c6r89osQfchdtnQiB5snCg7uTqb.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "10726",
    "title": "American Psycho II: All American Girl",
    "type": "Movie",
