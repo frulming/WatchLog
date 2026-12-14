@@ -2674,8 +2674,14 @@ const svcLine = x => { const mine = myServices(); return (x.streaming || []).fil
 let awardsMine = false;
 function renderAwards() {
   const el = $("#awards"), a = awardsData;
-  el.hidden = !a.films || !a.films.length;
+  el.hidden = !a.checked;
   if (el.hidden) return;
+  if (!a.films || !a.films.length) {          // the refresh couldn't find nominees: say what it tried
+    el.innerHTML = secHead("awards", "Awards season", "nominees not found yet");
+    if (secOpen.awards) el.insertAdjacentHTML("beforeend", `<p class="tiny sec-sub">Checked ${fmtDate(parseISO(a.checked), true)}; it tries again with each daily refresh.</p>
+      <ul class="tiny">${(a.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul>`);
+    wireSec(el, "awards", renderAwards); return;
+  }
   const films = a.films.map(f => ({ ...f, kind: "listitem", type: "Movie" }));
   const bp = films.filter(f => f.cats.some(c => c.c === "Best Picture")), seenBP = bp.filter(f => loggedImdb(f.imdb)).length;
   const upcoming = a.year > new Date().getFullYear() || (a.year === new Date().getFullYear() && new Date().getMonth() < 3);
