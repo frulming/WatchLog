@@ -352,7 +352,7 @@ def kind_of(issue):
     for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
-                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("update settings:", "settings"),
+                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("update settings:", "settings"),
                          ("dismiss suggestion:", "dismiss-suggestion"), ("unhide suggestion:", "unhide-suggestion"), ("save push:", "save-push"), ("save list:", "save-list"),
                          ("delete list:", "delete-list"), ("save likes:", "save-likes"),
                          ("import letterboxd:", "import-letterboxd")):
@@ -984,6 +984,39 @@ def bulk_towatch(form):
     return f"✅ {verb}: {shown}.{note}"
 
 
+def bulk_suggestions(form):
+    """Several titles from Suggested / New this week at once: + To Watch, Seen it or Not interested."""
+    action = norm(form.get("Action", ""))
+    if action not in ("towatch", "seen", "dismissed"):
+        raise Problem(f"Unknown bulk action '{form.get('Action', '')}'.")
+    try:
+        items = json.loads(form.get("Items", "") or "[]")
+    except ValueError:
+        raise Problem("The list of titles couldn't be read. Refresh the dashboard and try again.")
+    if not isinstance(items, list) or not items:
+        raise Problem("No titles were picked.")
+    done, skipped = [], []
+    for it in items[:200]:
+        title = str(it.get("title") or "").strip()
+        f = lambda k: str(it.get(k) or "").strip()
+        try:
+            if action == "towatch":
+                add_towatch({"Title": title, "Type": f("type"), "Year": f("year")[:4], "Notes": f("notes"),
+                             "IMDb Link": f("imdb"), "TMDB ID": f("tmdb"), "Priority": "none"})
+            else:
+                dismiss_suggestion({"TMDB ID": f("tmdb"), "Title": title, "Reason": "seen" if action == "seen" else "not interested",
+                                    "Type": f("type"), "Year": f("year"), "Poster": f("poster")})
+            done.append(title)
+        except Problem as e:
+            skipped.append(f"{title or '?'} ({e})")
+    if not done:
+        raise Problem("Nothing was changed: " + "; ".join(skipped))
+    shown = ", ".join(f"**{n}**" for n in done[:8]) + (f" and {len(done) - 8} more" if len(done) > 8 else "")
+    verb = {"towatch": "Added to To Watch", "seen": "Marked as seen", "dismissed": "Won't suggest again"}[action]
+    note = f"\n\nSkipped: {'; '.join(skipped)}" if skipped else ""
+    return f"✅ {verb}: {shown}.{note}"
+
+
 def clear_from_towatch(form):
     """After logging something you watched from the To Watch tab, take it off the list."""
     if not form.get("From To Watch"):
@@ -1494,7 +1527,7 @@ def from_issue():
     handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv, "finish-movie": finish_movie,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
-               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch,
+               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions,
                "settings": update_settings, "dismiss-suggestion": dismiss_suggestion, "unhide-suggestion": unhide_suggestion, "save-push": save_push,
                "save-list": save_list, "delete-list": delete_list, "save-likes": save_likes,
                "import-letterboxd": import_letterboxd}.get(kind)
