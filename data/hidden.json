@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "297761",
+   "title": "Suicide Squad",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/sk3FZgh3sRrmr8vyhaitNobMcfh.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "284052",
    "title": "Doctor Strange",
    "type": "Movie",
