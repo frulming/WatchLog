@@ -297,6 +297,19 @@
   .dir-missed { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 110px)); gap: 10px; }
   @media (max-width: 640px) { .dir-row { grid-template-columns: 1fr; } }
   .fix-list { display: flex; flex-direction: column; }
+  .unr-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .unr-bar .tiny { margin: 0; flex: 1 1 260px; }
+  .unr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; margin-top: 12px; }
+  .unr-tile { display: flex; flex-direction: column; gap: 3px; min-width: 0; align-items: center; text-align: center; }
+  .unr-tile > b { font-size: 13px; font-weight: 600; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .unr-tile > small { font-size: 12px; color: var(--text-secondary); }
+  .unr-post { width: 100%; aspect-ratio: 2 / 3; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: var(--surface-2, rgba(127,127,127,.12)); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .15s; }
+  .unr-post:hover { transform: translateY(-2px); }
+  .unr-post img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .unr-post span { font-size: 12px; color: var(--text-secondary); padding: 6px; }
+  .unr-tile .hs-stars { font-size: 19px; margin-top: 2px; }
+  .unr-skip { font-size: 12px; background: none; border: 0; padding: 2px 4px; color: var(--text-secondary); cursor: pointer; }
+  .unr-skip:hover { color: var(--text-primary); text-decoration: underline; }
   .imp-opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
   .imp-opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
   .imp-opt input { margin-top: 3px; } .imp-opt span { display: flex; flex-direction: column; gap: 2px; } .imp-opt small { color: var(--text-secondary); }
@@ -1264,6 +1277,7 @@
   <section class="card review" id="taste" hidden></section>
   <section class="card review" id="awards" hidden></section>
   <section class="card review" id="fixups" hidden></section>
+  <section class="card review" id="unrated" hidden></section>
   <section class="card review" id="friends" hidden></section>
 
   <section class="card collapsed" id="wall" hidden>
@@ -2147,7 +2161,7 @@ function render() {
   renderFavs();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
-  ["#diary", "#taste", "#friends", "#awards", "#fixups", "#top10", "#hours"].forEach(id => { $(id).hidden = state.view !== "overview"; });
+  ["#diary", "#taste", "#friends", "#awards", "#fixups", "#unrated", "#top10", "#hours"].forEach(id => { $(id).hidden = state.view !== "overview"; });
   renderJfQueue();
   $("#charts").hidden = state.view !== "overview";
   $("#listcard").hidden = !isList;
@@ -2166,7 +2180,7 @@ function render() {
   if (state.view === "leaving") { renderLeaving(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderFriends(); renderWall(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderFriends(); renderWall(); }
   if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
@@ -2293,7 +2307,7 @@ function renderReview() {
 let rvScope = "all";     // Year in review: All / Movies / TV Shows
 
 // Overview sections fold up; all start closed each time the page loads.
-const secOpen = { review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false, top10: false, hours: false, franch: false, awards: false, coming: false, directors: false, rewatch: false, fixups: false };
+const secOpen = { unrated: false, review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false, top10: false, hours: false, franch: false, awards: false, coming: false, directors: false, rewatch: false, fixups: false };
 // Sections shown on the Lists tab are always open, with no fold-up heading (Lists has its own switch).
 const SEC_FLAT = new Set(["coming", "directors", "rewatch", "svcrep"]);
 function secHead(key, title, summary, id = "") {
@@ -3333,6 +3347,65 @@ function renderFixups() {
   if (fixKind === "dup") wireDups(el, cur.list);
   el.querySelectorAll("[data-fix]").forEach(b => b.onclick = () => { fixKind = b.dataset.fix; renderFixups(); });
   el.querySelectorAll("[data-fixed]").forEach(b => b.onclick = () => openEdit(cur.list[+b.dataset.fixed]));
+}
+
+// ---------- Unrated (Overview) ----------
+// Seen it titles with no rating yet. Rate one on its poster and it leaves the list; "Not now" skips it here only.
+let unrSort = "recent", unrShow = 24;
+const unrSkipped = () => new Set([...(settings.unratedSkip || []), ...(() => { try { return JSON.parse(localStorage.getItem("watchlog-unrated-skip") || "[]"); } catch { return []; } })()].map(String));
+function unratedRows() {
+  const skip = unrSkipped();
+  let rows = hiddenLists().seen.filter(e => !(Number.isFinite(+e.rating) && +e.rating > 0) && !skip.has(String(e.tmdb)))
+    .map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: null }));
+  const by = { title: (a, b) => (a.title || "").localeCompare(b.title || ""), movies: (a, b) => (a.type === "TV") - (b.type === "TV"), tv: (a, b) => (b.type === "TV") - (a.type === "TV") }[unrSort];
+  if (by) rows = rows.map((x, i) => [x, i]).sort((p, q) => by(p[0], q[0]) || p[1] - q[1]).map(p => p[0]);
+  return rows;
+}
+function renderUnrated() {
+  const el = $("#unrated");
+  const rows = slug ? unratedRows() : [];
+  el.hidden = !rows.length;
+  if (el.hidden) return;
+  const head = secHead("unrated", "Unrated", `${plural(rows.length, "Seen it title")} without a rating`);
+  if (!secOpen.unrated) { el.innerHTML = head; wireSec(el, "unrated", renderUnrated); return; }
+  const shown = rows.slice(0, unrShow);
+  el.innerHTML = head + `<div class="unr-bar sec-sub"><p class="tiny">Marked Seen it without a rating. Rate one and it leaves this list (4★ and up help Suggested). Left half of a star for ½.</p>
+      <select id="unr-sort" aria-label="Sort unrated"><option value="recent">Recently marked</option><option value="title">Title</option><option value="movies">Movies first</option><option value="tv">TV first</option></select></div>
+    <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile">
+      <button class="unr-post" type="button" data-unropen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
+      <b title="${esc(x.title)}">${esc(x.title || "Untitled")}</b><small>${esc([x.year, x.type === "TV" ? "TV" : "Movie"].filter(Boolean).join(" · "))}</small>
+      <span class="hs-stars" role="slider" tabindex="0" aria-label="Your rating for ${esc(x.title)}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" data-unrr="${n}" title="Click to rate: left half of a star for ½"><i style="width:0%"></i></span>
+      <button class="lnk unr-skip" type="button" data-unrskip="${n}">Not now</button></div>`).join("")}</div>
+    ${rows.length > unrShow ? `<div class="actions"><button class="btn ghost" type="button" id="unr-more">Show more (${fmt(rows.length - unrShow)} left)</button></div>` : ""}`;
+  wireSec(el, "unrated", renderUnrated);
+  $("#unr-sort").value = unrSort;
+  $("#unr-sort").onchange = e => { unrSort = e.target.value; renderUnrated(); };
+  if ($("#unr-more")) $("#unr-more").onclick = () => { unrShow += 48; renderUnrated(); };
+  el.querySelectorAll("[data-unropen]").forEach(b => b.onclick = () => openDetail({ ...shown[+b.dataset.unropen], kind: "listitem" }));
+  el.querySelectorAll("[data-unrr]").forEach(st => {
+    const x = shown[+st.dataset.unrr], fill = st.querySelector("i");
+    const at = e => { const r = st.getBoundingClientRect(), px = Math.min(Math.max(e.clientX - r.left, 0), r.width - 1); return Math.min(10, Math.max(1, Math.ceil(px / r.width * 10))); };
+    st.onmousemove = e => { fill.style.width = `${at(e) * 10}%`; };
+    st.onmouseleave = () => { fill.style.width = "0%"; };
+    st.onclick = e => rateUnrated(x, at(e));
+    st.onkeydown = e => { if (/^[1-5]$/.test(e.key)) { e.preventDefault(); rateUnrated(x, +e.key * 2); } };
+  });
+  el.querySelectorAll("[data-unrskip]").forEach(b => b.onclick = () => {
+    const x = shown[+b.dataset.unrskip], key = "watchlog-unrated-skip";
+    const set = l => { try { localStorage.setItem(key, JSON.stringify(l.slice(-1000))); } catch {} };
+    let before = []; try { before = JSON.parse(localStorage.getItem(key) || "[]"); } catch {}
+    set([...before, x.tmdb]); renderUnrated();
+    if (getToken()) submitIssue("Update settings: Unrated skip", null, [["Unrated Skip", x.tmdb]], `${x.title} (not now)`, { undo: true })
+      .catch(ex => { set(before); renderUnrated(); if (!ex.undone) alertBox(esc(ex.message)); });
+  });
+}
+async function rateUnrated(x, r) {
+  if (!getToken()) { openDlg(addForm); return; }
+  const p = hidPending(), before = JSON.stringify(p);
+  p.rate = (p.rate || []).filter(e => e.tmdb !== String(x.tmdb)); p.rate.push({ tmdb: String(x.tmdb), r, t: Date.now() }); saveHidPending(p);
+  renderUnrated();
+  try { await submitIssue(`Rate seen: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Type", x.type], ["Rating", String(r)]], `${x.title} · ${starsText(r)}`, { undo: true }); }
+  catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} renderUnrated(); if (!ex.undone) alertBox(`Couldn't rate ${esc(x.title)}: ${esc(ex.message)}`); }
 }
 
 // ---------- Quick add: press / or ⌘K anywhere ----------
@@ -4475,7 +4548,7 @@ function renderHidden() {
     if (!getToken()) { d.close(); openDlg(addForm); return; }
     const p = hidPending(), before = JSON.stringify(p);
     p.rate = (p.rate || []).filter(e => e.tmdb !== String(x.tmdb)); p.rate.push({ tmdb: String(x.tmdb), r: r || 0, t: Date.now() }); saveHidPending(p);
-    renderHidden();
+    renderHidden(); renderUnrated();
     try { await submitIssue(`Rate seen: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Type", x.type], ["Rating", r ? String(r) : ""]], r ? `${x.title} · ${starsText(r)}` : `${x.title} (rating cleared)`); }
     catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} renderHidden(); alertBox(`Couldn't rate ${esc(x.title)}: ${esc(ex.message)}`); }
   };
