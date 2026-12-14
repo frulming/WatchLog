@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "47933",
+   "title": "Independence Day: Resurgence",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/9S50foUIYGwiNPWOxi1WJF6IPwI.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "533535",
    "title": "Deadpool & Wolverine",
    "type": "Movie",
