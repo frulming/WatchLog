@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "20526",
+   "title": "TRON: Legacy",
+   "type": "Movie",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/xcO8Uun0mfmE3N9CaiCy0tvjpiu.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "9533",
    "title": "Red Dragon",
    "type": "Movie",
