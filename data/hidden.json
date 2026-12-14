@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "550988",
+   "title": "Free Guy",
+   "type": "Movie",
+   "year": "2021",
+   "poster": "https://image.tmdb.org/t/p/w342/dxraF0qPr1OEgJk17ltQTO84kQF.jpg",
+   "date": "2026-12-14",
+   "rating": 8.0
+  },
+  {
    "tmdb": "530385",
    "title": "Midsommar",
    "type": "Movie",
