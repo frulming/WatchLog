@@ -1789,13 +1789,15 @@ def details(limit=DETAILS_PER_RUN):
 
 # Box office (budget and worldwide gross from TMDB, US & Canada gross from OMDb) for movies, kept in each details entry
 # as "bo". Movies out in the last 6 months are refreshed weekly while the numbers still grow; older ones are fetched once.
-BO_TMDB_PER_RUN, BO_OMDB_PER_RUN, BO_RECENT_DAYS, BO_REFRESH_DAYS = 120, 40, 183, 7
+BO_TMDB_PER_RUN, BO_OMDB_PER_RUN, BO_RECENT_DAYS, BO_REFRESH_DAYS = 250, 150, 183, 7
 
 
 def box_office(store, now):
-    def due(v):
+    def due(v, k):
         bo = v.get("bo")
         if not bo:
+            return True
+        if re.fullmatch(r"tt\d+", k) and not bo.get("o") and OMDB_KEY:      # US gross not checked yet
             return True
         try:
             rel = datetime.date.fromisoformat(bo.get("r", ""))
@@ -1803,12 +1805,17 @@ def box_office(store, now):
         except ValueError:
             return False
         return (now - rel).days <= BO_RECENT_DAYS and (now - at).days >= BO_REFRESH_DAYS
-    keys = [k for k, v in store.items() if str(v.get("tmdb", "")).startswith("movie/") and due(v)]
-    keys.sort(key=lambda k: bool(store[k].get("bo")))           # never-fetched first
+    keys = [k for k, v in store.items() if str(v.get("tmdb", "")).startswith("movie/") and due(v, k)]
+    # Movies you watched most recently first, then your To Watch list, then the rest; never-fetched before refreshes.
+    rank = {}
+    for r in sorted(read_csv(MOVIES_CSV, MOVIE_HEADER), key=lambda r: r[8] or "", reverse=True):
+        rank.setdefault(r[6].strip(), len(rank))
+    for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER):
+        if r[1] != "TV":
+            rank.setdefault(r[5].strip() or f"tmdb:movie:{r[6]}", len(rank))
+    keys.sort(key=lambda k: (bool(store[k].get("bo")), rank.get(k, len(rank))))
     done = omdb_used = 0
     for k in keys[:BO_TMDB_PER_RUN]:
-        if re.fullmatch(r"tt\d+", k) and OMDB_KEY and omdb_used >= BO_OMDB_PER_RUN:
-            continue                                              # US gross needs OMDb: next run
         d = tmdb(f"/{store[k]['tmdb']}") or {}
         if not d:
             continue
@@ -1820,6 +1827,8 @@ def box_office(store, now):
         if re.fullmatch(r"tt\d+", k) and omdb_used < BO_OMDB_PER_RUN and OMDB_KEY:
             m = omdb({"i": k}) or {}
             omdb_used += 1
+            if m:
+                bo["o"] = 1
             us = re.sub(r"[^\d]", "", m.get("BoxOffice") or "")
             if us:
                 bo["u"] = int(us)
