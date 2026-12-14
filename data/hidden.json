@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "269149",
+   "title": "Zootopia",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "297761",
    "title": "Suicide Squad",
    "type": "Movie",
