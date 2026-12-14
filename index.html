@@ -214,6 +214,29 @@
   .bo-c small { display: block; color: var(--text-secondary); font-size: 11.5px; } .bo-c b { font-size: 15px; font-weight: 600; }
   .bo-note { display: block; margin-top: 5px; color: var(--text-secondary); font-size: 12px; }
   .bo-note.up { color: var(--good); } .bo-note.down { color: var(--bad); }
+  .dz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px 12px; }
+  .dz-tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 12.5px; }
+  .dz-tile .pick-tile img, .dz-tile .pick-tile .wph { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; }
+  .dz-tile.dz-seen .pick-tile img { opacity: .6; }
+  #rewatch .dz-tile .pick-tile img { opacity: 1; } #rewatch .dz-tile .lcheck { display: none; }
+  .dz-t { font-weight: 600; line-height: 1.25; } .dz-t small { color: var(--text-secondary); font-weight: 400; }
+  .dz-sub { color: var(--text-secondary); font-size: 11.5px; line-height: 1.35; }
+  .dz-svcs { display: flex; flex-wrap: wrap; gap: 4px; } .dz-svcs .svc { font-size: 11px; }
+  .dz-add { padding: 3px 8px; font-size: 12px; align-self: flex-start; }
+  .dz-win { position: absolute; top: 4px; right: 4px; font-size: 16px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+  .dz-h { font-size: 14px; margin: 14px 0 8px; } .dz-h small { color: var(--text-secondary); font-weight: 400; }
+  .aw-bar { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .aw-bar .eprog-bar { flex: 0 1 240px; margin: 0; }
+  .dir-list { display: flex; flex-direction: column; gap: 12px; }
+  .dir-row { display: grid; grid-template-columns: 220px 1fr; gap: 12px; border-top: 1px solid var(--border); padding-top: 12px; align-items: start; }
+  .dir-who { display: flex; gap: 10px; align-items: center; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .dir-who img, .dir-ph { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--border); flex: none; }
+  .dir-who > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .dir-who small { color: var(--text-secondary); }
+  .dir-who .eprog-bar { width: 140px; margin: 0; }
+  .dir-missed { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 110px)); gap: 10px; }
+  @media (max-width: 640px) { .dir-row { grid-template-columns: 1fr; } }
+  .fix-list { display: flex; flex-direction: column; }
+  .fix-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border); }
+  .fix-row small { color: var(--text-secondary); flex: 1; }
   .eprog { margin-top: 5px; } .eprog small { color: var(--text-secondary); font-size: 12px; }
   .eprog-bar { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; margin-bottom: 3px; max-width: 220px; }
   .eprog-bar span { display: block; height: 100%; background: var(--series-1); border-radius: 3px; }
@@ -1069,6 +1092,11 @@
   <section class="card review" id="diary" hidden></section>
   <section class="card review" id="taste" hidden></section>
   <section class="card review" id="franch" hidden></section>
+  <section class="card review" id="awards" hidden></section>
+  <section class="card review" id="coming" hidden></section>
+  <section class="card review" id="directors" hidden></section>
+  <section class="card review" id="rewatch" hidden></section>
+  <section class="card review" id="fixups" hidden></section>
   <section class="card review" id="svcrep" hidden></section>
   <section class="card review" id="friends" hidden></section>
 
@@ -1926,7 +1954,7 @@ function render() {
   if (state.view === "leaving") { renderLeaving(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderFranchises(); renderSvcReport(); renderFriends(); renderWall(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderFranchises(); renderAwards(); renderComing(); renderDirectors(); renderRewatch(); renderFixups(); renderSvcReport(); renderFriends(); renderWall(); }
   if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
@@ -2053,7 +2081,7 @@ function renderReview() {
 let rvScope = "all";     // Year in review: All / Movies / TV Shows
 
 // Overview sections fold up; all start closed each time the page loads.
-const secOpen = { review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false, franch: false };
+const secOpen = { review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false, franch: false, awards: false, coming: false, directors: false, rewatch: false, fixups: false };
 function secHead(key, title, summary, id = "") {
   return `<button class="still-toggle sec-toggle" type="button" data-sec="${key}" aria-expanded="${secOpen[key]}">
     <h2${id ? ` id="${id}"` : ""}>${esc(title)}</h2><span class="still-sum">${esc(summary)}</span><span class="chev" aria-hidden="true">▸</span></button>`;
@@ -2612,6 +2640,199 @@ async function backup(btn) {
   finally { btn.disabled = false; btn.textContent = label; }
 }
 $("#backup-link").onclick = e => backup(e.currentTarget);
+
+// ---------- Shared bits for the Overview discovery sections ----------
+let awardsData = {}, rewatchData = {};
+const loggedImdb = id => /^tt\d+$/.test(id || "") && movies.some(m => m.imdb === id);
+const onToWatch = x => towatch.some(t => (/^tt\d+$/.test(x.imdb || "") && t.imdb === x.imdb) || (x.tmdb && String(t.tmdb || "") === String(x.tmdb))
+  || (normTitle(t.title) === normTitle(x.title) && (!x.year || !t.year || String(t.year) === String(x.year))));
+const tmdbPoster = p => !p ? "" : /^https?:/.test(p) ? p : `https://image.tmdb.org/t/p/w342${p}`;
+function discoTile(x, { seen = false, badge = "", sub = "", svcs = "", add = true, ref = "" } = {}) {
+  const listed = !seen && onToWatch(x);
+  return `<div class="dz-tile${seen ? " dz-seen" : ""}">
+    <button class="pick-tile" type="button" data-dz="${esc(ref)}" title="${esc(x.title)}${x.year ? ` (${x.year})` : ""}">
+      ${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(x.title)}</span>`}
+      ${seen ? `<span class="lcheck" title="You've seen it">✓</span>` : ""}${badge}</button>
+    <div class="dz-t">${esc(x.title)}${x.year ? ` <small>${esc(x.year)}</small>` : ""}</div>
+    ${sub ? `<div class="dz-sub">${sub}</div>` : ""}${svcs ? `<div class="dz-svcs">${svcs}</div>` : ""}
+    ${seen ? "" : listed ? `<span class="tiny">On To Watch</span>` : add && slug ? `<button class="btn ghost dz-add" type="button" data-dzadd="${esc(ref)}">＋ To Watch</button>` : ""}</div>`;
+}
+// Wires a section's tiles: click → details, ＋ To Watch → add. items: Map ref → item.
+function wireDisco(el, items) {
+  el.querySelectorAll("[data-dz]").forEach(b => b.onclick = () => { const x = items.get(b.dataset.dz); if (x) openDetail(x); });
+  el.querySelectorAll("[data-dzadd]").forEach(b => b.onclick = async () => {
+    const x = items.get(b.dataset.dzadd); if (!x) return;
+    if (!getToken()) { openDlg(addForm); return; }
+    b.disabled = true;
+    try { await addToWatchQuick(x); b.textContent = "Added ✓"; } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
+  });
+}
+const svcLine = x => { const mine = myServices(); return (x.streaming || []).filter(sv => !mine.size || mine.has(sv.toLowerCase())).slice(0, 3).map(sv => svcBadge(x, sv, " mine")).join(""); };
+
+// ---------- Awards season ----------
+// Oscar nominees (data/awards.json, from Wikidata): which you've seen, which stream on your services.
+let awardsMine = false;
+function renderAwards() {
+  const el = $("#awards"), a = awardsData;
+  el.hidden = !a.films || !a.films.length;
+  if (el.hidden) return;
+  const films = a.films.map(f => ({ ...f, kind: "listitem", type: "Movie" }));
+  const bp = films.filter(f => f.cats.some(c => c.c === "Best Picture")), seenBP = bp.filter(f => loggedImdb(f.imdb)).length;
+  const upcoming = a.year > new Date().getFullYear() || (a.year === new Date().getFullYear() && new Date().getMonth() < 3);
+  const head = secHead("awards", `Awards season · ${a.ceremony}`, bp.length ? `seen ${seenBP} of ${bp.length} Best Picture nominees` : `${films.length} nominated films`);
+  if (!secOpen.awards) { el.innerHTML = head; wireSec(el, "awards", renderAwards); return; }
+  const mine = myServices(), onMine = f => (f.streaming || []).some(sv => mine.has(sv.toLowerCase()));
+  const shown = f => !awardsMine || onMine(f) || loggedImdb(f.imdb);
+  const items = new Map(films.map(f => [f.imdb, f]));
+  const catLine = f => f.cats.map(c => `${c.won ? "🏆 " : ""}${esc(c.c)}${c.who ? ` <small>(${esc(c.who)})</small>` : ""}`).join(" · ");
+  const tile = f => discoTile(f, { seen: loggedImdb(f.imdb), ref: f.imdb, sub: catLine(f), svcs: svcLine(f),
+    badge: f.cats.some(c => c.c === "Best Picture" && c.won) ? `<span class="dz-win" title="Won Best Picture">🏆</span>` : "" });
+  const other = films.filter(f => !bp.includes(f));
+  el.innerHTML = head + `<div class="card-head sec-sub"><p class="note">${upcoming ? "" : `The ${ordinalOf(a.year - 1927)} nominations come out in late January; this switches over on its own. `}Click a poster for details. From Wikidata, checked ${fmtDate(parseISO(a.checked), true)}.</p>
+      <button class="chip ${awardsMine ? "on" : "off"}" type="button" id="aw-mine" aria-pressed="${awardsMine}">On my services</button></div>
+    <div class="aw-bar"><span class="eprog-bar"><span style="width:${bp.length ? seenBP / bp.length * 100 : 0}%"></span></span><span class="tiny">Best Picture: ${seenBP} of ${bp.length} seen</span></div>
+    <h3 class="dz-h">Best Picture</h3><div class="dz-grid">${bp.filter(shown).map(tile).join("") || `<p class="tiny">None on your services.</p>`}</div>
+    ${other.length ? `<h3 class="dz-h">Other nominees <small>· ${other.length}</small></h3><div class="dz-grid">${other.filter(shown).map(tile).join("") || `<p class="tiny">None on your services.</p>`}</div>` : ""}`;
+  wireSec(el, "awards", renderAwards); wireDisco(el, items);
+  el.querySelector("#aw-mine").onclick = () => { awardsMine = !awardsMine; renderAwards(); };
+}
+const ordinalOf = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th"}`;
+
+// ---------- People you rate highly: what they've got coming, and how much of each director you've seen ----------
+// Both use data/people.json (filmographies, loaded when one of these sections is opened).
+function likedPeople() {
+  const out = [];
+  for (const [name, p] of Object.entries(peopleData || {})) {
+    const rated = localTitlesWith(name).filter(i => Number.isFinite(i.rating));
+    if (rated.length < 2) continue;
+    const avg = rated.reduce((t, i) => t + i.rating, 0) / rated.length;
+    out.push({ name, p, avg, n: rated.length });
+  }
+  return out;
+}
+function needPeople(el, render) {
+  if (peopleData) return false;
+  el.insertAdjacentHTML("beforeend", `<p class="tiny">Loading…</p>`);
+  loadPeople().then(render);
+  return true;
+}
+function renderComing() {
+  const el = $("#coming");
+  el.hidden = false;
+  const head = secHead("coming", "Coming from people you like", "new and announced titles from directors and actors you rate highly");
+  if (!secOpen.coming) { el.innerHTML = head; wireSec(el, "coming", renderComing); return; }
+  el.innerHTML = head;
+  wireSec(el, "coming", renderComing);
+  if (needPeople(el, renderComing)) return;
+  const today = todayISO(), byId = new Map();
+  for (const { name, p, avg } of likedPeople().filter(x => x.avg >= 7.5)) {
+    for (const c of p.soon || []) {
+      if (c.d && c.d < today) continue;
+      const k = `${c.k}:${c.id}`, who = `${name}${p.dept === "Directing" ? " (director)" : p.dept === "Writing" ? " (writer)" : ""}`;
+      if (!byId.has(k)) byId.set(k, { c, who: [], score: 0 });
+      const e = byId.get(k); e.who.push(who); e.score = Math.max(e.score, avg);
+    }
+  }
+  const list = [...byId.values()].map(e => ({ ...e, x: { kind: "listitem", type: e.c.k === "tv" ? "TV" : "Movie", title: e.c.t, year: e.c.y, tmdb: e.c.id, poster: tmdbPoster(e.c.p) } }))
+    .filter(e => !seenCredit(e.c)).sort((a, b) => (a.c.d || "9999").localeCompare(b.c.d || "9999") || b.score - a.score);
+  if (!list.length) { el.insertAdjacentHTML("beforeend", `<p class="tiny">Nothing announced yet. This fills in as the daily refresh updates filmographies (about a third each week).</p>`); return; }
+  const items = new Map(list.map(e => [`${e.c.k}:${e.c.id}`, e.x]));
+  const when = d => !d ? "Date not set" : d.length === 4 ? d : fmtDate(parseISO(d), parseISO(d).getFullYear() !== new Date().getFullYear());
+  el.insertAdjacentHTML("beforeend", `<p class="note sec-sub">Upcoming titles from people whose work you rate 7.5+ on average, soonest first.</p>
+    <div class="dz-grid">${list.slice(0, 30).map(e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}<br>${e.who.slice(0, 2).map(esc).join(", ")}` })).join("")}</div>`);
+  wireDisco(el, items);
+}
+let dirAll = false;
+function renderDirectors() {
+  const el = $("#directors");
+  el.hidden = false;
+  const head = secHead("directors", "Directors", "how much of each filmmaker's work you've seen");
+  if (!secOpen.directors) { el.innerHTML = head; wireSec(el, "directors", renderDirectors); return; }
+  el.innerHTML = head;
+  wireSec(el, "directors", renderDirectors);
+  if (needPeople(el, renderDirectors)) return;
+  const yNow = new Date().getFullYear();
+  const rows = Object.entries(peopleData).filter(([, p]) => p.dept === "Directing").map(([name, p]) => {
+    const films = (p.credits || []).filter(c => c.k === "movie" && c.y && +c.y <= yNow);
+    const seen = films.filter(seenCredit);
+    const missed = films.filter(c => !seenCredit(c)).sort((a, b) => (b.r || 0) - (a.r || 0)).slice(0, 4);
+    return { name, p, total: films.length, seen: seen.length, missed };
+  }).filter(r => r.seen >= 2 && r.total >= 3).sort((a, b) => b.seen - a.seen || b.seen / b.total - a.seen / a.total);
+  if (!rows.length) { el.insertAdjacentHTML("beforeend", `<p class="tiny">This fills in once you've seen 2 or more films by the same director.</p>`); return; }
+  const items = new Map();
+  const shown = dirAll ? rows : rows.slice(0, 8);
+  el.insertAdjacentHTML("beforeend", `<p class="note sec-sub">Directors you've seen 2+ films by, with their best-rated ones you haven't (TMDB rating).</p>
+    <div class="dir-list">${shown.map(r => `<div class="dir-row">
+      <button class="dir-who" type="button" data-dir="${esc(r.name)}">${r.p.photo ? `<img src="${esc(r.p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="dir-ph"></span>`}
+        <span><b>${esc(r.name)}</b><small>${r.seen} of ${r.total} films</small><span class="eprog-bar"><span style="width:${(r.seen / r.total * 100).toFixed(1)}%"></span></span></span></button>
+      <div class="dir-missed">${r.missed.map(c => { const x = { kind: "listitem", type: "Movie", title: c.t, year: c.y, tmdb: c.id, poster: tmdbPoster(c.p) }, ref = `m:${c.id}`; items.set(ref, x);
+        return discoTile(x, { ref, sub: c.r ? `★ ${c.r.toFixed(1)}` : "" }); }).join("") || `<span class="tiny">You've seen them all.</span>`}</div></div>`).join("")}</div>
+    ${rows.length > 8 ? `<button class="link" type="button" id="dir-more">${dirAll ? "Show fewer" : `Show all ${rows.length}`}</button>` : ""}`);
+  wireDisco(el, items);
+  el.querySelectorAll("[data-dir]").forEach(b => b.onclick = () => openPerson(b.dataset.dir));
+  const m = el.querySelector("#dir-more"); if (m) m.onclick = () => { dirAll = !dirAll; renderDirectors(); };
+}
+
+// ---------- Rewatch picks ----------
+// Movies you rated 9+ (4.5★) that you haven't watched in 3+ years (or have no date for), streaming on your services now.
+function renderRewatch() {
+  const el = $("#rewatch"), mine = myServices(), cutoff = new Date(); cutoff.setFullYear(cutoff.getFullYear() - 3);
+  const best = new Map();                  // one entry per movie: best rating, latest watch
+  for (const m of movies) {
+    if (!/^tt\d+$/.test(m.imdb || "") || !Number.isFinite(m.rating)) continue;
+    const b = best.get(m.imdb) || { m, rating: 0, last: null, year: 0 };
+    if (!posterOk(b.m.poster) && posterOk(m.poster)) b.m = m;
+    b.rating = Math.max(b.rating, m.rating);
+    if (m.date && (!b.last || m.date > b.last)) b.last = m.date;
+    b.year = Math.max(b.year, m.countYear || 0);
+    best.set(m.imdb, b);
+  }
+  const list = [...best.entries()].map(([id, b]) => ({ id, ...b, r: rewatchData[id] }))
+    .filter(e => e.rating >= 9 && e.r && (!e.last || e.last <= cutoff) && !onToWatch(e.m))
+    .map(e => ({ ...e, on: (e.r.streaming || []).filter(sv => !mine.size || mine.has(sv.toLowerCase())) }))
+    .filter(e => e.on.length)
+    .sort((a, b) => (a.last || new Date(a.year, 0, 1)) - (b.last || new Date(b.year, 0, 1)) || b.rating - a.rating);
+  el.hidden = !list.length;
+  if (el.hidden) return;
+  const head = secHead("rewatch", "Rewatch picks", `${plural(list.length, "favorite")} streaming on your services`);
+  if (!secOpen.rewatch) { el.innerHTML = head; wireSec(el, "rewatch", renderRewatch); return; }
+  const items = new Map(list.map(e => [e.id, e.m]));
+  el.innerHTML = head + `<p class="note sec-sub">Movies you rated 4.5★ or higher and haven't watched in 3+ years (or logged without a date), on your services today. Longest ago first.</p>
+    <div class="dz-grid">${list.slice(0, 30).map(e => discoTile({ ...e.m, streaming: e.on, link: e.r.link }, { seen: true, ref: e.id, add: false,
+      sub: `${starsHTML(e.rating)}<br><small>${e.last ? `last watched ${fmtDate(e.last, true)}` : `logged in ${e.year}`}</small>`, svcs: e.on.slice(0, 3).map(sv => svcBadge({ link: e.r.link }, sv, " mine")).join("") })).join("")}</div>`;
+  wireSec(el, "rewatch", renderRewatch); wireDisco(el, items);
+}
+
+// ---------- Fix-ups ----------
+// Log entries with something missing; ✎ opens the usual edit form.
+let fixKind = "";
+function renderFixups() {
+  const el = $("#fixups");
+  const done = [...movies, ...seasons.filter(s => s.state === "Finished")];
+  const kinds = [
+    ["rating", "No rating", i => !Number.isFinite(i.rating)],
+    ["imdb", "No IMDb match", i => !/^tt\d+$/.test(i.imdb || "")],
+    ["cover", "No cover", i => !posterOk(i.poster)],
+    ["date", "No watch date", i => i.kind === "movie" ? !i.date : !i.finish],
+  ].map(([k, label, test]) => ({ k, label, list: done.filter(test) }));
+  const total = new Set(kinds.filter(x => x.k !== "date").flatMap(x => x.list)).size;
+  el.hidden = !kinds.some(x => x.list.length);
+  if (el.hidden) return;
+  const head = secHead("fixups", "Fix-ups", total ? `${fmt(total)} ${total === 1 ? "entry" : "entries"} missing a rating, match or cover` : "nothing missing but watch dates");
+  if (!secOpen.fixups) { el.innerHTML = head; wireSec(el, "fixups", renderFixups); return; }
+  if (!fixKind || !kinds.find(x => x.k === fixKind).list.length) fixKind = (kinds.find(x => x.list.length && x.k !== "date") || kinds[3]).k;
+  const cur = kinds.find(x => x.k === fixKind);
+  el.innerHTML = head + `<div class="chips sec-sub">${kinds.map(x => `<button class="chip ${x.k === fixKind ? "on" : "off"}" type="button" data-fix="${x.k}" aria-pressed="${x.k === fixKind}"${x.list.length ? "" : " disabled"}>${esc(x.label)} · ${x.list.length}</button>`).join("")}</div>
+    ${fixKind === "date" ? `<p class="tiny">Entries from before you tracked dates count toward the year they're logged in, so these are optional.</p>` : ""}
+    ${fixKind === "cover" ? `<p class="tiny">Covers are filled in from TMDB by the daily refresh when it has one; ✎ lets you paste an IMDb link to rematch.</p>` : ""}
+    <div class="fix-list">${cur.list.slice(0, 60).map((i, n) => `<div class="fix-row">
+      <button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button><small>${esc([i.kind === "season" ? `Season ${i.season}` : i.year, i.kind === "movie" ? "Movie" : "TV"].filter(Boolean).join(" · "))}</small>
+      ${slug ? `<button class="edit-btn" type="button" data-fixed="${n}" aria-label="Edit ${esc(i.title)}" title="Edit">✎</button>` : ""}</div>`).join("")}</div>
+    ${cur.list.length > 60 ? `<p class="tiny">${cur.list.length - 60} more after these.</p>` : ""}`;
+  wireSec(el, "fixups", renderFixups);
+  el.querySelectorAll("[data-fix]").forEach(b => b.onclick = () => { fixKind = b.dataset.fix; renderFixups(); });
+  el.querySelectorAll("[data-fixed]").forEach(b => b.onclick = () => openEdit(cur.list[+b.dataset.fixed]));
+}
 
 // ---------- Quick add: press / or ⌘K anywhere ----------
 // Searches what WatchLog knows (your log, To Watch, Suggested, New this week, Leaving soon). ↵ logs it, ⇧↵ adds to To Watch.
@@ -4099,11 +4320,12 @@ async function fetchText(path) {
   return r.text();
 }
 async function loadData() {
-  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp, aw, rw] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
     fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => ""),
     fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => ""), fetchText("data/collections.json").catch(() => ""),
-    fetchText("data/theaters.json").catch(() => ""), fetchText("data/likes.json").catch(() => ""), fetchText("data/leaving.json").catch(() => ""), fetchText("data/hidden.json").catch(() => ""), fetchText("data/jellyfin-plays.json").catch(() => "")]);
+    fetchText("data/theaters.json").catch(() => ""), fetchText("data/likes.json").catch(() => ""), fetchText("data/leaving.json").catch(() => ""), fetchText("data/hidden.json").catch(() => ""), fetchText("data/jellyfin-plays.json").catch(() => ""),
+    fetchText("data/awards.json").catch(() => ""), fetchText("data/rewatch.json").catch(() => "")]);
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -4119,6 +4341,8 @@ async function loadData() {
   try { const tj = JSON.parse(th || "{}") || {}; theaterData = tj.movies || {}; theaterShows = tj.shows || {}; } catch { theaterData = {}; theaterShows = {}; }
   try { leavingData = JSON.parse(lv || "{}") || {}; } catch { leavingData = {}; }
   try { const j = JSON.parse(jp || "{}") || {}; jfPlays = j.plays || []; jfProgress = j.progress || []; } catch { jfPlays = []; jfProgress = []; }
+  try { awardsData = JSON.parse(aw || "{}") || {}; } catch { awardsData = {}; }
+  try { rewatchData = JSON.parse(rw || "{}") || {}; } catch { rewatchData = {}; }
   try { const hj = JSON.parse(hd || "{}") || {}; hiddenData = { seen: hj.seen || [], dismissed: hj.dismissed || [] }; } catch { hiddenData = { seen: [], dismissed: [] }; }
   leavingItems = (leavingData.leaving || []).map((x, n) => ({ kind: "leaving", row: n, title: x.title, type: x.type === "TV" ? "TV" : "Movie", year: x.year,
     imdb: x.imdb, tmdb: x.tmdb, poster: x.poster, streaming: [canonService(x.service)], service: canonService(x.service), link: x.link, date: parseISO(x.date), tmdbRating: x.rating }));
