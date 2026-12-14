@@ -1463,36 +1463,6 @@
 }
 ]
 },
-"70068": {
-"fetched": "2026-12-09",
-"name": "Ip Man Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/9bUIrDKnesNbBL1nAl1nt7gtocE.jpg",
-"title": "Ip Man",
-"tmdb": "14756",
-"year": "2008"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/wMcyFfKcJneVgcHxWYiQNUNHUsq.jpg",
-"title": "Ip Man 2",
-"tmdb": "37472",
-"year": "2010"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/8PvinaGEqzf1rrfFAxiXujJnCtI.jpg",
-"title": "Ip Man 3",
-"tmdb": "365222",
-"year": "2015"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/b5cz6BoyHrgBnhfDHOW5hXRWbln.jpg",
-"title": "Ip Man 4: The Finale",
-"tmdb": "449924",
-"year": "2019"
-}
-]
-},
 "721111": {
 "fetched": "2026-12-07",
 "name": "Marshal Samuel Gerard Collection",
