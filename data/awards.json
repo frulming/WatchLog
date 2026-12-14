@@ -1,0 +1,1240 @@
+{
+"ceremony": "98th Academy Awards",
+"year": 2026,
+"checked": "2026-12-14",
+"films": [
+{
+"imdb": "tt31193180",
+"title": "Sinners",
+"cats": [
+{
+"c": "Best Picture",
+"won": false
+},
+{
+"c": "Best Director",
+"won": false,
+"who": "Ryan Coogler"
+},
+{
+"c": "Best Actor",
+"won": true,
+"who": "Michael B. Jordan"
+},
+{
+"c": "Best Supporting Actor",
+"won": false,
+"who": "Delroy Lindo"
+},
+{
+"c": "Best Supporting Actress",
+"won": false,
+"who": "Wunmi Mosaku"
+},
+{
+"c": "Best Original Screenplay",
+"won": true
+},
+{
+"c": "Best Original Score",
+"won": true
+},
+{
+"c": "Best Original Song",
+"won": false,
+"who": "I Lied to You"
+},
+{
+"c": "Best Sound",
+"won": false
+},
+{
+"c": "Achievement in Casting",
+"won": false
+},
+{
+"c": "Best Production Design",
+"won": false
+},
+{
+"c": "Best Cinematography",
+"won": true
+},
+{
+"c": "Best Makeup and Hairstyling",
+"won": false
+},
+{
+"c": "Best Costume Design",
+"won": false
+},
+{
+"c": "Best Film Editing",
+"won": false
+},
+{
+"c": "Best Visual Effects",
+"won": false
+}
+],
+"tmdb": "1233413",
+"poster": "https://image.tmdb.org/t/p/w342/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg",
+"year": "2025",
+"streaming": [
+"HBO Max"
+],
+"link": "https://www.themoviedb.org/movie/1233413-sinners/watch?locale=US",
+"runtime": "138",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt30144839",
+"title": "One Battle After Another",
+"cats": [
+{
+"c": "Best Picture",
+"won": true
+},
+{
+"c": "Best Director",
+"won": true,
+"who": "Paul Thomas Anderson"
+},
+{
+"c": "Best Actor",
+"won": false,
+"who": "Leonardo DiCaprio"
+},
+{
+"c": "Best Supporting Actor",
+"won": true,
+"who": "Sean Penn"
+},
+{
+"c": "Best Supporting Actress",
+"won": false,
+"who": "Teyana Taylor"
+},
+{
+"c": "Best Adapted Screenplay",
+"won": true
+},
+{
+"c": "Best Original Score",
+"won": false
+},
+{
+"c": "Best Sound",
+"won": false
+},
+{
+"c": "Achievement in Casting",
+"won": true
+},
+{
+"c": "Best Production Design",
+"won": false
+},
+{
+"c": "Best Cinematography",
+"won": false
+},
+{
+"c": "Best Film Editing",
+"won": true
+}
+],
+"tmdb": "1054867",
+"poster": "https://image.tmdb.org/t/p/w342/lbBWwxBht4JFP5PsuJ5onpMqugW.jpg",
+"year": "2025",
+"streaming": [
+"Amazon Prime Video",
+"HBO Max",
+"Howdy"
+],
+"link": "https://www.themoviedb.org/movie/1054867-one-battle-after-another/watch?locale=US",
+"runtime": "162",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt1312221",
+"title": "Frankenstein",
+"cats": [
+{
+"c": "Best Picture",
+"won": false
+},
+{
+"c": "Best Supporting Actor",
+"won": false,
+"who": "Jacob Elordi"
+},
+{
+"c": "Best Adapted Screenplay",
+"won": false
+},
+{
+"c": "Best Original Score",
+"won": false
+},
+{
+"c": "Best Sound",
+"won": false
+},
+{
+"c": "Best Production Design",
+"won": true
+},
+{
+"c": "Best Cinematography",
+"won": false
+},
+{
+"c": "Best Makeup and Hairstyling",
+"won": true
+},
+{
+"c": "Best Costume Design",
+"won": true
+}
+],
+"tmdb": "1062722",
+"poster": "https://image.tmdb.org/t/p/w342/g4JtvGlQO7DByTI6frUobqvSL3R.jpg",
+"year": "2025",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/1062722-frankenstein/watch?locale=US",
+"runtime": "150",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt32916440",
+"title": "Marty Supreme",
+"cats": [
+{
+"c": "Best Picture",
+"won": false
+},
+{
+"c": "Best Director",
+"won": false,
+"who": "Josh Safdie"
+},
+{
+"c": "Best Actor",
+"won": false,
+"who": "Timothée Chalamet"
+},
+{
+"c": "Best Original Screenplay",
+"won": false
+},
+{
+"c": "Achievement in Casting",
+"won": false
+},
+{
+"c": "Best Production Design",
+"won": false
+},
+{
+"c": "Best Cinematography",
+"won": false
+},
+{
+"c": "Best Costume Design",
+"won": false
+},
+{
+"c": "Best Film Editing",
+"won": false
+}
+],
+"tmdb": "1317288",
+"poster": "https://image.tmdb.org/t/p/w342/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg",
+"year": "2025",
+"streaming": [
+"HBO Max"
+],
+"link": "https://www.themoviedb.org/movie/1317288-marty-supreme/watch?locale=US",
+"runtime": "150",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt14905854",
+"title": "Hamnet",
+"cats": [
+{
+"c": "Best Picture",
+"won": false
+},
+{
+"c": "Best Director",
+"won": false,
+"who": "Chloé Zhao"
+},
+{
+"c": "Best Actress",
+"won": true,
+"who": "Jessie Buckley"
+},
+{
+"c": "Best Adapted Screenplay",
+"won": false
+},
+{
+"c": "Best Original Score",
+"won": false
+},
+{
+"c": "Achievement in Casting",
+"won": false
+},
+{
+"c": "Best Production Design",
+"won": false
+},
+{
+"c": "Best Costume Design",
+"won": false
+}
+],
+"tmdb": "858024",
+"poster": "https://image.tmdb.org/t/p/w342/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg",
+"year": "2025",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/858024-hamnet/watch?locale=US",
+"runtime": "125",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt27714581",
+"title": "Sentimental Value",
+"cats": [
+{
+"c": "Best Picture",
+"won": false
+},
+{
+"c": "Best Director",
+"won": false,
+"who": "Joachim Trier"
+},
+{
+"c": "Best Actress",
+"won": false,
+"who": "Renate Reinsve"
+},
+{
+"c": "Best Supporting Actor",
+"won": false,
+"who": "Stellan Skarsgård"
+},
+{
+"c": "Best Supporting Actress",
+"won": false,
+"who": "Elle Fanning"
+},
+{
+"c": "Best Original Screenplay",
+"won": false
+},
+{
+"c": "Best International Feature Film",
+"won": true
+},
+{
+"c": "Best Film Editing",
+"won": false
+}
+],
+"tmdb": "1124566",
+"poster": "https://image.tmdb.org/t/p/w342/AcbS8VMysrTpG9r4dgK1oyLsKYn.jpg",
+"year": "2025",
+"streaming": [
+"Hulu",
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/1124566-affeksjonsverdi/watch?locale=US",
+"runtime": "133",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt12300742",
+"title": "Bugonia",
+"cats": [
+{
+"c": "Best Picture",
+"won": false
+},
+{
+"c": "Best Actress",
+"won": false,
+"who": "Emma Stone"
+},
+{
+"c": "Best Adapted Screenplay",
+"won": false
+},
+{
+"c": "Best Original Score",
+"won": false
+}
+],
+"tmdb": "701387",
+"poster": "https://image.tmdb.org/t/p/w342/rSdOua3wKMEaFWDcKAYWRjXQWOt.jpg",
+"year": "2025",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/701387-bugonia/watch?locale=US",
+"runtime": "119",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt16311594",
+"title": "F1",
+"cats": [
+{
+"c": "Best Picture",
+"won": false
+},
+{
+"c": "Best Sound",
+"won": true
+},
+{
+"c": "Best Film Editing",
+"won": false
+},
+{
+"c": "Best Visual Effects",
+"won": false
+}
+],
+"tmdb": "911430",
+"poster": "https://image.tmdb.org/t/p/w342/9PXZIUsSDh4alB80jheWX4fhZmy.jpg",
+"year": "2025",
+"streaming": [
+"Apple TV+"
+],
+"link": "https://www.themoviedb.org/movie/911430-f1/watch?locale=US",
+"runtime": "156",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt27847051",
+"title": "The Secret Agent",
+"cats": [
+{
+"c": "Best Picture",
+"won": false
+},
+{
+"c": "Best Actor",
+"won": false,
+"who": "Wagner Moura"
+},
+{
+"c": "Best International Feature Film",
+"won": false
+},
+{
+"c": "Achievement in Casting",
+"won": false
+}
+],
+"tmdb": "1220564",
+"poster": "https://image.tmdb.org/t/p/w342/iLE2YOmeboeTDC7GlOp1dzh1VFo.jpg",
+"year": "2025",
+"streaming": [
+"Hulu",
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/1220564-o-agente-secreto/watch?locale=US",
+"runtime": "161",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt29768334",
+"title": "Train Dreams",
+"cats": [
+{
+"c": "Best Picture",
+"won": false
+},
+{
+"c": "Best Adapted Screenplay",
+"won": false
+},
+{
+"c": "Best Original Song",
+"won": false
+},
+{
+"c": "Best Cinematography",
+"won": false
+}
+],
+"tmdb": "1241983",
+"poster": "https://image.tmdb.org/t/p/w342/jnaOmD9PmAkNjgVtCn17o7clOYe.jpg",
+"year": "2025",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/1241983-train-dreams/watch?locale=US",
+"runtime": "102",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt1757678",
+"title": "Avatar: Fire and Ash",
+"cats": [
+{
+"c": "Best Costume Design",
+"won": false
+},
+{
+"c": "Best Visual Effects",
+"won": true
+}
+],
+"tmdb": "83533",
+"poster": "https://image.tmdb.org/t/p/w342/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg",
+"year": "2025",
+"streaming": [
+"Disney+"
+],
+"link": "https://www.themoviedb.org/movie/83533-avatar-fire-and-ash/watch?locale=US",
+"runtime": "198",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt32536315",
+"title": "Blue Moon",
+"cats": [
+{
+"c": "Best Actor",
+"won": false,
+"who": "Ethan Hawke"
+},
+{
+"c": "Best Original Screenplay",
+"won": false
+}
+],
+"tmdb": "1299655",
+"poster": "https://image.tmdb.org/t/p/w342/dVU7SNc6dgStTVdtbPLQncWxsyZ.jpg",
+"year": "2025",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/1299655-blue-moon/watch?locale=US",
+"runtime": "101",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt36491653",
+"title": "It Was Just an Accident",
+"cats": [
+{
+"c": "Best Original Screenplay",
+"won": false
+},
+{
+"c": "Best International Feature Film",
+"won": false
+}
+],
+"tmdb": "1456349",
+"poster": "https://image.tmdb.org/t/p/w342/eNYGj2DG3n8OrVPTfYunpPW9uas.jpg",
+"year": "2025",
+"streaming": [
+"Hulu",
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/1456349-un-simple-accident/watch?locale=US",
+"runtime": "103",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt14205554",
+"title": "KPop Demon Hunters",
+"cats": [
+{
+"c": "Best Animated Feature",
+"won": true
+},
+{
+"c": "Best Original Song",
+"won": true,
+"who": "Golden"
+}
+],
+"tmdb": "803796",
+"poster": "https://image.tmdb.org/t/p/w342/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg",
+"year": "2025",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/803796-kpop-demon-hunters/watch?locale=US",
+"runtime": "96",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt32298285",
+"title": "Sirāt",
+"cats": [
+{
+"c": "Best International Feature Film",
+"won": false
+},
+{
+"c": "Best Sound",
+"won": false
+}
+],
+"tmdb": "1151272",
+"poster": "https://image.tmdb.org/t/p/w342/bzBtsLi17rK4G6kDvOXfUZfAhca.jpg",
+"year": "2025",
+"streaming": [
+"Hulu",
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/1151272-sirat/watch?locale=US",
+"runtime": "115",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt35489516",
+"title": "A Friend of Dorothy",
+"cats": [
+{
+"c": "Best Live Action Short Film",
+"won": false
+}
+],
+"tmdb": "1470465",
+"poster": "https://image.tmdb.org/t/p/w342/5YjFZoCfBJ2G40SHPa5CFy60jdC.jpg",
+"year": "2025",
+"streaming": [
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/1470465-a-friend-of-dorothy/watch?locale=US",
+"runtime": "22",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt37798645",
+"title": "All the Empty Rooms",
+"cats": [
+{
+"c": "Best Documentary Short Film",
+"won": true
+}
+],
+"tmdb": "1525091",
+"poster": "https://image.tmdb.org/t/p/w342/ajOXPpgh96rxxaHqqQCoxPP6dH5.jpg",
+"year": "2025",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/1525091-all-the-empty-rooms/watch?locale=US",
+"runtime": "34",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt14883538",
+"title": "Arco",
+"cats": [
+{
+"c": "Best Animated Feature",
+"won": false
+}
+],
+"tmdb": "804370",
+"poster": "https://image.tmdb.org/t/p/w342/mWlvHFxTDhq9O5WSOHywa32QIez.jpg",
+"year": "2025",
+"streaming": [
+"Hulu",
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/804370-arco/watch?locale=US",
+"runtime": "89",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt35515733",
+"title": "Armed Only with a Camera: The Life and Death of Brent Renaud",
+"cats": [
+{
+"c": "Best Documentary Short Film",
+"won": false
+}
+],
+"tmdb": "1422051",
+"poster": "https://image.tmdb.org/t/p/w342/1vG68YrQGAEnCQooXrEvJ2eparK.jpg",
+"year": "2025",
+"streaming": [
+"HBO Max"
+],
+"link": "https://www.themoviedb.org/movie/1422051-armed-only-with-a-camera-the-life-and-death-of-brent-renaud/watch?locale=US",
+"runtime": "39",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt34966013",
+"title": "Come See Me in the Good Light",
+"cats": [
+{
+"c": "Best Documentary Feature Film",
+"won": false
+}
+],
+"tmdb": "1400780",
+"poster": "https://image.tmdb.org/t/p/w342/5AFbcDGT78cLZTyHTSDBohczjuO.jpg",
+"year": "2025",
+"streaming": [
+"Apple TV+"
+],
+"link": "https://www.themoviedb.org/movie/1400780-come-see-me-in-the-good-light/watch?locale=US",
+"runtime": "104",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt10196414",
+"title": "Cutting Through Rocks",
+"cats": [
+{
+"c": "Best Documentary Feature Film",
+"won": false
+}
+],
+"tmdb": "1400793",
+"poster": "https://image.tmdb.org/t/p/w342/qefjf5TeM0uRzrFU2c4xYt6ew9z.jpg",
+"year": "2025",
+"streaming": [],
+"link": "",
+"runtime": "95",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt14588692",
+"title": "Diane Warren: Relentless",
+"cats": [
+{
+"c": "Best Original Song",
+"won": false
+}
+],
+"tmdb": "826338",
+"poster": "https://image.tmdb.org/t/p/w342/uhfvnmtq6cgpI038YrRsgmThb2D.jpg",
+"year": "2025",
+"streaming": [
+"Kanopy",
+"Hoopla"
+],
+"link": "https://www.themoviedb.org/movie/826338-diane-warren-relentless/watch?locale=US",
+"runtime": "92",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt4900148",
+"title": "Elio",
+"cats": [
+{
+"c": "Best Animated Feature",
+"won": false
+}
+],
+"tmdb": "1022787",
+"poster": "https://image.tmdb.org/t/p/w342/7z8jDiTZZco9moIKpTUImFtTy7o.jpg",
+"year": "2025",
+"streaming": [
+"Disney+"
+],
+"link": "https://www.themoviedb.org/movie/1022787-elio/watch?locale=US",
+"runtime": "98",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt36454323",
+"title": "Forevergreen",
+"cats": [
+{
+"c": "Best Animated Short Film",
+"won": false
+}
+],
+"tmdb": "1477914",
+"poster": "https://image.tmdb.org/t/p/w342/bYmb2SzWZjQvyuBItB3wcO8RAWy.jpg",
+"year": "2025",
+"streaming": [],
+"link": "",
+"runtime": "14",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt18382850",
+"title": "If I Had Legs I'd Kick You",
+"cats": [
+{
+"c": "Best Actress",
+"won": false,
+"who": "Rose Byrne"
+}
+],
+"tmdb": "1160360",
+"poster": "https://image.tmdb.org/t/p/w342/va0TQ9WprMXRqQAzY56vyqY0Yd5.jpg",
+"year": "2025",
+"streaming": [
+"HBO Max"
+],
+"link": "https://www.themoviedb.org/movie/1160360-if-i-had-legs-i-d-kick-you/watch?locale=US",
+"runtime": "113",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt31171760",
+"title": "Jane Austen's Period Drama",
+"cats": [
+{
+"c": "Best Live Action Short Film",
+"won": false
+}
+],
+"tmdb": "1272266",
+"poster": "https://image.tmdb.org/t/p/w342/tlQfsrxKLdrpQBlWUrUlpTamOBy.jpg",
+"year": "2024",
+"streaming": [
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/1272266-jane-austen-s-period-drama/watch?locale=US",
+"runtime": "13",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt31036941",
+"title": "Jurassic World Rebirth",
+"cats": [
+{
+"c": "Best Visual Effects",
+"won": false
+}
+],
+"tmdb": "1234821",
+"poster": "https://image.tmdb.org/t/p/w342/1RICxzeoNCAO5NpcRMIgg1XT6fm.jpg",
+"year": "2025",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/1234821-jurassic-world-rebirth/watch?locale=US",
+"runtime": "134",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt35231039",
+"title": "Kokuho",
+"cats": [
+{
+"c": "Best Makeup and Hairstyling",
+"won": false
+}
+],
+"tmdb": "1379266",
+"poster": "https://image.tmdb.org/t/p/w342/8fHBOSOIUKNkQVsZvC7lfUDJo1W.jpg",
+"year": "2025",
+"streaming": [],
+"link": "",
+"runtime": "174",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt29313285",
+"title": "Little Amélie or the Character of Rain",
+"cats": [
+{
+"c": "Best Animated Feature",
+"won": false
+}
+],
+"tmdb": "682012",
+"poster": "https://image.tmdb.org/t/p/w342/qoqDvTUVPoZJWw24AjGDt3J4tZN.jpg",
+"year": "2025",
+"streaming": [],
+"link": "https://www.themoviedb.org/movie/682012-amelie-et-la-metaphysique-des-tubes/watch?locale=US",
+"runtime": "77",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt34965515",
+"title": "Mr. Nobody Against Putin",
+"cats": [
+{
+"c": "Best Documentary Feature Film",
+"won": true
+}
+],
+"tmdb": "1393151",
+"poster": "https://image.tmdb.org/t/p/w342/ss4NEGmPxgm4D73iMFeyjbE1m9b.jpg",
+"year": "2025",
+"streaming": [
+"Kino Film Collection",
+"Kanopy",
+"Hoopla"
+],
+"link": "https://www.themoviedb.org/movie/1393151-mr-nobody-mod-putin/watch?locale=US",
+"runtime": "90",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt30343021",
+"title": "Song Sung Blue",
+"cats": [
+{
+"c": "Best Actress",
+"won": false,
+"who": "Kate Hudson"
+}
+],
+"tmdb": "1371185",
+"poster": "https://image.tmdb.org/t/p/w342/xStmzLprgzqjzfvpBI7uTbcRpwQ.jpg",
+"year": "2025",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/1371185-song-sung-blue/watch?locale=US",
+"runtime": "133",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt0117797",
+"title": "Swallowtail Butterfly",
+"cats": [
+{
+"c": "Best Animated Short Film",
+"won": false
+}
+],
+"tmdb": "8426",
+"poster": "https://image.tmdb.org/t/p/w342/wbHrboUJnLFvAG5eiB9LJaErjPn.jpg",
+"year": "1996",
+"streaming": [],
+"link": "",
+"runtime": "148",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt35307139",
+"title": "The Alabama Solution",
+"cats": [
+{
+"c": "Best Documentary Feature Film",
+"won": false
+}
+],
+"tmdb": "1413805",
+"poster": "https://image.tmdb.org/t/p/w342/iAWF0PjlyiCO0uvI8R8CXEING7x.jpg",
+"year": "2025",
+"streaming": [
+"HBO Max"
+],
+"link": "https://www.themoviedb.org/movie/1413805-the-alabama-solution/watch?locale=US",
+"runtime": "117",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt34205548",
+"title": "The Devil Is Busy",
+"cats": [
+{
+"c": "Best Documentary Short Film",
+"won": false
+}
+],
+"tmdb": "1373150",
+"poster": "https://image.tmdb.org/t/p/w342/75GH49xL5kEzyYeXGiOPy2FIZGe.jpg",
+"year": "2024",
+"streaming": [
+"HBO Max"
+],
+"link": "https://www.themoviedb.org/movie/1373150-the-devil-is-busy/watch?locale=US",
+"runtime": "32",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt36956820",
+"title": "The Girl Who Cried Pearls",
+"cats": [
+{
+"c": "Best Animated Short Film",
+"won": true
+}
+],
+"tmdb": "1142149",
+"poster": "https://image.tmdb.org/t/p/w342/sqdqvstmM2vOBnb5beVT8lOQ4Oi.jpg",
+"year": "2025",
+"streaming": [],
+"link": "",
+"runtime": "17",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt21103218",
+"title": "The Lost Bus",
+"cats": [
+{
+"c": "Best Visual Effects",
+"won": false
+}
+],
+"tmdb": "1236470",
+"poster": "https://image.tmdb.org/t/p/w342/4IPxzGlE17fJAwUTMul4opMeutA.jpg",
+"year": "2025",
+"streaming": [
+"Apple TV+"
+],
+"link": "https://www.themoviedb.org/movie/1236470-the-lost-bus/watch?locale=US",
+"runtime": "130",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt34962891",
+"title": "The Perfect Neighbor",
+"cats": [
+{
+"c": "Best Documentary Feature Film",
+"won": false
+}
+],
+"tmdb": "1400782",
+"poster": "https://image.tmdb.org/t/p/w342/2NE7yN45zo19o4LJr6JFxDWmh2b.jpg",
+"year": "2025",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/1400782-the-perfect-neighbor/watch?locale=US",
+"runtime": "97",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt14827638",
+"title": "The Retirement Plan",
+"cats": [
+{
+"c": "Best Animated Short Film",
+"won": false
+}
+],
+"tmdb": "866346",
+"poster": "https://image.tmdb.org/t/p/w342/kv4n3xgRWtkldaD4kyy1FvpW6bO.jpg",
+"year": "2023",
+"streaming": [
+"Hulu"
+],
+"link": "https://www.themoviedb.org/movie/866346-the-retirement-plan/watch?locale=US",
+"runtime": "103",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt33508491",
+"title": "The Singers",
+"cats": [
+{
+"c": "Best Live Action Short Film",
+"won": true
+}
+],
+"tmdb": "1442908",
+"poster": "https://image.tmdb.org/t/p/w342/a6wheh1243vceZ7Dqb0knYmKqaj.jpg",
+"year": "2026",
+"streaming": [
+"Netflix"
+],
+"link": "https://www.themoviedb.org/movie/1442908-the-singers/watch?locale=US",
+"runtime": "18",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt11214558",
+"title": "The Smashing Machine",
+"cats": [
+{
+"c": "Best Makeup and Hairstyling",
+"won": false
+}
+],
+"tmdb": "760329",
+"poster": "https://image.tmdb.org/t/p/w342/cwwvrdYeIrARXdiv09GIO6XWK5l.jpg",
+"year": "2025",
+"streaming": [
+"HBO Max"
+],
+"link": "https://www.themoviedb.org/movie/760329-the-smashing-machine/watch?locale=US",
+"runtime": "123",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt35676079",
+"title": "The Three Sisters",
+"cats": [
+{
+"c": "Best Animated Short Film",
+"won": false
+}
+],
+"tmdb": "1302562",
+"poster": "https://image.tmdb.org/t/p/w342/jdzJgi9k1hAYx6DxhWlNWxslI57.jpg",
+"year": "2024",
+"streaming": [],
+"link": "",
+"runtime": "15",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt29344903",
+"title": "The Ugly Stepsister",
+"cats": [
+{
+"c": "Best Makeup and Hairstyling",
+"won": false
+}
+],
+"tmdb": "1284120",
+"poster": "https://image.tmdb.org/t/p/w342/rayAREIKtSinuov10GvrZHyXfXH.jpg",
+"year": "2025",
+"streaming": [
+"Hulu",
+"Philo",
+"AMC+",
+"Shudder",
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/1284120-den-stygge-stesosteren/watch?locale=US",
+"runtime": "109",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt36943034",
+"title": "The Voice of Hind Rajab",
+"cats": [
+{
+"c": "Best International Feature Film",
+"won": false
+}
+],
+"tmdb": "1480382",
+"poster": "https://image.tmdb.org/t/p/w342/q7M8kQB46T11vmDMD6E239jsqTz.jpg",
+"year": "2025",
+"streaming": [
+"Hulu",
+"The Roku Channel",
+"Fandango at Home Free",
+"Plex",
+"Tubi"
+],
+"link": "https://www.themoviedb.org/movie/1480382-swt-hnd-rjb/watch?locale=US",
+"runtime": "89",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt33365259",
+"title": "Two People Exchanging Saliva",
+"cats": [
+{
+"c": "Best Live Action Short Film",
+"won": true
+}
+],
+"tmdb": "1340625",
+"poster": "https://image.tmdb.org/t/p/w342/ythMr0pQU6x98Luyeg0WALnO07l.jpg",
+"year": "2025",
+"streaming": [],
+"link": "",
+"runtime": "36",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt3595454",
+"title": "Viva Verdi!",
+"cats": [
+{
+"c": "Best Original Song",
+"won": false
+}
+],
+"tmdb": "1358554",
+"poster": "https://image.tmdb.org/t/p/w342/l2IIanbP4HVxL9yginZzT73kE9j.jpg",
+"year": "2025",
+"streaming": [
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/1358554-viva-verdi/watch?locale=US",
+"runtime": "78",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt26581740",
+"title": "Weapons",
+"cats": [
+{
+"c": "Best Supporting Actress",
+"won": true,
+"who": "Amy Madigan"
+}
+],
+"tmdb": "1078605",
+"poster": "https://image.tmdb.org/t/p/w342/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg",
+"year": "2025",
+"streaming": [
+"HBO Max",
+"Howdy"
+],
+"link": "https://www.themoviedb.org/movie/1078605-weapons/watch?locale=US",
+"runtime": "128",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt26443597",
+"title": "Zootopia 2",
+"cats": [
+{
+"c": "Best Animated Feature",
+"won": false
+}
+],
+"tmdb": "1084242",
+"poster": "https://image.tmdb.org/t/p/w342/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg",
+"year": "2025",
+"streaming": [
+"Disney+"
+],
+"link": "https://www.themoviedb.org/movie/1084242-zootopia-2/watch?locale=US",
+"runtime": "108",
+"at": "2026-12-14"
+},
+{
+"imdb": "tt32205767",
+"title": "perfectly a strangeness",
+"cats": [
+{
+"c": "Best Documentary Short Film",
+"won": false
+}
+],
+"tmdb": "1278954",
+"poster": "https://image.tmdb.org/t/p/w342/biPnnMyECGRhtUj5zGg7T7XSCk7.jpg",
+"year": "2024",
+"streaming": [
+"Criterion Channel",
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/1278954-une-parfaite-etrangete/watch?locale=US",
+"runtime": "15",
+"at": "2026-12-14"
+}
+]
+}
