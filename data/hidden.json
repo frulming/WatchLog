@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "284052",
+   "title": "Doctor Strange",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/uGBVj3bEbCoZbDjjl9wTxcygko1.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "47933",
    "title": "Independence Day: Resurgence",
    "type": "Movie",
