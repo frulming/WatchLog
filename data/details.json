@@ -5506,6 +5506,12 @@
 "tt0104254": {
 "awards": "3 wins & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/yEWh2uS2hYEMxfMKasrf0ysw874.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 24000000,
+"r": "1992-04-10",
+"w": 32710894
+},
 "cast": [
 "Samantha Mathis",
 "Jonathan Ward",
@@ -5629,6 +5635,12 @@
 "tt0104257": {
 "awards": "Nominated for 4 Oscars. 11 wins & 30 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/8UOdqhVP28OcnzNL6DnQf0GDLvR.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 40000000,
+"r": "1992-12-11",
+"w": 243240178
+},
 "cast": [
 "Tom Cruise",
 "Jack Nicholson",
@@ -5747,6 +5759,14 @@
 "tt0106977": {
 "awards": "Won 1 Oscar. 13 wins & 37 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/tN7ZVNWLgh57iZzMyvuhunIuUVd.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 44000000,
+"o": 1,
+"r": "1993-08-06",
+"u": 183875760,
+"w": 368875760
+},
 "cast": [
 "Harrison Ford",
 "Tommy Lee Jones",
@@ -5872,6 +5892,12 @@
 "tt0107688": {
 "awards": "Nominated for 1 Oscar. 7 wins & 17 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/dSfrsjhqC6lYe7LYDYnzWeXZmEl.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 18000000,
+"r": "1993-10-09",
+"w": 75634409
+},
 "cast": [
 "Danny Elfman",
 "Chris Sarandon",
@@ -5993,6 +6019,12 @@
 "tt0109303": {
 "awards": "1 win & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/8d6kHxFAIE2P54WpxAssgpm5W0Z.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 28000000,
+"r": "1994-07-01",
+"w": 30156002
+},
 "cast": [
 "Jeff Bridges",
 "Tommy Lee Jones",
@@ -6112,6 +6144,10 @@
 "tt0109962": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/jcLFejDiZwbUyMDWNVjPvxPpcoP.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "1994-10-13"
+},
 "cast": [
 "Stephen Chow",
 "Anita Yuen Wing-yee",
@@ -6225,6 +6261,14 @@
 "tt0110074": {
 "awards": "3 wins & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/gXo423uIRgBOsfQrrqJfVVcySif.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 25000000,
+"o": 1,
+"r": "1994-03-11",
+"u": 2816518,
+"w": 2800000
+},
 "cast": [
 "Tim Robbins",
 "Jennifer Jason Leigh",
@@ -6348,6 +6392,13 @@
 "tt0110200": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2XMjBxdICJWVmBMlbge2JySz7X9.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 1900000,
+"o": 1,
+"r": "1994-12-22",
+"w": 1907743
+},
 "cast": [
 "Jet Li",
 "Shinobu Nakayama",
@@ -6459,6 +6510,11 @@
 "tt0111732": {
 "awards": "4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/m0m0ikotUirpFBRuqjfXA738CMc.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "1994-04-29",
+"w": 20016254
+},
 "cast": [
 "Joe Pesci",
 "Brendan Fraser",
@@ -6569,6 +6625,12 @@
 "tt0112573": {
 "awards": "Won 5 Oscars. 34 wins & 34 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/8lBcqakI3F19NWkXdqE0M8W76b9.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 72000000,
+"r": "1995-05-24",
+"w": 213216216
+},
 "cast": [
 "Mel Gibson",
 "Catherine McCormack",
@@ -6692,6 +6754,14 @@
 "tt0113189": {
 "awards": "Nominated for 2 BAFTA Awards. 2 wins & 8 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/fIWsCpYR9iGDMSbMTSAzy8L7Kg5.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 60000000,
+"o": 1,
+"r": "1995-11-16",
+"u": 106429941,
+"w": 352194034
+},
 "cast": [
 "Pierce Brosnan",
 "Sean Bean",
@@ -6818,6 +6888,14 @@
 "tt0114369": {
 "awards": "Nominated for 1 Oscar. 29 wins & 44 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/jwBs4djVIe9Kz3Vu9rsI9aEEKWU.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 33000000,
+"o": 1,
+"r": "1995-09-22",
+"u": 101871174,
+"w": 327311859
+},
 "cast": [
 "Morgan Freeman",
 "Brad Pitt",
@@ -6938,6 +7016,14 @@
 "tt0114746": {
 "awards": "Nominated for 2 Oscars. 11 wins & 25 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/mKIkGoyuR71qz6FdiEiOjxvBQcS.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 29000000,
+"o": 1,
+"r": "1995-12-29",
+"u": 57141459,
+"w": 168841459
+},
 "cast": [
 "Bruce Willis",
 "Madeleine Stowe",
@@ -7059,6 +7145,12 @@
 "tt0115963": {
 "awards": "1 win & 7 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4QG8uxp2ycntjMT0f5f94SpH7J8.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 15000000,
+"r": "1996-05-03",
+"w": 24800000
+},
 "cast": [
 "Robin Tunney",
 "Fairuza Balk",
@@ -7184,6 +7276,14 @@
 "tt0116367": {
 "awards": "7 wins & 13 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/phiRQhfwZZeMMn3osvQUmGYmJbp.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 19000000,
+"o": 1,
+"r": "1996-01-19",
+"u": 25836616,
+"w": 25800000
+},
 "cast": [
 "George Clooney",
 "Quentin Tarantino",
@@ -7309,6 +7409,14 @@
 "tt0116629": {
 "awards": "Won 1 Oscar. 35 wins & 35 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/kFI1oF6KVnLEbUT7yLIbKXeyvu.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 75000000,
+"o": 1,
+"r": "1996-07-02",
+"u": 306169268,
+"w": 817400891
+},
 "cast": [
 "Will Smith",
 "Bill Pullman",
@@ -7434,6 +7542,14 @@
 "tt0117381": {
 "awards": "Nominated for 1 Oscar. 10 wins & 12 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/dZM71rHXh3Oo3WZlw8YpMMsoVB5.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 30000000,
+"o": 1,
+"r": "1996-04-03",
+"u": 56116183,
+"w": 102616183
+},
 "cast": [
 "Richard Gere",
 "Laura Linney",
@@ -7556,6 +7672,12 @@
 "tt0118111": {
 "awards": "2 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/7nNAyGnKvTXKFwRk1EivuPKW6xF.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 4000000,
+"r": "1997-01-31",
+"w": 2900000
+},
 "cast": [
 "Christopher Guest",
 "Eugene Levy",
@@ -7676,6 +7798,12 @@
 "tt0119081": {
 "awards": "1 win & 2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/nByMcYBhChTs2TF9fEFcTSsjme5.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 60000000,
+"r": "1997-08-15",
+"w": 26700000
+},
 "cast": [
 "Laurence Fishburne",
 "Sam Neill",
@@ -7796,6 +7924,14 @@
 "tt0119099": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/oooPzQZU7Y2GZU3qZFgewqGUEbe.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 46000000,
+"o": 1,
+"r": "1998-01-16",
+"u": 25232289,
+"w": 25232289
+},
 "cast": [
 "Denzel Washington",
 "John Goodman",
@@ -7917,6 +8053,14 @@
 "tt0119488": {
 "awards": "Won 2 Oscars. 91 wins & 86 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/hUn13Hom8OWMYpR1ay0diwswwdP.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 35000000,
+"o": 1,
+"r": "1997-09-19",
+"u": 64616940,
+"w": 126216940
+},
 "cast": [
 "Kevin Spacey",
 "Russell Crowe",
@@ -8039,6 +8183,10 @@
 "tt0119527": {
 "awards": "3 wins",
 "backdrop": "https://image.tmdb.org/t/p/w780/ojJKxkrw0QI5vxj8b2p689s5Wtw.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "1997-08-31"
+},
 "cast": [
 "Tim Roth",
 "Michael Rooker",
@@ -8151,6 +8299,12 @@
 "tt0119558": {
 "awards": "2 wins & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/b9diKSmofRcgjbUxDrSPms82yAN.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 62000000,
+"r": "1997-09-27",
+"w": 1100000
+},
 "cast": [
 "Jeremy Irons",
 "Dominique Swain",
@@ -8271,6 +8425,14 @@
 "tt0120347": {
 "awards": "6 wins & 10 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/fesAgiKA0pc04vScDTAQe1f9nd4.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 110000000,
+"o": 1,
+"r": "1997-12-11",
+"u": 125304276,
+"w": 333011068
+},
 "cast": [
 "Pierce Brosnan",
 "Jonathan Pryce",
@@ -8394,6 +8556,10 @@
 },
 "tt0120536": {
 "backdrop": "https://image.tmdb.org/t/p/w780/xN7NnkNvgL41OI3NDhQy0cFrtBH.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "1997-08-01"
+},
 "cast": [
 "Dave Foley",
 "David Anthony Higgins",
@@ -8505,6 +8671,14 @@
 "tt0120591": {
 "awards": "Nominated for 4 Oscars. 15 wins & 41 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/1cO6OQJxz7YhTZ4V1OlkYfebeJa.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 140000000,
+"o": 1,
+"r": "1998-07-01",
+"u": 201578182,
+"w": 553799566
+},
 "cast": [
 "Bruce Willis",
 "Billy Bob Thornton",
@@ -8627,6 +8801,12 @@
 "tt0120623": {
 "awards": "Nominated for 1 Oscar. 14 wins & 21 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/hwwFyowfcbLRVmRBOkvnABBNIOs.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 80000000,
+"r": "1998-11-25",
+"w": 363258859
+},
 "cast": [
 "Dave Foley",
 "Kevin Spacey",
@@ -8750,6 +8930,12 @@
 "tt0120791": {
 "awards": "1 win & 6 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2W2k9vb7tyFVmQ1yEb0P2vCBSeE.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 75000000,
+"r": "1998-10-16",
+"w": 94432881
+},
 "cast": [
 "Sandra Bullock",
 "Nicole Kidman",
@@ -8877,6 +9063,13 @@
 "tt0120860": {
 "awards": "1 win.",
 "backdrop": "https://image.tmdb.org/t/p/w780/hWbDUrVWxyavYy0uetccAC6RNgl.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 5000000,
+"o": 1,
+"r": "1999-03-16",
+"w": 6374
+},
 "cast": [
 "Robert Patrick",
 "Bo Hopkins",
@@ -8997,6 +9190,12 @@
 "tt0120890": {
 "awards": "2 wins & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/qVKhr3WcbSQKJmVJhKq9ov3iwcT.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 20000000,
+"r": "1998-03-20",
+"w": 67200000
+},
 "cast": [
 "Kevin Bacon",
 "Matt Dillon",
@@ -9121,6 +9320,12 @@
 "tt0120907": {
 "awards": "3 wins & 14 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/vgPBS3To8IuQ1sY1l9G97dqcsq2.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 15000000,
+"r": "1999-04-14",
+"w": 2856712
+},
 "cast": [
 "Jennifer Jason Leigh",
 "Jude Law",
@@ -9237,6 +9442,14 @@
 "tt0133751": {
 "awards": "11 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/oJRlYxfG10h4sxk2A7fpeOZnaFi.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 15000000,
+"o": 1,
+"r": "1998-12-25",
+"u": 40283321,
+"w": 40283321
+},
 "cast": [
 "Josh Hartnett",
 "Elijah Wood",
@@ -9358,6 +9571,12 @@
 "tt0144084": {
 "awards": "7 wins & 11 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/5oaMV2q0qzxkIW2ukU3lldLu5q2.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 7000000,
+"r": "2000-04-13",
+"w": 34269748
+},
 "cast": [
 "Christian Bale",
 "Justin Theroux",
@@ -9483,6 +9702,14 @@
 },
 "tt0144117": {
 "backdrop": "https://image.tmdb.org/t/p/w780/9DNDELpVxuLJWMoomgULhhZFoHR.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 6000000,
+"o": 1,
+"r": "1999-01-22",
+"u": 52350,
+"w": 38256
+},
 "cast": [
 "Willem Dafoe",
 "Sean Patrick Flanery",
@@ -9607,6 +9834,14 @@
 "tt0156887": {
 "awards": "3 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/mHG7dpLb0ZScSY3LpP443IHRmjy.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 830442,
+"o": 1,
+"r": "1998-02-28",
+"u": 2292123,
+"w": 2743097
+},
 "cast": [
 "Junko Iwao",
 "Rica Matsumoto",
@@ -9727,6 +9962,10 @@
 },
 "tt0158714": {
 "backdrop": "https://image.tmdb.org/t/p/w780/sNEO4KDId8ZHpZgKwiFDcuNuaNF.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "1973-12-01"
+},
 "cast": [
 "Meiko Kaji",
 "Toshio Kurosawa",
@@ -9978,6 +10217,12 @@
 "tt0160009": {
 "awards": "2 wins & 9 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/dE6xTBdthy3d9GYIIbbndFr4AOD.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 40000000,
+"r": "2000-08-25",
+"w": 30199105
+},
 "cast": [
 "Wesley Snipes",
 "Donald Sutherland",
@@ -10103,6 +10348,12 @@
 "tt0163988": {
 "awards": "2 wins & 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/6UgzxKBBIdfTLrDQdDdFf1gpBBa.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 32000000,
+"r": "1999-10-22",
+"w": 16797191
+},
 "cast": [
 "Nicolas Cage",
 "Patricia Arquette",
@@ -10222,6 +10473,14 @@
 "tt0164184": {
 "awards": "2 wins & 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/455z1puGQRuMKumAaDttSEEzqg1.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 68000000,
+"o": 1,
+"r": "2002-05-31",
+"u": 118907036,
+"w": 193921372
+},
 "cast": [
 "Ben Affleck",
 "Morgan Freeman",
@@ -10344,6 +10603,14 @@
 "tt0175142": {
 "awards": "7 wins & 7 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/m5dA4JZsj78EBTa2D6imWOAebwB.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 19000000,
+"o": 1,
+"r": "2000-07-07",
+"u": 157019771,
+"w": 278023280
+},
 "cast": [
 "Anna Faris",
 "Regina Hall",
@@ -10468,6 +10735,12 @@
 },
 "tt0181836": {
 "backdrop": "https://image.tmdb.org/t/p/w780/ifXKFWQWKO7B3Mz3L0Qn3kEVcF2.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 1000000,
+"r": "2000-09-22",
+"w": 13276
+},
 "cast": [
 "Rob Lowe",
 "Jamie Kennedy",
@@ -10582,6 +10855,12 @@
 "tt0183649": {
 "awards": "1 win & 8 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/7JI7LrqD53rRVUBC0hoce65bDpb.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 13000000,
+"r": "2003-01-06",
+"w": 97837138
+},
 "cast": [
 "Colin Farrell",
 "Kiefer Sutherland",
@@ -10696,6 +10975,14 @@
 "tt0187078": {
 "awards": "9 wins & 6 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4GsvnaGqBGA78ccZusXvCH7zzun.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 90000000,
+"o": 1,
+"r": "2000-06-09",
+"u": 101648571,
+"w": 237200000
+},
 "cast": [
 "Nicolas Cage",
 "Angelina Jolie",
@@ -10816,6 +11103,14 @@
 "tt0209958": {
 "awards": "Nominated for 1 Oscar. 9 wins & 29 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/iFJ7GEIjIysbEJ36TohH28x6Nyu.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 33000000,
+"o": 1,
+"r": "2000-08-18",
+"u": 61334059,
+"w": 104155843
+},
 "cast": [
 "Jennifer Lopez",
 "Vince Vaughn",
@@ -10940,6 +11235,12 @@
 "tt0218839": {
 "awards": "11 wins & 14 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/itVxHnmzMJbfHhX3rbzCuyI9mfB.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2000-09-29",
+"u": 18715392
+},
 "cast": [
 "Bob Balaban",
 "Jennifer Coolidge",
@@ -11175,6 +11476,14 @@
 "tt0247745": {
 "awards": "1 win total",
 "backdrop": "https://image.tmdb.org/t/p/w780/syJIWYB1L14wdIiiH9Q7pft4ga5.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 3000000,
+"o": 1,
+"r": "2001-02-15",
+"u": 18492362,
+"w": 23182223
+},
 "cast": [
 "Jay Chandrasekhar",
 "Kevin Heffernan",
@@ -11555,6 +11864,12 @@
 "tt0250797": {
 "awards": "Nominated for 1 Oscar. 3 wins & 16 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/egVj5Y9f79xPnyAQJmeDR0Uwow3.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 50000000,
+"r": "2002-05-10",
+"w": 119137784
+},
 "cast": [
 "Diane Lane",
 "Richard Gere",
@@ -11790,6 +12105,14 @@
 "tt0261392": {
 "awards": "2 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2K4ZRi6bYrl9Ha53uRi4ZyoYuft.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 22000000,
+"o": 1,
+"r": "2001-08-22",
+"u": 30085147,
+"w": 33788161
+},
 "cast": [
 "Jason Mewes",
 "Kevin Smith",
@@ -11909,6 +12232,13 @@
 "tt0266308": {
 "awards": "7 wins & 8 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/gtYmm8HeM6CneomZ98flixAGsBe.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 4500000,
+"o": 1,
+"r": "2000-12-16",
+"w": 30600000
+},
 "cast": [
 "Tatsuya Fujiwara",
 "Aki Maeda",
@@ -12035,6 +12365,14 @@
 "tt0269347": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2T3k09YnrM03CQd1yK3ZQLEHEZH.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 55000000,
+"o": 1,
+"r": "2003-03-11",
+"u": 34244097,
+"w": 34234008
+},
 "cast": [
 "Tommy Lee Jones",
 "Benicio del Toro",
@@ -12156,6 +12494,14 @@
 "tt0271027": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/62ySrux6DMuV7eEXf48VFvjhGxZ.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 25000000,
+"o": 1,
+"r": "2001-07-06",
+"u": 36845124,
+"w": 64437847
+},
 "cast": [
 "Jet Li",
 "Bridget Fonda",
@@ -12275,6 +12621,12 @@
 "tt0280665": {
 "awards": "2 wins & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/rc0n0PItBZK4ptPNEuSRv83Noee.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 35000000,
+"r": "2002-04-30",
+"w": 16800000
+},
 "cast": [
 "Rebecca Romijn",
 "Antonio Banderas",
@@ -12395,6 +12747,14 @@
 "tt0280707": {
 "awards": "Won 1 Oscar. 36 wins & 74 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/936dZMmlCejiIzDe5jWsxdTSoOf.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 19800000,
+"o": 1,
+"r": "2001-12-26",
+"u": 41308615,
+"w": 87754044
+},
 "cast": [
 "Maggie Smith",
 "Michael Gambon",
@@ -12515,6 +12875,14 @@
 "tt0286112": {
 "awards": "12 wins & 20 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/lMRX4cLx4hxYth3iQ96c0E1RHGB.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 10000000,
+"o": 1,
+"r": "2001-07-05",
+"u": 489600,
+"w": 42776760
+},
 "cast": [
 "Stephen Chow",
 "Richard Ng Man-tat",
@@ -12634,6 +13002,12 @@
 "tt0305206": {
 "awards": "Nominated for 1 Oscar. 31 wins & 50 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/51Q6Wyadho2zmOe8yCOdAWDpdGm.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 2000000,
+"r": "2003-08-15",
+"w": 6003587
+},
 "cast": [
 "Paul Giamatti",
 "Hope Davis",
@@ -12756,6 +13130,12 @@
 },
 "tt0331953": {
 "backdrop": "https://image.tmdb.org/t/p/w780/6Mh45I2bE4uEjy19Jk45THEmLd0.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 8500000,
+"r": "2004-02-27",
+"w": 5001655
+},
 "cast": [
 "Kevin Heffernan",
 "Jay Chandrasekhar",
@@ -12874,6 +13254,12 @@
 "tt0332658": {
 "awards": "9 wins & 12 nominations",
 "backdrop": "https://image.tmdb.org/t/p/w780/cOAt3YlPeaN8jw9ff7Riq7QVWG4.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 5000000,
+"r": "2003-08-29",
+"w": 4856298
+},
 "cast": [
 "Colin Farrell",
 "Colm Meaney",
@@ -12980,6 +13366,12 @@
 "tt0337921": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/AjHQO6ZNDHNSg6nWR5xeRruhTOf.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 25000000,
+"r": "2004-09-06",
+"w": 57678321
+},
 "cast": [
 "Kim Basinger",
 "Chris Evans",
@@ -13098,6 +13490,13 @@
 "tt0338763": {
 "awards": "2 wins & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/5BCPhT1zOsSJzeBU7CenRfO6YwL.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 9080000,
+"o": 1,
+"r": "2003-07-05",
+"w": 14902587
+},
 "cast": [
 "Shugo Oshinari",
 "Ai Maeda",
@@ -13216,6 +13615,12 @@
 "tt0360486": {
 "awards": "2 wins & 11 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/26OvB15pqk3eiKJG8LrXDVzO7Mw.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 100000000,
+"r": "2005-02-08",
+"w": 230900000
+},
 "cast": [
 "Keanu Reeves",
 "Rachel Weisz",
@@ -13337,6 +13742,12 @@
 "tt0361748": {
 "awards": "Won 1 Oscar. 134 wins & 173 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/bMJxwgLyD47CDQ6BFCT2AMMlID7.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 70000000,
+"r": "2009-08-02",
+"w": 321457747
+},
 "cast": [
 "Brad Pitt",
 "Mélanie Laurent",
@@ -13457,6 +13868,14 @@
 "tt0381061": {
 "awards": "Won 1 BAFTA Award. 28 wins & 44 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/mXFmGlMCgTIOyHaGmQG1Hb6Rv2m.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 150000000,
+"o": 1,
+"r": "2006-11-14",
+"u": 167445960,
+"w": 599045960
+},
 "cast": [
 "Daniel Craig",
 "Eva Green",
@@ -13584,6 +14003,12 @@
 "tt0405296": {
 "awards": "4 wins & 21 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/8e6wpVNmlP2rIwJ1iGCYjicQz7T.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 8700000,
+"r": "2006-07-07",
+"w": 7659918
+},
 "cast": [
 "Keanu Reeves",
 "Robert Downey Jr.",
@@ -13968,6 +14393,14 @@
 "tt0425210": {
 "awards": "5 wins & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/ShDHEWiJ4NL6ldn4W2m3bEkIBr.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 27000000,
+"o": 1,
+"r": "2006-02-24",
+"u": 22495466,
+"w": 56300000
+},
 "cast": [
 "Josh Hartnett",
 "Morgan Freeman",
@@ -14202,6 +14635,14 @@
 "tt0427340": {
 "awards": "6 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/5MUMB3aPEPEQPCIAaygXFUTWE9Y.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 200000000,
+"o": 1,
+"r": "2026-06-03",
+"u": 64830245,
+"w": 113763426
+},
 "cast": [
 "Nicholas Galitzine",
 "Camila Mendes",
@@ -14447,6 +14888,14 @@
 },
 "tt0443701": {
 "backdrop": "https://image.tmdb.org/t/p/w780/fCdc3TZNNHGk1ZQBXENdWLqjUio.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 30000000,
+"o": 1,
+"r": "2008-07-24",
+"u": 20982478,
+"w": 69363381
+},
 "cast": [
 "David Duchovny",
 "Gillian Anderson",
@@ -14567,6 +15016,12 @@
 "tt0453556": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/lzDf3xaKAB2AtXWxcHHdh0CmqjL.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 34000000,
+"r": "2007-03-23",
+"w": 95608995
+},
 "cast": [
 "Chris Evans",
 "Sarah Michelle Gellar",
@@ -14688,6 +15143,12 @@
 "tt0458339": {
 "awards": "4 wins & 50 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/yFuKvT4Vm3sKHdFY4eG6I4ldAnn.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 140000000,
+"r": "2011-07-22",
+"w": 370569774
+},
 "cast": [
 "Chris Evans",
 "Hayley Atwell",
@@ -15003,6 +15464,12 @@
 "tt0811080": {
 "awards": "1 win & 12 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4CLeg52cRU2hBZk2O6bvsAf57sD.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 120000000,
+"r": "2008-05-07",
+"w": 93900000
+},
 "cast": [
 "Emile Hirsch",
 "Christina Ricci",
@@ -15126,6 +15593,14 @@
 "tt0830515": {
 "awards": "Nominated for 2 BAFTA Awards. 4 wins & 32 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/uGs5Z7dMguf7kxWubGFcp9EhKcy.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 200000000,
+"o": 1,
+"r": "2008-10-29",
+"u": 168368427,
+"w": 589593688
+},
 "cast": [
 "Daniel Craig",
 "Olga Kurylenko",
@@ -15252,6 +15727,12 @@
 "tt0831387": {
 "awards": "7 wins & 31 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/6CLNOzMXO9bvapDD8gsdwkJU4wN.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 160000000,
+"r": "2014-05-14",
+"w": 524978362
+},
 "cast": [
 "Aaron Taylor-Johnson",
 "Elizabeth Olsen",
@@ -15633,6 +16114,13 @@
 "tt0896798": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/z6ueaizIb3vH3l1l4xSr2bET2Am.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 25000000,
+"o": 1,
+"r": "2007-09-11",
+"w": 5796630
+},
 "cast": [
 "Samuel L. Jackson",
 "Ed Harris",
@@ -15742,6 +16230,13 @@
 "tt0902272": {
 "awards": "Nominated for 1 Primetime Emmy. Another 2 nominations.",
 "backdrop": "https://image.tmdb.org/t/p/w780/aKQqtcdgFOQ1WsDi0g2FCtxMTnr.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 3500000,
+"o": 1,
+"r": "2008-02-26",
+"w": 5231128
+},
 "cast": [
 "David Boreanaz",
 "Miguel Ferrer",
@@ -15855,6 +16350,10 @@
 "tt0910865": {
 "awards": "1 win & 1 nomination.",
 "backdrop": "https://image.tmdb.org/t/p/w780/r72uEx8x2aFNygkr1cJeDIZJsbG.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2007-08-14"
+},
 "cast": [
 "Bryce Johnson",
 "Paul Nakauchi",
@@ -15972,6 +16471,14 @@
 "tt0942385": {
 "awards": "Nominated for 1 Oscar. 10 wins & 47 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4pLi4QMm0MZ9TSoF3l8qQmY9HNO.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 92000000,
+"o": 1,
+"r": "2008-08-09",
+"u": 110515313,
+"w": 195702811
+},
 "cast": [
 "Ben Stiller",
 "Robert Downey Jr.",
@@ -16095,6 +16602,12 @@
 "tt0948470": {
 "awards": "2 wins & 33 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/sxskOU71CO8LaNX2LOtjYFUtKv7.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 215000000,
+"r": "2012-06-23",
+"w": 758725893
+},
 "cast": [
 "Andrew Garfield",
 "Emma Stone",
@@ -16221,6 +16734,12 @@
 "tt0992911": {
 "awards": "3 wins & 2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/9d4jQys8LF0TkRuHS3D71sSgnUG.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 8000000,
+"r": "2007-07-26",
+"w": 6177725
+},
 "cast": [
 "Donnie Yen",
 "Louis Koo",
@@ -16336,6 +16855,12 @@
 },
 "tt10098420": {
 "backdrop": "https://image.tmdb.org/t/p/w780/5KF459N6jOfRV7kV9XV7ZQdCLKK.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 10000000,
+"r": "2026-11-05",
+"w": 16206678
+},
 "cast": [
 "Joel David Smallbone",
 "Lucas Leach",
@@ -16524,6 +17049,12 @@
 "tt10374610": {
 "awards": "5 wins & 20 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/jyghveaMeSnTMFKT2ZebfVymhET.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 20000000,
+"r": "2025-09-10",
+"w": 63103084
+},
 "cast": [
 "Cooper Hoffman",
 "David Jonsson",
@@ -16645,6 +17176,14 @@
 "tt10548174": {
 "awards": "Nominated for 1 BAFTA Award. 7 wins & 63 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2rIPm9RsSwlr3Zpf9uYY266pH1Q.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 60000000,
+"o": 1,
+"r": "2025-06-18",
+"u": 70446897,
+"w": 151308832
+},
 "cast": [
 "Aaron Taylor-Johnson",
 "Alfie Williams",
@@ -16769,6 +17308,14 @@
 "tt10627720": {
 "awards": "21 wins & 26 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/k1pJslKr4aDayw9kWwWnlC3MIP3.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 22000000,
+"o": 1,
+"r": "2019-07-26",
+"u": 3695533,
+"w": 742718496
+},
 "cast": [
 "Lu Yanting",
 "Joseph",
@@ -17017,6 +17564,12 @@
 "tt10640346": {
 "awards": "Nominated for 3 Oscars. 48 wins & 158 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/5fxTB08O7CW1hAcN2MWOKodp1h1.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 78000000,
+"r": "2022-12-22",
+"w": 65267446
+},
 "cast": [
 "Diego Calva",
 "Margot Robbie",
@@ -17135,6 +17688,12 @@
 },
 "tt10763820": {
 "backdrop": "https://image.tmdb.org/t/p/w780/xmqXQOGxFaUCZr9wXrD2WD2V3aT.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 21700000,
+"o": 1,
+"r": "2021-10-20"
+},
 "cast": [
 "Jorge Lendeborg Jr.",
 "Debby Ryan",
@@ -17254,6 +17813,14 @@
 },
 "tt11128440": {
 "backdrop": "https://image.tmdb.org/t/p/w780/1IGi6NEwuJAHU29RQfF2WrpxWZL.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 7000000,
+"o": 1,
+"r": "2022-09-04",
+"u": 4663106,
+"w": 4737955
+},
 "cast": [
 "Brian O'Halloran",
 "Jeff Anderson",
@@ -17370,6 +17937,14 @@
 "tt1121948": {
 "awards": "15 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/tCQfubckzzcuCbsGugkpLhfjS5z.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 30000000,
+"o": 1,
+"r": "2024-08-22",
+"u": 301638,
+"w": 318618
+},
 "cast": [
 "Nathalie Emmanuel",
 "Omar Sy",
@@ -17480,6 +18055,13 @@
 },
 "tt1135525": {
 "backdrop": "https://image.tmdb.org/t/p/w780/5eQsXKGVowcKHnZYd9AwOrwGPsH.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2009-12-11",
+"u": 41587,
+"w": 60421
+},
 "cast": [
 "Michael Clarke Duncan",
 "Jay Chandrasekhar",
@@ -17592,6 +18174,12 @@
 "tt1161418": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/ypEJQtPUsqb4oD4Z3qpbDfwekup.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 10000000,
+"r": "2009-09-30",
+"w": 118492
+},
 "cast": [
 "Michael Angarano",
 "Sam Rockwell",
@@ -17819,6 +18407,14 @@
 "tt1185834": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/eVA4ztLIuPEsokkgQ3NRt9rTRVh.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 8500000,
+"o": 1,
+"r": "2008-08-05",
+"u": 35161554,
+"w": 68282844
+},
 "cast": [
 "Matt Lanter",
 "Ashley Eckstein",
@@ -17933,6 +18529,12 @@
 "tt11866324": {
 "awards": "Won 1 Primetime Emmy. 13 wins & 48 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/7ZO9yoEU2fAHKhmJWfAc2QIPWJg.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 65000000,
+"o": 1,
+"r": "2022-08-05"
+},
 "cast": [
 "Amber Midthunder",
 "Dakota Beavers",
@@ -18058,6 +18660,11 @@
 "tt12001534": {
 "awards": "1 win & 6 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4KN06gns94rQFoYQWDGunK7Cob4.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2025-08-22"
+},
 "cast": [
 "Helen Mirren",
 "Pierce Brosnan",
@@ -18415,6 +19022,14 @@
 "tt12042730": {
 "awards": "12 wins & 15 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2I1OFQJ0L9T0dpU6FobKFWV2PxX.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 200000000,
+"o": 1,
+"r": "2026-03-15",
+"u": 344050007,
+"w": 684639091
+},
 "cast": [
 "Ryan Gosling",
 "Sandra Hüller",
@@ -18536,6 +19151,12 @@
 "tt1213648": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/kuxLjp8ufk066O5YyNU116iVku7.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 25000000,
+"r": "2010-11-10",
+"w": 8307227
+},
 "cast": [
 "Colin Farrell",
 "Keira Knightley",
@@ -18650,6 +19271,12 @@
 "tt1213663": {
 "awards": "4 wins & 28 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/stAPkorBeBkvEZ6DQs30Ke4cPyr.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 20000000,
+"r": "2013-07-18",
+"w": 46100000
+},
 "cast": [
 "Simon Pegg",
 "Nick Frost",
@@ -18768,6 +19395,12 @@
 "tt1216475": {
 "awards": "1 win & 19 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/robYRZk9LxJTwD7GlZCginji5k.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 200000000,
+"r": "2011-06-11",
+"w": 559852396
+},
 "cast": [
 "Larry the Cable Guy",
 "Owen Wilson",
@@ -18893,6 +19526,14 @@
 "tt1217613": {
 "awards": "1 win & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/buspsNeIGOAznaYQsnGDmQLZakW.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 70000000,
+"o": 1,
+"r": "2011-03-08",
+"u": 83552429,
+"w": 211800000
+},
 "cast": [
 "Aaron Eckhart",
 "Ramón Rodríguez",
@@ -19012,6 +19653,14 @@
 "tt12300742": {
 "awards": "Nominated for 4 Oscars. 12 wins & 150 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/tN3pTxkQoP96wtaEahYuRVdUWb2.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 55000000,
+"o": 1,
+"r": "2025-10-23",
+"u": 17692390,
+"w": 43500000
+},
 "cast": [
 "Emma Stone",
 "Jesse Plemons",
@@ -19371,6 +20020,12 @@
 "tt12412888": {
 "awards": "2 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/xuLA0pii2IMJW2puT7EvJtgpg0H.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 110000000,
+"r": "2022-03-30",
+"w": 405421518
+},
 "cast": [
 "Ben Schwartz",
 "James Marsden",
@@ -19498,6 +20153,12 @@
 "tt12593682": {
 "awards": "2 wins & 21 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/y2Ca1neKke2mGPMaHzlCNDVZqsK.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 90000000,
+"r": "2022-08-03",
+"w": 239268602
+},
 "cast": [
 "Brad Pitt",
 "Joey King",
@@ -19619,6 +20280,13 @@
 "tt1312221": {
 "awards": "Won 3 Oscars. 93 wins & 285 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/hpXBJxLD2SEf8l2CspmSeiHrBKX.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 120000000,
+"o": 1,
+"r": "2025-10-17",
+"w": 480678
+},
 "cast": [
 "Oscar Isaac",
 "Jacob Elordi",
@@ -19847,6 +20515,14 @@
 "tt1341338": {
 "awards": "2 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/drRxbu2OHG0DEENptZ8wI5f0uEU.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 20000000,
+"o": 1,
+"r": "2026-02-13",
+"u": 8431443,
+"w": 9755038
+},
 "cast": [
 "Sam Rockwell",
 "Juno Temple",
@@ -20081,6 +20757,14 @@
 "tt13640696": {
 "awards": "Nominated for 1 BAFTA Award. 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/cn9GQzCaeYylEV2hymVR8bskRMJ.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 40000000,
+"o": 1,
+"r": "2022-09-09",
+"u": 9586237,
+"w": 21921551
+},
 "cast": [
 "Sam Rockwell",
 "Saoirse Ronan",
@@ -20196,6 +20880,12 @@
 "tt1384590": {
 "awards": "1 nomination.",
 "backdrop": "https://image.tmdb.org/t/p/w780/zYARGakIhHUvPuVJzlbqU40FrnV.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 3500000,
+"o": 1,
+"r": "2009-07-28"
+},
 "cast": [
 "Christopher Meloni",
 "Victor Garber",
@@ -20309,6 +20999,10 @@
 "tt13849558": {
 "awards": "4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/5SBgIj4PejTBe3gGMb2zTTCMkXB.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2023-08-04"
+},
 "cast": [
 "Jon Hamm",
 "Danny Pudi",
@@ -20543,6 +21237,10 @@
 },
 "tt1398941": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bRCP3D2QuR1UiFue6DCyznmRnyc.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2009-09-29"
+},
 "cast": [
 "Tim Daly",
 "Kevin Conroy",
@@ -20665,6 +21363,14 @@
 "tt14107334": {
 "awards": "1 win & 9 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/aHj7d7wSLqrg5cjAcgHhiGr97Ih.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 110000000,
+"o": 1,
+"r": "2025-11-11",
+"u": 37815641,
+"w": 69000000
+},
 "cast": [
 "Glen Powell",
 "Colman Domingo",
@@ -20901,6 +21607,14 @@
 "tt14205554": {
 "awards": "Won 2 Oscars. 112 wins & 52 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/w3Bi0wygeFQctn6AqFTwhGNXRwL.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 100000000,
+"o": 1,
+"r": "2025-06-20",
+"u": 24300000,
+"w": 24619953
+},
 "cast": [
 "Arden Cho",
 "May Hong",
@@ -21030,6 +21744,12 @@
 "tt14230458": {
 "awards": "Won 4 Oscars. 121 wins & 427 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/zh6IdheEYinU4TPtorWsjx6qPQE.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 35000000,
+"r": "2023-12-07",
+"w": 117607117
+},
 "cast": [
 "Emma Stone",
 "Mark Ruffalo",
@@ -21227,6 +21947,13 @@
 "tt14614892": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/uR0FopHrAjDlG5q6PZB07a1JOva.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2022-06-11",
+"u": 38112140,
+"w": 86600000
+},
 "cast": [
 "Masako Nozawa",
 "Toshio Furukawa",
@@ -21352,6 +22079,10 @@
 "tt14731254": {
 "awards": "4 wins & 25 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/8j1zuLhybziNeXhRUblazkvbUks.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2021-07-23"
+},
 "cast": [
 "Val Kilmer",
 "Jack Kilmer",
@@ -21590,6 +22321,12 @@
 "tt14998742": {
 "awards": "2 wins & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/w4d1jESRZK12oTMMgmh0IWqlHw.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 83000000,
+"o": 1,
+"r": "2023-12-15"
+},
 "cast": [
 "Sofia Boutella",
 "Djimon Hounsou",
@@ -21716,6 +22453,12 @@
 "tt15047880": {
 "awards": "3 wins & 7 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/1e0KDRYKRPHiVNj8yQKYuU2jVyQ.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 115000000,
+"r": "2026-06-10",
+"w": 244633645
+},
 "cast": [
 "Emily Blunt",
 "Josh O'Connor",
@@ -21955,6 +22698,14 @@
 "tt1527788": {
 "awards": "19 wins & 18 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/uEqrGVBELVFaNVMOE4ExjLCMV3j.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 1255000,
+"o": 1,
+"r": "2010-08-04",
+"u": 528175,
+"w": 43059790
+},
 "cast": [
 "Won Bin",
 "Kim Sae-ron",
@@ -22075,6 +22826,14 @@
 "tt1527793": {
 "awards": "23 wins & 109 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/1ktHy4yBupG3JzYoFsQ8DFoqZh4.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 12200000,
+"o": 1,
+"r": "2025-09-24",
+"u": 10011860,
+"w": 40215242
+},
 "cast": [
 "Lee Byung-hun",
 "Son Ye-jin",
@@ -22199,6 +22958,14 @@
 "tt15838850": {
 "awards": "10 wins & 9 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/vwY0AvqRMomG8zNlLBsArVQE5AL.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 7600000,
+"o": 1,
+"r": "2022-05-18",
+"u": 812859,
+"w": 101166707
+},
 "cast": [
 "Don Lee",
 "Son Suk-ku",
@@ -22323,6 +23090,12 @@
 "tt15940132": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/6yeVcxFR0j08vlv2OlL6zbewm4D.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 80000000,
+"o": 1,
+"r": "2026-02-12"
+},
 "cast": [
 "Alan Ritchson",
 "Stephan James",
@@ -22448,6 +23221,14 @@
 "tt1618442": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/mXmvN6drkdU1PWFF92AGklEVIa3.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 90000000,
+"o": 1,
+"r": "2015-10-21",
+"u": 27367660,
+"w": 146936910
+},
 "cast": [
 "Vin Diesel",
 "Rose Leslie",
@@ -22574,6 +23355,14 @@
 "tt16311594": {
 "awards": "Won 1 Oscar. 34 wins & 134 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/lkDYN0whyE82mcM20rwtwjbniKF.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 300000000,
+"o": 1,
+"r": "2025-06-25",
+"u": 189642436,
+"w": 634142436
+},
 "cast": [
 "Brad Pitt",
 "Damson Idris",
@@ -22698,6 +23487,12 @@
 "tt1631867": {
 "awards": "11 wins & 40 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4V1yIoAKPMRQwGBaSses8Bp2nsi.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 178000000,
+"r": "2014-05-27",
+"w": 370541256
+},
 "cast": [
 "Tom Cruise",
 "Emily Blunt",
@@ -22820,6 +23615,14 @@
 "tt1634106": {
 "awards": "1 win & 7 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/zlqMASc3vEtdym2OvXgE7fC6onT.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 42000000,
+"o": 1,
+"r": "2020-03-05",
+"u": 12561824,
+"w": 39861118
+},
 "cast": [
 "Vin Diesel",
 "Eiza González",
@@ -22936,6 +23739,12 @@
 },
 "tt1673430": {
 "backdrop": "https://image.tmdb.org/t/p/w780/xw8nAd3ZJEbfg5n2H55dAxKvzDA.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 3500000,
+"o": 1,
+"r": "2010-09-28"
+},
 "cast": [
 "Tim Daly",
 "Kevin Conroy",
@@ -23054,6 +23863,12 @@
 "tt1683043": {
 "awards": "1 nomination.",
 "backdrop": "https://image.tmdb.org/t/p/w780/5XQobwJuqx0UFCHVDooWUBraeID.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 3500000,
+"o": 1,
+"r": "2011-06-07"
+},
 "cast": [
 "Nathan Fillion",
 "Jason Isaacs",
@@ -23293,6 +24108,10 @@
 "tt16995302": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/7SGz2lSS2JC2vIsoyfjX9ubYntD.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-12-02"
+},
 "cast": [
 "Alan Ritchson",
 "Arnold Schwarzenegger",
@@ -23647,6 +24466,14 @@
 "tt17490712": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4EAAwpylq313qrDqpCxulUrXBNF.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 80000000,
+"o": 1,
+"r": "2026-05-06",
+"u": 79770110,
+"w": 129570110
+},
 "cast": [
 "Karl Urban",
 "Adeline Rudolph",
@@ -23771,6 +24598,12 @@
 "tt1756855": {
 "awards": "1 win & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/rueyXwlewVPAP5NkqCUJx4RjhqB.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 72000000,
+"r": "2026-08-20",
+"w": 120101763
+},
 "cast": [
 "Will Forte",
 "Lana Condor",
@@ -23892,6 +24725,10 @@
 "tt1766085": {
 "awards": "6 nominations",
 "backdrop": "https://image.tmdb.org/t/p/w780/ra5QwDYHUf1kUb0HDfqfAfZpwCf.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2011-08-26"
+},
 "cast": [
 "Ivan Brunetti",
 "Daniel Clowes",
@@ -24119,6 +24956,11 @@
 },
 "tt18259538": {
 "backdrop": "https://image.tmdb.org/t/p/w780/ezbrL1dMymKQZw7mDEWa2ZTzN7d.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2026-07-24"
+},
 "cast": [
 "Eric Nam",
 "Dave Bautista",
@@ -24238,6 +25080,11 @@
 },
 "tt18270542": {
 "backdrop": "https://image.tmdb.org/t/p/w780/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 150000000,
+"r": "2026-12-02"
+},
 "cast": [
 "Sam Rockwell",
 "Scarlett Johansson",
@@ -24359,6 +25206,12 @@
 "tt18412256": {
 "awards": "Nominated for 1 Oscar. 16 wins & 57 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/iYqSQaWDttQIQzsxg9xHyg0bttG.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 80000000,
+"r": "2024-08-13",
+"w": 350865342
+},
 "cast": [
 "Cailee Spaeny",
 "David Jonsson",
@@ -24483,6 +25336,12 @@
 "tt1869347": {
 "awards": "1 win & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4ETwtKZnMSWZJ3SFLfBLkpUXpOv.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 10000000,
+"r": "2017-09-06",
+"w": 2049844
+},
 "cast": [
 "Glenn Close",
 "Max Irons",
@@ -24600,6 +25459,10 @@
 "tt1954299": {
 "awards": "3 wins & 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/nTNUQbEGqIIv8VTTpbrR63gr5zK.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2012-02-09"
+},
 "cast": [
 "Bruce Lee",
 "Linda Lee Cadwell",
@@ -24716,6 +25579,14 @@
 "tt1981128": {
 "awards": "1 win & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/u6QKT8EqpPHoPUng7aE90mWXigX.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 120000000,
+"o": 1,
+"r": "2017-10-12",
+"u": 33700160,
+"w": 221600160
+},
 "cast": [
 "Gerard Butler",
 "Jim Sturgess",
@@ -24837,6 +25708,11 @@
 "tt2012616": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/l7asYmqOad01F2u0oCMM8nQjoEP.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 30000000,
+"r": "2026-07-23"
+},
 "cast": [
 "Alan Ritchson",
 "Ben Foster",
@@ -24952,6 +25828,14 @@
 "tt2015381": {
 "awards": "Nominated for 2 Oscars. 53 wins & 106 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/uLtVbjvS1O7gXL8lUOwsFOH4man.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 170000000,
+"o": 1,
+"r": "2014-07-30",
+"u": 333718600,
+"w": 772776600
+},
 "cast": [
 "Chris Pratt",
 "Zoe Saldaña",
@@ -25072,6 +25956,11 @@
 },
 "tt20192230": {
 "backdrop": "https://image.tmdb.org/t/p/w780/rRGl4Uqo962I2iqQSOT8nArWNWd.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2022-07-26"
+},
 "cast": [
 "Aldis Hodge",
 "Jimmi Simpson",
@@ -25188,6 +26077,11 @@
 "tt20216624": {
 "awards": "2 wins & 2 nominations",
 "backdrop": "https://image.tmdb.org/t/p/w780/uyOJv1xmC4zN3arAPhU4EXPWpU4.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2024-06-14"
+},
 "cast": [
 "Logan Marshall-Green",
 "David Duchovny",
@@ -25299,6 +26193,11 @@
 "tt2027128": {
 "awards": "5 wins & 5 nominations.",
 "backdrop": "https://image.tmdb.org/t/p/w780/8EKxPfuEMg1qP0E1r1ZAk56J7MP.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2012-02-28"
+},
 "cast": [
 "Kevin Conroy",
 "Tim Daly",
@@ -25414,6 +26313,14 @@
 "tt20969586": {
 "awards": "4 wins & 30 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/rthMuZfFv4fqEU4JVbgSW9wQ8rs.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 180000000,
+"o": 1,
+"r": "2025-04-30",
+"u": 190274328,
+"w": 382436917
+},
 "cast": [
 "Florence Pugh",
 "Sebastian Stan",
@@ -25660,6 +26567,12 @@
 "tt2103281": {
 "awards": "Nominated for 1 Oscar. 17 wins & 48 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/3SozaNPOYUadcmTPgndDibMyDNC.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 170000000,
+"r": "2014-07-08",
+"w": 710644566
+},
 "cast": [
 "Andy Serkis",
 "Jason Clarke",
@@ -25787,6 +26700,12 @@
 "tt2120120": {
 "awards": "5 wins & 9 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/6UFnKzVzFqKDjs4iCVLJdneK3ch.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 88000000,
+"r": "2015-07-16",
+"w": 244874809
+},
 "cast": [
 "Adam Sandler",
 "Kevin James",
@@ -25909,6 +26828,13 @@
 "tt21364552": {
 "awards": "2 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2cCSGcoomsqaVvBM32HSOcYITqV.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2023-05-31",
+"u": 909411,
+"w": 83410298
+},
 "cast": [
 "Don Lee",
 "Lee Jun-hyuk",
@@ -26028,6 +26954,11 @@
 },
 "tt21387514": {
 "backdrop": "https://image.tmdb.org/t/p/w780/tB59fpPnQITgnfxPfMf2gxASTeC.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2023-08-15"
+},
 "cast": [
 "Jung Woo-sung",
 "Kim Nam-gil",
@@ -26139,6 +27070,11 @@
 "tt22010586": {
 "awards": "1 win",
 "backdrop": "https://image.tmdb.org/t/p/w780/buwTFD7YJY5FhbOcwtUhhouKzwg.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2022-11-11"
+},
 "cast": [
 "Charles Cullen",
 "Amy Loughren",
@@ -26257,6 +27193,12 @@
 },
 "tt22050754": {
 "backdrop": "https://image.tmdb.org/t/p/w780/59AJ2w9tKRSbBpnxKfB5UyIg6Jf.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 8500000,
+"r": "2024-05-15",
+"w": 48166448
+},
 "cast": [
 "Madelaine Petsch",
 "Froy Gutierrez",
@@ -26377,6 +27319,14 @@
 "tt22084616": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 225000000,
+"o": 1,
+"r": "2026-07-29",
+"u": 954994964,
+"w": 2533083000
+},
 "cast": [
 "Tom Holland",
 "Sadie Sink",
@@ -26617,6 +27567,11 @@
 },
 "tt24818230": {
 "backdrop": "https://image.tmdb.org/t/p/w780/lRsapglJZIyMfGl8oQyNASlZqDC.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 75000000,
+"r": "2026-11-18"
+},
 "cast": [
 "Nicolas Cage",
 "Christian Bale",
@@ -26731,6 +27686,10 @@
 "tt25147850": {
 "awards": "1 win & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/lUvZ5DbcmPBFuTxLFEnSbsscpOe.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2025-05-08"
+},
 "cast": [
 "James Badge Dale",
 "Ben Foster",
@@ -26836,6 +27795,12 @@
 "tt2551894": {
 "awards": "2 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4qdfX82o7wh61zkZi3vdvBXoi9h.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 4330000,
+"o": 1,
+"r": "2012-11-29"
+},
 "cast": [
 "Jin Goo",
 "Han Hye-jin",
@@ -26946,6 +27911,12 @@
 "tt26047818": {
 "awards": "1 win & 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/j9eOeLlTGoHoM8BNUJVNyWmIvCi.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 25000000,
+"r": "2023-12-21",
+"w": 214891370
+},
 "cast": [
 "Sydney Sweeney",
 "Glen Powell",
@@ -27064,6 +28035,10 @@
 },
 "tt26315929": {
 "backdrop": "https://image.tmdb.org/t/p/w780/9nxRNY35D6hMbrp79XPIRuV9LVK.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-09-25"
+},
 "crew": [
 "Matthew Thayer"
 ],
@@ -27154,6 +28129,14 @@
 "tt26443597": {
 "awards": "Nominated for 1 Oscar. 20 wins & 90 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/lgotja3xMoJZbynwHfcQcJAEMWH.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 150000000,
+"o": 1,
+"r": "2025-11-26",
+"u": 428130160,
+"w": 1868208796
+},
 "cast": [
 "Ginnifer Goodwin",
 "Jason Bateman",
@@ -27281,6 +28264,14 @@
 "tt26443616": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/u53UYu5XG2hNgWGvs3xGhAVzypl.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 150000000,
+"o": 1,
+"r": "2026-03-04",
+"u": 166010783,
+"w": 389685783
+},
 "cast": [
 "Piper Curda",
 "Bobby Moynihan",
@@ -27520,6 +28511,12 @@
 "tt26743210": {
 "awards": "Nominated for 1 BAFTA Award. 4 wins & 22 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/AeDzjt00Hfh9CuW7TIUdYBJmWYM.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 150000000,
+"r": "2025-06-06",
+"w": 636596299
+},
 "cast": [
 "Mason Thames",
 "Nico Parker",
@@ -27643,6 +28640,14 @@
 },
 "tt27047903": {
 "backdrop": "https://image.tmdb.org/t/p/w780/3eUyLEF5M0ky3h6KJsWiWzaakB8.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 45000000,
+"o": 1,
+"r": "2026-02-25",
+"u": 121935967,
+"w": 213835967
+},
 "cast": [
 "Neve Campbell",
 "Isabel May",
@@ -27768,6 +28773,12 @@
 },
 "tt27419420": {
 "backdrop": "https://image.tmdb.org/t/p/w780/4ZQoQ5OeTHI2gsKMwRhb6UStG6y.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 82000000,
+"r": "2026-10-13",
+"w": 102369567
+},
 "cast": [
 "Andrew Koji",
 "Noah Centineo",
@@ -28002,6 +29013,11 @@
 },
 "tt27766132": {
 "backdrop": "https://image.tmdb.org/t/p/w780/2SgUjDH5WaSwSyWvezvy9bSoIQ4.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2023-10-27"
+},
 "cast": [
 "Ivy Shao",
 "Rhydian Vaughan",
@@ -28105,6 +29121,11 @@
 "tt27987046": {
 "awards": "2 wins & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/qcHOh5PoygMtPbhpeBC0VUNNtAp.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2024-10-02"
+},
 "cast": [
 "Gang Dong-won",
 "Park Jeong-min",
@@ -28216,6 +29237,11 @@
 },
 "tt28014327": {
 "backdrop": "https://image.tmdb.org/t/p/w780/g7Ccid5kuD7A8hXWlsQiNfwOxaD.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2026-09-03"
+},
 "cast": [
 "Ryan Reynolds",
 "Kenneth Branagh",
@@ -28332,6 +29358,11 @@
 },
 "tt28090490": {
 "backdrop": "https://image.tmdb.org/t/p/w780/pQymralrVwqatSF0lg9C9LMKa5c.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2023-12-01"
+},
 "cast": [
 "Kazuya Kamenashi",
 "Nanao",
@@ -28450,6 +29481,14 @@
 "tt28607951": {
 "awards": "Won 5 Oscars. 154 wins & 276 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/88nIQnyDyYfEpR7s9hwbfhJuxK9.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 6000000,
+"o": 1,
+"r": "2024-10-14",
+"u": 20474295,
+"w": 56286295
+},
 "cast": [
 "Mikey Madison",
 "Mark Eydelshteyn",
@@ -28569,6 +29608,14 @@
 },
 "tt28650488": {
 "backdrop": "https://image.tmdb.org/t/p/w780/kxQiIJ4gVcD3K6o14MJ72p5yRcE.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 110000000,
+"o": 1,
+"r": "2026-04-01",
+"u": 429814610,
+"w": 1012203331
+},
 "cast": [
 "Chris Pratt",
 "Charlie Day",
@@ -28696,6 +29743,12 @@
 "tt2872718": {
 "awards": "Nominated for 1 Oscar. 46 wins & 126 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/bdI6U1mT0kCdTJ6TWtiFxQ42GSn.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 8500000,
+"r": "2014-10-23",
+"w": 47425835
+},
 "cast": [
 "Jake Gyllenhaal",
 "Rene Russo",
@@ -28815,6 +29868,13 @@
 },
 "tt29008225": {
 "backdrop": "https://image.tmdb.org/t/p/w780/jlqan4iTqliIjIRivtqDDRJh2H5.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2025-12-05",
+"u": 1035184,
+"w": 4862325
+},
 "cast": [
 "Damian Lewis",
 "Katherine Waterston",
@@ -28936,6 +29996,12 @@
 "tt29355505": {
 "awards": "4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/qjTqY5coNiz6sVtPng40IzltsoN.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 250000000,
+"r": "2026-06-17",
+"w": 1148032461
+},
 "cast": [
 "Joan Cusack",
 "Tom Hanks",
@@ -29186,6 +30252,11 @@
 },
 "tt29927663": {
 "backdrop": "https://image.tmdb.org/t/p/w780/218MafWtM9XpPRuNdh0uhrNezi5.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2025-09-18"
+},
 "cast": [
 "Kim Da-mi",
 "Park Hae-soo",
@@ -29307,6 +30378,14 @@
 "tt30144839": {
 "awards": "Won 6 Oscars. 292 wins & 510 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/hiazLNa1UXuX35OTnMQRKOx3eTk.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 175000000,
+"o": 1,
+"r": "2025-09-23",
+"u": 72918884,
+"w": 209377100
+},
 "cast": [
 "Leonardo DiCaprio",
 "Sean Penn",
@@ -29428,6 +30507,14 @@
 "tt30825738": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/ysLlsAxwgNSxBWHCgTKJrmjxpRQ.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 165000000,
+"o": 1,
+"r": "2026-05-20",
+"u": 177730060,
+"w": 345166617
+},
 "cast": [
 "Pedro Pascal",
 "Jeremy Allen White",
@@ -29546,6 +30633,14 @@
 "tt31050594": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/gIClklFGYBe0uiOoiP2vtocJbss.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 60000000,
+"o": 1,
+"r": "2026-01-19",
+"u": 24390303,
+"w": 54708061
+},
 "cast": [
 "Chris Pratt",
 "Rebecca Ferguson",
@@ -29666,6 +30761,14 @@
 "tt31176520": {
 "awards": "1 win & 18 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/znr3SYHph3FtTLpcFTeuMAAJ5mP.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 25000000,
+"o": 1,
+"r": "2025-07-16",
+"u": 10223277,
+"w": 13738227
+},
 "cast": [
 "Joaquin Phoenix",
 "Deirdre O'Connell",
@@ -29785,6 +30888,12 @@
 },
 "tt31189814": {
 "backdrop": "https://image.tmdb.org/t/p/w780/8wIaBCeGv3UhIn5CJOWQGHT1Cif.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 45000000,
+"r": "2025-09-05",
+"w": 2890908
+},
 "cast": [
 "Aaron Taylor-Johnson",
 "Theo James",
@@ -29905,6 +31014,14 @@
 "tt31195136": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/1YU6Hy3x7fUh7dfOzSfjifTp20g.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 10000000,
+"o": 1,
+"r": "2026-04-16",
+"u": 5071290,
+"w": 6095691
+},
 "cast": [
 "Bob Odenkirk",
 "Henry Winkler",
@@ -30023,6 +31140,14 @@
 "tt31227572": {
 "awards": "5 wins & 27 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/82lM4GJ9uuNvNDOEpxFy77uv4Ak.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 105000000,
+"o": 1,
+"r": "2025-11-05",
+"u": 91083631,
+"w": 184500000
+},
 "cast": [
 "Elle Fanning",
 "Dimitrius Schuster-Koloamatangi",
@@ -30261,6 +31386,13 @@
 },
 "tt31349844": {
 "backdrop": "https://image.tmdb.org/t/p/w780/npXZNWjOEYrqdMDPQ11SGBrXqAG.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 45000000,
+"o": 1,
+"r": "2026-09-07",
+"w": 18869463
+},
 "cast": [
 "Alan Ritchson",
 "Owen Wilson",
@@ -30376,6 +31508,14 @@
 "tt31434639": {
 "awards": "Nominated for 1 BAFTA Award. 7 wins & 30 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/30jbD8Er4aB7FbfUbyZLORMDnJN.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 20000000,
+"o": 1,
+"r": "2025-04-09",
+"u": 26000309,
+"w": 35052980
+},
 "cast": [
 "D'Pharaoh Woon-A-Tai",
 "Will Poulter",
@@ -30494,6 +31634,12 @@
 },
 "tt31450459": {
 "backdrop": "https://image.tmdb.org/t/p/w780/rrII8v7ExyX9KzyHopW6B9mfrOD.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 180000000,
+"r": "2026-09-28",
+"w": 50850116
+},
 "cast": [
 "Tom Cruise",
 "Riz Ahmed",
@@ -30732,6 +31878,14 @@
 "tt31728330": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/qnTdOizsXBzYu3uIbfhHSfE29TE.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 20000000,
+"o": 1,
+"r": "2026-03-25",
+"u": 10882152,
+"w": 19382152
+},
 "cast": [
 "Zazie Beetz",
 "Patricia Arquette",
@@ -30853,6 +32007,14 @@
 "tt31844586": {
 "awards": "4 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/dblYnDLvHAjTcjpYgWUEZyNYbqP.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 12200000,
+"o": 1,
+"r": "2025-10-21",
+"u": 4544481,
+"w": 9811703
+},
 "cast": [
 "Jorma Tommila",
 "Stephen Lang",
@@ -30978,6 +32140,14 @@
 "tt32093575": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/xWBiXclrRmTggQHMRsIn84YHavs.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 30000000,
+"o": 1,
+"r": "2026-06-03",
+"u": 108277762,
+"w": 231886052
+},
 "cast": [
 "Anna Faris",
 "Regina Hall",
@@ -31103,6 +32273,11 @@
 "tt32129938": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2fgcRuaseQ9RIiTAUDbLtymnj2z.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2026-06-05"
+},
 "cast": [
 "Candela Peña",
 "Ana Rujas",
@@ -31211,6 +32386,12 @@
 "tt32149847": {
 "awards": "1 win & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/akBGSguhkAj1TXOdZUcL11e1hpH.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 11000000,
+"r": "2025-04-07",
+"w": 28748727
+},
 "cast": [
 "Meghann Fahy",
 "Brandon Sklenar",
@@ -31330,6 +32511,10 @@
 },
 "tt32268156": {
 "backdrop": "https://image.tmdb.org/t/p/w780/1RhfevWmWCVHtEqxWBEjPOC5KG1.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-08-06"
+},
 "cast": [
 "Greta Lee",
 "Wagner Moura",
@@ -31442,6 +32627,12 @@
 },
 "tt32273171": {
 "backdrop": "https://image.tmdb.org/t/p/w780/lh3BDkmWJh998n4fQcHYcVi7dpm.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 25000000,
+"r": "2026-06-18",
+"w": 9896460
+},
 "cast": [
 "Hugh Jackman",
 "Jodie Comer",
@@ -31556,6 +32747,13 @@
 "tt32331377": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/zQm5ogvBCQJpktZZohRJZsWrC01.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2025-04-04",
+"u": 433617,
+"w": 482543
+},
 "cast": [
 "Paul Walter Hauser",
 "Walton Goggins",
@@ -31670,6 +32868,10 @@
 },
 "tt32333324": {
 "backdrop": "https://image.tmdb.org/t/p/w780/caBIySpwuFi2i7ynvHIlnxJLOdN.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-08-25"
+},
 "cast": [
 "Anson Mount",
 "Michael Mando",
@@ -31907,6 +33109,12 @@
 },
 "tt32362890": {
 "backdrop": "https://image.tmdb.org/t/p/w780/jlkvoHXKQHsgf15wp1AV1CTk4e7.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 50000000,
+"o": 1,
+"r": "2026-04-09"
+},
 "cast": [
 "Phoebe Dynevor",
 "Whitney Peak",
@@ -32025,6 +33233,14 @@
 "tt32430579": {
 "awards": "1 win & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/kKF4gEiBDArhONlCcunHVgBp3bA.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 90000000,
+"o": 1,
+"r": "2026-02-11",
+"u": 36588336,
+"w": 72900246
+},
 "cast": [
 "Chris Hemsworth",
 "Mark Ruffalo",
@@ -32145,6 +33361,13 @@
 "tt32490110": {
 "awards": "2 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/nHOs2CG7zgl7gJIdWA4KvIiDEBU.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2026-03-13",
+"u": 906216,
+"w": 906216
+},
 "cast": [
 "Shirley Chen",
 "Mckenna Grace",
@@ -32261,6 +33484,14 @@
 "tt32565993": {
 "awards": "1 win & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/g6uEVedSBXsZ3QuXKP4WDCeSsOy.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 75000000,
+"o": 1,
+"r": "2026-04-30",
+"u": 66078506,
+"w": 131550648
+},
 "cast": [
 "Hugh Jackman",
 "Nicholas Braun",
@@ -32509,6 +33740,13 @@
 "tt32600395": {
 "awards": "5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/qtZYZeE9Ijx8bvWSBy5dI9Y3Wkg.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2025-09-19",
+"u": 140991,
+"w": 3611916
+},
 "cast": [
 "Tori Matsuzaka",
 "Shota Sometani",
@@ -32628,6 +33866,12 @@
 },
 "tt32606470": {
 "backdrop": "https://image.tmdb.org/t/p/w780/5KFThZkdBEQkp9gPWWWNb5CI5yD.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 16000000,
+"r": "2026-02-11",
+"w": 13207600
+},
 "cast": [
 "Zo In-sung",
 "Park Jeong-min",
@@ -32747,6 +33991,12 @@
 "tt32642706": {
 "awards": "Nominated for 1 Primetime Emmy. 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/gFph0uq6i9gLwtvCKTYu41PoxoQ.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 100000000,
+"o": 1,
+"r": "2026-01-13"
+},
 "cast": [
 "Matt Damon",
 "Ben Affleck",
@@ -32868,6 +34118,14 @@
 "tt33244668": {
 "awards": "1 win total",
 "backdrop": "https://image.tmdb.org/t/p/w780/swxhEJsAWms6X1fDZ4HdbvYBSf9.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 45000000,
+"o": 1,
+"r": "2025-12-24",
+"u": 65098148,
+"w": 135148320
+},
 "cast": [
 "Jack Black",
 "Paul Rudd",
@@ -32989,6 +34247,12 @@
 "tt33382323": {
 "awards": "8 wins & 9 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/n7wHpEFThBgm15bUH7e07frPJvV.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 4025000,
+"r": "2025-09-17",
+"w": 377925
+},
 "cast": [
 "Michele Riondino",
 "Giulio Feltri",
@@ -33100,6 +34364,11 @@
 },
 "tt33499146": {
 "backdrop": "https://image.tmdb.org/t/p/w780/z1Z1vW3bu27UUXD70vyqAcCeXU1.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2026-07-23"
+},
 "cast": [
 "Jake Johnson",
 "Mary Steenburgen",
@@ -33213,6 +34482,14 @@
 "tt33764258": {
 "awards": "4 wins total",
 "backdrop": "https://image.tmdb.org/t/p/w780/CB00q3rBf09v8OC0FVNPlBtwmN.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 250000000,
+"o": 1,
+"r": "2026-07-15",
+"u": 625595435,
+"w": 1806999435
+},
 "cast": [
 "Matt Damon",
 "Tom Holland",
@@ -33333,6 +34610,14 @@
 "tt33978029": {
 "awards": "5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/lE9CIX0NqKppnwopQdnabID6hZ1.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 14000000,
+"o": 1,
+"r": "2026-03-19",
+"u": 22986054,
+"w": 42940054
+},
 "cast": [
 "Samara Weaving",
 "Kathryn Newton",
@@ -33582,6 +34867,12 @@
 "tt34385689": {
 "awards": "1 win & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/w1Sudg2NKOO8hSiSa2IehObEHGt.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 15000000,
+"r": "2026-11-13",
+"w": 215009
+},
 "cast": [
 "Adam Driver",
 "Miles Teller",
@@ -33935,6 +35226,11 @@
 },
 "tt34611082": {
 "backdrop": "https://image.tmdb.org/t/p/w780/z1hekwU7a7FUP6XvqDwJjxAbrXJ.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2026-05-21"
+},
 "cast": [
 "Sacha Baron Cohen",
 "Rosamund Pike",
@@ -34047,6 +35343,14 @@
 "tt34890576": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 44000000,
+"o": 1,
+"r": "2026-10-19",
+"u": 67487653,
+"w": 135917865
+},
 "cast": [
 "Tom Rhys Harries",
 "Naomi Ackie",
@@ -34167,6 +35471,10 @@
 },
 "tt35051162": {
 "backdrop": "https://image.tmdb.org/t/p/w780/mwqxKmbW6ssqa5CKHrgocqbkL0C.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-07-10"
+},
 "cast": [
 "Mackenzie Foy",
 "Sean Bean",
@@ -34270,6 +35578,13 @@
 },
 "tt35538033": {
 "backdrop": "https://image.tmdb.org/t/p/w780/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 75000000,
+"o": 1,
+"r": "2026-09-16",
+"w": 422730681
+},
 "cast": [
 "Austin Abrams",
 "Zach Cherry",
@@ -34621,6 +35936,11 @@
 "tt36463894": {
 "awards": "Nominated for 1 Primetime Emmy. 3 wins & 11 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/3AGZKVr2DPT9H53gYtkSEC1tK1E.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2025-06-05"
+},
 "cast": [
 "Lindsay LaVanchy",
 "Louis Ozawa",
@@ -34858,6 +36178,11 @@
 },
 "tt36751759": {
 "backdrop": "https://image.tmdb.org/t/p/w780/fog8Vbeg1KOZAucucPxgYpXJ0a0.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2025-05-09"
+},
 "cast": [
 "Keanu Reeves",
 "Chad Stahelski",
@@ -35083,6 +36408,10 @@
 "tt3698118": {
 "awards": "4 wins & 10 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4wYe5gZ6HsNRVEVWHaqLxJLMxOd.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2015-01-21"
+},
 "cast": [
 "Lee Min-ho",
 "Kim Rae-won",
@@ -35302,6 +36631,12 @@
 },
 "tt36983905": {
 "backdrop": "https://image.tmdb.org/t/p/w780/kAlAFblqBI6aGXItR4DRpT5Tozg.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 20000000,
+"r": "2026-09-10",
+"w": 10628342
+},
 "cast": [
 "Andrew Garfield",
 "Jamie Bell",
@@ -35422,6 +36757,14 @@
 "tt37287335": {
 "awards": "10 wins & 13 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 750000,
+"o": 1,
+"r": "2026-05-13",
+"u": 263451715,
+"w": 524630039
+},
 "cast": [
 "Michael Johnston",
 "Inde Navarrette",
@@ -35757,6 +37100,14 @@
 "tt3778644": {
 "awards": "Nominated for 1 Oscar. 6 wins & 26 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/7LZ0K4FsALrt7OeNIGOVLNuKQRU.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 250000000,
+"o": 1,
+"r": "2018-05-15",
+"u": 213767512,
+"w": 392952373
+},
 "cast": [
 "Alden Ehrenreich",
 "Joonas Suotamo",
@@ -35996,6 +37347,10 @@
 },
 "tt38192494": {
 "backdrop": "https://image.tmdb.org/t/p/w780/uCWVDfnITA1vemQ3WlPAafg4F5n.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-11-05"
+},
 "cast": [
 "Suriya",
 "Nazriya Nazim",
@@ -36108,6 +37463,10 @@
 },
 "tt38213251": {
 "backdrop": "https://image.tmdb.org/t/p/w780/psTMZj8gvsfYVfvd7FZCHH4xL6P.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-11-13"
+},
 "cast": [
 "Jessica Chastain",
 "Carter Faith",
@@ -36219,6 +37578,14 @@
 "tt3829266": {
 "awards": "1 win & 8 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/b96OdaJce7Zu70NYe8vmlfOQUUN.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 88000000,
+"o": 1,
+"r": "2018-09-05",
+"u": 51024708,
+"w": 160542134
+},
 "cast": [
 "Boyd Holbrook",
 "Trevante Rhodes",
@@ -36338,6 +37705,10 @@
 },
 "tt38488719": {
 "backdrop": "https://image.tmdb.org/t/p/w780/cD3S6FZfCgNVpSdri7V7qQi17I3.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-04-29"
+},
 "cast": [
 "Ren Meguro",
 "Fumiya Takahashi",
@@ -36448,6 +37819,11 @@
 },
 "tt38672588": {
 "backdrop": "https://image.tmdb.org/t/p/w780/fAlQZsCOCvxOj0PmFmt4i8IWR2u.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2026-10-16"
+},
 "cast": [
 "Stanley Tucci",
 "Simona Tabasco",
@@ -36560,6 +37936,10 @@
 },
 "tt38682795": {
 "backdrop": "https://image.tmdb.org/t/p/w780/6HBbzW5D7StUBRi0yO6ZEq9rNB5.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-07-22"
+},
 "cast": [
 "Dennis To Yu-hang",
 "Philip Condron",
@@ -36800,6 +38180,14 @@
 "tt3896198": {
 "awards": "Nominated for 1 Oscar. 15 wins & 62 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/aJn9XeesqsrSLKcHfHP4u5985hn.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 200000000,
+"o": 1,
+"r": "2017-04-25",
+"u": 389813101,
+"w": 863756051
+},
 "cast": [
 "Chris Pratt",
 "Zoe Saldaña",
@@ -37032,6 +38420,12 @@
 },
 "tt39228706": {
 "backdrop": "https://image.tmdb.org/t/p/w780/wG2VyZvBjXwuZUvqK00UcUNIpCG.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2026-02-06",
+"w": 3700000
+},
 "cast": [
 "Momoka Terasawa",
 "Anna Nagase",
@@ -37150,6 +38544,12 @@
 },
 "tt39316472": {
 "backdrop": "https://image.tmdb.org/t/p/w780/dUbP1HNdI0aCq1zgRJw28PWSqmk.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 10000000,
+"r": "2026-06-25",
+"w": 27795255
+},
 "cast": [
 "Johnny Knoxville",
 "Steve-O",
@@ -37273,6 +38673,11 @@
 },
 "tt39387657": {
 "backdrop": "https://image.tmdb.org/t/p/w780/atWzbjlDkfbkh4mdY3uuiF9vr3r.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2026-02-19"
+},
 "cast": [
 "Ko Asung",
 "Moon Sang-min",
@@ -37506,6 +38911,11 @@
 "tt3957986": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/iwuEohjQ4dZs9bzmPKRLN3vrQ6I.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2014-07-10"
+},
 "cast": [
 "Ji Sung",
 "Ju Ji-hoon",
@@ -37613,6 +39023,10 @@
 },
 "tt39749979": {
 "backdrop": "https://image.tmdb.org/t/p/w780/xA6AM5MvEkieZKlv1Tn3sN23I7i.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-05-06"
+},
 "cast": [
 "Pimchanok Luevisadpaibul",
 "Thanapob Leeratanakachorn",
@@ -37721,6 +39135,12 @@
 "tt4003440": {
 "awards": "11 wins & 17 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/1UAjYFLLQYOzFd0Ud6YQq2HoubU.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 9800000,
+"r": "2018-10-04",
+"w": 5566776
+},
 "cast": [
 "Matt Dillon",
 "Bruno Ganz",
@@ -37842,6 +39262,11 @@
 "tt4054654": {
 "awards": "1 nomination",
 "backdrop": "https://image.tmdb.org/t/p/w780/eRpVvbvvO7UCA2vTGant3kq1zSc.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2016-11-04",
+"w": 184404
+},
 "cast": [
 "Nicolas Cage",
 "Willem Dafoe",
@@ -38187,6 +39612,11 @@
 },
 "tt4324302": {
 "backdrop": "https://image.tmdb.org/t/p/w780/biu21pZCpfe6dv9rrl23k6m6MXJ.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2015-06-18"
+},
 "cast": [
 "Benjamin Bratt",
 "Michael C. Hall",
@@ -38536,6 +39966,10 @@
 },
 "tt44822485": {
 "backdrop": "https://image.tmdb.org/t/p/w780/hE90kqyiFm9apunHLQirvdO7KyR.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-10-16"
+},
 "cast": [
 "Norm Macdonald",
 "Adam Sandler",
@@ -38638,6 +40072,14 @@
 "tt4495098": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/7qlvs1lasmOVBZ0o7h5qkg4J6bd.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 60000000,
+"o": 1,
+"r": "2023-08-09",
+"u": 44428554,
+"w": 121700000
+},
 "cast": [
 "Archie Madekwe",
 "David Harbour",
@@ -38755,6 +40197,12 @@
 },
 "tt45368240": {
 "backdrop": "https://image.tmdb.org/t/p/w780/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 7000000,
+"r": "2026-10-16",
+"w": 127403904
+},
 "cast": [
 "Elizabeth Holmes",
 "Nathan Fielder",
@@ -38871,6 +40319,14 @@
 "tt4682266": {
 "awards": "4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/1MoeNacOltBWojkStjhT3svBTOK.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 67000000,
+"o": 1,
+"r": "2020-08-26",
+"u": 23852659,
+"w": 49169594
+},
 "cast": [
 "Blu Hunt",
 "Charlie Heaton",
@@ -38985,6 +40441,12 @@
 "tt4686844": {
 "awards": "Nominated for 2 BAFTA Awards. 18 wins & 40 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/x2FqFdUxRekbNdow3vZdtDqL96z.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 13000000,
+"r": "2017-10-20",
+"w": 24600000
+},
 "cast": [
 "Steve Buscemi",
 "Simon Russell Beale",
@@ -39222,6 +40684,14 @@
 "tt4712810": {
 "awards": "4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/ufqytAlziHq5pljKByGJ8IKhtEZ.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 90000000,
+"o": 1,
+"r": "2025-11-12",
+"u": 61882396,
+"w": 243700000
+},
 "cast": [
 "Jesse Eisenberg",
 "Dominic Sessa",
@@ -39592,6 +41062,11 @@
 },
 "tt52900445": {
 "backdrop": "https://image.tmdb.org/t/p/w780/sriVc8FOjlZgTE7HRMBoLVFy9AB.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2026-11-09"
+},
 "cast": [
 "James Acaster"
 ],
@@ -39814,6 +41289,14 @@
 "tt5463162": {
 "awards": "6 wins & 53 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/3P52oz9HPQWxcwHOwxtyrVV1LKi.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 110000000,
+"o": 1,
+"r": "2018-05-15",
+"u": 324591735,
+"w": 785896632
+},
 "cast": [
 "Ryan Reynolds",
 "Josh Brolin",
@@ -39938,6 +41421,14 @@
 "tt5748448": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/jIkH6cy0Haa1cyitn6gtKmE3lxu.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 43500000,
+"o": 1,
+"r": "2021-09-09",
+"u": 5213243,
+"w": 6807158
+},
 "cast": [
 "Gerard Butler",
 "Frank Grillo",
@@ -40053,6 +41544,12 @@
 },
 "tt5776208": {
 "backdrop": "https://image.tmdb.org/t/p/w780/ijjRrrmQ4kVFkAqnpUNaWZ4h3yW.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2017-05-27",
+"w": 256320
+},
 "cast": [
 "Kevin Dorman",
 "Matthew Mercer",
@@ -40774,6 +42271,14 @@
 "tt6334354": {
 "awards": "5 wins & 44 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/jlGmlFOcfo8n5tURmhC7YVd4Iyy.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 185000000,
+"o": 1,
+"r": "2021-07-28",
+"u": 55817425,
+"w": 168717425
+},
 "cast": [
 "Margot Robbie",
 "Idris Elba",
@@ -40897,6 +42402,14 @@
 "tt6450804": {
 "awards": "1 win & 12 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/a6cDxdwaQIFjSkXf7uskg78ZyTq.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 185000000,
+"o": 1,
+"r": "2019-10-23",
+"u": 62253077,
+"w": 261119292
+},
 "cast": [
 "Linda Hamilton",
 "Arnold Schwarzenegger",
@@ -41021,6 +42534,14 @@
 "tt6521876": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/z7U3MXCHsnIBiYOMXnXZSiapmyc.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 10000000,
+"o": 1,
+"r": "2019-10-15",
+"u": 4589490,
+"w": 1011305
+},
 "cast": [
 "Jason Mewes",
 "Kevin Smith",
@@ -41144,6 +42665,14 @@
 "tt6604188": {
 "awards": "5 wins & 22 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/pUNfHmVqfwRdILhCkU8TdysVOXo.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 220000000,
+"o": 1,
+"r": "2025-10-08",
+"u": 73161014,
+"w": 142249983
+},
 "cast": [
 "Jared Leto",
 "Greta Lee",
@@ -41508,6 +43037,14 @@
 "tt6718170": {
 "awards": "2 wins & 49 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/9n2tJBplPbgR2ca05hS5CKXwP2c.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 100000000,
+"o": 1,
+"r": "2023-04-05",
+"u": 574934330,
+"w": 1360879735
+},
 "cast": [
 "Chris Pratt",
 "Anya Taylor-Joy",
@@ -41635,6 +43172,14 @@
 "tt6772950": {
 "awards": "1 win & 2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/eQ5xu2pQ5Kergubto5PbbUzey28.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 3500000,
+"o": 1,
+"r": "2018-04-12",
+"u": 41411015,
+"w": 95330710
+},
 "cast": [
 "Lucy Hale",
 "Nolan Gerard Funk",
@@ -41757,6 +43302,14 @@
 "tt6791350": {
 "awards": "Nominated for 1 Oscar. 12 wins & 100 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/5YZbUmjbMa3ClvSW1Wj3D6XGolb.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 250000000,
+"o": 1,
+"r": "2023-05-03",
+"u": 358995815,
+"w": 845550000
+},
 "cast": [
 "Chris Pratt",
 "Zoe Saldaña",
@@ -41880,6 +43433,10 @@
 },
 "tt6933238": {
 "backdrop": "https://image.tmdb.org/t/p/w780/fADahnU1BPuErlIcALx65eJdtQo.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2026-09-25"
+},
 "cast": [
 "Russell Crowe",
 "Jacob Tremblay",
@@ -41995,6 +43552,12 @@
 "tt6998518": {
 "awards": "13 wins & 43 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/tNa19CK0CQZl5rxZ35QRdKAT2s0.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 6000000,
+"r": "2018-09-13",
+"w": 1653784
+},
 "cast": [
 "Nicolas Cage",
 "Andrea Riseborough",
@@ -42117,6 +43680,14 @@
 "tt7131622": {
 "awards": "Won 2 Oscars. 148 wins & 378 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/kKTPv9LKKs5L3oO1y5FNObxAPWI.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 95000000,
+"o": 1,
+"r": "2019-07-24",
+"u": 142502728,
+"w": 393869691
+},
 "cast": [
 "Leonardo DiCaprio",
 "Brad Pitt",
@@ -42364,6 +43935,14 @@
 "tt7798634": {
 "awards": "4 wins & 24 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/oJ1MIABA0WF0a7MDVQnnMvBdex8.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 6000000,
+"o": 1,
+"r": "2019-08-21",
+"u": 28714231,
+"w": 57615777
+},
 "cast": [
 "Samara Weaving",
 "Adam Brody",
@@ -42604,6 +44183,14 @@
 "tt8695030": {
 "awards": "2 wins & 7 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/cXyfAViYly0Lk2CVpEKgYbt9wKQ.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 11000000,
+"o": 1,
+"r": "2019-05-15",
+"u": 6563605,
+"w": 15325468
+},
 "cast": [
 "Bill Murray",
 "Adam Driver",
@@ -42719,6 +44306,11 @@
 "tt8752440": {
 "awards": "2 wins & 1 nomination.",
 "backdrop": "https://image.tmdb.org/t/p/w780/eevJuYAitUe6VwFN29aFwzeyeTr.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2019-07-19"
+},
 "cast": [
 "Jason O'Mara",
 "Jennifer Morrison",
@@ -42835,6 +44427,11 @@
 "tt8752474": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/ph8AVe4htktIRWIapoUYfuLxESW.jpg",
+"bo": {
+"at": "2026-12-14",
+"o": 1,
+"r": "2019-03-29"
+},
 "cast": [
 "Elyes Gabel",
 "Diane Guerrero",
@@ -43073,6 +44670,14 @@
 "tt8814476": {
 "awards": "1 win & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/54KIfdTEzOliHDKx0OkzYGqAICx.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 175000000,
+"o": 1,
+"r": "2026-06-24",
+"u": 72366532,
+"w": 126466532
+},
 "cast": [
 "Milly Alcock",
 "Eve Ridley",
@@ -43192,6 +44797,14 @@
 },
 "tt8820258": {
 "backdrop": "https://image.tmdb.org/t/p/w780/riezFXKrSq1XNnRLJi3AKIwEV8d.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 20000000,
+"o": 1,
+"r": "2026-08-06",
+"u": 7435972,
+"w": 6858200
+},
 "cast": [
 "Jay Chandrasekhar",
 "Kevin Heffernan",
@@ -43442,6 +45055,14 @@
 "tt9376612": {
 "awards": "Nominated for 1 Oscar. 19 wins & 72 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/r7K6Xt0RX4Mw0cAbZVw5cyb1Tux.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 150000000,
+"o": 1,
+"r": "2021-09-01",
+"u": 224543292,
+"w": 432243292
+},
 "cast": [
 "Simu Liu",
 "Tony Leung Chiu-wai",
@@ -43561,6 +45182,11 @@
 },
 "tt9381998": {
 "backdrop": "https://image.tmdb.org/t/p/w780/jHHaLH1ZFNaIjIQqZDN1f6hq12K.jpg",
+"bo": {
+"at": "2026-12-14",
+"r": "2018-12-23",
+"w": 77542
+},
 "cast": [
 "Ruth Bradley",
 "Pippa Haywood",
@@ -43676,6 +45302,12 @@
 "tt9419884": {
 "awards": "10 wins & 31 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/AdyJH8kDm8xT8IKTlgpEC15ny4u.jpg",
+"bo": {
+"at": "2026-12-14",
+"b": 295400000,
+"r": "2022-05-04",
+"w": 955775804
+},
 "cast": [
 "Benedict Cumberbatch",
 "Xochitl Gomez",
