@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "242582",
+   "title": "Nightcrawler",
+   "type": "Movie",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/j9HrX8f7GbZQm1BrBiR40uFQZSb.jpg",
+   "date": "2026-12-14",
+   "rating": 10.0
+  },
+  {
    "tmdb": "792307",
    "title": "Poor Things",
    "type": "Movie",
