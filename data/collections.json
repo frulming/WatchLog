@@ -107,6 +107,24 @@
 }
 ]
 },
+"1198581": {
+"fetched": "2026-12-14",
+"name": "It Follows Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/iwnQ1JH1wdWrGYkgWySptJ5284A.jpg",
+"title": "It Follows",
+"tmdb": "270303",
+"year": "2015"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/m0J9KwtSDB4zk53aqX1uyfe7RdK.jpg",
+"title": "They Follow",
+"tmdb": "1198577",
+"year": ""
+}
+]
+},
 "12263": {
 "fetched": "2026-12-07",
 "name": "The Exorcist Collection",
@@ -203,6 +221,36 @@
 }
 ]
 },
+"131295": {
+"fetched": "2026-12-14",
+"name": "Captain America Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg",
+"title": "Captain America: The First Avenger",
+"tmdb": "1771",
+"year": "2011"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/tVFRpFw3xTedgPGqxW0AOI8Qhh0.jpg",
+"title": "Captain America: The Winter Soldier",
+"tmdb": "100402",
+"year": "2014"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg",
+"title": "Captain America: Civil War",
+"tmdb": "271110",
+"year": "2016"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg",
+"title": "Captain America: Brave New World",
+"tmdb": "822119",
+"year": "2025"
+}
+]
+},
 "133352": {
 "fetched": "2026-12-07",
 "name": "Resident Evil (Animated) Collection",
@@ -251,6 +299,24 @@
 }
 ]
 },
+"1432360": {
+"fetched": "2026-12-14",
+"name": "Braveheart Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/or1gBugydmjToAEq7OZY0owwFk.jpg",
+"title": "Braveheart",
+"tmdb": "197",
+"year": "1995"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/e6eNN4EpGtbXAbsR97QgjnjHs6s.jpg",
+"title": "Robert the Bruce",
+"tmdb": "532812",
+"year": "2019"
+}
+]
+},
 "1434561": {
 "fetched": "2026-12-07",
 "name": "The Super Mario Collection",
@@ -266,6 +332,24 @@
 "title": "The Super Mario Galaxy Movie",
 "tmdb": "1226863",
 "year": "2026"
+}
+]
+},
+"1434946": {
+"fetched": "2026-12-14",
+"name": "Alien: Romulus Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/2uSWRTtCG336nuBiG8jOTEUKSy8.jpg",
+"title": "Alien: Romulus",
+"tmdb": "945961",
+"year": "2024"
+},
+{
+"poster": "",
+"title": "Untitled Alien: Romulus Sequel",
+"tmdb": "1434936",
+"year": ""
 }
 ]
 },
@@ -311,6 +395,24 @@
 }
 ]
 },
+"1458864": {
+"fetched": "2026-12-14",
+"name": "How to Train Your Dragon (Live-Action) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/53dsJ3oEnBhTBVMigWJ9tkA5bzJ.jpg",
+"title": "How to Train Your Dragon",
+"tmdb": "1087192",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/cCWu39xB8P5SFRCaCxgkzmxy9jE.jpg",
+"title": "How to Train Your Dragon 2",
+"tmdb": "1458319",
+"year": "2027"
+}
+]
+},
 "149191": {
 "fetched": "2026-12-07",
 "name": "Lady Snowblood Collection",
@@ -326,6 +428,48 @@
 "title": "Lady Snowblood 2: Love Song of Vengeance",
 "tmdb": "18818",
 "year": "1974"
+}
+]
+},
+"1497153": {
+"fetched": "2026-12-14",
+"name": "Spaceballs Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/kNbaxEsnCyWBTfANVPHayujBsxp.jpg",
+"title": "Spaceballs",
+"tmdb": "957",
+"year": "1987"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/hpL58seyWxFiqYEA3zAN7CBJ37q.jpg",
+"title": "Spaceballs: The New One",
+"tmdb": "1306322",
+"year": "2027"
+}
+]
+},
+"1539140": {
+"fetched": "2026-12-14",
+"name": "Godzilla x Kong Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/pgqgaUx1cJb5oZQQ5v0tNARCeBp.jpg",
+"title": "Godzilla vs. Kong",
+"tmdb": "399566",
+"year": "2021"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/z1p34vh7dEOnLDmyCrlUVLuoDzd.jpg",
+"title": "Godzilla x Kong: The New Empire",
+"tmdb": "823464",
+"year": "2024"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/te3tfcwTadbDU3sCo72fBbOgbtH.jpg",
+"title": "Godzilla x Kong: Supernova",
+"tmdb": "1288438",
+"year": "2027"
 }
 ]
 },
@@ -548,6 +692,36 @@
 "title": "Jackass: Best and Last",
 "tmdb": "1612018",
 "year": "2026"
+}
+]
+},
+"173710": {
+"fetched": "2026-12-14",
+"name": "Planet of the Apes (Reboot) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/oqA45qMyyo1TtrnVEBKxqmTPhbN.jpg",
+"title": "Rise of the Planet of the Apes",
+"tmdb": "61791",
+"year": "2011"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/mSmAc9G25fhOHH45SLEeagR0qi7.jpg",
+"title": "Dawn of the Planet of the Apes",
+"tmdb": "119450",
+"year": "2014"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3vYhLLxrTtZLysXtIWktmd57Snv.jpg",
+"title": "War for the Planet of the Apes",
+"tmdb": "281338",
+"year": "2017"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/gKkl37BQuKTanygYQG1pyYgLVgf.jpg",
+"title": "Kingdom of the Planet of the Apes",
+"tmdb": "653346",
+"year": "2024"
 }
 ]
 },
@@ -938,6 +1112,36 @@
 "title": "Predator: Badlands",
 "tmdb": "1242898",
 "year": "2025"
+}
+]
+},
+"404609": {
+"fetched": "2026-12-14",
+"name": "John Wick Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/wXqWR7dHncNRbxoEGybEy7QTe9h.jpg",
+"title": "John Wick",
+"tmdb": "245891",
+"year": "2014"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/hXWBc0ioZP3cN4zCu6SN3YHXZVO.jpg",
+"title": "John Wick: Chapter 2",
+"tmdb": "324552",
+"year": "2017"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/ziEuG1essDuWuC5lpWUaw1uXY2O.jpg",
+"title": "John Wick: Chapter 3 - Parabellum",
+"tmdb": "458156",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
+"title": "John Wick: Chapter 4",
+"tmdb": "603692",
+"year": "2023"
 }
 ]
 },
@@ -1463,6 +1667,36 @@
 }
 ]
 },
+"720879": {
+"fetched": "2026-12-14",
+"name": "Sonic the Hedgehog Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/aQvJ5WPzZgYVDrxLX4R6cLJCEaQ.jpg",
+"title": "Sonic the Hedgehog",
+"tmdb": "454626",
+"year": "2020"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg",
+"title": "Sonic the Hedgehog 2",
+"tmdb": "675353",
+"year": "2022"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg",
+"title": "Sonic the Hedgehog 3",
+"tmdb": "939243",
+"year": "2024"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg",
+"title": "Sonic the Hedgehog 4",
+"tmdb": "1401586",
+"year": "2027"
+}
+]
+},
 "721111": {
 "fetched": "2026-12-07",
 "name": "Marshal Samuel Gerard Collection",
@@ -1595,6 +1829,60 @@
 }
 ]
 },
+"87359": {
+"fetched": "2026-12-14",
+"name": "Mission: Impossible Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/l5uxY5m5OInWpcExIpKG6AR3rgL.jpg",
+"title": "Mission: Impossible",
+"tmdb": "954",
+"year": "1996"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/hfnrual76gPeNFduhD4xzHWpfTw.jpg",
+"title": "Mission: Impossible II",
+"tmdb": "955",
+"year": "2000"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/vKGYCpmQyV9uHybWDzXuII8Los5.jpg",
+"title": "Mission: Impossible III",
+"tmdb": "956",
+"year": "2006"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/eRZTGx7GsiKqPch96k27LK005ZL.jpg",
+"title": "Mission: Impossible - Ghost Protocol",
+"tmdb": "56292",
+"year": "2011"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/fRJLXQBHK2wyznK5yZbO7vmsuVK.jpg",
+"title": "Mission: Impossible - Rogue Nation",
+"tmdb": "177677",
+"year": "2015"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg",
+"title": "Mission: Impossible - Fallout",
+"tmdb": "353081",
+"year": "2018"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/NNxYkU70HPurnNCSiCjYAmacwm.jpg",
+"title": "Mission: Impossible - Dead Reckoning Part One",
+"tmdb": "575264",
+"year": "2023"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/iKPsC9EFUafRP9SrUznI61getVP.jpg",
+"title": "Mission: Impossible - The Final Reckoning",
+"tmdb": "575265",
+"year": "2025"
+}
+]
+},
 "876125": {
 "fetched": "2026-12-07",
 "name": "Justice League (DC Animated Universe) Collection",
@@ -1622,6 +1910,78 @@
 "title": "Justice League vs. the Fatal Five",
 "tmdb": "537059",
 "year": "2019"
+}
+]
+},
+"91361": {
+"fetched": "2026-12-14",
+"name": "Halloween Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+"title": "Halloween",
+"tmdb": "948",
+"year": "1978"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3nX5HHGgOKaVMxXwMLT9DHO1Ne6.jpg",
+"title": "Halloween II",
+"tmdb": "11281",
+"year": "1981"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/WABfdeaThFYXCySGIOvRNv2sSW.jpg",
+"title": "Halloween III: Season of the Witch",
+"tmdb": "10676",
+"year": "1982"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/eFSOkXF9n9hsfGv45MDsPixiOyx.jpg",
+"title": "Halloween 4: The Return of Michael Myers",
+"tmdb": "11357",
+"year": "1988"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/rYvP6yMXCIVHnkVtwGaAXFmpzkB.jpg",
+"title": "Halloween 5: The Revenge of Michael Myers",
+"tmdb": "11361",
+"year": "1989"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/noCnM8nEI2bEDSdKHh0RKbwBwbC.jpg",
+"title": "Halloween: The Curse of Michael Myers",
+"tmdb": "10987",
+"year": "1995"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/lqLXUm3oK59sGJKRH2Zjj2m3iMg.jpg",
+"title": "Halloween H20: 20 Years Later",
+"tmdb": "11675",
+"year": "1998"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/1mlKwbNzJCGzqe4i0ZEJtUUL290.jpg",
+"title": "Halloween: Resurrection",
+"tmdb": "11442",
+"year": "2002"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/f7JAX5EGk4GgsEnus6OxyzwpFp7.jpg",
+"title": "Halloween",
+"tmdb": "424139",
+"year": "2018"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/4CclCDyQXBBgz62Qtp3CoflQE5g.jpg",
+"title": "Halloween Kills",
+"tmdb": "610253",
+"year": "2021"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/q06saepaXeBdkMibuN4R2fXmgIw.jpg",
+"title": "Halloween Ends",
+"tmdb": "616820",
+"year": "2022"
 }
 ]
 },

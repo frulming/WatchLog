@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "days": 30,
  "services": [
   "Amazon Prime Video",
@@ -18,54 +18,6 @@
  "requests": 74,
  "notes": [],
  "leaving": [
-  {
-   "title": "Blade of the Immortal",
-   "type": "Movie",
-   "year": "2017",
-   "imdb": "tt5084170",
-   "tmdb": "426284",
-   "poster": "https://cdn.movieofthenight.com/show/15268/poster/vertical/en/240.jpg?Expires=1817394546&Signature=iczxn6JhERKnqoVu6f-DkdHfr8Pr~GTcDgONOEdWCIGfFono6ddrkmBQFQeH4NqVJvQuSy6vEu5Q9q7y9tpClYV4zuI1hpfLeH57qge0EEoqXOqvIh8DBaunk4jzM5RjHgbOUNY1chsV3hQAXRmPoaKycILNo7Ij6gvcJQOoEKWR~5L5h2LGyCBN5B14~Lv1lkMJzHBecTmYSrXodqzU8f5hbglbadlc5IlJdtaqPvqm233b9vTq7BTgBQ-OBQtW8brOdqdrEXKIdvPosDc9FHEMQUqdzm4pUcdgcPjEndh3~NyPAs6G~~lfT-DHK2WLi9-rwcdYPDNKWF1jXuMpew__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Tubi",
-   "date": "2026-12-13",
-   "link": "https://tubitv.com/movies/607505/blade-of-the-immortal-dubbed",
-   "rating": 67
-  },
-  {
-   "title": "Love Spell",
-   "type": "Movie",
-   "year": "2021",
-   "imdb": "tt9122672",
-   "tmdb": "671119",
-   "poster": "https://cdn.movieofthenight.com/show/185238/poster/vertical/en/240.jpg?Expires=1820598950&Signature=QqHch0JADKTCruGEA~TycwsuEE~XAI2cKnE4tJjdyi2WtpYaBxZnHqzUhZHGPnpENGuJwSfDIi~~Y8lczJkq96yKgdaYXqPYggABKJbZGih5Pxwi3XoczZ43-Is9blwKKbfea-d60Uub5JSZyxr2ODdE7KaVoDiANKbVvy9KzATGJZQRPwCoyJULKfzEabquYLl61eyNDw8505859ZlivqWpazBOwPNAWrKhn9F5dvdkoQ0t7pqPluiNBVaHMqF-3EoHL55jFukxeBeNa2jzCCCr1l6hoNkgQDHM-D~fBBeJatdOQgg6MzgXPz~4C1zigKbKwNsGHY1tAgsK8bNX4A__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-13",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.e3936c87-867d-43fa-a6b3-329f29a81bcf",
-   "rating": 49
-  },
-  {
-   "title": "Smash His Camera",
-   "type": "Movie",
-   "year": "2010",
-   "imdb": "tt1280015",
-   "tmdb": "47912",
-   "poster": "https://cdn.movieofthenight.com/show/94618/poster/vertical/en/240.jpg?Expires=1822168618&Signature=a~HhQ18HEUMGpW6XwxhAaCsO7xsqULGO10qMDwOC9iRGn8sZruxYLA7See6Op1Og-4vyVk5yg1twlrPUNLzGuPJWuNg2~niFKmBvBGTMWOwm9hmjl98Jxlf5hJPK3zVp-ykoxbRGFeZ0zeSntuOMpFOALPyCCePlzB70BzFcjBK1yDrBJ~bJysrjW~RH8vD-5cPEN3ABGckmjJ0tOwzqVksn6vqQnwhvUo2h7MwxdAsS9wrDZfkUKyIdfW2mibH3WEQt4aq~je0F6sbLz6cSd4HAQTU3ydnj7J7QdSj0-C0tDLwGlLdy7w~q7XZpOqIwZzNoEmBFfX-XXp-gTHqWYw__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Tubi",
-   "date": "2026-12-13",
-   "link": "https://tubitv.com/movies/500892/smash-his-camera",
-   "rating": 55
-  },
-  {
-   "title": "Tommy's Honour",
-   "type": "Movie",
-   "year": "2017",
-   "imdb": "tt3467914",
-   "tmdb": "399217",
-   "poster": "https://cdn.movieofthenight.com/show/77712/poster/vertical/en/240.jpg?Expires=1819416633&Signature=ZfDKlCjnIz1wN90UaiEOUkgObTt7169jZTpZMDABmMsfvocs5HBtvQkHnWD9bE9WVeLlC8iH4aOrKyQxrC0xVfy58xDro55WNi0wyGENmyPfRIWMu8OlbcUZkvLqFp85wNEaoLJh8MxwMny-oRzfNGfLx0bXF9LKWC5zM8qH0aAJe8bpAvC4VlBWm2-v6ViDlqARRhwdkNRZch9XJNnpNAE7dX7sDrp5eR1NWGXoMmBB9gc1El8L~lb3wTI0DFz87924uuJjj2V2U6GoJmKW6z2agDWYWWiUmFxC9pDJFDMZTU1dVsQUjk0CL2JMZlGSUzwJkqeAGYNdVcqwGDi60w__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-13",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.963892dc-7525-4809-bb6a-de52e614c245",
-   "rating": 58
-  },
   {
    "title": "America's Funniest Home Videos",
    "type": "TV",
@@ -1111,6 +1063,18 @@
    "rating": 0
   },
   {
+   "title": "ABCs of Death 2",
+   "type": "Movie",
+   "year": "2014",
+   "imdb": "tt2926810",
+   "tmdb": "193726",
+   "poster": "https://cdn.movieofthenight.com/show/23582/poster/vertical/en/240.jpg?Expires=1820608901&Signature=LmFqv-MXBbhPuszUjRTQEn1okC96-HwPn8YfXRzy7ZkZek2Cs~4-2MpocOiEhxpmJbFAwRpKx~4vH7Hb1bZKm23YhACAQpIjGph3GrZr905sd8~WBU3K1XS1~EokmxXEG1aScdPsIv~56SVuJIx3q9sHY6ljpAVQ8p1Xm6~icQmMNTocm6WYcm1cTcGrv5X2vedbhqPeMmxfkHrzyUP8WR1sELSpyaA0MHRVIG4LsJdmokiTxTd9zUUolYzS~syAHTPccaiGVC5IwiK5Epslt15-wddrLZLc7ATqRRJivHTj7DMvwL-Qk8vi9gRuNSBEX-IEdrqyMAj6JgWFLwu07A__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-15",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.5cb1c619-d9a6-45b3-8d81-ac44ac9ca094",
+   "rating": 54
+  },
+  {
    "title": "Beast Wishes:  The Fantastic World of Bob and Kathy Burns",
    "type": "Movie",
    "year": "2012",
@@ -1205,6 +1169,18 @@
    "date": "2026-12-15",
    "link": "https://www.netflix.com/title/82095260",
    "rating": 59
+  },
+  {
+   "title": "Christmas Is Canceled",
+   "type": "Movie",
+   "year": "2021",
+   "imdb": "tt15186426",
+   "tmdb": "899382",
+   "poster": "https://cdn.movieofthenight.com/show/77101/poster/vertical/en/240.jpg?Expires=1821533634&Signature=QAcTYC6kP2J-SNg9Xp9z-AyPNJaR10czg1XtpoZIwuo1oNof9gex9fOYPTEUrgWKtnO7SZ03hGfcKuxqNx1Kvf5m-dQdaxHnB2El-uxNvvHg8wFebyb~P8ZCPAvrDZfKMmx4TIrGeviC8JVhFhyztqUUG1DmSJ56VfIjPw2tAzRJFeA9SzvHvdRbsxPIofNHxJg~KmatZ3lKYIWzQ3obYTO~jebcbpr6l~qU8I4v4mn1HqYwt0ICD2iSghq4r98nWHLFeaEbYmn5tdBEwcqwg0RsRSD5MFbfG1ihdlAmD02XKDji0hHoANshe-QabRM63xqNE9Vb9HPRIR8CkAGCUg__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-15",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c4706653-95de-4355-b7a2-68ef6fa8a596",
+   "rating": 49
   },
   {
    "title": "Christmas on the Alpaca Farm",
@@ -1399,6 +1375,18 @@
    "rating": 0
   },
   {
+   "title": "Outlaw",
+   "type": "Movie",
+   "year": "2007",
+   "imdb": "tt0758771",
+   "tmdb": "9911",
+   "poster": "https://cdn.movieofthenight.com/show/19063/poster/vertical/en/240.jpg?Expires=1820781649&Signature=BGT0gmWbv5dQ7LPB0jfV69Z9ZQaTRSHRILsyJq2MZgA5m7jsPJzIDsuhLtYiKkKsNHZQW30d3mZpoppakXTWgQGepy5JhBUoNo6p4xWKWCF8L9yifkkrej3-mDzx-MArDi3w~nogNxmYsORstS4MglPjrPSj1P24jyudewbVOYjda7cpOkFXpLW0uISyBDUaVpids5Ju3x1hd5-FiSAV5Z0GhXte2-fruDOOs7DrAzj8t0GAMfzYZeVr4H5JwznPGcz5RFFx1c2hijtnvJ510PVlCiwh4VtB9~lKidV~z9zZixbQWQwqSi2d9A8tq4kIslfH-ONuer4Jzx8zai7rOg__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-15",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.1aa9f76f-0a93-1177-c299-5fe001002c27",
+   "rating": 56
+  },
+  {
    "title": "Pacific Heights",
    "type": "Movie",
    "year": "1990",
@@ -1591,6 +1579,18 @@
    "rating": 49
   },
   {
+   "title": "The Payback",
+   "type": "Movie",
+   "year": "2022",
+   "imdb": "tt24669792",
+   "tmdb": "1063980",
+   "poster": "https://cdn.movieofthenight.com/show/1293325/poster/vertical/en/240.jpg?Expires=1819913174&Signature=a20NKoMP~0lPg0cbmV9z5oOxEVyBgYjug4Be~NfXcQ7NouFnI~i6-xGEtxUpsGiTtECBUo-BxmlULt1jMFvr33aC4j4lNnWkCrK1ry-65-4wMJSP9byETaualz2lYddbpaYnf9ElWSdzPPow6GEWmCAGqPp7iZY6AF3LYCqjPNnKpJ-d~xF9DSpgMHjIWHSwxkRd-VJUkTdkXeqhi0JjwGgvpOffbHwKD-E1TS03xTTmk0mBaFaUPxKh1hYvX-OlrsJ4vhwDHOtigc1jHWD36q6erya4y~IYt7OoX5QSKHPKazpahQAJ~PYlQK3xTrpl9ZrviudidnG~~DkTrkd7pg__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-15",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.5d1439ea-60e1-423e-9a35-2c6eb840b831",
+   "rating": 0
+  },
+  {
    "title": "The Retirement Plan",
    "type": "Movie",
    "year": "2023",
@@ -1663,6 +1663,18 @@
    "rating": 0
   },
   {
+   "title": "What Just Happened",
+   "type": "Movie",
+   "year": "2008",
+   "imdb": "tt0486674",
+   "tmdb": "8944",
+   "poster": "https://cdn.movieofthenight.com/show/11740/poster/vertical/en/240.jpg?Expires=1821759818&Signature=d2K~uzTiGiIBEQflyR76OvPe1RyVOTt5sivuxHIYzg4Q011-0CbaIaa~UwrXRDIdwuwzwMb24sg4mvk8TQhD6wJlvLnb1nyjbysS8YfhX0hdGydjhZmwQksOTJwXL7jd-onp0jqW4UPe85YQhPlMzJ5TnAbQYDlivF-6T6nbimQSqCBqGQaiZusAH8KmOjMKB7yDj4lX8418VIJTFPQUvMCqZu49Myon09bAvnlXNyUCGlsQkDXIyi3YKfFeR3ZlEt~GBefXTBRZg9-pBr8Udhq~O8B~4l~8OAhfWCrOdYgsvs8AEFGD0m-lK77fc1eiaX8uvky~BSgl2-9MPUqz~g__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Amazon Prime Video",
+   "date": "2026-12-15",
+   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4ca9f786-9b17-1577-1ab7-3f5d0858dddb",
+   "rating": 55
+  },
+  {
    "title": "What's Love Got to Do with It",
    "type": "Movie",
    "year": "1993",
@@ -1697,18 +1709,6 @@
    "date": "2026-12-15",
    "link": "https://tubitv.com/movies/100046330/wolves-of-wall-street",
    "rating": 34
-  },
-  {
-   "title": "ABCs of Death 2",
-   "type": "Movie",
-   "year": "2014",
-   "imdb": "tt2926810",
-   "tmdb": "193726",
-   "poster": "https://cdn.movieofthenight.com/show/23582/poster/vertical/en/240.jpg?Expires=1820608901&Signature=LmFqv-MXBbhPuszUjRTQEn1okC96-HwPn8YfXRzy7ZkZek2Cs~4-2MpocOiEhxpmJbFAwRpKx~4vH7Hb1bZKm23YhACAQpIjGph3GrZr905sd8~WBU3K1XS1~EokmxXEG1aScdPsIv~56SVuJIx3q9sHY6ljpAVQ8p1Xm6~icQmMNTocm6WYcm1cTcGrv5X2vedbhqPeMmxfkHrzyUP8WR1sELSpyaA0MHRVIG4LsJdmokiTxTd9zUUolYzS~syAHTPccaiGVC5IwiK5Epslt15-wddrLZLc7ATqRRJivHTj7DMvwL-Qk8vi9gRuNSBEX-IEdrqyMAj6JgWFLwu07A__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-16",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.5cb1c619-d9a6-45b3-8d81-ac44ac9ca094",
-   "rating": 54
   },
   {
    "title": "All American",
@@ -1757,18 +1757,6 @@
    "date": "2026-12-16",
    "link": "https://tubitv.com/movies/100052698/christmas-cards",
    "rating": 0
-  },
-  {
-   "title": "Christmas Is Canceled",
-   "type": "Movie",
-   "year": "2021",
-   "imdb": "tt15186426",
-   "tmdb": "899382",
-   "poster": "https://cdn.movieofthenight.com/show/77101/poster/vertical/en/240.jpg?Expires=1821533634&Signature=QAcTYC6kP2J-SNg9Xp9z-AyPNJaR10czg1XtpoZIwuo1oNof9gex9fOYPTEUrgWKtnO7SZ03hGfcKuxqNx1Kvf5m-dQdaxHnB2El-uxNvvHg8wFebyb~P8ZCPAvrDZfKMmx4TIrGeviC8JVhFhyztqUUG1DmSJ56VfIjPw2tAzRJFeA9SzvHvdRbsxPIofNHxJg~KmatZ3lKYIWzQ3obYTO~jebcbpr6l~qU8I4v4mn1HqYwt0ICD2iSghq4r98nWHLFeaEbYmn5tdBEwcqwg0RsRSD5MFbfG1ihdlAmD02XKDji0hHoANshe-QabRM63xqNE9Vb9HPRIR8CkAGCUg__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-16",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c4706653-95de-4355-b7a2-68ef6fa8a596",
-   "rating": 49
   },
   {
    "title": "Crazyhead",
@@ -1903,18 +1891,6 @@
    "rating": 63
   },
   {
-   "title": "Outlaw",
-   "type": "Movie",
-   "year": "2007",
-   "imdb": "tt0758771",
-   "tmdb": "9911",
-   "poster": "https://cdn.movieofthenight.com/show/19063/poster/vertical/en/240.jpg?Expires=1820781649&Signature=BGT0gmWbv5dQ7LPB0jfV69Z9ZQaTRSHRILsyJq2MZgA5m7jsPJzIDsuhLtYiKkKsNHZQW30d3mZpoppakXTWgQGepy5JhBUoNo6p4xWKWCF8L9yifkkrej3-mDzx-MArDi3w~nogNxmYsORstS4MglPjrPSj1P24jyudewbVOYjda7cpOkFXpLW0uISyBDUaVpids5Ju3x1hd5-FiSAV5Z0GhXte2-fruDOOs7DrAzj8t0GAMfzYZeVr4H5JwznPGcz5RFFx1c2hijtnvJ510PVlCiwh4VtB9~lKidV~z9zZixbQWQwqSi2d9A8tq4kIslfH-ONuer4Jzx8zai7rOg__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-16",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.1aa9f76f-0a93-1177-c299-5fe001002c27",
-   "rating": 56
-  },
-  {
    "title": "Peter Gabriel: New Blood, Live in London",
    "type": "Movie",
    "year": "2011",
@@ -1963,18 +1939,6 @@
    "rating": 55
   },
   {
-   "title": "The Payback",
-   "type": "Movie",
-   "year": "2022",
-   "imdb": "tt24669792",
-   "tmdb": "1063980",
-   "poster": "https://cdn.movieofthenight.com/show/1293325/poster/vertical/en/240.jpg?Expires=1819913174&Signature=a20NKoMP~0lPg0cbmV9z5oOxEVyBgYjug4Be~NfXcQ7NouFnI~i6-xGEtxUpsGiTtECBUo-BxmlULt1jMFvr33aC4j4lNnWkCrK1ry-65-4wMJSP9byETaualz2lYddbpaYnf9ElWSdzPPow6GEWmCAGqPp7iZY6AF3LYCqjPNnKpJ-d~xF9DSpgMHjIWHSwxkRd-VJUkTdkXeqhi0JjwGgvpOffbHwKD-E1TS03xTTmk0mBaFaUPxKh1hYvX-OlrsJ4vhwDHOtigc1jHWD36q6erya4y~IYt7OoX5QSKHPKazpahQAJ~PYlQK3xTrpl9ZrviudidnG~~DkTrkd7pg__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-16",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.5d1439ea-60e1-423e-9a35-2c6eb840b831",
-   "rating": 0
-  },
-  {
    "title": "The Rise of OnlyFans",
    "type": "Movie",
    "year": "2024",
@@ -1997,18 +1961,6 @@
    "date": "2026-12-16",
    "link": "https://www.peacocktv.com/watch/asset/movies/what-happens-in-the-dark/b06eecca-e1a7-3080-8ba3-e12c648399b0",
    "rating": 0
-  },
-  {
-   "title": "What Just Happened",
-   "type": "Movie",
-   "year": "2008",
-   "imdb": "tt0486674",
-   "tmdb": "8944",
-   "poster": "https://cdn.movieofthenight.com/show/11740/poster/vertical/en/240.jpg?Expires=1821759818&Signature=d2K~uzTiGiIBEQflyR76OvPe1RyVOTt5sivuxHIYzg4Q011-0CbaIaa~UwrXRDIdwuwzwMb24sg4mvk8TQhD6wJlvLnb1nyjbysS8YfhX0hdGydjhZmwQksOTJwXL7jd-onp0jqW4UPe85YQhPlMzJ5TnAbQYDlivF-6T6nbimQSqCBqGQaiZusAH8KmOjMKB7yDj4lX8418VIJTFPQUvMCqZu49Myon09bAvnlXNyUCGlsQkDXIyi3YKfFeR3ZlEt~GBefXTBRZg9-pBr8Udhq~O8B~4l~8OAhfWCrOdYgsvs8AEFGD0m-lK77fc1eiaX8uvky~BSgl2-9MPUqz~g__&Key-Pair-Id=KK4HN3OO4AT5R",
-   "service": "Amazon Prime Video",
-   "date": "2026-12-16",
-   "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4ca9f786-9b17-1577-1ab7-3f5d0858dddb",
-   "rating": 55
   },
   {
    "title": "Church Girl",
@@ -5704,7 +5656,7 @@
    "service": "HBO Max",
    "date": "2026-12-31",
    "link": "https://play.hbomax.com/movie/4161ed78-fa68-4b0e-87f4-6fa537a848de",
-   "rating": 61
+   "rating": 62
   },
   {
    "title": "Easy Come, Easy Go",
@@ -7855,6 +7807,18 @@
    "rating": 50
   },
   {
+   "title": "Spiral",
+   "type": "Movie",
+   "year": "2021",
+   "imdb": "tt9278312",
+   "tmdb": "766922",
+   "poster": "https://cdn.movieofthenight.com/show/297330/poster/vertical/en/240.jpg?Expires=1820593508&Signature=K2kjqkXlFk5v165aELLAadLJj6FN0HxETOaIg60k0VkaHEW56HXpBYCReATHItER5RHH2ArJf-EwSgeq47DGUHt1vZQq1p5~QbdIbh2uygkFFKA0wh7n08rR0dpFk09AxcXReZNRPHYc3JlqeCW4Wkzx3~TyK1xpmhuS~ZQ7PukWSuFy9~bDeyyHKm5YBqap1o9ztBNJZUhvmtHZ68SBcQHWIetgaUDllsJT0pq0elbZVOidMJRn1YdAgohhDcpNqXsrpVJ5t7VDb7ADy0ujG47AphThvZamCZWoieR0agYUXxslpXM3sjJNmUxNso24ToOup~SWhBej0Ah61T2alQ__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Tubi",
+   "date": "2026-12-31",
+   "link": "https://tubitv.com/movies/100018378/spiral",
+   "rating": 0
+  },
+  {
    "title": "Spring Breakers",
    "type": "Movie",
    "year": "2013",
@@ -8827,6 +8791,18 @@
    "rating": 71
   },
   {
+   "title": "The Transformers",
+   "type": "TV",
+   "year": "1984",
+   "imdb": "tt0086817",
+   "tmdb": "4269",
+   "poster": "https://cdn.movieofthenight.com/show/2030/poster/vertical/en/240.jpg?Expires=1821714809&Signature=LS1V7wZqVLvjm2Pu4x8SmTnSC-ddLcbQW8mEZ30yIBOsOpEPm46tFhZydkz0M7twkld-XsDxD4whDKgnk3IG4L2Demk1IwBX8ocE6RpoIHhch5om6Zw4eozyHdslB-Puoj0AEVbEPCtSBLcOSrrbNGrt2pQ4Ld-lm053Iz4M9bIyqUNw~SfSGLGKel935J20uf8nCN3c994qIC2TnDt4dtDesIMx76VOaTY8DlM3nzRXMdvPt-9lK649mbQbAhHGiRr3pajj~HH~d-nyX3~g7faC-ZIXEbWgPkQmpYuP4E9TxK5MIi5DR9C7WQ7jT6uJ1p7YoeMoYJbS2wi88OX-Uw__&Key-Pair-Id=KK4HN3OO4AT5R",
+   "service": "Tubi",
+   "date": "2026-12-31",
+   "link": "https://tubitv.com/series/011/transformers-generation-1",
+   "rating": 68
+  },
+  {
    "title": "The Usual Suspects",
    "type": "Movie",
    "year": "1995",
@@ -8860,7 +8836,7 @@
    "service": "HBO Max",
    "date": "2026-12-31",
    "link": "https://play.hbomax.com/movie/a319d472-4a20-4893-a2b8-c52764fc779e",
-   "rating": 65
+   "rating": 59
   },
   {
    "title": "The Wild Thornberrys Movie",
@@ -11954,7 +11930,7 @@
    "year": "2026",
    "imdb": "tt51547873",
    "tmdb": "1831555",
-   "poster": "https://www.movieofthenight.com/media/image.svg?title=A+Deadly+Affair%3A+The+Pamela+Smart+Story&width=240&direction=vertical",
+   "poster": "https://cdn.movieofthenight.com/show/27892331/poster/vertical/en/240.jpg?Expires=1828850078&Signature=ZQ7Nxhhmo5S8jELIBCvNF1fQ6E1OJL8fn4ITrTG6fDs64rYa6uZl7g1KpuYp71vID5U12x~8AL3xTxi9suOYuf8tTyo-i0JLmgkMm~AzWv3zvoodCkd~Z3iONZxjF3~YW06VvTfyH-SP2Y7nWuaqI0ZFtzwL~pVqviXu0i~wXbrjbpSoL~WbGptfrW1IoowxSLUtDiCUxLnYj7Tk2w6uJVfoEri8hVkLqlweKPNRsfn8L-vWCyHh5I7VAGxzYcGPHqFXz8ueh0VFJud56aYEucGnWNGzGE8VeVGFxHdV~xHrR~UEovvNsmA1~yzn~fM~Z6IuyTq2eWpBnEJK4PTzLA__&Key-Pair-Id=KK4HN3OO4AT5R",
    "service": "Netflix",
    "date": "2026-12-16",
    "link": "https://www.netflix.com/title/81770985",
