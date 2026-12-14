@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "460465",
+   "title": "Mortal Kombat",
+   "type": "Movie",
+   "year": "2021",
+   "poster": "https://image.tmdb.org/t/p/w342/nkayOAUBUu4mMvyNf9iHSUiPjF1.jpg",
+   "date": "2026-12-14",
+   "rating": 6.0
+  },
+  {
    "tmdb": "291805",
    "title": "Now You See Me 2",
    "type": "Movie",
