@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "50022",
+   "title": "Super Troopers 2",
+   "type": "Movie",
+   "year": "2018",
+   "poster": "https://image.tmdb.org/t/p/w342/57SZgdugVClIy22rfnANeBJ5KsN.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "170",
    "title": "28 Days Later",
    "type": "Movie",
