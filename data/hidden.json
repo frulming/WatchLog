@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "792307",
+   "title": "Poor Things",
+   "type": "Movie",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg",
+   "date": "2026-12-14",
+   "rating": 8.0
+  },
+  {
    "tmdb": "1930",
    "title": "The Amazing Spider-Man",
    "type": "Movie",
