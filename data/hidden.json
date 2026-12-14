@@ -597,6 +597,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "1027",
+   "title": "The Carol Burnett Show",
+   "type": "TV",
+   "year": "1967",
+   "poster": "https://image.tmdb.org/t/p/w342/dGd9pG4PGzpJbdbPEnFxKrJ24z8.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "1072790",
    "title": "Anyone but You",
    "type": "Movie",
