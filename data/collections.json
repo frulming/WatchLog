@@ -1577,36 +1577,6 @@
 }
 ]
 },
-"720879": {
-"fetched": "2026-12-14",
-"name": "Sonic the Hedgehog Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/aQvJ5WPzZgYVDrxLX4R6cLJCEaQ.jpg",
-"title": "Sonic the Hedgehog",
-"tmdb": "454626",
-"year": "2020"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg",
-"title": "Sonic the Hedgehog 2",
-"tmdb": "675353",
-"year": "2022"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg",
-"title": "Sonic the Hedgehog 3",
-"tmdb": "939243",
-"year": "2024"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg",
-"title": "Sonic the Hedgehog 4",
-"tmdb": "1401586",
-"year": "2027"
-}
-]
-},
 "721111": {
 "fetched": "2026-12-07",
 "name": "Marshal Samuel Gerard Collection",

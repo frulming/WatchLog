@@ -5847,63 +5847,6 @@
 "Norio Kida"
 ]
 },
-"tt0360486": {
-"awards": "2 wins & 11 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/26OvB15pqk3eiKJG8LrXDVzO7Mw.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 100000000,
-"o": 1,
-"r": "2005-02-08",
-"u": 75976178,
-"w": 230900000
-},
-"cast": [
-"Keanu Reeves",
-"Rachel Weisz",
-"Shia LaBeouf",
-"Djimon Hounsou",
-"Max Baker",
-"Pruitt Taylor Vince",
-"Gavin Rossdale",
-"Tilda Swinton"
-],
-"crew": [
-"Francis Lawrence"
-],
-"fetched": "2026-12-14",
-"g": [
-"Fantasy",
-"Action",
-"Horror"
-],
-"keywords": [
-"self sacrifice",
-"angel",
-"christianity",
-"confession",
-"superhero",
-"supernatural",
-"exorcism",
-"archangel gabriel",
-"holy water",
-"redemption",
-"based on comic",
-"lucifer"
-],
-"mc": "50",
-"plot": "John Constantine has literally been to Hell and back. When he teams up with a policewoman to solve the mysterious suicide of her twin sister, their investigation takes them through the world of demons and angels that exists beneath the landscape of contemporary Los Angeles.",
-"rated": "R",
-"rt": "47%",
-"tagline": "Hell wants him. Heaven won't take him. Earth needs him.",
-"tmdb": "movie/561",
-"trailer": "https://www.youtube.com/watch?v=819JCbGfZpg",
-"v": 4,
-"writers": [
-"Kevin Brodbin",
-"Frank A. Cappello"
-]
-},
 "tt0361748": {
 "awards": "Won 1 Oscar. 134 wins & 173 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/bMJxwgLyD47CDQ6BFCT2AMMlID7.jpg",
@@ -8455,69 +8398,6 @@
 "tmdb": "tv/95479",
 "trailer": "https://www.youtube.com/watch?v=VpO6APNqY1c",
 "v": 4
-},
-"tt12412888": {
-"awards": "2 wins & 3 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/xuLA0pii2IMJW2puT7EvJtgpg0H.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 110000000,
-"o": 1,
-"r": "2022-03-30",
-"u": 190872904,
-"w": 405421518
-},
-"cast": [
-"Ben Schwartz",
-"James Marsden",
-"Tika Sumpter",
-"Colleen O'Shaughnessey",
-"Idris Elba",
-"Jim Carrey",
-"Natasha Rothwell",
-"Adam Pally"
-],
-"collection": {
-"id": 720879,
-"name": "Sonic the Hedgehog Collection"
-},
-"crew": [
-"Jeff Fowler"
-],
-"fetched": "2026-12-14",
-"g": [
-"Action",
-"Adventure",
-"Family",
-"Comedy"
-],
-"keywords": [
-"mad scientist",
-"sequel",
-"revenge",
-"based on video game",
-"duringcreditsstinger",
-"hedgehog",
-"live action and animation",
-"relaxed",
-"joyous",
-"bold",
-"cheerful",
-"enthusiastic"
-],
-"mc": "47",
-"plot": "After settling in Green Hills, Sonic is eager to prove he has what it takes to be a true hero. His test comes when Dr. Robotnik returns, this time with a new partner, Knuckles, in search for an emerald that has the power to destroy civilizations. Sonic teams up with his own sidekick, Tails, and together they embark on a globe-trotting journey to find the emerald before it falls into the wrong hands.",
-"rated": "PG",
-"rt": "69%",
-"tagline": "Welcome to the next level.",
-"tmdb": "movie/675353",
-"trailer": "https://www.youtube.com/watch?v=47r8FXYZWNU",
-"v": 4,
-"writers": [
-"Pat Casey",
-"Josh Miller",
-"John Whittington"
-]
 },
 "tt12593682": {
 "awards": "2 wins & 21 nominations total",
