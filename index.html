@@ -5258,7 +5258,7 @@ function openDetail(i) {
   const all = [i, ...logs, listed, sugg].filter(Boolean);
   const pick = f => { for (const x of all) { const v = f(x); if (v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && !v.length) && !Number.isNaN(v)) return v; } return null; };
   const d = Object.assign({}, ...all.map(detailOf).reverse());       // the clicked item's details win
-  const imdb = pick(x => /^tt\d+$/.test(x.imdb || "") ? x.imdb : null);
+  const imdb = pick(x => /^tt\d+$/.test(x.imdb || "") ? x.imdb : null) || (/^tt\d+$/.test(d.imdb || "") ? d.imdb : null);
   const poster = pick(x => posterOk(x.poster) ? x.poster : null);
   const year = tv ? pick(x => x.aired) || pick(x => x.year) : pick(x => x.year);
   const runtime = pick(x => x.runtime) || d.runtime || null, genres = pick(x => x.genres) || d.genres || null, country = pick(x => x.country) || d.country || null;
