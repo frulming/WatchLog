@@ -352,7 +352,7 @@ def kind_of(issue):
     for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
-                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("save top:", "save-top"), ("update settings:", "settings"),
+                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("save top:", "save-top"), ("rate seen:", "rate-seen"), ("update settings:", "settings"),
                          ("dismiss suggestion:", "dismiss-suggestion"), ("unhide suggestion:", "unhide-suggestion"), ("save push:", "save-push"), ("save list:", "save-list"),
                          ("delete list:", "delete-list"), ("save likes:", "save-likes"),
                          ("import letterboxd:", "import-letterboxd")):
@@ -1292,6 +1292,32 @@ def save_hidden(h):
         f.write("\n")
 
 
+def rate_seen(form):
+    """Set (or clear) the rating on a title in your Seen it list. Not counted toward any year."""
+    tid = (form.get("TMDB ID", "") or "").strip()
+    typ = "TV" if norm(form.get("Type", "")) in ("tv", "tv show", "series") else "Movie"
+    raw = (form.get("Rating", "") or "").strip()
+    rating = None
+    if raw:
+        try:
+            rating = round(float(raw) * 2) / 2
+        except ValueError:
+            raise Problem(f"Rating should be a number from 0.5 to 10 (got '{raw}').")
+        if not 0 < rating <= 10:
+            raise Problem(f"Rating should be from 0.5 to 10 (got '{raw}').")
+    hidden = load_hidden()
+    hit = next((e for e in hidden["seen"] if str(e.get("tmdb")) == tid and (not e.get("type") or e.get("type") == typ)), None)
+    if not hit:
+        raise Problem("That title isn't on your Seen it list anymore. Refresh the dashboard.")
+    if rating:
+        hit["rating"] = rating
+    else:
+        hit.pop("rating", None)
+    save_hidden(hidden)
+    title = hit.get("title") or tid
+    return f"✅ Rated **{title}** {rating / 2:g}★ (seen before)." if rating else f"✅ Cleared the rating on **{title}**."
+
+
 def unhide_suggestion(form):
     """Undo "Seen it" / "Not interested": the title can be suggested again."""
     tid = (form.get("TMDB ID", "") or "").strip()
@@ -1567,7 +1593,7 @@ def from_issue():
     handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv, "finish-movie": finish_movie,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
-               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions, "save-top": save_top,
+               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions, "save-top": save_top, "rate-seen": rate_seen,
                "settings": update_settings, "dismiss-suggestion": dismiss_suggestion, "unhide-suggestion": unhide_suggestion, "save-push": save_push,
                "save-list": save_list, "delete-list": delete_list, "save-likes": save_likes,
                "import-letterboxd": import_letterboxd}.get(kind)
