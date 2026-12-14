@@ -245,7 +245,24 @@
   .dir-name { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--text-primary); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
   .dir-row.open .dir-missed { margin: 10px 0 4px 20px; }
   .fold-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
-  #franch .fr-row { padding: 8px 0; } #franch .fr-top { margin-bottom: 0; } #franch .fr-row.open .fr-top { margin-bottom: 8px; }
+  #franch .fr-row { padding: 0; } #franch .fr-row.open { padding-bottom: 10px; }
+  #franch .fr-top { display: grid; grid-template-columns: 14px 64px minmax(0, 1.4fr) 52px minmax(60px, 1fr) minmax(0, 220px); gap: 12px; align-items: center;
+                    min-height: 60px; margin: 0; padding: 6px 4px; border-radius: 8px; flex-wrap: nowrap; }
+  #franch .fr-top:hover { background: color-mix(in srgb, var(--text-primary) 4%, transparent); }
+  #franch .fr-top .chev { font-size: 13px; color: var(--text-secondary); }
+  .fr-stack { position: relative; height: 48px; display: block; }
+  .fr-stack img, .fr-stack .thumb { position: absolute; top: 0; width: 32px; height: 48px; object-fit: cover; border-radius: 4px; box-shadow: -3px 0 6px rgba(0,0,0,.45); background: var(--surface-0); }
+  .fr-stack img:nth-child(1), .fr-stack .thumb { left: 0; } .fr-stack img:nth-child(2) { left: 15px; } .fr-stack img:nth-child(3) { left: 30px; }
+  .fr-name { font-size: 14.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #franch .fr-n { text-align: right; color: var(--text-primary); font-variant-numeric: tabular-nums; font-size: 13px; }
+  #franch .fr-bar { max-width: none; height: 6px; }
+  .fr-next { min-width: 0; display: flex; justify-content: flex-end; }
+  #franch .fr-add, .fr-cut { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+  .fr-done { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; } .fr-done-head h3 { margin: 0; font-size: 14px; }
+  @media (max-width: 640px) {
+    #franch .fr-top { grid-template-columns: 12px 52px minmax(0, 1fr) 40px; row-gap: 6px; }
+    #franch .fr-bar { grid-column: 3 / 5; } #franch .fr-next { grid-column: 3 / 5; justify-content: flex-start; }
+  }
   .dir-missed { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 110px)); gap: 10px; }
   @media (max-width: 640px) { .dir-row { grid-template-columns: 1fr; } }
   .fix-list { display: flex; flex-direction: column; }
@@ -275,6 +292,50 @@
   .hr-bars span { display: block; width: 100%; border-radius: 3px; } .hr-col small { color: var(--text-secondary); font-size: 11px; } .hr-v { font-weight: 600; }
   .hr-m { background: var(--series-1); } .hr-s { background: #2a9a7a; }
   .hr-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-left: 4px; }
+  /* More ▾ (phones) */
+  .more-tab { display: none; }
+  .more-menu { position: fixed; z-index: 60; min-width: 200px; padding: 6px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+  .more-menu button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 0; border-radius: 8px; background: none; color: var(--text-primary); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+  .more-menu button:hover, .more-menu button[aria-current] { background: color-mix(in srgb, var(--series-1) 18%, transparent); }
+  @media (max-width: 760px) {
+    #viewtabs .tab[data-view="suggested"], #viewtabs .tab[data-view="newweek"], #viewtabs .tab[data-view="leaving"], #viewtabs .tab[data-view="overview"] { display: none; }
+    #viewtabs .more-tab { display: inline-flex; align-items: center; gap: 2px; }
+    #viewtabs { justify-content: space-between; }
+    #viewtabs > .tab.tab { padding: 8px 7px; font-size: 13.5px; }
+    #viewtabs.tabs { gap: 0; width: 100%; }
+    #viewtabs .tab .tab-n { margin-left: 4px; }
+  }
+  /* One look for "+ To Watch" everywhere */
+  .ps-add, .dz-add, .fr-add, [data-sgadd], [data-aradd], [data-goadd], [data-padd], [data-stnext], .go-acts .btn.ghost, .sg-a .btn.ghost {
+    font: inherit; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-0); color: var(--text-primary); cursor: pointer; line-height: 1.2; }
+  .ps-add:hover, .dz-add:hover, .fr-add:hover, [data-sgadd]:hover, [data-aradd]:hover, [data-goadd]:hover, [data-padd]:hover, .go-acts .btn.ghost:hover, .sg-a .btn.ghost:hover { border-color: var(--series-1); }
+  /* Posters lift a little under the pointer */
+  @media (hover: hover) {
+    .pick-tile img, .sg .pbtn img, .ltile .pbtn img, .dz-tile .pick-tile img, .ps-tile .pick-tile img, .wall img, .go-tile .pbtn img {
+      transition: transform .15s ease, box-shadow .15s ease; }
+    .pick-tile:hover img, .sg .pbtn:hover img, .ltile .pbtn:hover img, .ps-tile .pick-tile:hover img, .go-tile .pbtn:hover img {
+      transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,.4); }
+  }
+  /* Loading placeholders */
+  .skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 14px 12px; margin-top: 8px; }
+  .skel { display: flex; flex-direction: column; gap: 6px; }
+  .skel i, .skel b { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--border) 0%, color-mix(in srgb, var(--border) 40%, transparent) 50%, var(--border) 100%); background-size: 200% 100%; animation: skel 1.2s ease-in-out infinite; }
+  .skel i { aspect-ratio: 2 / 3; } .skel b { height: 10px; width: 80%; } .skel b + b { width: 50%; }
+  @keyframes skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  @media (prefers-reduced-motion: reduce) { .skel i, .skel b { animation: none; } }
+  /* Same row look for Leaving soon, the Jellyfin queue and Fix-ups */
+  .go-row { min-height: 84px; padding: 8px 6px; border-radius: 8px; }
+  .go-row:hover { background: color-mix(in srgb, var(--text-primary) 4%, transparent); }
+  .go-row > .cal-events { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 260px; }
+  .go-acts { flex: 0 0 auto; display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+  .fix-row { min-height: 60px; padding: 6px 6px; border-radius: 8px; }
+  .fix-row:hover { background: color-mix(in srgb, var(--text-primary) 4%, transparent); }
+  .fix-row .pbtn { padding: 0; border: 0; background: none; cursor: pointer; flex: none; }
+  .fix-row .pbtn img, .fix-row .pbtn .thumb { width: 32px; height: 48px; border-radius: 4px; object-fit: cover; display: block; background: var(--surface-0); }
+  /* Headings: one size for every section title */
+  .w-head h2, .sec-toggle h2, .card h2 { font-size: 16px; }
+  .still-sum { color: var(--text-secondary); font-size: 13px; }
   .eprog { margin-top: 5px; } .eprog small { color: var(--text-secondary); font-size: 12px; }
   .eprog-bar { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; margin-bottom: 3px; max-width: 220px; }
   .eprog-bar span { display: block; height: 100%; background: var(--series-1); border-radius: 3px; }
@@ -1122,7 +1183,9 @@
     <button class="tab" role="tab" data-view="leaving">Leaving soon<span class="tab-n" id="go-count" ></span></button>
     <button class="tab" role="tab" data-view="lists">Lists</button>
     <button class="tab" role="tab" data-view="overview">Overview</button>
+    <button class="tab more-tab" type="button" id="more-tab" aria-haspopup="menu" aria-expanded="false"><span id="more-label">More</span><span class="tab-n" id="more-count"></span> ▾</button>
   </div>
+  <div class="more-menu" id="more-menu" role="menu" hidden></div>
 
   <div id="error" class="error" hidden></div>
   <div class="dock" id="dock" aria-live="polite">
@@ -1977,6 +2040,32 @@ function showTip(el, html) {
 }
 const hideTip = () => { tip.style.opacity = 0; };
 
+// ---------- Phone tabs: the main five, the rest under More ▾ ----------
+const MORE_VIEWS = ["suggested", "newweek", "leaving", "overview"];
+function syncMoreTab() {
+  const on = MORE_VIEWS.includes(state.view), cur = on && document.querySelector(`.tab[data-view="${state.view}"]`);
+  $("#more-label").textContent = on ? ({ suggested: "Suggested", newweek: "New", leaving: "Leaving", overview: "Overview" })[state.view] : "More";
+  $("#more-tab").setAttribute("aria-selected", String(!!on));
+  const n = ["#sg-count", "#nw-count", "#go-count"].reduce((t, id) => t + (parseInt($(id).textContent, 10) || 0), 0);
+  $("#more-count").textContent = !on && n ? String(n) : "";
+  $("#more-count").classList.toggle("urgent", !on && $("#go-count").classList.contains("urgent"));
+}
+function closeMore() { $("#more-menu").hidden = true; $("#more-tab").setAttribute("aria-expanded", "false"); }
+$("#more-tab").onclick = e => {
+  e.stopPropagation();
+  const m = $("#more-menu");
+  if (!m.hidden) { closeMore(); return; }
+  m.innerHTML = MORE_VIEWS.map(v => { const t = document.querySelector(`.tab[data-view="${v}"]`), c = t.querySelector(".tab-n");
+    return `<button type="button" role="menuitem" data-morev="${v}"${state.view === v ? ` aria-current="page"` : ""}>${esc(t.childNodes[0].textContent.trim())}${c && c.textContent ? `<span class="tab-n${c.classList.contains("urgent") ? " urgent" : ""}">${esc(c.textContent)}</span>` : ""}</button>`; }).join("");
+  const r = $("#more-tab").getBoundingClientRect();
+  m.style.top = `${r.bottom + 6}px`; m.style.right = `${Math.max(8, window.innerWidth - r.right)}px`;
+  m.hidden = false; $("#more-tab").setAttribute("aria-expanded", "true");
+  m.querySelectorAll("[data-morev]").forEach(b => b.onclick = () => { closeMore(); document.querySelector(`.tab[data-view="${b.dataset.morev}"]`).click(); });
+};
+document.addEventListener("click", e => { if (!e.target.closest("#more-menu")) closeMore(); });
+window.addEventListener("scroll", closeMore, { passive: true });
+["#sg-count", "#nw-count", "#go-count"].forEach(id => new MutationObserver(syncMoreTab).observe($(id), { childList: true, characterData: true, subtree: true, attributes: true }));
+
 // ---------- Rendering ----------
 function render() {
   try { renderMosaic(); } catch {}
@@ -1984,7 +2073,8 @@ function render() {
   const isList = LIST_VIEWS.includes(state.view);
   try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}${state.view === "overview" ? "&scope=" + scope : ""}${state.view === "lists" && openListId ? "&list=" + encodeURIComponent(openListId) : ""}`); } catch {}
   document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === state.view)));
-  const bar = $("#viewtabs"), act = bar.querySelector('[aria-selected="true"]');
+  try { syncMoreTab(); } catch {}
+  const bar = $("#viewtabs"), act = [...bar.querySelectorAll('[aria-selected="true"]')].find(t => t.offsetParent);
   if (act && bar.scrollWidth > bar.clientWidth) {
     const left = act.offsetLeft - (bar.clientWidth - act.offsetWidth) / 2;
     if (act.offsetLeft < bar.scrollLeft || act.offsetLeft + act.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left, behavior: "smooth" });
@@ -2598,6 +2688,7 @@ function franchiseRows() {
 }
 // Lists → Franchises (renders into #franch inside the Lists tab). Each series folds; all closed when the page loads.
 const frOpen = new Set();
+let frDoneOpen = false;
 function renderFranchises() {
   const el = $("#franch");
   if (!el) return;
@@ -2605,18 +2696,21 @@ function renderFranchises() {
   if (!rows.length) { el.innerHTML = `<div class="sg-empty">Film series show up here once you've logged a movie that's part of one (Bond, Fast &amp; Furious…).</div>`; return; }
   const going = rows.filter(r => r.seen < r.total).length;
   const allOpen = rows.every(r => frOpen.has(r.cid));
-  const head = `<div class="fold-head"><p class="note">${[going ? `${going} in progress` : "", rows.length - going ? `${rows.length - going} finished` : ""].filter(Boolean).join(" · ")}. Closest to finished first.</p>
+  const head = `<div class="fold-head"><p class="note">${going} in progress, closest to finished first. Hover a poster (or tap ⋯) for To Watch, Seen it or Not interested.</p>
     <button class="link" type="button" id="fr-all">${allOpen ? "Collapse all" : "Expand all"}</button></div>`;
-  const shown = rows;
+  const done = rows.filter(r => r.seen >= r.total), shown = rows.filter(r => r.seen < r.total);
   const listed = x => towatch.some(t => t.type === "Movie" && (String(t.tmdb || "") === x.p.tmdb || (normTitle(t.title) === normTitle(x.p.title) && String(t.year) === x.p.year)));
-  el.innerHTML = head + `<p class="note sec-sub">Film series you've started. Click a poster for details; hover one (or tap ⋯) for To Watch, Seen it or Not interested. ✓ means you've logged it.</p>
-    <div class="fr-list">${shown.map(r => {
+  const row = r => {
       const nx = r.next, nxOn = nx && listed(nx);
       const open = frOpen.has(r.cid);
-      return `<div class="fr-row${open ? " open" : ""}"><div class="fr-top" data-frtog="${esc(r.cid)}" role="button" tabindex="0" aria-expanded="${open}"><span class="chev" aria-hidden="true">▸</span><b>${esc(r.name)}</b><span class="fr-n">${r.seen} of ${r.total}</span>
+      const stack = r.parts.filter(x => posterOk(x.p.poster)).slice(0, 3);
+      return `<div class="fr-row${open ? " open" : ""}"><div class="fr-top" data-frtog="${esc(r.cid)}" role="button" tabindex="0" aria-expanded="${open}" title="${open ? "Hide" : "Show"} the films">
+          <span class="chev" aria-hidden="true">▸</span>
+          <span class="fr-stack" aria-hidden="true">${stack.map(x => `<img src="${esc(x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join("") || `<span class="thumb"></span>`}</span>
+          <b class="fr-name">${esc(r.name)}</b><span class="fr-n">${r.seen} / ${r.total}</span>
           <div class="eprog-bar fr-bar"><span style="width:${(r.seen / r.total * 100).toFixed(1)}%"></span></div>
-          ${!nx ? `<span class="pill ok-pill">All seen ✓</span>` : nxOn ? `<span class="tiny">Next: ${esc(nx.p.title)} · on To Watch</span>`
-            : slug ? `<button class="btn ghost fr-add" type="button" data-fradd2="${esc(r.cid)}|${nx.n}" title="Add ${esc(nx.p.title)} to To Watch">＋ Next: ${esc(nx.p.title)}</button>` : `<span class="tiny">Next: ${esc(nx.p.title)}</span>`}</div>
+          <span class="fr-next">${!nx ? `<span class="pill ok-pill">All seen ✓</span>` : nxOn ? `<span class="tiny fr-cut" title="${esc(nx.p.title)} is on your To Watch">★ ${esc(nx.p.title)} on To Watch</span>`
+            : slug ? `<button class="btn ghost fr-add" type="button" data-fradd2="${esc(r.cid)}|${nx.n}" title="Add ${esc(nx.p.title)} to To Watch">＋ ${esc(nx.p.title)}</button>` : `<span class="tiny fr-cut">Next: ${esc(nx.p.title)}</span>`}</span></div>
         ${!open ? "" : `<div class="fr-strip">${r.parts.map(x => {
           const ref = `${r.cid}|${x.n}`, onList = listed(x);
           // Hover (or ⋯ on touch) for anything not logged: + To Watch, Seen it, Not interested, or undo those.
@@ -2629,7 +2723,11 @@ function renderFranchises() {
           return `<div class="fr-part${x.skip ? " skip" : ""}">
           <button class="pick-tile${x.seen ? " seen" : ""}${x.out ? "" : " soon"}" type="button" data-dk="colpart" data-dr="${esc(ref)}" title="${esc(x.p.title)}${x.p.year ? ` (${x.p.year})` : " (coming)"}${x.marked ? " · marked as seen" : x.skip ? " · not interested" : ""}">
           ${posterOk(x.p.poster) ? `<img src="${esc(x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(x.p.title)}</span>`}
-          ${x.logged ? `<span class="lcheck" title="Watched">✓</span>` : x.marked ? `<span class="lcheck marked" title="Marked as seen">✓</span>` : x.skip ? `<span class="lcheck skipx" title="Not interested">✕</span>` : ""}</button>${menu}</div>`; }).join("")}</div>`}</div>`; }).join("")}</div>`;
+          ${x.logged ? `<span class="lcheck" title="Watched">✓</span>` : x.marked ? `<span class="lcheck marked" title="Marked as seen">✓</span>` : x.skip ? `<span class="lcheck skipx" title="Not interested">✕</span>` : ""}</button>${menu}</div>`; }).join("")}</div>`}</div>`; };
+  el.innerHTML = head + `<div class="fr-list">${shown.map(row).join("") || `<p class="tiny">Every series you've started is finished.</p>`}</div>
+    ${done.length ? `<div class="fr-done${frDoneOpen ? " open" : ""}"><button class="still-toggle fr-done-head" type="button" id="fr-done" aria-expanded="${frDoneOpen}"><h3>Finished</h3><span class="still-sum">${done.length}</span><span class="chev" aria-hidden="true">▸</span></button>
+      ${frDoneOpen ? `<div class="fr-list">${done.map(row).join("")}</div>` : ""}</div>` : ""}`;
+  el.querySelector("#fr-done") && (el.querySelector("#fr-done").onclick = () => { frDoneOpen = !frDoneOpen; renderFranchises(); });
   el.querySelectorAll("[data-frtog]").forEach(t => {
     const go2 = e => { if (e.target.closest("button, a")) return; const k = t.dataset.frtog; frOpen.has(k) ? frOpen.delete(k) : frOpen.add(k); renderFranchises(); };
     t.onclick = go2; t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go2(e); } };
@@ -2938,9 +3036,11 @@ function likedPeople() {
   }
   return out;
 }
+// Gray poster shapes while something loads, instead of "Loading…".
+const skeletonGrid = n => `<div class="skel-grid" aria-label="Loading" role="status">${Array.from({ length: n }, () => `<span class="skel"><i></i><b></b><b></b></span>`).join("")}</div>`;
 function needPeople(el, render) {
   if (peopleData) return false;
-  el.insertAdjacentHTML("beforeend", `<p class="tiny">Loading…</p>`);
+  el.insertAdjacentHTML("beforeend", skeletonGrid(8));
   loadPeople().then(render);
   return true;
 }
@@ -3052,6 +3152,7 @@ function renderFixups() {
     ${fixKind === "date" ? `<p class="tiny">Entries from before you tracked dates count toward the year they're logged in, so these are optional.</p>` : ""}
     ${fixKind === "cover" ? `<p class="tiny">Covers are filled in from TMDB by the daily refresh when it has one; ✎ lets you paste an IMDb link to rematch.</p>` : ""}
     <div class="fix-list">${cur.list.slice(0, 60).map((i, n) => `<div class="fix-row">
+      <button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button><small>${esc([i.kind === "season" ? `Season ${i.season}` : i.year, i.kind === "movie" ? "Movie" : "TV"].filter(Boolean).join(" · "))}</small>
       ${slug ? `<button class="edit-btn" type="button" data-fixed="${n}" aria-label="Edit ${esc(i.title)}" title="Edit">✎</button>` : ""}</div>`).join("")}</div>
     ${cur.list.length > 60 ? `<p class="tiny">${cur.list.length - 60} more after these.</p>` : ""}`;
@@ -6015,7 +6116,7 @@ function localTitlesWith(name) {
 }
 async function openPerson(name) {
   personState = { name, filter: "all" };
-  $("#ps-body").innerHTML = `<p class="tiny">Loading…</p>`;
+  $("#ps-body").innerHTML = skeletonGrid(12);
   $("#ps-name").textContent = name;
   if (!personDlg.open) personDlg.showModal();
   await loadPeople();
