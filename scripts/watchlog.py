@@ -2833,6 +2833,54 @@ def oscar_nominees(ceremony, year):
             if val(r, "awardLabel").startswith("Academy Award for")]
 
 
+def wikipedia_wikitext(page):
+    url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "parse", "page": page, "prop": "wikitext", "format": "json", "redirects": 1})
+    req = urllib.request.Request(url, headers={"User-Agent": "WatchLog/1.0 (personal watch log; github.com)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return ((json.load(r).get("parse") or {}).get("wikitext") or {}).get("*", "")
+
+
+def parse_oscar_wikitext(text):
+    """[(category, won, film title, person)] from a ceremony article's nominee lists: the winner is the "*" line,
+    the other nominees "**" lines, the film is the first italic link, a person the link before the dash."""
+    out, cat = [], None
+    link = r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]"
+    for line in text.splitlines():
+        m = re.search(r"\[\[Academy Award for ([^\]|]+)(?:\|[^\]]*)?\]\]", line)
+        if m and "Award category" in line or (m and line.lstrip().startswith(("!", "|", "{{"))):
+            cat = m.group(1).strip()
+            continue
+        st = re.match(r"^(\*+)\s*(.*)", line)
+        if not cat or not st:
+            continue
+        body = st.group(2)
+        film = re.search(r"(?<!')(?:'{2}|'{5})" + link, body)
+        if not film:
+            continue
+        title = (film.group(2) or re.sub(r"\s*\((?:\d{4} )?film\)$", "", film.group(1))).strip()
+        person = ""
+        first = re.search(link, body)
+        if first and first.start() < film.start() and "–" in body[first.end():film.start()] + "–":
+            person = (first.group(2) or first.group(1)).strip()
+        out.append((cat, len(st.group(1)) == 1, title, person))
+    return out
+
+
+def oscar_nominees_wikipedia(ceremony, year):
+    """Same shape as oscar_nominees, from the Wikipedia article (IMDb IDs found through TMDB)."""
+    rows = parse_oscar_wikitext(wikipedia_wikitext(ceremony))
+    ids, out = {}, []
+    for cat, won, title, person in rows:
+        if title not in ids:
+            kind, tid = tmdb_find(title, "Movie", str(year - 1))
+            info = tmdb_details(kind, tid) if tid else None
+            ids[title] = (info or {}).get("imdb", "")
+            time.sleep(0.03)
+        if re.fullmatch(r"tt\d+", ids[title] or ""):
+            out.append({"imdb": ids[title], "title": title, "award": f"Academy Award for {cat}", "won": won, "person": person})
+    return out
+
+
 def awards():
     if not TMDB_KEY:
         sys.exit("TMDB_API_KEY secret is not set.")
@@ -2840,19 +2888,28 @@ def awards():
     have = load_json(AWARDS_JSON) or {}
     # The ceremony is in late winter: until April, this year's; after that, next year's (nominations in January).
     year = now.year if now.month <= 4 else now.year + 1
-    found = None
+    found, notes = None, []
     for y in (year, year - 1):
         name = f"{ordinal(y - 1928)} Academy Awards"
-        try:
-            noms = oscar_nominees(name, y)
-        except Exception as e:                  # Wikidata busy: keep what we have
-            print(f"Awards: couldn't reach Wikidata ({e}).")
-            return
-        if len({n["imdb"] for n in noms}) >= 5:
-            found = (name, y, noms)
+        for source, get in (("Wikidata", lambda: oscar_nominees(name, y)), ("Wikipedia", lambda: oscar_nominees_wikipedia(name, y))):
+            try:
+                noms = get()
+            except Exception as e:
+                notes.append(f"{name} on {source}: {type(e).__name__}: {e}")
+                continue
+            count = len({n["imdb"] for n in noms})
+            notes.append(f"{name} on {source}: {count} films")
+            if count >= 5:
+                found = (name, y, noms)
+                break
+        if found:
             break
+    print("Awards: " + "; ".join(notes))
     if not found:
-        print("Awards: no nominees found yet.")
+        if not have.get("films"):              # nothing to show yet: say why, so the page can too
+            with open(AWARDS_JSON, "w", encoding="utf-8") as fh:
+                json.dump({"checked": now.isoformat(), "films": [], "notes": notes}, fh, ensure_ascii=False, indent=0)
+                fh.write("\n")
         return
     name, y, noms = found
     old = {f["imdb"]: f for f in have.get("films") or []} if have.get("ceremony") == name else {}
