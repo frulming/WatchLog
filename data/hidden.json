@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "1234821",
+   "title": "Jurassic World Rebirth",
+   "type": "Movie",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/1RICxzeoNCAO5NpcRMIgg1XT6fm.jpg",
+   "date": "2026-12-14",
+   "rating": 6.0
+  },
+  {
    "tmdb": "1233413",
    "title": "Sinners",
    "type": "Movie",
