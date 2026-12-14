@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "365222",
+   "title": "Ip Man 3",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/8PvinaGEqzf1rrfFAxiXujJnCtI.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "1213",
    "title": "The Talented Mr. Ripley",
    "type": "Movie",
@@ -150,14 +158,6 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/3zbb5XD0hEA8IpAcUmv1J9Rej3B.jpg",
-   "date": "2026-12-08"
-  },
-  {
-   "tmdb": "365222",
-   "title": "Ip Man 3",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/8PvinaGEqzf1rrfFAxiXujJnCtI.jpg",
    "date": "2026-12-08"
   },
   {
