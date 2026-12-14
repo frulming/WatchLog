@@ -1260,12 +1260,21 @@ def dismiss_suggestion(form):
     typ = "TV" if norm(form.get("Type", "")) in ("tv", "tv show", "series") else "Movie" if form.get("Type") else ""
     entry = {"tmdb": tid, "title": title, "type": typ, "year": (form.get("Year", "") or "")[:4],
              "poster": form.get("Poster", "") if (form.get("Poster", "") or "").startswith("https://") else "", "date": today().isoformat()}
+    if seen:            # a rating for something seen before this log: kept with it, not counted toward any year
+        try:
+            r = float(form.get("Rating", "") or "")
+            if 0 < r <= 10:
+                entry["rating"] = round(r * 2) / 2
+        except ValueError:
+            pass
     hidden = load_hidden()
     for k in ("seen", "dismissed"):
         hidden[k] = [e for e in hidden[k] if str(e.get("tmdb")) != tid]
     hidden[field].insert(0, entry)
     save_hidden(hidden)
     drop_suggestion(tmdb_id=tid)
+    if seen and entry.get("rating"):
+        return f"✅ Noted that you've seen **{title or tid}** ({entry['rating'] / 2:g}★); it won't be suggested again."
     return f"✅ Noted that you've seen **{title or tid}**; it won't be suggested again." if seen else f"✅ Won't suggest **{title or tid}** again."
 
 
