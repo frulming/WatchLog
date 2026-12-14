@@ -352,7 +352,7 @@ def kind_of(issue):
     for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
-                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("update settings:", "settings"),
+                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("save top:", "save-top"), ("update settings:", "settings"),
                          ("dismiss suggestion:", "dismiss-suggestion"), ("unhide suggestion:", "unhide-suggestion"), ("save push:", "save-push"), ("save list:", "save-list"),
                          ("delete list:", "delete-list"), ("save likes:", "save-likes"),
                          ("import letterboxd:", "import-letterboxd")):
@@ -1017,6 +1017,37 @@ def bulk_suggestions(form):
     return f"✅ {verb}: {shown}.{note}"
 
 
+TOP_JSON = os.path.join(DATA, "top10.json")
+
+
+def save_top(form):
+    """Your ranked top 10 for a year (Overview → Top 10), movies and TV kept apart: data/top10.json."""
+    year = (form.get("Year", "") or "").strip()
+    kind = norm(form.get("Kind", ""))
+    if not re.fullmatch(r"\d{4}", year) or kind not in ("movies", "tv"):
+        raise Problem("The top 10 needs a year and Movies or TV.")
+    try:
+        items = json.loads(form.get("Items", "") or "[]")
+    except ValueError:
+        raise Problem("The ranking couldn't be read. Refresh the dashboard and try again.")
+    if not isinstance(items, list):
+        raise Problem("The ranking couldn't be read. Refresh the dashboard and try again.")
+    clean = []
+    for it in items[:10]:
+        k, t = str((it or {}).get("k") or "").strip()[:160], str((it or {}).get("t") or "").strip()[:200]
+        if k and k not in [c["k"] for c in clean]:
+            clean.append({"k": k, "t": t})
+    data = load_json(TOP_JSON) or {}
+    data.setdefault(year, {})[kind] = clean
+    data[year][f"{kind}_saved"] = today().isoformat()
+    with open(TOP_JSON, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+    if not clean:
+        return f"✅ Cleared your {year} top 10 ({'TV' if kind == 'tv' else 'movies'})."
+    return f"✅ Saved your {year} top 10 ({'TV' if kind == 'tv' else 'movies'}): " + ", ".join(f"{n}. **{c['t']}**" for n, c in enumerate(clean, 1)) + "."
+
+
 def clear_from_towatch(form):
     """After logging something you watched from the To Watch tab, take it off the list."""
     if not form.get("From To Watch"):
@@ -1527,7 +1558,7 @@ def from_issue():
     handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv, "finish-movie": finish_movie,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
-               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions,
+               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions, "save-top": save_top,
                "settings": update_settings, "dismiss-suggestion": dismiss_suggestion, "unhide-suggestion": unhide_suggestion, "save-push": save_push,
                "save-list": save_list, "delete-list": delete_list, "save-likes": save_likes,
                "import-letterboxd": import_letterboxd}.get(kind)
