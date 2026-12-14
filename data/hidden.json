@@ -467,6 +467,70 @@
  ],
  "dismissed": [
   {
+   "tmdb": "46296",
+   "title": "Spartacus",
+   "type": "TV",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/c2GKN4VHCj1dnjFMANRpGkCVBae.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "30977",
+   "title": "A Certain Scientific Railgun",
+   "type": "TV",
+   "year": "2009",
+   "poster": "https://image.tmdb.org/t/p/w342/dZt1dqw0K4JGhwcqTh8yExHYK9w.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "3346",
+   "title": "Petticoat Junction",
+   "type": "TV",
+   "year": "1963",
+   "poster": "https://image.tmdb.org/t/p/w342/lLsan6D6IluDpbaTqZmVPnR5v7g.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "61852",
+   "title": "Henry Danger",
+   "type": "TV",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/f3TEP5SROTpL6e520ohhSNbUv1E.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "59186",
+   "title": "Impractical Jokers",
+   "type": "TV",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/tRLj19YXH9GPiaqlU7GwWyd6G5K.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "69158",
+   "title": "The Good Fight",
+   "type": "TV",
+   "year": "2017",
+   "poster": "https://image.tmdb.org/t/p/w342/8qoOHOfbUbrCcHZnDVxGcwOWinV.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "226285",
+   "title": "Elsbeth",
+   "type": "TV",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/7lnNSbT90qwtrn1h9TvEkVFMz2P.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "46262",
+   "title": "Doc McStuffins",
+   "type": "TV",
+   "year": "2012",
+   "poster": "https://image.tmdb.org/t/p/w342/eeGWJaFkxX0vvOFFpNFXrh9QVxl.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "18759",
    "title": "The Cell 2",
    "type": "Movie",
