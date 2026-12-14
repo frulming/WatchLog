@@ -2297,7 +2297,9 @@ SA_KEY = os.environ.get("STREAMING_AVAILABILITY_KEY", "").strip()
 SA_HOST = "streaming-availability.p.rapidapi.com"
 LEAVING_DAYS = 30          # the API allows at most 31 days ahead
 LEAVING_MAX_PAGES = 8       # per service and change type (25 titles a page)
-SA_BUDGET = 80              # requests per run (the free plan allows 100 a day)
+SA_BUDGET = 40              # requests per check
+LEAVING_EVERY_DAYS = 3      # check every 3 days (dates are known 30 days ahead), not on every run
+SA_MONTH_CAP = 400          # stop for the month after this many requests, to stay inside the free plan
 SA_OPTION_TYPES = {"subscription", "free"}
 
 
@@ -2330,6 +2332,20 @@ def sa_poster(show):
 def leaving():
     if not SA_KEY:
         print("STREAMING_AVAILABILITY_KEY isn't set; skipping Leaving soon. (Free key: rapidapi.com → Streaming Availability.)")
+        return
+    # Keep the API usage low: every few days, and never past the monthly cap (each request is counted in leaving.json).
+    prev = load_json(LEAVING_JSON) or {}
+    month = today().strftime("%Y-%m")
+    month_used = (prev.get("usage") or {}).get(month, 0)
+    try:
+        age = (today() - datetime.date.fromisoformat(prev.get("checked", ""))).days
+    except ValueError:
+        age = 999
+    if "--force" not in sys.argv and age < LEAVING_EVERY_DAYS:
+        print(f"Leaving soon: checked {age} day(s) ago; next check in {LEAVING_EVERY_DAYS - age} day(s). ({month_used} API requests this month.)")
+        return
+    if month_used + SA_BUDGET > SA_MONTH_CAP:
+        print(f"Leaving soon: {month_used} API requests used this month (cap {SA_MONTH_CAP}); waiting for next month.")
         return
     settings = load_settings()
     mine = {norm(x) for x in settings.get("services", [])}
@@ -2399,11 +2415,13 @@ def leaving():
     for b in out.values():
         b.sort(key=lambda x: (x["date"], x["title"].casefold()))
     with open(LEAVING_JSON, "w", encoding="utf-8") as f:
-        json.dump({"checked": today().isoformat(), "days": LEAVING_DAYS, "services": sorted(set(cats.values())), "requests": used,
+        usage = {k: v for k, v in (prev.get("usage") or {}).items() if k >= (today() - datetime.timedelta(days=62)).strftime("%Y-%m")}
+        usage[month] = month_used + used
+        json.dump({"checked": today().isoformat(), "days": LEAVING_DAYS, "services": sorted(set(cats.values())), "requests": used, "usage": usage,
                    "notes": list(dict.fromkeys(notes)), **out},
                   f, indent=1, ensure_ascii=False)
         f.write("\n")
-    print(f"Leaving soon: {len(out['leaving'])} titles; arriving: {len(out['arriving'])} ({used} API requests).")
+    print(f"Leaving soon: {len(out['leaving'])} titles; arriving: {len(out['arriving'])} ({used} API requests; {month_used + used} this month).")
     for n in notes:
         print("  " + n)
 
