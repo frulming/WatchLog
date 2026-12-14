@@ -310,7 +310,7 @@ def kind_of(issue):
     for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
-                         ("delete to watch:", "delete-towatch"), ("update settings:", "settings"),
+                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("update settings:", "settings"),
                          ("dismiss suggestion:", "dismiss-suggestion"), ("unhide suggestion:", "unhide-suggestion"), ("save push:", "save-push"), ("save list:", "save-list"),
                          ("delete list:", "delete-list"), ("save likes:", "save-likes"),
                          ("import letterboxd:", "import-letterboxd")):
@@ -899,6 +899,49 @@ def delete_towatch(form):
     return f"✅ Removed **{gone[0]}** from To Watch."
 
 
+def bulk_towatch(form):
+    """Several To Watch titles at once (Select on the To Watch tab): Next up on/off, Seen it, or Remove."""
+    action = norm(form.get("Action", ""))
+    if action not in ("next", "unnext", "seen", "remove"):
+        raise Problem(f"Unknown bulk action '{form.get('Action', '')}'.")
+    try:
+        items = json.loads(form.get("Items", "") or "[]")
+    except ValueError:
+        raise Problem("The list of titles couldn't be read. Refresh the dashboard and try again.")
+    if not isinstance(items, list) or not items:
+        raise Problem("No titles were picked.")
+    rows = read_csv(TOWATCH_CSV, TOWATCH_HEADER)
+    hits, missing = [], []
+    for it in items[:200]:
+        try:
+            i = find_row(rows, {"Row": str(it.get("row", "")), "Original": json.dumps(it.get("orig") or {})}, TOWATCH_KEYS, "To Watch title")
+        except Problem:
+            missing.append((it.get("orig") or {}).get("Title") or it.get("title") or "?")
+            continue
+        if i not in hits:
+            hits.append(i)
+    if not hits:
+        raise Problem("None of those titles are on To Watch anymore. Refresh the dashboard.")
+    names = [rows[i][0] for i in hits]
+    if action in ("next", "unnext"):
+        for i in hits:
+            rows[i][12] = "Next up" if action == "next" else ""
+    else:
+        gone = [rows[i] for i in hits]
+        for i in sorted(hits, reverse=True):
+            rows.pop(i)
+    write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
+    if action == "seen":           # also on the Seen it list, so it isn't suggested again
+        for r in gone:
+            if r[6].isdigit():
+                dismiss_suggestion({"TMDB ID": r[6], "Title": r[0], "Reason": "seen", "Type": r[1], "Year": r[2], "Poster": r[7]})
+    shown = ", ".join(f"**{n}**" for n in names[:8]) + (f" and {len(names) - 8} more" if len(names) > 8 else "")
+    verb = {"next": "Marked as Next up", "unnext": "No longer Next up", "seen": "Marked as seen and took off To Watch",
+            "remove": "Removed from To Watch"}[action]
+    note = f"\n\nNot found (already changed?): {', '.join(missing)}" if missing else ""
+    return f"✅ {verb}: {shown}.{note}"
+
+
 def clear_from_towatch(form):
     """After logging something you watched from the To Watch tab, take it off the list."""
     if not form.get("From To Watch"):
@@ -1409,7 +1452,7 @@ def from_issue():
     handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv, "finish-movie": finish_movie,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
-               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch,
+               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch,
                "settings": update_settings, "dismiss-suggestion": dismiss_suggestion, "unhide-suggestion": unhide_suggestion, "save-push": save_push,
                "save-list": save_list, "delete-list": delete_list, "save-likes": save_likes,
                "import-letterboxd": import_letterboxd}.get(kind)
