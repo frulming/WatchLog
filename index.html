@@ -228,6 +228,14 @@
   .dz-h { font-size: 14px; margin: 14px 0 8px; } .dz-h small { color: var(--text-secondary); font-weight: 400; }
   .aw-bar { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .aw-bar .eprog-bar { flex: 0 1 240px; margin: 0; }
   .dir-list { display: flex; flex-direction: column; }
+  .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px 12px; margin-top: 8px; }
+  .dir-card { display: flex; flex-direction: column; gap: 3px; background: none; border: 0; padding: 0; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+  .dir-pic { position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; background: var(--border); box-shadow: 0 2px 8px rgba(0,0,0,.25); transition: transform .15s; }
+  .dir-card:hover .dir-pic { transform: translateY(-2px); }
+  .dir-pic img { width: 100%; height: 100%; object-fit: cover; display: block; } .dir-pic .wph { display: grid; place-items: center; height: 100%; padding: 8px; text-align: center; }
+  .dir-prog { position: absolute; left: 8px; right: 8px; bottom: 8px; height: 5px; border-radius: 3px; background: rgba(0,0,0,.55); overflow: hidden; }
+  .dir-prog span { display: block; height: 100%; background: var(--series-1); }
+  .dir-card b { font-size: 13.5px; line-height: 1.25; margin-top: 4px; } .dir-card small { color: var(--text-secondary); font-size: 12px; }
   .dir-row { border-top: 1px solid var(--border); padding: 8px 0; }
   .dir-top, .fr-top { cursor: pointer; user-select: none; }
   .dir-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -573,6 +581,9 @@
   .ps-add { border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); border-radius: 6px; font: inherit; font-size: 11.5px; padding: 3px 6px; cursor: pointer; }
   .ps-add:hover { border-color: var(--series-1); }
   .ps-acts { display: flex; gap: 4px; flex-wrap: wrap; }
+  .rs-dlg { width: min(340px, calc(100vw - 32px)); }
+  .rs-top { display: flex; gap: 12px; align-items: center; } .rs-top img, .rs-top .thumb { width: 46px; height: 69px; border-radius: 5px; object-fit: cover; }
+  .rs-top h2 { margin: 0; font-size: 17px; }
   .ps-tile.skip img, .ps-tile.skip .wph { opacity: .25; filter: grayscale(1); }
   .ps-tile .lcheck.skipx { background: #555; }
   .ps-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 0; flex-wrap: wrap; }
@@ -1359,6 +1370,14 @@
       <button class="tab" role="tab" data-hidtab="dismissed">Not interested <small></small></button>
     </div>
     <div id="hid-body"></div>
+  </div>
+</dialog>
+<dialog id="rate-seen" aria-labelledby="rs-title">
+  <div class="dlg rs-dlg">
+    <div class="rs-top"><span id="rs-poster"></span><div><h2 id="rs-title">Rate it?</h2><p class="tiny" id="rs-sub"></p></div></div>
+    <p class="tiny" style="margin:10px 0 2px">Optional. It's kept with the title but doesn't count toward any year.</p>
+    <input id="rs-rating" class="rating-num" type="number" min="0" max="10" step="0.1" tabindex="-1" aria-hidden="true"><div class="starpick" data-for="rs-rating"></div>
+    <div class="actions"><button class="btn ghost" type="button" id="rs-skip">Skip</button><button class="btn primary" type="button" id="rs-save">Save rating</button></div>
   </div>
 </dialog>
 <dialog id="share" aria-labelledby="sh-title">
@@ -2578,7 +2597,7 @@ function franchiseRows() {
   return rows;
 }
 // Lists → Franchises (renders into #franch inside the Lists tab). Each series folds; all closed when the page loads.
-const frOpen = new Set(), dirOpen = new Set();
+const frOpen = new Set();
 function renderFranchises() {
   const el = $("#franch");
   if (!el) return;
@@ -2956,48 +2975,28 @@ function renderDirectors() {
   const el = $("#directors");
   if (!el) return;                                   // lives on Lists; not on screen
   el.hidden = false;
-  const head = secHead("directors", "Directors", "how much of each filmmaker's work you've seen");
-  if (!secOpen.directors) { el.innerHTML = head; wireSec(el, "directors", renderDirectors); return; }
-  el.innerHTML = head;
-  wireSec(el, "directors", renderDirectors);
+  secHead("directors", "Directors", "");
+  el.innerHTML = "";
   if (needPeople(el, renderDirectors)) return;
   const yNow = new Date().getFullYear();
   const rows = Object.entries(peopleData).filter(([, p]) => p.dept === "Directing").map(([name, p]) => {
     const films = (p.credits || []).filter(c => c.k === "movie" && c.y && +c.y <= yNow && !skipCredit(c));
-    const seen = films.filter(seenCredit);
-    const missed = films.filter(c => !seenCredit(c)).sort((a, b) => (b.r || 0) - (a.r || 0)).slice(0, 4);
-    return { name, p, total: films.length, seen: seen.length, missed };
-  }).filter(r => r.seen >= 2 && r.total >= 3).sort((a, b) => b.seen - a.seen || b.seen / b.total - a.seen / a.total);
-  if (!rows.length) { el.insertAdjacentHTML("beforeend", `<p class="tiny">This fills in once you've seen 2 or more films by the same director.</p>`); return; }
-  const items = new Map();
-  const allOpen = rows.every(r => dirOpen.has(r.name));
-  el.insertAdjacentHTML("beforeend", `<div class="fold-head"><p class="note">${plural(rows.length, "director")} you've seen 2+ films by. Open one for their best-rated films you haven't seen (TMDB rating); click a name for the full filmography.</p>
-      <button class="link" type="button" id="dir-all">${allOpen ? "Collapse all" : "Expand all"}</button></div>
-    <div class="dir-list">${rows.map(r => { const open = dirOpen.has(r.name); return `<div class="dir-row${open ? " open" : ""}">
-      <div class="dir-top" data-dirtog="${esc(r.name)}" role="button" tabindex="0" aria-expanded="${open}"><span class="chev" aria-hidden="true">▸</span>
-        ${r.p.photo ? `<img class="dir-img" src="${esc(r.p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="dir-ph"></span>`}
-        <button class="dir-name" type="button" data-dir="${esc(r.name)}" title="Their filmography">${esc(r.name)}</button>
-        <span class="fr-n">${r.seen} of ${r.total} films</span><span class="eprog-bar fr-bar"><span style="width:${(r.seen / r.total * 100).toFixed(1)}%"></span></span></div>
-      ${!open ? "" : `<div class="dir-missed">${r.missed.map(c => { const x = { kind: "listitem", type: "Movie", title: c.t, year: c.y, tmdb: c.id, poster: tmdbPoster(c.p) }, ref = `m:${c.id}`; items.set(ref, x);
-        return discoTile(x, { ref, sub: c.r ? `★ ${c.r.toFixed(1)}` : "", extra: slug ? `<span class="dz-more"><button class="lnk" type="button" data-dzhide="${esc(ref)}" data-why="seen">✓ Seen it</button><button class="lnk" type="button" data-dzhide="${esc(ref)}" data-why="dismissed">Not interested</button></span>` : "" }); }).join("") || `<span class="tiny">You've seen them all.</span>`}</div>`}</div>`; }).join("")}</div>`);
-  wireDisco(el, items);
+    return { name, p, total: films.length, seen: films.filter(seenCredit).length };
+  }).filter(r => r.seen >= 2 && r.total >= 3);
+  if (!rows.length) { el.innerHTML = `<div class="sg-empty">This fills in once you've seen 2 or more films by the same director.</div>`; return; }
+  const sorts = { seen: (a, b) => b.seen - a.seen || b.seen / b.total - a.seen / a.total, left: (a, b) => (b.total - b.seen) - (a.total - a.seen) || b.seen - a.seen,
+    pct: (a, b) => b.seen / b.total - a.seen / a.total || b.seen - a.seen, name: (a, b) => a.name.localeCompare(b.name) };
+  rows.sort(sorts[dirSort] || sorts.seen);
+  el.innerHTML = `<div class="fold-head"><p class="note">${plural(rows.length, "director")} you've seen 2+ films by. Click one for their films, with ✓ Seen it, Not interested and Select.</p>
+      <select id="dir-sort" aria-label="Sort directors">${[["seen", "Most seen"], ["pct", "Closest to all seen"], ["left", "Most left to see"], ["name", "A–Z"]].map(([k, l]) => `<option value="${k}"${k === dirSort ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+    <div class="dir-grid">${rows.map(r => `<button class="dir-card" type="button" data-dir="${esc(r.name)}" title="${esc(r.name)}: ${r.seen} of ${r.total} films">
+      <span class="dir-pic">${r.p.photo ? `<img src="${esc(r.p.photo.replace("/w185/", "/w342/"))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(r.name)}</span>`}
+        <span class="dir-prog"><span style="width:${(r.seen / r.total * 100).toFixed(1)}%"></span></span>${r.seen === r.total ? `<span class="lcheck" title="All seen">✓</span>` : ""}</span>
+      <b>${esc(r.name)}</b><small>${r.seen} of ${r.total} films</small></button>`).join("")}</div>`;
   el.querySelectorAll("[data-dir]").forEach(b => b.onclick = () => openPerson(b.dataset.dir));
-  el.querySelectorAll("[data-dirtog]").forEach(t => {
-    const go2 = e => { if (e.target.closest("button, a")) return; const k = t.dataset.dirtog; dirOpen.has(k) ? dirOpen.delete(k) : dirOpen.add(k); renderDirectors(); };
-    t.onclick = go2; t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go2(e); } };
-  });
-  el.querySelector("#dir-all").onclick = () => { if (allOpen) dirOpen.clear(); else rows.forEach(r => dirOpen.add(r.name)); renderDirectors(); };
-  // ✓ Seen it / Not interested on a film you haven't seen: the next one moves up; 5 seconds to Undo.
-  el.querySelectorAll("[data-dzhide]").forEach(b => b.onclick = async () => {
-    const x = items.get(b.dataset.dzhide), why = b.dataset.why; if (!x) return;
-    if (!getToken()) { openDlg(addForm); return; }
-    noteHidden(x, why); renderDirectors(); renderHiddenButtons();
-    try {
-      await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Reason", why === "seen" ? "seen" : "not interested"],
-        ["Type", "Movie"], ["Year", String(x.year || "")], ["Poster", x.poster || ""]], why === "seen" ? `${x.title} (seen it)` : `${x.title} (not interested)`, { undo: true });
-    } catch (ex) { unNoteHidden(x.tmdb); renderDirectors(); renderHiddenButtons(); alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
-  });
+  el.querySelector("#dir-sort").onchange = e => { dirSort = e.target.value; try { localStorage.setItem("watchlog-dir-sort", dirSort); } catch {} renderDirectors(); };
 }
+let dirSort = (() => { try { return localStorage.getItem("watchlog-dir-sort") || "seen"; } catch { return "seen"; } })();
 
 // ---------- Rewatch picks ----------
 // Movies you rated 9+ (4.5★) that you haven't watched in 3+ years (or have no date for), streaming on your services now.
@@ -4647,6 +4646,36 @@ async function gh(path, opts = {}) {
 const formBody = fields => fields.map(([k, v]) => `### ${k}\n\n${(v ?? "") === "" ? "_No response_" : v}`).join("\n\n");
 const clean = v => String(v ?? "").replace(/[\r\n#]+/g, " ").replace(/\s+/g, " ").trim();
 
+// "Rate it?" after Seen it. Resolves with a rating out of 10, or null (Skip / closed).
+const rsDlg = $("#rate-seen");
+function askSeenRating(x) {
+  return new Promise(resolve => {
+    $("#rs-title").textContent = `Rate ${x.title || "it"}?`;
+    $("#rs-sub").textContent = [x.year, x.type === "TV" ? "TV" : "", "marked as seen"].filter(Boolean).join(" · ");
+    $("#rs-poster").innerHTML = posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`;
+    $("#rs-rating").value = ""; syncStarPickers();
+    let done = false;
+    const end = v => { if (done) return; done = true; if (rsDlg.open) rsDlg.close(); resolve(v); };
+    $("#rs-skip").onclick = () => end(null);
+    $("#rs-save").onclick = () => { const v = parseFloat($("#rs-rating").value); end(Number.isFinite(v) && v > 0 ? v : null); };
+    rsDlg.onclose = () => end(null);
+    rsDlg.showModal();
+    setTimeout(() => { const st = rsDlg.querySelector(".sp-stars"); st && st.focus(); }, 0);
+  });
+}
+rsDlg.addEventListener("click", e => { if (e.target === rsDlg) rsDlg.close(); });
+function ratePending(tmdb, r) {        // show the rating right away, before the save comes back
+  const p = hidPending(), a = p.add.find(e => e.tmdb === String(tmdb));
+  if (a) { a.rating = r; saveHidPending(p); }
+}
+// A rating you gave something you'd seen before this log (from Seen it), or null.
+function seenBeforeRating(i) {
+  const d = detailOf(i), id = String(i.tmdb || (d.tmdb ? String(d.tmdb).split("/")[1] : "") || "");
+  if (!id) return null;
+  const type = isTVItem(i) ? "TV" : "Movie";
+  const e = hiddenLists().seen.find(x => String(x.tmdb) === id && (!x.type || x.type === type));
+  return e && Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null;
+}
 // One-click changes wait 5 seconds with an Undo link before going to GitHub. Closing the page sends them right away.
 const holds = new Set();
 function holdForUndo(what, secs = 5) {
@@ -4666,6 +4695,12 @@ window.addEventListener("pagehide", () => [...holds].forEach(h => h()));
 const undoneError = () => Object.assign(new Error("Undone"), { undone: true });
 
 async function submitIssue(title, label, fields, describe, opts = {}) {
+  // Any single "Seen it": offer a rating first (optional; kept with the title, not counted toward a year).
+  const fv = k => ((fields || []).find(f => f[0] === k) || [])[1];
+  if (/^Dismiss suggestion: /.test(title) && fv("Reason") === "seen") {
+    const r = await askSeenRating({ title: fv("Title"), year: fv("Year"), poster: fv("Poster"), type: fv("Type") });
+    if (r) { fields = [...fields.filter(f => f[0] !== "Rating"), ["Rating", String(r)]]; ratePending(fv("TMDB ID"), r); describe = `${describe} · ${starsText(r)}`; }
+  }
   if (opts.undo && !(await holdForUndo(describe))) throw undoneError();
   const field = k => ((fields || []).find(f => f[0] === k) || [])[1];
   const bye = /^Delete (movie|TV|to watch|list): /.test(title)
@@ -5244,6 +5279,7 @@ function openDetail(i) {
   const col = !tv && d.collection ? collectionsData[String(d.collection.id)] : null;
   const colSeen = col ? col.parts.filter(seenPart).length : 0;
   const kws = d.keywords || [];
+  const before = rated.length ? null : seenBeforeRating(i);
 
   const history = logs.map(x => {
     let line;
@@ -5305,7 +5341,7 @@ function openDetail(i) {
         ${directors.length ? `<dt>${tv ? "Created by" : "Directed by"}</dt><dd>${who(directors)}</dd>` : ""}
         ${writers.length ? `<dt>Written by</dt><dd>${who(writers)}</dd>` : ""}
         ${cast.length ? `<dt>Cast</dt><dd>${who(cast.slice(0, 8))}</dd>` : ""}
-        ${rated.length || imdbRating || d.rt || d.mc ? `<dt>Ratings</dt><dd>${[rated.length ? `You: ${rated.map(x => starsHTML(x.rating)).join(" ")}` : "", imdbRating ? `IMDb: ${(+imdbRating).toFixed(1)}` : "",
+        ${rated.length || before || imdbRating || d.rt || d.mc ? `<dt>Ratings</dt><dd>${[rated.length ? `You: ${rated.map(x => starsHTML(x.rating)).join(" ")}` : before ? `<span title="Rated when you marked it Seen it; not counted toward a year">You (seen before): ${starsHTML(before)}</span>` : "", imdbRating ? `IMDb: ${(+imdbRating).toFixed(1)}` : "",
             d.rt ? `<span title="Rotten Tomatoes (critics)">🍅 ${esc(d.rt)}</span>` : "", d.mc ? `<span title="Metacritic">Metacritic: ${esc(d.mc)}</span>` : ""].filter(Boolean).join(" · ")}</dd>` : ""}
         ${d.awards ? `<dt>Awards</dt><dd>🏆 ${esc(d.awards)}</dd>` : ""}
         ${!tv ? boxOfficeHTML(d.bo) : ""}
