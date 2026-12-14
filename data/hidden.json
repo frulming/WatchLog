@@ -493,6 +493,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "83533",
+   "title": "Avatar: Fire and Ash",
+   "type": "Movie",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "46296",
    "title": "Spartacus",
    "type": "TV",
