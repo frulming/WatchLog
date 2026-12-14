@@ -1,6 +1,78 @@
 {
  "seen": [
   {
+   "tmdb": "125540",
+   "title": "Marvel Knights: Eternals",
+   "type": "TV",
+   "year": "2014",
+   "poster": "https://image.tmdb.org/t/p/w342/mpgNBgLzu7HWFMH8dPUFM3ADgYs.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "39913",
+   "title": "A Gifted Man",
+   "type": "TV",
+   "year": "2011",
+   "poster": "https://image.tmdb.org/t/p/w342/2G3YfOYTshX9gzlF4oRLeczW8ng.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "713",
+   "title": "Chappelle's Show",
+   "type": "TV",
+   "year": "2003",
+   "poster": "https://image.tmdb.org/t/p/w342/aHpTmNU2wLHokoVpzcnh2VQBJOI.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "6971",
+   "title": "XIII",
+   "type": "TV",
+   "year": "2008",
+   "poster": "https://image.tmdb.org/t/p/w342/bUabEbeborjMYya8YB0xqV8phUc.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "4046",
+   "title": "Spooks",
+   "type": "TV",
+   "year": "2002",
+   "poster": "https://image.tmdb.org/t/p/w342/5kODxCYihuM49oQWke6GfHdsRT6.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "15632",
+   "title": "The Cleveland Show",
+   "type": "TV",
+   "year": "2009",
+   "poster": "https://image.tmdb.org/t/p/w342/Qp4gvTc5Cp15VBdt77oXKQ54xF.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "42295",
+   "title": "Hemlock Grove",
+   "type": "TV",
+   "year": "2013",
+   "poster": "https://image.tmdb.org/t/p/w342/zu3bPbiYPsHt12A0LIPRUASmnqO.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "1705",
+   "title": "Fringe",
+   "type": "TV",
+   "year": "2008",
+   "poster": "https://image.tmdb.org/t/p/w342/sY9hg5dLJ93RJOyKEiu1nAtBRND.jpg",
+   "date": "2026-12-14"
+  },
+  {
+   "tmdb": "4589",
+   "title": "Arrested Development",
+   "type": "TV",
+   "year": "2003",
+   "poster": "https://image.tmdb.org/t/p/w342/p4r4RD7RsNcJVoz0H6z3dBoTBtW.jpg",
+   "date": "2026-12-14"
+  },
+  {
    "tmdb": "10420",
    "title": "The Whitest Kids U' Know",
    "type": "TV",
