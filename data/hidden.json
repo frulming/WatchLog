@@ -113,7 +113,8 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/sQckQRt17VaWbo39GIu0TMOiszq.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 10.0
   },
   {
    "tmdb": "75656",
