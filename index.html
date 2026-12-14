@@ -218,6 +218,8 @@
   .dz-tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 12.5px; }
   .dz-tile .pick-tile img, .dz-tile .pick-tile .wph { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; }
   .dz-tile.dz-seen .pick-tile img { opacity: .6; }
+  .dz-tile.dz-skip .pick-tile img, .dz-tile.dz-skip .pick-tile .wph { opacity: .25; filter: grayscale(1); }
+  .dz-tile .lcheck.skipx { background: #555; }
   #rewatch .dz-tile .pick-tile img { opacity: 1; } #rewatch .dz-tile .lcheck { display: none; }
   .dz-t { font-weight: 600; line-height: 1.25; } .dz-t small { color: var(--text-secondary); font-weight: 400; }
   .dz-sub { color: var(--text-secondary); font-size: 11.5px; line-height: 1.35; }
@@ -2967,19 +2969,40 @@ const loggedImdb = id => /^tt\d+$/.test(id || "") && movies.some(m => m.imdb ===
 const onToWatch = x => towatch.some(t => (/^tt\d+$/.test(x.imdb || "") && t.imdb === x.imdb) || (x.tmdb && String(t.tmdb || "") === String(x.tmdb))
   || (normTitle(t.title) === normTitle(x.title) && (!x.year || !t.year || String(t.year) === String(x.year))));
 const tmdbPoster = p => !p ? "" : /^https?:/.test(p) ? p : `https://image.tmdb.org/t/p/w342${p}`;
-function discoTile(x, { seen = false, badge = "", sub = "", svcs = "", add = true, ref = "", extra = "" } = {}) {
-  const listed = !seen && onToWatch(x);
-  return `<div class="dz-tile${seen ? " dz-seen" : ""}">
+function discoTile(x, { seen = false, skip = false, badge = "", sub = "", svcs = "", add = true, ref = "", extra = "" } = {}) {
+  const listed = !seen && !skip && onToWatch(x);
+  return `<div class="dz-tile${seen ? " dz-seen" : ""}${skip ? " dz-skip" : ""}">
     <button class="pick-tile" type="button" data-dz="${esc(ref)}" title="${esc(x.title)}${x.year ? ` (${x.year})` : ""}">
       ${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(x.title)}</span>`}
-      ${seen ? `<span class="lcheck" title="You've seen it">✓</span>` : ""}${badge}</button>
+      ${seen ? `<span class="lcheck" title="You've seen it">✓</span>` : skip ? `<span class="lcheck skipx" title="Not interested">✕</span>` : ""}${badge}</button>
     <div class="dz-t">${esc(x.title)}${x.year ? ` <small>${esc(x.year)}</small>` : ""}</div>
     ${sub ? `<div class="dz-sub">${sub}</div>` : ""}${svcs ? `<div class="dz-svcs">${svcs}</div>` : ""}
-    ${seen ? "" : listed ? `<span class="tiny">On To Watch</span>` : add && slug ? `<button class="btn ghost dz-add" type="button" data-dzadd="${esc(ref)}">＋ To Watch</button>` : ""}${extra}</div>`;
+    ${seen || skip ? "" : listed ? `<span class="tiny">On To Watch</span>` : add && slug ? `<button class="btn ghost dz-add" type="button" data-dzadd="${esc(ref)}">＋ To Watch</button>` : ""}${extra}</div>`;
 }
 // Wires a section's tiles: click → details, ＋ To Watch → add. items: Map ref → item.
-function wireDisco(el, items) {
+function wireDisco(el, items, rerender) {
   el.querySelectorAll("[data-dz]").forEach(b => b.onclick = () => { const x = items.get(b.dataset.dz); if (x) openDetail(x); });
+  // ✓ Seen it / Not interested (and putting one back): the shared lists at the bottom of To Watch, with Undo.
+  if (rerender) {
+    el.querySelectorAll("[data-dzhide]").forEach(b => b.onclick = async () => {
+      const x = items.get(b.dataset.dzhide), why = b.dataset.why; if (!x || !x.tmdb) return;
+      if (!getToken()) { openDlg(addForm); return; }
+      noteHidden(x, why); rerender(); renderHiddenButtons();
+      try {
+        await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Reason", why === "seen" ? "seen" : "not interested"],
+          ["Type", x.type === "TV" ? "TV" : "Movie"], ["Year", String(x.year || "")], ["Poster", posterOk(x.poster) ? x.poster : ""]], why === "seen" ? `${x.title} (seen it)` : `${x.title} (not interested)`, { undo: true });
+      } catch (ex) { unNoteHidden(x.tmdb); rerender(); renderHiddenButtons(); alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
+    });
+    el.querySelectorAll("[data-dzundo]").forEach(b => b.onclick = async () => {
+      const x = items.get(b.dataset.dzundo); if (!x || !x.tmdb) return;
+      if (!getToken()) { openDlg(addForm); return; }
+      const t = String(x.tmdb), before = JSON.stringify(hidPending());
+      const p = hidPending(); p.add = p.add.filter(a => a.tmdb !== t); p.undo = p.undo.filter(u => u.tmdb !== t); p.undo.push({ tmdb: t, t: Date.now() }); saveHidPending(p);
+      rerender(); renderHiddenButtons();
+      try { await submitIssue(`Unhide suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", t]], `${x.title} (put back)`, { undo: true }); }
+      catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} rerender(); renderHiddenButtons(); alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
+    });
+  }
   el.querySelectorAll("[data-dzadd]").forEach(b => b.onclick = async () => {
     const x = items.get(b.dataset.dzadd); if (!x) return;
     if (!getToken()) { openDlg(addForm); return; }
@@ -3003,23 +3026,30 @@ function renderAwards() {
     wireSec(el, "awards", renderAwards); return;
   }
   const films = a.films.map(f => ({ ...f, kind: "listitem", type: "Movie" }));
-  const bp = films.filter(f => f.cats.some(c => c.c === "Best Picture")), seenBP = bp.filter(f => loggedImdb(f.imdb)).length;
+  // Seen it / Not interested (same lists as everywhere else): marked-seen counts as seen; not interested leaves the count.
+  const loggedF = f => loggedImdb(f.imdb) || related(f).logs.length > 0;
+  const hl = hiddenLists(), hSeen = new Set(hl.seen.map(e => String(e.tmdb))), hNo = new Set(hl.dismissed.map(e => String(e.tmdb)));
+  const marked = f => !loggedF(f) && !!f.tmdb && hSeen.has(String(f.tmdb));
+  const isSeen = f => loggedF(f) || marked(f), skip = f => !isSeen(f) && !!f.tmdb && hNo.has(String(f.tmdb));
+  const bpAll = films.filter(f => f.cats.some(c => c.c === "Best Picture")), bp = bpAll.filter(f => !skip(f)), seenBP = bp.filter(isSeen).length;
   const upcoming = a.year > new Date().getFullYear() || (a.year === new Date().getFullYear() && new Date().getMonth() < 3);
   const head = secHead("awards", `Awards season · ${a.ceremony}`, bp.length ? `seen ${seenBP} of ${bp.length} Best Picture nominees` : `${films.length} nominated films`);
   if (!secOpen.awards) { el.innerHTML = head; wireSec(el, "awards", renderAwards); return; }
   const mine = myServices(), onMine = f => (f.streaming || []).some(sv => mine.has(sv.toLowerCase()));
-  const shown = f => !awardsMine || onMine(f) || loggedImdb(f.imdb);
+  const shown = f => !awardsMine || onMine(f) || isSeen(f);
   const items = new Map(films.map(f => [f.imdb, f]));
   const catLine = f => f.cats.map(c => `${c.won ? "🏆 " : ""}${esc(c.c)}${c.who ? ` <small>(${esc(c.who)})</small>` : ""}`).join(" · ");
-  const tile = f => discoTile(f, { seen: loggedImdb(f.imdb), ref: f.imdb, sub: catLine(f), svcs: svcLine(f),
-    badge: f.cats.some(c => c.c === "Best Picture" && c.won) ? `<span class="dz-win" title="Won Best Picture">🏆</span>` : "" });
-  const other = films.filter(f => !bp.includes(f));
+  const tile = f => discoTile(f, { seen: isSeen(f), skip: skip(f), ref: f.imdb, sub: catLine(f), svcs: svcLine(f),
+    badge: f.cats.some(c => c.c === "Best Picture" && c.won) ? `<span class="dz-win" title="Won Best Picture">🏆</span>` : "",
+    extra: !slug || !f.tmdb || loggedF(f) ? "" : marked(f) || skip(f) ? `<span class="dz-more"><button class="lnk" type="button" data-dzundo="${esc(f.imdb)}">${marked(f) ? "Not seen after all" : "Interested after all"}</button></span>`
+      : `<span class="dz-more"><button class="lnk" type="button" data-dzhide="${esc(f.imdb)}" data-why="seen">✓ Seen it</button><button class="lnk" type="button" data-dzhide="${esc(f.imdb)}" data-why="dismissed">Not interested</button></span>` });
+  const other = films.filter(f => !bpAll.includes(f));
   el.innerHTML = head + `<div class="card-head sec-sub"><p class="note">${upcoming ? "" : `The ${ordinalOf(a.year - 1927)} nominations come out in late January; this switches over on its own. `}Click a poster for details. From Wikidata, checked ${fmtDate(parseISO(a.checked), true)}.</p>
       <button class="chip ${awardsMine ? "on" : "off"}" type="button" id="aw-mine" aria-pressed="${awardsMine}">On my services</button></div>
     <div class="aw-bar"><span class="eprog-bar"><span style="width:${bp.length ? seenBP / bp.length * 100 : 0}%"></span></span><span class="tiny">Best Picture: ${seenBP} of ${bp.length} seen</span></div>
-    <h3 class="dz-h">Best Picture</h3><div class="dz-grid">${bp.filter(shown).map(tile).join("") || `<p class="tiny">None on your services.</p>`}</div>
+    <h3 class="dz-h">Best Picture</h3><div class="dz-grid">${bpAll.filter(shown).map(tile).join("") || `<p class="tiny">None on your services.</p>`}</div>
     ${other.length ? `<h3 class="dz-h">Other nominees <small>· ${other.length}</small></h3><div class="dz-grid">${other.filter(shown).map(tile).join("") || `<p class="tiny">None on your services.</p>`}</div>` : ""}`;
-  wireSec(el, "awards", renderAwards); wireDisco(el, items);
+  wireSec(el, "awards", renderAwards); wireDisco(el, items, renderAwards);
   el.querySelector("#aw-mine").onclick = () => { awardsMine = !awardsMine; renderAwards(); };
 }
 const ordinalOf = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th"}`;
