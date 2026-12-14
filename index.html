@@ -284,6 +284,11 @@
   .frp-t { display: block; font-size: 11.5px; line-height: 1.3; margin-top: 4px; color: var(--text-primary); } .frp-t small { color: var(--text-secondary); }
   @media (max-width: 640px) { .frc-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px 10px; } .frp .fr-part, .frp .fr-strip .pick-tile { width: 82px; }
     .frp .fr-strip .pick-tile img, .frp .fr-strip .pick-tile .wph { width: 82px; height: 123px; } }
+  .fr-done-head { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; padding: 10px 6px; margin: 0; border-radius: 8px; color: var(--text-primary); font: inherit; cursor: pointer; text-align: left; }
+  .fr-done-head:hover { background: color-mix(in srgb, var(--text-primary) 5%, transparent); }
+  .fr-done-head .chev { font-size: 14px; color: var(--text-secondary); transition: transform .15s; display: inline-block; }
+  .fr-done-head[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .fr-done-act { margin-left: auto; color: var(--series-1); font-size: 13px; font-weight: 600; }
   .fr-done { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; } .fr-done-head h3 { margin: 0; font-size: 14px; }
   @media (max-width: 640px) {
     #franch .fr-top { grid-template-columns: 12px 52px minmax(0, 1fr) 40px; row-gap: 6px; }
@@ -2713,7 +2718,7 @@ function franchiseRows() {
   return rows;
 }
 // Lists → Franchises (renders into #franch inside the Lists tab). Each series folds; all closed when the page loads.
-let frOpenCid = null, frDoneOpen = false;          // which series is open (none when the page loads)
+let frOpenCid = null, frDoneOpen = false, frDoneAuto = null;          // which series is open (none when the page loads)
 let frW = innerWidth;
 addEventListener("resize", () => { if (frOpenCid && Math.abs(innerWidth - frW) > 40 && $("#franch")) { frW = innerWidth; renderFranchises(); } });
 function renderFranchises() {
@@ -2723,7 +2728,8 @@ function renderFranchises() {
   if (!rows.length) { el.innerHTML = `<div class="sg-empty">Film series show up here once you've logged a movie that's part of one (Bond, Fast &amp; Furious…).</div>`; return; }
   const done = rows.filter(r => r.seen >= r.total), shown = rows.filter(r => r.seen < r.total);
   if (frOpenCid && !rows.some(r => r.cid === frOpenCid)) frOpenCid = null;
-  if (frOpenCid && done.some(r => r.cid === frOpenCid)) frDoneOpen = true;      // just finished it: keep it open, now under Finished
+  // Just finished the open series: open Finished once so it stays in view (after that, Finished stays as you leave it).
+  if (frOpenCid && frDoneAuto !== frOpenCid && done.some(r => r.cid === frOpenCid)) { frDoneOpen = true; frDoneAuto = frOpenCid; }
   const listed = x => towatch.some(t => t.type === "Movie" && (String(t.tmdb || "") === x.p.tmdb || (normTitle(t.title) === normTitle(x.p.title) && String(t.year) === x.p.year)));
   // One card per series: a fanned stack of its posters, the name and a progress bar. Click → every film, in a panel under that row.
   const card = r => {
@@ -2757,7 +2763,7 @@ function renderFranchises() {
   };
   el.innerHTML = `<p class="note">${shown.length} in progress, closest to finished first. Click a series to see its films; hover a film (or tap ⋯) for To Watch, Seen it or Not interested.</p>
     <div class="frc-grid" data-grid="go">${shown.map(card).join("") || `<p class="tiny">Every series you've started is finished.</p>`}</div>
-    ${done.length ? `<div class="fr-done${frDoneOpen ? " open" : ""}"><button class="still-toggle fr-done-head" type="button" id="fr-done" aria-expanded="${frDoneOpen}"><h3>Finished</h3><span class="still-sum">${done.length}</span><span class="chev" aria-hidden="true">▸</span></button>
+    ${done.length ? `<div class="fr-done${frDoneOpen ? " open" : ""}"><button class="fr-done-head" type="button" id="fr-done" aria-expanded="${frDoneOpen}"><span class="chev" aria-hidden="true">▸</span><h3>Finished</h3><span class="pill">${done.length}</span><span class="fr-done-act">${frDoneOpen ? "Hide" : "Show"}</span></button>
       ${frDoneOpen ? `<div class="frc-grid" data-grid="done">${done.map(card).join("")}</div>` : ""}</div>` : ""}`;
   // The open series' panel goes after the last card in its row, so it opens right under it.
   const openCard = frOpenCid && el.querySelector(`[data-frc="${CSS.escape(frOpenCid)}"]`);
@@ -2766,7 +2772,11 @@ function renderFranchises() {
     const top = openCard.offsetTop, last = cards.filter(c => c.offsetTop === top).pop();
     last.insertAdjacentHTML("afterend", panel(r));
   }
-  el.querySelector("#fr-done") && (el.querySelector("#fr-done").onclick = () => { frDoneOpen = !frDoneOpen; renderFranchises(); });
+  el.querySelector("#fr-done") && (el.querySelector("#fr-done").onclick = () => {
+    frDoneOpen = !frDoneOpen;
+    if (!frDoneOpen && done.some(r => r.cid === frOpenCid)) frOpenCid = null;      // closing Finished closes its open series too
+    renderFranchises();
+  });
   el.querySelectorAll("[data-frc]").forEach(c => c.onclick = () => {
     frOpenCid = frOpenCid === c.dataset.frc ? null : c.dataset.frc; renderFranchises();
     const p = $("#frp"); if (p) { const r = p.getBoundingClientRect(); if (r.bottom > innerHeight) p.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
