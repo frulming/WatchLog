@@ -112,7 +112,22 @@
   .activity:not(.open) .act.folded { display: none; }
   .act-sum { align-items: center; }
   .act-sum[hidden] { display: none; }
-  .act-sum .lnk { background: none; border: 0; padding: 0 4px; color: var(--series-1); font: inherit; cursor: pointer; }
+  .act.bulk { align-items: center; flex-wrap: wrap; border-color: var(--series-1); }
+  .twb-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .twb-acts .btn { padding: 5px 10px; font-size: 13px; }
+  #tw-select .hide-sm { font-size: inherit; color: inherit; }
+  td.sel-cell, th.sel-cell { width: 28px; padding-right: 0; }
+  .sel-cell input { width: 18px; height: 18px; accent-color: var(--series-1); pointer-events: none; }
+  #towatch.selecting tr[data-twrow], #towatch.selecting .ltile[data-twrow] { cursor: pointer; }
+  #towatch.selecting tr.picked td { background: color-mix(in srgb, var(--series-1) 14%, transparent); }
+  #towatch.selecting .ltile.dimmed img, #towatch.selecting .ltile.dimmed .wph { opacity: 1; filter: none; }
+  #towatch.selecting .ltile .pbtn { outline: 3px solid transparent; outline-offset: 2px; border-radius: 8px; }
+  #towatch.selecting .ltile.picked .pbtn { outline-color: var(--series-1); }
+  .lsel { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: rgba(0,0,0,.45);
+          color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; pointer-events: none; }
+  .ltile.picked .lsel { background: var(--series-1); border-color: var(--series-1); }
+  .act.hold { align-items: center; border-color: var(--series-1); }
+  .act .lnk, .act-sum .lnk { background: none; border: 0; padding: 0 4px; color: var(--series-1); font: inherit; cursor: pointer; }
   .act { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--surface-1); border: 1px solid var(--border); font-size: 13.5px; }
   .act.ok { border-color: var(--good); } .act.err { border-color: var(--bad); }
   .act img { width: 40px; border-radius: 4px; flex: none; }
@@ -151,6 +166,22 @@
   .wrow .t a { color: inherit; text-decoration: none; } .wrow .t a:hover { color: var(--series-1); }
   .wrow .s { color: var(--text-secondary); font-size: 12.5px; }
   .wrow .acts { display: flex; flex-direction: column; gap: 6px; }
+  .fr-list { display: flex; flex-direction: column; gap: 14px; }
+  #franch .fr-row { display: block; border-top: 1px solid var(--border); padding-top: 12px; }
+  .fr-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .fr-n { color: var(--text-secondary); font-size: 13px; }
+  .fr-bar { flex: 1; min-width: 80px; max-width: 200px; margin: 0; }
+  .fr-add { padding: 4px 10px; font-size: 13px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ok-pill { color: var(--good); border-color: var(--good); }
+  .fr-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .fr-strip .pick-tile { flex: none; width: 62px; }
+  .fr-strip .pick-tile img, .fr-strip .pick-tile .wph { width: 62px; height: 93px; object-fit: cover; border-radius: 6px; }
+  .fr-strip .pick-tile:not(.seen) img { opacity: .55; }
+  .fr-strip .pick-tile.soon { opacity: .5; }
+  .fr-strip .lcheck { top: 3px; left: 3px; width: 18px; height: 18px; font-size: 11px; }
+  .eprog { margin-top: 5px; } .eprog small { color: var(--text-secondary); font-size: 12px; }
+  .eprog-bar { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; margin-bottom: 3px; max-width: 220px; }
+  .eprog-bar span { display: block; height: 100%; background: var(--series-1); border-radius: 3px; }
 
   /* Bars */
   .bars { display: grid; grid-template-columns: max-content 1fr; column-gap: 12px; row-gap: 2px; }
@@ -983,6 +1014,9 @@
   <div id="error" class="error" hidden></div>
   <div class="dock" id="dock" aria-live="polite">
     <div class="activity" id="activity"></div>
+    <div class="act bulk" id="tw-bulk" hidden><div class="txt"><b id="twb-n">0 selected</b> <button class="lnk" type="button" id="twb-all">Select all</button></div>
+      <div class="twb-acts"><button class="btn ghost" type="button" data-twb="next">★ Next up</button><button class="btn ghost" type="button" data-twb="seen">Seen it</button>
+      <button class="btn ghost" type="button" data-twb="remove">Remove</button><button class="btn" type="button" id="twb-done">Done</button></div></div>
     <div class="act act-sum" id="act-sum" hidden><div class="txt"></div><button class="lnk" type="button" id="act-more">Show</button><button class="x" type="button" aria-label="Dismiss all">×</button></div>
   </div>
   <section class="card" id="jfq" hidden></section>
@@ -995,6 +1029,7 @@
   <section class="card review" id="vsimdb" hidden></section>
   <section class="card review" id="diary" hidden></section>
   <section class="card review" id="taste" hidden></section>
+  <section class="card review" id="franch" hidden></section>
   <section class="card review" id="svcrep" hidden></section>
   <section class="card review" id="friends" hidden></section>
 
@@ -1099,6 +1134,7 @@
     </div>
     <div class="list-tools"><input id="tw-search" type="search" placeholder="Search your To Watch list…" aria-label="Search To Watch">
       <button class="chip off f-btn" type="button" id="twf-btn" aria-controls="twf-panel" aria-expanded="false">Filters</button>
+      <button class="chip off" type="button" id="tw-select" hidden aria-pressed="false" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button>
       <select id="tw-sort" class="m-only" aria-label="Sort"></select></div>
     <div class="f-panel" id="twf-panel" hidden></div><div class="f-active" id="twf-chips" hidden></div>
     <div class="list-scroll"><table id="tw-table"></table></div>
@@ -1132,7 +1168,7 @@
     <div id="list-grid" class="lgrid-items" hidden></div>
   </section>
 </div>
-<footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="lbx-link">⇄ Letterboxd import / export</button> <button class="link" type="button" id="install-link" hidden>📲 Install app</button> <button class="link" type="button" id="notif-link" hidden>🔔 Notifications</button></footer>
+<footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="lbx-link">⇄ Letterboxd import / export</button> <button class="link" type="button" id="install-link" hidden>📲 Install app</button> <button class="link" type="button" id="notif-link" hidden>🔔 Notifications</button> <button class="link" type="button" id="backup-link" hidden title="Download your logs, lists and settings as a .zip">⬇ Backup</button></footer>
 <dialog id="qa" aria-label="Quick add">
   <div class="qa-box">
     <div class="qa-top"><span aria-hidden="true">🔎</span><input id="qa-in" placeholder="Find a title to log or add…" autocomplete="off" aria-label="Find a title"><kbd>esc</kbd></div>
@@ -1851,7 +1887,7 @@ function render() {
   if (state.view === "leaving") { renderLeaving(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderSvcReport(); renderFriends(); renderWall(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderFranchises(); renderSvcReport(); renderFriends(); renderWall(); }
   if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
@@ -1978,7 +2014,7 @@ function renderReview() {
 let rvScope = "all";     // Year in review: All / Movies / TV Shows
 
 // Overview sections fold up; all start closed each time the page loads.
-const secOpen = { review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false };
+const secOpen = { review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false, franch: false };
 function secHead(key, title, summary, id = "") {
   return `<button class="still-toggle sec-toggle" type="button" data-sec="${key}" aria-expanded="${secOpen[key]}">
     <h2${id ? ` id="${id}"` : ""}>${esc(title)}</h2><span class="still-sum">${esc(summary)}</span><span class="chev" aria-hidden="true">▸</span></button>`;
@@ -2243,7 +2279,15 @@ async function renderFriends() {
 // ---------- Watched on Jellyfin (queue to log) ----------
 // data/jellyfin-plays.json comes from the Mac every evening: movies you finished on the server, and seasons with
 // every episode played. Each shows here until you log it (Log it… opens the usual form, filled in), Ignore, or Not me.
-let jfPlays = [];
+let jfPlays = [], jfProgress = [];
+// How far into a season you are, from Jellyfin: { played, of, last, date } or null. "of" is TMDB's episode count when known
+// (the server may not have every episode yet), else the number on the server.
+function seasonProgress(s) {
+  const p = jfProgress.find(x => x.season === s.season && ((/^tt\d+$/.test(s.imdb || "") && x.imdb === s.imdb) || normTitle(x.title) === normTitle(s.title)));
+  if (!p) return null;
+  const tmdbN = (detailOf(s).episodes || {})[String(s.season)] || 0;
+  return { played: p.played, of: Math.max(tmdbN, p.have || 0) || null, last: p.last, date: p.date };
+}
 const JF_IGN = "watchlog-jf-ignore";
 const jfIgnored = () => { const s = new Set((settings.jfIgnore || []).map(String)); try { (JSON.parse(localStorage.getItem(JF_IGN) || "[]") || []).forEach(k => s.add(k)); } catch {} return s; };
 function jfQueue() {
@@ -2284,9 +2328,10 @@ function renderJfQueue() {
   el.querySelectorAll("[data-jflog]").forEach(b => b.onclick = () => logJfPlay(q[+b.dataset.jflog]));
   el.querySelectorAll("[data-jfno]").forEach(b => b.onclick = async () => {
     const x = q[+b.dataset.jfno];
-    try { const l = JSON.parse(localStorage.getItem(JF_IGN) || "[]"); l.push(x.p.k); localStorage.setItem(JF_IGN, JSON.stringify(l.slice(-200))); } catch {}
-    renderJfQueue();
-    try { await submitIssue(`Update settings: Jellyfin ${b.dataset.why}`, null, [["Jellyfin Ignore", x.p.k]], `hiding ${x.p.title}`); } catch (ex) { alertBox(esc(ex.message)); }
+    const mark = on => { try { const l = (JSON.parse(localStorage.getItem(JF_IGN) || "[]") || []).filter(k => k !== x.p.k); if (on) l.push(x.p.k); localStorage.setItem(JF_IGN, JSON.stringify(l.slice(-200))); } catch {} renderJfQueue(); };
+    mark(true);
+    try { await submitIssue(`Update settings: Jellyfin ${b.dataset.why}`, null, [["Jellyfin Ignore", x.p.k]], `hiding ${x.p.title}`, { undo: true }); }
+    catch (ex) { mark(false); alertBox(esc(ex.message)); }
   });
 }
 function logJfPlay(x) {
@@ -2338,10 +2383,9 @@ function renderStale() {
   });
   el.querySelectorAll("[data-strm]").forEach(b => b.onclick = async () => {
     const i = towatch[+b.dataset.strm];
-    if (!confirm(`Remove ${i.title} from your To Watch list?`)) return;
     b.disabled = true;
     try {
-      await submitIssue(`Delete to watch: ${i.title}`, null, [["Row", String(i.row)], ["Original", JSON.stringify(i.orig)]], `removing ${i.title}`);
+      await submitIssue(`Delete to watch: ${i.title}`, null, [["Row", String(i.row)], ["Original", JSON.stringify(i.orig)]], `removing ${i.title}`, { undo: true });
       const s = staleSnoozed(); s[keyOf(i)] = Date.now() + 3 * 86400000; try { localStorage.setItem(STALE_KEY, JSON.stringify(s)); } catch {}   // hide while it saves
       renderStale();
     } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
@@ -2405,6 +2449,90 @@ function renderTaste() {
   wireSec(el, "taste", renderTaste);
   el.querySelectorAll("[data-taste]").forEach(b => b.onclick = () => { tasteBy = b.dataset.taste; renderTaste(); });
 }
+
+// ---------- Franchises (Overview) ----------
+// Series of films you've started (from data/collections.json): seen 4 of 7, closest to finished first, with the next one to add.
+let franchAll = false;
+function renderFranchises() {
+  const el = $("#franch"), yNow = new Date().getFullYear();
+  const rows = Object.entries(collectionsData).map(([cid, c]) => {
+    const parts = (c.parts || []).map((p, n) => ({ p, n, seen: seenPart(p), out: !!p.year && +p.year <= yNow }));
+    const released = parts.filter(x => x.out), seen = released.filter(x => x.seen).length;
+    const next = released.find(x => !x.seen);
+    return { cid, name: c.name.replace(/\s+Collection$/, ""), parts, total: released.length, seen, next };
+  }).filter(r => r.seen && r.total >= 2).sort((a, b) => (a.seen === a.total) - (b.seen === b.total) || b.seen / b.total - a.seen / a.total || b.total - a.total);
+  el.hidden = !rows.length;
+  if (el.hidden) return;
+  const going = rows.filter(r => r.seen < r.total).length;
+  const head = secHead("franch", "Franchises", [going ? `${going} in progress` : "", rows.length - going ? `${rows.length - going} finished` : ""].filter(Boolean).join(" · "));
+  if (!secOpen.franch) { el.innerHTML = head; wireSec(el, "franch", renderFranchises); return; }
+  const shown = franchAll ? rows : rows.slice(0, 8);
+  const listed = x => towatch.some(t => t.type === "Movie" && (String(t.tmdb || "") === x.p.tmdb || (normTitle(t.title) === normTitle(x.p.title) && String(t.year) === x.p.year)));
+  el.innerHTML = head + `<p class="note sec-sub">Film series you've started. Click a poster for details; ✓ means you've logged it.</p>
+    <div class="fr-list">${shown.map(r => {
+      const nx = r.next, nxOn = nx && listed(nx);
+      return `<div class="fr-row"><div class="fr-top"><b>${esc(r.name)}</b><span class="fr-n">${r.seen} of ${r.total}</span>
+          <div class="eprog-bar fr-bar"><span style="width:${(r.seen / r.total * 100).toFixed(1)}%"></span></div>
+          ${!nx ? `<span class="pill ok-pill">All seen ✓</span>` : nxOn ? `<span class="tiny">Next: ${esc(nx.p.title)} · on To Watch</span>`
+            : slug ? `<button class="btn ghost fr-add" type="button" data-fradd2="${esc(r.cid)}|${nx.n}" title="Add ${esc(nx.p.title)} to To Watch">＋ Next: ${esc(nx.p.title)}</button>` : `<span class="tiny">Next: ${esc(nx.p.title)}</span>`}</div>
+        <div class="fr-strip">${r.parts.map(x => `<button class="pick-tile${x.seen ? " seen" : ""}${x.out ? "" : " soon"}" type="button" data-dk="colpart" data-dr="${esc(r.cid)}|${x.n}" title="${esc(x.p.title)}${x.p.year ? ` (${x.p.year})` : " (coming)"}">
+          ${posterOk(x.p.poster) ? `<img src="${esc(x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(x.p.title)}</span>`}
+          ${x.seen ? `<span class="lcheck" title="Watched">✓</span>` : ""}</button>`).join("")}</div></div>`; }).join("")}</div>
+    ${rows.length > 8 ? `<button class="link" type="button" id="fr-more">${franchAll ? "Show fewer" : `Show all ${rows.length}`}</button>` : ""}`;
+  wireSec(el, "franch", renderFranchises);
+  const m = el.querySelector("#fr-more"); if (m) m.onclick = () => { franchAll = !franchAll; renderFranchises(); };
+  el.querySelectorAll("[data-fradd2]").forEach(b => b.onclick = async () => {
+    if (!getToken()) { openDlg(addForm); return; }
+    b.disabled = true;
+    try { await addToWatchQuick(colPartAt(b.dataset.fradd2)); b.textContent = "Added ✓"; } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
+  });
+}
+
+// ---------- Backup ----------
+// Everything you've entered (logs, To Watch, lists, likes, settings, what you've hidden) in one .zip, the same files
+// as the repo's data folder. Lookups that rebuild themselves (details, people, leaving dates…) are left out.
+const BACKUP_SKIP = /^(details|details-extra|people|leaving|collections|theaters|jellyfin|new-arrivals|arrivals-seen|new-seasons|suggestions|push-subs|push-sent|push-key)\.(json|csv)$/;
+const BACKUP_FALLBACK = ["movies.csv", "tv.csv", "towatch.csv", "settings.json", "hidden.json", "lists.json", "likes.json", "jellyfin-plays.json"];
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function makeZip(files) {           // [{ name, text }] → Blob (stored, no compression: tiny files, no library needed)
+  const enc = new TextEncoder(), parts = [], dir = [];
+  const d = new Date(), dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)), dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate());
+  let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, dt, 2], [12, dd, 2], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, name.length, 2], [28, 0, 2]]
+      .forEach(([o, v, n]) => n === 4 ? h.setUint32(o, v, true) : h.setUint16(o, v, true));
+    const c = new DataView(new ArrayBuffer(46));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, dt, 2], [14, dd, 2], [16, crc, 4], [20, data.length, 4], [24, data.length, 4],
+     [28, name.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, off, 4]]
+      .forEach(([o, v, n]) => n === 4 ? c.setUint32(o, v, true) : c.setUint16(o, v, true));
+    parts.push(h, name, data); dir.push(c, name);
+    off += 30 + name.length + data.length;
+  }
+  const size = dir.reduce((t, x) => t + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, files.length, 2], [10, files.length, 2], [12, size, 4], [16, off, 4], [20, 0, 2]]
+    .forEach(([o, v, n]) => n === 4 ? e.setUint32(o, v, true) : e.setUint16(o, v, true));
+  return new Blob([...parts, ...dir, e], { type: "application/zip" });
+}
+async function backup(btn) {
+  btn.disabled = true; const label = btn.textContent; btn.textContent = "Preparing backup…";
+  try {
+    let names;
+    try { names = (await gh("/contents/data")).filter(f => f.type === "file").map(f => f.name); } catch { names = []; }
+    if (!names.length) names = BACKUP_FALLBACK;
+    names = names.filter(n => /\.(csv|json)$/.test(n) && !BACKUP_SKIP.test(n));
+    const files = (await Promise.all(names.map(async n => ({ name: `data/${n}`, text: await fetchText(`data/${n}`).catch(() => "") })))).filter(f => f.text);
+    files.push({ name: "README.txt", text: `WatchLog backup of ${slug}, ${new Date().toLocaleString()}.\n\nTo restore, upload the files in data/ to the data folder of your WatchLog repository on GitHub (Add file → Upload files).\nDetails, posters and streaming info aren't included; they rebuild on their own within a day.\n` });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(makeZip(files)); a.download = `watchlog-backup-${todayISO()}.zip`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    alertBox(`Backup downloaded: ${plural(files.length - 1, "file")} (${files.filter(f => /\.csv$/.test(f.name)).map(f => f.name.slice(5)).join(", ")} and the rest).`, true);
+  } catch (ex) { alertBox(`Couldn't make the backup: ${esc(ex.message)}`); }
+  finally { btn.disabled = false; btn.textContent = label; }
+}
+$("#backup-link").onclick = e => backup(e.currentTarget);
 
 // ---------- Quick add: press / or ⌘K anywhere ----------
 // Searches what WatchLog knows (your log, To Watch, Suggested, New this week, Leaving soon). ↵ logs it, ⇧↵ adds to To Watch.
@@ -2630,7 +2758,7 @@ async function actOnArrival(key, action, btn) {
     } else {
       await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb], ["Reason", action === "seen" ? "seen" : "not interested"],
         ["Type", x.type], ["Year", String(x.year || "")], ["Poster", posterOk(x.poster) ? x.poster : ""]],
-        action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`);
+        action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`, { undo: true });
     }
     if (action !== "add") noteHidden(x, action === "seen" ? "seen" : "dismissed");
     handledArrivals.add(key); renderSuggestCount(); renderNew();
@@ -2694,7 +2822,7 @@ async function actOnSuggestion(tmdbId, action, btn) {
     } else {
       await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb], ["Reason", action === "seen" ? "seen" : "not interested"],
         ["Type", x.type], ["Year", String(x.year || "")], ["Poster", posterOk(x.poster) ? x.poster : ""]],
-        action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`);
+        action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`, { undo: true });
     }
     if (action !== "add") noteHidden(x, action === "seen" ? "seen" : "dismissed");
     handledSuggestions.add(tmdbId); renderSuggestions();
@@ -2722,6 +2850,64 @@ function twCompare(info) {
     return dir * c || byTitle(a, b);
   };
 }
+// ---------- Select several (To Watch) ----------
+// ☑ Select turns clicks into picks; the bar at the bottom changes them all in one save (one GitHub issue).
+let twSel = null, twShown = [];
+const twGone = new Set();                   // removed here, waiting for the save to show up
+const twKey = i => `${normTitle(i.title)}|${i.type}|${i.year || ""}`;
+function setTwSelect(on) { twSel = on ? new Set() : null; renderToWatch(); }
+function renderTwBulk() {
+  const b = $("#tw-select"), bar = $("#tw-bulk");
+  b.hidden = !slug || !towatch.length;
+  b.setAttribute("aria-pressed", String(!!twSel));
+  b.className = `chip ${twSel ? "on" : "off"}`;
+  $("#towatch").classList.toggle("selecting", !!twSel);
+  bar.hidden = !twSel || state.view !== "towatch";
+  if (bar.hidden) return;
+  const n = twSel.size, picks = towatch.filter(i => twSel.has(i.row));
+  $("#twb-n").textContent = n ? `${n} selected` : "Pick titles";
+  const allOn = twShown.length && twShown.every(i => twSel.has(i.row));
+  $("#twb-all").textContent = allOn ? "Clear" : `Select all ${twShown.length}`;
+  const nb = bar.querySelector('[data-twb="next"]');
+  nb.textContent = picks.length && picks.every(i => i.next) ? "☆ Not Next up" : "★ Next up";
+  bar.querySelectorAll("[data-twb]").forEach(x => x.disabled = !n);
+}
+$("#tw-select").onclick = () => setTwSelect(!twSel);
+$("#twb-done").onclick = () => setTwSelect(false);
+$("#twb-all").onclick = () => {
+  const allOn = twShown.every(i => twSel.has(i.row));
+  twShown.forEach(i => allOn ? twSel.delete(i.row) : twSel.add(i.row));
+  renderToWatch();
+};
+["#tw-table", "#tw-grid"].forEach(id => $(id).addEventListener("click", e => {
+  if (!twSel) return;
+  const el = e.target.closest("[data-twrow]");
+  if (!el || e.target.closest("th")) return;
+  e.preventDefault(); e.stopPropagation();
+  const r = +el.dataset.twrow;
+  twSel.has(r) ? twSel.delete(r) : twSel.add(r);
+  renderToWatch();
+}, true));
+document.querySelectorAll("[data-twb]").forEach(btn => btn.onclick = async () => {
+  if (!getToken()) { openDlg(addForm); return; }
+  const picks = towatch.filter(i => twSel && twSel.has(i.row));
+  if (!picks.length) return;
+  let action = btn.dataset.twb;
+  if (action === "next" && picks.every(i => i.next)) action = "unnext";
+  const n = picks.length, what = { next: `${plural(n, "title")} as Next up`, unnext: `taking ${plural(n, "title")} off Next up`,
+    seen: `marking ${plural(n, "title")} as seen`, remove: `removing ${plural(n, "title")}` }[action];
+  const items = picks.map(i => ({ row: i.row, orig: i.orig }));
+  // Show the change right away; put it back if it's undone or fails.
+  const before = picks.map(i => i.next);
+  if (action === "next" || action === "unnext") picks.forEach(i => i.next = action === "next");
+  else picks.forEach(i => twGone.add(twKey(i)));
+  twSel = new Set(); renderToWatch(); renderLeavingCount && renderLeavingCount();
+  const undo = () => { picks.forEach((i, k) => { i.next = before[k]; twGone.delete(twKey(i)); }); renderToWatch(); };
+  try {
+    await submitIssue(`Bulk to watch: ${action} ${plural(n, "title")}`, null, [["Action", action], ["Items", JSON.stringify(items)]], what, { undo: true });
+  } catch (ex) { undo(); alertBox(`Couldn't update ${plural(n, "title")}: ${esc(ex.message)}`); }
+});
+
 function renderToWatch() {
   renderHiddenButtons(); renderStale();
   const q = $("#tw-search").value.trim().toLowerCase(), mine = myServices(), hasMine = mine.size > 0;
@@ -2734,8 +2920,11 @@ function renderToWatch() {
     .filter(i => !tw.theaters || (theaterOf(i) || {}).status === "now")
     .filter(i => !q || [i.title, i.notes, i.year, i.streaming.join(" ")].join(" ").toLowerCase().includes(q))
     .filter(i => passFilters("towatch", i))
+    .filter(i => !twGone.has(twKey(i)))
     .sort(twCompare(info));
+  twShown = rows;
   renderFilterUI("towatch", "towatch", ofType, rows.length);
+  renderTwBulk();
   renderSvcMenu(ofType);
 
   document.querySelectorAll(".tab[data-twtype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.twtype === tw.type)));
@@ -2758,7 +2947,8 @@ function renderToWatch() {
   const t = $("#tw-table"), editable = !!slug;
   $("#tw-sort").innerHTML = TW_SORTS.map(([v, l]) => `<option value="${v}"${v === (twSort.key ? `${twSort.key}:${twSort.asc ? 1 : 0}` : "") ? " selected" : ""}>⇅ ${esc(l)}</option>`).join("");
   const th = (k, label, cls = "") => `<th data-twk="${k}" class="${cls}" title="Sort by ${label.toLowerCase()}"${twSort.key === k ? ` aria-sort="${twSort.asc ? "ascending" : "descending"}"` : ""}>${label}</th>`;
-  t.innerHTML = `<thead><tr>${th("title", "Title")}${th("type", "Type", "col-type")}${th("stream", "Streaming on", "col-stream")}${th("length", "Length", "col-notes")}<th class="noclick col-notes">Notes</th>${editable ? `<th class="noclick"><span class="sr">Actions</span></th>` : ""}</tr></thead>
+  const sel = twSel, picked = i => !!sel && sel.has(i.row);
+  t.innerHTML = `<thead><tr>${sel ? `<th class="noclick sel-cell"><span class="sr">Selected</span></th>` : ""}${th("title", "Title")}${th("type", "Type", "col-type")}${th("stream", "Streaming on", "col-stream")}${th("length", "Length", "col-notes")}<th class="noclick col-notes">Notes</th>${editable && !sel ? `<th class="noclick"><span class="sr">Actions</span></th>` : ""}</tr></thead>
     <tbody>${rows.map(i => {
       const { onMine, fresh } = info.get(i);
       const dim = hasMine && i.streaming.length && !onMine.length && !i.next;
@@ -2768,17 +2958,18 @@ function renderToWatch() {
         return svcBadge(i, s, cls, isNew);
       };
       const ordered = [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a));
-      return `<tr class="${dim ? "dimmed" : ""}">
+      return `<tr class="${dim && !sel ? "dimmed" : ""}${picked(i) ? " picked" : ""}" data-twrow="${i.row}">
+      ${sel ? `<td class="sel-cell"><input type="checkbox" tabindex="-1" aria-label="Select ${esc(i.title)}"${picked(i) ? " checked" : ""}></td>` : ""}
       <td>${titleCell(i)}${ordered.length || i.runtime || theaterOf(i) || leavingFor(i) ? `<div class="m-only m-badges">${theaterBadge(i)}${leavingBadge(i)}${ordered.map(badge).join("")}${i.runtime ? `<small>${esc(fmtRuntime(i))}</small>` : ""}</div>` : ""}</td>
       <td class="col-type"><span class="pill">${i.type === "TV" ? "TV" : "Movie"}</span></td>
       <td class="col-stream">${theaterBadge(i)}${leavingBadge(i)}${ordered.map(badge).join("")}</td>
       <td class="col-notes rt">${fmtRuntime(i)}</td>
       <td class="col-notes" style="color:var(--text-secondary)">${esc(i.notes)}</td>
-      ${editable ? `<td class="act-cell"><div class="tw-acts">
+      ${editable && !sel ? `<td class="act-cell"><div class="tw-acts">
         <button class="star${i.next ? " on" : ""}" type="button" data-star="${i.row}" aria-pressed="${i.next}" title="${i.next ? "Remove from Next up" : "Mark as Next up"}" aria-label="${i.next ? "Remove" : "Mark"} ${esc(i.title)} ${i.next ? "from" : "as"} Next up">${i.next ? "★" : "☆"}</button>
         <button class="btn ghost" type="button" data-watched="${i.row}" title="Log it in your watch log and take it off this list">Watched<span class="hide-sm"> it</span></button>
         <button class="edit-btn" type="button" data-twedit="${i.row}" aria-label="Edit ${esc(i.title)}" title="Edit or delete">✎</button></div></td>` : ""}
-    </tr>`; }).join("") || `<tr><td colspan="6" style="color:var(--text-secondary);padding:16px 8px">${towatch.length ? "Nothing matches." : "Your To Watch list is empty. Click the tape to add something."}</td></tr>`}</tbody>`;
+    </tr>`; }).join("") || `<tr><td colspan="7" style="color:var(--text-secondary);padding:16px 8px">${towatch.length ? "Nothing matches." : "Your To Watch list is empty. Click the tape to add something."}</td></tr>`}</tbody>`;
   t.querySelectorAll("th[data-twk]").forEach(h => h.onclick = () => {
     const k = h.dataset.twk;
     if (twSort.key !== k) { twSort.key = k; twSort.asc = true; }      // first click: A–Z / shortest first
@@ -2805,14 +2996,15 @@ function renderToWatch() {
       : th && th.status === "digital" ? "Rent or buy" : i.streaming.length ? "Not on your services" : "Not streaming";
     const shown = [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a)).slice(0, 3);
     const badge = sv => svcBadge(i, sv, !hasMine ? "" : onMine.includes(sv) ? " mine" : " other", fresh.includes(sv) ? `<span class="new" title="Newly available">NEW</span>` : "");
-    return `<div class="ltile${dim ? " dimmed" : ""}">
+    return `<div class="ltile${dim ? " dimmed" : ""}${picked(i) ? " picked" : ""}" data-twrow="${i.row}">
+      ${sel ? `<span class="lsel" aria-hidden="true">${picked(i) ? "✓" : ""}</span>` : ""}
       <button class="pbtn" type="button" ${openAttrs(i)}>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}</button>
       ${i.next ? `<span class="lcheck next" title="Next up">★</span>` : ""}
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
         <small>${[i.year, i.type === "TV" ? "TV" : "", i.type === "Movie" && i.runtime ? fmtRuntime(i) : ""].filter(Boolean).map(esc).join(" · ")}</small>
         ${why ? `<small class="tw-why">${esc(why)}</small>` : ""}</div>
       ${shown.length || theaterOf(i) || leavingFor(i) ? `<div class="tw-badges">${theaterBadge(i)}${leavingBadge(i)}${shown.map(badge).join("")}${i.streaming.length > 3 ? `<small class="tiny">+${i.streaming.length - 3}</small>` : ""}</div>` : ""}
-      ${editable ? `<div class="tw-tacts">
+      ${editable && !sel ? `<div class="tw-tacts">
         <button class="star${i.next ? " on" : ""}" type="button" data-star="${i.row}" aria-pressed="${i.next}" title="${i.next ? "Remove from Next up" : "Mark as Next up"}" aria-label="${i.next ? "Remove" : "Mark"} ${esc(i.title)} ${i.next ? "from" : "as"} Next up">${i.next ? "★" : "☆"}</button>
         <button class="btn ghost" type="button" data-watched="${i.row}" title="Log it in your watch log and take it off this list">Watched</button>
         <button class="edit-btn" type="button" data-twedit="${i.row}" aria-label="Edit ${esc(i.title)}" title="Edit or delete">✎</button></div>` : ""}
@@ -2857,7 +3049,7 @@ async function hideLeaving(x, action, btn) {
   try {
     await submitIssue(`Dismiss suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Reason", action === "seen" ? "seen" : "not interested"],
       ["Type", x.type], ["Year", String(x.year || "")], ["Poster", posterOk(x.poster) ? x.poster : ""]],
-      action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`);
+      action === "seen" ? `${x.title} (seen it)` : `hiding ${x.title}`, { undo: true });
     noteHidden(x, action === "seen" ? "seen" : "dismissed");
     renderLeaving();
   } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
@@ -3403,7 +3595,7 @@ async function toggleNext(i, btn) {
     await submitIssue(`Edit to watch: ${i.title}`, null,
       [["Title", i.title], ["Type", i.type], ["Year", i.year], ["Notes", i.notes], ["IMDb Link", /^tt\d+$/.test(i.imdb) ? i.imdb : ""],
        ["Priority", want ? "Next up" : "none"], ["Row", String(i.row)], ["Original", JSON.stringify(i.orig)]],
-      `${i.title} ${want ? "as Next up" : "(no longer Next up)"}`);
+      `${i.title} ${want ? "as Next up" : "(no longer Next up)"}`, { undo: true });
   } catch (ex) {
     btn.textContent = i.next ? "★" : "☆"; btn.classList.toggle("on", i.next);
     alertBox(`Couldn't update ${esc(i.title)}: ${esc(ex.message)}`);
@@ -3425,6 +3617,7 @@ function playTrailer(url, title) {
   d.addEventListener("close", () => { $("#tr-iframe").src = "about:blank"; });  // stops playback
 }
 function alertBox(html, ok) {
+  if (!ok && /\bUndone$/.test(html)) return;           // the person pressed Undo: nothing went wrong
   const box = document.createElement("div"); box.className = "act " + (ok ? "ok" : "err");
   box.innerHTML = `<div class="txt">${html}</div><button class="x" type="button" aria-label="Dismiss">×</button>`;
   box.querySelector(".x").onclick = () => box.remove(); $("#activity").prepend(box);
@@ -3436,12 +3629,12 @@ function alertBox(html, ok) {
   const feed = $("#activity"), sum = $("#act-sum"), more = $("#act-more");
   const update = () => {
     const boxes = [...feed.querySelectorAll(":scope > .act")].filter(b => !b.classList.contains("fading"));
-    const quiet = boxes.filter(b => !b.classList.contains("err"));
+    const quiet = boxes.filter(b => !b.classList.contains("err") && !b.classList.contains("hold"));
     const saving = quiet.filter(b => !b.classList.contains("ok")).length, saved = quiet.length - saving;
     const fold = quiet.length > 1;
-    boxes.forEach(b => b.classList.toggle("folded", fold && !b.classList.contains("err")));
+    boxes.forEach(b => { const f = fold && quiet.includes(b); if (b.classList.contains("folded") !== f) b.classList.toggle("folded", f); });
     sum.hidden = !fold;
-    if (!fold) { feed.classList.remove("open"); more.textContent = "Show"; return; }
+    if (!fold) { if (feed.classList.contains("open")) feed.classList.remove("open"); more.textContent = "Show"; return; }   // (an unchanged class still counts as a change: no loop)
     const n = k => `${k} change${k === 1 ? "" : "s"}`;
     sum.className = "act act-sum" + (saving ? "" : " ok");
     sum.querySelector(".txt").innerHTML = saving
@@ -3450,7 +3643,7 @@ function alertBox(html, ok) {
   };
   new MutationObserver(update).observe(feed, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
   more.onclick = () => { const o = feed.classList.toggle("open"); more.textContent = o ? "Hide" : "Show"; };
-  sum.querySelector(".x").onclick = () => { feed.querySelectorAll(":scope > .act:not(.err)").forEach(b => b.remove()); };
+  sum.querySelector(".x").onclick = () => { feed.querySelectorAll(":scope > .act:not(.err):not(.hold)").forEach(b => b.remove()); };
 }
 // Success messages clear themselves after 10 seconds (the timer pauses while the pointer is on one).
 // Errors stay until dismissed so they aren't missed.
@@ -3482,13 +3675,22 @@ function renderKPIs() {
   $("#kpis").innerHTML = k.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
 }
 
+function progressBar(i) {
+  const p = i.kind === "season" ? seasonProgress(i) : null;
+  if (!p) return "";
+  const pct = p.of ? Math.min(100, p.played / p.of * 100) : 0;
+  const ago = p.date ? (n => n === 0 ? "today" : n === -1 ? "yesterday" : fmtDate(parseISO(p.date)))(daysUntil(parseISO(p.date))) : "";
+  return `<div class="eprog" title="From Jellyfin${p.last ? `: last watched episode ${p.last}` : ""}${ago ? `, ${ago}` : ""}">
+    ${p.of ? `<div class="eprog-bar"><span style="width:${pct.toFixed(1)}%"></span></div>` : ""}
+    <small>${p.of ? `${p.played} of ${p.of} episodes` : `${plural(p.played, "episode")} watched`}${p.last && p.last !== p.played ? ` · up to E${p.last}` : ""}${ago ? ` · ${ago}` : ""}</small></div>`;
+}
 function watchingRows(list) {
   const today = parseISO(todayISO());
   const since = d => d ? `started ${fmtDate(d, d.getFullYear() !== today.getFullYear())} · day ${daysBetween(d, today)}` : "started";
   return `<div class="wrows">${list.map(i => `<div class="wrow">
       <button class="pbtn" type="button" ${openAttrs(i)} tabindex="-1" aria-hidden="true">${posterOk(i.poster) ? `<img class="thumb" src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <div class="meta"><div class="t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button></div>
-        <div class="s">${i.kind === "movie" ? `Movie${i.year ? ` (${i.year})` : ""}` : `Season ${i.season}`} · ${since(i.start)}</div></div>
+        <div class="s">${i.kind === "movie" ? `Movie${i.year ? ` (${i.year})` : ""}` : `Season ${i.season}`} · ${since(i.start)}</div>${progressBar(i)}</div>
       ${slug ? (i.kind === "movie"
         ? `<div class="acts"><button class="btn ghost" type="button" data-mfinish="${i.row}">Finish</button>
             <button class="btn ghost" type="button" data-mstop="${i.row}">Stop</button></div>`
@@ -3706,7 +3908,7 @@ function renderList(view, all, items) {
 // ---------- Controls ----------
 document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => { if (t.dataset.view === "newweek" && state.view !== "newweek") { nwOpen.Movie = nwOpen.TV = false; }
   if (t.dataset.view === "suggested" && state.view !== "suggested") { sgOpen.Movie = sgOpen.TV = false; }
-  state.view = t.dataset.view; $("#search").value = ""; render(); });
+  state.view = t.dataset.view; $("#search").value = ""; if (twSel && state.view !== "towatch") twSel = null; render(); renderTwBulk(); });
 document.querySelectorAll(".tab[data-scope]").forEach(t => t.onclick = () => { state.chartScope = t.dataset.scope; render(); });
 $("#year").onchange = e => { state.year = +e.target.value; Object.values(filters).forEach(f => f.clear()); render(); };
 $("#search").oninput = () => render();
@@ -3747,7 +3949,7 @@ async function loadData() {
   try { collectionsData = JSON.parse(ct || "{}") || {}; } catch { collectionsData = {}; }
   try { const tj = JSON.parse(th || "{}") || {}; theaterData = tj.movies || {}; theaterShows = tj.shows || {}; } catch { theaterData = {}; theaterShows = {}; }
   try { leavingData = JSON.parse(lv || "{}") || {}; } catch { leavingData = {}; }
-  try { jfPlays = (JSON.parse(jp || "{}") || {}).plays || []; } catch { jfPlays = []; }
+  try { const j = JSON.parse(jp || "{}") || {}; jfPlays = j.plays || []; jfProgress = j.progress || []; } catch { jfPlays = []; jfProgress = []; }
   try { const hj = JSON.parse(hd || "{}") || {}; hiddenData = { seen: hj.seen || [], dismissed: hj.dismissed || [] }; } catch { hiddenData = { seen: [], dismissed: [] }; }
   leavingItems = (leavingData.leaving || []).map((x, n) => ({ kind: "leaving", row: n, title: x.title, type: x.type === "TV" ? "TV" : "Movie", year: x.year,
     imdb: x.imdb, tmdb: x.tmdb, poster: x.poster, streaming: [canonService(x.service)], service: canonService(x.service), link: x.link, date: parseISO(x.date), tmdbRating: x.rating }));
@@ -3765,6 +3967,8 @@ async function loadData() {
   movies = allMovies.filter(m => m.state !== "Watching");          // only finished movies count anywhere
   moviesWatching = allMovies.filter(m => m.state === "Watching");
   seasons = toSeasons(tt); towatch = toToWatch(wt); buildHistory();
+  if (twSel) twSel = new Set();                                          // row numbers may have moved
+  for (const k of [...twGone]) if (!towatch.some(i => twKey(i) === k)) twGone.delete(k);
   towatch.forEach(addJellyfin); suggestions.forEach(addJellyfin);
   $("#updated").textContent = `Refreshed ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
   const uniq = a => [...new Set(a.filter(Boolean))].sort();
@@ -3806,6 +4010,7 @@ syncManifest();
 
 async function gh(path, opts = {}) {
   const r = await fetch(`https://api.github.com/repos/${slug}${path}`, {
+    ...(opts.method === "POST" ? { keepalive: true } : {}),       // still goes through if the page is closing
     ...opts,
     headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${getToken()}`, "X-GitHub-Api-Version": "2022-11-28",
                ...(opts.body ? { "Content-Type": "application/json" } : {}) },
@@ -3817,12 +4022,31 @@ async function gh(path, opts = {}) {
 const formBody = fields => fields.map(([k, v]) => `### ${k}\n\n${(v ?? "") === "" ? "_No response_" : v}`).join("\n\n");
 const clean = v => String(v ?? "").replace(/[\r\n#]+/g, " ").replace(/\s+/g, " ").trim();
 
-async function submitIssue(title, label, fields, describe) {
+// One-click changes wait 5 seconds with an Undo link before going to GitHub. Closing the page sends them right away.
+const holds = new Set();
+function holdForUndo(what, secs = 5) {
+  return new Promise(resolve => {
+    const box = document.createElement("div"); box.className = "act hold";
+    box.innerHTML = `<div class="txt"><b>${esc(what.charAt(0).toUpperCase() + what.slice(1))}</b> <span class="dim">· sending in <span class="hs">${secs}</span>s</span></div><button class="lnk" type="button">Undo</button>`;
+    let left = secs, t;
+    const end = ok => { clearInterval(t); holds.delete(h); box.remove(); resolve(ok); };
+    const h = () => end(true);
+    holds.add(h);
+    t = setInterval(() => { left--; if (left <= 0) end(true); else box.querySelector(".hs").textContent = left; }, 1000);
+    box.querySelector(".lnk").onclick = () => end(false);
+    $("#activity").prepend(box);
+  });
+}
+window.addEventListener("pagehide", () => [...holds].forEach(h => h()));
+const undoneError = () => Object.assign(new Error("Undone"), { undone: true });
+
+async function submitIssue(title, label, fields, describe, opts = {}) {
+  if (opts.undo && !(await holdForUndo(describe))) throw undoneError();
   const field = k => ((fields || []).find(f => f[0] === k) || [])[1];
   const bye = /^Delete (movie|TV|to watch|list): /.test(title)
     || (/^Finish (movie|TV): /.test(title) && /^(Stopped|Dropped)$/.test(field("Outcome") || ""));
   const celebrate = bye || /^Add (movie|TV|to watch): /.test(title);   // not for finishing normally, or edits
-  if (celebrate) justAdded(bye);                                 // right away, while it saves
+  if (celebrate && !opts.undo) justAdded(bye);                   // right away, while it saves
   let issue;
   try {
     issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title, body: formBody(fields), ...(label ? { labels: [label] } : {}) }) });
@@ -5576,6 +5800,7 @@ function installHow() { return deferredInstall ? "prompt" : isIOS ? "ios-" + ios
 function syncInstallUI() {
   const how = getToken() ? installHow() : "", standalone = isStandalone();
   $("#notif-link").hidden = !getToken() || !slug;
+  $("#backup-link").hidden = !getToken() || !slug;
   document.body.classList.toggle("standalone", standalone);
   $("#refresh-btn").hidden = !standalone;
   $("#install-link").hidden = standalone || !how;

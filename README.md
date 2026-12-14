@@ -81,6 +81,11 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Log something from my To Watch list | **To Watch** tab → **Watched it** (it's then removed from the list) |
 | Log or add something fast | Press **/** or **⌘K** anywhere: type a title from your log, To Watch, Suggested, New this week or Leaving soon. **↵** logs it (a rewatch if it's already in your log), **⇧↵** adds it to To Watch, or pick **Add "…" as new** for anything else |
 | Tidy up an old To Watch list | **To Watch**, near the bottom: **Been on your list a while** shows titles added over 6 months ago, five at a time: **★ Next up**, **Keep** (hidden from this for 6 months on that device) or **Remove** |
+| Change several To Watch titles at once | **To Watch → ☑ Select**, click titles (list or posters), then **★ Next up**, **Seen it** or **Remove** in the bar at the bottom. It's one save for all of them |
+| Take back a click | One-click changes (Seen it, Not interested, Ignore, Next up, Remove…) wait 5 seconds with **Undo** before they're sent. Closing the page sends them right away |
+| See how far into a season I am | **Still watching** shows *6 of 10 episodes* with a bar, from your Mac's nightly Jellyfin check (seasons with an episode played in the last 45 days) |
+| Finish a film series | **Overview → Franchises**: series you've started, closest to done first, with **＋ Next:** to add the next one to To Watch |
+| Back up my data | **⬇ Backup** at the bottom of the page downloads a .zip of your logs, lists and settings (the `data` files). Upload them back to `data/` to restore |
 | See how my taste changes | **Overview → Taste over time**: your average rating per year (or per month, for logs with a watch date) with the genre you watched most each time, and which genres went up or down |
 | Decide what to watch tonight | **To Watch → 🎲 Pick for me**. Picks at random from your list (on your services by default; Next up titles come up 3× as often). Filter by type, length or Next up, pick a **mood** (Light, Funny, Tense, Epic, Thoughtful, from the title's genres) or **👥 With others** (PG-13 / TV-14 or lower), and hit **Pick again** |
 | Record where I watched something | **Watched on** in the add, edit and finish forms: one of your services, Jellyfin, Theater or Other. Filled in for you when the title is on one of your services. Counted from Dec 2026 on |
@@ -159,7 +164,8 @@ that are on the server, plus what was added to the server that week. Neither the
 - lists what was added to the server that week under **Suggested → New this week** (this part does publish those titles).
 - **every evening**, sends what you finished watching on the server in the last 30 days (movies, and seasons with every episode played) to
   `data/jellyfin-plays.json`. They show at the top of Overview, Movies and TV as **Watched on Jellyfin**: **Log it…** opens the usual form with
-  the date and **Watched on: Jellyfin** filled in (finishing it if you'd started it, marking a rewatch), and **Not me** hides plays by someone else.
+  the date and **Watched on: Jellyfin** filled in (finishing it if you'd started it, marking a rewatch), **Ignore** hides ones you only watched part of, and **Not me** hides plays by someone else.
+  It also sends how far you are into seasons you're partway through, for *6 of 10 episodes* under **Still watching**.
   Already-installed Macs need `bash mac/install.sh` once more to get this (press Return to keep each answer, and N to keep the saved password and token).
 
 **Setup (once, on the Mac):**
