@@ -203,36 +203,6 @@
 }
 ]
 },
-"131295": {
-"fetched": "2026-12-14",
-"name": "Captain America Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg",
-"title": "Captain America: The First Avenger",
-"tmdb": "1771",
-"year": "2011"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/tVFRpFw3xTedgPGqxW0AOI8Qhh0.jpg",
-"title": "Captain America: The Winter Soldier",
-"tmdb": "100402",
-"year": "2014"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg",
-"title": "Captain America: Civil War",
-"tmdb": "271110",
-"year": "2016"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg",
-"title": "Captain America: Brave New World",
-"tmdb": "822119",
-"year": "2025"
-}
-]
-},
 "133352": {
 "fetched": "2026-12-07",
 "name": "Resident Evil (Animated) Collection",
