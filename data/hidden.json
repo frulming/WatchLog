@@ -138,16 +138,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "43016",
-   "title": "Hatfields & McCoys",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/ts6NhSkyn1GS3ZXYE7Z2jRUHRnT.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "19544",
    "title": "Afro Samurai",
    "type": "TV",
@@ -1131,7 +1121,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/ePOD0ofGWFDTbZR84QhM7kpYMPX.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 7.0
   },
   {
    "tmdb": "1427",
@@ -1175,16 +1166,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "31911",
-   "title": "Fullmetal Alchemist: Brotherhood",
-   "type": "TV",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "4194",
    "title": "Star Wars: The Clone Wars",
    "type": "TV",
@@ -1195,16 +1176,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "81290",
-   "title": "The Kominsky Method",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/vnK8b6bNl1koSthTGbzgMPnh7Ky.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "10283",
    "title": "Archer",
    "type": "TV",
@@ -1212,7 +1183,11 @@
    "poster": "https://image.tmdb.org/t/p/w342/vhnrkTGYPqcB63ALcSJm0WoaKHT.jpg",
    "date": "2026-12-14",
    "of": 14,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1,
+    2
+   ]
   },
   {
    "tmdb": "4053",
