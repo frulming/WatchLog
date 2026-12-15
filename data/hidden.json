@@ -224,7 +224,8 @@
    "type": "TV",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/tPqV63zcW6ZV0Hd48DMGb5UzQIG.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 10.0
   },
   {
    "tmdb": "15871",
