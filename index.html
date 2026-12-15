@@ -394,6 +394,11 @@
   .hs-menu { top: 32px; left: auto; right: 4px; }
   .hs-pwrap.menu-open .hs-menu { display: block; }
   @media (hover: none) { .hs-dots { opacity: 1; } }
+  .unr-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .hs-ck { position: absolute; top: 6px; left: 6px; z-index: 2; width: 20px; height: 20px; border-radius: 5px; border: 2px solid #fff; background: rgba(0,0,0,.45);
+           color: #fff; font-size: 13px; line-height: 16px; text-align: center; pointer-events: none; }
+  .hs-ck.on { background: var(--series-1); border-color: var(--series-1); }
+  .unr-bar .chip { margin-left: auto; }
   .unr-skip { font-size: 12px; background: none; border: 0; padding: 2px 4px; color: var(--text-secondary); cursor: pointer; }
   .unr-skip:hover { color: var(--text-primary); text-decoration: underline; }
   .imp-opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
@@ -1441,6 +1446,9 @@
     <div class="act bulk" id="pk-bulk" hidden><div class="txt"><b id="pkb-n">0 selected</b> <button class="lnk" type="button" id="pkb-all">Select all</button></div>
       <div class="twb-acts"><button class="btn ghost" type="button" data-pkb="towatch">＋ To Watch</button><button class="btn ghost" type="button" data-pkb="seen">Seen it</button>
       <button class="btn ghost" type="button" data-pkb="dismissed">Not interested</button><button class="btn" type="button" id="pkb-done">Done</button></div></div>
+    <div class="act bulk" id="hs-bulk" hidden><div class="txt"><b id="hsb-n">0 selected</b> <button class="lnk" type="button" id="hsb-all">Select all shown</button></div>
+      <div class="twb-acts"><button class="btn" type="button" data-hsb="unhide">Didn't watch them</button><button class="btn ghost" type="button" data-hsb="dismissed">Not interested</button>
+      <button class="btn ghost" type="button" id="hsb-done">Done</button></div></div>
     <div class="act act-sum" id="act-sum" hidden><div class="txt"></div><button class="lnk" type="button" id="act-more">Show</button><button class="x" type="button" aria-label="Dismiss all">×</button></div>
   </div>
   <div class="ny-banner" id="ny-banner" hidden></div>
@@ -2385,6 +2393,7 @@ function render() {
   $("#ov-tiles").hidden = state.view !== "overview";
   renderNewYear();
   renderHero();
+  if (typeof renderHsBulk === "function") renderHsBulk();
   animateView();
   setTimeout(() => { addPosterMenus(); applyPosterSize(pzGet()); }, 0);
   renderFavs();
@@ -4156,18 +4165,22 @@ function renderUnrated() {
   if (!secOpen.unrated) { el.innerHTML = head; wireSec(el, "unrated", renderUnrated); return; }
   const shown = rows.slice(0, unrShow);
   el.innerHTML = head + `<div class="unr-bar sec-sub"><p class="tiny">Marked Seen it without a rating. Rate one and it leaves this list (4★ and up help Suggested). Left half of a star for ½.</p>
+      <button class="chip ${hsSelOn("unrated") ? "on" : "off"}" type="button" data-hssel="unrated" aria-pressed="${hsSelOn("unrated")}" title="Pick several to change at once">☑ Select</button>
       <select id="unr-sort" aria-label="Sort unrated"><option value="recent">Recently marked</option><option value="title">Title</option><option value="movies">Movies first</option><option value="tv">TV first</option></select></div>
     <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile">
-      <button class="unr-post" type="button" data-unropen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
+      <div class="hs-pwrap">${hsSelOn("unrated") ? `<span class="hs-ck${hsPicked(x) ? " on" : ""}" aria-hidden="true">${hsPicked(x) ? "✓" : ""}</span>` : ""}<button class="unr-post" type="button" data-unropen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
+        ${hsSelOn("unrated") ? "" : `<button class="hs-dots" type="button" data-hsdots aria-label="More for ${esc(x.title)}" aria-haspopup="true">⋯</button>
+        <div class="fr-menu hs-menu"><button type="button" data-hsnot="${n}">Didn't watch it</button><button type="button" data-hsno="${n}">Not interested</button><button type="button" data-hslog="${n}">Log it</button></div>`}</div>
       <b title="${esc(x.title)}">${esc(x.title || "Untitled")}</b><small>${esc([x.year, x.type === "TV" ? "TV" : "Movie"].filter(Boolean).join(" · "))}</small>
       <span class="hs-stars" role="slider" tabindex="0" aria-label="Your rating for ${esc(x.title)}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" data-unrr="${n}" title="Click to rate: left half of a star for ½"><i style="width:0%"></i></span>
-      <button class="lnk unr-skip" type="button" data-unrskip="${n}">Not now</button></div>`).join("")}</div>
+      <span class="unr-links"><button class="lnk unr-skip" type="button" data-unrskip="${n}">Not now</button><button class="lnk unr-skip" type="button" data-hsnot="${n}" title="Someone else watched it: take it off Seen it">Didn't watch it</button></span></div>`).join("")}</div>
     ${rows.length > unrShow ? `<div class="actions"><button class="btn ghost" type="button" id="unr-more">Show more (${fmt(rows.length - unrShow)} left)</button></div>` : ""}`;
   wireSec(el, "unrated", renderUnrated);
   $("#unr-sort").value = unrSort;
   $("#unr-sort").onchange = e => { unrSort = e.target.value; renderUnrated(); };
   if ($("#unr-more")) $("#unr-more").onclick = () => { unrShow += 48; renderUnrated(); };
-  el.querySelectorAll("[data-unropen]").forEach(b => b.onclick = () => openDetail({ ...shown[+b.dataset.unropen], kind: "listitem" }));
+  el.querySelectorAll("[data-unropen]").forEach(b => b.onclick = () => hsSelOn("unrated") ? hsToggle(shown[+b.dataset.unropen]) : openDetail({ ...shown[+b.dataset.unropen], kind: "listitem" }));
+  wireHsActs(el, shown, "unrated");
   el.querySelectorAll("[data-unrr]").forEach(st => {
     const x = shown[+st.dataset.unrr], fill = st.querySelector("i");
     const at = e => { const r = st.getBoundingClientRect(), px = Math.min(Math.max(e.clientX - r.left, 0), r.width - 1); return Math.min(10, Math.max(1, Math.ceil(px / r.width * 10))); };
@@ -4192,6 +4205,71 @@ async function rateUnrated(x, r) {
   renderUnrated(); renderHidSecs();
   try { await submitIssue(`Rate seen: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Type", x.type], ["Rating", r ? String(r) : ""]], r ? `${x.title} · ${starsText(r)}` : `${x.title} (rating cleared)`, { undo: true }); }
   catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} renderUnrated(); renderHidSecs(); if (!ex.undone) alertBox(`Couldn't rate ${esc(x.title)}: ${esc(ex.message)}`); }
+}
+
+// ---------- "Didn't watch it" (Unrated / Seen it) ----------
+// For titles on Seen it that someone else in the house watched (a Netflix history import brings those in): take them
+// off Seen it so they count for nothing and can be suggested again; or move them to Not interested. One at a time
+// (with Undo) or several at once (Select).
+let hsSel = null;                  // { which: "unrated" | "seenit", picked: Map tmdb → item }
+const hsSelOn = w => !!hsSel && hsSel.which === w;
+const hsPicked = x => !!hsSel && hsSel.picked.has(String(x.tmdb));
+function hsRerender() { renderUnrated(); renderHidSecs(); renderHsBulk(); }
+function hsToggle(x) { const k = String(x.tmdb); hsSel.picked.has(k) ? hsSel.picked.delete(k) : hsSel.picked.set(k, x); hsRerender(); }
+function renderHsBulk() {
+  const bar = $("#hs-bulk"); bar.hidden = !hsSel || state.view !== "overview";
+  if (bar.hidden) return;
+  $("#hsb-n").textContent = `${fmt(hsSel.picked.size)} selected`;
+  bar.querySelectorAll("[data-hsb]").forEach(b => b.disabled = !hsSel.picked.size);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-hssel]"); if (!b) return;
+  hsSel = hsSel && hsSel.which === b.dataset.hssel ? null : { which: b.dataset.hssel, picked: new Map() };
+  hsRerender();
+});
+$("#hsb-done").onclick = () => { hsSel = null; hsRerender(); };
+$("#hsb-all").onclick = () => {
+  if (!hsSel) return;
+  const sec = $(hsSel.which === "unrated" ? "#unrated" : "#seenit");
+  (sec._shown || []).forEach(x => hsSel.picked.set(String(x.tmdb), x)); hsRerender();
+};
+async function hsApply(items, action) {        // action: "unhide" (didn't watch it) or "dismissed" (not interested)
+  if (!items.length) return;
+  if (!getToken()) { openDlg(addForm); return; }
+  const before = JSON.stringify(hidPending()), p = hidPending();
+  for (const x of items) {
+    const t = String(x.tmdb);
+    if (action === "unhide") { p.add = p.add.filter(a => a.tmdb !== t); p.undo = p.undo.filter(u => u.tmdb !== t); p.undo.push({ tmdb: t, t: Date.now() }); }
+    else { p.undo = p.undo.filter(u => u.tmdb !== t); p.add = p.add.filter(a => a.tmdb !== t);
+      p.add.push({ tmdb: t, list: "dismissed", title: x.title, type: x.type, year: String(x.year || "").slice(0, 4), poster: x.poster || "", date: todayISO(), t: Date.now() }); }
+  }
+  saveHidPending(p); hsRerender(); renderSuggestCount();
+  const what = items.length === 1 ? items[0].title : plural(items.length, "title");
+  try {
+    if (items.length === 1 && action === "unhide")
+      await submitIssue(`Unhide suggestion: ${items[0].title}`, null, [["Title", items[0].title], ["TMDB ID", String(items[0].tmdb)]], `${what} (didn't watch it)`, { undo: true });
+    else
+      for (let i = 0; i < items.length; i += 150)
+        await submitIssue(`Bulk suggestions: ${action === "unhide" ? "didn't watch" : "not interested"} (${Math.min(150, items.length - i)})`, null,
+          [["Action", action], ["Items", JSON.stringify(items.slice(i, i + 150).map(x => ({ title: x.title, tmdb: String(x.tmdb), type: x.type, year: String(x.year || ""), poster: posterOk(x.poster) ? x.poster : "" })))]],
+          action === "unhide" ? `${what} (didn't watch)` : `${what} (not interested)`, i === 0 ? { undo: true } : {});
+  } catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} hsRerender(); renderSuggestCount(); if (!ex.undone) alertBox(`Couldn't update ${esc(what)}: ${esc(ex.message)}`); }
+}
+document.querySelectorAll("[data-hsb]").forEach(b => b.onclick = () => {
+  if (!hsSel || !hsSel.picked.size) return;
+  const items = [...hsSel.picked.values()]; hsSel = null; hsApply(items, b.dataset.hsb);
+});
+function wireHsActs(el, shown, which) {
+  el._shown = shown;
+  el.querySelectorAll("[data-hsnot]").forEach(b => b.onclick = e => { e.stopPropagation(); hsApply([shown[+b.dataset.hsnot]], "unhide"); });
+  el.querySelectorAll("[data-hsno]").forEach(b => b.onclick = e => { e.stopPropagation(); hsApply([shown[+b.dataset.hsno]], "dismissed"); });
+  if (which === "unrated") {
+    el.querySelectorAll("[data-hslog]").forEach(b => b.onclick = () => openWatched(shown[+b.dataset.hslog]));
+    el.querySelectorAll("[data-hsdots]").forEach(b => b.onclick = e => {
+      e.stopPropagation(); const w = b.parentElement, open = !w.classList.contains("menu-open");
+      document.querySelectorAll(".hs-pwrap.menu-open").forEach(x => x.classList.remove("menu-open")); w.classList.toggle("menu-open", open);
+    });
+  }
 }
 
 // ---------- Seen it / Not interested (Overview) ----------
@@ -4223,13 +4301,15 @@ function renderHidSec(which) {
   el.innerHTML = head + `<div class="unr-bar sec-sub"><p class="tiny">${seen ? "Titles you've already watched, kept out of Suggested and New this week. Ratings here don't count toward any year; 4★ and up help Suggested."
       : "Titles you said you're not interested in, kept out of Suggested and New this week."}</p>
       <div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div>
+      ${seen && editable ? `<button class="chip ${hsSelOn("seenit") ? "on" : "off"}" type="button" data-hssel="seenit" aria-pressed="${hsSelOn("seenit")}" title="Pick several to change at once">☑ Select</button>` : ""}
       ${seen ? `<select id="seenit-sort" aria-label="Sort Seen it"><option value="recent">Recently marked</option><option value="unrated">Unrated first</option><option value="rating">Rating</option><option value="title">Title</option></select>` : ""}</div>
     <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile hs-tile">
       <div class="hs-pwrap"><button class="unr-post" type="button" data-hsopen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
         ${editable ? `<button class="hs-dots" type="button" data-hsdots aria-label="More for ${esc(x.title)}" aria-haspopup="true">⋯</button>
         <div class="fr-menu hs-menu">${seen ? `<button type="button" data-hslog="${n}">Log it</button>` : `<button type="button" data-hstw="${n}">+ To Watch</button>`}
           ${seen && x.rating ? `<button type="button" data-hsclr="${n}">Clear rating</button>` : ""}
-          <button type="button" data-hsundo="${n}">${seen ? "Undo Seen it" : "Undo Not interested"}</button></div>` : ""}</div>
+          ${seen ? `<button type="button" data-hsnot="${n}">Didn't watch it</button><button type="button" data-hsno="${n}">Not interested</button>` : `<button type="button" data-hsundo="${n}">Undo Not interested</button>`}</div>` : ""}
+        ${seen && hsSelOn("seenit") ? `<span class="hs-ck${hsPicked(x) ? " on" : ""}" aria-hidden="true">${hsPicked(x) ? "✓" : ""}</span>` : ""}</div>
       <b title="${esc(x.title)}">${esc(x.title || "Untitled")}</b><small>${esc([x.year, x.type === "TV" ? "TV" : "Movie"].filter(Boolean).join(" · "))}</small>
       ${seen ? (editable ? `<span class="hs-stars" role="slider" tabindex="0" aria-label="Your rating for ${esc(x.title)}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${x.rating || 0}" data-hsr="${n}" title="${x.rating ? `${x.rating}/10 · click to change` : "Click to rate: left half of a star for ½"}"><i style="width:${(x.rating || 0) * 10}%"></i></span>`
         : x.rating ? starsHTML(x.rating) : "") : `<small>${esc(when(x))}</small>`}
@@ -4238,7 +4318,8 @@ function renderHidSec(which) {
   wireSec(el, which, rr);
   if (seen) { $("#seenit-sort").value = cfg.sort; $("#seenit-sort").onchange = e => { cfg.sort = e.target.value; rr(); }; }
   const more = el.querySelector("[data-hsmore]"); if (more) more.onclick = () => { cfg.show += 48; rr(); };
-  el.querySelectorAll("[data-hsopen]").forEach(b => b.onclick = () => openDetail({ ...shown[+b.dataset.hsopen], kind: "listitem" }));
+  el.querySelectorAll("[data-hsopen]").forEach(b => b.onclick = () => seen && hsSelOn("seenit") ? hsToggle(shown[+b.dataset.hsopen]) : openDetail({ ...shown[+b.dataset.hsopen], kind: "listitem" }));
+  if (seen) wireHsActs(el, shown, "seenit");
   el.querySelectorAll("[data-hsdots]").forEach(b => b.onclick = e => {
     e.stopPropagation(); const w = b.parentElement, open = !w.classList.contains("menu-open");
     el.querySelectorAll(".hs-pwrap.menu-open").forEach(x => x.classList.remove("menu-open"));
