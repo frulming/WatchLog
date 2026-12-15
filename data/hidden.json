@@ -101,7 +101,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/Qp4gvTc5Cp15VBdt77oXKQ54xF.jpg",
    "date": "2026-12-14",
    "of": 4,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 6.0
   },
   {
    "tmdb": "4589",
@@ -184,7 +185,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/aqF7wHfA2n89zbBqG6DLuDjrHut.jpg",
    "date": "2026-12-14",
    "of": 22,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "1401",
@@ -256,7 +258,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/oX2JKE1RzAONMbYlujHx0hRAJo1.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "1428",
@@ -266,7 +269,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/lvRnMu00NLGiTPijGZg9CRF3nuY.jpg",
    "date": "2026-12-14",
    "of": 16,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "1424",
@@ -276,16 +280,6 @@
    "poster": "https://image.tmdb.org/t/p/w342/ekaa7YjGPTkFLcPhwWXTnARuCEU.jpg",
    "date": "2026-12-14",
    "of": 7,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "86404",
-   "title": "Target: Billboard - KILL BILL",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/lqaSwgcqs9wkQSzi6XdVQ56gxkq.jpg",
-   "date": "2026-12-14",
-   "of": 1,
    "of_d": "2026-12-15"
   },
   {
@@ -339,16 +333,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "62875",
-   "title": "BUNK'D: Learning the Ropes",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/tfgcSe8o0HTuMJaMWSD5vdF8hMa.jpg",
-   "date": "2026-12-14",
-   "of": 7,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "653",
    "title": "Metalocalypse",
    "type": "TV",
@@ -386,7 +370,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/cfHQwmPUrCbm6XAPnuuBAVZpC94.jpg",
    "date": "2026-12-14",
    "of": 4,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 8.0
   },
   {
    "tmdb": "60602",
@@ -399,16 +384,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "16433",
-   "title": "Jack and the Beanstalk: The Real Story",
-   "type": "TV",
-   "year": "2001",
-   "poster": "https://image.tmdb.org/t/p/w342/mc6QDvw7hExEILHJ1zCjZ3MkUya.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "58811",
    "title": "Helix",
    "type": "TV",
@@ -416,26 +391,6 @@
    "poster": "https://image.tmdb.org/t/p/w342/7goT0IcsXjRo9fdMlWKr6ZRmaNP.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "60574",
-   "title": "Peaky Blinders",
-   "type": "TV",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg",
-   "date": "2026-12-14",
-   "of": 6,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "11726",
-   "title": "Spiral",
-   "type": "TV",
-   "year": "2005",
-   "poster": "https://image.tmdb.org/t/p/w342/t4i4wJCRUDkblYaqp3ln4vENQdC.jpg",
-   "date": "2026-12-14",
-   "of": 8,
    "of_d": "2026-12-15"
   },
   {
@@ -476,17 +431,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/r1JDhMrqCOZKh7lc0vQlRYQ46cE.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "38967",
-   "title": "Magic City",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/g06xRDpwPmhFuhqx0srjM8oqwn3.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "32025",
