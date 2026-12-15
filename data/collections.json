@@ -1007,6 +1007,24 @@
 }
 ]
 },
+"404825": {
+"fetched": "2026-12-15",
+"name": "Wreck-It Ralph Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/zWoIgZ7mgmPkaZjG0102BSKFIqQ.jpg",
+"title": "Wreck-It Ralph",
+"tmdb": "82690",
+"year": "2012"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/iVCrhBcpDaHGvv7CLYbK6PuXZo1.jpg",
+"title": "Ralph Breaks the Internet",
+"tmdb": "404368",
+"year": "2018"
+}
+]
+},
 "4246": {
 "fetched": "2026-12-07",
 "name": "Scary Movie Collection",
