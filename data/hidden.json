@@ -1,6 +1,24 @@
 {
  "seen": [
   {
+   "tmdb": "9487",
+   "title": "A Bug's Life",
+   "type": "Movie",
+   "year": "1998",
+   "poster": "https://image.tmdb.org/t/p/w342/Ah3J9OJVc2CNCuH2zMydXy9fmIC.jpg",
+   "date": "2026-12-15",
+   "rating": 9.0
+  },
+  {
+   "tmdb": "948",
+   "title": "Halloween",
+   "type": "Movie",
+   "year": "1978",
+   "poster": "https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
+   "date": "2026-12-15",
+   "rating": 9.0
+  },
+  {
    "tmdb": "399566",
    "title": "Godzilla vs. Kong",
    "type": "Movie",

@@ -929,66 +929,6 @@
 "Waldo Salt"
 ]
 },
-"tt0077651": {
-"awards": "9 wins & 3 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/jvnKem7L2SI61jRFxmc2C9Hxlzy.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 325000,
-"o": 1,
-"r": "1978-10-25",
-"u": 47160000,
-"w": 70260597
-},
-"cast": [
-"Donald Pleasence",
-"Jamie Lee Curtis",
-"Nancy Kyes",
-"P. J. Soles",
-"Charles Cyphers",
-"Kyle Richards",
-"Brian Andrews",
-"John Michael Graham"
-],
-"collection": {
-"id": 91361,
-"name": "Halloween Collection"
-},
-"crew": [
-"John Carpenter"
-],
-"fetched": "2026-12-14",
-"g": [
-"Horror",
-"Thriller"
-],
-"keywords": [
-"mask",
-"police",
-"halloween",
-"babysitter",
-"marijuana",
-"stalking",
-"serial killer",
-"maniac",
-"killing spree",
-"family",
-"evil",
-"psychotic"
-],
-"mc": "91",
-"plot": "Fifteen years after murdering his sister on Halloween Night 1963, Michael Myers escapes from a mental hospital and returns to the small town of Haddonfield, Illinois to kill again.",
-"rated": "R",
-"rt": "97%",
-"tagline": "The night he came home!",
-"tmdb": "movie/948",
-"trailer": "https://www.youtube.com/watch?v=NT0loXUv-ks",
-"v": 4,
-"writers": [
-"John Carpenter",
-"Debra Hill"
-]
-},
 "tt0079367": {
 "awards": "1 win & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/64LLt5zPhoW7IXAQxRG7L1OnpOV.jpg",
@@ -3460,62 +3400,6 @@
 "Jonas Pate"
 ]
 },
-"tt0119558": {
-"awards": "2 wins & 4 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/b9diKSmofRcgjbUxDrSPms82yAN.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 62000000,
-"o": 1,
-"r": "1997-09-27",
-"u": 1071255,
-"w": 1100000
-},
-"cast": [
-"Jeremy Irons",
-"Dominique Swain",
-"Melanie Griffith",
-"Frank Langella",
-"Suzanne Shepherd",
-"Keith Reddin",
-"Erin J. Dean",
-"Joan Glover"
-],
-"crew": [
-"Adrian Lyne"
-],
-"fetched": "2026-12-14",
-"g": [
-"Drama",
-"Romance"
-],
-"keywords": [
-"jealousy",
-"based on novel or book",
-"police",
-"obsession",
-"professor",
-"blackmail",
-"seduction",
-"road trip",
-"teacher",
-"love",
-"murder",
-"older man younger woman relationship"
-],
-"mc": "46",
-"plot": "Humbert Humbert is a middle-aged British novelist who is both appalled by and attracted to the vulgarity of American culture. When he comes to stay at the boarding house run by Charlotte Haze, he soon becomes obsessed with Lolita, the woman's teenaged daughter.",
-"rated": "R",
-"rt": "72%",
-"tagline": "A forbidden love. An unthinkable attraction. The ultimate price.",
-"tmdb": "movie/9769",
-"trailer": "https://www.youtube.com/watch?v=ro4ty8zWcko",
-"v": 4,
-"writers": [
-"Vladimir Nabokov",
-"Stephen Schiff"
-]
-},
 "tt0120347": {
 "awards": "6 wins & 10 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/fesAgiKA0pc04vScDTAQe1f9nd4.jpg",
@@ -3675,65 +3559,6 @@
 "Jonathan Hensleigh",
 "J.J. Abrams",
 "Robert Roy Pool"
-]
-},
-"tt0120623": {
-"awards": "Nominated for 1 Oscar. 14 wins & 21 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/hwwFyowfcbLRVmRBOkvnABBNIOs.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 80000000,
-"o": 1,
-"r": "1998-11-25",
-"u": 162798565,
-"w": 363258859
-},
-"cast": [
-"Dave Foley",
-"Kevin Spacey",
-"Julia Louis-Dreyfus",
-"Hayden Panettiere",
-"Phyllis Diller",
-"Richard Kind",
-"David Hyde Pierce",
-"Joe Ranft"
-],
-"crew": [
-"John Lasseter"
-],
-"fetched": "2026-12-14",
-"g": [
-"Adventure",
-"Animation",
-"Comedy",
-"Family"
-],
-"keywords": [
-"fight",
-"circus",
-"winter",
-"ant-hill",
-"ant",
-"villain",
-"invention",
-"collector",
-"anthropomorphism",
-"grass",
-"food",
-"duringcreditsstinger"
-],
-"mc": "78",
-"plot": "On behalf of \"oppressed bugs everywhere,\" an inventive ant named Flik hires a troupe of warrior bugs to defend his bustling colony from a horde of freeloading grasshoppers led by the evil-minded Hopper.",
-"rated": "G",
-"rt": "92%",
-"tagline": "An epic of miniature proportions.",
-"tmdb": "movie/9487",
-"trailer": "https://www.youtube.com/watch?v=mE35XQFxbeo",
-"v": 4,
-"writers": [
-"Don McEnery",
-"Bob Shaw",
-"Andrew Stanton"
 ]
 },
 "tt0120791": {
@@ -6276,17 +6101,6 @@
 "seasons": 4,
 "tmdb": "tv/3406",
 "trailer": "https://www.youtube.com/watch?v=8tNG5Gy-LoY",
-"v": 4
-},
-"tt0441505": {
-"cast": [
-"Mike Gee",
-"Alex Mendez",
-"Platinum",
-"Lubious"
-],
-"fetched": "2026-12-07",
-"rated": "X",
 "v": 4
 },
 "tt0443701": {
@@ -10728,64 +10542,6 @@
 "Amanda Silver",
 "Mark Bomback",
 "Rick Jaffa"
-]
-},
-"tt2120120": {
-"awards": "5 wins & 9 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/6UFnKzVzFqKDjs4iCVLJdneK3ch.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 88000000,
-"o": 1,
-"r": "2015-07-16",
-"u": 78747585,
-"w": 244874809
-},
-"cast": [
-"Adam Sandler",
-"Kevin James",
-"Michelle Monaghan",
-"Peter Dinklage",
-"Josh Gad",
-"Matt Lintz",
-"Brian Cox",
-"Denis Akiyama"
-],
-"crew": [
-"Chris Columbus"
-],
-"fetched": "2026-12-14",
-"g": [
-"Action",
-"Comedy",
-"Science Fiction"
-],
-"keywords": [
-"new york city",
-"london, england",
-"usa president",
-"washington dc, usa",
-"video game",
-"nerd",
-"alien",
-"gamer",
-"single mother",
-"alien invasion",
-"divorcee",
-"centipede"
-],
-"mc": "27",
-"plot": "Video game experts are recruited by the military to fight 1980s-era video game characters who've attacked New York.",
-"rated": "PG-13",
-"rt": "18%",
-"tagline": "Play for the planet.",
-"tmdb": "movie/257344",
-"trailer": "https://www.youtube.com/watch?v=v5kTR1MGBuw",
-"v": 4,
-"writers": [
-"Tim Herlihy",
-"Timothy Dowling",
-"Patrick Jean"
 ]
 },
 "tt21364552": {
@@ -16250,68 +16006,6 @@
 "Rhett Reese"
 ]
 },
-"tt5034838": {
-"awards": "3 wins & 20 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/wWqTMWkEw6HouLd1zPZbZWxtAPr.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 200000000,
-"o": 1,
-"r": "2021-03-24",
-"u": 100916094,
-"w": 470116094
-},
-"cast": [
-"Alexander Skarsgård",
-"Rebecca Hall",
-"Kaylee Hottle",
-"Brian Tyree Henry",
-"Millie Bobby Brown",
-"Julian Dennison",
-"Demián Bichir",
-"Eiza González"
-],
-"collection": {
-"id": 1539140,
-"name": "Godzilla x Kong Collection"
-},
-"crew": [
-"Adam Wingard"
-],
-"fetched": "2026-12-14",
-"g": [
-"Action",
-"Science Fiction",
-"Adventure"
-],
-"keywords": [
-"giant monster",
-"dinosaur",
-"creature feature",
-"kaiju",
-"sign languages",
-"giant ape",
-"godzilla",
-"robot dinosaur",
-"king kong",
-"adoring",
-"monsterverse"
-],
-"mc": "59",
-"plot": "In a time when monsters walk the Earth, humanity’s fight for its future sets Godzilla and Kong on a collision course that will see the two most powerful forces of nature on the planet collide in a spectacular battle for the ages.",
-"rated": "PG-13",
-"rt": "75%",
-"tagline": "One will fall.",
-"tmdb": "movie/399566",
-"trailer": "https://www.youtube.com/watch?v=odM92ap8_c0",
-"v": 4,
-"writers": [
-"Zach Shields",
-"Eric Pearson",
-"Max Borenstein",
-"Terry Rossio"
-]
-},
 "tt5114356": {
 "awards": "Nominated for 1 Primetime Emmy. 2 wins & 32 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2t9ROV4QPkJF7iBAW8z0ReqDUoB.jpg",
@@ -16607,55 +16301,6 @@
 "v": 4,
 "writers": [
 "Makoto Fukami"
-]
-},
-"tt5822564": {
-"awards": "1 nomination",
-"backdrop": "https://image.tmdb.org/t/p/w780/14ph3F2zRw1Q3yF4RK5NwHuNuQP.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 38000000,
-"o": 1,
-"r": "2019-08-08",
-"u": 12180032,
-"w": 16000000
-},
-"cast": [
-"Melissa McCarthy",
-"Tiffany Haddish",
-"Elisabeth Moss",
-"Domhnall Gleeson",
-"Bill Camp",
-"Margo Martindale",
-"Common",
-"James Badge Dale"
-],
-"crew": [
-"Andrea Berloff"
-],
-"fetched": "2026-12-14",
-"g": [
-"Action",
-"Crime",
-"Drama"
-],
-"keywords": [
-"new york city",
-"1970s",
-"based on comic",
-"irish mob",
-"woman director"
-],
-"mc": "35",
-"plot": "The mobster husbands of three 1978 Hell's Kitchen housewives are sent to prison by the FBI. Left with little but a sharp ax to grind, the ladies take the Irish mafia's matters into their own hands — proving unexpectedly adept at everything from running the rackets to taking out the competition… literally.",
-"rated": "R",
-"rt": "23%",
-"tagline": "It's not a man's world anymore.",
-"tmdb": "movie/487680",
-"trailer": "https://www.youtube.com/watch?v=ue_NxLRGeOw",
-"v": 4,
-"writers": [
-"Andrea Berloff"
 ]
 },
 "tt6334354": {
@@ -17921,67 +17566,6 @@
 "v": 4,
 "writers": [
 "Michael Waldron"
-]
-},
-"tt9603212": {
-"awards": "Nominated for 2 Oscars. 18 wins & 68 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/628Dep6AxEtDxjZoGP78TsOxYbK.jpg",
-"bo": {
-"at": "2026-12-14",
-"b": 220000000,
-"o": 1,
-"r": "2023-07-08",
-"u": 172640980,
-"w": 571125435
-},
-"cast": [
-"Tom Cruise",
-"Hayley Atwell",
-"Ving Rhames",
-"Simon Pegg",
-"Rebecca Ferguson",
-"Vanessa Kirby",
-"Esai Morales",
-"Pom Klementieff"
-],
-"collection": {
-"id": 87359,
-"name": "Mission: Impossible Collection"
-},
-"crew": [
-"Christopher McQuarrie"
-],
-"fetched": "2026-12-14",
-"g": [
-"Action",
-"Adventure",
-"Thriller"
-],
-"keywords": [
-"mask",
-"race against time",
-"mission",
-"rome, italy",
-"chase",
-"secret mission",
-"spy",
-"fake identity",
-"secret agent",
-"sequel",
-"intelligence agency",
-"secret government organization"
-],
-"mc": "81",
-"plot": "Ethan Hunt and his IMF team embark on their most dangerous mission yet: To track down a terrifying new weapon that threatens all of humanity before it falls into the wrong hands. With control of the future and the world's fate at stake and dark forces from Ethan's past closing in, a deadly race around the globe begins. Confronted by a mysterious, all-powerful enemy, Ethan must consider that nothing can matter more than his mission—not even the lives of those he cares about most.",
-"rated": "PG-13",
-"rt": "96%",
-"tagline": "We all share the same fate.",
-"tmdb": "movie/575264",
-"trailer": "https://www.youtube.com/watch?v=HurjfO_TDlQ",
-"v": 4,
-"writers": [
-"Christopher McQuarrie",
-"Erik Jendresen"
 ]
 }
 }

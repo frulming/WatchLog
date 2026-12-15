@@ -365,30 +365,6 @@
 }
 ]
 },
-"1539140": {
-"fetched": "2026-12-14",
-"name": "Godzilla x Kong Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/pgqgaUx1cJb5oZQQ5v0tNARCeBp.jpg",
-"title": "Godzilla vs. Kong",
-"tmdb": "399566",
-"year": "2021"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/z1p34vh7dEOnLDmyCrlUVLuoDzd.jpg",
-"title": "Godzilla x Kong: The New Empire",
-"tmdb": "823464",
-"year": "2024"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/te3tfcwTadbDU3sCo72fBbOgbtH.jpg",
-"title": "Godzilla x Kong: Supernova",
-"tmdb": "1288438",
-"year": "2027"
-}
-]
-},
 "1543569": {
 "fetched": "2026-12-07",
 "name": "The Last Witch Hunter Collection",
@@ -1661,60 +1637,6 @@
 }
 ]
 },
-"87359": {
-"fetched": "2026-12-14",
-"name": "Mission: Impossible Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/l5uxY5m5OInWpcExIpKG6AR3rgL.jpg",
-"title": "Mission: Impossible",
-"tmdb": "954",
-"year": "1996"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/hfnrual76gPeNFduhD4xzHWpfTw.jpg",
-"title": "Mission: Impossible II",
-"tmdb": "955",
-"year": "2000"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/vKGYCpmQyV9uHybWDzXuII8Los5.jpg",
-"title": "Mission: Impossible III",
-"tmdb": "956",
-"year": "2006"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/eRZTGx7GsiKqPch96k27LK005ZL.jpg",
-"title": "Mission: Impossible - Ghost Protocol",
-"tmdb": "56292",
-"year": "2011"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/fRJLXQBHK2wyznK5yZbO7vmsuVK.jpg",
-"title": "Mission: Impossible - Rogue Nation",
-"tmdb": "177677",
-"year": "2015"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg",
-"title": "Mission: Impossible - Fallout",
-"tmdb": "353081",
-"year": "2018"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/NNxYkU70HPurnNCSiCjYAmacwm.jpg",
-"title": "Mission: Impossible - Dead Reckoning Part One",
-"tmdb": "575264",
-"year": "2023"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/iKPsC9EFUafRP9SrUznI61getVP.jpg",
-"title": "Mission: Impossible - The Final Reckoning",
-"tmdb": "575265",
-"year": "2025"
-}
-]
-},
 "876125": {
 "fetched": "2026-12-07",
 "name": "Justice League (DC Animated Universe) Collection",
@@ -1742,78 +1664,6 @@
 "title": "Justice League vs. the Fatal Five",
 "tmdb": "537059",
 "year": "2019"
-}
-]
-},
-"91361": {
-"fetched": "2026-12-14",
-"name": "Halloween Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/wijlZ3HaYMvlDTPqJoTCWKFkCPU.jpg",
-"title": "Halloween",
-"tmdb": "948",
-"year": "1978"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/3nX5HHGgOKaVMxXwMLT9DHO1Ne6.jpg",
-"title": "Halloween II",
-"tmdb": "11281",
-"year": "1981"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/WABfdeaThFYXCySGIOvRNv2sSW.jpg",
-"title": "Halloween III: Season of the Witch",
-"tmdb": "10676",
-"year": "1982"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/eFSOkXF9n9hsfGv45MDsPixiOyx.jpg",
-"title": "Halloween 4: The Return of Michael Myers",
-"tmdb": "11357",
-"year": "1988"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/rYvP6yMXCIVHnkVtwGaAXFmpzkB.jpg",
-"title": "Halloween 5: The Revenge of Michael Myers",
-"tmdb": "11361",
-"year": "1989"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/noCnM8nEI2bEDSdKHh0RKbwBwbC.jpg",
-"title": "Halloween: The Curse of Michael Myers",
-"tmdb": "10987",
-"year": "1995"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/lqLXUm3oK59sGJKRH2Zjj2m3iMg.jpg",
-"title": "Halloween H20: 20 Years Later",
-"tmdb": "11675",
-"year": "1998"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/1mlKwbNzJCGzqe4i0ZEJtUUL290.jpg",
-"title": "Halloween: Resurrection",
-"tmdb": "11442",
-"year": "2002"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/f7JAX5EGk4GgsEnus6OxyzwpFp7.jpg",
-"title": "Halloween",
-"tmdb": "424139",
-"year": "2018"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/4CclCDyQXBBgz62Qtp3CoflQE5g.jpg",
-"title": "Halloween Kills",
-"tmdb": "610253",
-"year": "2021"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/q06saepaXeBdkMibuN4R2fXmgIw.jpg",
-"title": "Halloween Ends",
-"tmdb": "616820",
-"year": "2022"
 }
 ]
 },
