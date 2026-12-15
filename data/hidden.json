@@ -637,7 +637,11 @@
    "poster": "https://image.tmdb.org/t/p/w342/yrdt5lscyJ5j5GSbhl99x3SRN66.jpg",
    "date": "2026-12-14",
    "of": 6,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1,
+    2
+   ]
   },
   {
    "tmdb": "33852",
@@ -723,7 +727,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/5o07ps0QZ0bNoRYxTn9cPdRWlUu.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "63867",
@@ -1186,28 +1191,12 @@
    "of_d": "2026-12-15",
    "seasons": [
     1,
-    2
-   ]
-  },
-  {
-   "tmdb": "4053",
-   "title": "Dirty Sexy Money",
-   "type": "TV",
-   "year": "2007",
-   "poster": "https://image.tmdb.org/t/p/w342/qZHn3otXV4y7AELII800Gpv3TbW.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "75540",
-   "title": "Seven Seconds",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/mexUP20U3sPzu8jfGeRIHzI3TUC.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
+    2,
+    3,
+    4,
+    5
+   ],
+   "rating": 8.0
   },
   {
    "tmdb": "76796",
@@ -1220,41 +1209,11 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "77529",
-   "title": "B: The Beginning",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/icgDgsRLKZR7IkYEjUjY0xRSzoK.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "78239",
-   "title": "SWORD GAI: The Animation",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/pAlxdiEa0L9F0Ofu4r1Og0BJbqd.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "47450",
    "title": "Into the Badlands",
    "type": "TV",
    "year": "2015",
    "poster": "https://image.tmdb.org/t/p/w342/jtceMKMxHSriLFUGAUfqHsW7uCo.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "68267",
-   "title": "Trollhunters: Tales of Arcadia",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/9VZmMzINVdO3ZYGsKItU39pNO2l.jpg",
    "date": "2026-12-14",
    "of": 3,
    "of_d": "2026-12-15"
