@@ -308,6 +308,12 @@
   .unr-post img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .unr-post span { font-size: 12px; color: var(--text-secondary); padding: 6px; }
   .unr-tile .hs-stars { font-size: 19px; margin-top: 2px; }
+  .hs-pwrap { position: relative; width: 100%; }
+  .hs-dots { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; font-size: 14px; line-height: 1; padding: 0; cursor: pointer; opacity: 0; transition: opacity .15s; }
+  .hs-pwrap:hover .hs-dots, .hs-pwrap.menu-open .hs-dots, .hs-dots:focus-visible { opacity: 1; }
+  .hs-menu { top: 32px; left: auto; right: 4px; }
+  .hs-pwrap.menu-open .hs-menu { display: block; }
+  @media (hover: none) { .hs-dots { opacity: 1; } }
   .unr-skip { font-size: 12px; background: none; border: 0; padding: 2px 4px; color: var(--text-secondary); cursor: pointer; }
   .unr-skip:hover { color: var(--text-primary); text-decoration: underline; }
   .imp-opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
@@ -741,6 +747,7 @@
   .dnote { display: block; margin-top: 3px; color: var(--text-secondary); font-style: italic; white-space: normal; }
   .dlg textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; resize: vertical; min-height: 44px; }
   #lv-toggle .tab, .look-toggle .tab { white-space: nowrap; }
+  .hid-btns[hidden] { display: none; }
   .hid-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
   #hid-body { max-height: 60vh; overflow: auto; }
   /* Watched on Jellyfin, stale list, taste, quick add */
@@ -1278,6 +1285,8 @@
   <section class="card review" id="awards" hidden></section>
   <section class="card review" id="fixups" hidden></section>
   <section class="card review" id="unrated" hidden></section>
+  <section class="card review" id="seenit" hidden></section>
+  <section class="card review" id="notint" hidden></section>
   <section class="card review" id="friends" hidden></section>
 
   <section class="card collapsed" id="wall" hidden>
@@ -1388,7 +1397,7 @@
     <div id="tw-grid" class="lgrid-items" hidden></div>
     <div id="tw-cal" hidden></div>
     <div class="stale" id="stale" hidden></div>
-    <div class="hid-btns" id="hid-btns"></div>
+    <div class="hid-btns" id="hid-btns" hidden></div>
     <p class="credit">Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>,
       via <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Subscription and free services only; rentals aren't listed.
       This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
@@ -2161,7 +2170,7 @@ function render() {
   renderFavs();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
-  ["#diary", "#taste", "#friends", "#awards", "#fixups", "#unrated", "#top10", "#hours"].forEach(id => { $(id).hidden = state.view !== "overview"; });
+  ["#diary", "#taste", "#friends", "#awards", "#fixups", "#unrated", "#seenit", "#notint", "#top10", "#hours"].forEach(id => { $(id).hidden = state.view !== "overview"; });
   renderJfQueue();
   $("#charts").hidden = state.view !== "overview";
   $("#listcard").hidden = !isList;
@@ -2180,7 +2189,7 @@ function render() {
   if (state.view === "leaving") { renderLeaving(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderFriends(); renderWall(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); }
   if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
@@ -2307,7 +2316,7 @@ function renderReview() {
 let rvScope = "all";     // Year in review: All / Movies / TV Shows
 
 // Overview sections fold up; all start closed each time the page loads.
-const secOpen = { unrated: false, review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false, top10: false, hours: false, franch: false, awards: false, coming: false, directors: false, rewatch: false, fixups: false };
+const secOpen = { unrated: false, seenit: false, notint: false, review: false, imdb: false, wall: false, diary: false, svcrep: false, friends: false, taste: false, top10: false, hours: false, franch: false, awards: false, coming: false, directors: false, rewatch: false, fixups: false };
 // Sections shown on the Lists tab are always open, with no fold-up heading (Lists has its own switch).
 const SEC_FLAT = new Set(["coming", "directors", "rewatch", "svcrep"]);
 function secHead(key, title, summary, id = "") {
@@ -3402,11 +3411,91 @@ function renderUnrated() {
 async function rateUnrated(x, r) {
   if (!getToken()) { openDlg(addForm); return; }
   const p = hidPending(), before = JSON.stringify(p);
-  p.rate = (p.rate || []).filter(e => e.tmdb !== String(x.tmdb)); p.rate.push({ tmdb: String(x.tmdb), r, t: Date.now() }); saveHidPending(p);
-  renderUnrated();
-  try { await submitIssue(`Rate seen: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Type", x.type], ["Rating", String(r)]], `${x.title} · ${starsText(r)}`, { undo: true }); }
-  catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} renderUnrated(); if (!ex.undone) alertBox(`Couldn't rate ${esc(x.title)}: ${esc(ex.message)}`); }
+  p.rate = (p.rate || []).filter(e => e.tmdb !== String(x.tmdb)); p.rate.push({ tmdb: String(x.tmdb), r: r || 0, t: Date.now() }); saveHidPending(p);
+  renderUnrated(); renderHidSecs();
+  try { await submitIssue(`Rate seen: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Type", x.type], ["Rating", r ? String(r) : ""]], r ? `${x.title} · ${starsText(r)}` : `${x.title} (rating cleared)`, { undo: true }); }
+  catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} renderUnrated(); renderHidSecs(); if (!ex.undone) alertBox(`Couldn't rate ${esc(x.title)}: ${esc(ex.message)}`); }
 }
+
+// ---------- Seen it / Not interested (Overview) ----------
+// Poster walls of the titles you've hidden from Suggested. Seen it: rate on the poster; ⋯ for Log it / Undo.
+// Not interested: ⋯ for + To Watch / Undo. Both start closed.
+const hidSec = { seenit: { show: 24, sort: "recent" }, notint: { show: 24 } };
+function hidSecRows(which) {
+  const h = hiddenLists();
+  let rows = (which === "seenit" ? h.seen : h.dismissed).map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year,
+    tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null }));
+  if (which === "seenit") {
+    const by = { unrated: (a, b) => (a.rating != null) - (b.rating != null), rating: (a, b) => (b.rating || 0) - (a.rating || 0), title: (a, b) => (a.title || "").localeCompare(b.title || "") }[hidSec.seenit.sort];
+    if (by) rows = rows.map((x, i) => [x, i]).sort((p, q) => by(p[0], q[0]) || p[1] - q[1]).map(p => p[0]);
+  }
+  return rows;
+}
+function renderHidSecs() { renderHidSec("seenit"); renderHidSec("notint"); }
+function renderHidSec(which) {
+  const el = $(`#${which}`), seen = which === "seenit", cfg = hidSec[which];
+  const rows = hidSecRows(which);
+  el.hidden = !rows.length;
+  if (el.hidden) return;
+  const rated = seen ? rows.filter(x => x.rating).length : 0;
+  const head = secHead(which, seen ? "Seen it" : "Not interested", seen ? `${plural(rows.length, "title")} · ${fmt(rated)} rated` : plural(rows.length, "title"));
+  const rr = () => renderHidSec(which);
+  if (!secOpen[which]) { el.innerHTML = head; wireSec(el, which, rr); return; }
+  const shown = rows.slice(0, cfg.show), editable = !!slug;
+  const when = x => x.date ? `marked ${fmtDate(parseISO(x.date), parseISO(x.date).getFullYear() !== new Date().getFullYear())}` : "";
+  el.innerHTML = head + `<div class="unr-bar sec-sub"><p class="tiny">${seen ? "Titles you've already watched, kept out of Suggested and New this week. Ratings here don't count toward any year; 4★ and up help Suggested."
+      : "Titles you said you're not interested in, kept out of Suggested and New this week."}</p>
+      ${seen ? `<select id="seenit-sort" aria-label="Sort Seen it"><option value="recent">Recently marked</option><option value="unrated">Unrated first</option><option value="rating">Rating</option><option value="title">Title</option></select>` : ""}</div>
+    <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile hs-tile">
+      <div class="hs-pwrap"><button class="unr-post" type="button" data-hsopen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
+        ${editable ? `<button class="hs-dots" type="button" data-hsdots aria-label="More for ${esc(x.title)}" aria-haspopup="true">⋯</button>
+        <div class="fr-menu hs-menu">${seen ? `<button type="button" data-hslog="${n}">Log it</button>` : `<button type="button" data-hstw="${n}">+ To Watch</button>`}
+          ${seen && x.rating ? `<button type="button" data-hsclr="${n}">Clear rating</button>` : ""}
+          <button type="button" data-hsundo="${n}">${seen ? "Undo Seen it" : "Undo Not interested"}</button></div>` : ""}</div>
+      <b title="${esc(x.title)}">${esc(x.title || "Untitled")}</b><small>${esc([x.year, x.type === "TV" ? "TV" : "Movie"].filter(Boolean).join(" · "))}</small>
+      ${seen ? (editable ? `<span class="hs-stars" role="slider" tabindex="0" aria-label="Your rating for ${esc(x.title)}" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${x.rating || 0}" data-hsr="${n}" title="${x.rating ? `${x.rating}/10 · click to change` : "Click to rate: left half of a star for ½"}"><i style="width:${(x.rating || 0) * 10}%"></i></span>`
+        : x.rating ? starsHTML(x.rating) : "") : `<small>${esc(when(x))}</small>`}
+    </div>`).join("")}</div>
+    ${rows.length > cfg.show ? `<div class="actions"><button class="btn ghost" type="button" data-hsmore>Show more (${fmt(rows.length - cfg.show)} left)</button></div>` : ""}`;
+  wireSec(el, which, rr);
+  if (seen) { $("#seenit-sort").value = cfg.sort; $("#seenit-sort").onchange = e => { cfg.sort = e.target.value; rr(); }; }
+  const more = el.querySelector("[data-hsmore]"); if (more) more.onclick = () => { cfg.show += 48; rr(); };
+  el.querySelectorAll("[data-hsopen]").forEach(b => b.onclick = () => openDetail({ ...shown[+b.dataset.hsopen], kind: "listitem" }));
+  el.querySelectorAll("[data-hsdots]").forEach(b => b.onclick = e => {
+    e.stopPropagation(); const w = b.parentElement, open = !w.classList.contains("menu-open");
+    el.querySelectorAll(".hs-pwrap.menu-open").forEach(x => x.classList.remove("menu-open"));
+    w.classList.toggle("menu-open", open);
+  });
+  el.querySelectorAll("[data-hsr]").forEach(st => {
+    const x = shown[+st.dataset.hsr], fill = st.querySelector("i");
+    const at = e => { const r = st.getBoundingClientRect(), px = Math.min(Math.max(e.clientX - r.left, 0), r.width - 1); return Math.min(10, Math.max(1, Math.ceil(px / r.width * 10))); };
+    st.onmousemove = e => { fill.style.width = `${at(e) * 10}%`; };
+    st.onmouseleave = () => { fill.style.width = `${(x.rating || 0) * 10}%`; };
+    st.onclick = e => { const v = at(e); if (v !== x.rating) rateUnrated(x, v); };
+    st.onkeydown = e => {
+      const cur = Math.round(x.rating || 0);
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); rateUnrated(x, Math.min(10, cur + 1)); }
+      if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); if (cur > 1) rateUnrated(x, cur - 1); }
+    };
+  });
+  el.querySelectorAll("[data-hsclr]").forEach(b => b.onclick = () => rateUnrated(shown[+b.dataset.hsclr], null));
+  el.querySelectorAll("[data-hslog]").forEach(b => b.onclick = () => openWatched(shown[+b.dataset.hslog]));
+  el.querySelectorAll("[data-hstw]").forEach(b => b.onclick = async () => {
+    if (!getToken()) { openDlg(addForm); return; }
+    b.disabled = true;
+    try { await addToWatchQuick(shown[+b.dataset.hstw]); rr(); } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
+  });
+  el.querySelectorAll("[data-hsundo]").forEach(b => b.onclick = async () => {
+    const x = shown[+b.dataset.hsundo];
+    if (!getToken()) { openDlg(addForm); return; }
+    const p = hidPending(), before = JSON.stringify(p);
+    p.add = p.add.filter(a => a.tmdb !== x.tmdb); p.undo.push({ tmdb: x.tmdb, t: Date.now() }); saveHidPending(p);
+    renderUnrated(); renderHidSecs(); renderSuggestCount();
+    try { await submitIssue(`Unhide suggestion: ${x.title}`, null, [["Title", x.title], ["TMDB ID", x.tmdb]], `${x.title} (can be suggested again)`, { undo: true }); }
+    catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} renderUnrated(); renderHidSecs(); renderSuggestCount(); if (!ex.undone) alertBox(`Couldn't undo ${esc(x.title)}: ${esc(ex.message)}`); }
+  });
+}
+document.addEventListener("click", e => { if (!e.target.closest(".hs-pwrap")) document.querySelectorAll(".hs-pwrap.menu-open").forEach(x => x.classList.remove("menu-open")); });
 
 // ---------- Quick add: press / or ⌘K anywhere ----------
 // Searches what WatchLog knows (your log, To Watch, Suggested, New this week, Leaving soon). ↵ logs it, ⇧↵ adds to To Watch.
@@ -4507,6 +4596,9 @@ function hiddenLists() {
 let hidTab = "seen", hidRows = [], hidSort = "recent";
 $("#hid-sort").onchange = e => { hidSort = e.target.value; renderHidden(); };
 function renderHiddenButtons() {
+  $("#hid-btns").hidden = true;                       // Seen it / Not interested live in Overview now
+  if (state.view === "overview") { renderUnrated(); renderHidSecs(); }
+  return;
   const h = hiddenLists();
   $("#hid-btns").innerHTML = `<button class="btn ghost" type="button" data-hidopen="seen">👁 Seen it · ${fmt(h.seen.length)}</button>
     <button class="btn ghost" type="button" data-hidopen="dismissed">🚫 Not interested · ${fmt(h.dismissed.length)}</button>`;
@@ -4548,7 +4640,7 @@ function renderHidden() {
     if (!getToken()) { d.close(); openDlg(addForm); return; }
     const p = hidPending(), before = JSON.stringify(p);
     p.rate = (p.rate || []).filter(e => e.tmdb !== String(x.tmdb)); p.rate.push({ tmdb: String(x.tmdb), r: r || 0, t: Date.now() }); saveHidPending(p);
-    renderHidden(); renderUnrated();
+    renderHidden(); renderUnrated(); renderHidSecs();
     try { await submitIssue(`Rate seen: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Type", x.type], ["Rating", r ? String(r) : ""]], r ? `${x.title} · ${starsText(r)}` : `${x.title} (rating cleared)`); }
     catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} renderHidden(); alertBox(`Couldn't rate ${esc(x.title)}: ${esc(ex.message)}`); }
   };
