@@ -1117,6 +1117,18 @@ def import_history(form):
     except ValueError:
         raise Problem("The import couldn't be read. Try the import again.")
     dates, seen = list(data.get("dates") or [])[:300], list(data.get("seen") or [])[:IMPORT_SEEN_PER_ISSUE]
+    upd = list(data.get("seasons") or [])[:500]          # shows already on Seen it: which seasons the history shows
+    if upd:
+        hidden, n_upd = load_hidden(), 0
+        for u in upd:
+            ss, t = parse_seasons(u.get("seasons") or []), str(u.get("tmdb") or "")
+            hit = next((e for e in hidden["seen"] if (t and str(e.get("tmdb")) == t) or (not t and norm(e.get("title")) == norm(u.get("title")))), None)
+            if hit and ss:
+                hit["seasons"] = sorted(set(hit.get("seasons") or []) | set(ss))
+                n_upd += 1
+        save_hidden(hidden)
+        if not dates and not seen:
+            return f"✅ {form.get('Source', 'History')} import: noted the seasons you saw for {n_upd} show{'s' if n_upd != 1 else ''} on Seen it."
     if not dates and not seen:
         raise Problem("Nothing to import in this part.")
     iso = lambda v: v if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v or "")) else ""
@@ -1154,7 +1166,8 @@ def import_history(form):
                 missed.append(title)
                 continue
             dismiss_suggestion({"TMDB ID": str(tid), "Title": info.get("title") or title, "Reason": "seen", "Type": typ,
-                                "Year": info.get("year", ""), "Poster": info.get("poster", "")})
+                                "Year": info.get("year", ""), "Poster": info.get("poster", ""),
+                                "Seasons": ",".join(map(str, parse_seasons(x.get("seasons") or [])))})
             added += 1
         except Problem as e:
             missed.append(f"{title} ({e})")
@@ -1391,6 +1404,8 @@ def dismiss_suggestion(form):
     typ = "TV" if norm(form.get("Type", "")) in ("tv", "tv show", "series") else "Movie" if form.get("Type") else ""
     entry = {"tmdb": tid, "title": title, "type": typ, "year": (form.get("Year", "") or "")[:4],
              "poster": form.get("Poster", "") if (form.get("Poster", "") or "").startswith("https://") else "", "date": today().isoformat()}
+    if seen and typ == "TV" and parse_seasons(form.get("Seasons", "")):
+        entry["seasons"] = parse_seasons(form.get("Seasons", ""))
     if seen:            # a rating for something seen before this log: kept with it, not counted toward any year
         try:
             r = float(form.get("Rating", "") or "")
@@ -1399,6 +1414,11 @@ def dismiss_suggestion(form):
         except ValueError:
             pass
     hidden = load_hidden()
+    old = next((e for k in ("seen", "dismissed") for e in hidden[k] if str(e.get("tmdb")) == tid), None)
+    if seen and old:                       # marked again: keep what was known (seasons, show length, rating)
+        for k in ("seasons", "of", "rating"):
+            if k in old and k not in entry:
+                entry[k] = old[k]
     for k in ("seen", "dismissed"):
         hidden[k] = [e for e in hidden[k] if str(e.get("tmdb")) != tid]
     hidden[field].insert(0, entry)
@@ -1423,6 +1443,13 @@ def save_hidden(h):
         f.write("\n")
 
 
+def parse_seasons(raw):
+    """'1,2, 4' or [1, 2] → [1, 2, 4] (season numbers 1–99, sorted, no repeats)."""
+    vals = raw if isinstance(raw, list) else re.split(r"[^\d]+", str(raw or ""))
+    out = sorted({int(v) for v in vals if str(v).strip().isdigit() and 0 < int(v) < 100})
+    return out
+
+
 def rate_seen(form):
     """Set (or clear) the rating on a title in your Seen it list. Not counted toward any year."""
     tid = (form.get("TMDB ID", "") or "").strip()
@@ -1440,12 +1467,21 @@ def rate_seen(form):
     hit = next((e for e in hidden["seen"] if str(e.get("tmdb")) == tid and (not e.get("type") or e.get("type") == typ)), None)
     if not hit:
         raise Problem("That title isn't on your Seen it list anymore. Refresh the dashboard.")
+    title = hit.get("title") or tid
+    if "Seasons" in form:                  # which seasons of a show you saw (the details window's season chips)
+        ss = parse_seasons(form.get("Seasons"))
+        if ss:
+            hit["seasons"] = ss
+        else:
+            hit.pop("seasons", None)
+        if "Rating" not in form:
+            save_hidden(hidden)
+            return f"✅ **{title}**: seen " + (f"season{'s' if len(ss) > 1 else ''} {', '.join(map(str, ss))}." if ss else "(seasons cleared).")
     if rating:
         hit["rating"] = rating
     else:
         hit.pop("rating", None)
     save_hidden(hidden)
-    title = hit.get("title") or tid
     return f"✅ Rated **{title}** {rating / 2:g}★ (seen before)." if rating else f"✅ Cleared the rating on **{title}**."
 
 
@@ -1467,6 +1503,31 @@ def unhide_suggestion(form):
     save_settings(settings)
     save_hidden(hidden)
     return f"✅ **{title}** can be suggested again." if found else f"✅ **{title}** wasn't hidden. Nothing changed."
+
+
+SEEN_SEASONS_PER_RUN = 250
+
+
+def seen_show_lengths():
+    """How many seasons each show on Seen it has ("of" — for "Seen S1–2 of 5"), a few hundred a day."""
+    if not TMDB_KEY:
+        return
+    hidden = load_hidden()
+    stale = (datetime.date.today() - datetime.timedelta(days=60)).isoformat()   # running shows add seasons: re-check every 2 months
+    tv = [e for e in hidden["seen"] if e.get("type") == "TV" and str(e.get("tmdb", "")).isdigit()]
+    todo = ([e for e in tv if "of" not in e] + sorted([e for e in tv if "of" in e and (e.get("of_d") or "") < stale], key=lambda e: e.get("of_d") or ""))[:SEEN_SEASONS_PER_RUN]
+    for e in todo:
+        try:
+            d = tmdb(f"/tv/{e['tmdb']}") or {}
+            n = d.get("number_of_seasons")
+            e["of"] = int(n) if n else 0
+            e["of_d"] = datetime.date.today().isoformat()
+            time.sleep(0.03)
+        except Exception as ex:
+            print(f"Seen it seasons: {e.get('title')}: {ex}")
+    if todo:
+        save_hidden(hidden)
+        print(f"Seen it: season counts for {len(todo)} show(s).")
 
 
 def hidden_backfill():
@@ -3766,6 +3827,7 @@ if __name__ == "__main__":
         notify()
     elif "--hidden" in sys.argv:
         hidden_backfill()
+        seen_show_lengths()
     elif "--details-extra" in sys.argv:
         details_extra()
     elif "--leaving" in sys.argv:
