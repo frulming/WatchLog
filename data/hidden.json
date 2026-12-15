@@ -473,7 +473,12 @@
    "poster": "https://image.tmdb.org/t/p/w342/cMu6or3MdFvYczzOhzgaaFZsPax.jpg",
    "date": "2026-12-14",
    "of": 5,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1,
+    2
+   ],
+   "rating": 8.0
   },
   {
    "tmdb": "43865",
@@ -513,7 +518,11 @@
    "poster": "https://image.tmdb.org/t/p/w342/9BXnZvazRdzvBf3MP4NhBkEqd5x.jpg",
    "date": "2026-12-14",
    "of": 10,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1
+   ],
+   "rating": 7.0
   },
   {
    "tmdb": "91122",
@@ -609,16 +618,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "45799",
-   "title": "K",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/52eQfCm8yGEQHNZefyHr6uIysqt.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "31132",
    "title": "Regular Show",
    "type": "TV",
@@ -626,7 +625,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/mS5SLxMYcKfUxA0utBSR5MOAWWr.jpg",
    "date": "2026-12-14",
    "of": 8,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "66373",
