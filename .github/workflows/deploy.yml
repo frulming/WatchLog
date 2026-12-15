@@ -32,6 +32,8 @@ jobs:
           cp manifest.webmanifest sw.js return-tapes.gif hasta-la-vista.mp4 magic-word.gif icon-*.png apple-touch-icon.png favicon.ico favicon-*.png _site/ 2>/dev/null || true
           cp data/*.csv _site/data/
           cp data/*.json _site/data/ 2>/dev/null || true   # settings.json, details.json
+          # Changes only when the data does: the page uses it to reuse its downloaded copies until something changes
+          find data -type f \( -name '*.csv' -o -name '*.json' \) | sort | xargs cat | sha1sum | cut -c1-16 > _site/data/version.txt
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
