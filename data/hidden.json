@@ -125,7 +125,8 @@
    "type": "TV",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/p4r4RD7RsNcJVoz0H6z3dBoTBtW.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 8.0
   },
   {
    "tmdb": "10420",
@@ -133,7 +134,8 @@
    "type": "TV",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/7nBZbpqjImz5azIM91ZUaFjTdVR.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 10.0
   },
   {
    "tmdb": "4327",
