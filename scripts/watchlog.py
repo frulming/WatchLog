@@ -831,6 +831,33 @@ def update_settings(form):
             settings["dupIgnore"] = (list(dict.fromkeys([*settings.get("dupIgnore", []), k])))[-300:]
             save_settings(settings)
         return "✅ Won't flag that pair as a duplicate again."
+    if "Accent" in form and "Services" not in form:            # accent color (blank = the default blue)
+        v = (form.get("Accent") or "").strip().lower()
+        if re.fullmatch(r"#[0-9a-f]{6}", v):
+            settings["accent"] = v
+        else:
+            settings.pop("accent", None)
+        save_settings(settings)
+        return "✅ Accent color saved."
+    if "Poster Key" in form and "Services" not in form:        # Change poster: a TMDB poster path, or blank to reset
+        k, path = (form.get("Poster Key") or "").strip()[:80], (form.get("Poster Path") or "").strip()
+        if not k:
+            raise Problem("Which title? The poster change was missing its key.")
+        posters = settings.get("posters") or {}
+        if re.fullmatch(r"/[\w.-]+\.(jpg|jpeg|png|webp)", path):
+            posters[k] = path
+        else:
+            posters.pop(k, None)
+        settings["posters"] = posters
+        save_settings(settings)
+        return "✅ Poster changed." if k in posters else "✅ Poster back to the default."
+    if "Poster Options Key" in form and "Services" not in form:   # fetch the poster choices for one title now
+        k, t = (form.get("Poster Options Key") or "").strip()[:80], (form.get("TMDB") or "").strip()
+        m = re.fullmatch(r"(movie|tv)/(\d+)", t)
+        if not k or not m:
+            raise Problem("Couldn't tell which title to get posters for.")
+        n = poster_options((k, m.group(1), m.group(2)))
+        return f"✅ Found {n} poster{'s' if n != 1 else ''} to choose from. Reload the page and open Change poster again."
     if "Unrated Skip" in form and "Services" not in form:      # Overview → Unrated: "Not now"
         k = re.sub(r"\D", "", form.get("Unrated Skip") or "")[:12]
         if k:
@@ -1547,6 +1574,49 @@ def recap():
             f.write(f"Your {label} recap")
 
 
+def _poster_paths(kind, tid):
+    j = tmdb(f"/{kind}/{tid}/images", include_image_language="en,null") or {}
+    ps = sorted(j.get("posters") or [], key=lambda p: ({"en": 0, None: 1}.get(p.get("iso_639_1"), 2), -(p.get("vote_average") or 0), -(p.get("vote_count") or 0)))
+    return [p["file_path"] for p in ps if p.get("file_path")][:12]
+
+
+def poster_options(only=None):
+    """Other posters for your titles (log and To Watch), for Change poster. Fills in a few hundred per run;
+    `only` = (key, kind, tmdb id) fetches one right away (when you open Change poster on a title that has none yet)."""
+    if not TMDB_KEY:
+        print("Poster options: no TMDB key.")
+        return 0
+    store = load_json(POSTERS_ALT_JSON)
+    if only:
+        k, kind, tid = only
+        store[k] = _poster_paths(kind, tid)
+    else:
+        main, extra = load_json(DETAILS_JSON), load_json(EXTRA_JSON)
+        wanted = {}
+        for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER):
+            kind = "tv" if r[1] == "TV" else "movie"
+            if r[6].strip().isdigit():
+                wanted.setdefault(r[5] if re.fullmatch(r"tt\d+", r[5] or "") else f"tmdb:{kind}:{r[6].strip()}", (kind, r[6].strip()))
+        for imdb in [r[6] for r in reversed(read_csv(MOVIES_CSV, MOVIE_HEADER))] + [r[9] for r in reversed(read_csv(TV_CSV, TV_HEADER))]:
+            t = ((main.get(imdb) or extra.get(imdb) or {}).get("tmdb") or "") if re.fullmatch(r"tt\d+", imdb or "") else ""
+            if "/" in t:
+                kind, tid = t.split("/", 1)
+                wanted.setdefault(imdb, (kind, tid))
+        todo = [(k, v) for k, v in wanted.items() if k not in store][:POSTER_OPTIONS_PER_RUN]
+        for k, (kind, tid) in todo:
+            try:
+                store[k] = _poster_paths(kind, tid)
+            except Exception as e:                          # one bad title never stops the rest
+                print(f"Poster options: {k}: {e}")
+            time.sleep(0.03)
+        left = sum(1 for k in wanted if k not in store)
+        print(f"Poster options: {len(todo)} fetched, {left} still to go." if todo else "Poster options: all up to date.")
+    with open(POSTERS_ALT_JSON, "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        f.write("\n")
+    return len(store.get(only[0], [])) if only else 0
+
+
 def year_summary(y):
     """The year in a few lines, for the January recap. Undated movies count toward 2026 (the year before dates were kept)."""
     in_year = lambda d: d[:4] == str(y)
@@ -1738,6 +1808,8 @@ DETAILS_JSON = os.path.join(DATA, "details.json")
 SIMILAR_JSON = os.path.join(DATA, "details-similar.json")   # "More like this" lists, split out so the page loads faster
 LEAVING_POSTERS_JSON = os.path.join(DATA, "leaving-posters.json")
 PLAY_POSTERS_JSON = os.path.join(DATA, "play-posters.json")
+POSTERS_ALT_JSON = os.path.join(DATA, "posters-alt.json")   # other posters TMDB has for a title (for "Change poster")
+POSTER_OPTIONS_PER_RUN = 300
 DETAILS_PER_RUN = 300           # new lookups per run; the rest are picked up next time
 DETAILS_RETRY_DAYS = 30         # titles TMDB/OMDb didn't know are retried after this
 UPGRADES_PER_RUN = 250          # older entries brought up to date per daily refresh (OMDb allows 1,000 lookups a day)
@@ -3578,6 +3650,8 @@ if __name__ == "__main__":
         new_seasons()
     elif "--awards" in sys.argv:
         awards()
+    elif "--poster-options" in sys.argv:
+        poster_options()
     elif "--rewatch" in sys.argv:
         rewatch()
     elif "--people" in sys.argv:
