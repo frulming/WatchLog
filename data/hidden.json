@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "106",
+   "title": "Predator",
+   "type": "Movie",
+   "year": "1987",
+   "poster": "https://image.tmdb.org/t/p/w342/k3mW4qfJo6SKqe6laRyNGnbB9n5.jpg",
+   "date": "2026-12-15",
+   "rating": 10.0
+  },
+  {
    "tmdb": "22821",
    "title": "The Boondock Saints II: All Saints Day",
    "type": "Movie",
@@ -17912,6 +17921,14 @@
   }
  ],
  "dismissed": [
+  {
+   "tmdb": "590995",
+   "title": "The Craft: Legacy",
+   "type": "Movie",
+   "year": "2020",
+   "poster": "https://image.tmdb.org/t/p/w342/lhMIra0pqWNuD6CIXoTmGwZ0EBS.jpg",
+   "date": "2026-12-15"
+  },
   {
    "tmdb": "487680",
    "title": "The Kitchen",
