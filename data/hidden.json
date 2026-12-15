@@ -274,16 +274,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "1424",
-   "title": "Orange Is the New Black",
-   "type": "TV",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/ekaa7YjGPTkFLcPhwWXTnARuCEU.jpg",
-   "date": "2026-12-14",
-   "of": 7,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "34379",
    "title": "Rake",
    "type": "TV",
@@ -341,7 +331,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/aJ8e3EjggpnnGOPjLRUka6lt1Ly.jpg",
    "date": "2026-12-14",
    "of": 4,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 8.0
   },
   {
    "tmdb": "46930",
