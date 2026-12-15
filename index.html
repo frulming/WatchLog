@@ -6083,7 +6083,7 @@ async function loadDataNow() {
   if (text === lastText && (movies.length || seasons.length)) return lastText;
   // New data: the extra files loaded on demand (details for Franchise/Awards/Leaving titles, "More like this",
   // Jellyfin posters, Milestones) may be newer too, so fetch them again the next time they're needed.
-  if (lastText) { extraState = ""; simState = ""; ppState = ""; milesState = ""; altPosters = null; }
+  if (lastText) { extraState = ""; seenDState = ""; simState = ""; ppState = ""; milesState = ""; altPosters = null; }
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -6758,7 +6758,7 @@ function detailKey(i) {
   if (/^tt\d+$/.test(i.imdb || "")) return i.imdb;
   return i.tmdb ? `tmdb:${isTVItem(i) ? "tv" : "movie"}:${i.tmdb}` : "";
 }
-const detailOf = i => { const k = detailKey(i); return details[k] || extraDetails[k] || {}; };
+const detailOf = i => { const k = detailKey(i); return details[k] || extraDetails[k] || seenDetails[k] || {}; };
 // data/details-extra.json: plot, cast, ratings… for Leaving soon titles. Loaded the first time one is opened.
 let extraDetails = {}, extraState = "", lastDetail = null;       // "" → not loaded, "loading", "done"
 function needExtra(i) { const k = detailKey(i); return k && !details[k] && !extraDetails[k] && extraState !== "done"; }
@@ -6770,6 +6770,22 @@ function loadExtraDetails() {
   return extraP = (async () => {
     try { extraDetails = JSON.parse(await fetchText("data/details-extra.json") || "{}") || {}; } catch { extraDetails = {}; }
     extraState = "done";
+  })();
+}
+// data/details-seen.json: plot, cast, trailer and IMDb link for titles on Seen it. Loaded the first time one is opened.
+let seenDetails = {}, seenDState = "", seenDP = null;
+function needSeenDetails(i) {
+  const k = detailKey(i);
+  if (!k || details[k] || extraDetails[k] || seenDetails[k] || seenDState === "done" || !i.tmdb) return false;
+  return i.kind === "hidden" || !!hiddenFind("seen", i.tmdb, isTVItem(i) ? "TV" : "Movie");
+}
+function loadSeenDetails() {
+  if (seenDState === "done") return Promise.resolve();
+  if (seenDState === "loading" && seenDP) return seenDP;
+  seenDState = "loading";
+  return seenDP = (async () => {
+    try { seenDetails = JSON.parse(await fetchText("data/details-seen.json") || "{}") || {}; } catch { seenDetails = {}; }
+    seenDState = "done";
   })();
 }
 // data/details-similar.json: "More like this" for each title. Only the details window uses it, so it loads the first time one opens.
@@ -6963,6 +6979,7 @@ function openDetail(i) {
   lastDetail = i;
   if (needExtra(i) && extraState !== "loading") loadExtraDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   if (!simState) loadSimilar().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
+  if (needSeenDetails(i) && seenDState !== "loading") loadSeenDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   const { tv, logs, listed, sugg } = related(i);
   const all = [i, ...logs, listed, sugg].filter(Boolean);
   const pick = f => { for (const x of all) { const v = f(x); if (v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && !v.length) && !Number.isNaN(v)) return v; } return null; };
