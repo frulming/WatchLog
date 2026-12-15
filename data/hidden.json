@@ -553,7 +553,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/qAcF9tpWip7BGNad0NtUdt2ZWAz.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "37546",
@@ -573,7 +574,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/pfaxCP6YqlFHCL3QytnTanwRTL5.jpg",
    "date": "2026-12-14",
    "of": 8,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 7.0
   },
   {
    "tmdb": "4087",
@@ -583,7 +585,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/rcBx0p8h51LHceyhquYMxbspJQu.jpg",
    "date": "2026-12-14",
    "of": 11,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "56296",
