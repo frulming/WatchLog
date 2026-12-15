@@ -394,6 +394,11 @@
   .hs-menu { top: 32px; left: auto; right: 4px; }
   .hs-pwrap.menu-open .hs-menu { display: block; }
   @media (hover: none) { .hs-dots { opacity: 1; } }
+  .sv-badge { position: absolute; left: 5px; top: 5px; z-index: 2; font-size: 10px; font-weight: 700; color: #fff; background: rgba(0,0,0,.72); border-radius: 4px; padding: 1px 5px; pointer-events: none; max-width: calc(100% - 34px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hs-pwrap:has(.hs-ck) .sv-badge { display: none; }
+  .svc-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+  .svc-chips .n { opacity: .7; font-size: 11px; margin-left: 2px; }
+  .svc-wait { margin: 2px 0 10px; }
   .ss-badge { position: absolute; left: 5px; bottom: 5px; z-index: 2; font-size: 10px; font-weight: 700; color: #fff; background: rgba(0,0,0,.72); border-radius: 4px; padding: 1px 5px; pointer-events: none; }
   .dt-seasons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; width: 100%; }
   .ss-chip { font: inherit; font-size: 12px; padding: 2px 10px; border-radius: 12px; border: 1px solid var(--border); background: none; color: var(--text-primary); cursor: pointer; }
@@ -4159,14 +4164,33 @@ function renderFixups() {
   el.querySelectorAll("[data-fixed]").forEach(b => b.onclick = () => openEdit(cur.list[+b.dataset.fixed]));
 }
 
+// ---------- Where Seen it titles stream (Unrated / Seen it) ----------
+// hidden.json: "s" = services it streams on now, "s_d" = when the daily refresh last checked.
+function hsSvc(e) {
+  const mine = myServices(), out = (e.s || []).map(canonService).filter(sv => mine.has(sv.toLowerCase()));
+  if (hasJellyfin() && (jellyfin.items || {})[jfKey({ imdb: e.imdb, title: e.title, year: e.year })]) out.unshift(JF);
+  return [...new Set(out)];
+}
+function svcFilterRows(rows, f) { return !f ? rows : f === "mine" ? rows.filter(x => x.svc.length) : rows.filter(x => x.svc.includes(f)); }
+const svcPosterBadge = x => x.svc && x.svc.length ? `<span class="sv-badge" title="On ${esc(x.svc.join(", "))}">${esc(x.svc[0])}${x.svc.length > 1 ? ` +${x.svc.length - 1}` : ""}</span>` : "";
+// Filter chips: All / On my services / each service. Counts come from the full (unfiltered) list.
+function svcChipsHTML(all, cur, id) {
+  if (!all.some(x => x.checked)) return `<p class="tiny svc-wait">Which of your services each title is on fills in over the next few daily refreshes.</p>`;
+  const counts = new Map(); all.forEach(x => x.svc.forEach(sv => counts.set(sv, (counts.get(sv) || 0) + 1)));
+  const on = all.filter(x => x.svc.length).length;
+  const chip = (v, label, n) => `<button class="chip ${cur === v ? "on" : "off"}" type="button" data-svcf="${esc(v)}" aria-pressed="${cur === v}">${esc(label)} <span class="n">${fmt(n)}</span></button>`;
+  return `<div class="svc-chips" id="${id}" role="group" aria-label="Filter by streaming service">${chip("", "All", all.length)}${chip("mine", "On my services", on)}${[...counts].sort((a, b) => b[1] - a[1]).map(([sv, n]) => chip(sv, sv, n)).join("")}</div>`;
+}
+
 // ---------- Unrated (Overview) ----------
 // Seen it titles with no rating yet. Rate one on its poster and it leaves the list; "Not now" skips it here only.
-let unrSort = "recent", unrShow = 24;
+let unrSort = "recent", unrShow = 24, unrSvc = "";
 const unrSkipped = () => new Set([...(settings.unratedSkip || []), ...(() => { try { return JSON.parse(localStorage.getItem("watchlog-unrated-skip") || "[]"); } catch { return []; } })()].map(String));
 function unratedRows() {
   const skip = unrSkipped();
   let rows = hiddenLists().seen.filter(e => !(Number.isFinite(+e.rating) && +e.rating > 0) && !skip.has(String(e.tmdb)))
-    .map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: null, seasons: e.seasons, of: e.of }));
+    .map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: null, seasons: e.seasons, of: e.of, svc: hsSvc(e), checked: !!e.s_d }));
+  rows = svcFilterRows(rows, unrSvc);
   const by = { title: (a, b) => (a.title || "").localeCompare(b.title || ""), movies: (a, b) => (a.type === "TV") - (b.type === "TV"), tv: (a, b) => (b.type === "TV") - (a.type === "TV") }[unrSort];
   if (by) rows = rows.map((x, i) => [x, i]).sort((p, q) => by(p[0], q[0]) || p[1] - q[1]).map(p => p[0]);
   return rows;
@@ -4174,16 +4198,19 @@ function unratedRows() {
 function renderUnrated() {
   const el = $("#unrated");
   const rows = slug ? unratedRows() : [];
-  el.hidden = !rows.length;
+  const unf = slug && unrSvc ? (() => { const f = unrSvc; unrSvc = ""; const r = unratedRows(); unrSvc = f; return r; })() : rows;
+  el.hidden = !unf.length;
   if (el.hidden) return;
-  const head = secHead("unrated", "Unrated", `${plural(rows.length, "Seen it title")} without a rating`);
+  const head = secHead("unrated", "Unrated", `${plural(unf.length, "Seen it title")} without a rating`);
   if (!secOpen.unrated) { el.innerHTML = head; wireSec(el, "unrated", renderUnrated); return; }
   const shown = rows.slice(0, unrShow);
   el.innerHTML = head + `<div class="unr-bar sec-sub"><p class="tiny">Marked Seen it without a rating. Rate one and it leaves this list (4★ and up help Suggested). Left half of a star for ½.</p>
       <button class="chip ${hsSelOn("unrated") ? "on" : "off"}" type="button" data-hssel="unrated" aria-pressed="${hsSelOn("unrated")}" title="Pick several to change at once">☑ Select</button>
       <select id="unr-sort" aria-label="Sort unrated"><option value="recent">Recently marked</option><option value="title">Title</option><option value="movies">Movies first</option><option value="tv">TV first</option></select></div>
+    ${svcChipsHTML(unf, unrSvc, "unr-svc")}
+    ${rows.length ? "" : `<p class="tiny">Nothing unrated on that service.</p>`}
     <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile">
-      <div class="hs-pwrap">${seasonsBadge(x)}${hsSelOn("unrated") ? `<span class="hs-ck${hsPicked(x) ? " on" : ""}" aria-hidden="true">${hsPicked(x) ? "✓" : ""}</span>` : ""}<button class="unr-post" type="button" data-unropen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
+      <div class="hs-pwrap">${svcPosterBadge(x)}${seasonsBadge(x)}${hsSelOn("unrated") ? `<span class="hs-ck${hsPicked(x) ? " on" : ""}" aria-hidden="true">${hsPicked(x) ? "✓" : ""}</span>` : ""}<button class="unr-post" type="button" data-unropen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
         ${hsSelOn("unrated") ? "" : `<button class="hs-dots" type="button" data-hsdots aria-label="More for ${esc(x.title)}" aria-haspopup="true">⋯</button>
         <div class="fr-menu hs-menu"><button type="button" data-hsnot="${n}">Didn't watch it</button><button type="button" data-hsno="${n}">Not interested</button><button type="button" data-hslog="${n}">Log it</button></div>`}</div>
       <b title="${esc(x.title)}">${esc(x.title || "Untitled")}</b><small>${esc([x.year, x.type === "TV" ? "TV" : "Movie"].filter(Boolean).join(" · "))}</small>
@@ -4193,6 +4220,7 @@ function renderUnrated() {
   wireSec(el, "unrated", renderUnrated);
   $("#unr-sort").value = unrSort;
   $("#unr-sort").onchange = e => { unrSort = e.target.value; renderUnrated(); };
+  el.querySelectorAll("#unr-svc [data-svcf]").forEach(b => b.onclick = () => { unrSvc = b.dataset.svcf; unrShow = 24; renderUnrated(); });
   if ($("#unr-more")) $("#unr-more").onclick = () => { unrShow += 48; renderUnrated(); };
   el.querySelectorAll("[data-unropen]").forEach(b => b.onclick = () => hsSelOn("unrated") ? hsToggle(shown[+b.dataset.unropen]) : openDetail({ ...shown[+b.dataset.unropen], kind: "listitem" }));
   wireHsActs(el, shown, "unrated");
@@ -4339,12 +4367,13 @@ function wireHsActs(el, shown, which) {
 // ---------- Seen it / Not interested (Overview) ----------
 // Poster walls of the titles you've hidden from Suggested. Seen it: rate on the poster; ⋯ for Log it / Undo.
 // Not interested: ⋯ for + To Watch / Undo. Both start closed.
-const hidSec = { seenit: { show: 24, sort: "recent" }, notint: { show: 24 } };
+const hidSec = { seenit: { show: 24, sort: "recent", svc: "" }, notint: { show: 24 } };
 function hidSecRows(which) {
   const h = hiddenLists();
   let rows = (which === "seenit" ? h.seen : h.dismissed).map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year,
-    tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, seasons: e.seasons, of: e.of }));
+    tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, seasons: e.seasons, of: e.of, svc: hsSvc(e), checked: !!e.s_d }));
   if (which === "seenit") {
+    rows = svcFilterRows(rows, hidSec.seenit.svc);
     const by = { unrated: (a, b) => (a.rating != null) - (b.rating != null), rating: (a, b) => (b.rating || 0) - (a.rating || 0), title: (a, b) => (a.title || "").localeCompare(b.title || "") }[hidSec.seenit.sort];
     if (by) rows = rows.map((x, i) => [x, i]).sort((p, q) => by(p[0], q[0]) || p[1] - q[1]).map(p => p[0]);
   }
@@ -4354,10 +4383,11 @@ function renderHidSecs() { renderHidSec("seenit"); renderHidSec("notint"); }
 function renderHidSec(which) {
   const el = $(`#${which}`), seen = which === "seenit", cfg = hidSec[which];
   const rows = hidSecRows(which);
-  el.hidden = !rows.length;
+  const unf = seen && cfg.svc ? (() => { const f = cfg.svc; cfg.svc = ""; const r = hidSecRows(which); cfg.svc = f; return r; })() : rows;
+  el.hidden = !unf.length;
   if (el.hidden) return;
-  const rated = seen ? rows.filter(x => x.rating).length : 0;
-  const head = secHead(which, seen ? "Seen it" : "Not interested", seen ? `${plural(rows.length, "title")} · ${fmt(rated)} rated` : plural(rows.length, "title"));
+  const rated = seen ? unf.filter(x => x.rating).length : 0;
+  const head = secHead(which, seen ? "Seen it" : "Not interested", seen ? `${plural(unf.length, "title")} · ${fmt(rated)} rated` : plural(rows.length, "title"));
   const rr = () => renderHidSec(which);
   if (!secOpen[which]) { el.innerHTML = head; wireSec(el, which, rr); return; }
   const shown = rows.slice(0, cfg.show), editable = !!slug;
@@ -4367,8 +4397,10 @@ function renderHidSec(which) {
       <div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div>
       ${seen && editable ? `<button class="chip ${hsSelOn("seenit") ? "on" : "off"}" type="button" data-hssel="seenit" aria-pressed="${hsSelOn("seenit")}" title="Pick several to change at once">☑ Select</button>` : ""}
       ${seen ? `<select id="seenit-sort" aria-label="Sort Seen it"><option value="recent">Recently marked</option><option value="unrated">Unrated first</option><option value="rating">Rating</option><option value="title">Title</option></select>` : ""}</div>
+    ${seen ? svcChipsHTML(unf, cfg.svc, "seenit-svc") : ""}
+    ${rows.length ? "" : `<p class="tiny">Nothing on Seen it on that service.</p>`}
     <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile hs-tile">
-      <div class="hs-pwrap">${seasonsBadge(x)}<button class="unr-post" type="button" data-hsopen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
+      <div class="hs-pwrap">${seen ? svcPosterBadge(x) : ""}${seasonsBadge(x)}<button class="unr-post" type="button" data-hsopen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
         ${editable ? `<button class="hs-dots" type="button" data-hsdots aria-label="More for ${esc(x.title)}" aria-haspopup="true">⋯</button>
         <div class="fr-menu hs-menu">${seen ? `<button type="button" data-hslog="${n}">Log it</button>` : `<button type="button" data-hstw="${n}">+ To Watch</button>`}
           ${seen && x.rating ? `<button type="button" data-hsclr="${n}">Clear rating</button>` : ""}
@@ -4380,7 +4412,8 @@ function renderHidSec(which) {
     </div>`).join("")}</div>
     ${rows.length > cfg.show ? `<div class="actions"><button class="btn ghost" type="button" data-hsmore>Show more (${fmt(rows.length - cfg.show)} left)</button></div>` : ""}`;
   wireSec(el, which, rr);
-  if (seen) { $("#seenit-sort").value = cfg.sort; $("#seenit-sort").onchange = e => { cfg.sort = e.target.value; rr(); }; }
+  if (seen) { $("#seenit-sort").value = cfg.sort; $("#seenit-sort").onchange = e => { cfg.sort = e.target.value; rr(); };
+    el.querySelectorAll("#seenit-svc [data-svcf]").forEach(b => b.onclick = () => { cfg.svc = b.dataset.svcf; cfg.show = 24; rr(); }); }
   const more = el.querySelector("[data-hsmore]"); if (more) more.onclick = () => { cfg.show += 48; rr(); };
   el.querySelectorAll("[data-hsopen]").forEach(b => b.onclick = () => seen && hsSelOn("seenit") ? hsToggle(shown[+b.dataset.hsopen]) : openDetail({ ...shown[+b.dataset.hsopen], kind: "listitem" }));
   if (seen) wireHsActs(el, shown, "seenit");
