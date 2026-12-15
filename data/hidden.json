@@ -729,7 +729,11 @@
    "poster": "https://image.tmdb.org/t/p/w342/sy2nV3rCcJQaRK5M0NWvvTU7CBx.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1
+   ],
+   "rating": 7.0
   },
   {
    "tmdb": "903",
