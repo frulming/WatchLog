@@ -665,6 +665,63 @@
   .lrm:hover { background: var(--bad); }
   #listcard.posters .list-scroll, #listcard.lcal .list-scroll { display: none; }
   #listcard.lcal #m-sort { display: none; }
+  .hero { position: relative; margin: 0 0 14px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+          background: var(--surface-1); min-height: 132px; display: flex; align-items: flex-end; }
+  .hero[hidden] { display: none; }
+  .hero.has-bd::before { content: ""; position: absolute; inset: 0; background: var(--hero-bd) center 25% / cover no-repeat; }
+  .hero.has-bd::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,11,14,.92) 15%, rgba(10,11,14,.55) 60%, rgba(10,11,14,.25)); }
+  .hero-in { position: relative; z-index: 1; width: 100%; padding: 18px 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .hero.has-bd .hero-in { color: #fff; }
+  .hero-txt h2 { margin: 0; font-size: 22px; }
+  .hero-txt p { margin: 2px 0 0; font-size: 12px; opacity: .8; }
+  .hero-txt .lnk { color: inherit; text-decoration: underline; text-underline-offset: 2px; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  .hero-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-stat { background: rgba(127,127,127,.14); border: 1px solid rgba(127,127,127,.25); border-radius: 10px; padding: 6px 12px; font-size: 12px; color: inherit; cursor: pointer; text-align: left; transition: transform .15s, border-color .15s; }
+  .hero.has-bd .hero-stat { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.18); }
+  .hero-stat:hover { transform: translateY(-1px); border-color: var(--series-1); }
+  .hero-stat b { display: block; font-size: 18px; line-height: 1.2; color: var(--series-1); }
+  .hero.has-bd .hero-stat b { color: color-mix(in srgb, var(--series-1) 70%, #fff); }
+  .hero-acc { position: absolute; top: 10px; right: 12px; z-index: 2; display: flex; gap: 6px; align-items: center; }
+  .hero-acc span { font-size: 11px; opacity: .75; margin-right: 2px; }
+  .hero.has-bd .hero-acc span { color: #fff; }
+  .hero-acc button { width: 16px; height: 16px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .hero-acc button[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
+  @media (max-width: 640px) { .hero-acc span { display: none; } .hero-in { padding: 34px 14px 14px; } .hero-txt h2 { font-size: 19px; } .hero-stat { padding: 5px 9px; } .hero-stat b { font-size: 16px; } }
+  .ltile, .sg { position: relative; }
+  .pm-dots { position: absolute; top: 6px; right: 6px; z-index: 3; width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; background: rgba(0,0,0,.66); color: #fff;
+             font-size: 15px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .15s; }
+  .ltile:hover > .pm-dots, .sg:hover > .pm-dots, .pm-open > .pm-dots, .pm-dots:focus-visible { opacity: 1; }
+  @media (hover: none) { .pm-dots { opacity: .9; } }
+  .sg > .pm-dots { top: 8px; left: 8px; right: auto; }
+  .pmenu { position: fixed; z-index: 60; min-width: 190px; padding: 5px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+           box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+  .pmenu[hidden] { display: none; }
+  .pmenu button { display: flex; gap: 9px; align-items: center; width: 100%; padding: 7px 10px; border: 0; background: none; border-radius: 6px; color: var(--text-primary); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+  .pmenu button:hover, .pmenu button:focus-visible { background: color-mix(in srgb, var(--series-1) 14%, transparent); outline: none; }
+  .pmenu button span { width: 16px; text-align: center; }
+  .glow { animation: pglow 1.4s ease; border-radius: 10px; }
+  @keyframes pglow { 25% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--series-1) 70%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+  .v-in { animation: vin .22s ease-out; }
+  @keyframes vin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .v-in, .glow { animation: none; } }
+  .cp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; max-height: 60vh; overflow: auto; padding: 2px; }
+  .cp-opt { aspect-ratio: 2 / 3; padding: 0; border: 3px solid transparent; border-radius: 8px; overflow: hidden; background: var(--surface-2, rgba(127,127,127,.12)); cursor: pointer; }
+  .cp-opt.on { border-color: var(--series-1); }
+  .cp-opt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .cw-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-1); display: flex; flex-direction: column; }
+  .cw-bd { position: relative; aspect-ratio: 16 / 8; border: 0; padding: 0; cursor: pointer; background: #1b1d22 center / cover no-repeat; text-align: left; }
+  .cw-bd::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,0) 60%); }
+  .cw-bd b { position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 1; color: #fff; font-size: 14px; text-shadow: 0 1px 3px #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cw-bd .cw-s { position: absolute; top: 8px; left: 8px; z-index: 1; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.6); border-radius: 5px; padding: 1px 6px; }
+  .cw-meta { padding: 8px 10px 10px; font-size: 12px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px; }
+  .cw-bar { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--text-secondary) 22%, transparent); overflow: hidden; }
+  .cw-bar span { display: block; height: 100%; background: var(--series-1); }
+  .cw-acts { display: flex; gap: 6px; align-items: center; }
+  .cw-acts .btn { padding: 3px 10px; font-size: 12px; min-height: 0; }
+  .cw-acts .edit-btn { margin-left: auto; }
+  @media (max-width: 640px) { .cw-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+    .cw-card { scroll-snap-align: start; } .cw-bd { aspect-ratio: 16 / 7; } }
   .ny-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; padding: 14px 18px;
                border: 1px solid color-mix(in srgb, var(--series-1) 45%, var(--border)); border-radius: 12px; background: color-mix(in srgb, var(--series-1) 10%, var(--surface-1)); }
   .ny-banner[hidden] { display: none; }
@@ -1263,6 +1320,8 @@
     <button class="x" type="button" id="install-banner-x" aria-label="Not now">×</button>
   </div>
 
+  <section class="hero" id="hero" hidden></section>
+
   <div class="tabs" id="viewtabs" role="tablist" aria-label="View">
     <button class="tab" role="tab" data-view="all">All</button>
     <button class="tab" role="tab" data-view="movies">Movies</button>
@@ -1542,6 +1601,15 @@
     <div id="hid-body"></div>
   </div>
 </dialog>
+<dialog id="cposter" aria-labelledby="cp-title">
+  <div class="dlg">
+    <div class="dlg-head"><h2 id="cp-title">Change poster</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <p class="tiny" id="cp-sub"></p>
+    <div id="cp-body"></div>
+    <div class="actions"><button class="btn ghost" type="button" id="cp-reset">Reset to default</button><button class="btn primary" type="button" id="cp-use" disabled>Use this poster</button></div>
+  </div>
+</dialog>
+<div class="pmenu" id="pmenu" role="menu" hidden></div>
 <dialog id="rate-seen" aria-labelledby="rs-title">
   <div class="dlg rs-dlg">
     <div class="rs-top"><span id="rs-poster"></span><div><h2 id="rs-title">Rate it?</h2><p class="tiny" id="rs-sub"></p></div></div>
@@ -2200,6 +2268,9 @@ function render() {
   document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
   $("#summary").hidden = state.view !== "overview";
   renderNewYear();
+  renderHero();
+  animateView();
+  setTimeout(addPosterMenus, 0);
   renderFavs();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
@@ -2475,6 +2546,213 @@ const emptyListText = () => {
   const sc = curScope(), none = !VIEWS[sc].items().length;
   return none ? `Nothing logged in ${state.year}${sc === "movies" ? " (movies)" : sc === "tv" ? " (TV)" : ""} yet.` : "Nothing matches.";
 };
+// ---------- Accent color ----------
+// Saved in settings (so it follows you between devices) and on this device (so it's there before the data loads).
+const ACCENTS = [["", "Blue (default)", "#257de0"], ["#e5484d", "Red"], ["#2f9e6e", "Green"], ["#7c6cf0", "Purple"], ["#e8a020", "Amber"], ["#e0518a", "Pink"]];
+function applyAccent(hex, fromData) {
+  let v = hex;
+  try {
+    if (fromData) { const pend = localStorage.getItem("watchlog-accent-pending"); if (pend !== null) v = pend; }
+    if (v === undefined || v === null) v = localStorage.getItem("watchlog-accent") || "";
+    localStorage.setItem("watchlog-accent", v || "");
+  } catch {}
+  const r = document.documentElement.style;
+  if (!/^#[0-9a-f]{6}$/i.test(v || "")) { ["--series-1", "--series-1-hover", "--accent-ink"].forEach(k => r.removeProperty(k)); return; }
+  r.setProperty("--series-1", v);
+  r.setProperty("--series-1-hover", `color-mix(in srgb, ${v} 80%, #000)`);
+  r.setProperty("--accent-ink", v.toLowerCase() === "#e8a020" ? "#1a1205" : "#ffffff");
+}
+try { applyAccent(localStorage.getItem("watchlog-accent") || ""); } catch {}
+async function setAccent(v) {
+  try { localStorage.setItem("watchlog-accent-pending", v); } catch {}
+  applyAccent(v); renderHero();
+  if (!getToken()) return;
+  try { await submitIssue("Update settings: Accent", null, [["Accent", v]], "accent color", { undo: true }); settings.accent = v; }
+  catch (ex) { try { localStorage.removeItem("watchlog-accent-pending"); } catch {} applyAccent(settings.accent || ""); renderHero(); if (!ex.undone) alertBox(esc(ex.message)); }
+}
+
+// ---------- Header: your year at a glance ----------
+function currentStreak() {
+  const days = new Set([...movies, ...seasons].filter(i => i.date && (i.kind !== "season" || i.state === "Finished")).map(i => isoOf(i.date)));
+  const d = parseISO(todayISO());
+  if (!days.has(isoOf(d))) d.setDate(d.getDate() - 1);               // a streak still counts if you watched yesterday
+  let n = 0;
+  while (days.has(isoOf(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function renderHero() {
+  const el = $("#hero");
+  const show = ["all", "movies", "tv", "overview"].includes(state.view) && (movies.length || seasons.length);
+  el.hidden = !show;
+  if (!show) return;
+  const y = state.year, ym = movies.filter(i => i.countYear === y && i.state !== "Watching"), ys = seasons.filter(i => i.countYear === y && i.state === "Finished");
+  const top = [...ym, ...ys].filter(i => Number.isFinite(i.rating)).sort((a, b) => b.rating - a.rating || (b.date || 0) - (a.date || 0))
+    .find(i => detailOf(i).backdrop) || null;
+  const bd = top ? detailOf(top).backdrop : "", hrs = Math.round(hoursFor(y).total / 60), streak = y === new Date().getFullYear() ? currentStreak() : 0;
+  const still = moviesWatching.length + seasons.filter(i => i.state === "Watching").length;
+  const cur = (() => { try { return localStorage.getItem("watchlog-accent") || ""; } catch { return ""; } })();
+  const chip = (k, n, label) => `<button class="hero-stat" type="button" data-hero="${k}"><b>${fmt(n)}</b>${label}</button>`;
+  el.style.setProperty("--hero-bd", bd ? `url("${bd.replace(/"/g, "")}")` : "none");
+  el.classList.toggle("has-bd", !!bd);
+  el.innerHTML = `<div class="hero-in">
+      <div class="hero-txt"><h2>Your ${y}</h2>
+        ${top ? `<p>Backdrop: <button class="lnk" type="button" ${openAttrs(top)}>${esc(top.title)}</button>, your top-rated this year</p>` : ""}</div>
+      <div class="hero-stats">${chip("movies", ym.length, ym.length === 1 ? "movie" : "movies")}${chip("tv", ys.length, ys.length === 1 ? "season" : "seasons")}
+        ${chip("hours", hrs, "hours")}${streak > 1 ? chip("streak", streak, "day streak") : ""}${still ? chip("still", still, "still watching") : ""}</div>
+    </div>
+    ${slug ? `<div class="hero-acc" role="radiogroup" aria-label="Accent color"><span>Accent</span>${ACCENTS.map(([v, name, sw]) =>
+      `<button type="button" role="radio" aria-checked="${(cur || "") === v}" aria-label="${name}" title="${name}" data-acc="${v}" style="background:${sw || v}"></button>`).join("")}</div>` : ""}`;
+  el.querySelectorAll("[data-acc]").forEach(b => b.onclick = () => setAccent(b.dataset.acc));
+  el.querySelectorAll("[data-hero]").forEach(b => b.onclick = () => {
+    const k = b.dataset.hero;
+    if (k === "movies" || k === "tv") { state.view = k; render(); $("#listcard").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    else if (k === "hours") { state.view = "overview"; secOpen.hours = true; render(); setTimeout(() => $("#hours").scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
+    else if (k === "streak") { state.view = "movies"; try { const l = listLook(); l.movies = "calendar"; localStorage.setItem("watchlog-list-look", JSON.stringify(l)); } catch {} render(); $("#listcard").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    else if (k === "still") { if (!["all", "movies", "tv"].includes(state.view)) state.view = "all"; stillOpen = true; render(); setTimeout(() => $("#watching-movies").scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
+  });
+}
+
+// ---------- Tab switch: a quick fade-in (skipped with "reduce motion") ----------
+function animateView() {
+  if (animateView.last === state.view) return;
+  const first = animateView.last === undefined;
+  animateView.last = state.view;
+  if (first || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".wrap > section.card:not([hidden]), #hero:not([hidden])").forEach(el => {
+    el.classList.remove("v-in"); void el.offsetWidth; el.classList.add("v-in");
+  });
+}
+// A poster glows briefly after something you did to it is saved.
+function glowPoster(i) {
+  const k = detailKey(i) || i.title;
+  requestAnimationFrame(() => document.querySelectorAll(".pbtn[data-dk]").forEach(b => {
+    const it = itemFrom(b.dataset.dk, b.dataset.dr);
+    if (it && (detailKey(it) || it.title) === k) { const t = b.closest(".ltile, .sg, .pk-tile") || b; t.classList.remove("glow"); void t.offsetWidth; t.classList.add("glow"); }
+  }));
+}
+
+// ---------- ⋯ menu on every poster ----------
+// Uses the buttons the tile already has (so it does exactly what they do), plus Trailer, Change poster and Copy link.
+const PM_ACTS = [
+  ["[data-watched], [data-gowatched]", "✓", "Log it"], ["[data-aradd], [data-sgadd], [data-goadd]", "＋", "Add to To Watch"],
+  ["[data-star]", "★", b => b.getAttribute("aria-pressed") === "true" ? "Remove from Next up" : "Mark as Next up"],
+  ["[data-arseen], [data-sgseen], [data-goseen]", "👁", "Seen it"], ["[data-arno], [data-sgno], [data-gono]", "🚫", "Not interested"],
+  ["[data-twedit]", "✎", "Edit or remove"],
+];
+let pmFor = null;
+function closePosterMenu() { const m = $("#pmenu"); if (!m.hidden) { m.hidden = true; pmFor && pmFor.classList.remove("pm-open"); pmFor = null; } }
+function openPosterMenu(tile, anchor) {
+  const pb = tile.querySelector(".pbtn[data-dk]"), i = pb && itemFrom(pb.dataset.dk, pb.dataset.dr);
+  if (!i) return;
+  closePosterMenu();
+  const items = [];
+  for (const [sel, ic, label] of PM_ACTS) { const b = tile.querySelector(sel); if (b && !b.disabled) items.push([ic, typeof label === "function" ? label(b) : label, () => { b.click(); glowPoster(i); }]); }
+  const logged = i.kind === "movie" || i.kind === "season";
+  if (logged && slug) {
+    items.push(["☆", Number.isFinite(i.rating) ? "Change rating or edit" : "Rate or edit", () => openEdit(i)]);
+    if (i.kind === "movie" && i.state !== "Watching") items.push(["↻", "Log a rewatch", () => openRewatch(i)]);
+  }
+  const d = detailOf(i);
+  if (d.trailer) items.push(["▶", "Trailer", () => { if (!playTrailer(d.trailer, i.title)) window.open(d.trailer, "_blank", "noopener"); }]);
+  if (slug && (logged || i.kind === "towatch")) items.push(["🖼", "Change poster", () => openChangePoster(i)]);
+  items.push(["ⓘ", "Details", () => openDetail(i)]);
+  const m = $("#pmenu");
+  m.innerHTML = items.map(([ic, label], n) => `<button type="button" role="menuitem" data-pmi="${n}"><span aria-hidden="true">${ic}</span>${esc(label)}</button>`).join("");
+  m.querySelectorAll("[data-pmi]").forEach(b => b.onclick = e => { e.stopPropagation(); const f = items[+b.dataset.pmi][2]; closePosterMenu(); f(); });
+  m.hidden = false; pmFor = tile; tile.classList.add("pm-open");
+  const r = anchor.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = `${Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w))}px`;
+  m.style.top = `${r.bottom + 6 + h > window.innerHeight ? Math.max(8, r.top - h - 6) : r.bottom + 6}px`;
+  m.querySelector("button").focus({ preventScroll: true });
+}
+function openRewatch(i) {
+  openWatched({ ...i, kind: "rewatch", type: "Movie", notes: "rewatch" });
+  $("#add-title").textContent = `Log a rewatch of “${i.title}”`;
+}
+// Add the ⋯ button to poster tiles after each render (Movies/TV posters, To Watch, Suggested, New this week, Leaving soon).
+function addPosterMenus() {
+  document.querySelectorAll("#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg").forEach(t => {
+    if (t.querySelector(":scope > .pm-dots") || !t.querySelector(".pbtn[data-dk]")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pm-dots"; b.textContent = "⋯"; b.setAttribute("aria-label", "More actions"); b.setAttribute("aria-haspopup", "menu");
+    b.onclick = e => { e.stopPropagation(); pmFor === t ? closePosterMenu() : openPosterMenu(t, b); };
+    t.prepend(b);
+  });
+}
+// Re-add after any redraw of those grids (sorting, filters, Select mode…), not just a full render.
+let pmQueued = false;
+const pmObs = new MutationObserver(() => { if (pmQueued) return; pmQueued = true; requestAnimationFrame(() => { pmQueued = false; addPosterMenus(); }); });
+["#list-grid", "#tw-grid", "#go-body", "#sg-grid", "#nw-grid"].forEach(sel => { const el = $(sel); if (el) pmObs.observe(el, { childList: true, subtree: true }); });
+document.addEventListener("click", e => { if (!e.target.closest("#pmenu")) closePosterMenu(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePosterMenu(); });
+window.addEventListener("scroll", closePosterMenu, { passive: true });
+// Press and hold a poster (phones) for the same menu.
+let pmHold = null;
+document.addEventListener("touchstart", e => {
+  const t = e.target.closest(".ltile, .sg"); if (!t || !t.querySelector(":scope > .pm-dots")) return;
+  pmHold = setTimeout(() => { pmHold = null; openPosterMenu(t, t.querySelector(":scope > .pm-dots")); t.dataset.held = "1"; }, 500);
+}, { passive: true });
+["touchend", "touchmove", "touchcancel"].forEach(ev => document.addEventListener(ev, () => { clearTimeout(pmHold); pmHold = null; }, { passive: true }));
+document.addEventListener("click", e => { const t = e.target.closest("[data-held]"); if (t) { delete t.dataset.held; e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener("contextmenu", e => { if (e.target.closest(".ltile .pbtn, .sg .pbtn") && matchMedia("(hover: none)").matches) e.preventDefault(); });
+
+// ---------- Change poster ----------
+// Choices come from data/posters-alt.json (filled by Refresh streaming info); your pick is saved in settings.posters.
+const TMDB_POSTER = "https://image.tmdb.org/t/p/w342";
+let altPosters = null, cpItem = null, cpPick = null;
+const posterPend = () => { try { return JSON.parse(localStorage.getItem("watchlog-poster-pending") || "{}"); } catch { return {}; } };
+function posterOverride(k) { const p = posterPend(); return k in p ? p[k] : ((settings.posters || {})[k] || ""); }
+function applyPosterOverrides() {
+  const all = [...movies, ...moviesWatching, ...seasons, ...towatch];
+  for (const i of all) {
+    if (i._poster0 === undefined) i._poster0 = i.poster;
+    const k = detailKey(i), o = k ? posterOverride(k) : "";
+    i.poster = o ? TMDB_POSTER + o : i._poster0;
+  }
+}
+const tmdbRef = i => { const d = detailOf(i); if (d.tmdb && /^(movie|tv)\/\d+$/.test(d.tmdb)) return d.tmdb; return /^\d+$/.test(String(i.tmdb || "")) ? `${isTVItem(i) ? "tv" : "movie"}/${i.tmdb}` : ""; };
+async function openChangePoster(i) {
+  cpItem = i; cpPick = null;
+  const k = detailKey(i), dlg = $("#cposter");
+  $("#cp-title").textContent = `Change poster · ${i.title}`;
+  $("#cp-use").disabled = true;
+  $("#cp-reset").disabled = !posterOverride(k);
+  $("#cp-body").innerHTML = `<div class="skel-row"></div>`;
+  dlg.showModal();
+  if (!altPosters) { try { altPosters = JSON.parse(await fetchText("data/posters-alt.json") || "{}") || {}; } catch { altPosters = {}; } }
+  const list = altPosters[k] || [], cur = posterOverride(k);
+  $("#cp-sub").textContent = list.length ? `${plural(list.length, "poster")} from TMDB. Your pick is used everywhere on the site.` : "";
+  if (!list.length) {
+    const ref = tmdbRef(i);
+    $("#cp-body").innerHTML = `<p class="tiny">No poster choices for this one yet. ${ref ? "Get them now (takes a minute or two), or they'll come with the next Refresh streaming info." : "It needs a TMDB match first (add an IMDb link to it)."}</p>
+      ${ref ? `<div class="actions" style="justify-content:flex-start"><button class="btn ghost" type="button" id="cp-fetch">Get poster choices</button></div>` : ""}`;
+    const f = $("#cp-fetch");
+    if (f) f.onclick = async () => {
+      f.disabled = true; f.textContent = "Asking…";
+      try { await submitIssue("Update settings: Poster options", null, [["Poster Options Key", k], ["TMDB", ref]], `poster choices for ${i.title}`); altPosters = null;
+        $("#cp-body").innerHTML = `<p class="tiny">Getting them. Open Change poster again in a couple of minutes.</p>`; }
+      catch (ex) { f.disabled = false; f.textContent = "Get poster choices"; alertBox(esc(ex.message)); }
+    };
+    return;
+  }
+  $("#cp-body").innerHTML = `<div class="cp-grid">${list.map((p, n) => `<button type="button" class="cp-opt${p === cur ? " on" : ""}" data-cpo="${n}" aria-label="Poster ${n + 1}"><img src="${TMDB_POSTER}${esc(p)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>`;
+  $("#cp-body").querySelectorAll("[data-cpo]").forEach(b => b.onclick = () => {
+    cpPick = list[+b.dataset.cpo];
+    $("#cp-body").querySelectorAll(".cp-opt").forEach(x => x.classList.toggle("on", x === b));
+    $("#cp-use").disabled = cpPick === cur;
+  });
+}
+async function savePoster(i, path) {
+  const k = detailKey(i), p = posterPend(), before = JSON.stringify(p);
+  p[k] = path; try { localStorage.setItem("watchlog-poster-pending", JSON.stringify(p)); } catch {}
+  applyPosterOverrides(); render(); glowPoster(i);
+  try { await submitIssue("Update settings: Poster", null, [["Poster Key", k], ["Poster Path", path]], path ? `new poster for ${i.title}` : `default poster for ${i.title}`); }
+  catch (ex) { try { localStorage.setItem("watchlog-poster-pending", before); } catch {} applyPosterOverrides(); render(); alertBox(`Couldn't change the poster: ${esc(ex.message)}`); }
+}
+$("#cp-use").onclick = () => { if (!cpItem || !cpPick) return; $("#cposter").close(); savePoster(cpItem, cpPick); };
+$("#cp-reset").onclick = () => { if (!cpItem) return; $("#cposter").close(); savePoster(cpItem, ""); };
+$("#cposter").addEventListener("click", e => { if (e.target === $("#cposter")) $("#cposter").close(); });
+
 // ---------- New year ----------
 // Early in a year with nothing logged yet: say so, and link to last year (its Top 10 and Year in review stay editable).
 function renderNewYear() {
@@ -4948,6 +5226,27 @@ function watchingRows(list) {
           <button class="edit-btn" type="button" data-row="${i.row}" aria-label="Edit ${esc(i.title)} season ${i.season}" title="Edit or delete">✎</button>`) : ""}
     </div>`).join("")}</div>`;
 }
+// Continue watching: wide backdrop cards with where you are (Jellyfin shows get episode progress from your Mac).
+function watchingCards(list) {
+  const today = parseISO(todayISO());
+  return `<div class="cw-grid">${list.map(i => {
+    const d = detailOf(i), bd = d.backdrop || (posterOk(i.poster) ? i.poster : "");
+    const p = i.kind === "season" ? seasonProgress(i) : null, pct = p && p.of ? Math.min(100, p.played / p.of * 100) : 0;
+    const next = p && p.last ? `E${p.last + 1} next` : "";
+    const since = i.start ? `started ${fmtDate(i.start, i.start.getFullYear() !== today.getFullYear())}` : "";
+    const line = i.kind === "movie" ? [`Movie${i.year ? ` (${i.year})` : ""}`, since]
+      : [`Season ${i.season}`, next, p && p.of ? `${p.played} of ${p.of}` : p ? plural(p.played, "episode") : since];
+    return `<div class="cw-card">
+      <button class="cw-bd" type="button" ${openAttrs(i)} style="background-image:${bd ? `url('${esc(bd).replace(/'/g, "%27")}')` : "none"}">
+        ${i.kind === "season" ? `<span class="cw-s">S${i.season}</span>` : ""}<b>${esc(i.title)}</b></button>
+      <div class="cw-meta"><span>${line.filter(Boolean).map(esc).join(" · ")}</span>
+        ${p && p.of ? `<div class="cw-bar" title="${esc(`${p.played} of ${p.of} episodes`)}"><span style="width:${pct.toFixed(1)}%"></span></div>` : ""}
+        ${slug ? `<div class="cw-acts">${i.kind === "movie"
+          ? `<button class="btn ghost" type="button" data-mfinish="${i.row}">Finish</button><button class="btn ghost" type="button" data-mstop="${i.row}">Stop</button>`
+          : `<button class="btn ghost" type="button" data-finish="${esc(i.title)}" data-season="${i.season}">Finish</button><button class="btn ghost" type="button" data-drop="${esc(i.title)}" data-season="${i.season}">Drop</button>
+             <button class="edit-btn" type="button" data-row="${i.row}" aria-label="Edit ${esc(i.title)} season ${i.season}" title="Edit or delete">✎</button>`}</div>` : ""}</div>
+    </div>`; }).join("")}</div>`;
+}
 function wireWatching(el) {
   el.querySelectorAll("[data-finish]").forEach(b => b.onclick = () => openFinish(b.dataset.finish, +b.dataset.season, "Finished"));
   el.querySelectorAll("[data-drop]").forEach(b => b.onclick = () => openFinish(b.dataset.drop, +b.dataset.season, "Dropped"));
@@ -4973,7 +5272,7 @@ function renderWatching() {
 let nowOpen = false;     // collapsed every time the page loads
 // "Still watching" at the top of the All, Movies and TV tabs: what you've started and not finished.
 // On All there are Movies / TV Shows tabs; the Movies and TV tabs show just their own kind.
-let stillTab = "", stillOpen = false;     // collapsed every time the page loads
+let stillTab = "", stillOpen = true;      // open: the Continue watching cards are compact
 function renderWatchingMovies() {
   const el = $("#watching-movies");
   const lists = { movies: [...moviesWatching], tv: seasons.filter(i => i.state === "Watching") };
@@ -4987,7 +5286,7 @@ function renderWatchingMovies() {
   const parts = (fixed ? [fixed] : ["movies", "tv"]).filter(k => n(k))
     .map(k => k === "movies" ? plural(n(k), "movie") : plural(n(k), "TV show"));
   const head = `<button class="still-toggle" type="button" aria-expanded="${stillOpen}" aria-controls="still-body">
-      <h2>Still watching</h2><span class="still-sum">${parts.join(" · ")}</span><span class="chev" aria-hidden="true">▸</span></button>`;
+      <h2>Continue watching</h2><span class="still-sum">${parts.join(" · ")}</span><span class="chev" aria-hidden="true">▸</span></button>`;
   if (!stillOpen) {
     el.innerHTML = `<div class="w-head">${head}</div>`;
     el.querySelector(".still-toggle").onclick = () => { stillOpen = true; renderWatchingMovies(); };
@@ -4998,7 +5297,7 @@ function renderWatchingMovies() {
         <button class="tab" role="tab" data-still="movies" aria-selected="${tab === "movies"}">Movies<span class="tab-n">${n("movies") || ""}</span></button>
         <button class="tab" role="tab" data-still="tv" aria-selected="${tab === "tv"}">TV Shows<span class="tab-n">${n("tv") || ""}</span></button></div>`}
       <span class="note">${tab === "movies" ? `Not counted until you finish ${n("movies") === 1 ? "it" : "them"}.` : "Seasons count toward the year you finish them."}</span></div>`
-    + `<div id="still-body">${lists[tab].length ? watchingRows(lists[tab]) : `<p class="tiny">No ${tab === "movies" ? "movies" : "TV shows"} in progress.</p>`}</div>`;
+    + `<div id="still-body">${lists[tab].length ? watchingCards(lists[tab]) : `<p class="tiny">No ${tab === "movies" ? "movies" : "TV shows"} in progress.</p>`}</div>`;
   wireWatching(el);
   el.querySelector(".still-toggle").onclick = () => { stillOpen = false; renderWatchingMovies(); };
   el.querySelectorAll("[data-still]").forEach(b => b.onclick = () => { stillTab = b.dataset.still; renderWatchingMovies(); });
@@ -5219,6 +5518,13 @@ async function loadData() {
     because: get("because").split(";").map(x => x.trim()).filter(Boolean), generated: parseISO(get("generated")),
   }));
   try { settings = JSON.parse(st || "{}"); if (!Array.isArray(settings.services)) settings.services = []; } catch { settings = { services: [] }; }
+  try {   // a change you made that the saved settings now have: stop holding it locally
+    const pa = localStorage.getItem("watchlog-accent-pending");
+    if (pa !== null && (settings.accent || "") === pa) localStorage.removeItem("watchlog-accent-pending");
+    const pp = JSON.parse(localStorage.getItem("watchlog-poster-pending") || "{}");
+    for (const k of Object.keys(pp)) if (((settings.posters || {})[k] || "") === pp[k]) delete pp[k];
+    localStorage.setItem("watchlog-poster-pending", JSON.stringify(pp));
+  } catch {}
   lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct + "\u0000" + th + "\u0000" + lk + "\u0000" + lv + "\u0000" + hd + "\u0000" + jp;
   const allMovies = toMovies(mt);
   movies = allMovies.filter(m => m.state !== "Watching");          // only finished movies count anywhere
@@ -5231,6 +5537,8 @@ async function loadData() {
   const uniq = a => [...new Set(a.filter(Boolean))].sort();
   $("#country-list").innerHTML = uniq([...movies, ...seasons].map(i => i.country)).map(c => `<option value="${esc(c)}">`).join("");
   $("#show-list").innerHTML = uniq(seasons.map(i => i.title)).map(c => `<option value="${esc(c)}">`).join("");
+  applyAccent(settings.accent, true);
+  applyPosterOverrides();
   render();
   setTimeout(loadLeavingPosters, 400);   // after the first paint
   return lastText;

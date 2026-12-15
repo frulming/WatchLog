@@ -121,6 +121,11 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Rate what you've seen | **Overview → Unrated**: Seen it titles with no rating yet, as posters. Click the stars (left half for ½) and the title leaves the list; *Not now* skips it there (it stays on Seen it) |
 | Make lots of changes fast | Each save runs on GitHub, and a run picks up **every change waiting**, oldest first, then commits and publishes once. A burst of 20 ratings or Seen its is live in a couple of minutes. Lookups (plot, cast, theaters) only run when the batch has a new or edited entry |
 | New year | On January 1 the dashboard switches to the new year. Until you log something, a banner links to last year's **Year in review** and **Top 10** (still editable). The January 1 recap includes a summary of the whole year |
+| Your year at a glance | The header on All, Movies, TV and Overview: a backdrop from your top-rated title of the year, with movies, seasons, hours, your current streak and what you're still watching. Click a number to jump there |
+| Accent color | The colored dots in the header: blue, red, green, purple, amber or pink for tabs, buttons and highlights. Syncs to your other devices |
+| Continue watching | Top of All, Movies and TV: backdrop cards for what you've started, with Jellyfin episode progress (E6 next, 5 of 8) and Finish / Drop |
+| Quick actions on any poster | **⋯** on a poster (or press and hold on a phone) in Movies/TV posters, To Watch, Suggested, New this week and Leaving soon: log it, rate or edit, log a rewatch, + To Watch, Seen it, Not interested, Next up, trailer, change poster |
+| Change a poster | **⋯ → Change poster** on a log or To Watch title: pick from TMDB's other posters; it's used everywhere. Choices fill in with Refresh streaming info, or click *Get poster choices* for one title now |
 | Find duplicates | **Fix-ups → Duplicates**: the same movie logged twice (not marked Rewatch, or on the same date) or the same season logged twice. Edit, delete, or mark *Not a duplicate* |
 | Better suggestions | Titles you rate **4★ or more on your Seen it list** are used for Suggested, alongside your log |
 | See my year as posters | **Overview → Poster wall**: everything you watched that year in order, grouped by month, with All / Movies / TV. Click a poster for its details |
