@@ -1273,16 +1273,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "81983",
-   "title": "Paradise PD",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/desSj4kx0y9p61vm9QBE3Wm8GxK.jpg",
-   "date": "2026-12-14",
-   "of": 4,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "7317",
    "title": "The Inbetweeners",
    "type": "TV",
@@ -1290,7 +1280,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/qNmcaXDndOkY6v9QiJjnxQD09GJ.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "2287",
@@ -1300,117 +1291,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/1ZEJuuDh0Zpi5ELM3Zev0GBhQ3R.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "5031",
-   "title": "The Fall Guy",
-   "type": "TV",
-   "year": "1981",
-   "poster": "https://image.tmdb.org/t/p/w342/q8IS76HrmnjwGAvMwcanxohNja4.jpg",
-   "date": "2026-12-14",
-   "of": 5,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "71951",
-   "title": "Get Shorty",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/ism3TUNdIl5MpQR6E8ApjE89LQy.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "3797",
-   "title": "Life",
-   "type": "TV",
-   "year": "2007",
-   "poster": "https://image.tmdb.org/t/p/w342/4zTDeRJxdMqH3Si2fIZjQi44k17.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "39852",
-   "title": "The Sinner",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/rmibFGdqOe0kKKhPls0jVOdZCWw.jpg",
-   "date": "2026-12-14",
-   "of": 4,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "1426",
-   "title": "Luther",
-   "type": "TV",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/hDxOMX8zzH1FiqKWVBzNaYGBkle.jpg",
-   "date": "2026-12-14",
-   "of": 5,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "42009",
-   "title": "Black Mirror",
-   "type": "TV",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/seN6rRfN0I6n8iDXjlSMk1QjNcq.jpg",
-   "date": "2026-12-14",
-   "of": 7,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "84977",
-   "title": "Russian Doll",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/1ju4vQ1EwlIkQxEgWiYmxOs3iBG.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "82104",
-   "title": "The Order",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/yMPjmuSd5Fac8YMNOwofGALQWjR.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "75006",
-   "title": "The Umbrella Academy",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/qhcwrnnCnN8NE1N6XXKHFmveJR9.jpg",
-   "date": "2026-12-14",
-   "of": 4,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "88239",
-   "title": "High Seas",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/lzrnCDxQDvciVPWH9idxKRNaLKk.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "71209",
-   "title": "Great News",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/vEqPNbSY0mJmlywFmMwIhuoEHHM.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "31841",
