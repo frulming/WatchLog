@@ -90,14 +90,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "4046",
-   "title": "Spooks",
-   "type": "TV",
-   "year": "2002",
-   "poster": "https://image.tmdb.org/t/p/w342/5kODxCYihuM49oQWke6GfHdsRT6.jpg",
-   "date": "2026-12-14"
-  },
-  {
    "tmdb": "15632",
    "title": "The Cleveland Show",
    "type": "TV",
@@ -17552,7 +17544,8 @@
    "type": "Movie",
    "year": "2015",
    "poster": "https://image.tmdb.org/t/p/w342/scVEaJEwP8zUix8vgmMoJJ9Nq0w.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 7.0
   },
   {
    "tmdb": "10719",
