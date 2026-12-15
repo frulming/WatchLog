@@ -271,7 +271,12 @@
    "poster": "https://image.tmdb.org/t/p/w342/yKMpHmpM4yHWROcl8o4pqYwjta3.jpg",
    "date": "2026-12-14",
    "of": 4,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1,
+    2
+   ],
+   "rating": 8.0
   },
   {
    "tmdb": "3562",
@@ -747,16 +752,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "56843",
-   "title": "Inside the American Mob",
-   "type": "TV",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/8JIL8rBTU4N5ppsjOt1V3qXcZ7j.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "63867",
    "title": "Occupied",
    "type": "TV",
@@ -795,7 +790,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/4CRCQbyI3zBpFczioXYRgJQI02t.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "41889",
@@ -805,7 +801,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/iBqgEMnbleoeLqdadlvBGDxVvKb.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 6.0
   },
   {
    "tmdb": "65315",
@@ -815,17 +812,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/v8zzGClqvkpPUc2wxZLrA89sSjB.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "66248",
-   "title": "Kong: King of the Apes",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/38jPKCkM9tc363W2kT8SOzC4lfL.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 8.0
   },
   {
    "tmdb": "61671",
@@ -835,7 +823,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/eMFHl0HyLg7k04OVeE4xPvT6XhY.jpg",
    "date": "2026-12-14",
    "of": 4,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 7.0
   },
   {
    "tmdb": "62412",
