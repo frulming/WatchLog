@@ -832,16 +832,6 @@
    "rating": 8.0
   },
   {
-   "tmdb": "63804",
-   "title": "Benders",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/wLJ7EpdZWPc4S5oKEYhXwqNiVR7.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "34391",
    "title": "Marvel's Ultimate Spider-Man",
    "type": "TV",
@@ -967,16 +957,6 @@
    "of": 1,
    "of_d": "2026-12-15",
    "rating": 8.0
-  },
-  {
-   "tmdb": "68837",
-   "title": "Justice League Action",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/AdTh5kAXYwo0dwHONqCFO7y8Jmf.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
   },
   {
    "tmdb": "44169",
@@ -1161,7 +1141,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/2NhBFUTg5KVBmGwafxtLwVdsqrr.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "60066",
@@ -1179,16 +1160,6 @@
    "type": "TV",
    "year": "2017",
    "poster": "https://image.tmdb.org/t/p/w342/wRQe3TZdNaM2qxytMyTvTrYBaDO.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "64555",
-   "title": "Frontier",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/mhIeCeYgG4WJHNzaw2EyRpvmGX8.jpg",
    "date": "2026-12-14",
    "of": 3,
    "of_d": "2026-12-15"
