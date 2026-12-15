@@ -353,7 +353,11 @@
    "poster": "https://image.tmdb.org/t/p/w342/7goT0IcsXjRo9fdMlWKr6ZRmaNP.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1
+   ],
+   "rating": 7.0
   },
   {
    "tmdb": "60626",
@@ -581,16 +585,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "66373",
-   "title": "Residue",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/waTnoR471BnI5OUZi1IVubv13wo.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "60741",
    "title": "Ascension",
    "type": "TV",
@@ -780,7 +774,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/lYpHeSm7BcUxAbBx1ucuEH7oGAe.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "61836",
