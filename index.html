@@ -303,6 +303,30 @@
   .dt-rate .dr-l b { color: var(--text-primary); }
   .dt-rate .dr-prev { font-size: 11px; }
   .dt-rate .dr-clear { font-size: 12px; background: none; border: 0; color: var(--text-secondary); cursor: pointer; padding: 0 2px; text-decoration: underline; }
+  .ov-tiles { margin: 0 0 14px; }
+  #favs.favs-empty { padding-top: 12px; padding-bottom: 12px; } #favs.favs-empty .card-head { margin: 0; }
+  #favs .fav-row { max-width: 560px; }
+  .ov-tiles[hidden], #ov-hold[hidden] { display: none; }
+  .ov-g { margin: 14px 2px 8px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .ov-g:first-child { margin-top: 0; }
+  .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .ov-t { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: 96px; padding: 12px 14px; text-align: left; font: inherit; color: var(--text-primary);
+          background: color-mix(in srgb, var(--surface-1) 90%, transparent); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: border-color .15s, transform .15s; }
+  .ov-t:hover { border-color: color-mix(in srgb, var(--series-1) 60%, var(--border)); transform: translateY(-1px); }
+  .ov-t.on { border-color: var(--series-1); box-shadow: 0 0 0 1px var(--series-1); }
+  .ov-t h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--text-secondary); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .ov-big { font-size: 24px; font-weight: 700; line-height: 1.15; }
+  .ov-sub { font-size: 12px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .ov-pill { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 10px; background: color-mix(in srgb, #e8a020 22%, transparent); color: #d48a0c; }
+  .ov-prog { height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--text-secondary) 22%, transparent); overflow: hidden; margin-bottom: 4px; }
+  .ov-prog i { display: block; height: 100%; background: var(--series-1); }
+  .ov-spark { display: flex; align-items: flex-end; gap: 2px; height: 26px; margin: 2px 0 4px; }
+  .ov-spark i { flex: 1; background: var(--series-1); border-radius: 2px; opacity: .85; }
+  .ov-minis { display: flex; gap: 5px; margin: 2px 0 4px; }
+  .ov-minis img { width: 26px; height: 39px; object-fit: cover; border-radius: 3px; }
+  .ov-grid > .card.ov-open { grid-column: 1 / -1; margin: 0; border-color: var(--series-1); }
+  .ov-open #charts-toggle, .ov-open #wall-toggle { display: none; }
+  @media (max-width: 640px) { .ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .ov-t { min-height: 88px; padding: 10px 12px; } .ov-big { font-size: 20px; } }
   .bar-avg { color: #c98a12; font-weight: 600; margin-left: 4px; font-size: 11px; }
   .bars.rh-wrap { display: block; }
   .rhist { display: flex; align-items: flex-end; gap: 6px; padding-top: 6px; width: 100%; }
@@ -1340,7 +1364,6 @@
   <section class="hero" id="hero" hidden></section>
 
   <div class="tabs" id="viewtabs" role="tablist" aria-label="View">
-    <button class="tab" role="tab" data-view="all">All</button>
     <button class="tab" role="tab" data-view="movies">Movies</button>
     <button class="tab" role="tab" data-view="tv">TV<span class="tab-n" id="ns-count" title="New seasons out"></span></button>
     <button class="tab" role="tab" data-view="towatch">To Watch</button>
@@ -1367,6 +1390,8 @@
   <div class="ny-banner" id="ny-banner" hidden></div>
   <section class="card" id="jfq" hidden></section>
   <section class="card favs" id="favs" hidden></section>
+  <section class="ov-tiles" id="ov-tiles" hidden></section>
+  <div id="ov-hold" hidden></div>
   <section class="card summary" id="summary">
     <div class="kpis" id="kpis"></div>
     <div class="watching" id="watching" hidden></div>
@@ -2036,17 +2061,21 @@ document.addEventListener("click", e => {
 });
 const NEW_DAYS = 7;
 let openListId = null;   // the list open on the Lists tab
-const state = { year: new Date().getFullYear(), view: "all", chartScope: "all" };
+// No "All" tab any more (Overview covers it): Movies opens first. "all" is still a list view for Breakdown's "Show in list".
+const state = { year: new Date().getFullYear(), view: "movies", chartScope: "all" };
 const LIST_VIEWS = ["all", "movies", "tv"];
 // The data a tab is about: a list tab's own type, or the Overview breakdown's All/Movies/TV switch.
 const curScope = () => LIST_VIEWS.includes(state.view) ? state.view : state.chartScope;
 const filters = { all: new Map(), movies: new Map(), tv: new Map() };
 const sortState = { all: {}, movies: {}, tv: {} };
+let ovOpenFromUrl = "";
 try {
   const h = new URLSearchParams(location.hash.slice(1));
   if ([...LIST_VIEWS, "overview", "towatch", "suggested", "newweek", "leaving", "lists"].includes(h.get("view"))) state.view = h.get("view");
   if (h.get("list")) openListId = h.get("list");
+  if (h.get("ov")) ovOpenFromUrl = h.get("ov");
   if (h.get("view") === "breakdown") state.view = "overview";      // old links: Breakdown now lives inside Overview
+  if (h.get("view") === "all") state.view = "movies";              // old links: the All tab is gone
   if (LIST_VIEWS.includes(h.get("scope"))) state.chartScope = h.get("scope");
   if (+h.get("year")) state.year = +h.get("year");
 } catch {}
@@ -2273,7 +2302,7 @@ function render() {
   try { renderMosaic(); } catch {}
   const scope = curScope(), view = VIEWS[scope], all = view.items(), items = all.filter(matches(scope));
   const isList = LIST_VIEWS.includes(state.view);
-  try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}${state.view === "overview" ? "&scope=" + scope : ""}${state.view === "lists" && openListId ? "&list=" + encodeURIComponent(openListId) : ""}`); } catch {}
+  try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}${state.view === "overview" ? "&scope=" + scope : ""}${state.view === "lists" && openListId ? "&list=" + encodeURIComponent(openListId) : ""}${state.view === "overview" && ovOpen ? "&ov=" + ovOpen : ""}`); } catch {}
   document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === state.view)));
   try { syncMoreTab(); } catch {}
   // Keep the chosen tab in view on narrow screens (only when the tab changes: measuring forces a layout).
@@ -2284,7 +2313,8 @@ function render() {
     if (act.offsetLeft < bar.scrollLeft || act.offsetLeft + act.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left, behavior: "smooth" });
   }
   document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
-  $("#summary").hidden = state.view !== "overview";
+  $("#summary").hidden = true;          // the header has these numbers; Continue watching has what you're watching
+  $("#ov-tiles").hidden = state.view !== "overview";
   renderNewYear();
   renderHero();
   animateView();
@@ -2312,8 +2342,9 @@ function render() {
   if (state.view === "leaving") { renderLeaving(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); }
-  if (state.view === "overview") {
+  if (state.view === "overview" && ovOpenFromUrl) { const k = ovOpenFromUrl; ovOpenFromUrl = ""; if (OV_TILES.some(t => t.k === k)) ovSetOpen(k, true); }
+  if (state.view === "overview") { renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); renderOvTiles(); }
+  if (state.view === "overview" && ovOpen === "charts") {        // Breakdown charts: only built while that tile is open
     const panels = $("#panels");
     if (!all.length) {
       panels.innerHTML = `<div class="empty">Nothing ${scope === "tv" ? "finished" : "logged"} for ${state.year} yet.${slug ? " Click the tape at the top right to log something." : ""}</div>`;
@@ -2331,6 +2362,92 @@ function render() {
     renderList(view, listAll, listAll.filter(matches(scope)));
   }
 }
+
+// ---------- Overview tiles ----------
+// Each section shows as a tile (title, key number, a small preview); click one and the full section opens right
+// under its row. One open at a time, all closed on a new visit; the URL keeps the open one (refresh / back).
+const OV_TILES = [
+  { k: "review", el: "#review", g: "year", t: "Year in review" }, { k: "top10", el: "#top10", g: "year", t: "Top 10" },
+  { k: "hours", el: "#hours", g: "year", t: "Hours watched" }, { k: "imdb", el: "#vsimdb", g: "year", t: "You vs. IMDb" },
+  { k: "taste", el: "#taste", g: "year", t: "Taste over time" }, { k: "charts", el: "#charts", g: "year", t: "Breakdown" },
+  { k: "wall", el: "#wall", g: "year", t: "Poster wall" }, { k: "friends", el: "#friends", g: "year", t: "Friends" },
+  { k: "fixups", el: "#fixups", g: "todo", t: "Fix-ups" }, { k: "unrated", el: "#unrated", g: "todo", t: "Unrated" },
+  { k: "awards", el: "#awards", g: "todo", t: "Awards season" },
+  { k: "seenit", el: "#seenit", g: "lists", t: "Seen it" }, { k: "notint", el: "#notint", g: "lists", t: "Not interested" },
+];
+const OV_GROUPS = [["year", y => `Your ${y}`], ["todo", () => "To do"], ["lists", () => "Your lists"]];
+let ovOpen = "";
+const ovInfo = {};            // last title / summary each section showed while closed
+function ovSetOpen(k, quiet) {
+  const prev = ovOpen;
+  for (const tl of OV_TILES) {
+    const on = tl.k === k;
+    if (tl.k === "charts" || tl.k === "wall") $(tl.el).classList.toggle("collapsed", !on);
+    else { secOpen[tl.k] = on; on ? SEC_FLAT.add(tl.k) : SEC_FLAT.delete(tl.k); }
+  }
+  ovOpen = k;
+  if (prev !== k && !quiet) render();
+}
+function ovTileHTML(tl, info) {
+  const sum = info.sum || "", y = state.year;
+  let big = "", sub = sum, extra = "", pill = "";
+  const m = sum.match(/^(.*?)(\+?\d[\d,]*(?:\.\d+)?★?)(.*)$/);
+  if (tl.g === "todo" && tl.k !== "awards") { const n = sum.match(/^([\d,]+)/); if (n) { pill = n[1]; sub = sum.slice(n[1].length).trim(); } }
+  else if (tl.k === "awards") {
+    const a = sum.match(/seen (\d+) of (\d+)/);
+    if (a) extra = `<div class="ov-prog"><i style="width:${(+a[1] / +a[2] * 100).toFixed(0)}%"></i></div>`;
+  } else if (tl.k === "top10") {
+    const ps = (() => { try { return topPool("movies", y).filter(i => posterOk(i.poster)).slice(0, 5).map(i => i.poster); } catch { return []; } })();
+    if (ps.length) extra = `<div class="ov-minis">${ps.map(p => `<img src="${esc(p)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join("")}</div>`;
+  } else if (m && !/^(nothing|no )/i.test(sum)) { big = m[2]; sub = (m[1] + m[3]).replace(/\s+/g, " ").trim(); }
+  if (tl.k === "hours") {
+    const h = hoursFor(y), last = y === new Date().getFullYear() ? new Date().getMonth() : 11, ms = h.months.slice(0, last + 1).map(x => x.m + x.s), mx = Math.max(1, ...ms);
+    if (ms.some(Boolean)) extra = `<div class="ov-spark">${ms.map(v => `<i style="height:${Math.max(6, v / mx * 100).toFixed(0)}%"></i>`).join("")}</div>`;
+  } else if (tl.k === "charts") {
+    const b = Array(11).fill(0); movies.filter(i => i.countYear === y && Number.isFinite(i.rating)).forEach(i => b[Math.round(i.rating)]++);
+    const lo = b.findIndex(Boolean), hi = 10 - [...b].reverse().findIndex(Boolean), mx = Math.max(1, ...b);
+    if (lo >= 0) extra = `<div class="ov-spark">${b.slice(lo, hi + 1).map(v => `<i style="height:${Math.max(6, v / mx * 100).toFixed(0)}%"></i>`).join("")}</div>`;
+  }
+  return `<button class="ov-t${ovOpen === tl.k ? " on" : ""}" type="button" data-ov="${tl.k}" aria-expanded="${ovOpen === tl.k}">
+      <h4><span>${esc(info.title || tl.t)}</span>${pill ? `<span class="ov-pill">${esc(pill)}</span>` : ""}</h4>
+      <div>${big ? `<div class="ov-big">${esc(big)}</div>` : ""}${extra}${sub ? `<div class="ov-sub">${esc(sub.charAt(0).toUpperCase() + sub.slice(1))}</div>` : ""}</div></button>`;
+}
+function renderOvTiles() {
+  const box = $("#ov-tiles"), hold = $("#ov-hold");
+  // Read each section's title and summary from its (closed) header, then keep it out of sight.
+  for (const tl of OV_TILES) {
+    const el = $(tl.el);
+    if (!el) continue;
+    if (tl.k === ovOpen && !ovInfo[tl.k]) ovInfo[tl.k] = { title: tl.t, sum: "", has: true };   // opened from a link
+    if (tl.k !== ovOpen) {
+      const h = el.querySelector("h2"), sm = el.querySelector(".still-sum");
+      ovInfo[tl.k] = { title: h ? h.textContent.trim() : tl.t, sum: sm ? sm.textContent.trim() : "", has: !el.hidden || tl.k === "charts" };
+      if (tl.k === "wall") ovInfo.wall.has = movies.some(m => m.countYear === state.year) || seasons.some(s => s.countYear === state.year);
+    }
+    if (el.parentElement !== hold) hold.appendChild(el);          // (the open one goes back under its tile below)
+  }
+  if (ovInfo.charts) ovInfo.charts.sum = "ratings, genres, countries, people";
+  box.innerHTML = OV_GROUPS.map(([g, name]) => {
+    const tiles = OV_TILES.filter(tl => tl.g === g && ovInfo[tl.k] && (ovInfo[tl.k].has || tl.k === ovOpen));
+    if (!tiles.length) return "";
+    return `<h3 class="ov-g">${esc(name(state.year))}</h3><div class="ov-grid" data-ovg="${g}">${tiles.map(tl => ovTileHTML(tl, ovInfo[tl.k])).join("")}</div>`;
+  }).join("") || `<p class="tiny">Nothing here for ${state.year} yet.</p>`;
+  box.querySelectorAll("[data-ov]").forEach(b => b.onclick = () => ovSetOpen(ovOpen === b.dataset.ov ? "" : b.dataset.ov));
+  placeOv();
+  for (const t of OV_TILES) if (t.k !== ovOpen) { const el = $(t.el); el && el.classList.remove("ov-open"); }
+}
+// The open section goes under its tile's row (moved again if the window gets narrower or wider).
+function placeOv() {
+  const tl = OV_TILES.find(t => t.k === ovOpen), tile = tl && $("#ov-tiles").querySelector(`[data-ov="${ovOpen}"]`);
+  if (!tile) return;
+  const el = $(tl.el); el.hidden = false; el.classList.add("ov-open");
+  if (el.parentElement === tile.parentElement) tile.parentElement.appendChild(el);       // out of the way while measuring rows
+  let last = tile;
+  for (let n = tile.nextElementSibling; n && n.classList.contains("ov-t") && n.offsetTop === tile.offsetTop; n = n.nextElementSibling) last = n;
+  if (last.nextElementSibling !== el) last.after(el);
+}
+let ovW = innerWidth;
+addEventListener("resize", () => { if (Math.abs(innerWidth - ovW) < 40) return; ovW = innerWidth; if (state.view === "overview" && ovOpen) placeOv(); });
 
 // ---------- Year in review ----------
 function topOf(items, get, min = 1) {
@@ -2626,7 +2743,7 @@ function renderHero() {
     if (k === "movies" || k === "tv") { state.view = k; render(); $("#listcard").scrollIntoView({ behavior: "smooth", block: "start" }); }
     else if (k === "hours") { state.view = "overview"; secOpen.hours = true; render(); setTimeout(() => $("#hours").scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
     else if (k === "streak") { state.view = "movies"; try { const l = listLook(); l.movies = "calendar"; localStorage.setItem("watchlog-list-look", JSON.stringify(l)); } catch {} render(); $("#listcard").scrollIntoView({ behavior: "smooth", block: "start" }); }
-    else if (k === "still") { if (!["all", "movies", "tv"].includes(state.view)) state.view = "all"; stillOpen = true; render(); setTimeout(() => $("#watching-movies").scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
+    else if (k === "still") { if (!["movies", "tv"].includes(state.view)) state.view = moviesWatching.length ? "movies" : "tv"; stillOpen = true; render(); setTimeout(() => $("#watching-movies").scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
   });
 }
 
@@ -7117,12 +7234,13 @@ function renderFavs() {
   likeRefs = favs;
   el.innerHTML = `<div class="card-head"><div><h2>Favorites</h2><p class="note">${favs.length ? "Your four favorites" : "Pick up to four: open any title and tap ☆ Favorite"}</p></div>
       ${n ? `<button class="link" type="button" id="liked-all">❤️ ${plural(n, "liked title")}</button>` : ""}</div>
-    <div class="fav-row">${[0, 1, 2, 3].map(k => { const i = favs[k];
+    ${!favs.length ? "" : `<div class="fav-row">${[0, 1, 2, 3].map(k => { const i = favs[k];
       if (!i) return `<div class="fav-slot empty">${slug ? "☆" : ""}</div>`;
       const p = posterFor(i);
       return `<div class="fav-slot"><button class="pbtn" type="button" data-fav="${k}" aria-label="${esc(i.title)}">${p ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : `<span class="wph">${esc(i.title)}</span>`}</button>
         ${slug ? `<button class="lrm" type="button" data-unfav="${k}" title="Remove from favorites" aria-label="Remove ${esc(i.title)} from favorites">×</button>` : ""}
-        <span class="pick-t">${esc(i.title)}</span></div>`; }).join("")}</div>`;
+        <span class="pick-t">${esc(i.title)}</span></div>`; }).join("")}</div>`}`;
+  el.classList.toggle("favs-empty", !favs.length);
   el.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => openDetail(likeRefs[+b.dataset.fav]));
   el.querySelectorAll("[data-unfav]").forEach(b => b.onclick = async () => {
     if (!getToken()) { openDlg(addForm); return; }
