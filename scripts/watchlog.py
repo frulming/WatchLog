@@ -1040,9 +1040,10 @@ def bulk_towatch(form):
 
 
 def bulk_suggestions(form):
-    """Several titles from Suggested / New this week at once: + To Watch, Seen it or Not interested."""
+    """Several titles at once: + To Watch, Seen it or Not interested (Suggested / New this week), or "unhide":
+    take them off Seen it / Not interested (Overview → Unrated / Seen it: "Didn't watch it")."""
     action = norm(form.get("Action", ""))
-    if action not in ("towatch", "seen", "dismissed"):
+    if action not in ("towatch", "seen", "dismissed", "unhide"):
         raise Problem(f"Unknown bulk action '{form.get('Action', '')}'.")
     try:
         items = json.loads(form.get("Items", "") or "[]")
@@ -1055,7 +1056,9 @@ def bulk_suggestions(form):
         title = str(it.get("title") or "").strip()
         f = lambda k: str(it.get(k) or "").strip()
         try:
-            if action == "towatch":
+            if action == "unhide":
+                unhide_suggestion({"TMDB ID": f("tmdb"), "Title": title})
+            elif action == "towatch":
                 add_towatch({"Title": title, "Type": f("type"), "Year": f("year")[:4], "Notes": f("notes"),
                              "IMDb Link": f("imdb"), "TMDB ID": f("tmdb"), "Priority": "none"})
             else:
@@ -1067,7 +1070,7 @@ def bulk_suggestions(form):
     if not done:
         raise Problem("Nothing was changed: " + "; ".join(skipped))
     shown = ", ".join(f"**{n}**" for n in done[:8]) + (f" and {len(done) - 8} more" if len(done) > 8 else "")
-    verb = {"towatch": "Added to To Watch", "seen": "Marked as seen", "dismissed": "Won't suggest again"}[action]
+    verb = {"towatch": "Added to To Watch", "seen": "Marked as seen", "dismissed": "Won't suggest again", "unhide": "Off your Seen it list (not watched by you)"}[action]
     note = f"\n\nSkipped: {'; '.join(skipped)}" if skipped else ""
     return f"✅ {verb}: {shown}.{note}"
 
