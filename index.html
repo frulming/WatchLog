@@ -394,6 +394,21 @@
   .hs-menu { top: 32px; left: auto; right: 4px; }
   .hs-pwrap.menu-open .hs-menu { display: block; }
   @media (hover: none) { .hs-dots { opacity: 1; } }
+  .ss-badge { position: absolute; left: 5px; bottom: 5px; z-index: 2; font-size: 10px; font-weight: 700; color: #fff; background: rgba(0,0,0,.72); border-radius: 4px; padding: 1px 5px; pointer-events: none; }
+  .dt-seasons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; width: 100%; }
+  .ss-chip { font: inherit; font-size: 12px; padding: 2px 10px; border-radius: 12px; border: 1px solid var(--border); background: none; color: var(--text-primary); cursor: pointer; }
+  .ss-chip.on { background: var(--series-1); border-color: var(--series-1); color: var(--accent-ink); }
+  .pu { margin-top: 16px; }
+  .pu-h { margin: 0 0 10px; font-size: 15px; } .pu-h small { font-weight: 400; color: var(--text-secondary); font-size: 12px; margin-left: 6px; }
+  .pu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .pu-t { display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-1); }
+  .pu-p { flex: none; width: 54px; aspect-ratio: 2 / 3; border: 0; padding: 0; border-radius: 6px; overflow: hidden; background: var(--surface-2, rgba(127,127,127,.15)); cursor: pointer; }
+  .pu-p img { width: 100%; height: 100%; object-fit: cover; display: block; } .pu-p span { font-size: 10px; padding: 3px; }
+  .pu-m { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .pu-m b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pu-m small { font-size: 12px; color: var(--text-secondary); }
+  .pu-next { color: var(--text-primary); font-weight: 600; }
+  .pu-m .btn { align-self: flex-start; padding: 2px 10px; font-size: 12px; min-height: 0; }
+  .wm-year { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 6px; }
   .unr-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
   .hs-ck { position: absolute; top: 6px; left: 6px; z-index: 2; width: 20px; height: 20px; border-radius: 5px; border: 2px solid #fff; background: rgba(0,0,0,.45);
            color: #fff; font-size: 13px; line-height: 16px; text-align: center; pointer-events: none; }
@@ -4151,7 +4166,7 @@ const unrSkipped = () => new Set([...(settings.unratedSkip || []), ...(() => { t
 function unratedRows() {
   const skip = unrSkipped();
   let rows = hiddenLists().seen.filter(e => !(Number.isFinite(+e.rating) && +e.rating > 0) && !skip.has(String(e.tmdb)))
-    .map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: null }));
+    .map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: null, seasons: e.seasons, of: e.of }));
   const by = { title: (a, b) => (a.title || "").localeCompare(b.title || ""), movies: (a, b) => (a.type === "TV") - (b.type === "TV"), tv: (a, b) => (b.type === "TV") - (a.type === "TV") }[unrSort];
   if (by) rows = rows.map((x, i) => [x, i]).sort((p, q) => by(p[0], q[0]) || p[1] - q[1]).map(p => p[0]);
   return rows;
@@ -4168,7 +4183,7 @@ function renderUnrated() {
       <button class="chip ${hsSelOn("unrated") ? "on" : "off"}" type="button" data-hssel="unrated" aria-pressed="${hsSelOn("unrated")}" title="Pick several to change at once">☑ Select</button>
       <select id="unr-sort" aria-label="Sort unrated"><option value="recent">Recently marked</option><option value="title">Title</option><option value="movies">Movies first</option><option value="tv">TV first</option></select></div>
     <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile">
-      <div class="hs-pwrap">${hsSelOn("unrated") ? `<span class="hs-ck${hsPicked(x) ? " on" : ""}" aria-hidden="true">${hsPicked(x) ? "✓" : ""}</span>` : ""}<button class="unr-post" type="button" data-unropen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
+      <div class="hs-pwrap">${seasonsBadge(x)}${hsSelOn("unrated") ? `<span class="hs-ck${hsPicked(x) ? " on" : ""}" aria-hidden="true">${hsPicked(x) ? "✓" : ""}</span>` : ""}<button class="unr-post" type="button" data-unropen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
         ${hsSelOn("unrated") ? "" : `<button class="hs-dots" type="button" data-hsdots aria-label="More for ${esc(x.title)}" aria-haspopup="true">⋯</button>
         <div class="fr-menu hs-menu"><button type="button" data-hsnot="${n}">Didn't watch it</button><button type="button" data-hsno="${n}">Not interested</button><button type="button" data-hslog="${n}">Log it</button></div>`}</div>
       <b title="${esc(x.title)}">${esc(x.title || "Untitled")}</b><small>${esc([x.year, x.type === "TV" ? "TV" : "Movie"].filter(Boolean).join(" · "))}</small>
@@ -4205,6 +4220,55 @@ async function rateUnrated(x, r) {
   renderUnrated(); renderHidSecs();
   try { await submitIssue(`Rate seen: ${x.title}`, null, [["Title", x.title], ["TMDB ID", String(x.tmdb)], ["Type", x.type], ["Rating", r ? String(r) : ""]], r ? `${x.title} · ${starsText(r)}` : `${x.title} (rating cleared)`, { undo: true }); }
   catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} renderUnrated(); renderHidSecs(); if (!ex.undone) alertBox(`Couldn't rate ${esc(x.title)}: ${esc(ex.message)}`); }
+}
+
+// ---------- Seasons seen (Seen it TV shows) ----------
+// hidden.json keeps which seasons you saw ("seasons") and how many the show has ("of", from TMDB).
+const ssRange = ss => { const a = [...ss].sort((x, y) => x - y), out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(i === j ? `${a[i]}` : `${a[i]}–${a[j]}`); i = j; } return out.join(", "); };
+function seasonsLabel(x) {
+  const ss = x.seasons || [], of = +x.of || 0;
+  if (!ss.length) return "Seasons ?";
+  if (of && ss.length >= of && ss.includes(of)) return of === 1 ? "All" : `All ${of}`;
+  return `S${ssRange(ss)}${of ? ` of ${of}` : ""}`;
+}
+const seasonsBadge = x => x.type === "TV" ? `<span class="ss-badge" title="Seasons you've seen">${esc(seasonsLabel(x))}</span>` : "";
+const nextSeason = x => { const ss = x.seasons || [], of = +x.of || 0; if (!ss.length || !of) return 0; const n = Math.max(...ss) + 1; return n <= of ? n : 0; };
+async function saveSeenSeasons(t, list) {
+  if (!getToken()) { openDlg(addForm); return; }
+  const p = hidPending(), before = JSON.stringify(p);
+  p.seasons = (p.seasons || []).filter(e => e.tmdb !== t.tmdb); p.seasons.push({ tmdb: t.tmdb, s: list, t: Date.now() }); saveHidPending(p);
+  t.seasons = list;
+  if (detailDlg.open && lastDetail) openDetail(lastDetail);
+  renderUnrated(); renderHidSecs(); if (["tv", "movies"].includes(state.view)) renderWatchingMovies();
+  try { await submitIssue(`Rate seen: ${t.title} (seasons)`, null, [["Title", t.title], ["TMDB ID", t.tmdb], ["Type", "TV"], ["Seasons", list.join(",")]],
+    list.length ? `${t.title}: seen S${ssRange(list)}` : `${t.title}: seasons cleared`); }
+  catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} if (detailDlg.open && lastDetail) openDetail(lastDetail); alertBox(`Couldn't save the seasons for ${esc(t.title)}: ${esc(ex.message)}`); }
+}
+// Shows on Seen it you didn't finish: shown on the TV tab under Continue watching.
+function pickupShows() {
+  return hiddenLists().seen.filter(e => e.type === "TV" && nextSeason(e))
+    .map(e => ({ kind: "hidden", type: "TV", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, seasons: e.seasons, of: e.of, date: e.date }))
+    .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+}
+let pickupAll = false;
+function pickupHTML(list) {
+  if (!list.length) return "";
+  const shown = pickupAll ? list : list.slice(0, 8);
+  return `<div class="pu"><h3 class="pu-h">Pick up where you left off <small>${plural(list.length, "show")} on Seen it with seasons left</small></h3>
+    <div class="pu-grid">${shown.map((x, n) => `<div class="pu-t"><button class="pu-p" type="button" data-puopen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
+      <div class="pu-m"><b title="${esc(x.title)}">${esc(x.title)}</b><small>Seen S${esc(ssRange(x.seasons))} of ${x.of} · <span class="pu-next">S${nextSeason(x)} next</span></small>
+      ${slug ? `<button class="btn ghost" type="button" data-pustart="${n}" title="Log season ${nextSeason(x)} as started">▶ Start S${nextSeason(x)}</button>` : ""}</div></div>`).join("")}</div>
+    ${list.length > 8 ? `<button class="lnk" type="button" data-puall>${pickupAll ? "Show fewer" : `Show all ${list.length}`}</button>` : ""}</div>`;
+}
+function wirePickup(el, list) {
+  const shown = pickupAll ? list : list.slice(0, 8);
+  el.querySelectorAll("[data-puopen]").forEach(b => b.onclick = () => openDetail({ ...shown[+b.dataset.puopen], kind: "listitem" }));
+  el.querySelectorAll("[data-pustart]").forEach(b => b.onclick = () => {
+    const x = shown[+b.dataset.pustart];
+    openWatched({ ...x, type: "TV" });
+    $("#t-season").value = nextSeason(x); $("#t-progress").value = "Watching"; if (typeof syncAdd === "function") syncAdd();
+  });
+  const all = el.querySelector("[data-puall]"); if (all) all.onclick = () => { pickupAll = !pickupAll; renderWatchingMovies(); };
 }
 
 // ---------- "Didn't watch it" (Unrated / Seen it) ----------
@@ -4279,7 +4343,7 @@ const hidSec = { seenit: { show: 24, sort: "recent" }, notint: { show: 24 } };
 function hidSecRows(which) {
   const h = hiddenLists();
   let rows = (which === "seenit" ? h.seen : h.dismissed).map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year,
-    tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null }));
+    tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, seasons: e.seasons, of: e.of }));
   if (which === "seenit") {
     const by = { unrated: (a, b) => (a.rating != null) - (b.rating != null), rating: (a, b) => (b.rating || 0) - (a.rating || 0), title: (a, b) => (a.title || "").localeCompare(b.title || "") }[hidSec.seenit.sort];
     if (by) rows = rows.map((x, i) => [x, i]).sort((p, q) => by(p[0], q[0]) || p[1] - q[1]).map(p => p[0]);
@@ -4304,7 +4368,7 @@ function renderHidSec(which) {
       ${seen && editable ? `<button class="chip ${hsSelOn("seenit") ? "on" : "off"}" type="button" data-hssel="seenit" aria-pressed="${hsSelOn("seenit")}" title="Pick several to change at once">☑ Select</button>` : ""}
       ${seen ? `<select id="seenit-sort" aria-label="Sort Seen it"><option value="recent">Recently marked</option><option value="unrated">Unrated first</option><option value="rating">Rating</option><option value="title">Title</option></select>` : ""}</div>
     <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile hs-tile">
-      <div class="hs-pwrap"><button class="unr-post" type="button" data-hsopen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
+      <div class="hs-pwrap">${seasonsBadge(x)}<button class="unr-post" type="button" data-hsopen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
         ${editable ? `<button class="hs-dots" type="button" data-hsdots aria-label="More for ${esc(x.title)}" aria-haspopup="true">⋯</button>
         <div class="fr-menu hs-menu">${seen ? `<button type="button" data-hslog="${n}">Log it</button>` : `<button type="button" data-hstw="${n}">+ To Watch</button>`}
           ${seen && x.rating ? `<button type="button" data-hsclr="${n}">Clear rating</button>` : ""}
@@ -5439,10 +5503,10 @@ function renderFilterUI(which, sc, pool, shown) {
 // Clicks show up right away (kept on this device until the data catches up, at most 2 days).
 let hiddenData = { seen: [], dismissed: [] };
 const HID_PENDING = "watchlog-hidden-pending";
-const hidPending = () => { try { const p = JSON.parse(localStorage.getItem(HID_PENDING) || "{}") || {}; return { add: p.add || [], undo: p.undo || [], rate: p.rate || [] }; } catch { return { add: [], undo: [], rate: [] }; } };
+const hidPending = () => { try { const p = JSON.parse(localStorage.getItem(HID_PENDING) || "{}") || {}; return { add: p.add || [], undo: p.undo || [], rate: p.rate || [], seasons: p.seasons || [] }; } catch { return { add: [], undo: [], rate: [], seasons: [] }; } };
 function saveHidPending(p) {
   const fresh = Date.now() - 2 * 86400000;
-  p.add = p.add.filter(x => x.t > fresh); p.undo = p.undo.filter(x => x.t > fresh); p.rate = (p.rate || []).filter(x => x.t > fresh);
+  p.add = p.add.filter(x => x.t > fresh); p.undo = p.undo.filter(x => x.t > fresh); p.rate = (p.rate || []).filter(x => x.t > fresh); p.seasons = (p.seasons || []).filter(x => x.t > fresh);
   try { localStorage.setItem(HID_PENDING, JSON.stringify(p)); } catch {}
 }
 function noteHidden(x, list) {        // after a Seen it / Not interested click
@@ -5486,6 +5550,7 @@ function hiddenListsCalc() {
   }
   // Ratings you just changed (Seen it list) win over the saved ones until the save comes back.
   for (const r of p.rate || []) { const e = out.seen.find(x => String(x.tmdb) === r.tmdb); if (e) { const i = out.seen.indexOf(e); out.seen[i] = { ...e, rating: r.r || undefined }; } }
+  for (const r of p.seasons || []) { const i = out.seen.findIndex(x => String(x.tmdb) === r.tmdb); if (i >= 0) out.seen[i] = { ...out.seen[i], seasons: r.s }; }
   // Seen it: drops off once you log it. Not interested: drops off if it's on your To Watch list.
   const item = e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: e.tmdb, poster: e.poster });
   // Quick first check by title, then the full match (so an import of thousands stays fast)
@@ -5756,13 +5821,15 @@ function renderWatchingMovies() {
   const lists = { movies: [...moviesWatching], tv: seasons.filter(i => i.state === "Watching") };
   Object.values(lists).forEach(l => l.sort((a, b) => (a.start || 0) - (b.start || 0)));
   const fixed = state.view === "movies" ? "movies" : state.view === "tv" ? "tv" : "";
-  if (!["all", "movies", "tv"].includes(state.view) || (fixed ? !lists[fixed].length : !lists.movies.length && !lists.tv.length)) { el.hidden = true; return; }
+  const pu = state.view === "tv" ? pickupShows() : [];
+  if (!["all", "movies", "tv"].includes(state.view) || (fixed ? !lists[fixed].length && !pu.length : !lists.movies.length && !lists.tv.length)) { el.hidden = true; return; }
   let tab = fixed || stillTab || (lists.movies.length ? "movies" : "tv");
   if (!fixed && !lists[tab].length) tab = tab === "movies" ? "tv" : "movies";   // nothing on this side: show the other
   el.hidden = false;
   const n = k => lists[k].length;
   const parts = (fixed ? [fixed] : ["movies", "tv"]).filter(k => n(k))
     .map(k => k === "movies" ? plural(n(k), "movie") : plural(n(k), "TV show"));
+  if (pu.length) parts.push(`${plural(pu.length, "show")} to pick up`);
   const head = `<button class="still-toggle" type="button" aria-expanded="${stillOpen}" aria-controls="still-body">
       <h2>Continue watching</h2><span class="still-sum">${parts.join(" · ")}</span><span class="chev" aria-hidden="true">▸</span></button>`;
   if (!stillOpen) {
@@ -5775,8 +5842,9 @@ function renderWatchingMovies() {
         <button class="tab" role="tab" data-still="movies" aria-selected="${tab === "movies"}">Movies<span class="tab-n">${n("movies") || ""}</span></button>
         <button class="tab" role="tab" data-still="tv" aria-selected="${tab === "tv"}">TV Shows<span class="tab-n">${n("tv") || ""}</span></button></div>`}
       <span class="note">${tab === "movies" ? `Not counted until you finish ${n("movies") === 1 ? "it" : "them"}.` : "Seasons count toward the year you finish them."}</span></div>`
-    + `<div id="still-body">${lists[tab].length ? watchingCards(lists[tab]) : `<p class="tiny">No ${tab === "movies" ? "movies" : "TV shows"} in progress.</p>`}</div>`;
+    + `<div id="still-body">${lists[tab].length ? watchingCards(lists[tab]) : pu.length ? "" : `<p class="tiny">No ${tab === "movies" ? "movies" : "TV shows"} in progress.</p>`}${tab === "tv" ? pickupHTML(pu) : ""}</div>`;
   wireWatching(el);
+  if (tab === "tv") wirePickup(el, pu);
   el.querySelector(".still-toggle").onclick = () => { stillOpen = false; renderWatchingMovies(); };
   el.querySelectorAll("[data-still]").forEach(b => b.onclick = () => { stillTab = b.dataset.still; renderWatchingMovies(); });
 }
@@ -6815,7 +6883,7 @@ function detailRateTarget(i, { tv, logs, listed, d }) {
   if (!tm) return null;
   const type = tv ? "TV" : "Movie", e = hiddenFind("seen", tm, type);
   return { mode: "seen", tmdb: tm, type, title: i.title, year: String(i.year || d.year || "").slice(0, 4), poster: posterOk(i.poster) ? i.poster : (d.poster || ""),
-    rating: e && Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, onSeen: !!e };
+    rating: e && Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, onSeen: !!e, seasons: (e && e.seasons) || [], of: (e && +e.of) || +d.seasons || 0 };
 }
 function detailRateHTML(t) {
   if (!t) return "";
@@ -6829,7 +6897,12 @@ function detailRateHTML(t) {
       <span class="hs-stars" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${r || 0}"
         title="Click to rate · left half of a star for ½"><i style="width:${(r || 0) * 10}%"></i></span>
       <small class="dr-l">${label}${prev}</small>
-      ${r != null && t.mode === "seen" ? `<button class="lnk dr-clear" type="button" data-drclear>clear</button>` : ""}</span>`;
+      ${r != null && t.mode === "seen" ? `<button class="lnk dr-clear" type="button" data-drclear>clear</button>` : ""}</span>
+    ${t.mode === "seen" && t.onSeen && t.type === "TV" ? (() => {
+      const ss = new Set(t.seasons || []), n = Math.max(t.of || 0, ...ss, 1) + (t.of ? 0 : 1);
+      return `<div class="dt-seasons" data-dseasons><span class="tiny">Seasons seen</span>${Array.from({ length: n }, (_, k) => k + 1).map(k =>
+        `<button type="button" class="ss-chip${ss.has(k) ? " on" : ""}" data-sschip="${k}" aria-pressed="${ss.has(k)}">S${k}</button>`).join("")}
+        <span class="tiny">${t.of ? "" : "season count not known yet · "}click to change</span></div>`; })() : ""}`;
 }
 function wireDetailRate(box, t, opened) {
   const w = box.querySelector("[data-drate]");
@@ -6847,6 +6920,11 @@ function wireDetailRate(box, t, opened) {
   };
   const c = w.querySelector("[data-drclear]");
   if (c) c.onclick = () => saveDetailRate(t, null, opened);
+  box.querySelectorAll("[data-sschip]").forEach(b => b.onclick = () => {
+    const k = +b.dataset.sschip, set = new Set(t.seasons || []);
+    set.has(k) ? set.delete(k) : set.add(k);
+    saveSeenSeasons(t, [...set].sort((a, b) => a - b));
+  });
 }
 async function saveDetailRate(t, r, opened) {
   if (!getToken()) { detailDlg.close(); openDlg(addForm); return; }
@@ -7163,11 +7241,18 @@ function renderWall() {
       return `<div class="wmonth"><button class="still-toggle wm-toggle" type="button" aria-expanded="${on}" data-wm="${m}">
         <h3>${m < 0 ? "No date" : MONTHS_LONG[m]}</h3><span class="still-sum">${plural(xs.length, "title")}${m < 0 ? ", in the order you logged them" : ""}</span>
         <span class="chev" aria-hidden="true">▸</span></button>
-      ${on ? `<div class="wgrid">${xs.map(tile).join("")}</div>` : ""}</div>`; }).join("");
+      ${on ? `<div class="wgrid">${xs.map(tile).join("")}</div>` : ""}</div>`; }).join("")
+    + (() => {   // the whole year on one wall: dated titles in watch order, then the ones with no date
+      if (months.length < 2) return "";
+      const whole = [...all.filter(x => x.d), ...all.filter(x => !x.d)], undated = all.length - all.filter(x => x.d).length, on = open.has(key("all"));
+      return `<div class="wmonth wm-year"><button class="still-toggle wm-toggle" type="button" aria-expanded="${on}" data-wm="all">
+        <h3>All of ${y}</h3><span class="still-sum">${plural(whole.length, "title")}${undated ? `: dated ones in the order you watched them, then the ${undated} with no date` : ""}</span>
+        <span class="chev" aria-hidden="true">▸</span></button>
+      ${on ? `<div class="wgrid">${whole.map(tile).join("")}</div>` : ""}</div>`; })();
   $("#wall-grid").querySelectorAll("[data-wm]").forEach(b => b.onclick = () => {
-    const k = key(+b.dataset.wm); open.has(k) ? open.delete(k) : open.add(k); renderWall(); });
+    const k = key(b.dataset.wm === "all" ? "all" : +b.dataset.wm); open.has(k) ? open.delete(k) : open.add(k); renderWall(); });
   const ab = $("#wall-grid [data-wallall]");
-  if (ab) ab.onclick = () => { if (allOpen) open.clear(); else months.forEach(m => open.add(key(m))); renderWall(); };
+  if (ab) ab.onclick = () => { if (allOpen) open.clear(); else { months.forEach(m => open.add(key(m))); open.delete(key("all")); } renderWall(); };
 }
 const wallOpen = new Map();     // year -> open months
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -7825,7 +7910,13 @@ function readHistory(text) {
     } else if (!seenTitles.has(`Movie|${normTitle(f.title)}`)) plan.seen.push({ title: f.title, type: "Movie", last: f.dates.sort().pop() });
     else plan.already++;
   }
-  const seenShow = new Set();
+  const seenShow = new Set(), showSeasons = new Map();
+  for (const e of shows.values()) { const k = normTitle(e.title); if (!showSeasons.has(k)) showSeasons.set(k, new Set()); showSeasons.get(k).add(+e.season || 1); }
+  plan.seasonUpd = [];
+  for (const [k, set] of showSeasons) {          // shows already on Seen it: note which seasons the history has
+    const h = hl.seen.find(x => x.type === "TV" && normTitle(x.title) === k);
+    if (h) { const have = new Set(h.seasons || []), add = [...set].filter(n => !have.has(n)); if (add.length) plan.seasonUpd.push({ title: h.title, tmdb: String(h.tmdb), seasons: [...set].sort((a, b) => a - b) }); }
+  }
   for (const e of shows.values()) {
     const logs = seasons.filter(s => normTitle(s.title) === normTitle(e.title));
     const same = logs.find(s => String(s.season) === String(e.season));
@@ -7833,7 +7924,7 @@ function readHistory(text) {
       if (same.state === "Finished" && !same.finish) plan.dates.push({ k: "season", title: e.title, season: e.season, start: same.start ? "" : e.first, end: e.last, label: `${e.title} S${e.season} → finished ${fmtDate(parseISO(e.last), true)}` });
       else plan.already++;
     } else if (logs.length) plan.already++;                                  // you log this show; that season just isn't in it
-    else if (!seenShow.has(normTitle(e.title)) && !seenTitles.has(`TV|${normTitle(e.title)}`)) { seenShow.add(normTitle(e.title)); plan.seen.push({ title: e.title, type: "TV", last: e.last }); }
+    else if (!seenShow.has(normTitle(e.title)) && !seenTitles.has(`TV|${normTitle(e.title)}`)) { seenShow.add(normTitle(e.title)); plan.seen.push({ title: e.title, type: "TV", last: e.last, seasons: [...showSeasons.get(normTitle(e.title))].sort((a, b) => a - b) }); }
     else plan.already++;
   }
   return plan;
@@ -7851,23 +7942,28 @@ function renderImport() {
       <label class="imp-opt"><input type="checkbox" id="imp-seen"${p.seen.length ? " checked" : " disabled"}><span><b>Mark ${plural(p.seen.length, "title")} as Seen it</b>
         <small>Not in your log: watched before you kept it. Each is matched on TMDB when it saves; you can rate them on your Seen it list after.</small></span></label>
       ${p.seen.length ? list(p.seen, x => `${esc(x.title)} <small>${x.type === "TV" ? "TV · " : ""}${esc(x.last.slice(0, 4))}</small>`) : ""}
-      <p class="tiny">${plural(p.already, "title")} already in your log or lists ${p.already === 1 ? "is" : "are"} left alone.</p>
+      ${p.seasonUpd.length ? `<label class="imp-opt"><input type="checkbox" id="imp-ss" checked><span><b>Note the seasons you saw for ${plural(p.seasonUpd.length, "show")} already on Seen it</b>
+        <small>So they show "Seen S1–2 of 5" and come up under Pick up where you left off.</small></span></label>
+      ${list(p.seasonUpd, x => `${esc(x.title)} <small>S${x.seasons.join(", S")}</small>`)}` : ""}
+      <p class="tiny">${plural(p.already, "title")} already in your log or lists ${p.already === 1 ? "is" : "are"} left alone${p.seasonUpd.length ? " (apart from the seasons above)" : ""}.</p>
     </div>
-    <div class="actions"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn primary" type="button" id="imp-go"${p.dates.length || p.seen.length ? "" : " disabled"}>Import</button></div>`;
+    <div class="actions"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn primary" type="button" id="imp-go"${p.dates.length || p.seen.length || p.seasonUpd.length ? "" : " disabled"}>Import</button></div>`;
   box.querySelector("[data-close]").onclick = () => impDlg.close();
   $("#imp-go").onclick = async () => {
     if (!getToken()) { impDlg.close(); openDlg(addForm); return; }
     const useDates = $("#imp-dates").checked && p.dates.length, useSeen = $("#imp-seen").checked && p.seen.length;
-    if (!useDates && !useSeen) return;
+    const useSs = !!$("#imp-ss") && $("#imp-ss").checked && p.seasonUpd.length;
+    if (!useDates && !useSeen && !useSs) return;
     const go = $("#imp-go"); go.disabled = true; go.textContent = "Sending…";
     // Big histories go in parts (GitHub issues have a size limit); each part saves on its own.
     const parts = [];
     if (useDates) for (let i = 0; i < p.dates.length; i += 150) parts.push({ dates: p.dates.slice(i, i + 150).map(({ label, ...x }) => x), seen: [] });
-    if (useSeen) for (let i = 0; i < p.seen.length; i += 120) parts.push({ dates: [], seen: p.seen.slice(i, i + 120).map(x => ({ title: x.title, type: x.type, year: x.last.slice(0, 4) })) });
+    if (useSeen) for (let i = 0; i < p.seen.length; i += 120) parts.push({ dates: [], seen: p.seen.slice(i, i + 120).map(x => ({ title: x.title, type: x.type, year: x.last.slice(0, 4), ...(x.seasons ? { seasons: x.seasons } : {}) })) });
+    if (useSs) for (let i = 0; i < p.seasonUpd.length; i += 400) parts.push({ dates: [], seen: [], seasons: p.seasonUpd.slice(i, i + 400) });
     try {
       for (const [n, part] of parts.entries())
         await submitIssue(`Import history: part ${n + 1} of ${parts.length}`, null, [["Source", "Netflix"], ["Items", JSON.stringify(part)]],
-          `importing history (${n + 1}/${parts.length}: ${part.dates.length ? plural(part.dates.length, "date") : plural(part.seen.length, "Seen it title")})`);
+          `importing history (${n + 1}/${parts.length}: ${part.dates.length ? plural(part.dates.length, "date") : part.seen.length ? plural(part.seen.length, "Seen it title") : `seasons for ${plural(part.seasons.length, "show")}`})`);
       impDlg.close();
       alertBox(`Import sent in ${plural(parts.length, "part")}. Seen it titles are matched on TMDB as they save; anything that can't be matched is listed on its GitHub issue.`, true);
     } catch (ex) { go.disabled = false; go.textContent = "Import"; alertBox(`Couldn't send the import: ${esc(ex.message)}`); }
