@@ -6613,29 +6613,41 @@ const detailOf = i => { const k = detailKey(i); return details[k] || extraDetail
 // data/details-extra.json: plot, cast, ratings… for Leaving soon titles. Loaded the first time one is opened.
 let extraDetails = {}, extraState = "", lastDetail = null;       // "" → not loaded, "loading", "done"
 function needExtra(i) { const k = detailKey(i); return k && !details[k] && !extraDetails[k] && extraState !== "done"; }
-async function loadExtraDetails() {
-  if (extraState) return;
+let extraP = null;
+function loadExtraDetails() {
+  if (extraState === "done") return Promise.resolve();
+  if (extraState === "loading" && extraP) return extraP;
   extraState = "loading";
-  try { extraDetails = JSON.parse(await fetchText("data/details-extra.json") || "{}") || {}; } catch { extraDetails = {}; }
-  extraState = "done";
+  return extraP = (async () => {
+    try { extraDetails = JSON.parse(await fetchText("data/details-extra.json") || "{}") || {}; } catch { extraDetails = {}; }
+    extraState = "done";
+  })();
 }
 // data/details-similar.json: "More like this" for each title. Only the details window uses it, so it loads the first time one opens.
 let simData = {}, simState = "";
-async function loadSimilar() {
-  if (simState) return;
+let simP = null;
+function loadSimilar() {
+  if (simState === "done") return Promise.resolve();
+  if (simState === "loading" && simP) return simP;
   simState = "loading";
-  try { simData = JSON.parse(await fetchText("data/details-similar.json") || "{}") || {}; } catch { simData = {}; }
-  simState = "done";
+  return simP = (async () => {
+    try { simData = JSON.parse(await fetchText("data/details-similar.json") || "{}") || {}; } catch { simData = {}; }
+    simState = "done";
+  })();
 }
 const simOf = items => { for (const x of items) { const v = simData[detailKey(x)]; if (v && v.length) return v; } return []; };
 // data/leaving-posters.json: posters for Leaving soon, fetched once the page is showing (they're big signed links).
 // data/play-posters.json: posters for the Watched on Jellyfin queue (a small file; the full extra details load only when you open one).
 let playPosters = {}, ppState = "";
-async function loadPlayPosters() {
-  if (ppState) return;
+let ppP = null;
+function loadPlayPosters() {
+  if (ppState === "done") return Promise.resolve();
+  if (ppState === "loading" && ppP) return ppP;
   ppState = "loading";
-  try { playPosters = JSON.parse(await fetchText("data/play-posters.json") || "{}") || {}; } catch { playPosters = {}; }
-  ppState = "done";
+  return ppP = (async () => {
+    try { playPosters = JSON.parse(await fetchText("data/play-posters.json") || "{}") || {}; } catch { playPosters = {}; }
+    ppState = "done";
+  })();
 }
 let lvPostersFor = "";
 async function loadLeavingPosters() {
@@ -6790,7 +6802,7 @@ async function saveDetailRate(t, r, opened) {
 
 function openDetail(i) {
   lastDetail = i;
-  if (needExtra(i)) loadExtraDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
+  if (needExtra(i) && extraState !== "loading") loadExtraDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   if (!simState) loadSimilar().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   const { tv, logs, listed, sugg } = related(i);
   const all = [i, ...logs, listed, sugg].filter(Boolean);
