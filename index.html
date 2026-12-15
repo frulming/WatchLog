@@ -4708,6 +4708,17 @@ function hiddenLists() {
   hidCache = { raw, hd: hiddenData, mv: movies, ml: movies.length, sv: seasons, sl: seasons.length, tw: towatch, tl: towatch.length, out };
   return { seen: out.seen.slice(), dismissed: out.dismissed.slice() };
 }
+// Lookup by TMDB ID for the Seen it / Not interested lists (person pages and Directors check every credit).
+function hiddenIndex() {
+  hiddenLists();
+  const c = hidCache;
+  if (!c.ix) {
+    const mk = arr => { const m = new Map(); for (const e of arr) { const k = String(e.tmdb); if (!m.has(k)) m.set(k, []); m.get(k).push(e); } return m; };
+    c.ix = { seen: mk(c.out.seen), dismissed: mk(c.out.dismissed) };
+  }
+  return c.ix;
+}
+const hiddenFind = (list, id, type) => (hiddenIndex()[list].get(String(id)) || []).find(e => !e.type || e.type === type);
 function hiddenListsCalc() {
   const p = hidPending(), undone = new Set(p.undo.map(u => u.tmdb));
   const out = { seen: [], dismissed: [] }, placed = new Set();
@@ -5296,7 +5307,7 @@ function seenBeforeRating(i) {
   const d = detailOf(i), id = String(i.tmdb || (d.tmdb ? String(d.tmdb).split("/")[1] : "") || "");
   if (!id) return null;
   const type = isTVItem(i) ? "TV" : "Movie";
-  const e = hiddenLists().seen.find(x => String(x.tmdb) === id && (!x.type || x.type === type));
+  const e = hiddenFind("seen", id, type);
   return e && Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null;
 }
 // One-click changes wait 5 seconds with an Undo link before going to GitHub. Closing the page sends them right away.
@@ -6645,7 +6656,7 @@ let personState = { name: "", filter: "all" }, psSel = null;
 // Marked "Seen it" (watched before you kept this log): on the Seen it list, by TMDB ID and type.
 function markedSeen(c) {
   const type = c.k === "tv" ? "TV" : "Movie", id = String(c.id);
-  return hiddenLists().seen.some(e => String(e.tmdb) === id && (!e.type || e.type === type));
+  return !!hiddenFind("seen", id, type);
 }
 function seenCredit(c) {
   return loggedCredit(c) || markedSeen(c);
@@ -6653,7 +6664,7 @@ function seenCredit(c) {
 // Marked "Not interested": left out of a person's count (unless you've logged it anyway).
 function markedNo(c) {
   const type = c.k === "tv" ? "TV" : "Movie", id = String(c.id);
-  return hiddenLists().dismissed.some(e => String(e.tmdb) === id && (!e.type || e.type === type));
+  return !!hiddenFind("dismissed", id, type);
 }
 const skipCredit = c => !loggedCredit(c) && !markedSeen(c) && markedNo(c);
 function loggedCredit(c) {
