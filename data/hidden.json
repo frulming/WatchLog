@@ -1076,16 +1076,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "72671",
-   "title": "The Standups",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/abXFOhCuAJVzpmTwYbC3IKaWTX1.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "281943",
    "title": "Ken Burns: American Lives",
    "type": "TV",
@@ -1130,27 +1120,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/ri1WF0vxDfJcUW8iNUOu8OsmVeJ.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "73472",
-   "title": "The Magic School Bus Rides Again",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/42cJukwvrC8eZ1mShB5jBE3HLPL.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "74044",
-   "title": "Neo Yokio",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/dPC7se2Vi9vc9BSiCvSeV0pO9J2.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 7.0
   },
   {
    "tmdb": "74851",
@@ -1163,31 +1134,11 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "45",
-   "title": "Top Gear",
-   "type": "TV",
-   "year": "2002",
-   "poster": "https://image.tmdb.org/t/p/w342/aqM6QnuhSXzjHlKbXyKUqxaGiWu.jpg",
-   "date": "2026-12-14",
-   "of": 34,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "72615",
    "title": "Alias Grace",
    "type": "TV",
    "year": "2017",
    "poster": "https://image.tmdb.org/t/p/w342/m6ChYjCPMpzAPzR7jm0omLbu9hS.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "67960",
-   "title": "Paranoid",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/6Z9oxugoepHqkXYVvElvb3VYcnm.jpg",
    "date": "2026-12-14",
    "of": 1,
    "of_d": "2026-12-15"
