@@ -1675,6 +1675,9 @@ def from_issue():
         issue = json.load(f)["issue"]
     kind = kind_of(issue)
     form = parse_form(issue.get("body") or "")
+    if os.environ.get("GITHUB_OUTPUT"):          # the workflow uses it to skip lookups a change doesn't need
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"kind={kind or ''}\n")
     handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv, "finish-movie": finish_movie,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
