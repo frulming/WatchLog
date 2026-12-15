@@ -281,7 +281,8 @@
    "type": "TV",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/x5O2W1JulF0TM16HEITgVNML3KS.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 10.0
   },
   {
    "tmdb": "1749",
