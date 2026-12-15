@@ -327,6 +327,46 @@
   .ov-grid > .card.ov-open { grid-column: 1 / -1; margin: 0; border-color: var(--series-1); }
   .ov-open #charts-toggle, .ov-open #wall-toggle { display: none; }
   @media (max-width: 640px) { .ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .ov-t { min-height: 88px; padding: 10px 12px; } .ov-big { font-size: 20px; } }
+  .ms-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 6px 0 14px; }
+  .ms-card { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-1); color: var(--text-primary); font: inherit; cursor: pointer; }
+  .ms-card:hover { border-color: color-mix(in srgb, var(--series-1) 60%, var(--border)); }
+  .ms-card.on { border-color: var(--series-1); box-shadow: 0 0 0 1px var(--series-1); }
+  .ms-card b { font-size: 14px; } .ms-card small { color: var(--text-secondary); font-size: 12px; }
+  .ms-n { font-size: 22px; font-weight: 700; } .ms-n small { font-size: 14px; font-weight: 500; }
+  .ms-bar { height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--text-secondary) 22%, transparent); overflow: hidden; }
+  .ms-bar i { display: block; height: 100%; background: var(--series-1); }
+  .ms-panel { border: 1px solid var(--series-1); border-radius: 12px; padding: 12px 14px; }
+  .ms-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; } .ms-head .chip { margin-left: auto; cursor: pointer; }
+  .ms-tile.unseen .pick-tile img { filter: grayscale(1); opacity: .45; }
+  .ms-tile.avail .pick-tile img { filter: none; opacity: 1; } .ms-tile.avail .pick-tile { outline: 2px solid #e8a020; outline-offset: 1px; border-radius: 8px; }
+  .ms-rank { position: absolute; left: 4px; bottom: 4px; font-size: 10px; font-weight: 700; color: #fff; background: rgba(0,0,0,.7); border-radius: 4px; padding: 0 4px; }
+  dialog.story { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100vh; overflow: hidden; }
+  dialog.story::backdrop { background: rgba(0,0,0,.88); }
+  .st-wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .st-phone { position: relative; width: min(420px, 94vw, calc((100vh - 90px) * 9 / 16)); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #101114; color: #fff; cursor: pointer; user-select: none; }
+  .st-seg { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 3; display: flex; gap: 4px; }
+  .st-seg i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .st-seg i b { display: block; height: 100%; width: 0; background: #fff; }
+  .st-seg i.done b { width: 100%; }
+  .st-seg i.now b { animation: stfill 7s linear forwards; }
+  .st-seg.still i.now b { animation: none; width: 100%; }
+  @keyframes stfill { to { width: 100%; } }
+  .st-slide, .st-bg { position: absolute; inset: 0; }
+  .st-bg { background: linear-gradient(160deg, var(--st-c), #101114 70%); }
+  .st-bg::before { content: ""; position: absolute; inset: 0; background: var(--st-img, none) center / cover no-repeat; opacity: .55; }
+  .st-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,17,20,0) 30%, rgba(16,17,20,.95)); }
+  .st-body { position: absolute; inset: 0; padding: 48px 26px 30px; display: flex; flex-direction: column; justify-content: flex-end; animation: vin .35s ease-out; }
+  .st-kick { margin: 0; font-size: 14px; opacity: .75; }
+  .st-big { margin: 4px 0; font-size: clamp(56px, 18vw, 92px); font-weight: 800; line-height: 1; }
+  .st-title { margin: 2px 0 6px; font-size: clamp(24px, 7vw, 34px); font-weight: 700; line-height: 1.1; }
+  .st-sub { margin: 0; font-size: 14px; opacity: .8; }
+  .st-note { margin: 12px 0 0; font-size: 12px; opacity: .6; }
+  .st-list { margin: 6px 0 8px; padding-left: 22px; font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .st-posters { display: flex; gap: 8px; margin-top: 14px; }
+  .st-posters img { width: 17%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; }
+  .st-poster { width: 42%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; margin-bottom: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .st-x { position: absolute; top: 22px; right: 12px; z-index: 4; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 20px; cursor: pointer; }
+  .st-bar { display: flex; gap: 10px; } .st-bar .btn { color: #fff; border-color: rgba(255,255,255,.3); }
   .bar-avg { color: #c98a12; font-weight: 600; margin-left: 4px; font-size: 11px; }
   .bars.rh-wrap { display: block; }
   .rhist { display: flex; align-items: flex-end; gap: 6px; padding-top: 6px; width: 100%; }
@@ -728,6 +768,22 @@
   .hero-acc button[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
   @media (max-width: 640px) { .hero-acc span { display: none; } .hero-in { padding: 34px 14px 14px; } .hero-txt h2 { font-size: 19px; } .hero-stat { padding: 5px 9px; } .hero-stat b { font-size: 16px; } }
   .ltile, .sg { position: relative; }
+  .pz-seg { margin-left: 6px; } .pz-seg[hidden] { display: none; }
+  .pz-seg .tab { padding: 4px 9px; min-width: 0; }
+  .pz-seg .tab[aria-checked="true"] { background: var(--series-1); color: var(--accent-ink); }
+  body.pz-S .lgrid-items { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px 8px; }
+  body.pz-S .lgrid-items .ltile > :not(.pbtn):not(.pm-dots):not(.lcheck):not(.lsel) { display: none; }
+  body.pz-S .suggest-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px 10px; }
+  body.pz-S .suggest-grid .sg > :not(.pbtn):not(.pm-dots):not(.lsel):not(.pk-mark) { display: none; }
+  body.pz-S .unr-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px 8px; }
+  body.pz-S .unr-grid .unr-tile > b, body.pz-S .unr-grid .unr-tile > small { display: none; }
+  body.pz-L .lgrid-items { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px 18px; }
+  body.pz-L .suggest-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  body.pz-L .unr-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
+  body.pz-L .lgrid-items .ltile { font-size: 14px; }
+  @media (max-width: 640px) { body.pz-S .lgrid-items, body.pz-S .unr-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px 6px; }
+    body.pz-S .suggest-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+    body.pz-L .lgrid-items, body.pz-L .unr-grid, body.pz-L .suggest-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
   .pm-dots { position: absolute; top: 6px; right: 6px; z-index: 3; width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; background: rgba(0,0,0,.66); color: #fff;
              font-size: 15px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .15s; }
   .ltile:hover > .pm-dots, .sg:hover > .pm-dots, .pm-open > .pm-dots, .pm-dots:focus-visible { opacity: 1; }
@@ -1441,7 +1497,7 @@
         <button class="tab" role="tab" data-sgtype="all">All</button>
         <button class="tab" role="tab" data-sgtype="Movie">Movies</button>
         <button class="tab" role="tab" data-sgtype="TV">TV shows</button>
-      </div><button class="chip off pk-sel" type="button" id="sg-select" hidden aria-pressed="false" data-pktab="sg" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button></div>
+      </div><div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-sg"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div><button class="chip off pk-sel" type="button" id="sg-select" hidden aria-pressed="false" data-pktab="sg" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button></div>
     <div id="sg-grid"></div>
     <p class="credit">Suggestions come from TMDB recommendations for titles you rated 8 or higher, and only include titles on your services.
       Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>.</p>
@@ -1453,7 +1509,7 @@
         <button class="tab" role="tab" data-nwtype="all">All</button>
         <button class="tab" role="tab" data-nwtype="Movie">Movies</button>
         <button class="tab" role="tab" data-nwtype="TV">TV shows</button>
-      </div><button class="chip off pk-sel" type="button" id="nw-select" hidden aria-pressed="false" data-pktab="nw" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button></div>
+      </div><div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-nw"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div><button class="chip off pk-sel" type="button" id="nw-select" hidden aria-pressed="false" data-pktab="nw" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button></div>
     <div id="nw-grid"></div>
     <p class="credit">New arrivals are found by comparing each service's catalogue week to week (data from <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>
       via TMDB); Jellyfin additions come from your Mac's weekly sync.</p>
@@ -1474,7 +1530,7 @@
       <div class="tabs mini look-toggle" role="tablist" aria-label="Show as">
         <button class="tab" role="tab" data-golook="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
         <button class="tab" role="tab" data-golook="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
-      </div><button class="chip off pk-sel" type="button" id="go-select" hidden aria-pressed="false" data-pktab="go" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button></div></div>
+      </div><div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-go"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div><button class="chip off pk-sel" type="button" id="go-select" hidden aria-pressed="false" data-pktab="go" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button></div></div>
     <div id="go-body"></div>
     <p class="credit">Leaving dates come from the <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener">Streaming Availability API</a>
       and are only known when a service announces them, so not every departure shows up here. Checked daily.</p>
@@ -1506,7 +1562,7 @@
         <button class="tab" role="tab" data-twlook="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
         <button class="tab" role="tab" data-twlook="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
         <button class="tab" role="tab" data-twlook="calendar" aria-label="Calendar" title="Upcoming dates">📅<span class="hide-sm"> Calendar</span></button>
-      </div>
+      </div><div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-tw"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div>
     </div>
     <div class="list-tools"><input id="tw-search" type="search" placeholder="Search your To Watch list…" aria-label="Search To Watch">
       <button class="chip off f-btn" type="button" id="twf-btn" aria-controls="twf-panel" aria-expanded="false">Filters</button>
@@ -1533,7 +1589,7 @@
         <button class="tab" role="tab" data-lv="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
         <button class="tab" role="tab" data-lv="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
         <button class="tab" role="tab" data-lv="calendar" aria-label="Calendar" title="Calendar">▤<span class="hide-sm"> Calendar</span></button>
-      </div></div>
+      </div><div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-list"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div></div>
     <div class="chips" id="chips" hidden></div>
     <div class="newseasons" id="new-seasons" hidden></div>
     <div class="watching watching-inline" id="watching-movies" hidden></div>
@@ -1652,6 +1708,18 @@
   </div>
 </dialog>
 <div class="pmenu" id="pmenu" role="menu" hidden></div>
+<dialog id="story" class="story" aria-label="Your year">
+  <div class="st-wrap">
+    <div class="st-phone" id="st-phone">
+      <div class="st-seg" id="st-seg"></div>
+      <div class="st-slide" id="st-slide"></div>
+      <button class="st-x" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="st-bar"><button class="btn ghost" type="button" id="st-prev" aria-label="Previous">←</button>
+      <button class="btn ghost" type="button" id="st-save">⤓ Save image</button>
+      <button class="btn ghost" type="button" id="st-next" aria-label="Next">→</button></div>
+  </div>
+</dialog>
 <dialog id="rate-seen" aria-labelledby="rs-title">
   <div class="dlg rs-dlg">
     <div class="rs-top"><span id="rs-poster"></span><div><h2 id="rs-title">Rate it?</h2><p class="tiny" id="rs-sub"></p></div></div>
@@ -2318,7 +2386,7 @@ function render() {
   renderNewYear();
   renderHero();
   animateView();
-  setTimeout(addPosterMenus, 0);
+  setTimeout(() => { addPosterMenus(); applyPosterSize(pzGet()); }, 0);
   renderFavs();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
@@ -2465,9 +2533,10 @@ function renderReview() {
     .map(([k, n]) => `<button class="tab" role="tab" data-rv="${k}" aria-selected="${sc === k}">${n}</button>`).join("")}</div>`;
   const sumTxt = [ms.length ? plural(ms.length, "movie") : "", done.length ? plural(done.length, "TV season") : ""].filter(Boolean).join(" · ") || "nothing yet";
   const head = secHead("review", `${y} in review${soFar}`, sumTxt)
-    + (secOpen.review ? `<div class="card-head sec-sub"><p class="note">${sc === "movies" ? `Movies you watched in ${y}.` : sc === "tv" ? `TV seasons you finished in ${y}.` : `Movies you watched in ${y} and TV seasons you finished.`}</p><div class="rv-subacts">${tabs}${all.length ? `<button class="btn ghost" type="button" id="rv-share" title="Make an image of your year to share">📤 Share</button>` : ""}</div></div>` : "");
+    + (secOpen.review ? `<div class="card-head sec-sub"><p class="note">${sc === "movies" ? `Movies you watched in ${y}.` : sc === "tv" ? `TV seasons you finished in ${y}.` : `Movies you watched in ${y} and TV seasons you finished.`}</p><div class="rv-subacts">${tabs}${all.length ? `<button class="btn primary" type="button" id="rv-play" title="Your year as a tap-through slideshow">▶ Play your ${y}</button><button class="btn ghost" type="button" id="rv-share" title="Make an image of your year to share">📤 Share</button>` : ""}</div></div>` : "");
   const wire = () => { el.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => { rvScope = b.dataset.rv; renderReview(); }); wireSec(el, "review", renderReview);
-    const sb = el.querySelector("#rv-share"); if (sb) sb.onclick = openShare; };
+    const sb = el.querySelector("#rv-share"); if (sb) sb.onclick = openShare;
+    const pb = el.querySelector("#rv-play"); if (pb) pb.onclick = () => openStory(y); };
   if (!secOpen.review) { el.innerHTML = head; wire(); return; }
   if (!all.length) {
     el.innerHTML = head + `<div class="empty">${sc === "tv" ? `No TV seasons finished in ${y} yet. A season counts once you finish it.` : sc === "movies" ? `No movies watched in ${y} yet.` : `Nothing logged for ${y} yet.`}</div>`;
@@ -2681,6 +2750,20 @@ const emptyListText = () => {
   const sc = curScope(), none = !VIEWS[sc].items().length;
   return none ? `Nothing logged in ${state.year}${sc === "movies" ? " (movies)" : sc === "tv" ? " (TV)" : ""} yet.` : "Nothing matches.";
 };
+// ---------- Poster size (S / M / L), per device ----------
+const pzGet = () => { try { return localStorage.getItem("watchlog-poster-size") || "M"; } catch { return "M"; } };
+function applyPosterSize(v) {
+  v = ["S", "M", "L"].includes(v) ? v : "M";
+  document.body.classList.remove("pz-S", "pz-M", "pz-L"); document.body.classList.add(`pz-${v}`);
+  document.querySelectorAll("[data-pz]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.pz === v)));
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pz]"); if (!b) return;
+  try { localStorage.setItem("watchlog-poster-size", b.dataset.pz); } catch {}
+  applyPosterSize(b.dataset.pz);
+});
+applyPosterSize(pzGet());
+
 // ---------- Accent color ----------
 // Saved in settings (so it follows you between devices) and on this device (so it's there before the data loads).
 const ACCENTS = [["", "Blue (default)", "#257de0"], ["#e5484d", "Red"], ["#2f9e6e", "Green"], ["#7c6cf0", "Purple"], ["#e8a020", "Amber"], ["#e0518a", "Pink"]];
@@ -2807,7 +2890,9 @@ function openRewatch(i) {
 // Add the ⋯ button to poster tiles after each render (Movies/TV posters, To Watch, Suggested, New this week, Leaving soon).
 function addPosterMenus() {
   document.querySelectorAll("#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg").forEach(t => {
-    if (t.querySelector(":scope > .pm-dots") || !t.querySelector(".pbtn[data-dk]")) return;
+    const pb0 = t.querySelector(".pbtn[data-dk]");
+    if (pb0 && !pb0.title) pb0.title = (pb0.getAttribute("aria-label") || "").replace(/^Details for /, "");
+    if (t.querySelector(":scope > .pm-dots") || !pb0) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "pm-dots"; b.textContent = "⋯"; b.setAttribute("aria-label", "More actions"); b.setAttribute("aria-haspopup", "menu");
     b.onclick = e => { e.stopPropagation(); pmFor === t ? closePosterMenu() : openPosterMenu(t, b); };
@@ -2888,6 +2973,122 @@ $("#cp-use").onclick = () => { if (!cpItem || !cpPick) return; $("#cposter").clo
 $("#cp-reset").onclick = () => { if (!cpItem) return; $("#cposter").close(); savePoster(cpItem, ""); };
 $("#cposter").addEventListener("click", e => { if (e.target === $("#cposter")) $("#cposter").close(); });
 
+// ---------- Play your year (slideshow) ----------
+// Tap the right side (or →) for the next slide, left (←) to go back; slides move on by themselves every 7 seconds
+// unless you hold or hover. "Save image" makes a 1080×1920 picture of the slide you're on.
+const stDlg = $("#story");
+let st = { slides: [], i: 0, timer: null, y: 0 };
+function storySlides(y) {
+  const ym = movies.filter(i => i.countYear === y && i.state !== "Watching"), ys = seasons.filter(i => i.countYear === y && i.state === "Finished");
+  const all = [...ym, ...ys], bd = i => (i && detailOf(i).backdrop) || "";
+  const P = i => posterOk(i.poster) ? i.poster : "";
+  const S = [];
+  const topAll = [...all].filter(i => Number.isFinite(i.rating)).sort((a, b) => b.rating - a.rating || (b.date || 0) - (a.date || 0));
+  const cover = topAll.find(i => bd(i));
+  S.push({ c: "#1d3d6b", bg: bd(cover), kick: "WatchLog", title: `Your ${y}`, sub: "in movies and TV", big: "", note: "Tap to start" });
+  const firsts = ym.filter(i => i.status === "New").length;
+  S.push({ c: "#5a2b2b", kick: "You watched", big: fmt(ym.length), title: ym.length === 1 ? "movie" : "movies",
+    sub: [firsts ? `${fmt(firsts)} for the first time` : "", ys.length ? `plus ${plural(ys.length, "TV season")}` : ""].filter(Boolean).join(" · "),
+    posters: ym.filter(P).slice(-5).map(P) });
+  const hrs = Math.round(hoursFor(y).total / 60);
+  if (hrs) S.push({ c: "#2b5a4a", kick: "That's", big: fmt(hrs), title: "hours", sub: hrs >= 24 ? `about ${fmt(Math.round(hrs / 24))} full days` : "" });
+  const best = topAll[0];
+  if (best) S.push({ c: "#6b2b2b", bg: bd(best) || P(best), kick: "Your top-rated", title: best.title + (best.kind === "season" ? ` · S${best.season}` : ""),
+    sub: `${Math.round(best.rating) / 2}★${best.date ? ` · watched ${fmtDate(best.date, true)}` : ""}`, poster: P(best) });
+  const dirs = [...countBy(ym.filter(i => i.directors && i.directors.length), i => i.directors)].sort((a, b) => b[1] - a[1]);
+  if (dirs.length && dirs[0][1] >= 2) {
+    const [name, n] = dirs[0], films = ym.filter(i => (i.directors || []).includes(name));
+    S.push({ c: "#4a2b6b", kick: "Most-watched director", title: name, sub: `${plural(n, "film")} this year`, posters: films.filter(P).slice(0, 5).map(P) });
+  }
+  const gen = [...countBy(ym.filter(i => i.genres && i.genres.length), i => i.genres)].sort((a, b) => b[1] - a[1]);
+  if (gen.length) {
+    const [g, n] = gen[0], r = ym.filter(i => (i.genres || []).includes(g) && Number.isFinite(i.rating)).map(i => i.rating);
+    S.push({ c: "#1f5a6b", kick: "Your go-to genre", title: g, sub: `${plural(n, "movie")}${r.length ? ` · you gave them ${(r.reduce((t, x) => t + x, 0) / r.length / 2).toFixed(1)}★ on average` : ""}` });
+  }
+  const dated = all.filter(i => i.date);
+  if (dated.length >= all.length / 2 && dated.length >= 10) {
+    const byM = [...countBy(dated, i => i.date.getMonth())].sort((a, b) => b[1] - a[1]);
+    S.push({ c: "#6b5a1d", kick: "Busiest month", title: MONTH_NAMES[byM[0][0]], sub: plural(byM[0][1], "title") });
+  }
+  const top = (() => { try { const t = topData && topData[y] && topData[y].movies; if (t && t.length) { const r = t.map(e => ym.find(i => topKey(i) === e.k)).filter(Boolean); if (r.length) return r; } } catch {} return null; })()
+    || (() => { try { return topPool("movies", y); } catch { return []; } })();
+  if (top && top.length) S.push({ c: "#1d3d6b", kick: "Your Top 10", list: top.slice(0, 10).map((i, n) => `${n + 1}. ${i.title}`), posters: top.slice(0, 5).filter(P).map(P) });
+  S.push({ c: "#2b2b3a", bg: bd(cover), kick: "That's a wrap", title: `See you in ${y + 1}`, sub: `${plural(ym.length, "movie")} · ${plural(ys.length, "season")} · ${fmt(hrs)} hours` });
+  return S;
+}
+function storyHTML(sl) {
+  return `<div class="st-bg" style="--st-c:${sl.c};${sl.bg ? `--st-img:url('${esc(sl.bg).replace(/'/g, "%27")}')` : ""}"></div>
+    <div class="st-body">
+      ${sl.poster ? `<img class="st-poster" src="${esc(sl.poster)}" alt="" referrerpolicy="no-referrer">` : ""}
+      <p class="st-kick">${esc(sl.kick || "")}</p>
+      ${sl.big ? `<p class="st-big">${esc(sl.big)}</p>` : ""}
+      ${sl.title ? `<p class="st-title">${esc(sl.title)}</p>` : ""}
+      ${sl.list ? `<ol class="st-list">${sl.list.map(t => `<li>${esc(t.replace(/^\d+\.\s/, ""))}</li>`).join("")}</ol>` : ""}
+      ${sl.sub ? `<p class="st-sub">${esc(sl.sub)}</p>` : ""}
+      ${sl.posters && sl.posters.length ? `<div class="st-posters">${sl.posters.map(p => `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">`).join("")}</div>` : ""}
+      ${sl.note ? `<p class="st-note">${esc(sl.note)}</p>` : ""}
+    </div>`;
+}
+function storyShow(n) {
+  st.i = Math.max(0, Math.min(st.slides.length - 1, n));
+  $("#st-slide").innerHTML = storyHTML(st.slides[st.i]);
+  $("#st-seg").innerHTML = st.slides.map((_, k) => `<i class="${k < st.i ? "done" : k === st.i ? "now" : ""}"><b></b></i>`).join("");
+  $("#st-prev").disabled = st.i === 0; $("#st-next").disabled = st.i === st.slides.length - 1;
+  storyTimer();
+}
+function storyTimer() {
+  clearTimeout(st.timer);
+  if (st.paused || st.i >= st.slides.length - 1 || matchMedia("(prefers-reduced-motion: reduce)").matches) { $("#st-seg").classList.add("still"); return; }
+  $("#st-seg").classList.remove("still");
+  st.timer = setTimeout(() => storyShow(st.i + 1), 7000);
+}
+function openStory(y) {
+  st = { slides: storySlides(y), i: 0, timer: null, y, paused: false };
+  stDlg.showModal(); storyShow(0);
+}
+$("#st-phone").addEventListener("click", e => {
+  if (e.target.closest("[data-close]")) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  storyShow(e.clientX - r.left < r.width / 3 ? st.i - 1 : st.i + 1);
+});
+["mouseenter", "touchstart"].forEach(ev => $("#st-phone").addEventListener(ev, () => { st.paused = true; storyTimer(); }, { passive: true }));
+["mouseleave", "touchend"].forEach(ev => $("#st-phone").addEventListener(ev, () => { st.paused = false; storyTimer(); }, { passive: true }));
+$("#st-prev").onclick = () => storyShow(st.i - 1);
+$("#st-next").onclick = () => storyShow(st.i + 1);
+stDlg.querySelector("[data-close]").onclick = () => stDlg.close();
+stDlg.addEventListener("close", () => clearTimeout(st.timer));
+stDlg.addEventListener("keydown", e => { if (e.key === "ArrowRight") storyShow(st.i + 1); if (e.key === "ArrowLeft") storyShow(st.i - 1); });
+stDlg.addEventListener("click", e => { if (e.target === stDlg) stDlg.close(); });
+async function storyImage(sl, noImages) {
+  const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d"), font = getComputedStyle(document.body).fontFamily, F = (w, px) => `${w} ${px}px ${font}`;
+  const g = c.createLinearGradient(0, 0, W * .6, H); g.addColorStop(0, sl.c); g.addColorStop(.7, "#101114"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const bg = !noImages && sl.bg ? await loadImg(sl.bg) : null;
+  if (bg) { const sc = Math.max(W / bg.width, H / bg.height), w = bg.width * sc, h = bg.height * sc; c.globalAlpha = .55; c.drawImage(bg, (W - w) / 2, (H - h) / 2, w, h); c.globalAlpha = 1;
+    const sh = c.createLinearGradient(0, H * .3, 0, H); sh.addColorStop(0, "rgba(16,17,20,0)"); sh.addColorStop(1, "rgba(16,17,20,.95)"); c.fillStyle = sh; c.fillRect(0, 0, W, H); }
+  c.fillStyle = "#fff"; c.textBaseline = "alphabetic";
+  let y = H - 150;
+  const posters = !noImages && sl.posters && sl.posters.length ? (await Promise.all(sl.posters.slice(0, 5).map(loadImg))).filter(Boolean) : [];
+  if (posters.length) { const pw = 170, ph = 255, gap = 18, x0 = 90; posters.forEach((im, k) => { c.save(); roundRect(c, x0 + k * (pw + gap), y - ph, pw, ph, 14); c.clip(); c.drawImage(im, x0 + k * (pw + gap), y - ph, pw, ph); c.restore(); }); y -= ph + 60; }
+  if (sl.sub) { c.font = F(500, 40); c.globalAlpha = .8; wrapText(c, sl.sub, W - 180, 3).reverse().forEach(l => { c.fillText(l, 90, y); y -= 54; }); c.globalAlpha = 1; y -= 10; }
+  if (sl.list) { c.font = F(600, 50); [...sl.list].reverse().forEach(l => { c.fillText(fitText(c, l, W - 180), 90, y); y -= 70; }); y -= 10; }
+  if (sl.title) { c.font = F(700, sl.big ? 64 : 96); wrapText(c, sl.title, W - 180, 3).reverse().forEach(l => { c.fillText(l, 90, y); y -= sl.big ? 80 : 112; }); }
+  if (sl.big) { c.font = F(800, 240); c.fillText(sl.big, 82, y + 10); y -= 250; }
+  if (sl.kick) { c.font = F(500, 44); c.globalAlpha = .75; c.fillText(sl.kick, 90, y); c.globalAlpha = 1; }
+  c.font = F(600, 34); c.globalAlpha = .6; c.fillText(`WatchLog · ${st.y}`, 90, 110); c.globalAlpha = 1;
+  return cv;
+}
+$("#st-save").onclick = async () => {
+  const b = $("#st-save"), sl = st.slides[st.i]; b.disabled = true; b.textContent = "Making…";
+  let cv = await storyImage(sl), blob = await new Promise(r => { try { cv.toBlob(r, "image/png"); } catch { r(null); } });
+  if (!blob) { cv = await storyImage(sl, true); blob = await new Promise(r => { try { cv.toBlob(r, "image/png"); } catch { r(null); } }); }   // a picture without CORS: text only
+  b.disabled = false; b.textContent = "⤓ Save image";
+  if (!blob) return alertBox("Couldn't make the image.");
+  const file = new File([blob], `watchlog-${st.y}-${st.i + 1}.png`, { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch {} }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+};
+
 // ---------- New year ----------
 // Early in a year with nothing logged yet: say so, and link to last year (its Top 10 and Year in review stay editable).
 function renderNewYear() {
@@ -2898,8 +3099,9 @@ function renderNewYear() {
   if (!show) return;
   el.innerHTML = `<div><b>Happy new year! Nothing logged in ${y} yet.</b>
       <span>Your ${prev} is all still here: its Top 10 can still be ranked, and Year in review has the full picture.</span></div>
-    <div class="ny-acts"><button class="btn ghost" type="button" data-ny="review">${prev} Year in review</button><button class="btn ghost" type="button" data-ny="top">Rank your ${prev} Top 10</button></div>`;
+    <div class="ny-acts"><button class="btn primary" type="button" data-ny="play">▶ Play your ${prev}</button><button class="btn ghost" type="button" data-ny="review">${prev} Year in review</button><button class="btn ghost" type="button" data-ny="top">Rank your ${prev} Top 10</button></div>`;
   el.querySelectorAll("[data-ny]").forEach(b => b.onclick = () => {
+    if (b.dataset.ny === "play") { openStory(prev); return; }
     const sec = b.dataset.ny === "top" ? "top10" : "review";
     state.year = prev; state.view = "overview"; secOpen[sec] = true;
     Object.values(filters).forEach(f => f.clear()); renderYears(); render();
@@ -3633,6 +3835,63 @@ function wireDisco(el, items, rerender) {
 }
 const svcLine = x => { const mine = myServices(); return (x.streaming || []).filter(sv => !mine.size || mine.has(sv.toLowerCase())).slice(0, 3).map(sv => svcBadge(x, sv, " mine")).join(""); };
 
+// ---------- Milestones (Lists) ----------
+// Famous lists (data/milestones.json, monthly): Best Picture, Palme d'Or and Golden Lion winners, TMDB Top 250.
+// Seen = in your log or on Seen it. Click a card for its posters; ✓ Seen it / Not interested / ＋ To Watch like Awards.
+let milesData = null, milesState = "", milesOpen = "", milesMine = false;
+async function renderMilestones() {
+  const el = $("#miles");
+  if (!el) return;
+  if (!milesState) {
+    milesState = "loading"; el.innerHTML = skeletonGrid(6);
+    try { milesData = JSON.parse(await fetchText("data/milestones.json") || "{}") || {}; } catch { milesData = {}; }
+    milesState = "done";
+    if (lsTab === "miles" && state.view === "lists") renderMilestones();
+    return;
+  }
+  if (milesState !== "done") return;
+  const lists = (milesData.lists || []).filter(l => (l.items || []).length);
+  if (!lists.length) { el.innerHTML = ""; el.hidden = true; return; }
+  el.hidden = false;
+  const hl = hiddenLists(), hSeen = new Set(hl.seen.map(e => String(e.tmdb))), hNo = new Set(hl.dismissed.map(e => String(e.tmdb)));
+  const loggedT = new Set(movies.map(m => `${normTitle(m.title)}|${m.year}`));
+  const item = x => ({ kind: "listitem", type: "Movie", title: x.t, year: x.y, imdb: x.imdb, tmdb: x.tmdb, poster: x.p, streaming: x.s || [] });
+  const logged = x => loggedImdb(x.imdb) || loggedT.has(`${normTitle(x.t)}|${x.y}`);
+  const seen = x => logged(x) || (!!x.tmdb && hSeen.has(String(x.tmdb))), skip = x => !seen(x) && !!x.tmdb && hNo.has(String(x.tmdb));
+  const mine = myServices(), onMine = x => (x.s || []).some(sv => mine.has(String(sv).toLowerCase()));
+  const card = l => {
+    const n = l.items.length, k = l.items.filter(seen).length, avail = l.items.filter(x => !seen(x) && !skip(x) && onMine(x)).length;
+    return `<button class="ms-card${milesOpen === l.id ? " on" : ""}" type="button" data-msopen="${esc(l.id)}" aria-expanded="${milesOpen === l.id}">
+      <b>${esc(l.name)}</b><span class="ms-n">${fmt(k)} <small>/ ${fmt(n)}</small></span>
+      <span class="ms-bar"><i style="width:${(k / n * 100).toFixed(1)}%"></i></span>
+      <small>${k === n ? "All seen 🎉" : mine.size ? `${plural(avail, "unseen title")} on your services` : `${fmt(n - k)} to go`}</small></button>`;
+  };
+  const open = lists.find(l => l.id === milesOpen);
+  let panel = "";
+  if (open) {
+    const items = new Map(open.items.map((x, n) => [String(n), item(x)]));
+    const shown = open.items.map((x, n) => ({ x, n })).filter(({ x }) => !milesMine || (onMine(x) && !seen(x)));
+    panel = `<div class="ms-panel"><div class="ms-head"><b>${esc(open.name)}</b>
+        <span class="tiny">${open.id === "tmdb250" ? "in rank order" : "newest first"} · ✓ seen · grey not seen${mine.size ? " · orange outline = on your services" : ""}</span>
+        ${mine.size ? `<label class="chip ${milesMine ? "on" : "off"}"><input type="checkbox" id="ms-mine" ${milesMine ? "checked" : ""} hidden>On my services, not seen</label>` : ""}</div>
+      <div class="pick-grid ms-grid">${shown.map(({ x, n }) => {
+        const it = items.get(String(n)), sn = seen(x), sk = skip(x), av = !sn && !sk && onMine(x);
+        return `<div class="ms-tile${sn ? " seen" : sk ? " skip" : " unseen"}${av ? " avail" : ""}">${discoTile(it, { seen: sn, skip: sk, ref: String(n), add: !sn && !sk,
+          badge: open.id === "tmdb250" ? `<span class="ms-rank">#${n + 1}</span>` : x.w ? `<span class="ms-rank">${esc(x.w)}</span>` : "",
+          extra: !slug || !x.tmdb || logged(x) ? "" : (hSeen.has(String(x.tmdb)) || sk) ? `<span class="dz-more"><button class="lnk" type="button" data-dzundo="${n}">${sk ? "Interested after all" : "Not seen after all"}</button></span>`
+            : `<span class="dz-more"><button class="lnk" type="button" data-dzhide="${n}" data-why="seen">✓ Seen it</button><button class="lnk" type="button" data-dzhide="${n}" data-why="dismissed">Not interested</button></span>` })}</div>`;
+      }).join("") || `<p class="tiny">Nothing here: everything on your services from this list is seen.</p>`}</div></div>`;
+    setTimeout(() => {
+      const pe = el.querySelector(".ms-panel"); if (!pe) return;
+      wireDisco(pe, items, renderMilestones);
+      const mm = $("#ms-mine"); if (mm) mm.closest("label").onclick = e => { e.preventDefault(); milesMine = !milesMine; renderMilestones(); };
+    }, 0);
+  }
+  el.innerHTML = `<p class="note ls-sum">Famous lists, checked against your log and Seen it. Updated monthly${milesData.updated ? ` (last ${fmtDate(parseISO(milesData.updated), true)})` : ""}.</p>
+    <div class="ms-cards">${lists.map(card).join("")}</div>${panel}`;
+  el.querySelectorAll("[data-msopen]").forEach(b => b.onclick = () => { milesOpen = milesOpen === b.dataset.msopen ? "" : b.dataset.msopen; milesMine = false; renderMilestones(); });
+}
+
 // ---------- Awards season ----------
 // Oscar nominees (data/awards.json, from Wikidata): which you've seen, which stream on your services.
 let awardsMine = false;
@@ -3963,6 +4222,7 @@ function renderHidSec(which) {
   const when = x => x.date ? `marked ${fmtDate(parseISO(x.date), parseISO(x.date).getFullYear() !== new Date().getFullYear())}` : "";
   el.innerHTML = head + `<div class="unr-bar sec-sub"><p class="tiny">${seen ? "Titles you've already watched, kept out of Suggested and New this week. Ratings here don't count toward any year; 4★ and up help Suggested."
       : "Titles you said you're not interested in, kept out of Suggested and New this week."}</p>
+      <div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div>
       ${seen ? `<select id="seenit-sort" aria-label="Sort Seen it"><option value="recent">Recently marked</option><option value="unrated">Unrated first</option><option value="rating">Rating</option><option value="title">Title</option></select>` : ""}</div>
     <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile hs-tile">
       <div class="hs-pwrap"><button class="unr-post" type="button" data-hsopen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
@@ -4546,6 +4806,7 @@ function renderToWatch() {
   // Posters view: same filters, search and sort as the list.
   const look = ["posters", "calendar"].includes(listLook().towatch) ? listLook().towatch : "list";
   const wall = look === "posters", cal = look === "calendar", g = $("#tw-grid");
+  $("#pz-tw").hidden = !wall;
   $("#towatch").classList.toggle("posters", wall); $("#towatch").classList.toggle("cal", cal); g.hidden = !wall; $("#tw-cal").hidden = !cal;
   document.querySelectorAll("[data-twlook]").forEach(b => b.setAttribute("aria-selected", String(look === b.dataset.twlook)));
   if (cal) { renderTwCal(rows, q); return; }
@@ -4711,6 +4972,7 @@ function renderLeaving() {
     .sort((a, b) => a.list[0].date - b.list[0].date || a.svc.localeCompare(b.svc));
   const wall = listLook().leaving === "posters";
   document.querySelectorAll("[data-golook]").forEach(b => b.setAttribute("aria-selected", String((wall ? "posters" : "list") === b.dataset.golook)));
+  $("#pz-go").hidden = !wall;
   const tile = ({ x, leaves }, svc) => {
     const listed = listedOf(x), open = listed || x, poster = posterOk(open.poster) ? open.poster : x.poster;
     const l = leaves.find(z => z.service === svc), n = daysUntil(l.date);
@@ -5572,6 +5834,7 @@ function renderList(view, all, items) {
   $("#lv-toggle").hidden = !canWall;
   document.querySelectorAll("#lv-toggle [data-lv]").forEach(b => b.setAttribute("aria-selected", String((wall ? "posters" : lcal ? "calendar" : "list") === b.dataset.lv)));
   $("#listcard").classList.toggle("posters", wall);
+  $("#pz-list").hidden = !wall;
   $("#listcard").classList.toggle("lcal", lcal);
   $("#list-cal").hidden = !lcal;
   if (lcal) renderListCal(rows, scope);
@@ -6907,6 +7170,7 @@ const LS_TABS = [
   ["coming", "Coming soon", "Coming from people you like", () => renderComing(), "Nothing announced yet."],
   ["rewatch", "Rewatch", "Rewatch picks", () => renderRewatch(), "No favorites (4.5★+) streaming on your services right now. This is checked daily."],
   ["svcrep", "Your services", "Your services", () => renderSvcReport(), "Pick your services in To Watch → My services."],
+  ["miles", "Milestones", "Milestones", () => renderMilestones(), "The famous lists fill in with the next Refresh streaming info (they're updated monthly)."],
 ];
 let lsTab = (() => { try { return localStorage.getItem("watchlog-lists-tab") || "mine"; } catch { return "mine"; } })();
 function renderLists() {
