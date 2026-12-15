@@ -1506,6 +1506,37 @@ def unhide_suggestion(form):
 
 
 SEEN_SEASONS_PER_RUN = 250
+SEEN_STREAM_PER_RUN = 450      # ~2,200 titles: each re-checked about every 5 days
+
+
+def seen_streaming():
+    """Where each title on Seen it streams now ("s": services, "s_d": when checked), so Unrated and
+    Seen it can show and filter by your services. Oldest checks first."""
+    if not TMDB_KEY:
+        return
+    hidden = load_hidden()
+    todo = sorted([e for e in hidden["seen"] if str(e.get("tmdb", "")).isdigit()], key=lambda e: e.get("s_d") or "")[:SEEN_STREAM_PER_RUN]
+    done = 0
+    for e in todo:
+        try:
+            info = tmdb_details("tv" if e.get("type") == "TV" else "movie", e["tmdb"])
+        except Exception as ex:
+            print(f"Seen it streaming: {e.get('title')}: {ex}")
+            continue
+        e["s_d"] = today().isoformat()
+        if info:
+            e["s"] = [x for x in info["streaming"].split("; ") if x]
+            if not e["s"]:
+                e.pop("s", None)
+            if info["imdb"] and not e.get("imdb"):
+                e["imdb"] = info["imdb"]
+        done += 1
+        time.sleep(0.03)
+    if todo:
+        save_hidden(hidden)
+        print(f"Seen it streaming: checked {done}.")
+
+
 SEEN_DETAILS_JSON = os.path.join(DATA, "details-seen.json")
 SEEN_DETAILS_PER_RUN = 400
 
@@ -3862,6 +3893,7 @@ if __name__ == "__main__":
     elif "--hidden" in sys.argv:
         hidden_backfill()
         seen_show_lengths()
+        seen_streaming()
         details_seen()
     elif "--details-extra" in sys.argv:
         details_extra()
