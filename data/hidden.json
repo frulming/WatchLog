@@ -1162,16 +1162,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "75208",
-   "title": "Devilman Crybaby",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/2pQ9xfgDa3L3QpoXfkNhISby2R4.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "4194",
    "title": "Star Wars: The Clone Wars",
    "type": "TV",
@@ -1315,36 +1305,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "86752",
-   "title": "Wu Assassins",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/nhWgmdLveoJNw1GZBkb62aIzyNr.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "92926",
-   "title": "Criminal: UK",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/xkfYO8qOqeCdXoHQGIK0aPTXDE9.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "91725",
-   "title": "The Spy",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/bCGC6cAEKzm45J7SPsApAnp9mNx.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "47813",
    "title": "Cuckoo",
    "type": "TV",
@@ -1352,7 +1312,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/eFBfQIouobewXiw5g1fWwwNt7t0.jpg",
    "date": "2026-12-14",
    "of": 5,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "94813",
