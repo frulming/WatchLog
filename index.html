@@ -297,6 +297,12 @@
   .dir-missed { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 110px)); gap: 10px; }
   @media (max-width: 640px) { .dir-row { grid-template-columns: 1fr; } }
   .fix-list { display: flex; flex-direction: column; }
+  .dt-rate { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px; border: 1px solid var(--border); border-radius: 8px; vertical-align: middle; }
+  .dt-rate .hs-stars { font-size: 20px; }
+  .dt-rate .dr-l { font-size: 12px; color: var(--text-secondary); }
+  .dt-rate .dr-l b { color: var(--text-primary); }
+  .dt-rate .dr-prev { font-size: 11px; }
+  .dt-rate .dr-clear { font-size: 12px; background: none; border: 0; color: var(--text-secondary); cursor: pointer; padding: 0 2px; text-decoration: underline; }
   .bar-avg { color: #c98a12; font-weight: 600; margin-left: 4px; font-size: 11px; }
   .bars.rh-wrap { display: block; }
   .rhist { display: flex; align-items: flex-end; gap: 6px; padding-top: 6px; width: 100%; }
@@ -5697,7 +5703,7 @@ const undoneError = () => Object.assign(new Error("Undone"), { undone: true });
 async function submitIssue(title, label, fields, describe, opts = {}) {
   // Any single "Seen it": offer a rating first (optional; kept with the title, not counted toward a year).
   const fv = k => ((fields || []).find(f => f[0] === k) || [])[1];
-  if (/^Dismiss suggestion: /.test(title) && fv("Reason") === "seen") {
+  if (/^Dismiss suggestion: /.test(title) && fv("Reason") === "seen" && !fv("Rating")) {
     const r = await askSeenRating({ title: fv("Title"), year: fv("Year"), poster: fv("Poster"), type: fv("Type") });
     if (r) { fields = [...fields.filter(f => f[0] !== "Rating"), ["Rating", String(r)]]; ratePending(fv("TMDB ID"), r); describe = `${describe} · ${starsText(r)}`; }
   }
@@ -6316,6 +6322,89 @@ function boxOfficeHTML(bo) {
     ${ratio || (recent && at) ? `<small class="bo-note${ratio ? (ratio >= 2.5 ? " up" : ratio < 1.5 ? " down" : "") : ""}">${[ratio ? `${ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)}× its budget worldwide` : "",
       recent && at ? `updated ${fmtDate(at)}` : ""].filter(Boolean).join(" · ")}</small>` : ""}</dd>`;
 }
+// ---------- Stars in the details window ----------
+// What the stars change: a log entry (the one you opened, else your latest), a Seen it title, or (not seen yet)
+// they mark it Seen it with that rating. A To Watch title opens Log it with the rating filled in instead.
+function detailRateTarget(i, { tv, logs, listed, d }) {
+  const done = x => x.kind === "movie" ? x.state !== "Watching" : x.state !== "Watching" || Number.isFinite(x.rating);
+  if ((i.kind === "movie" || i.kind === "season") && logs.includes(i)) return { mode: "log", x: i, others: logs.filter(x => x !== i && Number.isFinite(x.rating)) };
+  const ls = logs.filter(done);
+  if (ls.length) {
+    const latest = [...ls].sort((a, b) => ((tv ? a.finish : a.date) || 0) - ((tv ? b.finish : b.date) || 0) || a.row - b.row).pop();
+    return { mode: "log", x: latest, others: ls.filter(x => x !== latest && Number.isFinite(x.rating)) };
+  }
+  if (logs.length) return null;                                    // only in progress: rate it when you finish
+  if (listed) return { mode: "towatch", x: listed };
+  const tm = /^\d+$/.test(String(i.tmdb || "")) ? String(i.tmdb) : d.tmdb && /^(movie|tv)\/\d+$/.test(d.tmdb) ? d.tmdb.split("/")[1] : "";
+  if (!tm) return null;
+  const type = tv ? "TV" : "Movie", e = hiddenFind("seen", tm, type);
+  return { mode: "seen", tmdb: tm, type, title: i.title, year: String(i.year || d.year || "").slice(0, 4), poster: posterOk(i.poster) ? i.poster : (d.poster || ""),
+    rating: e && Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, onSeen: !!e };
+}
+function detailRateHTML(t) {
+  if (!t) return "";
+  const r = t.mode === "log" ? (Number.isFinite(t.x.rating) ? t.x.rating : null) : t.mode === "seen" ? t.rating : null;
+  const who = t.mode === "log" && t.x.kind === "season" ? ` · S${t.x.season}` : "";
+  const num = v => `${Math.round(v) / 2}★`;
+  const label = r != null ? `<b>${num(r)}</b>${t.mode === "seen" ? " · seen before" : " · your rating"}${who}`
+    : t.mode === "log" ? `Rate it${who}` : t.mode === "towatch" ? "Watched it? Rate it" : t.onSeen ? "Rate it · seen before" : "Seen it? Rate it";
+  const prev = t.mode === "log" && t.others && t.others.length ? ` <small class="dr-prev">(${t.others.map(o => `${o.kind === "season" ? `S${o.season} ` : ""}${num(o.rating)}`).join(", ")} before)</small>` : "";
+  return `<span class="dt-rate" data-drate>
+      <span class="hs-stars" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${r || 0}"
+        title="Click to rate · left half of a star for ½"><i style="width:${(r || 0) * 10}%"></i></span>
+      <small class="dr-l">${label}${prev}</small>
+      ${r != null && t.mode === "seen" ? `<button class="lnk dr-clear" type="button" data-drclear>clear</button>` : ""}</span>`;
+}
+function wireDetailRate(box, t, opened) {
+  const w = box.querySelector("[data-drate]");
+  if (!w || !t) return;
+  const st = w.querySelector(".hs-stars"), fill = st.querySelector("i");
+  const cur = () => +st.getAttribute("aria-valuenow") || 0;
+  const at = e => { const r = st.getBoundingClientRect(), px = Math.min(Math.max(e.clientX - r.left, 0), r.width - 1); return Math.min(10, Math.max(1, Math.ceil(px / r.width * 10))); };
+  st.onmousemove = e => { fill.style.width = `${at(e) * 10}%`; };
+  st.onmouseleave = () => { fill.style.width = `${cur() * 10}%`; };
+  st.onclick = e => saveDetailRate(t, at(e), opened);
+  st.onkeydown = e => {
+    if (/^[1-5]$/.test(e.key)) { e.preventDefault(); saveDetailRate(t, +e.key * 2, opened); }
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); saveDetailRate(t, Math.min(10, Math.round(cur()) + 1), opened); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); if (cur() > 1) saveDetailRate(t, Math.round(cur()) - 1, opened); }
+  };
+  const c = w.querySelector("[data-drclear]");
+  if (c) c.onclick = () => saveDetailRate(t, null, opened);
+}
+async function saveDetailRate(t, r, opened) {
+  if (!getToken()) { detailDlg.close(); openDlg(addForm); return; }
+  const again = () => { if (detailDlg.open && lastDetail === opened) openDetail(opened); };
+  if (t.mode === "towatch") {                        // watched it: log it, rating filled in
+    detailDlg.close(); openWatched(t.x);
+    const f = t.x.type === "TV" ? $("#t-rating") : $("#m-rating");
+    if (f) { f.value = String(r); syncStarPickers(); }
+    return;
+  }
+  if (t.mode === "log") {
+    const x = t.x, before = x.rating, what = x.kind === "season" ? `${x.title} season ${x.season}` : x.title;
+    x.rating = r == null ? NaN : r; again(); render();
+    try {
+      await submitIssue(`Rate entry: ${what}`, null, [["Kind", x.kind === "season" ? "TV" : "Movie"], ["Row", String(x.row)], ["Original", JSON.stringify(x.orig)], ["Rating", r == null ? "" : String(r)]],
+        r == null ? `${what} (rating cleared)` : `${what} · ${starsText(r)}`);
+    } catch (ex) { x.rating = before; again(); render(); alertBox(`Couldn't rate ${esc(what)}: ${esc(ex.message)}`); }
+    return;
+  }
+  // Seen it (already there: change the rating; not there yet: mark it Seen it with this rating)
+  const p = hidPending(), snap = JSON.stringify(p);
+  if (t.onSeen) {
+    p.rate = (p.rate || []).filter(e => e.tmdb !== t.tmdb); p.rate.push({ tmdb: t.tmdb, r: r || 0, t: Date.now() }); saveHidPending(p);
+  } else {
+    noteHidden({ tmdb: t.tmdb, title: t.title, type: t.type, year: t.year, poster: t.poster }, "seen"); ratePending(t.tmdb, r);
+  }
+  again(); renderSuggestCount(); if (state.view === "overview") { renderUnrated(); renderHidSecs(); }
+  try {
+    if (t.onSeen) await submitIssue(`Rate seen: ${t.title}`, null, [["Title", t.title], ["TMDB ID", t.tmdb], ["Type", t.type], ["Rating", r ? String(r) : ""]], r ? `${t.title} · ${starsText(r)}` : `${t.title} (rating cleared)`);
+    else await submitIssue(`Dismiss suggestion: ${t.title}`, null, [["Title", t.title], ["TMDB ID", t.tmdb], ["Reason", "seen"], ["Type", t.type], ["Year", t.year], ["Poster", posterOk(t.poster) ? t.poster : ""], ["Rating", String(r)]],
+      `${t.title} (seen it) · ${starsText(r)}`);
+  } catch (ex) { try { saveHidPending(JSON.parse(snap)); } catch {} again(); renderSuggestCount(); alertBox(`Couldn't rate ${esc(t.title)}: ${esc(ex.message)}`); }
+}
+
 function openDetail(i) {
   lastDetail = i;
   if (needExtra(i)) loadExtraDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
@@ -6422,6 +6511,7 @@ function openDetail(i) {
         ${d.trailer ? `<a class="btn ghost" href="${esc(d.trailer)}" target="_blank" rel="noopener" data-trailer>▶ Trailer</a>` : ""}
         ${imdb ? `<a class="btn ghost" href="${imdbLink(imdb)}" target="_blank" rel="noopener">IMDb</a>` : ""}
         ${/^tt\d+$/.test(imdb || "") ? `<a class="btn ghost" href="https://www.imdb.com/title/${imdb}/trivia/" target="_blank" rel="noopener" title="Trivia on IMDb">💡 Trivia</a>` : ""}
+        ${editable ? detailRateHTML(detailRateTarget(i, { tv, logs, listed, d })) : ""}
         ${link ? `<a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener">Where to watch</a>` : ""}
       </div>
       ${acts.length ? `<div class="dt-acts">${acts.join("")}</div>` : ""}
@@ -6436,6 +6526,7 @@ function openDetail(i) {
   box.querySelector("[data-close]").onclick = close;
   box.querySelectorAll("[data-who]").forEach(b => b.onclick = () => openPerson(b.dataset.who));
   box.querySelectorAll("[data-trailer]").forEach(a => a.onclick = e => { if (playTrailer(a.href, i.title)) e.preventDefault(); });
+  if (editable) wireDetailRate(box, detailRateTarget(i, { tv, logs, listed, d }), i);
   box.querySelectorAll("[data-dedit]").forEach(b => b.onclick = () => { const [k, r] = b.dataset.dedit.split(":"); close(); closeOverlays(); openEdit(itemFrom(k, r)); });
   box.querySelectorAll("[data-dfinish]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.dfinish]; close(); closeOverlays(); openFinish(x.title, x.season, "Finished"); });
   box.querySelectorAll("[data-ddrop]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.ddrop]; close(); closeOverlays(); openFinish(x.title, x.season, "Dropped"); });
