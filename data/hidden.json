@@ -681,16 +681,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "62046",
-   "title": "Scream Queens",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/yeayXZYSU8xdmC8i5g5jTdxeggp.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "59312",
    "title": "The Bletchley Circle",
    "type": "TV",
@@ -882,16 +872,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "54671",
-   "title": "Penny Dreadful",
-   "type": "TV",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/hQSdrXBYTbLGHYDIseHkBOPXTgL.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "60699",
    "title": "Marco Polo",
    "type": "TV",
@@ -899,7 +879,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/syYTHCBvFlobr8eJjQMKAjrn9yV.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "33858",
@@ -909,17 +890,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/eFknXxXZvuPNVBCkSkzMLHj4kux.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "60572",
-   "title": "Pokémon",
-   "type": "TV",
-   "year": "1997",
-   "poster": "https://image.tmdb.org/t/p/w342/6SltxNQn0MR4PfimSAU07APqgvx.jpg",
-   "date": "2026-12-14",
-   "of": 25,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 8.0
   },
   {
    "tmdb": "65345",
@@ -929,17 +901,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/zeEeNDklukfG1Y6jKgfCm0cgI97.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "1403",
-   "title": "Marvel's Agents of S.H.I.E.L.D.",
-   "type": "TV",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/cXiETfFK1BTLest5fhTLfDLRdL6.jpg",
-   "date": "2026-12-14",
-   "of": 7,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 7.0
   },
   {
    "tmdb": "60831",
