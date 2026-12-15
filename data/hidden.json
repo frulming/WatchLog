@@ -869,7 +869,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/aVYPq7FSvsdNQOXVIFnndXJPCXn.jpg",
    "date": "2026-12-14",
    "of": 5,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 8.0
   },
   {
    "tmdb": "60699",
@@ -935,26 +936,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "83629",
-   "title": "Very British Problems",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/3Czd2GTPLEyvHi8iKJMgySWTr7n.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "33645",
-   "title": "Vexed",
-   "type": "TV",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/59o2pR35cC5zyUeH3xzmj5ZjIRO.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "60735",
    "title": "The Flash",
    "type": "TV",
@@ -962,7 +943,12 @@
    "poster": "https://image.tmdb.org/t/p/w342/yZevl2vHQgmosfwUdVNzviIfaWS.jpg",
    "date": "2026-12-14",
    "of": 9,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1,
+    2
+   ],
+   "rating": 8.0
   },
   {
    "tmdb": "1409",
