@@ -1093,7 +1093,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/crOMogZGTH6vDM6sdgbvEBdZ6Kd.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "1429",
@@ -1103,37 +1104,12 @@
    "poster": "https://image.tmdb.org/t/p/w342/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
    "date": "2026-12-14",
    "of": 4,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "99125",
-   "title": "Renegaded Archangel",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/p7gsnKeSQsyNYO7QrW5xedd3QTe.jpg",
-   "date": "2026-12-14",
-   "of": 7,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "265228",
-   "title": "Borderline",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/pITarGliaAOFryTslXtVPr3F9Oq.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "62391",
-   "title": "Chef's Table",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/2aTdai1vsWr2NjdYEBDxA2hffXb.jpg",
-   "date": "2026-12-14",
-   "of": 7,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1,
+    2
+   ],
+   "rating": 8.0
   },
   {
    "tmdb": "63351",
@@ -1143,17 +1119,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/rTmal9fDbwh5F0waol2hq35U4ah.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "74204",
-   "title": "Big Mouth",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/1Zio9w1tAd3r5Gu4d9AzTSx2hnT.jpg",
-   "date": "2026-12-14",
-   "of": 8,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "73671",
