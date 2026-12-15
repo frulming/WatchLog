@@ -105,6 +105,13 @@ jobs:
           WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --rewatch
 
+      - name: Famous lists (Lists → Milestones, monthly)
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
+        run: python scripts/watchlog.py --milestones
+
       - name: Poster choices (for Change poster)
         continue-on-error: true
         env:
