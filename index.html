@@ -663,7 +663,14 @@
   .lrm { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.75); color: #fff;
          font-size: 18px; line-height: 1; cursor: pointer; }
   .lrm:hover { background: var(--bad); }
-  #listcard.posters .list-scroll { display: none; }
+  #listcard.posters .list-scroll, #listcard.lcal .list-scroll { display: none; }
+  #listcard.lcal #m-sort { display: none; }
+  .lcal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
+  .lcal-head .note { margin: 0; }
+  .lcal-grid { max-width: none; gap: 8px; }
+  .lcal-grid .dy .dt { position: absolute; inset: 22px 5px 5px; font-size: 11px; color: var(--text-secondary); overflow: hidden; }
+  .lcal-undated { margin-top: 10px; }
+  @media (min-width: 900px) { .lcal-grid, .lcal-head, .lcal-undated { max-width: 760px; } }
   #lv-toggle, .look-toggle { flex: none; margin: 0; }
   .stars { position: relative; display: inline-block; vertical-align: -1px; line-height: 1; font-size: 14px; letter-spacing: 1px; color: color-mix(in srgb, var(--text-secondary) 35%, transparent); white-space: nowrap; font-style: normal; }
   .stars::before { content: "★★★★★"; }
@@ -1412,6 +1419,7 @@
       <div class="tabs mini" role="tablist" aria-label="Show as" id="lv-toggle" hidden>
         <button class="tab" role="tab" data-lv="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
         <button class="tab" role="tab" data-lv="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
+        <button class="tab" role="tab" data-lv="calendar" aria-label="Calendar" title="Calendar">▤<span class="hide-sm"> Calendar</span></button>
       </div></div>
     <div class="chips" id="chips" hidden></div>
     <div class="newseasons" id="new-seasons" hidden></div>
@@ -1422,6 +1430,7 @@
     <div class="f-panel" id="f-panel" hidden></div><div class="f-active" id="f-chips" hidden></div>
     <div class="list-scroll"><table id="list-table"></table></div>
     <div id="list-grid" class="lgrid-items" hidden></div>
+    <div id="list-cal" hidden></div>
   </section>
 </div>
 <footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="lbx-link">⇄ Letterboxd import / export</button> <button class="link" type="button" id="imp-link" hidden>⇪ Import watch history</button> <button class="link" type="button" id="install-link" hidden>📲 Install app</button> <button class="link" type="button" id="notif-link" hidden>🔔 Notifications</button> <button class="link" type="button" id="backup-link" hidden title="Download your logs, lists and settings as a .zip">⬇ Backup</button></footer>
@@ -2170,7 +2179,8 @@ function render() {
   renderFavs();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
-  ["#diary", "#taste", "#friends", "#awards", "#fixups", "#unrated", "#seenit", "#notint", "#top10", "#hours"].forEach(id => { $(id).hidden = state.view !== "overview"; });
+  $("#diary").hidden = true;                 // the diary is now the Calendar view on Movies and TV
+  ["#taste", "#friends", "#awards", "#fixups", "#unrated", "#seenit", "#notint", "#top10", "#hours"].forEach(id => { $(id).hidden = state.view !== "overview"; });
   renderJfQueue();
   $("#charts").hidden = state.view !== "overview";
   $("#listcard").hidden = !isList;
@@ -2189,7 +2199,7 @@ function render() {
   if (state.view === "leaving") { renderLeaving(); return; }
   renderYears();
 
-  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderDiary(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); }
+  if (state.view === "overview") { renderKPIs(); renderWatching(); renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); }
   if (state.view === "overview") {
     const panels = $("#panels");
     if (!all.length) {
@@ -2437,6 +2447,53 @@ function renderSvcReport() {
 }
 
 // ---------- Diary calendar (Overview) ----------
+// ---------- Calendar view (Movies / TV) ----------
+// What you watched, day by day: the poster of the best-rated title each day. Same search and filters as the list.
+const lcalMonth = {};          // scope → first day of the month shown
+function renderListCal(rows, scope) {
+  const el = $("#list-cal"), tv = scope === "tv";
+  const all = rows.filter(i => i.date && (tv ? i.kind === "season" && i.state === "Finished" : i.kind !== "season" && i.state !== "Watching"));
+  const undated = rows.filter(i => !i.date && (tv ? i.state === "Finished" : i.state !== "Watching")).length;
+  const inYear = all.filter(i => i.date.getFullYear() === state.year);
+  let mo = lcalMonth[scope];
+  const sig = `${all.length}|${inYear.length}|${rows.length}`;      // search or filters changed: go to the latest month that has a match
+  if (lcalMonth[scope + ":sig"] !== sig) { lcalMonth[scope + ":sig"] = sig; mo = null; }
+  if (!mo || mo.getFullYear() !== state.year) {
+    const last = inYear.reduce((m, i) => (!m || i.date > m ? i.date : m), null), now = new Date();
+    mo = lcalMonth[scope] = new Date(state.year, last ? last.getMonth() : (state.year === now.getFullYear() ? now.getMonth() : 0), 1);
+  }
+  const y = mo.getFullYear(), m = mo.getMonth(), byDay = new Map();
+  for (const i of all) if (i.date.getFullYear() === y && i.date.getMonth() === m) { const d = i.date.getDate(); if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(i); }
+  const days = [...new Set(inYear.map(i => isoOf(i.date)))].sort();
+  let streak = 0, run = 0, prev = null;
+  for (const d of days) { const t = parseISO(d); run = prev && Math.round((t - prev) / 86400000) === 1 ? run + 1 : 1; streak = Math.max(streak, run); prev = t; }
+  const WD = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
+  const wd = inYear.length > 2 ? [...countBy(inYear, i => WD[i.date.getDay()])].sort((a, b) => b[1] - a[1])[0] : null;
+  const monthCount = [...byDay.values()].reduce((t, l) => t + l.length, 0), noun = tv ? "season" : "movie";
+  const first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate(), today = todayISO(), cells = [];
+  for (let k = 0; k < first; k++) cells.push(`<div class="dy blank"></div>`);
+  for (let d = 1; d <= n; d++) {
+    const list = (byDay.get(d) || []).sort((a, b) => (b.rating || 0) - (a.rating || 0)), top = list[0], iso = `${y}-${pad(m + 1)}-${pad(d)}`;
+    cells.push(top ? `<button class="dy has${iso === today ? " today" : ""}" type="button" data-lcd="${d}" title="${esc(list.map(i => i.title + (i.kind === "season" ? ` S${i.season}` : "")).join(", "))}">
+        ${posterOk(top.poster) ? `<img src="${esc(top.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="dt">${esc(top.title)}</span>`}<span class="dn">${d}</span>${list.length > 1 ? `<span class="dm">+${list.length - 1}</span>` : ""}</button>`
+      : `<div class="dy${iso === today ? " today" : ""}"><span class="dn">${d}</span></div>`);
+  }
+  const prevOk = new Date(y, m - 1, 1).getFullYear() === state.year, nm = new Date(y, m + 1, 1), nextOk = nm.getFullYear() === state.year && nm <= new Date();
+  const stats = [monthCount ? `${plural(monthCount, noun)} this month` : `No ${noun}s this month`, streak > 1 ? `longest streak ${streak} days` : "", wd ? `busiest on ${wd[0]}` : ""].filter(Boolean).join(" · ");
+  el.innerHTML = `<div class="lcal-head"><div class="dy-nav">
+      <button class="btn ghost" type="button" data-lcmove="-1" ${prevOk ? "" : "disabled"} aria-label="Previous month">‹</button>
+      <b>${MONTH_NAMES[m]} ${y}</b>
+      <button class="btn ghost" type="button" data-lcmove="1" ${nextOk ? "" : "disabled"} aria-label="Next month">›</button></div>
+      <p class="note">${esc(stats)}</p></div>
+    <div class="dy-grid lcal-grid">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(w => `<div class="dy-w">${w}</div>`).join("")}${cells.join("")}</div>
+    ${undated ? `<p class="note lcal-undated">${plural(undated, noun)} without a ${tv ? "finish " : ""}date ${undated === 1 ? "isn't" : "aren't"} on the calendar. Switch to List to see ${undated === 1 ? "it" : "them"}.</p>` : ""}`;
+  el.querySelectorAll("[data-lcmove]").forEach(b => b.onclick = () => { lcalMonth[scope] = new Date(y, m + +b.dataset.lcmove, 1); renderListCal(rows, scope); });
+  el.querySelectorAll("[data-lcd]").forEach(b => b.onclick = () => {
+    const list = byDay.get(+b.dataset.lcd), d = new Date(y, m, +b.dataset.lcd);
+    list.length === 1 ? openDetail(list[0]) : openHighlight({ title: `${fmtDate(d, true)} · ${plural(list.length, noun)}`, items: list });
+  });
+}
+
 let diaryMonth = null;          // first day of the month shown
 function renderDiary() {
   const el = $("#diary"), all = [...movies.filter(i => i.date), ...seasons.filter(s => s.state === "Finished" && s.date)];
@@ -2924,7 +2981,8 @@ let topData = {}, topKind = "movies", topDraft = null;          // topDraft: { y
 const topKey = i => i.kind === "season" ? `${/^tt\d+$/.test(i.imdb || "") ? i.imdb : normTitle(i.title)}|S${i.season}`
   : (/^tt\d+$/.test(i.imdb || "") ? i.imdb : `m:${normTitle(i.title)}|${i.year || ""}`);
 function topPool(kind, y) {
-  const src = kind === "tv" ? seasons.filter(s => s.state === "Finished" && s.countYear === y) : movies.filter(m => m.countYear === y && m.state !== "Watching");
+  // Only first-time watches (Status "New"): rewatches and unsure ones don't go in the Top 10.
+  const src = (kind === "tv" ? seasons.filter(s => s.state === "Finished" && s.countYear === y) : movies.filter(m => m.countYear === y && m.state !== "Watching")).filter(i => i.status === "New");
   const best = new Map();
   for (const i of src) { const k = topKey(i), b = best.get(k); if (!b || (i.rating || 0) > (b.rating || 0)) best.set(k, i); }
   return [...best.values()].sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.date || 0) - (a.date || 0));
@@ -2948,7 +3006,7 @@ function renderTop10() {
   const setDraft = keys => { topDraft = { y, kind: topKind, keys }; renderTop10(); };
   const keys = cur.list.map(topKey), rest = cur.pool.filter(i => !keys.includes(topKey(i)));
   const label = i => i.kind === "season" ? `${i.title} · Season ${i.season}` : i.title;
-  el.innerHTML = head + `<div class="card-head sec-sub"><p class="note">${cur.saved || cur.dirty ? "Drag to reorder, or use ↑ ↓." : `Starting from your highest-rated ${topKind === "tv" ? "seasons" : "movies"} of ${y}. Drag to reorder, then Save.`}</p>
+  el.innerHTML = head + `<div class="card-head sec-sub"><p class="note">Only titles marked New. ${cur.saved || cur.dirty ? "Drag to reorder, or use ↑ ↓." : `Starting from your highest-rated ${topKind === "tv" ? "seasons" : "movies"} of ${y}. Drag to reorder, then Save.`}</p>
       <div class="tw-acts" style="gap:8px;flex-wrap:wrap"><div class="tabs mini" role="tablist" aria-label="Top 10 of">
         <button class="tab" role="tab" data-topk="movies" aria-selected="${topKind === "movies"}"${mv.pool.length ? "" : " disabled"}>Movies</button>
         <button class="tab" role="tab" data-topk="tv" aria-selected="${topKind === "tv"}"${tv.pool.length ? "" : " disabled"}>TV</button></div>
@@ -4954,10 +5012,14 @@ function renderList(view, all, items) {
   t.querySelectorAll("[data-who]").forEach(b => b.onclick = () => openPerson(b.dataset.who));
   t.querySelectorAll("[data-ctry]").forEach(b => b.onclick = () => openCountry(b.dataset.ctry));
   // Movies and TV can also be shown as a poster wall (same search, filters and sort as the list).
-  const scope = curScope(), canWall = scope === "movies" || scope === "tv", wall = canWall && listLook()[scope] === "posters";
+  const scope = curScope(), canWall = scope === "movies" || scope === "tv", look = canWall ? listLook()[scope] : "";
+  const wall = look === "posters", lcal = look === "calendar";
   $("#lv-toggle").hidden = !canWall;
-  document.querySelectorAll("#lv-toggle [data-lv]").forEach(b => b.setAttribute("aria-selected", String((wall ? "posters" : "list") === b.dataset.lv)));
+  document.querySelectorAll("#lv-toggle [data-lv]").forEach(b => b.setAttribute("aria-selected", String((wall ? "posters" : lcal ? "calendar" : "list") === b.dataset.lv)));
   $("#listcard").classList.toggle("posters", wall);
+  $("#listcard").classList.toggle("lcal", lcal);
+  $("#list-cal").hidden = !lcal;
+  if (lcal) renderListCal(rows, scope);
   const grid = $("#list-grid"); grid.hidden = !wall;
   if (wall) {
     grid.innerHTML = rows.length ? rows.map(i => {
@@ -4987,7 +5049,7 @@ function renderList(view, all, items) {
 
   $("#list-title").textContent = `${f.size ? "Matching " + view.title.toLowerCase() : view.title} · ${state.year}`;
   $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${all.length} shown`
-    : `${curScope() === "tv" ? "Most recently finished first" : "Most recently watched first"}${narrow.matches || $("#listcard").classList.contains("posters") ? "" : " · click a column to sort"} · click a bar in Overview to filter`;
+    : `${curScope() === "tv" ? "Most recently finished first" : "Most recently watched first"}${narrow.matches || ["posters", "calendar"].includes(listLook()[curScope()]) ? "" : " · click a column to sort"} · click a bar in Overview to filter`;
   $("#search").placeholder = `Search ${view.title.toLowerCase()}…`;
   renderWatchingMovies();
   // Phones hide the column headers, so sorting moves into a menu.
