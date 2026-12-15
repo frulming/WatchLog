@@ -76,7 +76,8 @@
    "type": "TV",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/aHpTmNU2wLHokoVpzcnh2VQBJOI.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 10.0
   },
   {
    "tmdb": "6971",
@@ -17562,7 +17563,7 @@
    "year": "2016",
    "poster": "https://image.tmdb.org/t/p/w342/sk3FZgh3sRrmr8vyhaitNobMcfh.jpg",
    "date": "2026-12-14",
-   "rating": 6.0
+   "rating": 5.0
   },
   {
    "tmdb": "284052",
@@ -17580,7 +17581,7 @@
    "year": "2016",
    "poster": "https://image.tmdb.org/t/p/w342/9S50foUIYGwiNPWOxi1WJF6IPwI.jpg",
    "date": "2026-12-14",
-   "rating": 6.0
+   "rating": 3.0
   },
   {
    "tmdb": "533535",
@@ -17597,7 +17598,8 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/wMcyFfKcJneVgcHxWYiQNUNHUsq.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 10.0
   },
   {
    "tmdb": "365222",
@@ -17605,7 +17607,8 @@
    "type": "Movie",
    "year": "2015",
    "poster": "https://image.tmdb.org/t/p/w342/8PvinaGEqzf1rrfFAxiXujJnCtI.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 10.0
   },
   {
    "tmdb": "1213",
@@ -17613,7 +17616,8 @@
    "type": "Movie",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/6ojHgqtIR41O2qLKa7LFUVj0cZa.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 6.0
   },
   {
    "tmdb": "318846",
@@ -17629,7 +17633,8 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/oOleziEempUPu96jkGs0Pj6tKxj.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 9.0
   },
   {
    "tmdb": "4604",
