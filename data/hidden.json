@@ -837,16 +837,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "65466",
-   "title": "Marseille",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/mZgqnJpfmPka87GFHfuVrllxLOV.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "47523",
    "title": "A Young Doctor's Notebook",
    "type": "TV",
@@ -854,7 +844,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/vIq5UiskJjBFOPKXz8EgxQgGPSR.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 8.0
   },
   {
    "tmdb": "63804",
