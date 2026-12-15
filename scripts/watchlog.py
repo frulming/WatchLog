@@ -1633,6 +1633,86 @@ def poster_options(only=None):
     return len(store.get(only[0], [])) if only else 0
 
 
+def award_winners(qid):
+    """[{imdb, tmdb, t, y, w}] films that won an award (Wikidata), w = the year it won."""
+    q = """SELECT ?imdb ?tmdb ?filmLabel (MIN(YEAR(?rel)) AS ?y) (MIN(YEAR(?when)) AS ?w) WHERE {
+      ?film p:P166 ?st . ?st ps:P166 wd:%s .
+      OPTIONAL { ?st pq:P585 ?when } OPTIONAL { ?film wdt:P577 ?rel }
+      ?film wdt:P345 ?imdb . FILTER(STRSTARTS(?imdb, "tt")) OPTIONAL { ?film wdt:P4947 ?tmdb }
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+    } GROUP BY ?imdb ?tmdb ?filmLabel""" % qid
+    rows = (wikidata(q).get("results") or {}).get("bindings") or []
+    val = lambda r, k: (r.get(k) or {}).get("value", "")
+    out = {}
+    for r in rows:
+        k = val(r, "imdb")
+        if k not in out:
+            out[k] = {"imdb": k, "tmdb": val(r, "tmdb"), "t": val(r, "filmLabel"), "y": val(r, "y"), "w": val(r, "w") or val(r, "y")}
+    return list(out.values())
+
+
+def milestones(force=False):
+    """Famous lists for Lists → Milestones: their films with posters and where they stream (refreshed monthly)."""
+    if not TMDB_KEY:
+        print("Milestones: no TMDB key.")
+        return
+    store = load_json(MILESTONES_JSON)
+    try:
+        age = (today() - datetime.date.fromisoformat(store.get("updated", ""))).days
+    except ValueError:
+        age = 999
+    if not force and age < MILESTONES_EVERY_DAYS and store.get("lists"):
+        print(f"Milestones: updated {age} day(s) ago; next update in {MILESTONES_EVERY_DAYS - age}.")
+        return
+    old = {x.get("imdb") or f"tmdb:{x.get('tmdb')}": x for l in store.get("lists") or [] for x in l.get("items") or []}
+    lists = []
+    for lid, name, src in MILESTONE_LISTS:
+        try:
+            if src.startswith("tmdb:"):
+                items = []
+                for page in range(1, 14):
+                    for m in (tmdb("/movie/top_rated", page=page) or {}).get("results") or []:
+                        items.append({"imdb": "", "tmdb": str(m.get("id", "")), "t": m.get("title", ""), "y": (m.get("release_date") or "")[:4],
+                                      "p": f"https://image.tmdb.org/t/p/w342{m['poster_path']}" if m.get("poster_path") else ""})
+                    time.sleep(0.05)
+                items = items[:250]
+            else:
+                items = award_winners(src)
+        except Exception as e:                              # one list failing keeps the rest (and its old copy)
+            print(f"Milestones: {name}: {e}")
+            prev = next((l for l in store.get("lists") or [] if l.get("id") == lid), None)
+            if prev:
+                lists.append(prev)
+            continue
+        for x in items:                                    # poster, IMDb ID and services, from TMDB
+            info = None
+            try:
+                tid = x["tmdb"]
+                if not tid and x["imdb"]:
+                    f = (tmdb(f"/find/{x['imdb']}", external_source="imdb_id") or {}).get("movie_results") or []
+                    tid = str(f[0]["id"]) if f else ""
+                    x["tmdb"] = tid
+                info = tmdb_details("movie", tid) if tid else None
+                time.sleep(0.03)
+            except Exception as e:
+                print(f"Milestones: {x.get('t')}: {e}")
+            if info:
+                x["imdb"] = x["imdb"] or info.get("imdb", "")
+                x["p"] = x.get("p") or info.get("poster", "")
+                x["s"] = [v for v in (info.get("streaming") or "").split("; ") if v]
+                x["y"] = x["y"] or info.get("year", "")
+            else:
+                prev = old.get(x["imdb"] or f"tmdb:{x['tmdb']}") or {}
+                x.setdefault("p", prev.get("p", "")); x.setdefault("s", prev.get("s", []))
+        if not src.startswith("tmdb:"):                    # award lists newest first; Top 250 stays in rank order
+            items.sort(key=lambda x: (x.get("w") or x.get("y") or "0"), reverse=True)
+        lists.append({"id": lid, "name": name, "items": items})
+        print(f"Milestones: {name}: {len(items)} films.")
+    with open(MILESTONES_JSON, "w", encoding="utf-8") as f:
+        json.dump({"updated": today().isoformat(), "lists": lists}, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
+
+
 def year_summary(y):
     """The year in a few lines, for the January recap. Undated movies count toward 2026 (the year before dates were kept)."""
     in_year = lambda d: d[:4] == str(y)
@@ -1824,7 +1904,12 @@ DETAILS_JSON = os.path.join(DATA, "details.json")
 SIMILAR_JSON = os.path.join(DATA, "details-similar.json")   # "More like this" lists, split out so the page loads faster
 LEAVING_POSTERS_JSON = os.path.join(DATA, "leaving-posters.json")
 PLAY_POSTERS_JSON = os.path.join(DATA, "play-posters.json")
-POSTERS_ALT_JSON = os.path.join(DATA, "posters-alt.json")   # other posters TMDB has for a title (for "Change poster")
+POSTERS_ALT_JSON = os.path.join(DATA, "posters-alt.json")
+MILESTONES_JSON = os.path.join(DATA, "milestones.json")       # famous lists (Lists → Milestones)
+MILESTONES_EVERY_DAYS = 30
+# id, name, and where it comes from: an award's Wikidata item (its winners), or TMDB's top-rated list.
+MILESTONE_LISTS = [("bestpic", "Best Picture winners", "Q102427"), ("palme", "Palme d'Or winners", "Q179808"),
+                   ("goldenlion", "Golden Lion winners", "Q209459"), ("tmdb250", "TMDB Top 250", "tmdb:top_rated")]   # other posters TMDB has for a title (for "Change poster")
 POSTER_OPTIONS_PER_RUN = 300
 DETAILS_PER_RUN = 300           # new lookups per run; the rest are picked up next time
 DETAILS_RETRY_DAYS = 30         # titles TMDB/OMDb didn't know are retried after this
@@ -3666,6 +3751,8 @@ if __name__ == "__main__":
         new_seasons()
     elif "--awards" in sys.argv:
         awards()
+    elif "--milestones" in sys.argv:
+        milestones(force="--force" in sys.argv)
     elif "--poster-options" in sys.argv:
         poster_options()
     elif "--rewatch" in sys.argv:
