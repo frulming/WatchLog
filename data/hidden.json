@@ -1343,47 +1343,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/qQSzVcMWMTNzkfhcz6uQUwbV9bg.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "3488",
-   "title": "The Richard Pryor Show",
-   "type": "TV",
-   "year": "1977",
-   "poster": "https://image.tmdb.org/t/p/w342/2IBy0o8vXJMC6B9udLVLkrIvlUB.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "96425",
-   "title": "The Neighbor",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/6UXK97fEBhEq4GGNVcAX8zl78LO.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "32125",
-   "title": "Burnistoun",
-   "type": "TV",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/3k1aC1GhcgH1T8NHB2kIXvSDKC2.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "32056",
-   "title": "Limmy's Show!",
-   "type": "TV",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/d8u5CpV3yRmTEXO8TdXcjST6mei.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 8.0
   },
   {
    "tmdb": "58460",
@@ -1393,7 +1354,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/xakwzUwWvGSViFdBqznQ6JwAq9T.jpg",
    "date": "2026-12-14",
    "of": 5,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "73126",
@@ -1403,7 +1365,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/hMbVY6f4zfUcX0xf2jo3xZFdrMp.jpg",
    "date": "2026-12-14",
    "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "64513",
@@ -1413,7 +1376,11 @@
    "poster": "https://image.tmdb.org/t/p/w342/dtIS3Qk8ny1FWQLiuJ77MTDX5bZ.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1
+   ],
+   "rating": 10.0
   },
   {
    "tmdb": "97062",
