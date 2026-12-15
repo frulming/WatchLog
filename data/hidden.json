@@ -641,7 +641,8 @@
    "seasons": [
     1,
     2
-   ]
+   ],
+   "rating": 8.0
   },
   {
    "tmdb": "33852",
@@ -1229,36 +1230,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "44037",
-   "title": "The Hollow Crown",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/1Q8m6nI5m66DjnQ5V661anWqpVu.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "1181",
-   "title": "American Experience",
-   "type": "TV",
-   "year": "1988",
-   "poster": "https://image.tmdb.org/t/p/w342/lEnbc7LXmutB4am7XovZDPd5esT.jpg",
-   "date": "2026-12-14",
-   "of": 37,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "61676",
-   "title": "Battle Creek",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/5oqPaAiwflr1o4PlNvkAGRC9DCX.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "13579",
    "title": "The Blue Planet",
    "type": "TV",
@@ -1266,7 +1237,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/jiedd3kJ2Xr4y05CdFCbu0vQPiD.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "1044",
@@ -1276,7 +1248,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/bNcNxUtZ520d5de5s78onoiSiwQ.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "81002",
@@ -1286,7 +1259,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/xVoC5uann78Oi7be3VldMbk3hPV.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 7.0
   },
   {
    "tmdb": "47323",
