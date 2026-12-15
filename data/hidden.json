@@ -403,7 +403,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/ckQE1aLYQkRpp2HmHljiELAiOr1.jpg",
    "date": "2026-12-14",
    "of": 7,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 6.0
   },
   {
    "tmdb": "9980",
@@ -685,16 +686,6 @@
    "type": "TV",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/jyqi5BkDoKKIA2WAoz3HBtRHld3.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "17149",
-   "title": "Vampire Knight",
-   "type": "TV",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/eqloipTo5S791bD6zHegJbs2BBV.jpg",
    "date": "2026-12-14",
    "of": 2,
    "of_d": "2026-12-15"
