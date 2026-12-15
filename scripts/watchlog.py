@@ -352,7 +352,7 @@ def kind_of(issue):
     for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
-                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("save top:", "save-top"), ("rate seen:", "rate-seen"), ("import history:", "import-history"), ("update settings:", "settings"),
+                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("save top:", "save-top"), ("rate seen:", "rate-seen"), ("rate entry:", "rate-entry"), ("import history:", "import-history"), ("update settings:", "settings"),
                          ("dismiss suggestion:", "dismiss-suggestion"), ("unhide suggestion:", "unhide-suggestion"), ("save push:", "save-push"), ("save list:", "save-list"),
                          ("delete list:", "delete-list"), ("save likes:", "save-likes"),
                          ("import letterboxd:", "import-letterboxd")):
@@ -576,6 +576,22 @@ def find_row(rows, form, keys, what):
     if not hits:
         raise Problem(f"I couldn't find that {what}. It may have been changed since the page loaded. Refresh the dashboard and try again.")
     raise Problem(f"There are {len(hits)} identical {what} entries, so I can't tell which one you meant. Edit the CSV directly.")
+
+
+def rate_entry(form):
+    """Change just the rating of a movie or TV season in your log (the stars in a details window)."""
+    tv = (form.get("Kind") or "").strip().lower() in ("tv", "season")
+    path, header = (TV_CSV, TV_HEADER) if tv else (MOVIES_CSV, MOVIE_HEADER)
+    keys = TV_KEYS if tv else {k: v for k, v in MOVIE_KEYS.items() if k != "Rating"}   # match without the old rating
+    rows = read_csv(path, header)
+    i = find_row(rows, form, keys, "TV season" if tv else "movie")
+    r = rows[i]
+    finished = tv and r[4] == "Finished"
+    rating = parse_rating(form.get("Rating", ""), required=finished or not tv)
+    r[5 if tv else 3] = rating
+    write_csv(path, header, rows)
+    what = f"{r[0]} season {r[1]}" if tv else r[0]
+    return f"✅ Rated **{what}**: {rating}/10." if rating else f"✅ Cleared the rating for **{what}**."
 
 
 def edit_movie(form):
@@ -1776,7 +1792,7 @@ def from_issue():
     handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv, "finish-movie": finish_movie,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
-               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions, "save-top": save_top, "rate-seen": rate_seen, "import-history": import_history,
+               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions, "save-top": save_top, "rate-seen": rate_seen, "rate-entry": rate_entry, "import-history": import_history,
                "settings": update_settings, "dismiss-suggestion": dismiss_suggestion, "unhide-suggestion": unhide_suggestion, "save-push": save_push,
                "save-list": save_list, "delete-list": delete_list, "save-likes": save_likes,
                "import-letterboxd": import_letterboxd}.get(kind)
