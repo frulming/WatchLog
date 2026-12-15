@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "movies": {
   "tt0057546": {
    "digital": "",
@@ -327,7 +327,7 @@
   },
   "tt34385689": {
    "digital": "2026-12-15",
-   "status": "now",
+   "status": "digital",
    "theatrical": "2026-11-25",
    "title": "Paper Tiger"
   },
