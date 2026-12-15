@@ -1506,6 +1506,40 @@ def unhide_suggestion(form):
 
 
 SEEN_SEASONS_PER_RUN = 250
+SEEN_DETAILS_JSON = os.path.join(DATA, "details-seen.json")
+SEEN_DETAILS_PER_RUN = 400
+
+
+def details_seen():
+    """Plot, cast, trailer and IMDb link for titles on Seen it, so their details windows aren't empty. Kept in
+    data/details-seen.json (loaded only when you open one); a few hundred a day, newest first."""
+    if not TMDB_KEY:
+        return
+    main, extra = load_json(DETAILS_JSON) or {}, load_json(EXTRA_JSON) or {}
+    store = load_json(SEEN_DETAILS_JSON) or {}
+    wanted = {}
+    for e in sorted(load_hidden()["seen"], key=lambda e: e.get("date") or "", reverse=True):
+        kind, tid = ("tv" if e.get("type") == "TV" else "movie"), str(e.get("tmdb") or "")
+        k = detail_key("", kind, tid) if tid.isdigit() else ""
+        if k and k not in main and k not in extra:
+            wanted[k] = (kind, tid)
+    retry = (today() - datetime.timedelta(days=DETAILS_RETRY_DAYS)).isoformat()
+    todo = [k for k in wanted if k not in store or (not store[k].get("plot") and store[k].get("fetched", "") < retry)][:SEEN_DETAILS_PER_RUN]
+    for k in todo:
+        kind, tid = wanted[k]
+        try:
+            info = fetch_details(kind, "", tid, basics=True)
+        except Exception as ex:
+            print(f"Seen it details: {k}: {ex}")
+            continue
+        info["fetched"] = today().isoformat()
+        store[k] = info
+        time.sleep(0.03)
+    store = {k: store[k] for k in sorted(store) if k in wanted}
+    with open(SEEN_DETAILS_JSON, "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        f.write("\n")
+    print(f"Seen it details: {len(todo)} fetched, {len(store)} of {len(wanted)} kept.")
 
 
 def seen_show_lengths():
@@ -3828,6 +3862,7 @@ if __name__ == "__main__":
     elif "--hidden" in sys.argv:
         hidden_backfill()
         seen_show_lengths()
+        details_seen()
     elif "--details-extra" in sys.argv:
         details_extra()
     elif "--leaving" in sys.argv:
