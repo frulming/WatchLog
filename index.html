@@ -297,6 +297,16 @@
   .dir-missed { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 110px)); gap: 10px; }
   @media (max-width: 640px) { .dir-row { grid-template-columns: 1fr; } }
   .fix-list { display: flex; flex-direction: column; }
+  .bar-avg { color: #c98a12; font-weight: 600; margin-left: 4px; font-size: 11px; }
+  .bars.rh-wrap { display: block; }
+  .rhist { display: flex; align-items: flex-end; gap: 6px; padding-top: 6px; width: 100%; }
+  .rh-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; min-width: 0; max-width: 64px; }
+  .rhist .rh-track { width: 100%; height: auto; min-height: 0; display: flex; align-items: flex-end; padding: 0; background: none; border-radius: 4px; }
+  .rhist .bar-track.rh-track { cursor: pointer; }
+  .rh-track:hover .rh-bar, .rh-col.sel .rh-bar { background: var(--series-1-hover); }
+  .rh-col.dim { opacity: .45; }
+  .rh-bar { width: 100%; background: var(--series-1); border-radius: 4px 4px 0 0; transition: height .25s; }
+  .rh-n, .rh-l { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
   .unr-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .unr-bar .tiny { margin: 0; flex: 1 1 260px; }
   .unr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; margin-top: 12px; }
@@ -382,7 +392,7 @@
   /* Loading placeholders */
   .skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 14px 12px; margin-top: 8px; }
   .skel { display: flex; flex-direction: column; gap: 6px; }
-  .skel i, .skel b { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--border) 0%, color-mix(in srgb, var(--border) 40%, transparent) 50%, var(--border) 100%); background-size: 200% 100%; animation: skel 1.2s ease-in-out infinite; }
+  .skel i, .skel b { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--border) 0%, color-mix(in srgb, var(--border) 40%, transparent) 50%, var(--border) 100%); background-size: 200% 100%; animation: skel 1.2s ease-in-out 8; }
   .skel i { aspect-ratio: 2 / 3; } .skel b { height: 10px; width: 80%; } .skel b + b { width: 50%; }
   @keyframes skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
   @media (prefers-reduced-motion: reduce) { .skel i, .skel b { animation: none; } }
@@ -1143,13 +1153,14 @@
   /* Poster mosaic */
   #mosaic { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
   #mosaic .mz { position: absolute; inset: -8%; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); grid-auto-rows: 180px; gap: 6px;
-                transform: rotate(-4deg); filter: blur(1.5px) saturate(.9); }
+                transform: rotate(-4deg); filter: blur(1.5px) saturate(.9); contain: strict; will-change: transform; }
   #mosaic img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; opacity: 0; transition: opacity .6s; }
   #mosaic img.in { opacity: 1; }
   body.bg-mosaic::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse at 50% 30%, var(--mosaic-veil), var(--mosaic-veil-edge) 70%); }
-  body.bg-mosaic .card, body.bg-mosaic .kpi, body.bg-mosaic .tabs:not(.mini) {
-    background: var(--glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  /* No live backdrop-filter: blurring the poster wall behind every card on each scroll made Chrome flag the tab as
+     using extra resources. The wall is already blurred, so a slightly more solid card looks the same. */
+  body.bg-mosaic .card, body.bg-mosaic .kpi, body.bg-mosaic .tabs:not(.mini) { background: color-mix(in srgb, var(--surface-1) 90%, transparent); }
   @media (max-width: 760px) {
     #mosaic .mz { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); grid-auto-rows: 126px; gap: 4px; filter: saturate(.9); }
     body.bg-mosaic .card, body.bg-mosaic .kpi, body.bg-mosaic .tabs:not(.mini) {
@@ -2040,7 +2051,8 @@ const DIMS = {
   status:  { name: "Status",  get: i => i.status, order: ["New", "Unsure", "Rewatch"] },
   outcome: { name: "Outcome", get: i => i.state, order: ["Finished", "Dropped"] },
   decade:  { name: "Decade",  get: i => i.decade, label: v => `${v}s`, sort: (a, b) => a - b },
-  rating:  { name: "Rating",  get: i => Number.isFinite(i.rating) ? i.rating : null, sort: (a, b) => b - a },
+  // In half-star steps (a 7.3 counts as 3.5★), so the Ratings chart has one column per half star.
+  rating:  { name: "Rating",  get: i => Number.isFinite(i.rating) ? Math.round(i.rating) : null, label: v => `${v / 2}★`, sort: (a, b) => b - a },
   country: { name: "Country", get: i => i.country || "Not set yet", byCount: true, last: "Not set yet" },
   month:   { name: "Month",   get: i => i.date ? i.date.getMonth() : null, label: v => MONTHS[v], fill: () => monthsFor(state.year) },
   genre:    { name: "Genre",    get: i => i.genres && i.genres.length ? i.genres : null, byCount: true },
@@ -5313,6 +5325,24 @@ function toggleFilter(dim, value, label) {
   $("#listcard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+// Ratings as a column chart, lowest to highest (half-star steps), like Letterboxd's ratings spread.
+function ratingHist(entries, total, word, isSel, sel) {
+  const byV = new Map(entries.filter(e => e.value != null).map((e, i) => [e.value, { e, i: entries.indexOf(e) }]));
+  const vals = [...byV.keys()];
+  if (!vals.length) return "";
+  const lo = Math.min(...vals), hi = Math.max(...vals), max = Math.max(1, ...vals.map(v => byV.get(v).e.count)), H = 120;
+  const cols = [];
+  for (let v = lo; v <= hi; v++) {
+    const x = byV.get(v), c = x ? x.e.count : 0, stars = String(v / 2);
+    cols.push(`<div class="rh-col${x && sel ? (isSel(x.e) ? " sel" : " dim") : ""}">
+      <span class="rh-n">${c ? fmt(c) : ""}</span>
+      ${x ? `<div class="bar-track rh-track" tabindex="0" role="button" aria-pressed="${isSel(x.e)}" data-i="${x.i}" aria-label="${esc(`${stars} stars: ${plural(c, word)}`)}"
+        data-tip="<strong>${esc(stars)}★</strong><span>${plural(c, word)} · ${(total ? c / total * 100 : 0).toFixed(1)}%<br>${isSel(x.e) ? "Click to close" : "Click to see them"}</span>">`
+        : `<div class="rh-track">`}<div class="rh-bar" style="height:${c ? Math.max(3, Math.round(c / max * H)) : 0}px"></div></div>
+      <span class="rh-l">${stars}</span></div>`);
+  }
+  return `<div class="rhist">${cols.join("")}</div>`;
+}
 function renderPanel(el, { dim, title, note }, items) {
   const entries = entriesFor(dim, items), total = items.length;
   const max = Math.max(1, ...entries.map(e => e.count));
@@ -5325,15 +5355,22 @@ function renderPanel(el, { dim, title, note }, items) {
     const m = items.filter(i => i.kind === "movie" && hasValue(DIMS[dim].get(i), e.value)).length;
     return e.count && dim !== "type" ? `<br>${plural(m, "movie")}, ${plural(e.count - m, "season")}` : "";
   };
-  const bars = entries.map((e, i) => {
-    const pct = total ? e.count / total * 100 : 0;
+  // How you rate each genre / decade / country / director / actor: your average, as stars, after the count.
+  const AVG_DIMS = ["genre", "decade", "country", "director", "actor"];
+  const avgOf = e => {
+    if (!AVG_DIMS.includes(dim)) return null;
+    const r = items.filter(i => Number.isFinite(i.rating) && hasValue(DIMS[dim].get(i), e.value)).map(i => i.rating);
+    return r.length >= 2 ? r.reduce((t, x) => t + x, 0) / r.length : null;
+  };
+  const bars = dim === "rating" ? ratingHist(entries, total, word, isSel, sel) : entries.map((e, i) => {
+    const pct = total ? e.count / total * 100 : 0, avg = avgOf(e);
     return `<div class="bar-row${sel ? (isSel(e) ? " sel" : " dim") : ""}">
       <div class="bar-label">${esc(e.label)}</div>
       <div class="bar-track" tabindex="0" role="button" aria-pressed="${isSel(e)}" data-i="${i}"
            aria-label="${esc(`${e.label}: ${plural(e.count, word)}. ${isSel(e) ? "Shown below, click to close" : "Click to see them"}`)}"
            data-tip="<strong>${esc(esc(e.label))}</strong><span>${plural(e.count, word)} · ${pct.toFixed(1)}%${breakdown(e)}<br>${isSel(e) ? "Click to close" : "Click to see them"}</span>">
         <div class="bar${e.count ? "" : " zero"}" style="width:${(e.count / max * 85).toFixed(2)}%"></div>
-        <span class="bar-val">${fmt(e.count)}</span>
+        <span class="bar-val">${fmt(e.count)}${avg != null ? ` <span class="bar-avg" title="Your average rating">${(avg / 2).toFixed(1)}★</span>` : ""}</span>
       </div></div>`;
   }).join("");
   let picked = "";
@@ -5351,8 +5388,11 @@ function renderPanel(el, { dim, title, note }, items) {
         <button class="x" type="button" data-pick-close aria-label="Close">×</button></div>
       <div class="pick-grid">${hits.map(tile).join("")}</div></div>`;
   }
-  el.innerHTML = `<div class="card-head"><div><h2>${esc(title)}</h2>${note ? `<p class="note">${esc(note)}</p>` : ""}</div></div>
-    <div class="bars" role="list">${bars}</div>${picked}`;
+  const rated = dim === "rating" ? items.filter(i => Number.isFinite(i.rating)) : [];
+  const nt = dim === "rating" && rated.length ? `Average ${(rated.reduce((t, i) => t + i.rating, 0) / rated.length / 2).toFixed(1)}★ · click a bar to see them`
+    : AVG_DIMS.includes(dim) ? [note, "★ = your average"].filter(Boolean).join(" · ") : note;
+  el.innerHTML = `<div class="card-head"><div><h2>${esc(title)}</h2>${nt ? `<p class="note">${esc(nt)}</p>` : ""}</div></div>
+    <div class="bars${dim === "rating" ? " rh-wrap" : ""}" role="list">${bars}</div>${picked}`;
   const rerenderCharts = () => document.querySelectorAll("#panels .chart").forEach(c => c._panel && renderPanel(c, c._panel, c._items));
   const pick = n => {
     hideTip(); const e = entries[+n.dataset.i];
@@ -5475,19 +5515,37 @@ document.querySelectorAll("#lv-toggle [data-lv]").forEach(b => b.onclick = () =>
 $("#m-sort").onchange = e => { const ss = sortState[curScope()], [k, a] = e.target.value.split(":"); ss.key = k || undefined; ss.asc = a === "1"; render(); };
 
 // ---------- Data ----------
+// data/version.txt (written when the site is published) changes only when your data does. Data files are fetched
+// as file?v=<version>: the browser reuses its copy until the data changes, and never gets a stale one after a save.
+let dataVersion = "";
+async function checkVersion() {
+  try { const r = await fetch(`data/version.txt?t=${Date.now()}`, { cache: "no-store" }); dataVersion = r.ok ? (await r.text()).trim().slice(0, 64) : ""; }
+  catch { dataVersion = ""; }
+  return dataVersion;
+}
 async function fetchText(path) {
-  const r = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" });
+  const r = await fetch(dataVersion ? `${path}?v=${encodeURIComponent(dataVersion)}` : `${path}?t=${Date.now()}`, dataVersion ? {} : { cache: "no-store" });
   if (r.status === 404) return "";
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
   return r.text();
 }
-async function loadData() {
+// One load at a time (saves finishing together share it).
+let loading = null;
+function loadData() {
+  if (!loading) loading = loadDataNow().finally(() => { loading = null; });
+  return loading;
+}
+async function loadDataNow() {
+  await checkVersion();
   const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp, aw, rw, tp] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
     fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => ""),
     fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => ""), fetchText("data/collections.json").catch(() => ""),
     fetchText("data/theaters.json").catch(() => ""), fetchText("data/likes.json").catch(() => ""), fetchText("data/leaving.json").catch(() => ""), fetchText("data/hidden.json").catch(() => ""), fetchText("data/jellyfin-plays.json").catch(() => ""),
     fetchText("data/awards.json").catch(() => ""), fetchText("data/rewatch.json").catch(() => ""), fetchText("data/top10.json").catch(() => "")]);
+  // Nothing new (a reload, or a check while a save is still running): keep the page exactly as it is.
+  const text = [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp, aw, rw, tp].join("\u0000");
+  if (text === lastText && (movies.length || seasons.length)) return lastText;
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -5525,7 +5583,7 @@ async function loadData() {
     for (const k of Object.keys(pp)) if (((settings.posters || {})[k] || "") === pp[k]) delete pp[k];
     localStorage.setItem("watchlog-poster-pending", JSON.stringify(pp));
   } catch {}
-  lastText = mt + "\u0000" + tt + "\u0000" + wt + "\u0000" + st + "\u0000" + gt + "\u0000" + dt + "\u0000" + jt + "\u0000" + at + "\u0000" + nt + "\u0000" + lt + "\u0000" + ct + "\u0000" + th + "\u0000" + lk + "\u0000" + lv + "\u0000" + hd + "\u0000" + jp;
+  lastText = text;
   const allMovies = toMovies(mt);
   movies = allMovies.filter(m => m.state !== "Watching");          // only finished movies count anywhere
   moviesWatching = allMovies.filter(m => m.state === "Watching");
@@ -5697,6 +5755,51 @@ $("#just-added").addEventListener("cancel", () => clearTimeout(justAdded.t));
 (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { tapesImg.src = "return-tapes.gif"; if (slug) $("#bye-vid").preload = "auto"; if (slug && !getToken()) new Image().src = "magic-word.gif"; });
 
 // Activity feed: follow the automation's comment, then wait for the redeploy.
+// Waiting on saves, shared by every "Saving…" box: one GitHub call every 5 seconds for all of them (not one each),
+// then one tiny version check every 6 seconds until the published site has the new data.
+const issueWaits = new Map();       // issue number → { resolve, since, tries }
+let issueTimer = null;
+function watchIssue(num) {
+  return new Promise(resolve => {
+    issueWaits.set(num, { resolve, since: Date.now(), tries: 0 });
+    if (!issueTimer) issueTimer = setTimeout(pollIssues, 5000);
+  });
+}
+async function pollIssues() {
+  issueTimer = null;
+  if (!issueWaits.size) return;
+  try {
+    const since = new Date(Math.min(...[...issueWaits.values()].map(w => w.since)) - 120000).toISOString();
+    const list = await gh(`/issues?state=all&sort=updated&direction=desc&per_page=100&since=${encodeURIComponent(since)}`);
+    const byNum = new Map((Array.isArray(list) ? list : []).map(x => [x.number, x]));
+    await Promise.all([...issueWaits.entries()].map(async ([num, w]) => {
+      w.tries++;
+      const x = byNum.get(num);
+      if (x && x.comments > 0) {
+        const c = await gh(`/issues/${num}/comments`), last = c.length ? c[c.length - 1].body : "";
+        if (last.startsWith("❌") || last.startsWith("✅")) { issueWaits.delete(num); w.resolve(last); return; }
+      }
+      if (w.tries >= 48) { issueWaits.delete(num); w.resolve(""); }      // about 4 minutes
+    }));
+  } catch {}
+  if (issueWaits.size) issueTimer = setTimeout(pollIssues, document.hidden ? 15000 : 5000);    // slower in a background tab
+}
+let dataWait = null;
+function waitForNewData(before) {
+  if (lastText !== before) return Promise.resolve(true);
+  if (!dataWait) dataWait = (async () => {
+    let v0 = dataVersion;
+    for (let i = 0; i < 50; i++) {             // about 5 minutes
+      await new Promise(r => setTimeout(r, document.hidden ? 15000 : 6000));
+      const v = await checkVersion();
+      if (v && v === v0) continue;              // site not republished yet: nothing to download
+      v0 = v;
+      try { await loadData(); } catch {}
+      if (lastText !== before) break;
+    }
+  })().finally(() => { dataWait = null; });
+  return dataWait.then(() => lastText !== before);
+}
 function follow(num, what) {
   const box = document.createElement("div"); box.className = "act";
   const link = `https://github.com/${slug}/issues/${num}`;
@@ -5706,18 +5809,12 @@ function follow(num, what) {
   const set = (html, cls) => { box.className = "act" + (cls ? " " + cls : ""); box.querySelector(".txt").innerHTML = html; };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   (async () => {
-    let done = "";
-    for (let i = 0; i < 40 && !done; i++) {
-      await sleep(5000);
-      try {
-        const c = await gh(`/issues/${num}/comments`), last = c.length ? c[c.length - 1].body : "";
-        if (last.startsWith("❌")) {
-          set(`<b>${esc(what)}</b> wasn't saved: ${esc(last.replace(/^❌\s*Couldn't save this:\s*/, "").split("\n")[0])} <a href="${link}" target="_blank" rel="noopener">Open on GitHub</a>`, "err");
-          return;
-        }
-        if (last.startsWith("✅")) done = last;
-      } catch {}
+    const last = await watchIssue(num);
+    if (last.startsWith("❌")) {
+      set(`<b>${esc(what)}</b> wasn't saved: ${esc(last.replace(/^❌\s*Couldn't save this:\s*/, "").split("\n")[0])} <a href="${link}" target="_blank" rel="noopener">Open on GitHub</a>`, "err");
+      return;
     }
+    const done = last.startsWith("✅") ? last : "";
     if (!done) { set(`Still working on <b>${esc(what)}</b>. <a href="${link}" target="_blank" rel="noopener">Check on GitHub</a>`); return; }
     const first = done.split("\n")[0].replace(/^✅\s*/, "").replace(/\*\*/g, "");
     const mt = done.match(/Matched on IMDb: \[(.*?)\]\((https:\/\/www\.imdb\.com\/title\/tt\d+\/)\)/);
@@ -5727,10 +5824,7 @@ function follow(num, what) {
     if (/Nothing changed\./.test(first)) { set(detail, "ok"); autoHide(box); return; }
     set(`${detail}<br><span class="dim">Updating the dashboard…</span>`, "ok");
     const before = lastText;
-    for (let i = 0; i < 30; i++) {
-      await sleep(10000);
-      try { if ((await loadData()) !== before) { set(`${detail}<br><span class="dim">It's on the dashboard.</span>`, "ok"); autoHide(box); return; } } catch {}
-    }
+    if (await waitForNewData(before)) { set(`${detail}<br><span class="dim">It's on the dashboard.</span>`, "ok"); autoHide(box); return; }
     set(`${detail}<br><span class="dim">Saved. Refresh the page in a minute to see it.</span>`, "ok"); autoHide(box);
   })();
 }
