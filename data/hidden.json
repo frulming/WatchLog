@@ -168,16 +168,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "60655",
-   "title": "Derek",
-   "type": "TV",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/nfcvAjfV4u6uFtrA9X55nyJjrN7.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "2612",
    "title": "Deadliest Catch",
    "type": "TV",
@@ -239,16 +229,6 @@
    "date": "2026-12-14",
    "rating": 10.0,
    "of": 11,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "34356",
-   "title": "TRON: Uprising",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/dgajee1p38rJo6ndgvJRti4eqcp.jpg",
-   "date": "2026-12-14",
-   "of": 1,
    "of_d": "2026-12-15"
   },
   {
@@ -681,16 +661,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "61415",
-   "title": "Fate/stay night [Unlimited Blade Works]",
-   "type": "TV",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/jyqi5BkDoKKIA2WAoz3HBtRHld3.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "61879",
    "title": "Real Husbands of Hollywood",
    "type": "TV",
@@ -721,16 +691,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "42410",
-   "title": "Durarara!!",
-   "type": "TV",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/rOVSpNPFr62tFKeFuHgPdOXQx3E.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "2723",
    "title": "Samurai Jack",
    "type": "TV",
@@ -738,7 +698,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/ddZ7Q2WZ0xAHkVXYvcEgNGFgVkw.jpg",
    "date": "2026-12-14",
    "of": 5,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "62046",
@@ -761,16 +722,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "88324",
-   "title": "Virgin River",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/oHEqfmSWR4Ex4V4AJyUn8HGHHnt.jpg",
-   "date": "2026-12-14",
-   "of": 7,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "63522",
    "title": "F is for Family",
    "type": "TV",
@@ -781,16 +732,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "55083",
-   "title": "Hostages",
-   "type": "TV",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/uEhRPLvj7LrLWindkC92laYTUTj.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "42004",
    "title": "Comic Book Men",
    "type": "TV",
@@ -798,7 +739,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/z9F78WN0li22U5G2unZ7eJ2jmIK.jpg",
    "date": "2026-12-14",
    "of": 7,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "64439",
