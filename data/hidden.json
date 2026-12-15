@@ -17426,7 +17426,8 @@
    "type": "Movie",
    "year": "2018",
    "poster": "https://image.tmdb.org/t/p/w342/57SZgdugVClIy22rfnANeBJ5KsN.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "rating": 7.0
   },
   {
    "tmdb": "170",
