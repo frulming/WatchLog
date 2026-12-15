@@ -1010,17 +1010,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/fn2wMnrPWIjDMnxIf0H89ZtDehK.jpg",
    "date": "2026-12-14",
    "of": 4,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "69373",
-   "title": "Bill Nye Saves the World",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/6PszgaH7rYC9TaBypZTMw2J603N.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "39983",
@@ -1030,17 +1021,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/vQgFWY1mt4bDiGaoWQ2TJDWiXql.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "66894",
-   "title": "Frequency",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/o8A0dLBJn7JkxJpu8M7wwfLe9Kd.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "1425",
@@ -1050,17 +1032,14 @@
    "poster": "https://image.tmdb.org/t/p/w342/hKWxWjFwnMvkWQawbhvC0Y7ygQ8.jpg",
    "date": "2026-12-14",
    "of": 6,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "4920",
-   "title": "Damages",
-   "type": "TV",
-   "year": "2007",
-   "poster": "https://image.tmdb.org/t/p/w342/bowEbW8Q3Oc02BvHBKTL5gWv9Nx.jpg",
-   "date": "2026-12-14",
-   "of": 5,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "rating": 9.0
   },
   {
    "tmdb": "34415",
@@ -1070,7 +1049,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/3yiwAUNGn1rsPSVmFgVwPVJFtYf.jpg",
    "date": "2026-12-14",
    "of": 4,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "26101",
@@ -1080,7 +1060,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/kgZE2Hx2zCGNJMPbOet9B7IcWbu.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "31497",
@@ -1090,7 +1071,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/w6IAasjDdANmalOWkjKcENhirQR.jpg",
    "date": "2026-12-14",
    "of": 7,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "2317",
@@ -1100,7 +1082,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/57shLTTkHvhLUhyP1t0lNZPoAxD.jpg",
    "date": "2026-12-14",
    "of": 4,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "72671",
