@@ -1522,6 +1522,8 @@ def recap():
             extras.append(f"New to you: {len(movies) - rewatches} of {len(movies)} movies")
         if extras:
             lines += ["- " + "\n- ".join(extras), ""]
+    if start.month == 12:                                   # January 1st: the whole year too
+        lines += year_summary(start.year)
     if watching:
         lines += ["**Still watching:** " + ", ".join(f"{r[0]} S{r[1]}" for r in watching), ""]
     on_mine = [r for r in towatch if any(norm(x) in mine for x in r[8].split(";") if x.strip())] if mine else []
@@ -1543,6 +1545,29 @@ def recap():
     if os.environ.get("NOTIFY_TITLE_FILE"):
         with open(os.environ["NOTIFY_TITLE_FILE"], "w", encoding="utf-8") as f:
             f.write(f"Your {label} recap")
+
+
+def year_summary(y):
+    """The year in a few lines, for the January recap. Undated movies count toward 2026 (the year before dates were kept)."""
+    in_year = lambda d: d[:4] == str(y)
+    mv = [r for r in read_csv(MOVIES_CSV, MOVIE_HEADER) if r[15] != "Watching" and (in_year(r[8]) or (not r[8].strip() and y == 2026))]
+    tv = [r for r in read_csv(TV_CSV, TV_HEADER) if r[4] == "Finished" and in_year(r[3])]
+    if not mv and not tv:
+        return []
+    rate = lambda v: float(v) if re.fullmatch(r"\d+(\.\d+)?", v or "") else -1
+    mins = sum(int(r[12]) for r in mv if r[12].isdigit())
+    new = [r for r in mv if r[5] == "New"]
+    out = [f"## Your {y} in WatchLog", "",
+           f"**{len(mv)} movie{'s' if len(mv) != 1 else ''}**" + (f" ({round(mins / 60)} hours)" if mins else "")
+           + f" and **{len(tv)} TV season{'s' if len(tv) != 1 else ''}**." + (f" {len(new)} of the movies were new to you." if mv else ""), ""]
+    top = sorted(new or mv, key=lambda r: rate(r[3]), reverse=True)[:5]
+    if top:
+        out += ["**Top movies**"] + [f"- {r[0]} ({r[1]}): {r[3]}" for r in top] + [""]
+    toptv = sorted(tv, key=lambda r: rate(r[5]), reverse=True)[:3]
+    if toptv:
+        out += ["**Top seasons**"] + [f"- {r[0]} season {r[1]}: {r[5]}" for r in toptv] + [""]
+    out += [f"Your {y} Top 10 and Year in review are still on the dashboard: pick {y} in the year menu.", ""]
+    return out
 
 
 # ---------- Health check ----------
@@ -2477,6 +2502,21 @@ def sa_poster(show):
     return vp.get("w240") or vp.get("w360") or vp.get("w160") or ""
 
 
+def split_leaving_posters(prev):
+    """Older leaving.json files still carry the long poster links: move them to their own file (the page loads it later)."""
+    rows = prev.get("leaving") or []
+    if not any(x.get("poster") for x in rows):
+        return
+    posters = [x.pop("poster", "") for x in rows]
+    with open(LEAVING_POSTERS_JSON, "w", encoding="utf-8") as f:
+        json.dump({"checked": prev.get("checked", ""), "posters": posters}, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
+    with open(LEAVING_JSON, "w", encoding="utf-8") as f:
+        json.dump(prev, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print(f"Leaving soon: moved {sum(map(bool, posters))} poster links to {os.path.basename(LEAVING_POSTERS_JSON)}.")
+
+
 def leaving():
     if not SA_KEY:
         print("STREAMING_AVAILABILITY_KEY isn't set; skipping Leaving soon. (Free key: rapidapi.com → Streaming Availability.)")
@@ -2490,6 +2530,7 @@ def leaving():
     except ValueError:
         age = 999
     if "--force" not in sys.argv and age < LEAVING_EVERY_DAYS:
+        split_leaving_posters(prev)
         print(f"Leaving soon: checked {age} day(s) ago; next check in {LEAVING_EVERY_DAYS - age} day(s). ({month_used} API requests this month.)")
         return
     if month_used + SA_BUDGET > SA_MONTH_CAP:
