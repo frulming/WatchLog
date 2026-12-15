@@ -5932,6 +5932,9 @@ async function loadDataNow() {
   // Nothing new (a reload, or a check while a save is still running): keep the page exactly as it is.
   const text = [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp, aw, rw, tp].join("\u0000");
   if (text === lastText && (movies.length || seasons.length)) return lastText;
+  // New data: the extra files loaded on demand (details for Franchise/Awards/Leaving titles, "More like this",
+  // Jellyfin posters, Milestones) may be newer too, so fetch them again the next time they're needed.
+  if (lastText) { extraState = ""; simState = ""; ppState = ""; milesState = ""; altPosters = null; }
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
