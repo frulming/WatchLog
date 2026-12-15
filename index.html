@@ -665,6 +665,11 @@
   .lrm:hover { background: var(--bad); }
   #listcard.posters .list-scroll, #listcard.lcal .list-scroll { display: none; }
   #listcard.lcal #m-sort { display: none; }
+  .ny-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; padding: 14px 18px;
+               border: 1px solid color-mix(in srgb, var(--series-1) 45%, var(--border)); border-radius: 12px; background: color-mix(in srgb, var(--series-1) 10%, var(--surface-1)); }
+  .ny-banner[hidden] { display: none; }
+  .ny-banner b { display: block; font-size: 15px; } .ny-banner span { font-size: 13px; color: var(--text-secondary); }
+  .ny-acts { display: flex; gap: 8px; flex-wrap: wrap; }
   .lcal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
   .lcal-head .note { margin: 0; }
   .lcal-grid { max-width: none; gap: 8px; }
@@ -1036,6 +1041,12 @@
   .pk-stage { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; margin-top: 14px; min-height: 225px; }
   .pk-stage img, .pk-stage .thumb { width: 150px; height: 225px; border-radius: 10px; object-fit: cover; box-shadow: 0 6px 18px rgba(0,0,0,.3); display: block; }
   .pk-stage.spinning img, .pk-stage.spinning .thumb { filter: blur(1.5px) saturate(.6); }
+  .pk-alts { display: flex; align-items: flex-end; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .pk-alts .tiny { align-self: center; }
+  .pk-alt { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; border: 0; padding: 0; background: none; cursor: pointer; color: var(--text-secondary); }
+  .pk-alt img, .pk-alt .thumb { width: 56px !important; height: 84px !important; border-radius: 6px; object-fit: cover; box-shadow: none !important; transition: transform .15s; }
+  .pk-alt:hover img { transform: translateY(-2px); }
+  .pk-alt small { font-size: 11px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pk-stage h3 { font-size: 20px; margin: 4px 0 4px; line-height: 1.2; }
   .pk-stage h3 small { font-weight: 500; color: var(--text-secondary); font-size: 15px; }
   .pk-stage .dt-meta { margin-bottom: 8px; }
@@ -1277,6 +1288,7 @@
       <button class="btn ghost" type="button" data-pkb="dismissed">Not interested</button><button class="btn" type="button" id="pkb-done">Done</button></div></div>
     <div class="act act-sum" id="act-sum" hidden><div class="txt"></div><button class="lnk" type="button" id="act-more">Show</button><button class="x" type="button" aria-label="Dismiss all">×</button></div>
   </div>
+  <div class="ny-banner" id="ny-banner" hidden></div>
   <section class="card" id="jfq" hidden></section>
   <section class="card favs" id="favs" hidden></section>
   <section class="card summary" id="summary">
@@ -1603,15 +1615,22 @@
   <div class="dlg">
     <div class="dlg-head"><h2 id="pk-title">What should I watch tonight?</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
     <div class="pk-filters">
-      <div class="tabs mini" role="tablist" aria-label="Type">
+      <div class="tabs mini" role="tablist" aria-label="From">
+        <button class="tab" role="tab" data-pksrc="list">From To Watch</button>
+        <button class="tab" role="tab" data-pksrc="rewatch">Rewatch a favorite</button>
+      </div>
+    </div>
+    <div class="pk-filters">
+      <div class="tabs mini" role="tablist" aria-label="Type" id="pk-type">
         <button class="tab" role="tab" data-pktype="all">Anything</button>
         <button class="tab" role="tab" data-pktype="Movie">Movie</button>
         <button class="tab" role="tab" data-pktype="TV">TV</button>
       </div>
       <div class="tabs mini" role="tablist" aria-label="Length" id="pk-len">
         <button class="tab" role="tab" data-pklen="any">Any<span class="hide-sm"> length</span></button>
-        <button class="tab" role="tab" data-pklen="100">Under 100<span class="hide-sm"> min</span><span class="show-sm">m</span></button>
+        <button class="tab" role="tab" data-pklen="90">Under 90<span class="hide-sm"> min</span><span class="show-sm">m</span></button>
         <button class="tab" role="tab" data-pklen="120">Under 2<span class="hide-sm"> hrs</span><span class="show-sm">h</span></button>
+        <button class="tab" role="tab" data-pklen="ep" id="pk-ep">One episode</button>
       </div>
       <button class="chip off" type="button" id="pk-mine" aria-pressed="false">On my services</button>
       <button class="chip off" type="button" id="pk-next" aria-pressed="false">★ Next up only</button>
@@ -2072,7 +2091,9 @@ function undatedNote(items) {
   return n ? `${plural(n, "movie")} logged before dates were tracked ${n === 1 ? "isn't" : "aren't"} shown here` : "";
 }
 // Every time you've logged the same movie: same IMDb ID, or the same title (and year, when both have one).
-const normTitle = t => (t || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+// Called a lot (every title match), so remember results.
+const _nt = new Map();
+const normTitle = t => { t = t || ""; let v = _nt.get(t); if (v === undefined) { v = t.toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, ""); if (_nt.size > 50000) _nt.clear(); _nt.set(t, v); } return v; };
 function sameMovie(m, q) {
   const a = /^tt\d+$/.test(m.imdb) ? m.imdb : "", b = /^tt\d+$/.test(q.imdb || "") ? q.imdb : "";
   if (a && b) return a === b;
@@ -2169,13 +2190,16 @@ function render() {
   try { history.replaceState(null, "", `#view=${state.view}&year=${state.year}${state.view === "overview" ? "&scope=" + scope : ""}${state.view === "lists" && openListId ? "&list=" + encodeURIComponent(openListId) : ""}`); } catch {}
   document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === state.view)));
   try { syncMoreTab(); } catch {}
-  const bar = $("#viewtabs"), act = [...bar.querySelectorAll('[aria-selected="true"]')].find(t => t.offsetParent);
+  // Keep the chosen tab in view on narrow screens (only when the tab changes: measuring forces a layout).
+  const bar = $("#viewtabs"), act = render.lastView !== state.view ? [...bar.querySelectorAll('[aria-selected="true"]')].find(t => t.offsetParent) : null;
+  render.lastView = state.view;
   if (act && bar.scrollWidth > bar.clientWidth) {
     const left = act.offsetLeft - (bar.clientWidth - act.offsetWidth) / 2;
     if (act.offsetLeft < bar.scrollLeft || act.offsetLeft + act.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left, behavior: "smooth" });
   }
   document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
   $("#summary").hidden = state.view !== "overview";
+  renderNewYear();
   renderFavs();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
@@ -2447,6 +2471,29 @@ function renderSvcReport() {
 }
 
 // ---------- Diary calendar (Overview) ----------
+const emptyListText = () => {
+  const sc = curScope(), none = !VIEWS[sc].items().length;
+  return none ? `Nothing logged in ${state.year}${sc === "movies" ? " (movies)" : sc === "tv" ? " (TV)" : ""} yet.` : "Nothing matches.";
+};
+// ---------- New year ----------
+// Early in a year with nothing logged yet: say so, and link to last year (its Top 10 and Year in review stay editable).
+function renderNewYear() {
+  const el = $("#ny-banner"), y = state.year, now = new Date(), prev = y - 1;
+  const has = yr => movies.some(i => i.countYear === yr) || seasons.some(i => i.countYear === yr && i.state === "Finished");
+  const show = ["all", "movies", "tv", "overview"].includes(state.view) && y === now.getFullYear() && !has(y) && has(prev);
+  el.hidden = !show;
+  if (!show) return;
+  el.innerHTML = `<div><b>Happy new year! Nothing logged in ${y} yet.</b>
+      <span>Your ${prev} is all still here: its Top 10 can still be ranked, and Year in review has the full picture.</span></div>
+    <div class="ny-acts"><button class="btn ghost" type="button" data-ny="review">${prev} Year in review</button><button class="btn ghost" type="button" data-ny="top">Rank your ${prev} Top 10</button></div>`;
+  el.querySelectorAll("[data-ny]").forEach(b => b.onclick = () => {
+    const sec = b.dataset.ny === "top" ? "top10" : "review";
+    state.year = prev; state.view = "overview"; secOpen[sec] = true;
+    Object.values(filters).forEach(f => f.clear()); renderYears(); render();
+    setTimeout(() => { const t = $(`#${sec}`); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+  });
+}
+
 // ---------- Calendar view (Movies / TV) ----------
 // What you watched, day by day: the poster of the best-rated title each day. Same search and filters as the list.
 const lcalMonth = {};          // scope → first day of the month shown
@@ -3707,8 +3754,11 @@ const handledArrivals = new Set();
 const arf = { svc: "all", all: false };
 function visibleArrivals() {
   const today = parseISO(todayISO()), mine = myServices();
-  const known = x => towatch.some(t => (x.imdb && t.imdb === x.imdb) || normTitle(t.title) === normTitle(x.title))
-    || [...movies, ...seasons].some(m => (x.imdb && m.imdb === x.imdb) || (normTitle(m.title) === normTitle(x.title) && (!x.year || !m.year || String(m.year) === String(x.year))));
+  const twIds = new Set(towatch.map(t => t.imdb).filter(Boolean)), twT = new Set(towatch.map(t => normTitle(t.title)));
+  const logIds = new Set(), logT = new Map();
+  for (const m of [...movies, ...seasons]) { if (m.imdb) logIds.add(m.imdb); const k = normTitle(m.title); if (!logT.has(k)) logT.set(k, []); logT.get(k).push(m); }
+  const known = x => (x.imdb && twIds.has(x.imdb)) || twT.has(normTitle(x.title)) || (x.imdb && logIds.has(x.imdb))
+    || (logT.get(normTitle(x.title)) || []).some(m => !x.year || !m.year || String(m.year) === String(x.year));
   return arrivals
     .map(x => ({ ...x, streaming: mine.size ? x.streaming.filter(sv => mine.has(sv.toLowerCase())) : x.streaming }))
     .filter(x => x.week && (today - x.week) / 86400000 <= NEW_MAX_AGE && !handledArrivals.has(x.key) && !known(x))
@@ -4130,8 +4180,21 @@ const go = { scope: "", type: "all" };
 const goOpen = {};      // Leaving soon: which service sections are open ("scope|service")
 const daysUntil = d => Math.round((d - parseISO(todayISO())) / 86400000);
 const sameTitle = (a, b) => isTVItem(a) === isTVItem(b) && (isTVItem(a) ? sameShow(a, b) : sameMovie(a, b));
-const liveLeaving = () => { const t = parseISO(todayISO()); return leavingItems.filter(x => x.date && x.date >= t); };
-const leavingFor = i => liveLeaving().filter(x => sameTitle(x, i)).sort((a, b) => a.date - b.date)[0] || null;
+// Leaving soon titles still to come, indexed by IMDb ID and title so each lookup is quick (worked out once per day/data).
+let _lv = null;
+function leavingIndex() {
+  const day = todayISO();
+  if (_lv && _lv.day === day && _lv.src === leavingItems && _lv.n === leavingItems.length) return _lv;
+  const t = parseISO(day), live = leavingItems.filter(x => x.date && x.date >= t), by = new Map();
+  const add = (k, x) => { if (!by.has(k)) by.set(k, []); by.get(k).push(x); };
+  for (const x of live) { if (/^tt\d+$/.test(x.imdb || "")) add(x.imdb, x); add("t:" + normTitle(x.title), x); }
+  return (_lv = { day, src: leavingItems, n: leavingItems.length, live, by });
+}
+const liveLeaving = () => leavingIndex().live;
+const leavingFor = i => {
+  const ix = leavingIndex(), cand = new Set([...(ix.by.get(i.imdb) || []), ...(ix.by.get("t:" + normTitle(i.title)) || [])]);
+  return [...cand].filter(x => sameTitle(x, i)).sort((a, b) => a.date - b.date)[0] || null;
+};
 const whenLeaving = d => { const n = daysUntil(d); return n <= 0 ? "today" : n === 1 ? "tomorrow" : fmtDate(d, d.getFullYear() !== new Date().getFullYear()); };
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 function leavingBadge(i) {
@@ -4633,7 +4696,19 @@ function noteHidden(x, list) {        // after a Seen it / Not interested click
   p.add.push({ tmdb: String(x.tmdb), list, title: x.title, type: x.type, year: String(x.year || "").slice(0, 4), poster: x.poster || "", date: todayISO(), t: Date.now() });
   saveHidPending(p);
 }
+// With thousands of Seen it titles (a history import) this is slow-ish, and a lot of things ask for it: keep the answer
+// until the lists, your log, To Watch or a pending click change.
+let hidCache = null;
 function hiddenLists() {
+  let raw = ""; try { raw = localStorage.getItem(HID_PENDING) || ""; } catch {}
+  const c = hidCache;
+  if (c && c.raw === raw && c.hd === hiddenData && c.mv === movies && c.ml === movies.length && c.sv === seasons && c.sl === seasons.length && c.tw === towatch && c.tl === towatch.length)
+    return { seen: c.out.seen.slice(), dismissed: c.out.dismissed.slice() };
+  const out = hiddenListsCalc();
+  hidCache = { raw, hd: hiddenData, mv: movies, ml: movies.length, sv: seasons, sl: seasons.length, tw: towatch, tl: towatch.length, out };
+  return { seen: out.seen.slice(), dismissed: out.dismissed.slice() };
+}
+function hiddenListsCalc() {
   const p = hidPending(), undone = new Set(p.undo.map(u => u.tmdb));
   const out = { seen: [], dismissed: [] }, placed = new Set();
   // A pending click is newer than the data: it decides which list a title is on.
@@ -4646,7 +4721,14 @@ function hiddenLists() {
   for (const r of p.rate || []) { const e = out.seen.find(x => String(x.tmdb) === r.tmdb); if (e) { const i = out.seen.indexOf(e); out.seen[i] = { ...e, rating: r.r || undefined }; } }
   // Seen it: drops off once you log it. Not interested: drops off if it's on your To Watch list.
   const item = e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: e.tmdb, poster: e.poster });
-  out.seen = out.seen.filter(e => !related(item(e)).logs.length);
+  // Quick first check by title, then the full match (so an import of thousands stays fast)
+  const loggedM = new Set(movies.map(m => normTitle(m.title))), loggedS = new Set(seasons.map(x => normTitle(x.title)));
+  const loggedIds = new Set([...movies, ...seasons].map(x => x.imdb).filter(Boolean));
+  out.seen = out.seen.filter(e => {
+    const it = item(e), tv = it.type === "TV";
+    if (!(tv ? loggedS : loggedM).has(normTitle(e.title)) && !(e.imdb && loggedIds.has(e.imdb))) return true;
+    return !(tv ? seasons.some(x => sameShow(x, it)) : movies.some(m => sameMovie(m, it)));
+  });
   out.dismissed = out.dismissed.filter(e => !towatch.some(t => sameTitle(t, item(e))));
   for (const k of ["seen", "dismissed"]) out[k].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   return out;
@@ -5007,7 +5089,7 @@ function renderList(view, all, items) {
           <button class="btn ghost" type="button" data-lfinish="${i.row}">Finish</button>
           <button class="btn ghost" type="button" data-ldrop="${i.row}">Drop</button>` : ""}
           <button class="edit-btn" type="button" data-kind="${i.kind}" data-row="${i.row}" aria-label="Edit ${esc(i.title)}${i.kind === "season" ? " season " + i.season : ""}" title="Edit or delete">✎</button></div></td>` : ""}</tr>`).join("") ||
-      `<tr><td colspan="${view.cols.length + (editable ? 1 : 0)}" style="color:var(--text-secondary);padding:16px 8px">Nothing matches.</td></tr>`}</tbody>`;
+      `<tr><td colspan="${view.cols.length + (editable ? 1 : 0)}" style="color:var(--text-secondary);padding:16px 8px">${emptyListText()}</td></tr>`}</tbody>`;
   t.querySelectorAll(".edit-btn").forEach(b => b.onclick = () => openEdit(b.dataset.kind === "movie" ? movieByRow(+b.dataset.row) : seasons[+b.dataset.row]));
   t.querySelectorAll("[data-who]").forEach(b => b.onclick = () => openPerson(b.dataset.who));
   t.querySelectorAll("[data-ctry]").forEach(b => b.onclick = () => openCountry(b.dataset.ctry));
@@ -5031,7 +5113,7 @@ function renderList(view, all, items) {
         ${i.kind === "season" ? `<span class="lcheck wbadge-s">S${i.season}</span>` : ""}
         <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
           <small>${[starsHTML(i.rating), esc(i.kind === "season" ? `Season ${i.season}` : i.year || ""), esc(when)].filter(Boolean).join(" · ")}</small></div></div>`;
-    }).join("") : `<div class="sg-empty">Nothing matches.</div>`;
+    }).join("") : `<div class="sg-empty">${emptyListText()}</div>`;
   }
   t.querySelectorAll("[data-lfinish]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.lfinish]; openFinish(i.title, i.season, "Finished"); });
   t.querySelectorAll("[data-ldrop]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.ldrop]; openFinish(i.title, i.season, "Dropped"); });
@@ -7130,7 +7212,7 @@ hlDlg.addEventListener("click", e => { if (e.target === hlDlg) hlDlg.close(); })
 
 // ---------- What should I watch tonight? ----------
 const picker = $("#picker");
-const pk = { type: "all", len: "any", mine: false, next: false, mood: "", others: false, seen: new Set(), current: null, spinning: false };
+const pk = { src: "list", alts: [], type: "all", len: "any", mine: false, next: false, mood: "", others: false, seen: new Set(), current: null, spinning: false };
 // Moods come from genres (from TMDB, filled in by the daily refresh); "With others" keeps it to PG-13 / TV-14 or lower.
 const MOODS = {
   light: ["Comedy", "Family", "Romance", "Animation", "Music", "Musical", "Kids"],
@@ -7144,10 +7226,30 @@ const genresFor = i => { const d = detailOf(i); return (i.genres && i.genres.len
 const moodOk = i => { if (!pk.mood) return true; const g = genresFor(i); return g.some(x => MOODS[pk.mood].includes(x)) && (pk.mood !== "light" || !g.some(x => ["Horror", "Thriller", "War"].includes(x))); };
 const othersOk = i => !pk.others || FAMILY_OK.has(String(detailOf(i).rated || "").toUpperCase());
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Favorites to rewatch: movies you rated 9+ (4.5★), not watched in 3+ years, streaming on your services (same as Lists → Rewatch).
+function rewatchPool() {
+  const mine = myServices(), cutoff = new Date(); cutoff.setFullYear(cutoff.getFullYear() - 3);
+  const best = new Map();
+  for (const m of movies) {
+    if (!/^tt\d+$/.test(m.imdb || "") || !Number.isFinite(m.rating)) continue;
+    const b = best.get(m.imdb) || { m, rating: 0, last: null };
+    if (!posterOk(b.m.poster) && posterOk(m.poster)) b.m = m;
+    b.rating = Math.max(b.rating, m.rating);
+    if (m.date && (!b.last || m.date > b.last)) b.last = m.date;
+    best.set(m.imdb, b);
+  }
+  return [...best.entries()].filter(([id, b]) => b.rating >= 9 && rewatchData[id] && (!b.last || b.last <= cutoff))
+    .map(([id, b]) => ({ ...b.m, type: "Movie", rewatch: true, rating: b.rating, lastSeen: b.last, link: rewatchData[id].link,
+      streaming: (rewatchData[id].streaming || []).filter(sv => !mine.size || mine.has(sv.toLowerCase())) }))
+    .filter(i => i.streaming.length);
+}
+const pickRuntime = i => i.runtime || detailOf(i).runtime || 0;
 function pickPool() {
   const mine = myServices();
-  return towatch.filter(i => (pk.type === "all" || i.type === pk.type)
-    && (pk.len === "any" || (i.type === "Movie" && i.runtime && i.runtime < +pk.len))
+  if (pk.src === "rewatch")
+    return rewatchPool().filter(i => (pk.len === "any" || pk.len === "ep" || (pickRuntime(i) && pickRuntime(i) < +pk.len)) && moodOk(i) && othersOk(i));
+  return towatch.filter(i => (pk.len === "ep" ? i.type === "TV" && (!pickRuntime(i) || pickRuntime(i) <= 65) : pk.type === "all" || i.type === pk.type)
+    && (pk.len === "any" || pk.len === "ep" || (i.type === "Movie" && pickRuntime(i) && pickRuntime(i) < +pk.len))
     && (!pk.mine || i.streaming.some(sv => mine.has(sv.toLowerCase())))
     && (!pk.next || i.next) && moodOk(i) && othersOk(i));
 }
@@ -7156,13 +7258,17 @@ function syncPicker() {
   document.querySelectorAll(".tab[data-pkmood]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.pkmood === pk.mood)));
   $("#pk-others").className = `chip ${pk.others ? "on" : "off"}`; $("#pk-others").setAttribute("aria-pressed", String(pk.others));
   document.querySelectorAll(".tab[data-pklen]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.pklen === pk.len)));
-  $("#pk-len").hidden = pk.type === "TV";
+  document.querySelectorAll(".tab[data-pksrc]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.pksrc === pk.src)));
+  const rw = pk.src === "rewatch";
+  $("#pk-type").hidden = rw || pk.len === "ep"; $("#pk-ep").hidden = rw;
+  $("#pk-len").hidden = !rw && pk.type === "TV";
   [["#pk-mine", pk.mine], ["#pk-next", pk.next]].forEach(([id, on]) => { $(id).className = `chip ${on ? "on" : "off"}`; $(id).setAttribute("aria-pressed", String(on)); });
-  $("#pk-mine").hidden = !myServices().size;
-  $("#pk-next").hidden = !towatch.some(i => i.next);
+  $("#pk-mine").hidden = rw || !myServices().size;
+  $("#pk-next").hidden = rw || !towatch.some(i => i.next);
   const n = pickPool().length;
   const noG = pk.mood ? towatch.filter(i => !genresFor(i).length).length : 0, noR = pk.others ? towatch.filter(i => !detailOf(i).rated).length : 0;
-  $("#pk-count").textContent = `${plural(n, "title")} to choose from` + (pk.next || pk.mine ? "" : towatch.some(i => i.next) ? " · Next up titles come up more often" : "")
+  $("#pk-count").textContent = (rw ? `${plural(n, "favorite")} on your services` : `${plural(n, "title")} to choose from`)
+    + (rw ? "" : " · leaving soon and Next up come up more often")
     + (noG ? ` · ${noG} without genres yet` : "") + (noR ? ` · ${noR} without an age rating` : "");
 }
 function stageHTML(i, final) {
@@ -7172,19 +7278,25 @@ function stageHTML(i, final) {
     return svcBadge(i, sv, cls, "", final); };
   return `${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}
     <div><h3>${esc(i.title)}${i.year ? ` <small>(${esc(i.year)})</small>` : ""}</h3>
-      <p class="dt-meta">${[i.type === "TV" ? "TV" : "Movie", fmtRuntime(i), i.next ? "★ Next up" : ""].filter(Boolean).map(esc).join(" · ")}</p>
+      <p class="dt-meta">${[i.type === "TV" ? "TV" : "Movie", fmtRuntime({ ...i, runtime: pickRuntime(i) }), i.next ? "★ Next up" : "",
+        i.rewatch ? `you gave it ${starsText(i.rating)}${i.lastSeen ? ` · last seen ${fmtDate(i.lastSeen, true)}` : ""}` : ""].filter(Boolean).map(esc).join(" · ")}
+        ${final && !i.rewatch ? leavingBadge(i) : ""}</p>
       ${final ? `${on.length ? on.map(badge).join("") : `<span class="tiny">Not on a streaming service right now</span>`}
-      ${d.plot ? `<p class="pk-plot">${esc(d.plot)}</p>` : i.notes ? `<p class="pk-plot">${esc(i.notes)}</p>` : ""}` : ""}
+      ${d.plot ? `<p class="pk-plot">${esc(d.plot)}</p>` : i.notes ? `<p class="pk-plot">${esc(i.notes)}</p>` : ""}
+      ${pk.alts.length ? `<div class="pk-alts"><span class="tiny">Or try</span>${pk.alts.map((a, n) => `<button type="button" class="pk-alt" data-pkalt="${n}" title="${esc(a.title)}">
+        ${posterOk(a.poster) ? `<img src="${esc(a.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}<small>${esc(a.title)}</small></button>`).join("")}</div>` : ""}` : ""}
     </div>`;
 }
 function choose(pool) {
   let fresh = pool.filter(i => !pk.seen.has(i));
   if (!fresh.length) { pk.seen = new Set(pk.current ? [pk.current] : []); fresh = pool.filter(i => !pk.seen.has(i)); if (!fresh.length) fresh = pool; }
-  const weight = i => (i.next && !pk.next ? 3 : 1);       // Next up titles are 3× as likely
+  // Next up 3× as likely; leaving one of your services within two weeks 2.5×; well rated (IMDb 7.5+) 1.5×.
+  const weight = i => (i.next && !pk.next ? 3 : 1) * (!i.rewatch && leavingSoonDays(i) <= 14 ? 2.5 : 1) * ((detailOf(i).imdbRating || i.imdbRating || 0) >= 7.5 ? 1.5 : 1);
   let r = Math.random() * fresh.reduce((s, i) => s + weight(i), 0);
   for (const i of fresh) { r -= weight(i); if (r <= 0) return i; }
   return fresh[fresh.length - 1];
 }
+const leavingSoonDays = i => { const x = leavingFor(i); return x ? daysUntil(x.date) : Infinity; };
 function renderPickActs() {
   const i = pk.current, acts = $("#pk-acts");
   acts.innerHTML = (i ? `<button class="btn ghost" type="button" id="pk-details">Details</button>` : "")
@@ -7198,7 +7310,7 @@ async function spin() {
   if (pk.spinning) return;
   const pool = pickPool(), stage = $("#pk-stage");
   if (!pool.length) {
-    pk.current = null;
+    pk.current = null; pk.alts = [];
     stage.innerHTML = `<div class="pk-empty">${towatch.length ? "Nothing on your list matches those filters." : "Your To Watch list is empty."}</div>`;
     renderPickActs(); return;
   }
@@ -7215,7 +7327,26 @@ async function spin() {
     stage.classList.remove("spinning");
   }
   pk.current = winner; pk.seen.add(winner); pk.spinning = false;
-  stage.innerHTML = stageHTML(winner, true);
+  pickAlts(pool);
+  showPick(winner);
+}
+// Two more ideas under the pick (weighted the same way); clicking one makes it the pick.
+function pickAlts(pool) {
+  const rest = pool.filter(i => i !== pk.current), keep = pk.seen;
+  pk.alts = [];
+  for (let n = 0; n < 2 && rest.length; n++) {
+    pk.seen = new Set([...keep, ...pk.alts, pk.current]);
+    const a = choose(rest.filter(i => !pk.alts.includes(i)));
+    if (a && a !== pk.current && !pk.alts.includes(a)) pk.alts.push(a);
+  }
+  pk.seen = keep;
+}
+function showPick(i) {
+  const stage = $("#pk-stage");
+  stage.innerHTML = stageHTML(i, true);
+  stage.querySelectorAll("[data-pkalt]").forEach(b => b.onclick = () => {
+    const a = pk.alts[+b.dataset.pkalt]; pk.alts[+b.dataset.pkalt] = pk.current; pk.current = a; pk.seen.add(a); showPick(a);
+  });
   renderPickActs();
 }
 function openPicker() {
@@ -7231,6 +7362,7 @@ function openPicker() {
 const refilter = () => { syncPicker(); spin(); };
 document.querySelectorAll(".tab[data-pktype]").forEach(b => b.onclick = () => { pk.type = b.dataset.pktype; if (pk.type === "TV") pk.len = "any"; refilter(); });
 document.querySelectorAll(".tab[data-pklen]").forEach(b => b.onclick = () => { pk.len = b.dataset.pklen; refilter(); });
+document.querySelectorAll(".tab[data-pksrc]").forEach(b => b.onclick = () => { pk.src = b.dataset.pksrc; if (pk.src === "rewatch" && pk.len === "ep") pk.len = "any"; pk.current = null; pk.seen.clear(); refilter(); });
 $("#pk-mine").onclick = () => { pk.mine = !pk.mine; refilter(); };
 $("#pk-next").onclick = () => { pk.next = !pk.next; refilter(); };
 document.querySelectorAll(".tab[data-pkmood]").forEach(b => b.onclick = () => { pk.mood = b.dataset.pkmood; refilter(); });
