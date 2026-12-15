@@ -496,16 +496,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "91122",
-   "title": "Superheroes",
-   "type": "TV",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/dFrP9TqSXkwoUbsvg7BVxR4xYXB.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "49157",
    "title": "Houdini",
    "type": "TV",
@@ -1093,16 +1083,6 @@
    "poster": "https://image.tmdb.org/t/p/w342/abXFOhCuAJVzpmTwYbC3IKaWTX1.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "59580",
-   "title": "Scam City",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/z3QVnLQ9CNK30DZtfRlfykwaDFU.jpg",
-   "date": "2026-12-14",
-   "of": 2,
    "of_d": "2026-12-15"
   },
   {
