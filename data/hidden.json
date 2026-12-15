@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "218",
+   "title": "The Terminator",
+   "type": "Movie",
+   "year": "1984",
+   "poster": "https://image.tmdb.org/t/p/w342/qvktm0BHcnmDpul4Hz01GIazWPr.jpg",
+   "date": "2026-12-14",
+   "rating": 10.0
+  },
+  {
    "tmdb": "125540",
    "title": "Marvel Knights: Eternals",
    "type": "TV",
