@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "575264",
+   "title": "Mission: Impossible - Dead Reckoning Part One",
+   "type": "Movie",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/NNxYkU70HPurnNCSiCjYAmacwm.jpg",
+   "date": "2026-12-15",
+   "rating": 7.0
+  },
+  {
    "tmdb": "218",
    "title": "The Terminator",
    "type": "Movie",
@@ -17848,6 +17857,14 @@
   }
  ],
  "dismissed": [
+  {
+   "tmdb": "9769",
+   "title": "Lolita",
+   "type": "Movie",
+   "year": "1997",
+   "poster": "https://image.tmdb.org/t/p/w342/8ThaGfEW2tJleBYRUXQ6UUOl00d.jpg",
+   "date": "2026-12-15"
+  },
   {
    "tmdb": "1027",
    "title": "The Carol Burnett Show",
