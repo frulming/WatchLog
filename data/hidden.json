@@ -926,16 +926,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "65292",
-   "title": "Ajin",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/fnHBwIKxwrFleSzvHzTqcAzDRM.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "60735",
    "title": "The Flash",
    "type": "TV",
@@ -999,16 +989,6 @@
    "of_d": "2026-12-15"
   },
   {
-   "tmdb": "70897",
-   "title": "Ingobernable",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/mREc0h6fpGRQ3OEfiWqD9TfudaC.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
-  },
-  {
    "tmdb": "44169",
    "title": "Brickleberry",
    "type": "TV",
@@ -1016,7 +996,11 @@
    "poster": "https://image.tmdb.org/t/p/w342/nLeOBqvDWuZfyMq7DGRT13YDRNK.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1
+   ],
+   "rating": 7.0
   },
   {
    "tmdb": "33217",
