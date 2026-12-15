@@ -958,17 +958,13 @@
    "poster": "https://image.tmdb.org/t/p/w342/yPLkf4EiCkR0NOvMfmpHMA2zfN3.jpg",
    "date": "2026-12-14",
    "of": 7,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "44953",
-   "title": "El Señor de los Cielos",
-   "type": "TV",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/Ag7VUdnrRz5Qpq3Yn3E5OCvFnu0.jpg",
-   "date": "2026-12-14",
-   "of": 10,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "seasons": [
+    1,
+    2,
+    3
+   ],
+   "rating": 8.0
   },
   {
    "tmdb": "34014",
@@ -978,27 +974,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/4gTU5vFGhyxOoMrJGXvNJS1gRNM.jpg",
    "date": "2026-12-14",
    "of": 3,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "62092",
-   "title": "3 on Tour",
-   "type": "TV",
-   "year": "2007",
-   "poster": "https://image.tmdb.org/t/p/w342/uGAUDzInqC0s7lrw9LCC9Z8wFhX.jpg",
-   "date": "2026-12-14",
-   "of": 20,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "68962",
-   "title": "Pacific Heat",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/3rhV69hqsUCoQA6crVMM4yMkNdO.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 10.0
   },
   {
    "tmdb": "69008",
@@ -1008,17 +985,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/yzh2QSPKzTi30Q7TYTT14QxlOB5.jpg",
    "date": "2026-12-14",
    "of": 1,
-   "of_d": "2026-12-15"
-  },
-  {
-   "tmdb": "62999",
-   "title": "The Jim Gaffigan Show",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/fIs7LLODtiowheV17UXycFM7DSV.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15"
+   "of_d": "2026-12-15",
+   "rating": 8.0
   },
   {
    "tmdb": "68837",
