@@ -40,6 +40,64 @@
 "Lou Breslow"
 ]
 },
+"tt0038650": {
+"awards": "Nominated for 5 Oscars. 11 wins & 7 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/ch3lDc4xQ9MpsNEpnRhvR8PIxxK.jpg",
+"bo": {
+"at": "2026-12-15",
+"b": 3180000,
+"o": 1,
+"r": "1946-12-20",
+"u": 1483643,
+"w": 9644124
+},
+"cast": [
+"James Stewart",
+"Donna Reed",
+"Lionel Barrymore",
+"Thomas Mitchell",
+"Henry Travers",
+"Beulah Bondi",
+"Frank Faylen",
+"Ward Bond"
+],
+"crew": [
+"Frank Capra"
+],
+"fetched": "2026-12-15",
+"g": [
+"Drama",
+"Family",
+"Fantasy"
+],
+"keywords": [
+"small town",
+"angel",
+"suicide attempt",
+"holiday",
+"christianity",
+"bank",
+"great depression",
+"family business ",
+"black and white",
+"nervous breakdown",
+"old house",
+"newlywed"
+],
+"mc": "89",
+"plot": "George Bailey has spent his entire life giving to the people of Bedford Falls.  All that prevents rich skinflint Mr. Potter from taking over the entire town is George's modest building and loan company.  But on Christmas Eve the business's $8,000 is lost and George's troubles begin.",
+"rated": "PG",
+"rt": "94%",
+"tagline": "It's a wonderful laugh! It's a wonderful love!",
+"tmdb": "movie/1585",
+"trailer": "https://www.youtube.com/watch?v=iLR3gZrU2Xo",
+"v": 4,
+"writers": [
+"Frank Capra",
+"Albert Hackett",
+"Frances Goodrich"
+]
+},
 "tt0044320": {
 "backdrop": "https://image.tmdb.org/t/p/w780/6aTGJ1iXwNKwuZz007kAqNDiYM1.jpg",
 "bo": {
@@ -13857,6 +13915,55 @@
 "R. Christopher Murphy"
 ]
 },
+"tt34382912": {
+"backdrop": "https://image.tmdb.org/t/p/w780/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
+"bo": {
+"at": "2026-12-15",
+"o": 1,
+"r": "2026-12-04"
+},
+"cast": [
+"Natalie Portman",
+"Jenna Ortega",
+"Catherine Zeta-Jones",
+"Zach Galifianakis",
+"Charli xcx",
+"Sterling K. Brown",
+"Daniel Brühl",
+"Da'Vine Joy Randolph"
+],
+"crew": [
+"Cathy Yan"
+],
+"fetched": "2026-12-15",
+"g": [
+"Comedy",
+"Drama"
+],
+"keywords": [
+"drug abuse",
+"miami, florida",
+"museum",
+"dark comedy",
+"gallery owner",
+"art",
+"dramedy",
+"frantic",
+"drama",
+"comedy"
+],
+"plot": "Desperate to save her career, an opportunistic gallerist passes off a corpse as art at Art Basel Miami, drawing the attention of influencers and police.",
+"rated": "R",
+"rt": "45%",
+"tagline": "Lie, cheat and deal.",
+"tmdb": "movie/1379537",
+"trailer": "https://www.youtube.com/watch?v=2ZW9QDB_PHA",
+"v": 4,
+"writers": [
+"Cathy Yan",
+"James Pedersen"
+]
+},
 "tt34385689": {
 "awards": "1 win & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/w1Sudg2NKOO8hSiSa2IehObEHGt.jpg",
@@ -15025,6 +15132,52 @@
 "tmdb": "tv/60989",
 "trailer": "https://www.youtube.com/watch?v=pEpl1-yDQOQ",
 "v": 4
+},
+"tt38807532": {
+"backdrop": "https://image.tmdb.org/t/p/w780/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
+"bo": {
+"at": "2026-12-15",
+"o": 1,
+"r": "2026-12-15"
+},
+"cast": [
+"Anson Mount",
+"Michael Mando",
+"Pablo Schreiber",
+"Bruce Boxleitner",
+"Jessica Camacho",
+"Darin De Paul",
+"Alex Désert",
+"Jason Flemyng"
+],
+"collection": {
+"id": 1560779,
+"name": "Batman: Knightfall Collection"
+},
+"crew": [
+"Jeff Wamester"
+],
+"fetched": "2026-12-15",
+"g": [
+"Animation",
+"Action",
+"Adventure"
+],
+"keywords": [
+"superhero",
+"based on comic",
+"sequel",
+"battle",
+"villian"
+],
+"plot": "Batman lies broken at the hands of the villainous mastermind Bane. With Bruce Wayne paralyzed from the waist down and unable to continue as Batman, a new successor must be chosen to defend Gotham City. Jean-Paul Valley, the man also known as Azrael, must take up the mantle of the Batman. But will his more violent methods be enough to stop Bane?",
+"rated": "R",
+"tmdb": "movie/1389765",
+"trailer": "https://www.youtube.com/watch?v=zG8TU7GTaoo",
+"v": 4,
+"writers": [
+"Jeremy Adams"
+]
 },
 "tt3896198": {
 "awards": "Nominated for 1 Oscar. 15 wins & 62 nominations total",
