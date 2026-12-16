@@ -7319,6 +7319,7 @@ function openDetail(i) {
   if (editable && !listed && logs.length && !tv) acts.push(`<button class="btn ghost" type="button" data-dagain>+ To Watch (rewatch)</button>`);
   if (editable && !listed && !sugg && !logs.length) acts.push(`<button class="btn" type="button" data-dnew>+ To Watch</button>`);
   if (editable) acts.push(`<button class="btn ghost" type="button" data-dtolist>＋ List</button>`);
+  if (editable && !listed) acts.push(`<button class="btn ghost dlog-btn" type="button" data-dlog>✓ ${logs.length ? "Log again" : "Log it"}</button>`);
 
   const liked = isLiked(i), fav = isFav(i), sims = (d.similar || simOf(all)).slice(0, 10);
   const simSeen = c => seenCredit({ id: c.id, k: c.k, t: c.t, y: c.y });
@@ -7431,6 +7432,32 @@ function openDetail(i) {
     openHighlight({ title: `Keyword: ${k}`, items, tab: items.some(x => x.kind === "movie") ? "movies" : "tv" });
   });
   box.querySelectorAll("[data-dlist]").forEach(b => b.onclick = () => { close(); closeOverlays(); openListId = b.dataset.dlist; listFilter = "all"; state.view = "lists"; render(); window.scrollTo({ top: 0 }); });
+  // Log it from any details window: the usual log form, filled in from here (today's date, where you can watch it,
+  // a rating you gave it on Seen it, the next season for a show you've logged before, Rewatch if it's in your log).
+  box.querySelectorAll("[data-dlog]").forEach(b => b.onclick = () => {
+    const tm = /^\d+$/.test(String(i.tmdb || "")) ? String(i.tmdb) : d.tmdb && /^(movie|tv)\/\d+$/.test(d.tmdb) ? d.tmdb.split("/")[1] : "";
+    const seenE = tm ? hiddenFind("seen", tm, tv ? "TV" : "Movie") : null, mineSet = myServices();
+    const streaming = [...((stream && stream.streaming) || i.streaming || []), ...((seenE && seenE.s) || []).map(canonService)];
+    const item = { title: i.title || pick(x => x.title), type: tv ? "TV" : "Movie", year: String(tv ? "" : year || "").slice(0, 4), imdb: imdb || "", poster: poster || "",
+      streaming, notes: logs.length ? "rewatch" : "" };
+    close(); closeOverlays(); openWatched(item);
+    if (!(item.type === "TV" ? $("#t-on") : $("#m-on")).value) {
+      const th = theaterOf(i);
+      const jf = hasJellyfin() && (jellyfin.items || {})[jfKey({ imdb, title: item.title, year: item.year })] ? JF : "";
+      const on = th && th.status === "now" ? "Theater" : jf || streaming.find(sv => mineSet.has(sv.toLowerCase())) || "";
+      if (on) fillOn(item.type === "TV" ? "#t-on" : "#m-on", on);
+    }
+    if (tv) {
+      const done = logs.filter(x => x.kind === "season").map(x => x.season), next = done.length ? Math.max(...done) + 1 : (seenE && seenE.seasons && seenE.seasons.length ? Math.max(...seenE.seasons) + 1 : 1);
+      const sn = d.seasons ? Math.min(next, +d.seasons) : next;
+      $("#t-season").value = sn;
+      $("#t-status").value = done.includes(sn) ? "Rewatch" : "New";        // a new season of a show you've logged isn't a rewatch
+    } else {
+      const r = seenE && +seenE.rating > 0 ? +seenE.rating : null;
+      if (r) { $("#m-rating").value = r; syncStarPickers(); }
+    }
+    if (typeof syncAdd === "function") syncAdd();
+  });
   box.querySelectorAll("[data-dnew]").forEach(b => b.onclick = async () => {
     if (!getToken()) { close(); openDlg(addForm); return; }
     b.disabled = true;
