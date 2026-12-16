@@ -64,7 +64,7 @@ TMDB_KEY = os.environ.get("TMDB_API_KEY", "").strip()
 WATCH_REGION = os.environ.get("WATCH_REGION", "US")
 TOWATCH_CSV = os.path.join(DATA, "towatch.csv")
 TOWATCH_HEADER = ["Title", "Type", "Year", "Notes", "Added", "IMDb ID", "TMDB ID", "Poster",
-                  "Streaming", "Watch Link", "Checked", "Runtime", "Priority", "New On", "New Since"]
+                  "Streaming", "Watch Link", "Checked", "Runtime", "Priority", "New On", "New Since", "Seen Seasons"]
 SETTINGS_JSON = os.path.join(DATA, "settings.json")
 SUGGEST_CSV = os.path.join(DATA, "suggestions.csv")
 SUGGEST_HEADER = ["Title", "Type", "Year", "IMDb ID", "TMDB ID", "Poster", "Streaming", "Watch Link", "Runtime",
@@ -954,7 +954,7 @@ def add_towatch(form):
         raise Problem(f"{title} is already on your To Watch list.")
     tmdb_id = form.get("TMDB ID", "").strip()
     r = [title, typ, year, form.get("Notes", ""), today().isoformat(), imdb_id, tmdb_id if tmdb_id.isdigit() else "", "", "", "", "",
-         "", parse_priority(form.get("Priority", "")), "", ""]
+         "", parse_priority(form.get("Priority", "")), "", "", ",".join(map(str, parse_seasons(form.get("Seen Seasons", ""))))]
     info = refresh_row(r)
     rows.append(r)
     write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
@@ -975,7 +975,8 @@ def edit_towatch(form):
         raise Problem(f"Year should be 4 digits (got '{year}').")
     imdb_id = parse_imdb(form.get("IMDb Link", ""))
     r = [title, typ, year, form.get("Notes", ""), old[4], imdb_id, old[6], old[7], old[8], old[9], old[10],
-         old[11], parse_priority(form.get("Priority", old[12])), old[13], old[14]]
+         old[11], parse_priority(form.get("Priority", old[12])), old[13], old[14],
+         ",".join(map(str, parse_seasons(form["Seen Seasons"]))) if "Seen Seasons" in form else old[15]]
     # A different title, type, year or IMDb link means a different match: look it up from scratch.
     if (norm(title) != norm(old[0]) or typ != old[1] or year != old[2] or imdb_id != old[5]):
         r[6] = r[7] = r[8] = r[9] = r[11] = r[13] = r[14] = ""
@@ -985,6 +986,8 @@ def edit_towatch(form):
         note = ""
     rows[i] = r
     write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
+    if "Seen Seasons" in form and r[15] != old[15]:
+        return f"✅ **{title}**: seasons seen " + (f"S{r[15].replace(',', ', S')}" if r[15] else "cleared") + "."
     return f"✅ Updated **{title}** on To Watch." + note
 
 
@@ -3668,7 +3671,7 @@ def import_letterboxd(form):
             if not t or any(norm(r[0]) == norm(t) and r[1] == "Movie" and (not y or not r[2] or r[2] == y) for r in rows):
                 skipped += 1
                 continue
-            r = [t, "Movie", y, "From Letterboxd", today().isoformat(), "", "", "", "", "", "", "", "", "", ""]
+            r = [t, "Movie", y, "From Letterboxd", today().isoformat(), "", "", "", "", "", "", "", "", "", "", ""]
             if lookups < IMPORT_LOOKUPS:
                 refresh_row(r); lookups += 1
             rows.append(r); added += 1
