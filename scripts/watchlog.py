@@ -880,6 +880,23 @@ def update_settings(form):
             settings["unratedSkip"] = (list(dict.fromkeys([*settings.get("unratedSkip", []), k])))[-1000:]
             save_settings(settings)
         return "✅ Won't ask to rate that one in Unrated (you can still rate it on your Seen it list)."
+    if "Leaving Noted" in form and "Services" not in form:    # Leaving soon: "✓ Noted" (key → the leaving date you saw)
+        try:
+            items = json.loads(form.get("Leaving Noted") or "[]")
+        except ValueError:
+            raise Problem("The noted titles couldn't be read. Refresh the dashboard and try again.")
+        noted, today_s = dict(settings.get("leavingNoted") or {}), today().isoformat()
+        for it in items if isinstance(items, list) else []:
+            k, d = str(it.get("key") or "")[:120], str(it.get("date") or "")
+            if not k:
+                continue
+            if it.get("off"):
+                noted.pop(k, None)
+            elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+                noted[k] = d
+        settings["leavingNoted"] = {k: d for k, d in noted.items() if d >= today_s}      # gone once the date has passed
+        save_settings(settings)
+        return "✅ Noted." if any(not it.get("off") for it in items) else "✅ Back in the Leaving soon count."
     if "Friends" in form and "Services" not in form:          # just the friends list
         names = [x.strip().strip("@") for x in re.split(r"[;,\n]", form.get("Friends", "")) if x.strip()]
         names = [x for x in names if re.fullmatch(r"[A-Za-z0-9-]{1,39}(/[\w.-]{1,100})?", x)]
@@ -2105,6 +2122,207 @@ def us_certification(kind, d):
             if c.get("iso_3166_1") == "US" and c.get("rating"):
                 return c["rating"]
     return ""
+
+
+# ---------- Chicago rep theaters (To Watch → 🎬 On the big screen) ----------
+# Reads the Music Box, Gene Siskel Film Center and Doc Films calendars once a day and keeps the screenings of titles you'd
+# care about: on To Watch, a favorite (4.5★+), by a director you rate 4★+ on average, or the next part of a franchise you
+# started. The sites aren't APIs: the pages are turned into lines of text and searched for those titles, with the nearest
+# date and time after each. A theater whose page can't be read is skipped (and shown as such), never a failure.
+REP_JSON = os.path.join(DATA, "rep-theaters.json")
+REP_DAYS = 60
+_MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+_MON_RE = r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?"
+_DATE_RE = re.compile(r"\b" + _MON_RE + r"\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(20\d\d))?", re.I)
+_NUMDATE_RE = re.compile(r"\b(1[0-2]|0?[1-9])/([12]\d|3[01]|0?[1-9])(?:/(20\d\d|\d\d))?\b")
+_TIME_RE = re.compile(r"\b(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?\s*m\.?(?![a-z])", re.I)
+
+
+def rep_norm(t):
+    t = re.sub(r"\s*[\(\[][^\)\]]*[\)\]]", " ", str(t or ""))                       # (1995), [35mm]
+    t = re.sub(r"^.{0,60}?\bpresents?\s*:\s*", "", t, flags=re.I)                    # "Chicago Film Society Presents: ..."
+    t = re.sub(r"\s*(?:[-–—|:/]|\bin\b)\s*(?:35|70|16)\s?mm\b.*$|\s*[-–—|:]\s*(?:new\s+)?(?:4k|restoration|director'?s cut).*$", "", t, flags=re.I)
+    t = t.replace("&", " and ").casefold()
+    t = re.sub(r"[^a-z0-9]+", " ", t).strip()
+    return re.sub(r"^(the|a|an) ", "", t)
+
+
+def html_lines(html):
+    html = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", html)
+    html = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|tr|td|th|section|article|header|time|dt|dd|option)>", "\n", html)
+    text = re.sub(r"<[^>]+>", " ", html)
+    text = (text.replace("&amp;", "&").replace("&#39;", "'").replace("&rsquo;", "'").replace("&nbsp;", " ")
+            .replace("&quot;", '"').replace("&#039;", "'").replace("&ndash;", "–").replace("&mdash;", "—"))
+    return [l for l in (" ".join(x.split()) for x in text.split("\n")) if l]
+
+
+def rep_links(html, base):
+    out = {}
+    for href, inner in re.findall(r'(?is)<a\b[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', html):
+        k = rep_norm(re.sub(r"<[^>]+>", " ", inner))
+        if k and k not in out:
+            out[k] = urllib.parse.urljoin(base, href)
+    return out
+
+
+def rep_when(lines, today_d, allow_today=False):
+    """First date (and a time near it) in these lines → (date, "7:00 PM") or None."""
+    for n, line in enumerate(lines):
+        d = None
+        m = _DATE_RE.search(line)
+        if m:
+            mon = next(i for i, x in enumerate(_MONTHS) if x.startswith(m.group(1).lower()[:3]))
+            y = int(m.group(3)) if m.group(3) else today_d.year
+            try:
+                d = datetime.date(y, mon + 1, int(m.group(2)))
+            except ValueError:
+                d = None
+            if d and not m.group(3) and d < today_d - datetime.timedelta(days=30):
+                d = d.replace(year=d.year + 1)
+        else:
+            m = _NUMDATE_RE.search(line)
+            if m:
+                y = int(m.group(3)) if m.group(3) else today_d.year
+                y = y + 2000 if y < 100 else y
+                try:
+                    d = datetime.date(y, int(m.group(1)), int(m.group(2)))
+                except ValueError:
+                    d = None
+        t = None
+        for l2 in (line, *lines[n + 1:n + 3]) if d else (line,):
+            tm = _TIME_RE.search(l2)
+            if tm:
+                t = f"{int(tm.group(1))}:{tm.group(2) or '00'} {tm.group(3).upper()}M"
+                break
+        if d:
+            return d, t
+        if allow_today and _TIME_RE.search(line):
+            tm = _TIME_RE.search(line)
+            return today_d, f"{int(tm.group(1))}:{tm.group(2) or '00'} {tm.group(3).upper()}M"
+    return None
+
+
+def rep_wanted():
+    """norm title → {title, year, why, tmdb, imdb, poster} for the titles worth flagging."""
+    want = {}
+    def add(title, year, why, rank, **kw):
+        k = rep_norm(title)
+        if not k or len(k) < 2 or k.startswith("untitled"):
+            return
+        if k not in want or rank < want[k]["rank"]:
+            want[k] = {"title": title, "year": str(year or "")[:4], "why": why, "rank": rank, **{a: b for a, b in kw.items() if b}}
+    movies = read_csv(MOVIES_CSV, MOVIE_HEADER)
+    logged = {rep_norm(r[0]) for r in movies}
+    seen_t = {str(e.get("tmdb")) for e in load_hidden().get("seen", [])}
+    for r in read_csv(TOWATCH_CSV, TOWATCH_HEADER):
+        if r[1] == "Movie":
+            add(r[0], r[2], "on your To Watch" + (" · ★ Next up" if "next" in r[12].lower() else ""), 0, tmdb=r[6], imdb=r[5], poster=r[7])
+    by_dir = {}
+    for r in movies:
+        try:
+            rating = float(r[3])
+        except ValueError:
+            continue
+        if rating >= 9:
+            add(r[0], r[1], f"you gave it {rating / 2:g}★", 1, imdb=r[6], poster=r[7])
+        for d in [x.strip() for x in re.split(r"[;,]", r[10]) if x.strip()]:
+            by_dir.setdefault(d, []).append(rating)
+    people = load_json(PEOPLE_JSON) or {}
+    for name, rs in by_dir.items():
+        if len(rs) >= 2 and sum(rs) / len(rs) >= 8 and name in people:
+            for c in people[name].get("credits") or []:
+                if c.get("k") == "movie" and c.get("t") and rep_norm(c["t"]) not in logged and str(c.get("id")) not in seen_t:
+                    add(c["t"], c.get("y"), f"by {name} (you average {sum(rs) / len(rs) / 2:.1f}★)", 2, tmdb=str(c.get("id") or ""),
+                        poster=f"https://image.tmdb.org/t/p/w342{c['p']}" if c.get("p") else "")
+    for col in (load_json(COLLECTIONS_JSON) or {}).values():
+        parts = col.get("parts") or []
+        done = [p for p in parts if rep_norm(p.get("title")) in logged or str(p.get("tmdb")) in seen_t]
+        if done and len(done) < len(parts):
+            for p_ in parts:
+                if p_ not in done:
+                    add(p_.get("title"), p_.get("year"), f"you're working through {col.get('name') or 'this series'}", 3, tmdb=str(p_.get("tmdb") or ""), poster=p_.get("poster"))
+    return want
+
+
+def rep_fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (WatchLog personal watch log; github.com)", "Accept": "text/html"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def rep_sources(today_d):
+    nxt = (today_d.replace(day=1) + datetime.timedelta(days=32)).replace(day=1)
+    mb = [f"https://www.musicboxtheatre.com/calendar/{_MONTHS[d.month - 1]}/{d.year}?view=list" for d in (today_d, nxt)]
+    return [
+        ("Music Box", "https://www.musicboxtheatre.com/", mb, None),
+        ("Gene Siskel Film Center", "https://www.siskelfilmcenter.org/",
+         ["https://www.siskelfilmcenter.org/playing-this-week", "https://www.siskelfilmcenter.org/playing-this-month", "https://www.siskelfilmcenter.org/"], None),
+        ("Doc Films", "https://docfilms.org/", ["https://docfilms.org/calendar/", "https://docfilms.org/"], r"docfilms\.org/calendar/[^\s\"']+"),
+    ]
+
+
+def rep_scan(pages, want, theater, home, today_d):
+    shows, seen_keys = [], set()
+    for url, html, allow_today in pages:
+        lines, links = html_lines(html), rep_links(html, url)
+        for i, line in enumerate(lines):
+            if len(line) > 140:
+                continue
+            k = rep_norm(line)
+            w = want.get(k)
+            if not w:
+                continue
+            near = " ".join(lines[i:i + 4])
+            yrs = [int(y) for y in re.findall(r"\b(19\d\d|20[0-3]\d)\b", near)]
+            if w["year"] and yrs and not any(abs(y - int(w["year"])) <= 1 for y in yrs[:2]):
+                continue
+            hit = rep_when(lines[i + 1:i + 14], today_d, allow_today) or rep_when(lines[max(0, i - 3):i], today_d)
+            if not hit:
+                continue
+            d, t = hit
+            if not (today_d <= d <= today_d + datetime.timedelta(days=REP_DAYS)):
+                continue
+            key = (k, d.isoformat(), t)
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+            shows.append({"title": w["title"], "year": w["year"], "theater": theater, "date": d.isoformat(), "time": t or "",
+                          "url": links.get(k) or url or home, "why": w["why"], **{a: w[a] for a in ("tmdb", "imdb", "poster") if w.get(a)}})
+    return shows
+
+
+def rep_theaters():
+    today_d = today()
+    want = rep_wanted()
+    out = {"checked": today_d.isoformat(), "theaters": {}, "shows": []}
+    for theater, home, urls, follow in rep_sources(today_d):
+        pages, errs = [], []
+        for u in urls:
+            try:
+                html = rep_fetch(u)
+                pages.append((u, html, u.rstrip("/").endswith(("siskelfilmcenter.org", "playing-this-week"))))
+                if follow:
+                    for extra in list(dict.fromkeys(re.findall(follow, html)))[:12]:
+                        extra = urllib.parse.urljoin(u, extra)
+                        if extra not in urls and all(extra != p[0] for p in pages):
+                            try:
+                                pages.append((extra, rep_fetch(extra), False))
+                            except Exception as ex:
+                                errs.append(str(ex))
+                            time.sleep(0.5)
+            except Exception as ex:
+                errs.append(f"{u}: {ex}")
+            time.sleep(0.5)
+        readable = [p for p in pages if any(_DATE_RE.search(l) or _NUMDATE_RE.search(l) for l in html_lines(p[1])[:4000])]
+        shows = rep_scan(pages, want, theater, home, today_d)
+        out["theaters"][theater] = {"url": home, "ok": bool(readable), "pages": len(pages), "found": len(shows)}
+        out["shows"] += shows
+        print(f"{theater}: {len(pages)} page(s), {'readable' if readable else 'NOT readable'}, {len(shows)} screening(s) for you." + (f" Errors: {'; '.join(errs[:3])}" if errs else ""))
+    out["shows"].sort(key=lambda x: (x["date"], x["time"] or "", x["title"]))
+    with open(REP_JSON, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    return out
 
 
 def lang_country(out, kind, d):
@@ -3928,6 +4146,8 @@ if __name__ == "__main__":
         new_seasons()
     elif "--awards" in sys.argv:
         awards()
+    elif "--rep-theaters" in sys.argv:
+        rep_theaters()
     elif "--milestones" in sys.argv:
         milestones(force="--force" in sys.argv)
     elif "--poster-options" in sys.argv:
