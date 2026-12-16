@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "4020",
+   "title": "8 Out of 10 Cats",
+   "type": "TV",
+   "year": "2005",
+   "poster": "https://image.tmdb.org/t/p/w342/1v9PXvumKXZT9AKzNjqdAADNPKS.jpg",
+   "date": "2026-12-16"
+  },
+  {
    "tmdb": "100088",
    "title": "The Last of Us",
    "type": "TV",
@@ -20708,6 +20716,22 @@
   }
  ],
  "dismissed": [
+  {
+   "tmdb": "60910",
+   "title": "Life Below Zero",
+   "type": "TV",
+   "year": "2013",
+   "poster": "https://image.tmdb.org/t/p/w342/a1pZCA3nmZvQGI1L21Riuglfw6f.jpg",
+   "date": "2026-12-16"
+  },
+  {
+   "tmdb": "1274",
+   "title": "Six Feet Under",
+   "type": "TV",
+   "year": "2001",
+   "poster": "https://image.tmdb.org/t/p/w342/sCgzLaVlFy8KxtxRPvt1V5MNTDb.jpg",
+   "date": "2026-12-16"
+  },
   {
    "tmdb": "88987",
    "title": "Helstrom",
