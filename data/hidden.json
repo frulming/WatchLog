@@ -6,7 +6,19 @@
    "type": "TV",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/1v9PXvumKXZT9AKzNjqdAADNPKS.jpg",
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "of": 22,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Britbox",
+    "Pluto TV",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt0465315"
   },
   {
    "tmdb": "100088",
@@ -14,7 +26,15 @@
    "type": "TV",
    "year": "2023",
    "poster": "https://image.tmdb.org/t/p/w342/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg",
-   "date": "2026-12-15"
+   "date": "2026-12-15",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "HBO Max",
+    "Spectrum On Demand"
+   ],
+   "imdb": "tt3581920"
   },
   {
    "tmdb": "106",
@@ -6838,7 +6858,9 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt2058303"
+   "imdb": "tt2058303",
+   "of": 4,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "68106",
@@ -6851,7 +6873,9 @@
    "s": [
     "Peacock"
    ],
-   "imdb": "tt5912064"
+   "imdb": "tt5912064",
+   "of": 5,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "35305",
@@ -6864,7 +6888,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1553644"
+   "imdb": "tt1553644",
+   "of": 3,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "31153",
@@ -6874,7 +6900,9 @@
    "poster": "https://image.tmdb.org/t/p/w342/2ncPOmRNLB6RDx2orRjwfYtyKfY.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-15",
-   "imdb": "tt0061253"
+   "imdb": "tt0061253",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "302540",
@@ -6887,7 +6915,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt31392119"
+   "imdb": "tt31392119",
+   "of": 2,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "306207",
@@ -6900,7 +6930,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt39297325"
+   "imdb": "tt39297325",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "74100",
@@ -6913,7 +6945,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7453996"
+   "imdb": "tt7453996",
+   "of": 5,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "77240",
@@ -6935,7 +6969,9 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt7784442"
+   "imdb": "tt7784442",
+   "of": 2,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "83639",
@@ -6948,7 +6984,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8824648"
+   "imdb": "tt8824648",
+   "of": 2,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "241138",
@@ -6961,7 +6999,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt30400535"
+   "imdb": "tt30400535",
+   "of": 2,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "59717",
@@ -6974,7 +7014,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2314952"
+   "imdb": "tt2314952",
+   "of": 11,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "306762",
@@ -6987,7 +7029,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt39050141"
+   "imdb": "tt39050141",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "292044",
@@ -7001,7 +7045,9 @@
     "Netflix",
     "Rakuten Viki"
    ],
-   "imdb": "tt26658447"
+   "imdb": "tt26658447",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "80230",
@@ -7014,7 +7060,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7406334"
+   "imdb": "tt7406334",
+   "of": 3,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "223500",
@@ -7029,7 +7077,9 @@
     "Crunchyroll",
     "Adult Swim"
    ],
-   "imdb": "tt29605391"
+   "imdb": "tt29605391",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "71024",
@@ -7042,7 +7092,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6517102"
+   "imdb": "tt6517102",
+   "of": 4,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "223386",
@@ -7055,7 +7107,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt27331527"
+   "imdb": "tt27331527",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "45923",
@@ -7068,7 +7122,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1712150"
+   "imdb": "tt1712150",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "4629",
@@ -7091,7 +7147,9 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt0118480"
+   "imdb": "tt0118480",
+   "of": 10,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "303405",
@@ -7104,7 +7162,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt38742795"
+   "imdb": "tt38742795",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "277581",
@@ -7117,7 +7177,9 @@
    "s": [
     "Crunchyroll"
    ],
-   "imdb": "tt35995444"
+   "imdb": "tt35995444",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "299141",
@@ -7127,7 +7189,9 @@
    "poster": "https://image.tmdb.org/t/p/w342/iIfKOoFyudgiGftu8Qjh16RBaqS.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-15",
-   "imdb": "tt9730966"
+   "imdb": "tt9730966",
+   "of": 2,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "112163",
@@ -7140,7 +7204,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13352232"
+   "imdb": "tt13352232",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "206494",
@@ -7153,7 +7219,9 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt27850500"
+   "imdb": "tt27850500",
+   "of": 1,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "57041",
@@ -7168,7 +7236,9 @@
     "Hulu",
     "Crunchyroll"
    ],
-   "imdb": "tt0988818"
+   "imdb": "tt0988818",
+   "of": 11,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "48891",
@@ -7182,7 +7252,9 @@
     "Netflix",
     "Peacock"
    ],
-   "imdb": "tt2467372"
+   "imdb": "tt2467372",
+   "of": 8,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "93219",
@@ -7190,7 +7262,14 @@
    "type": "TV",
    "year": "2019",
    "poster": "https://image.tmdb.org/t/p/w342/l7p40cVratmPTdWrx4UFjZbANKF.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt10681222"
   },
   {
    "tmdb": "235930",
@@ -7198,7 +7277,14 @@
    "type": "TV",
    "year": "2025",
    "poster": "https://image.tmdb.org/t/p/w342/mX9tqfpjqwreONJHhap7SnSSowe.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt15716776"
   },
   {
    "tmdb": "224941",
@@ -7206,7 +7292,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/oKxBWbXmnWFO2Wh1QRTtshdfIRa.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt27557289"
   },
   {
    "tmdb": "205050",
@@ -7214,7 +7307,16 @@
    "type": "TV",
    "year": "2023",
    "poster": "https://image.tmdb.org/t/p/w342/aCGdpgNkgz66R1winFkTFsMAhlC.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Hulu",
+    "Crunchyroll"
+   ],
+   "imdb": "tt28776190"
   },
   {
    "tmdb": "259731",
@@ -7222,7 +7324,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/cDSXLVQLkCSBIpBx3UW04TsfZ5c.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt33035373"
   },
   {
    "tmdb": "218342",
@@ -7230,7 +7339,14 @@
    "type": "TV",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/pVV62HbgLP7JsZv096XmjPZtjdP.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt28118211"
   },
   {
    "tmdb": "285838",
@@ -7238,7 +7354,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/2CfTNVaR8kZQkWtWWE3Cntaiq33.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt36104233"
   },
   {
    "tmdb": "219651",
@@ -7246,7 +7369,14 @@
    "type": "TV",
    "year": "2023",
    "poster": "https://image.tmdb.org/t/p/w342/98IvA2i0PsTY8CThoHByCKOEAjz.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt26653824"
   },
   {
    "tmdb": "156484",
@@ -7254,7 +7384,14 @@
    "type": "TV",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/umBNBnKThMmF1QQZixZ7rsYOowq.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt30423279"
   },
   {
    "tmdb": "219788",
@@ -7262,7 +7399,14 @@
    "type": "TV",
    "year": "2023",
    "poster": "https://image.tmdb.org/t/p/w342/yiMhsbuMYygbWnsrPbdp7PiMvvP.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt19394168"
   },
   {
    "tmdb": "217766",
@@ -7270,7 +7414,19 @@
    "type": "TV",
    "year": "2023",
    "poster": "https://image.tmdb.org/t/p/w342/XzOeAppGpnsSAiK82idkg0BoCt.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Hulu",
+    "Crunchyroll",
+    "Hoopla",
+    "The Roku Channel",
+    "Pluto TV"
+   ],
+   "imdb": "tt25811262"
   },
   {
    "tmdb": "286360",
@@ -7278,7 +7434,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/paRFCxAJRZOypfgnzYLo6KH5jjO.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt36270432"
   },
   {
    "tmdb": "127366",
@@ -7286,7 +7449,14 @@
    "type": "TV",
    "year": "2025",
    "poster": "https://image.tmdb.org/t/p/w342/38XJlQAYMcPjgqVhBO8VjkufSEx.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt12809802"
   },
   {
    "tmdb": "255859",
@@ -7294,7 +7464,14 @@
    "type": "TV",
    "year": "2025",
    "poster": "https://image.tmdb.org/t/p/w342/t6bk8g9DsITWZXwnw9jrA9RDdCB.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt27427326"
   },
   {
    "tmdb": "246",
@@ -7302,7 +7479,16 @@
    "type": "TV",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/yaGt4GIutpbXHsv48tWceWg6s56.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "HBO Max",
+    "Paramount+"
+   ],
+   "imdb": "tt0417299"
   },
   {
    "tmdb": "46511",
@@ -7310,7 +7496,14 @@
    "type": "TV",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/snOU6W5CU7aGVSVu29wBWzdzNzi.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Britbox"
+   ],
+   "imdb": "tt2384811"
   },
   {
    "tmdb": "220998",
@@ -7318,7 +7511,14 @@
    "type": "TV",
    "year": "2023",
    "poster": "https://image.tmdb.org/t/p/w342/bKdElEIyuwrbdochxCXwlaUBFaR.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt26777035"
   },
   {
    "tmdb": "89557",
@@ -7326,7 +7526,15 @@
    "type": "TV",
    "year": "2019",
    "poster": "https://image.tmdb.org/t/p/w342/3TbekMkPD60JMKIhb8L6vigoV8a.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Hoopla"
+   ],
+   "imdb": "tt10359446"
   },
   {
    "tmdb": "279323",
@@ -7334,7 +7542,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/yfYohBszGqoAW8oM0qydOtJ4kPh.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt35051401"
   },
   {
    "tmdb": "888",
@@ -7342,7 +7557,14 @@
    "type": "TV",
    "year": "1994",
    "poster": "https://image.tmdb.org/t/p/w342/1BX1HZZqDoLDx9Ry4oET6dA9293.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 5,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0112175"
   },
   {
    "tmdb": "129552",
@@ -7350,7 +7572,14 @@
    "type": "TV",
    "year": "2023",
    "poster": "https://image.tmdb.org/t/p/w342/4c5yUNcaff4W4aPrkXE6zr7papX.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 4,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt13918776"
   },
   {
    "tmdb": "249589",
@@ -7358,7 +7587,14 @@
    "type": "TV",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/snVuizI42B08cB6DazARwg8CA60.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt32608335"
   },
   {
    "tmdb": "99966",
@@ -7366,7 +7602,14 @@
    "type": "TV",
    "year": "2022",
    "poster": "https://image.tmdb.org/t/p/w342/738vdQ3diENL2NJ7XvST6kMd6D7.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt14169960"
   },
   {
    "tmdb": "80564",
@@ -7374,7 +7617,14 @@
    "type": "TV",
    "year": "2018",
    "poster": "https://image.tmdb.org/t/p/w342/d2TW5Rtd0uCasHlQygsDfWCROl2.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt8515016"
   },
   {
    "tmdb": "247522",
@@ -7382,7 +7632,14 @@
    "type": "TV",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/cNHTFUV39qyEsm7edSaJdSqJYtJ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt31491435"
   },
   {
    "tmdb": "254528",
@@ -7390,7 +7647,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/6XCbqv7t0rYE2U1jzjh52fBxczj.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt27550719"
   },
   {
    "tmdb": "202783",
@@ -7398,7 +7662,14 @@
    "type": "TV",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/i2yYZGT2If8XcCZS9ASF1g13MiT.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt28642796"
   },
   {
    "tmdb": "73776",
@@ -7406,7 +7677,16 @@
    "type": "TV",
    "year": "2017",
    "poster": "https://image.tmdb.org/t/p/w342/9RGruNDJMI4bIyfJXKurPOXPtWQ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 15,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "The Roku Channel",
+    "Tubi"
+   ],
+   "imdb": "tt9020422"
   },
   {
    "tmdb": "224263",
@@ -7414,7 +7694,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/xyVpiSZNA2fYJUuuagkqiSHJqjr.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt27486290"
   },
   {
    "tmdb": "250504",
@@ -7422,7 +7709,14 @@
    "type": "TV",
    "year": "2025",
    "poster": "https://image.tmdb.org/t/p/w342/jxf7JCfIMvGONWTNUIJ068sFixK.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt31974367"
   },
   {
    "tmdb": "688",
@@ -7430,7 +7724,15 @@
    "type": "TV",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/yz1qWFZ8kjgQjqB9NX5kWMetX4w.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 7,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "HBO Max"
+   ],
+   "imdb": "tt0200276"
   },
   {
    "tmdb": "99954",
@@ -7438,7 +7740,14 @@
    "type": "TV",
    "year": "2020",
    "poster": "https://image.tmdb.org/t/p/w342/AlXu4dUBvzV59e9sI72EJVmMkgS.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt11833494"
   },
   {
    "tmdb": "300131",
@@ -7446,7 +7755,19 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/lqly2Kha1aFu2lJ3e82ZxllEjBj.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Amazon Prime Video",
+    "Crunchyroll",
+    "Rakuten Viki",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt39443399"
   },
   {
    "tmdb": "121040",
@@ -7454,7 +7775,14 @@
    "type": "TV",
    "year": "2021",
    "poster": "https://image.tmdb.org/t/p/w342/6KM6EDVSjqABv1xN6NGtUBrRN6C.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt13353168"
   },
   {
    "tmdb": "258165",
@@ -7462,7 +7790,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/axdUor6gLMTrrB1UF4Qfy0TTSyX.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt21097264"
   },
   {
    "tmdb": "303914",
@@ -7470,7 +7805,11 @@
    "type": "TV",
    "year": "1981",
    "poster": "https://image.tmdb.org/t/p/w342/l6xmwKLiWNioCdkNyYqv5TDIyCX.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 6,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "imdb": "tt0081925"
   },
   {
    "tmdb": "50042",
@@ -7478,7 +7817,20 @@
    "type": "TV",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/xMkYEWMGB7F7YfzJ24DPXoDj8vo.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 13,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Peacock",
+    "Philo",
+    "YouTube TV",
+    "NBC",
+    "Bravo TV",
+    "Spectrum On Demand"
+   ],
+   "imdb": "tt2342499"
   },
   {
    "tmdb": "17287",
@@ -7486,7 +7838,25 @@
    "type": "TV",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/hbsoFctJ1dDPp3KUIuUgd2E1U4r.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Amazon Prime Video",
+    "Philo",
+    "Starz",
+    "Spectrum On Demand",
+    "Lionsgate+",
+    "MovieSphere+",
+    "Howdy",
+    "The Roku Channel",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1073507"
   },
   {
    "tmdb": "296232",
@@ -7494,7 +7864,17 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/cF09k4csKKjzr9C1Qw1S2WlK8YJ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Hulu",
+    "Crunchyroll",
+    "Rakuten Viki"
+   ],
+   "imdb": "tt39229727"
   },
   {
    "tmdb": "201874",
@@ -7502,7 +7882,14 @@
    "type": "TV",
    "year": "2022",
    "poster": "https://image.tmdb.org/t/p/w342/1seIJ8wIKo3KXp7hnwS5wj69U8M.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt16124614"
   },
   {
    "tmdb": "225180",
@@ -7510,7 +7897,14 @@
    "type": "TV",
    "year": "2023",
    "poster": "https://image.tmdb.org/t/p/w342/fXm3JT4WLQVnwukdvghtAblc1wc.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt13309742"
   },
   {
    "tmdb": "105248",
@@ -7518,7 +7912,14 @@
    "type": "TV",
    "year": "2022",
    "poster": "https://image.tmdb.org/t/p/w342/v3JuB15WybKmxDeT1hWdK3j6eSJ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt12590266"
   },
   {
    "tmdb": "249023",
@@ -7526,7 +7927,14 @@
    "type": "TV",
    "year": "2025",
    "poster": "https://image.tmdb.org/t/p/w342/h1gTM6eEsXqlTh4RykSgM22gIG9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt27370649"
   },
   {
    "tmdb": "64254",
@@ -7534,7 +7942,14 @@
    "type": "TV",
    "year": "2015",
    "poster": "https://image.tmdb.org/t/p/w342/AcJM86PhgHAfbrF4dMKBaqO3cHV.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt4635276"
   },
   {
    "tmdb": "83478",
@@ -7542,7 +7957,14 @@
    "type": "TV",
    "year": "2019",
    "poster": "https://image.tmdb.org/t/p/w342/AbnOGmAe7harXNwRAz7XywpHr8F.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt8755226"
   },
   {
    "tmdb": "94924",
@@ -7550,7 +7972,14 @@
    "type": "TV",
    "year": "2021",
    "poster": "https://image.tmdb.org/t/p/w342/zNYPSo9nhrLyy453s5SsC0MCTuz.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt9310336"
   },
   {
    "tmdb": "69470",
@@ -7558,7 +7987,14 @@
    "type": "TV",
    "year": "2017",
    "poster": "https://image.tmdb.org/t/p/w342/5rBjNm2sRubaXKBnU904NInFi7P.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt5580540"
   },
   {
    "tmdb": "321221",
@@ -7566,7 +8002,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/iTVhDUbzUFUJ18jrcYM4rw7qGk.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt42220724"
   },
   {
    "tmdb": "214162",
@@ -7574,7 +8017,18 @@
    "type": "TV",
    "year": "2023",
    "poster": "https://image.tmdb.org/t/p/w342/h2dXm0CXMkycA9LrZbXMUD8SuTL.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 5,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Hulu",
+    "fuboTV",
+    "YouTube TV",
+    "FOX One"
+   ],
+   "imdb": "tt21376524"
   },
   {
    "tmdb": "289517",
@@ -7582,7 +8036,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/wUvzMC7EToPgci31ZZRCeqCmQ6d.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt36458668"
   },
   {
    "tmdb": "290193",
@@ -7590,7 +8051,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/2mwgHfOyrFrmvozjFoEXHRdfGhv.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt36996011"
   },
   {
    "tmdb": "124364",
@@ -7598,7 +8066,18 @@
    "type": "TV",
    "year": "2022",
    "poster": "https://image.tmdb.org/t/p/w342/pRtJagIxpfODzzb0T0NAvZSzErC.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 4,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "fuboTV",
+    "MGM+",
+    "Philo",
+    "Spectrum On Demand"
+   ],
+   "imdb": "tt9813792"
   },
   {
    "tmdb": "314271",
@@ -7606,7 +8085,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/q7eWmFOfdHqm15YrKiYmR8XEVRx.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt39957390"
   },
   {
    "tmdb": "207332",
@@ -7614,7 +8100,14 @@
    "type": "TV",
    "year": "2025",
    "poster": "https://image.tmdb.org/t/p/w342/wRpCqsJFyKNuh5FMegNPrhzp2NF.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt17069148"
   },
   {
    "tmdb": "240411",
@@ -7622,7 +8115,19 @@
    "type": "TV",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/6qfZAOEUFIrbUH3JvePclx1nXzz.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Hulu",
+    "Crunchyroll",
+    "YouTube TV",
+    "Adult Swim",
+    "Rakuten Viki"
+   ],
+   "imdb": "tt30217403"
   },
   {
    "tmdb": "225385",
@@ -7630,7 +8135,14 @@
    "type": "TV",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/srlsyEfIBz2MNWBndVc3opOaNGS.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt27995113"
   },
   {
    "tmdb": "335981",
@@ -7638,7 +8150,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/zrrRRvavkLQupkC6aEkdA8sX4E8.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt47021035"
   },
   {
    "tmdb": "251941",
@@ -7646,7 +8165,18 @@
    "type": "TV",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/5n6eS9OJzxozkIi7r87Pudte3hD.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "fuboTV",
+    "Peacock",
+    "YouTube TV",
+    "NBC"
+   ],
+   "imdb": "tt21433690"
   },
   {
    "tmdb": "300523",
@@ -7654,7 +8184,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/cVbilrgtgKi7gN74KK4voyV7iDR.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt38336631"
   },
   {
    "tmdb": "71912",
@@ -7662,7 +8199,14 @@
    "type": "TV",
    "year": "2019",
    "poster": "https://image.tmdb.org/t/p/w342/AoGsDM02UVt0npBA8OvpDcZbaMi.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 4,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt5180504"
   },
   {
    "tmdb": "96648",
@@ -7670,7 +8214,14 @@
    "type": "TV",
    "year": "2020",
    "poster": "https://image.tmdb.org/t/p/w342/owGb1SExjoEZWOvPx6hAVAi2B7D.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 3,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt11612120"
   },
   {
    "tmdb": "326247",
@@ -7678,7 +8229,14 @@
    "type": "TV",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt43613803"
   },
   {
    "tmdb": "85922",
@@ -7686,7 +8244,14 @@
    "type": "TV",
    "year": "2020",
    "poster": "https://image.tmdb.org/t/p/w342/zgu3p4NvisS8CI68cUfBKbvAvu8.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 2,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt9612516"
   },
   {
    "tmdb": "1400",
@@ -7694,7 +8259,14 @@
    "type": "TV",
    "year": "1989",
    "poster": "https://image.tmdb.org/t/p/w342/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 9,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt0098904"
   },
   {
    "tmdb": "155594",
@@ -7702,7 +8274,14 @@
    "type": "TV",
    "year": "2022",
    "poster": "https://image.tmdb.org/t/p/w342/q55FVqMOG5C091tGENGixgRggcx.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "of": 1,
+   "of_d": "2026-12-16",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt15264192"
   },
   {
    "tmdb": "1542",
@@ -7710,7 +8289,12 @@
    "type": "Movie",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/iEmTwOkUaLziMQCUZii5wPQBIAO.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Paramount+"
+   ],
+   "imdb": "tt0151804"
   },
   {
    "tmdb": "18224",
@@ -7718,7 +8302,9 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/aFxHUekr0n4ZHRD4tnzow3oqLBK.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0471588"
   },
   {
    "tmdb": "1119324",
@@ -7726,7 +8312,8 @@
    "type": "Movie",
    "year": "",
    "poster": "",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16"
   },
   {
    "tmdb": "324140",
@@ -7734,7 +8321,9 @@
    "type": "Movie",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/bX8MwPg2WTYk7LhJSHdK3bmNEI3.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0255574"
   },
   {
    "tmdb": "45269",
@@ -7742,7 +8331,16 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/pVNKXVQFukBaCz6ML7GH3kiPlQP.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "Britbox",
+    "Lionsgate+",
+    "Wonder Project"
+   ],
+   "imdb": "tt1504320"
   },
   {
    "tmdb": "44826",
@@ -7750,7 +8348,14 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/1dxRq3o3l3bVWNRvvSb7rRf68qp.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "Kanopy"
+   ],
+   "imdb": "tt0970179"
   },
   {
    "tmdb": "885195",
@@ -7758,7 +8363,13 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/ev2Z3Pg82BoXWeKRXIFQMJkJpX9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "PBS",
+    "WETA+",
+    "KQED"
+   ]
   },
   {
    "tmdb": "508",
@@ -7766,7 +8377,14 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/7QPeVsr9rcFU9Gl90yg0gTOTpVv.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Peacock",
+    "Starz"
+   ],
+   "imdb": "tt0314331"
   },
   {
    "tmdb": "23751",
@@ -7774,7 +8392,15 @@
    "type": "Movie",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/husGd176lXL8aY2FFxZ2z3G2GBM.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Fawesome",
+    "The Roku Channel",
+    "Plex"
+   ],
+   "imdb": "tt0188518"
   },
   {
    "tmdb": "63154",
@@ -7782,7 +8408,24 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/lAP73nFXe75ea0atvVITBzeHMsU.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "fuboTV",
+    "Hoopla",
+    "Fawesome",
+    "Filmtap",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "Plex",
+    "Filmzie",
+    "Amazon Prime Video Free",
+    "Cineverse",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1363468"
   },
   {
    "tmdb": "3989",
@@ -7790,7 +8433,14 @@
    "type": "Movie",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/m1Q2VFe1DVVbjfu1LDZe7tlp9yb.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Philo"
+   ],
+   "imdb": "tt0372588"
   },
   {
    "tmdb": "103269",
@@ -7798,7 +8448,12 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/kozJARWRoGHlOu6UVCdVPD4n8Jm.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "YouTube Free"
+   ],
+   "imdb": "tt2224455"
   },
   {
    "tmdb": "1018",
@@ -7806,7 +8461,9 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/x7A59t6ySylr1L7aubOQEA480vM.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0166924"
   },
   {
    "tmdb": "45650",
@@ -7814,7 +8471,15 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/tQMxsrsVtpB2D2n01nUqgOMmSWD.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Fawesome",
+    "The Roku Channel",
+    "YouTube Free"
+   ],
+   "imdb": "tt1085779"
   },
   {
    "tmdb": "54110",
@@ -7822,7 +8487,9 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/zbA8tHleNO4fYE9Mr5nInPLLgf.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0447953"
   },
   {
    "tmdb": "81670",
@@ -7830,7 +8497,9 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/u893BGceKy7cJnhyFEiAvMP1U5r.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1822239"
   },
   {
    "tmdb": "400538",
@@ -7838,7 +8507,8 @@
    "type": "Movie",
    "year": "",
    "poster": "",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16"
   },
   {
    "tmdb": "8292",
@@ -7846,7 +8516,15 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/8cO39cnWSZQi2ncPG5TxL3YRzKc.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Paramount+",
+    "Kanopy",
+    "Hoopla",
+    "YouTube Free"
+   ],
+   "imdb": "tt0430105"
   },
   {
    "tmdb": "22073",
@@ -7854,7 +8532,16 @@
    "type": "Movie",
    "year": "1997",
    "poster": "https://image.tmdb.org/t/p/w342/hZrwqVXLyxxsNJHVc6bJKSUDkXA.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Philo",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt0119311"
   },
   {
    "tmdb": "43641",
@@ -7862,7 +8549,12 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/3MgwChvi42N1RnhQE9A4pQVHyUY.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "YouTube Free"
+   ],
+   "imdb": "tt1701223"
   },
   {
    "tmdb": "117",
@@ -7870,7 +8562,17 @@
    "type": "Movie",
    "year": "1987",
    "poster": "https://image.tmdb.org/t/p/w342/tPq0R4jTO4Ey8ZspFaWK9wGA4Ls.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Paramount+",
+    "Philo",
+    "Pluto TV",
+    "YouTube Free"
+   ],
+   "imdb": "tt0094226"
   },
   {
    "tmdb": "35780",
@@ -7878,7 +8580,15 @@
    "type": "Movie",
    "year": "1966",
    "poster": "https://image.tmdb.org/t/p/w342/rYzxKzIX2gznr3E20w5HgkJBr6n.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "fuboTV",
+    "MGM+",
+    "Philo"
+   ],
+   "imdb": "tt0061094"
   },
   {
    "tmdb": "11595",
@@ -7886,7 +8596,13 @@
    "type": "Movie",
    "year": "1990",
    "poster": "https://image.tmdb.org/t/p/w342/ixeygHHDsuzsg67H1IPTc3Qp8cR.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+"
+   ],
+   "imdb": "tt0099044"
   },
   {
    "tmdb": "11517",
@@ -7894,7 +8610,13 @@
    "type": "Movie",
    "year": "1995",
    "poster": "https://image.tmdb.org/t/p/w342/jWBDz6Mf9aQVBiUS76JQsEhvoJl.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Sony Pictures Core",
+    "Tubi"
+   ],
+   "imdb": "tt0113845"
   },
   {
    "tmdb": "96",
@@ -7902,7 +8624,14 @@
    "type": "Movie",
    "year": "1987",
    "poster": "https://image.tmdb.org/t/p/w342/egDakU8O5yUwpUJP9IMAUVtIDll.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Paramount+",
+    "Hoopla",
+    "Pluto TV"
+   ],
+   "imdb": "tt0092644"
   },
   {
    "tmdb": "1757174",
@@ -7910,7 +8639,12 @@
    "type": "Movie",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/9kHrUoPF2rl5Hj0QMquAy3xznXT.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt39313557"
   },
   {
    "tmdb": "16320",
@@ -7918,7 +8652,9 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/4sqUOaPFoP2W81mq1UYqZqf5WzA.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0379786"
   },
   {
    "tmdb": "1757274",
@@ -7926,7 +8662,9 @@
    "type": "Movie",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/oERVj7HftmnOo5lD1MyuMobvgTn.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt27390781"
   },
   {
    "tmdb": "89563",
@@ -7934,7 +8672,9 @@
    "type": "Movie",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/fzXlayBWG0Xg57n4jnUwN0oo14a.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0225346"
   },
   {
    "tmdb": "44129",
@@ -7942,7 +8682,14 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/tKX6E1nOf4vZN903YbkjQe7x1fv.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "Lionsgate+"
+   ],
+   "imdb": "tt1172991"
   },
   {
    "tmdb": "650",
@@ -7950,7 +8697,12 @@
    "type": "Movie",
    "year": "1991",
    "poster": "https://image.tmdb.org/t/p/w342/kaS8BkTZESnkoB5i1zRQ02FIRGk.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Starz"
+   ],
+   "imdb": "tt0101507"
   },
   {
    "tmdb": "7214",
@@ -7958,7 +8710,18 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/y3HOTTyM5nLsdUzXFtFCohG28qj.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "fuboTV",
+    "Paramount+",
+    "YouTube TV",
+    "Starz",
+    "Kanopy",
+    "YouTube Free"
+   ],
+   "imdb": "tt0393162"
   },
   {
    "tmdb": "70436",
@@ -7966,7 +8729,15 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/o0zEwEC9bxJrSSjzfbrD4RvXkub.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Philo",
+    "Starz",
+    "Kanopy"
+   ],
+   "imdb": "tt1486192"
   },
   {
    "tmdb": "153",
@@ -7974,7 +8745,9 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/3jCLmYDIIiSMPujbwygNpqdpM8N.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0335266"
   },
   {
    "tmdb": "9647",
@@ -7982,7 +8755,16 @@
    "type": "Movie",
    "year": "1988",
    "poster": "https://image.tmdb.org/t/p/w342/uO0znfB2ZzTXA1IS7jkrjNbpkYK.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Paramount+",
+    "Philo",
+    "AMC+",
+    "AMC"
+   ],
+   "imdb": "tt0096061"
   },
   {
    "tmdb": "1621",
@@ -7990,7 +8772,20 @@
    "type": "Movie",
    "year": "1983",
    "poster": "https://image.tmdb.org/t/p/w342/8mBuLCOcpWnmYtZc4aqtvDXslv6.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Paramount+",
+    "Peacock",
+    "AMC+",
+    "YouTube TV",
+    "Criterion Channel",
+    "AMC",
+    "Kanopy",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt0086465"
   },
   {
    "tmdb": "10074",
@@ -7998,7 +8793,13 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/jRkt03dXCVKnbvcQm3ygU1cjg9Y.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0787475"
   },
   {
    "tmdb": "13996",
@@ -8006,7 +8807,26 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/DMc4eRfU0RA2SX2oGR3YllEhH7.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Philo",
+    "AMC+",
+    "Sundance Now",
+    "Amazon Prime Video",
+    "Starz",
+    "The CW",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "Pluto TV",
+    "YouTube Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0914797"
   },
   {
    "tmdb": "37686",
@@ -8014,7 +8834,13 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/pUWIjaMMYJjeBm5bJyE3mIXdQ62.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt1650062"
   },
   {
    "tmdb": "323128",
@@ -8022,7 +8848,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/ztH02AbpaLrcodP1ixPPfTi6i5y.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt3029382"
   },
   {
    "tmdb": "84332",
@@ -8030,7 +8858,12 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/vgP1ikT5tYv2pAlkpAN1SjGZmsh.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Tubi"
+   ],
+   "imdb": "tt1862079"
   },
   {
    "tmdb": "57157",
@@ -8038,7 +8871,13 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/4tGMz5xUs9sk8X9B28G6UalHK1d.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt1625346"
   },
   {
    "tmdb": "4232",
@@ -8046,7 +8885,15 @@
    "type": "Movie",
    "year": "1996",
    "poster": "https://image.tmdb.org/t/p/w342/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "HBO Max",
+    "Paramount+",
+    "Kanopy"
+   ],
+   "imdb": "tt0117571"
   },
   {
    "tmdb": "4965",
@@ -8054,7 +8901,13 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/7Uy4JbalP0mEyKnFW2IorQDmbBa.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "Hoopla"
+   ],
+   "imdb": "tt0160399"
   },
   {
    "tmdb": "173886",
@@ -8062,7 +8915,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/stYHQRc1qjcXSkuUcNjsjvjsJmy.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2308435"
   },
   {
    "tmdb": "4248",
@@ -8070,7 +8925,15 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/7Eb1JWK0Cb0rbfsYjwfc9g0PbQH.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Paramount+",
+    "Starz",
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0257106"
   },
   {
    "tmdb": "345159",
@@ -8078,7 +8941,9 @@
    "type": "Movie",
    "year": "",
    "poster": "",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1830166"
   },
   {
    "tmdb": "539972",
@@ -8086,7 +8951,13 @@
    "type": "Movie",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/1GvBhRxY6MELDfxFrete6BNhBB5.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+",
+    "fuboTV"
+   ],
+   "imdb": "tt8790086"
   },
   {
    "tmdb": "147276",
@@ -8094,7 +8965,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/cVHOQsm5eJzShsTO5qThT43h0sX.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2557848"
   },
   {
    "tmdb": "48838",
@@ -8102,7 +8975,9 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/naQKmThKMtlur92CDgCP6b9aoQE.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1213648"
   },
   {
    "tmdb": "2163",
@@ -8110,7 +8985,13 @@
    "type": "Movie",
    "year": "1997",
    "poster": "https://image.tmdb.org/t/p/w342/m3VB59ppr1RlpxNUYRUfZTgjgU.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0118771"
   },
   {
    "tmdb": "79697",
@@ -8118,7 +8999,21 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/30sLoIcLHjZwjMiTjyTUrTNawB4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Lionsgate+",
+    "Starz",
+    "Kanopy",
+    "Hoopla",
+    "Fandango at Home Free",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1349451"
   },
   {
    "tmdb": "241004",
@@ -8126,7 +9021,9 @@
    "type": "Movie",
    "year": "1972",
    "poster": "https://image.tmdb.org/t/p/w342/8oV32sipspRjgTvSwfmdn24dNzr.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0069383"
   },
   {
    "tmdb": "71797",
@@ -8134,7 +9031,9 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/pT1gEkHGwfFXQ9oSOlkP26UXvyz.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1186365"
   },
   {
    "tmdb": "1374640",
@@ -8142,7 +9041,9 @@
    "type": "Movie",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/xo2nE58iUrNJWke6mLE5vzhGnYW.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt34164081"
   },
   {
    "tmdb": "121100",
@@ -8150,7 +9051,16 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/iglGxGhlo2ul2ciXXxDAHg3lv3x.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "PBS Masterpiece",
+    "PBS Documentaries",
+    "WETA+",
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0382744"
   },
   {
    "tmdb": "110112",
@@ -8158,7 +9068,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/ofDDFfZ40dnGUPyjaDSPwqCQ12K.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1815852"
   },
   {
    "tmdb": "500",
@@ -8166,7 +9078,14 @@
    "type": "Movie",
    "year": "1992",
    "poster": "https://image.tmdb.org/t/p/w342/xi8Iu6qyTfyZVDVy60raIOYJJmk.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "MovieSphere+",
+    "Howdy"
+   ],
+   "imdb": "tt0105236"
   },
   {
    "tmdb": "530",
@@ -8174,7 +9093,9 @@
    "type": "Movie",
    "year": "1990",
    "poster": "https://image.tmdb.org/t/p/w342/8fJHkmlfFAKtGx62WdYlIdn9pny.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0104361"
   },
   {
    "tmdb": "22640",
@@ -8182,7 +9103,17 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/pg6649ymX3M5otI7siheMggBsz7.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Lionsgate+",
+    "Fawesome",
+    "The Roku Channel",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt1247692"
   },
   {
    "tmdb": "49014",
@@ -8190,7 +9121,18 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/kXoaAmh0kkcAqW0ikafWEvqVezJ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "Starz",
+    "Lionsgate+",
+    "Kanopy",
+    "Hoopla",
+    "Fandango at Home Free",
+    "Tubi"
+   ],
+   "imdb": "tt1480656"
   },
   {
    "tmdb": "132866",
@@ -8198,7 +9140,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/3yILjnWJEsbnBWWPP6KhAZlIIsM.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2302491"
   },
   {
    "tmdb": "97470",
@@ -8206,7 +9150,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/n2RhI9Xjv1fvMF7DDQF1hq4gD0r.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2296987"
   },
   {
    "tmdb": "118",
@@ -8214,7 +9160,16 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/iKP6wg3c6COUe8gYutoGG7qcPnO.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "HBO Max",
+    "Cinemax",
+    "TNT",
+    "TBS",
+    "tru TV"
+   ],
+   "imdb": "tt0367594"
   },
   {
    "tmdb": "9298",
@@ -8222,7 +9177,12 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/pjKvQrVpekshVM6DUDOt3ImhAVH.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video"
+   ],
+   "imdb": "tt0284837"
   },
   {
    "tmdb": "9471",
@@ -8230,7 +9190,13 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/n4cdJ0Wqxb7C0HmZbcaC4eYnkIf.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Paramount+"
+   ],
+   "imdb": "tt0305357"
   },
   {
    "tmdb": "13611",
@@ -8238,7 +9204,15 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/wDcnCvPTBqAhMqyfpxVtA2WZwd8.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Fawesome",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt0903849"
   },
   {
    "tmdb": "18971",
@@ -8246,7 +9220,21 @@
    "type": "Movie",
    "year": "1991",
    "poster": "https://image.tmdb.org/t/p/w342/6RI9sYpRxIdqlmsF6kBOiF7Bxug.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Philo",
+    "AcornTV",
+    "Acorn TV",
+    "Hoopla",
+    "The Roku Channel",
+    "YouTube Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0100519"
   },
   {
    "tmdb": "10549",
@@ -8254,7 +9242,13 @@
    "type": "Movie",
    "year": "1996",
    "poster": "https://image.tmdb.org/t/p/w342/ilurgUOp6SCl4cuhfjctj1qxlfZ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Howdy",
+    "YouTube Free"
+   ],
+   "imdb": "tt0116477"
   },
   {
    "tmdb": "9281",
@@ -8262,7 +9256,13 @@
    "type": "Movie",
    "year": "1985",
    "poster": "https://image.tmdb.org/t/p/w342/kOymD1rChAMykmDVEzJpIh4OYS7.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0090329"
   },
   {
    "tmdb": "9331",
@@ -8270,7 +9270,14 @@
    "type": "Movie",
    "year": "1994",
    "poster": "https://image.tmdb.org/t/p/w342/6xTM8FPxrLRYwz6I3fqtwh7xybs.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla",
+    "Tubi"
+   ],
+   "imdb": "tt0109444"
   },
   {
    "tmdb": "4477",
@@ -8278,7 +9285,12 @@
    "type": "Movie",
    "year": "1997",
    "poster": "https://image.tmdb.org/t/p/w342/3KIPu7H3tST0j4tpqdKpQZUBCQz.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Xumo Play"
+   ],
+   "imdb": "tt0118972"
   },
   {
    "tmdb": "271302",
@@ -8286,7 +9298,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/6ohuB6iIzNGi6F52bVBn5CelPx7.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2457032"
   },
   {
    "tmdb": "48138",
@@ -8294,7 +9308,9 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/zCuenUdbo0GQzqtj64a2Y8gcbiK.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1401152"
   },
   {
    "tmdb": "66195",
@@ -8302,7 +9318,19 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/tYqk1u5d3eARg5gV8cF4RZFZKKQ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Magnolia Selects",
+    "Monsters and Nightmares",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "Plex",
+    "Mometu",
+    "Tubi"
+   ],
+   "imdb": "tt1334553"
   },
   {
    "tmdb": "5353",
@@ -8310,7 +9338,19 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/kXUfQGa7BoW856hDYAFtZLtiAAQ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Starz",
+    "MovieSphere+",
+    "Howdy",
+    "Kanopy",
+    "Fawesome",
+    "Fandango at Home Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0455782"
   },
   {
    "tmdb": "11660",
@@ -8318,7 +9358,16 @@
    "type": "Movie",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/3bX6VVSMf0dvzk5pMT4ALG5A92d.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "AMC+",
+    "Criterion Channel",
+    "Sundance Now",
+    "Kanopy"
+   ],
+   "imdb": "tt0154506"
   },
   {
    "tmdb": "32063",
@@ -8326,7 +9375,12 @@
    "type": "Movie",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/9A3hG4XsV49t1Cc3QAnBk6bTW5a.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy"
+   ],
+   "imdb": "tt0413615"
   },
   {
    "tmdb": "218166",
@@ -8334,7 +9388,9 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/mVIJapNx0MehdVWgIRlaY0in0XY.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0405185"
   },
   {
    "tmdb": "38356",
@@ -8342,7 +9398,17 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/28YlCLrFhONteYSs9hKjD1Km0Cj.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+",
+    "Paramount+",
+    "YouTube TV",
+    "Starz",
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt1399103"
   },
   {
    "tmdb": "75761",
@@ -8350,7 +9416,18 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/i90UfpJLNRa0yEfpvvuE4XKxZDc.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "JustWatch TV Plus",
+    "Magnolia Selects",
+    "Monsters and Nightmares",
+    "Warriors and Gangsters",
+    "Kanopy",
+    "Hoopla",
+    "Pluto TV"
+   ],
+   "imdb": "tt1783732"
   },
   {
    "tmdb": "46838",
@@ -8358,7 +9435,21 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/8shwLEDzajJGSfLgbpac8x8xn1U.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Peacock",
+    "Magnolia Selects",
+    "Monsters and Nightmares",
+    "Warriors and Gangsters",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "Tubi"
+   ],
+   "imdb": "tt1465522"
   },
   {
    "tmdb": "74306",
@@ -8366,7 +9457,19 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/jEyiGve8BLOCvi8R2tL8H52aLp4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Magnolia Selects",
+    "Warriors and Gangsters",
+    "JustWatch TV Free",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "Fandango at Home Free"
+   ],
+   "imdb": "tt1912398"
   },
   {
    "tmdb": "103328",
@@ -8374,7 +9477,23 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/4ZuTrrDQhCS9f6KzIX6HfsjjyMd.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "Sundance Now",
+    "Fandor",
+    "Midnight Pulp",
+    "Shout! Factory TV",
+    "Cineverse",
+    "Kanopy",
+    "Fawesome",
+    "Pluto TV",
+    "YouTube Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt2076220"
   },
   {
    "tmdb": "9342",
@@ -8382,7 +9501,13 @@
    "type": "Movie",
    "year": "1998",
    "poster": "https://image.tmdb.org/t/p/w342/y7x5tAFqE589IHwTUfamstD53RM.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Sony Pictures Core",
+    "YouTube Free"
+   ],
+   "imdb": "tt0120746"
   },
   {
    "tmdb": "1995",
@@ -8390,7 +9515,14 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/sJpl1EfHGZhbKtZ3fWTlwrpM1tH.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "Kanopy"
+   ],
+   "imdb": "tt0146316"
   },
   {
    "tmdb": "69798",
@@ -8398,7 +9530,21 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/nePYsVp0qU8EbSXeUdr3xEkHlzN.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "BFI Player",
+    "MovieSphere+",
+    "Howdy",
+    "Hoopla",
+    "Fawesome",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1716772"
   },
   {
    "tmdb": "109513",
@@ -8406,7 +9552,21 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/2n3FTpj2AmucfvgZ5tunZxZ2Jvf.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Peacock",
+    "Shout! Factory TV",
+    "Fawesome",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "YouTube Free",
+    "Plex",
+    "Xumo Play",
+    "Tubi"
+   ],
+   "imdb": "tt2097307"
   },
   {
    "tmdb": "37414",
@@ -8414,7 +9574,13 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/koG0cH736rdOOGWXAKtMa9x3T66.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "Kanopy"
+   ],
+   "imdb": "tt0954947"
   },
   {
    "tmdb": "764",
@@ -8422,7 +9588,13 @@
    "type": "Movie",
    "year": "1983",
    "poster": "https://image.tmdb.org/t/p/w342/54C1qdaiSijIU5NeNb4WsPJdNkG.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Sony Pictures Core",
+    "Pluto TV"
+   ],
+   "imdb": "tt0083907"
   },
   {
    "tmdb": "122044",
@@ -8430,7 +9602,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/gYzE8XlHGMH1nmlwlPksBzj8kZH.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1821427"
   },
   {
    "tmdb": "118737",
@@ -8438,7 +9612,17 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/5RitmzYivc4WTncMIlOsrgjKzcd.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "YouTube Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt2061712"
   },
   {
    "tmdb": "83721",
@@ -8446,7 +9630,9 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/96k1xo0HLv0uzwefbUoAafaXBJg.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1869721"
   },
   {
    "tmdb": "1091",
@@ -8454,7 +9640,9 @@
    "type": "Movie",
    "year": "1982",
    "poster": "https://image.tmdb.org/t/p/w342/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0084787"
   },
   {
    "tmdb": "37495",
@@ -8462,7 +9650,19 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/x4JzaRPXBs9wiHCe3e3ymXWuwfd.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Magnolia Selects",
+    "Warriors and Gangsters",
+    "JustWatch TV Free",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "Tubi"
+   ],
+   "imdb": "tt1341167"
   },
   {
    "tmdb": "680",
@@ -8470,7 +9670,13 @@
    "type": "Movie",
    "year": "1994",
    "poster": "https://image.tmdb.org/t/p/w342/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Paramount+",
+    "YouTube TV"
+   ],
+   "imdb": "tt0110912"
   },
   {
    "tmdb": "11381",
@@ -8478,7 +9684,15 @@
    "type": "Movie",
    "year": "1995",
    "poster": "https://image.tmdb.org/t/p/w342/jeEM8v1OA9u6F5NC2lzXD04Ls1U.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "Philo",
+    "YouTube TV"
+   ],
+   "imdb": "tt0114694"
   },
   {
    "tmdb": "77234",
@@ -8486,7 +9700,15 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/bcpaJ2JYM2WKzzuRUAB869uMWnK.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla",
+    "Philo",
+    "The Roku Channel",
+    "Plex"
+   ],
+   "imdb": "tt1659338"
   },
   {
    "tmdb": "13204",
@@ -8494,7 +9716,17 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/itj3KXrYL6iSa7eBDLYIVWZuZtW.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Starz",
+    "MovieSphere+",
+    "The CW",
+    "YouTube Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0817910"
   },
   {
    "tmdb": "140873",
@@ -8502,7 +9734,13 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/rxir166Of9J4Fnn0k0HKZ3gbA1p.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "The CW",
+    "Fandango at Home Free"
+   ],
+   "imdb": "tt2402200"
   },
   {
    "tmdb": "9824",
@@ -8510,7 +9748,12 @@
    "type": "Movie",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/ciVSbFmDecOIwlxl9F6GhHVgCVJ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video"
+   ],
+   "imdb": "tt0132347"
   },
   {
    "tmdb": "16311",
@@ -8518,7 +9761,15 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/c6QRglUdMJfWPQrjb9tqKK2EwUU.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+",
+    "Starz",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0280490"
   },
   {
    "tmdb": "135647",
@@ -8526,7 +9777,16 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/ejpsft6Utt4sHS68IcHTOgUjKhZ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "Starz",
+    "Lionsgate+",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt1433207"
   },
   {
    "tmdb": "132185",
@@ -8534,7 +9794,12 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/hckcwjFEHJeZaZHsVneG0hD77qT.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy"
+   ],
+   "imdb": "tt0970965"
   },
   {
    "tmdb": "76493",
@@ -8542,7 +9807,12 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/n0W7kajF4GFMRk2c0wWwMQqTaDM.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla"
+   ],
+   "imdb": "tt1645170"
   },
   {
    "tmdb": "290",
@@ -8550,7 +9820,12 @@
    "type": "Movie",
    "year": "1991",
    "poster": "https://image.tmdb.org/t/p/w342/oDkp5iClJ9WKJGtKHz8BydodHC3.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla"
+   ],
+   "imdb": "tt0101410"
   },
   {
    "tmdb": "22970",
@@ -8558,7 +9833,14 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/zZZe5wn0udlhMtdlDjN4NB72R6e.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+",
+    "Kanopy",
+    "The Roku Channel"
+   ],
+   "imdb": "tt1259521"
   },
   {
    "tmdb": "112090",
@@ -8566,7 +9848,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/8YE4OfV1sHketYGy78AOCMI7j7T.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1368440"
   },
   {
    "tmdb": "76163",
@@ -8574,7 +9858,12 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/74rTIGyGoIu5KSxDVMdr8H3MtMo.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+"
+   ],
+   "imdb": "tt1764651"
   },
   {
    "tmdb": "33427",
@@ -8582,7 +9871,9 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/sa9UQfzagl6VjSwkoknZcqfeWQE.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1587414"
   },
   {
    "tmdb": "116613",
@@ -8590,7 +9881,16 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/nwGo7AoYXG4C03wbyfdeYvcVbnV.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "MovieSphere+",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt0857190"
   },
   {
    "tmdb": "13554",
@@ -8598,7 +9898,17 @@
    "type": "Movie",
    "year": "1988",
    "poster": "https://image.tmdb.org/t/p/w342/9nh0w2C9h9KfJb0OsVg65O65b5s.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Kanopy",
+    "Hoopla",
+    "The Roku Channel",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt0095082"
   },
   {
    "tmdb": "72843",
@@ -8606,7 +9916,17 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/b9w3GcW84IKMYEeK2dfwNhKs9La.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Fandango at Home Free",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1381413"
   },
   {
    "tmdb": "4912",
@@ -8614,7 +9934,13 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/mM58ABMRzwn5zVx6BS7IiNK0j3F.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0270288"
   },
   {
    "tmdb": "55632",
@@ -8622,7 +9948,13 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/eFXPjkMKNA7MZAqpaeNv6vaoPX2.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+"
+   ],
+   "imdb": "tt1103273"
   },
   {
    "tmdb": "77597",
@@ -8630,7 +9962,18 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/25SxWkNp2zCQRKXgLwH8jqCiD8C.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Midnight Pulp",
+    "DocuramaFilms",
+    "Fawesome",
+    "Philo",
+    "Plex",
+    "Cineverse",
+    "Tubi"
+   ],
+   "imdb": "tt1276475"
   },
   {
    "tmdb": "9012",
@@ -8638,7 +9981,14 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/9Rb659hvGfmef1xm0mMvDHEBqmf.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "Pluto TV"
+   ],
+   "imdb": "tt0322802"
   },
   {
    "tmdb": "27231",
@@ -8646,7 +9996,18 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/o2n6IfxHoBSFmvKd7R04qFTF5eG.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Fawesome",
+    "YOW.tv",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "Plex",
+    "Cineverse",
+    "Tubi"
+   ],
+   "imdb": "tt1278322"
   },
   {
    "tmdb": "10358",
@@ -8654,7 +10015,14 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/ipePhKf87FixwfAVJ8MMWK53caI.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+",
+    "Fawesome",
+    "Tubi"
+   ],
+   "imdb": "tt1007028"
   },
   {
    "tmdb": "8068",
@@ -8662,7 +10030,12 @@
    "type": "Movie",
    "year": "1995",
    "poster": "https://image.tmdb.org/t/p/w342/e3gwpBeXpvGZsxUya9zNym5QXrw.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Plex"
+   ],
+   "imdb": "tt0112851"
   },
   {
    "tmdb": "10159",
@@ -8670,7 +10043,13 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/cwNeP2fz0vqNhmKIcSgLD0xc6g2.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Starz"
+   ],
+   "imdb": "tt0327850"
   },
   {
    "tmdb": "150",
@@ -8678,7 +10057,14 @@
    "type": "Movie",
    "year": "1982",
    "poster": "https://image.tmdb.org/t/p/w342/rvvjXHzEDBIvIVDBHNOwHS7hVPu.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "Kanopy"
+   ],
+   "imdb": "tt0083511"
   },
   {
    "tmdb": "7874",
@@ -8686,7 +10072,14 @@
    "type": "Movie",
    "year": "2006",
    "poster": "https://image.tmdb.org/t/p/w342/s0ZvqiZNO4H1nT6t20HWAqw7SlH.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MGM+",
+    "Starz",
+    "Hoopla"
+   ],
+   "imdb": "tt0462200"
   },
   {
    "tmdb": "40658",
@@ -8694,7 +10087,9 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/1z05uhHmSdXV8LGM8DPnBkf86DU.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1510934"
   },
   {
    "tmdb": "49021",
@@ -8702,7 +10097,22 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/7O2U0WPFPSvNSUYZlhbnV081lBF.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Peacock",
+    "Shout! Factory TV",
+    "The CW",
+    "Fawesome",
+    "The Roku Channel",
+    "Pluto TV",
+    "YouTube Free",
+    "Plex",
+    "Xumo Play",
+    "Tubi"
+   ],
+   "imdb": "tt1448755"
   },
   {
    "tmdb": "37861",
@@ -8710,7 +10120,15 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/7LBMcAx6XHwEduIsBYipvUke9n.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "AMC+",
+    "Kanopy",
+    "Plex"
+   ],
+   "imdb": "tt0862467"
   },
   {
    "tmdb": "29917",
@@ -8718,7 +10136,17 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/i1J2zBCyOQJKsQipqJ0qXERC1Ma.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "AMC+",
+    "Sundance Now",
+    "IFC Films Unlimited",
+    "Kanopy",
+    "Tubi"
+   ],
+   "imdb": "tt1258197"
   },
   {
    "tmdb": "107811",
@@ -8726,7 +10154,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/azrjh38R7X9bznCocChvmXTOtF9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video"
+   ],
+   "imdb": "tt1711425"
   },
   {
    "tmdb": "1526900",
@@ -8734,7 +10167,8 @@
    "type": "Movie",
    "year": "1997",
    "poster": "https://image.tmdb.org/t/p/w342/p7CJTIy8k6YXnagqr3Gibp5HYG5.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16"
   },
   {
    "tmdb": "100",
@@ -8742,7 +10176,9 @@
    "type": "Movie",
    "year": "1998",
    "poster": "https://image.tmdb.org/t/p/w342/6pJB2t3MbQUy9m5pFIBHXLqnqNd.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0120735"
   },
   {
    "tmdb": "36800",
@@ -8750,7 +10186,13 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/oo9IJvDKUrhYS7zDimuoSJUPG79.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Kanopy"
+   ],
+   "imdb": "tt0985058"
   },
   {
    "tmdb": "84336",
@@ -8758,7 +10200,21 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/ihkceEMJK4XtHXgw97ggsrE3ExP.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Magnolia Selects",
+    "Warriors and Gangsters",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt1770734"
   },
   {
    "tmdb": "350",
@@ -8766,7 +10222,19 @@
    "type": "Movie",
    "year": "2006",
    "poster": "https://image.tmdb.org/t/p/w342/8912AsVuS7Sj915apArUFbv6F9L.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Disney+",
+    "Hulu",
+    "YouTube TV",
+    "TNT",
+    "TBS",
+    "tru TV",
+    "Tubi"
+   ],
+   "imdb": "tt0458352"
   },
   {
    "tmdb": "103620",
@@ -8774,7 +10242,17 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/nbDkRvhmbYnHDXkoq0sF0PLeo8j.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "Sundance Now",
+    "Kanopy",
+    "Philo",
+    "Plex"
+   ],
+   "imdb": "tt2103217"
   },
   {
    "tmdb": "44249",
@@ -8782,7 +10260,9 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/ekJxJ037GWBrqIR8FX7Kh7daaR9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1641638"
   },
   {
    "tmdb": "104542",
@@ -8790,7 +10270,9 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/p2dqUXEspi4EBtUd2ljvlG4YJNi.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2123325"
   },
   {
    "tmdb": "203570",
@@ -8798,7 +10280,16 @@
    "type": "Movie",
    "year": "2011",
    "poster": "",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "DocuramaFilms",
+    "Hoopla",
+    "Fandango at Home Free",
+    "Pluto TV",
+    "Cineverse"
+   ],
+   "imdb": "tt1786551"
   },
   {
    "tmdb": "359410",
@@ -8806,7 +10297,13 @@
    "type": "Movie",
    "year": "2024",
    "poster": "https://image.tmdb.org/t/p/w342/fDEdtS4P0gJsxHDIt8dG8TR5dx1.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Hulu"
+   ],
+   "imdb": "tt3359350"
   },
   {
    "tmdb": "10329",
@@ -8814,7 +10311,13 @@
    "type": "Movie",
    "year": "1995",
    "poster": "https://image.tmdb.org/t/p/w342/hPNSToNIIpRO6y5Rh973leqQqNr.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MGM+",
+    "Hoopla"
+   ],
+   "imdb": "tt0112715"
   },
   {
    "tmdb": "60747",
@@ -8822,7 +10325,17 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/pwOcFK1hFZ5NJybBGfvzU6UHCPg.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Philo",
+    "The Roku Channel",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt1234719"
   },
   {
    "tmdb": "87818",
@@ -8830,7 +10343,13 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/uYa06GxHsCsELx9vOQ11vsT0Aa6.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Kanopy"
+   ],
+   "imdb": "tt1333125"
   },
   {
    "tmdb": "46429",
@@ -8838,7 +10357,20 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/cGBmTiNomYCk6Lr4Gkhbssg0m82.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "MovieSphere+",
+    "Howdy",
+    "Fawesome",
+    "The Roku Channel",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt0829176"
   },
   {
    "tmdb": "275",
@@ -8846,7 +10378,19 @@
    "type": "Movie",
    "year": "1996",
    "poster": "https://image.tmdb.org/t/p/w342/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Philo",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "Tubi"
+   ],
+   "imdb": "tt0116282"
   },
   {
    "tmdb": "12569",
@@ -8854,7 +10398,12 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/cjen0vxjybwItQPH3NNCJuME2MY.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy"
+   ],
+   "imdb": "tt1225822"
   },
   {
    "tmdb": "19959",
@@ -8862,7 +10411,13 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/v3Z0Hbl0oe57njrrIPh0fJPFoo.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Disney+"
+   ],
+   "imdb": "tt0986263"
   },
   {
    "tmdb": "9946",
@@ -8870,7 +10425,9 @@
    "type": "Movie",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/pY8FbKKl3VD0jRI1iDFrwN6alLa.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0146675"
   },
   {
    "tmdb": "6723",
@@ -8878,7 +10435,9 @@
    "type": "Movie",
    "year": "1990",
    "poster": "https://image.tmdb.org/t/p/w342/pr37i12Qe1gGxMBf6GTIDZvfFIT.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0100514"
   },
   {
    "tmdb": "10313",
@@ -8886,7 +10445,20 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/5boJKypPQmgABssbKOk2RvsCnSv.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Starz",
+    "Lionsgate+",
+    "CuriosityStream",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "Fandango at Home Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt1234548"
   },
   {
    "tmdb": "27579",
@@ -8894,7 +10466,9 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/5OEOsRaBsSxD0qBtAhus0iKDzr.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1440728"
   },
   {
    "tmdb": "212410",
@@ -8902,7 +10476,13 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/55lSQ3P0G0ysNxmqV6ulwBXCi6Z.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Fandango at Home Free",
+    "Tubi"
+   ],
+   "imdb": "tt2523876"
   },
   {
    "tmdb": "1147572",
@@ -8910,7 +10490,9 @@
    "type": "Movie",
    "year": "2027",
    "poster": "https://image.tmdb.org/t/p/w342/yrqR0qquy4JOfqZCsFJV7vJoOSh.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt9077514"
   },
   {
    "tmdb": "34626",
@@ -8918,7 +10500,18 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/sQ6v7TDLiGhNoF8f8aHSIkQZDai.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Magnolia Selects",
+    "Warriors and Gangsters",
+    "JustWatch TV Free",
+    "Hoopla",
+    "Philo",
+    "Tubi"
+   ],
+   "imdb": "tt1368116"
   },
   {
    "tmdb": "23854",
@@ -8926,7 +10519,12 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/Gx36iu3gOhNFx2nxzEv1ffncmx.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+"
+   ],
+   "imdb": "tt1322277"
   },
   {
    "tmdb": "75948",
@@ -8934,7 +10532,21 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/5Jfv3CtMULd41C5jpLR8PGAMgE3.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "fuboTV",
+    "Magnolia Selects",
+    "Warriors and Gangsters",
+    "Kanopy",
+    "Philo",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "YouTube Free",
+    "Xumo Play"
+   ],
+   "imdb": "tt1857913"
   },
   {
    "tmdb": "86838",
@@ -8942,7 +10554,13 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/4ukEYAxlSivFcDG6vLxJB6PjTjg.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt1931533"
   },
   {
    "tmdb": "40807",
@@ -8950,7 +10568,16 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/8f9tM9JVB4ETBhxlQcXIjLckArl.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "Tubi"
+   ],
+   "imdb": "tt1306980"
   },
   {
    "tmdb": "581528",
@@ -8958,7 +10585,25 @@
    "type": "Movie",
    "year": "2019",
    "poster": "https://image.tmdb.org/t/p/w342/oHlM4abRm6BzrRcz9Nup1uidw9H.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Peacock",
+    "Rakuten Viki",
+    "Hi-YAH",
+    "Kanopy",
+    "Fawesome",
+    "The Roku Channel",
+    "Pluto TV",
+    "Plex",
+    "OnDemandKorea",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amasian TV",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt10208198"
   },
   {
    "tmdb": "134126",
@@ -8966,7 +10611,21 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/1b5kBTEDHIMJAKEXDc8sC1ZXrox.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Rakuten Viki",
+    "Hi-YAH",
+    "Kanopy",
+    "Fawesome",
+    "The Roku Channel",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt2371486"
   },
   {
    "tmdb": "65086",
@@ -8974,7 +10633,14 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/peKkO5lYyyZ7flxeFuXoZPXArXo.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Philo"
+   ],
+   "imdb": "tt1596365"
   },
   {
    "tmdb": "76025",
@@ -8982,7 +10648,9 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/cAWLz9kFv4xc6IsEXTj2DrcqD55.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1723811"
   },
   {
    "tmdb": "8584",
@@ -8990,7 +10658,9 @@
    "type": "Movie",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/b0WwWRcDiDahkah5vZ0KjB4N9ZZ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0184894"
   },
   {
    "tmdb": "4442",
@@ -8998,7 +10668,15 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/iPrey2UYrA5Fqa8L3KnxqMqfmSq.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0355295"
   },
   {
    "tmdb": "5176",
@@ -9006,7 +10684,13 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/voMB69AsLnPNmtfbrBl0lbeFKDH.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+",
+    "Outside TV Features Amzon Channel"
+   ],
+   "imdb": "tt0381849"
   },
   {
    "tmdb": "240700",
@@ -9014,7 +10698,15 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/3hdIlNHEDe2DNmvI8JLtO4uFrGZ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Fawesome",
+    "The Roku Channel",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt1669814"
   },
   {
    "tmdb": "9341",
@@ -9022,7 +10714,14 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/iMPR3OFhKNVvJw4eZoRhf9RzfHJ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MGM+",
+    "Kanopy",
+    "YouTube Free"
+   ],
+   "imdb": "tt0298814"
   },
   {
    "tmdb": "1507696",
@@ -9030,7 +10729,12 @@
    "type": "Movie",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/wXln4DUrwcyjcFPwgQxFPYTlG1Z.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video"
+   ],
+   "imdb": "tt37522541"
   },
   {
    "tmdb": "74513",
@@ -9038,7 +10742,12 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/xpe9F3214mNrk8tnIqZvHSmIV1I.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Tubi"
+   ],
+   "imdb": "tt1656192"
   },
   {
    "tmdb": "11022",
@@ -9046,7 +10755,14 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/uGHFyVdMQKvIXlsLAoXa5nOUGF.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Philo"
+   ],
+   "imdb": "tt0272207"
   },
   {
    "tmdb": "3515",
@@ -9054,7 +10770,12 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/azbXPYe22TpcxNOkLZNjtN84olR.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla"
+   ],
+   "imdb": "tt0319531"
   },
   {
    "tmdb": "9543",
@@ -9062,7 +10783,12 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/siNGMLdOUNYLEGtlsnmQcpO2XZX.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0473075"
   },
   {
    "tmdb": "41283",
@@ -9070,7 +10796,13 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/AsUeaXrhw4oscCSjUZ6heh1pVvd.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+"
+   ],
+   "imdb": "tt1433108"
   },
   {
    "tmdb": "72387",
@@ -9078,7 +10810,18 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/kOCpkoMUVae9UIf85gO71SyjLbW.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "YouTube TV",
+    "MovieSphere+",
+    "Howdy",
+    "The CW",
+    "Hoopla",
+    "Fawesome"
+   ],
+   "imdb": "tt1656190"
   },
   {
    "tmdb": "1647",
@@ -9086,7 +10829,12 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/xInKytrHV3EJeCAulOpn5Q0bMxh.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0292506"
   },
   {
    "tmdb": "75190",
@@ -9094,7 +10842,19 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/8LPGtz6m4g1JB9ZdkpmEcwRXNbn.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Hoopla",
+    "Fandango at Home Free",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Cineverse",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt2058636"
   },
   {
    "tmdb": "1613",
@@ -9102,7 +10862,24 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/aYlrGirWrRCTU1PF6Svghn1EMAc.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Shout! Factory TV",
+    "Howdy",
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "Pluto TV",
+    "YouTube Free",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt0227984"
   },
   {
    "tmdb": "2067",
@@ -9110,7 +10887,13 @@
    "type": "Movie",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/cTKWoBpN5Gvi0vpMb9mLtYlwXqT.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+",
+    "fuboTV"
+   ],
+   "imdb": "tt0183523"
   },
   {
    "tmdb": "78686",
@@ -9118,7 +10901,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/j9Cp5bfTmBSjxT9wSxsjXhUYg1B.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2271641"
   },
   {
    "tmdb": "1992",
@@ -9126,7 +10911,13 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/30ANoUgvqQZ9tgCnM6OyJZUveaf.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+",
+    "Howdy"
+   ],
+   "imdb": "tt1077258"
   },
   {
    "tmdb": "137144",
@@ -9134,7 +10925,20 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/ra1UaHU8bKBesaQ6BqIOaSvRk07.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "fuboTV",
+    "Hoopla",
+    "Fandango at Home Free",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Cineverse",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt2461736"
   },
   {
    "tmdb": "181330",
@@ -9142,7 +10946,13 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/lzYQkVuEN0zw2JvJsMUsOU47nb4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "ALLBLK"
+   ],
+   "imdb": "tt2609912"
   },
   {
    "tmdb": "10191",
@@ -9150,7 +10960,13 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Paramount+",
+    "Peacock"
+   ],
+   "imdb": "tt0892769"
   },
   {
    "tmdb": "55846",
@@ -9158,7 +10974,28 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/qjqmhhc7uLub22mhu4V6DjOBwXM.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "fuboTV",
+    "Peacock",
+    "IndieFlix",
+    "Shout! Factory TV",
+    "Howdy",
+    "The CW",
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "VIX",
+    "YouTube Free",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Xumo Play",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1297919"
   },
   {
    "tmdb": "239155",
@@ -9166,7 +11003,13 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/5wsEtPXp40tGbWsQRSnusKsgRwR.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Strand Releasing",
+    "Fandango at Home Free"
+   ],
+   "imdb": "tt3057718"
   },
   {
    "tmdb": "12182",
@@ -9174,7 +11017,9 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/cndxWgZEHnSUtytrMjal97ye34E.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0981227"
   },
   {
    "tmdb": "172533",
@@ -9182,7 +11027,20 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/iunbsMWtkwfrtRzU7hdCHhPjjJf.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Amazon Prime Video",
+    "Magnolia Selects",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "Fandango at Home Free",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt2265398"
   },
   {
    "tmdb": "1226863",
@@ -9190,7 +11048,12 @@
    "type": "Movie",
    "year": "2026",
    "poster": "https://image.tmdb.org/t/p/w342/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt28650488"
   },
   {
    "tmdb": "180679",
@@ -9198,7 +11061,15 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/7si7cfccPwrwlZcNR7rVpJp1B3A.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+",
+    "Starz",
+    "Fandango at Home Free",
+    "Tubi"
+   ],
+   "imdb": "tt1801096"
   },
   {
    "tmdb": "11590",
@@ -9206,7 +11077,14 @@
    "type": "Movie",
    "year": "1977",
    "poster": "https://image.tmdb.org/t/p/w342/k5dvEA7ajd90mf3KrF6m6LnYXOv.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "TNT",
+    "TBS",
+    "tru TV"
+   ],
+   "imdb": "tt0076723"
   },
   {
    "tmdb": "22327",
@@ -9214,7 +11092,17 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/3J48x7Utjx0sdYIvjsMWnlEbxpV.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+",
+    "Kanopy",
+    "Fawesome",
+    "Fandango at Home Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0403702"
   },
   {
    "tmdb": "97683",
@@ -9222,7 +11110,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/jG4zHt58EdEfU3roStWjzO9lK7Z.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1995304"
   },
   {
    "tmdb": "131631",
@@ -9230,7 +11120,9 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/4FAA18ZIja70d1Tu5hr5cj2q1sB.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1951265"
   },
   {
    "tmdb": "56275",
@@ -9238,7 +11130,9 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/oDcsSnhDtr1LKAVgv4NCf4DLm0c.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1683941"
   },
   {
    "tmdb": "10529",
@@ -9246,7 +11140,14 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/nCZzrFonDkWfYkfxzsPByBY4Lvk.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "The CW",
+    "Fandango at Home Free",
+    "YouTube Free"
+   ],
+   "imdb": "tt0462465"
   },
   {
    "tmdb": "71676",
@@ -9254,7 +11155,14 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/xEoBT6lYfQNpSpTm8gJMTrQytiw.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "YouTube TV",
+    "Sony Pictures Core",
+    "YouTube Free"
+   ],
+   "imdb": "tt1071875"
   },
   {
    "tmdb": "80035",
@@ -9262,7 +11170,13 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/gwfgYA9wGpV4QLB0LrcexwfwC19.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+",
+    "Cinemax"
+   ],
+   "imdb": "tt1298649"
   },
   {
    "tmdb": "673",
@@ -9270,7 +11184,12 @@
    "type": "Movie",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/aWxwnYoe8p2d2fcxOqtvAtJ72Rw.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "HBO Max"
+   ],
+   "imdb": "tt0304141"
   },
   {
    "tmdb": "122081",
@@ -9278,7 +11197,20 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/9tyPnyEkL44qbAliM9jMRWc6bjg.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "HBO Max",
+    "Kanopy",
+    "Hoopla",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "Plex",
+    "Xumo Play",
+    "Tubi"
+   ],
+   "imdb": "tt2101441"
   },
   {
    "tmdb": "47327",
@@ -9286,7 +11218,16 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/nx2pChi41Xv4dsXsfSG3gnKcWaY.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "YouTube TV",
+    "MovieSphere+",
+    "The CW",
+    "Fawesome",
+    "The Roku Channel"
+   ],
+   "imdb": "tt1502404"
   },
   {
    "tmdb": "4141",
@@ -9294,7 +11235,12 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/hZ4p0MvSUWnCCL0IUn47UXTVPCs.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Howdy"
+   ],
+   "imdb": "tt0465602"
   },
   {
    "tmdb": "59108",
@@ -9302,7 +11248,12 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/jQrroNwP8hbFiUlNMs20emauwPE.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video"
+   ],
+   "imdb": "tt0471042"
   },
   {
    "tmdb": "1790283",
@@ -9310,7 +11261,8 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/ffRPkWDXsI3DwLL45KLRHlkgRgF.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16"
   },
   {
    "tmdb": "230896",
@@ -9318,7 +11270,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/xCBBQMPxXsqIlZUAbpeSo1SVj6R.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt3221698"
   },
   {
    "tmdb": "13291",
@@ -9326,7 +11283,21 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/va4Uo7L2b4d96JTdRMclO9L2hY0.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+",
+    "Howdy",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "The CW",
+    "Fandango at Home Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0988047"
   },
   {
    "tmdb": "13260",
@@ -9334,7 +11305,12 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/7KJrvJf96UpkXsWVOjzCo1IbnW6.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Starz"
+   ],
+   "imdb": "tt0839980"
   },
   {
    "tmdb": "82675",
@@ -9342,7 +11318,13 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/yzAlcuJhpnxRPjaj7AHBRbNPQCJ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+",
+    "HBO Max"
+   ],
+   "imdb": "tt1397280"
   },
   {
    "tmdb": "50456",
@@ -9350,7 +11332,9 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/6QDeHwBXDHbCbuzStgUpuUAqnap.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0993842"
   },
   {
    "tmdb": "547016",
@@ -9358,7 +11342,12 @@
    "type": "Movie",
    "year": "2020",
    "poster": "https://image.tmdb.org/t/p/w342/cjr4NWURcVN3gW5FlHeabgBHLrY.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt7556122"
   },
   {
    "tmdb": "746",
@@ -9366,7 +11355,14 @@
    "type": "Movie",
    "year": "1987",
    "poster": "https://image.tmdb.org/t/p/w342/7TILJhdeJAaEyDiwvJZMo9SQBoe.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "HBO Max",
+    "Criterion Channel",
+    "Cinemax"
+   ],
+   "imdb": "tt0093389"
   },
   {
    "tmdb": "250539",
@@ -9374,7 +11370,17 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/dH3qFbr0yzk5ioQgPN58Wt7RSWS.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Hoopla",
+    "Amazon Prime Video Free",
+    "Cineverse",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt5602922"
   },
   {
    "tmdb": "169934",
@@ -9382,7 +11388,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/eHDez1uN5X2ZAq4niX7HvhyZIIO.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "The Roku Channel"
+   ],
+   "imdb": "tt2654124"
   },
   {
    "tmdb": "9562",
@@ -9390,7 +11401,12 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/vexgfnhdlKERRMMdyVYLBXx89LW.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla"
+   ],
+   "imdb": "tt0300556"
   },
   {
    "tmdb": "37714",
@@ -9398,7 +11414,19 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/EWG78UUowHBMOsDXvDtHol07N3.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "The CW",
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "Pluto TV",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt1198153"
   },
   {
    "tmdb": "8978",
@@ -9406,7 +11434,12 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/oBpsRvMN1ONl8oFHuWt1rasDYFJ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Starz"
+   ],
+   "imdb": "tt0398712"
   },
   {
    "tmdb": "10684",
@@ -9414,7 +11447,9 @@
    "type": "Movie",
    "year": "1996",
    "poster": "https://image.tmdb.org/t/p/w342/vDJurMJkrx049AiXa3DJx5Zx7a4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0115956"
   },
   {
    "tmdb": "45094",
@@ -9422,7 +11457,9 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/rUxznyFz7D0HgC5zcYigzP1XUi4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1244754"
   },
   {
    "tmdb": "13150",
@@ -9430,7 +11467,9 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/8VZ1ABbtXqwPcc06yXbf3gj3anG.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0482572"
   },
   {
    "tmdb": "62835",
@@ -9438,7 +11477,14 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/rEdGDgRB3gducezNSIyx2lbKQy4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "YouTube TV",
+    "Starz",
+    "Tubi"
+   ],
+   "imdb": "tt1657507"
   },
   {
    "tmdb": "77950",
@@ -9446,7 +11492,9 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/inTKQni4YW8syrfgnXHwzmNeSo4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1860353"
   },
   {
    "tmdb": "20526",
@@ -9455,7 +11503,12 @@
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/xcO8Uun0mfmE3N9CaiCy0tvjpiu.jpg",
    "date": "2026-12-14",
-   "rating": 8.0
+   "rating": 8.0,
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt1104001"
   },
   {
    "tmdb": "2253",
@@ -9463,7 +11516,14 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/8eoRtXswC8IQDsqW7iJWO56NhAv.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Philo"
+   ],
+   "imdb": "tt0985699"
   },
   {
    "tmdb": "1375",
@@ -9471,7 +11531,13 @@
    "type": "Movie",
    "year": "1990",
    "poster": "https://image.tmdb.org/t/p/w342/qCARerjCFZOEeLiVdomhwRYlDSn.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "HBO Max"
+   ],
+   "imdb": "tt0100507"
   },
   {
    "tmdb": "1246",
@@ -9479,7 +11545,13 @@
    "type": "Movie",
    "year": "2006",
    "poster": "https://image.tmdb.org/t/p/w342/byBlJvZwCqgtIwrZNv0pyE974jC.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "HBO Max"
+   ],
+   "imdb": "tt0479143"
   },
   {
    "tmdb": "103731",
@@ -9487,7 +11559,18 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/o2jT5jQdKh1HAF0fMKuGwBOwOYB.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+",
+    "Outside TV Features Amzon Channel",
+    "Howdy",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "Tubi"
+   ],
+   "imdb": "tt1935179"
   },
   {
    "tmdb": "2114",
@@ -9495,7 +11578,14 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/47b1EwFqqSWxYna7NtUM7iML4oT.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Sony Pictures Core",
+    "The Roku Channel",
+    "Tubi"
+   ],
+   "imdb": "tt0173840"
   },
   {
    "tmdb": "31011",
@@ -9503,7 +11593,21 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/qNkIONc4Rgmzo23ph7qWp9QfVnW.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Magnolia Selects",
+    "Monsters and Nightmares",
+    "JustWatch TV Free",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "Xumo Play"
+   ],
+   "imdb": "tt0485947"
   },
   {
    "tmdb": "8489",
@@ -9511,7 +11615,13 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/32l3FaCzs8cXWps6hkgNJAcOsP.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "fuboTV"
+   ],
+   "imdb": "tt0248667"
   },
   {
    "tmdb": "8960",
@@ -9519,7 +11629,17 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/7DyuV2G0hLEqHeueDfOqhZ2DVut.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "YouTube TV",
+    "TNT",
+    "TBS",
+    "tru TV"
+   ],
+   "imdb": "tt0448157"
   },
   {
    "tmdb": "28019",
@@ -9527,7 +11647,18 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/4sB381jV9oZCVxj2b5DlCHQ1EVy.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Starz",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1258137"
   },
   {
    "tmdb": "7450",
@@ -9535,7 +11666,12 @@
    "type": "Movie",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/el2iHk3LTJWfEnwrvcRkvWY501G.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video"
+   ],
+   "imdb": "tt0120913"
   },
   {
    "tmdb": "9994",
@@ -9543,7 +11679,12 @@
    "type": "Movie",
    "year": "1986",
    "poster": "https://image.tmdb.org/t/p/w342/9uDr7vfjCFr39KGCcqrk44Cg7fQ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0091149"
   },
   {
    "tmdb": "10680",
@@ -9551,7 +11692,12 @@
    "type": "Movie",
    "year": "1996",
    "poster": "https://image.tmdb.org/t/p/w342/wltMr1loUKSCaEV4EDgh21eCRI3.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0116000"
   },
   {
    "tmdb": "202960",
@@ -9559,7 +11705,15 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/3auviYvP6IpcD1oqqDHfqaHfGP4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla",
+    "Fawesome",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0485061"
   },
   {
    "tmdb": "11185",
@@ -9567,7 +11721,12 @@
    "type": "Movie",
    "year": "1989",
    "poster": "https://image.tmdb.org/t/p/w342/e9JrnUotqhKTUQEgg2UzDQ7nME2.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Sony Pictures Core"
+   ],
+   "imdb": "tt0098282"
   },
   {
    "tmdb": "146837",
@@ -9575,7 +11734,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/ospzpJrBaCorNQlZC6VFBqwwUjk.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2274356"
   },
   {
    "tmdb": "13092",
@@ -9583,7 +11744,14 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/8Xd1mO861aK2OirTbxZrODNhihW.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Amazon Prime Video Free",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt0455538"
   },
   {
    "tmdb": "4513",
@@ -9591,7 +11759,12 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/7LwSrvFA0gz1KAlcrGcinoQPene.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Sony Pictures Core"
+   ],
+   "imdb": "tt0389722"
   },
   {
    "tmdb": "72190",
@@ -9599,7 +11772,15 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/aCnVdvExw6UWSeQfr0tUH3jr4qG.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Paramount+",
+    "Starz",
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0816711"
   },
   {
    "tmdb": "179826",
@@ -9607,7 +11788,19 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/skBMhQjHLTU1rp4gutxHp0JuY1C.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "AMC+",
+    "Shudder",
+    "Hoopla",
+    "Philo",
+    "The Roku Channel",
+    "YouTube Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt1767354"
   },
   {
    "tmdb": "10212",
@@ -9615,7 +11808,13 @@
    "type": "Movie",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/5f7pY4Uzyt4ZNWhHyd1dJhIF4Gc.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Hoopla"
+   ],
+   "imdb": "tt0129332"
   },
   {
    "tmdb": "57353",
@@ -9623,7 +11822,9 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/2QnqQn7W2IjVEgK6mmUIkfQWY19.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1446147"
   },
   {
    "tmdb": "3472",
@@ -9631,7 +11832,14 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/nWpXOqB1STDq8ji3rQawcg1fGS9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla",
+    "YouTube Free"
+   ],
+   "imdb": "tt0301199"
   },
   {
    "tmdb": "9398",
@@ -9639,7 +11847,15 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/qdrbSneHZjJG2Dj0hhBxzzAo4HB.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Paramount+",
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0196229"
   },
   {
    "tmdb": "16136",
@@ -9647,7 +11863,15 @@
    "type": "Movie",
    "year": "1992",
    "poster": "https://image.tmdb.org/t/p/w342/hfXFPMhNjLnCugBHMN0nrtKW7Ra.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "Starz",
+    "Hoopla",
+    "YouTube Free"
+   ],
+   "imdb": "tt0104573"
   },
   {
    "tmdb": "46959",
@@ -9655,7 +11879,13 @@
    "type": "Movie",
    "year": "1990",
    "poster": "https://image.tmdb.org/t/p/w342/3XcvA3QElu0oqEO9xTVGsrKQQIe.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "Fawesome"
+   ],
+   "imdb": "tt0096741"
   },
   {
    "tmdb": "41602",
@@ -9663,7 +11893,17 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/7BbrgKfnRfEFIePqdRcWzuHs3KI.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Howdy",
+    "Kanopy",
+    "Fawesome",
+    "Amazon Prime Video Free",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1196948"
   },
   {
    "tmdb": "202220",
@@ -9671,7 +11911,21 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/z0hHegblrOHWpEGv0lhh1k9Ux9g.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hi-YAH",
+    "Kanopy",
+    "Fawesome",
+    "The Roku Channel",
+    "Pluto TV",
+    "YouTube Free",
+    "Plex",
+    "Xumo Play",
+    "Tubi",
+    "Amasian TV"
+   ],
+   "imdb": "tt2644714"
   },
   {
    "tmdb": "29427",
@@ -9679,7 +11933,16 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/ggtG9DZELyTtM2Y0DRJDOJa5iP8.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+",
+    "The CW",
+    "Kanopy",
+    "Hoopla",
+    "The Roku Channel"
+   ],
+   "imdb": "tt0455407"
   },
   {
    "tmdb": "134411",
@@ -9687,7 +11950,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/1suKSCm8gVUIIOh4MgtWAtzkMe4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+"
+   ],
+   "imdb": "tt0882977"
   },
   {
    "tmdb": "4958",
@@ -9695,7 +11963,14 @@
    "type": "Movie",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/7jKjh9PZvHJYYtCycQmTbBoZVV4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MGM+",
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0146984"
   },
   {
    "tmdb": "19457",
@@ -9703,7 +11978,12 @@
    "type": "Movie",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/AtwXtU8CDWvVADgOwRkOSRZFPWI.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla"
+   ],
+   "imdb": "tt0138946"
   },
   {
    "tmdb": "78215",
@@ -9711,7 +11991,21 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/bk9RD0kH51GoDURk7xgWDoTcRl7.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "fuboTV",
+    "Magnolia Selects",
+    "Warriors and Gangsters",
+    "Kanopy",
+    "Hoopla",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "YouTube Free",
+    "Xumo Play"
+   ],
+   "imdb": "tt1876277"
   },
   {
    "tmdb": "10747",
@@ -9719,7 +12013,12 @@
    "type": "Movie",
    "year": "1976",
    "poster": "https://image.tmdb.org/t/p/w342/92BZIFPbyCPNhExyFScxA3xF1dy.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV"
+   ],
+   "imdb": "tt0075029"
   },
   {
    "tmdb": "274870",
@@ -9727,7 +12026,14 @@
    "type": "Movie",
    "year": "2016",
    "poster": "https://image.tmdb.org/t/p/w342/jK9S6HANSf2no64v1x1HxfcpmcA.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Apple TV+",
+    "fuboTV",
+    "Sony Pictures Core"
+   ],
+   "imdb": "tt1355644"
   },
   {
    "tmdb": "159770",
@@ -9735,7 +12041,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/1oPjkd0200Nt7sdLRqp5Ot1oPxK.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "AMC+"
+   ],
+   "imdb": "tt2334896"
   },
   {
    "tmdb": "109451",
@@ -9743,7 +12054,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/ss5NcK2NWFg2YcKKYXLrk8q1myS.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "YouTube Free"
+   ],
+   "imdb": "tt1985966"
   },
   {
    "tmdb": "175574",
@@ -9751,7 +12067,14 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/gnSU2wUBq2gTkBEkxY8C1d1fXAQ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Paramount+",
+    "Starz"
+   ],
+   "imdb": "tt1621039"
   },
   {
    "tmdb": "20278",
@@ -9759,7 +12082,31 @@
    "type": "Movie",
    "year": "1949",
    "poster": "https://image.tmdb.org/t/p/w342/kwG0Zvu99fFerIJv0qnqHXZ5MWt.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Fandor",
+    "FlixFling",
+    "Troma NOW",
+    "Dove",
+    "Great American Pure Flix",
+    "Shout! Factory TV",
+    "Artiflix",
+    "Hoopla",
+    "FlixHouse",
+    "Public Domain Movies",
+    "Fawesome",
+    "Filmtap",
+    "Pluto TV",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Cineverse",
+    "Mometu",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt0041098"
   },
   {
    "tmdb": "184846",
@@ -9767,7 +12114,20 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/gg1JaYaeYZh4L75UMSWOEqFnaHy.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Kanopy",
+    "Hoopla",
+    "Pluto TV",
+    "YouTube Free",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt2222206"
   },
   {
    "tmdb": "158752",
@@ -9775,7 +12135,9 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/g3qZofBWiLauJviv27f8zpEFbki.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2187884"
   },
   {
    "tmdb": "101519",
@@ -9783,7 +12145,22 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/sMZyKSo8b47VW1h2zjjGUZIefV1.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Shout! Factory TV",
+    "Kanopy",
+    "Fawesome",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "Pluto TV",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt2006040"
   },
   {
    "tmdb": "199373",
@@ -9791,7 +12168,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/hHDj1h3lJvYd9Cervoswz9crhWg.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+"
+   ],
+   "imdb": "tt2005374"
   },
   {
    "tmdb": "23963",
@@ -9799,7 +12181,12 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/4wWMvurzg1AoArX57pqsPWwhps2.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo"
+   ],
+   "imdb": "tt1226681"
   },
   {
    "tmdb": "10539",
@@ -9807,7 +12194,12 @@
    "type": "Movie",
    "year": "1996",
    "poster": "https://image.tmdb.org/t/p/w342/vNEGobe23vW43mSPYVaVaBLP6qV.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0116683"
   },
   {
    "tmdb": "1368",
@@ -9815,7 +12207,15 @@
    "type": "Movie",
    "year": "1982",
    "poster": "https://image.tmdb.org/t/p/w342/a9sa6ERZCpplbPEO7OMWE763CLD.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "YouTube TV",
+    "Kanopy"
+   ],
+   "imdb": "tt0083944"
   },
   {
    "tmdb": "2043",
@@ -9823,7 +12223,15 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/1YtsND7vSNymylnOSzgg3DdVFMB.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Philo",
+    "Starz"
+   ],
+   "imdb": "tt0164334"
   },
   {
    "tmdb": "253675",
@@ -9831,7 +12239,9 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/n4EhHf6nktDotI9zfQzpfRNP2D3.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt3711030"
   },
   {
    "tmdb": "198287",
@@ -9839,7 +12249,9 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/mTSBjTriWuvYp27dsTWF9hs25HB.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1928340"
   },
   {
    "tmdb": "77949",
@@ -9847,7 +12259,17 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/txmiJkl8su0jkEABLIHZBqVHrTj.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Cohen Media",
+    "Kanopy",
+    "Fawesome",
+    "Philo",
+    "Tubi"
+   ],
+   "imdb": "tt1687901"
   },
   {
    "tmdb": "475",
@@ -9855,7 +12277,12 @@
    "type": "Movie",
    "year": "1967",
    "poster": "https://image.tmdb.org/t/p/w342/sCSQFK9kMsprT4jgWqgw82dT6WI.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "TCM"
+   ],
+   "imdb": "tt0061418"
   },
   {
    "tmdb": "216652",
@@ -9863,7 +12290,18 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/gGLGbjB68fJ8Z0hhCUoCeWiwq1P.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Hoopla",
+    "The CW",
+    "Amazon Prime Video Free",
+    "Cineverse",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt2937390"
   },
   {
    "tmdb": "259395",
@@ -9871,7 +12309,19 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/hguiOqqFzYPwIIm6GZBjTAjiqzH.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "The CW",
+    "Hoopla",
+    "Fandango at Home Free",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt3500822"
   },
   {
    "tmdb": "226632",
@@ -9879,7 +12329,14 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/r3GOExDsgFuae3cthe11rkeVnDh.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla",
+    "The CW",
+    "Tubi"
+   ],
+   "imdb": "tt3004634"
   },
   {
    "tmdb": "24271",
@@ -9887,7 +12344,14 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/vrp0dqlp74A02YaUiwNpLElgTR0.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Amazon Prime Video Free",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1107860"
   },
   {
    "tmdb": "60304",
@@ -9895,7 +12359,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/j343Rpj3WeNvP0SV80zveve70io.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Paramount+"
+   ],
+   "imdb": "tt1428538"
   },
   {
    "tmdb": "76170",
@@ -9903,7 +12372,13 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/t2wVAcoRlKvEIVSbiYDb8d0QqqS.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+",
+    "HBO Max"
+   ],
+   "imdb": "tt1430132"
   },
   {
    "tmdb": "177699",
@@ -9911,7 +12386,15 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/kwIXwAUQKzyJC5Co1eEBCH52WDY.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Magnolia Selects",
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0469021"
   },
   {
    "tmdb": "19901",
@@ -9919,7 +12402,22 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/vnrdXN9q6ePEGeSJNaFn5tBob8H.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+",
+    "Howdy",
+    "The CW",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "Philo",
+    "The Roku Channel",
+    "VIX",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0433362"
   },
   {
    "tmdb": "86829",
@@ -9927,7 +12425,14 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/cjiE3mMvDSYqVBh1iTmPs3RNY3x.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla",
+    "Pluto TV"
+   ],
+   "imdb": "tt2042568"
   },
   {
    "tmdb": "44833",
@@ -9935,7 +12440,12 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/9b0Im7SfedHiajTwzSL9zGyBI7M.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt1440129"
   },
   {
    "tmdb": "5137",
@@ -9943,7 +12453,12 @@
    "type": "Movie",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/pFJDXKg280uKiXG3eorscwV68D7.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla"
+   ],
+   "imdb": "tt0346156"
   },
   {
    "tmdb": "11164",
@@ -9951,7 +12466,12 @@
    "type": "Movie",
    "year": "1994",
    "poster": "https://image.tmdb.org/t/p/w342/veGW1N6QUglP4osDdOUI6CZCcBI.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0109520"
   },
   {
    "tmdb": "38363",
@@ -9959,7 +12479,17 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/tX2cafjaDnEOi50xnUIloAc2fp2.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0977855"
   },
   {
    "tmdb": "16774",
@@ -9967,7 +12497,15 @@
    "type": "Movie",
    "year": "2006",
    "poster": "https://image.tmdb.org/t/p/w342/vUCrcikFCDsvA6IiS59kdfQkseU.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Starz",
+    "YouTube Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0810895"
   },
   {
    "tmdb": "152599",
@@ -9975,7 +12513,17 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/ArWRRQYeXL3nG4jYpMOPoBvgmy9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+",
+    "Howdy",
+    "Kanopy",
+    "Fawesome",
+    "Fandango at Home Free",
+    "Tubi"
+   ],
+   "imdb": "tt1951181"
   },
   {
    "tmdb": "10195",
@@ -9983,7 +12531,12 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/prSfAi1xGrhLQNxVSUFh61xQ4Qy.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0800369"
   },
   {
    "tmdb": "115348",
@@ -9991,7 +12544,15 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/isbiljuGztxLlcOvrSw5FkQDGEd.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Amazon Prime Video",
+    "Kanopy",
+    "YouTube Free"
+   ],
+   "imdb": "tt1413495"
   },
   {
    "tmdb": "1729",
@@ -9999,7 +12560,20 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/z8chF1Z7hyuSVqLYTgElkQZh2VB.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "MovieSphere+",
+    "The CW",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "Amazon Prime Video Free",
+    "Xumo Play",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt0865556"
   },
   {
    "tmdb": "179267",
@@ -10007,7 +12581,9 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/ig8FTWZyjKoqWRrftS8MOOlUdYB.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2783020"
   },
   {
    "tmdb": "116745",
@@ -10015,7 +12591,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/iAo1hlzsPV9XpYcLQp6Ud065tGO.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hulu"
+   ],
+   "imdb": "tt0359950"
   },
   {
    "tmdb": "88005",
@@ -10023,7 +12604,12 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/rBbCwFLyt7Q25yaw2bEOQh7RMG1.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "YouTube Free"
+   ],
+   "imdb": "tt1307068"
   },
   {
    "tmdb": "7443",
@@ -10031,7 +12617,13 @@
    "type": "Movie",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/8XgmIsbpVamdhwcNVsYzohFZTtT.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "The Roku Channel",
+    "YouTube Free"
+   ],
+   "imdb": "tt0120630"
   },
   {
    "tmdb": "11543",
@@ -10039,7 +12631,15 @@
    "type": "Movie",
    "year": "1996",
    "poster": "https://image.tmdb.org/t/p/w342/lVpejjxzBujSjLpxQ7hGe1s0wP2.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Paramount+",
+    "Philo"
+   ],
+   "imdb": "tt0116778"
   },
   {
    "tmdb": "65058",
@@ -10047,7 +12647,17 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/nRxb5WsKnOIdkjecBRSKksRL4ia.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Dox",
+    "Magnolia Selects",
+    "Hoopla",
+    "Philo",
+    "Fandango at Home Free"
+   ],
+   "imdb": "tt1864288"
   },
   {
    "tmdb": "208134",
@@ -10055,7 +12665,13 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/dDSMzBEaM0LYSy9Muo0zsCo77Vh.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+"
+   ],
+   "imdb": "tt3063516"
   },
   {
    "tmdb": "24428",
@@ -10063,7 +12679,12 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0848228"
   },
   {
    "tmdb": "273641",
@@ -10071,7 +12692,13 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/4FBfykfsiFHp3EPlG1rH7S5XwF3.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+"
+   ],
+   "imdb": "tt3766424"
   },
   {
    "tmdb": "10634",
@@ -10079,7 +12706,14 @@
    "type": "Movie",
    "year": "1995",
    "poster": "https://image.tmdb.org/t/p/w342/2lReF53F8trkC68piGSfk0JVwWU.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Peacock",
+    "Vimeo",
+    "Pluto TV"
+   ],
+   "imdb": "tt0113118"
   },
   {
    "tmdb": "10426",
@@ -10087,7 +12721,12 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/sxHFGPKLWj9e3aaA6wGVxghoiPE.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Peacock"
+   ],
+   "imdb": "tt0293815"
   },
   {
    "tmdb": "6415",
@@ -10095,7 +12734,13 @@
    "type": "Movie",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/fClJQW8xn8wHOFqoA4jUn0PZh1f.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla",
+    "VIX"
+   ],
+   "imdb": "tt0120188"
   },
   {
    "tmdb": "11679",
@@ -10103,7 +12748,15 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/nL9J0N3HJSdZTKRsd5xcE6IzL5s.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "YouTube TV",
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0329774"
   },
   {
    "tmdb": "146015",
@@ -10111,7 +12764,23 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/7kNcpmP1Pe9fWLKEbEOX5GEWueC.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Amazon Prime Video",
+    "Magnolia Selects",
+    "JustWatch TV Free",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "YouTube Free",
+    "Xumo Play",
+    "Tubi"
+   ],
+   "imdb": "tt1825157"
   },
   {
    "tmdb": "201086",
@@ -10119,7 +12788,15 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/xuRAyIUJmgXwI1ba06AxYBAQMTc.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+",
+    "YouTube Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt2390237"
   },
   {
    "tmdb": "110146",
@@ -10127,7 +12804,19 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/3249QNApOMITMcIrnt16ckxd8Z8.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Howdy",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt1673697"
   },
   {
    "tmdb": "45324",
@@ -10135,7 +12824,20 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/3Dpicp6VEtCSj39XBG5mnbe5TQ9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Fawesome",
+    "YOW.tv",
+    "Fandango at Home Free",
+    "Pluto TV",
+    "Plex",
+    "Filmzie",
+    "Amazon Prime Video Free",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1194417"
   },
   {
    "tmdb": "38055",
@@ -10143,7 +12845,9 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/uZ9ytt3sPTx62XTfN56ILSuYWRe.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1001526"
   },
   {
    "tmdb": "72197",
@@ -10151,7 +12855,13 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/bkLeXPDP6sramrTiF5W7TzUl4t0.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Sony Pictures Core",
+    "Tubi"
+   ],
+   "imdb": "tt1430626"
   },
   {
    "tmdb": "139406",
@@ -10159,7 +12869,9 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/2avFnLQzLcqpRcDRstRUBUHomKh.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1129396"
   },
   {
    "tmdb": "765172",
@@ -10167,7 +12879,12 @@
    "type": "Movie",
    "year": "2022",
    "poster": "https://image.tmdb.org/t/p/w342/rSmTqtb7gICeRwvsEmq0uJxR4XU.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt9784708"
   },
   {
    "tmdb": "49530",
@@ -10175,7 +12892,15 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/3Mwj2sIONQckOZP3YwsUXF7U5I4.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "YouTube TV",
+    "YouTube Free"
+   ],
+   "imdb": "tt1637688"
   },
   {
    "tmdb": "20662",
@@ -10183,7 +12908,14 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/9NS5QGOfck24yL3bZqWeW06PgPC.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "HBO Max",
+    "Cinemax"
+   ],
+   "imdb": "tt0955308"
   },
   {
    "tmdb": "97370",
@@ -10191,7 +12923,13 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/55wmcXJIDYITr7JDijJTdvwSaAv.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "JustWatch TV Plus",
+    "JustWatch TV Free"
+   ],
+   "imdb": "tt1441395"
   },
   {
    "tmdb": "787",
@@ -10199,7 +12937,14 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/kjD700RtyhveN3ZbOnSvUSne0Qj.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "The Roku Channel",
+    "YouTube Free"
+   ],
+   "imdb": "tt0356910"
   },
   {
    "tmdb": "2502",
@@ -10207,7 +12952,13 @@
    "type": "Movie",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/jupG9sFT64YwM8PSkwkUD2wHcYD.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Starz"
+   ],
+   "imdb": "tt0372183"
   },
   {
    "tmdb": "263614",
@@ -10215,7 +12966,12 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/7ULqkiqpxWfQxNHRq5PeZjJQ3f6.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt3455224"
   },
   {
    "tmdb": "5876",
@@ -10223,7 +12979,20 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/c4UgUKZjM0Qzy5t4hAXSOFHYsnb.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "YouTube TV",
+    "MovieSphere+",
+    "Howdy",
+    "Kanopy",
+    "The CW",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt0884328"
   },
   {
    "tmdb": "77866",
@@ -10231,7 +13000,13 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/c9NQDANheSz887myHeMocUKQ5Je.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Starz"
+   ],
+   "imdb": "tt1524137"
   },
   {
    "tmdb": "87499",
@@ -10239,7 +13014,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/qTJPT1jFz94vSkmiHMUxQTfQsL7.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Cinemax"
+   ],
+   "imdb": "tt1869716"
   },
   {
    "tmdb": "1439735",
@@ -10247,7 +13027,9 @@
    "type": "Movie",
    "year": "",
    "poster": "https://image.tmdb.org/t/p/w342/efhUSkEvCLyEgph9X0CSJXZbq0c.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt6170752"
   },
   {
    "tmdb": "59440",
@@ -10255,7 +13037,16 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/zeGvf99lr63RcvFXa6Woyq3iPs1.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Lionsgate+",
+    "Outside TV Features Amzon Channel",
+    "Kanopy",
+    "Fawesome"
+   ],
+   "imdb": "tt1291584"
   },
   {
    "tmdb": "40805",
@@ -10263,7 +13054,14 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/pecyADOvb3Ksey7KYU6V1enEOEc.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Sony Pictures Core",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt0990407"
   },
   {
    "tmdb": "269100",
@@ -10271,7 +13069,9 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/l5lIK1sM5UeCE2IozXdgv1oOSlA.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt3214002"
   },
   {
    "tmdb": "18391",
@@ -10279,7 +13079,17 @@
    "type": "Movie",
    "year": "1983",
    "poster": "https://image.tmdb.org/t/p/w342/nREZhCfkUgl6XqMZAvd6DCbVj2c.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "History Vault",
+    "Hoopla",
+    "The Roku Channel",
+    "Xumo Play",
+    "Tubi"
+   ],
+   "imdb": "tt0085470"
   },
   {
    "tmdb": "43347",
@@ -10287,7 +13097,9 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/wZLM2uKJRYNchLmiCIjosX0rXy8.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0758752"
   },
   {
    "tmdb": "157834",
@@ -10295,7 +13107,17 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/j2sEI9FOaJszidVatzIaaMPdLsm.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "AMC+",
+    "The Roku Channel",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt2333804"
   },
   {
    "tmdb": "17654",
@@ -10303,7 +13125,12 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/tuGlQkqLxnodDSk6mp5c2wvxUEd.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Sony Pictures Core"
+   ],
+   "imdb": "tt1136608"
   },
   {
    "tmdb": "58595",
@@ -10311,7 +13138,9 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/8HUa5kRubYbnAD5UVpnhTGGgMTW.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1735898"
   },
   {
    "tmdb": "75311",
@@ -10319,7 +13148,16 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/4vv7roShhYsFSp8xoCtzJYk8zD0.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Lionsgate+",
+    "Fawesome",
+    "The Roku Channel",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt1325014"
   },
   {
    "tmdb": "9016",
@@ -10327,7 +13165,12 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/kNhZkR3UNbXfvESQo7mJpOi4tGd.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0133240"
   },
   {
    "tmdb": "246743",
@@ -10335,7 +13178,21 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/aNfl6Oh6yO46mOVo0NdQZpEg3Ic.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Dox",
+    "Magnolia Selects",
+    "Warriors and Gangsters",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "Fandango at Home Free",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt3326366"
   },
   {
    "tmdb": "73567",
@@ -10343,7 +13200,14 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/vr470u3L5govXLpoqtUe8S9GyxE.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "fuboTV",
+    "Paramount+"
+   ],
+   "imdb": "tt1726669"
   },
   {
    "tmdb": "68734",
@@ -10351,7 +13215,13 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/m5gPWFZFIp4UJFABgWyLkbXv8GX.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+"
+   ],
+   "imdb": "tt1024648"
   },
   {
    "tmdb": "125490",
@@ -10359,7 +13229,17 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/rIn0ruFDU8psnCGkPgA9fbKJJUy.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "AMC+",
+    "Sundance Now",
+    "Kanopy",
+    "Philo",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt2099556"
   },
   {
    "tmdb": "58244",
@@ -10367,7 +13247,23 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/wImo0dC72HRoI5QO85dGavmxW6q.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "fuboTV",
+    "Howdy",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "YouTube Free",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt1374992"
   },
   {
    "tmdb": "55420",
@@ -10375,7 +13271,9 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/qvGJK3lFzpifAdyIupMNdWNX0qr.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1549572"
   },
   {
    "tmdb": "5551",
@@ -10383,7 +13281,12 @@
    "type": "Movie",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/hPzt1bbA1sUDQOl6Vujmyz2hjLN.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "YouTube Free"
+   ],
+   "imdb": "tt0186566"
   },
   {
    "tmdb": "76341",
@@ -10391,7 +13294,13 @@
    "type": "Movie",
    "year": "2015",
    "poster": "https://image.tmdb.org/t/p/w342/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "ViX Premium",
+    "VIX"
+   ],
+   "imdb": "tt1392190"
   },
   {
    "tmdb": "8883",
@@ -10399,7 +13308,12 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/32CKp29QyqimkjtdJRBzSRHPx4j.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy"
+   ],
+   "imdb": "tt0920458"
   },
   {
    "tmdb": "101299",
@@ -10407,7 +13321,9 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/vrQHDXjVmbYzadOXQ0UaObunoy2.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1951264"
   },
   {
    "tmdb": "9882",
@@ -10415,7 +13331,14 @@
    "type": "Movie",
    "year": "1998",
    "poster": "https://image.tmdb.org/t/p/w342/8CbmUVbiJ2VNiwVRnpI3GLLHOhV.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Disney+",
+    "Starz"
+   ],
+   "imdb": "tt0133952"
   },
   {
    "tmdb": "13595",
@@ -10423,7 +13346,9 @@
    "type": "Movie",
    "year": "1994",
    "poster": "https://image.tmdb.org/t/p/w342/4xPG8pPMyeoec48gKWbbC85EC8j.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0109068"
   },
   {
    "tmdb": "4515",
@@ -10431,7 +13356,19 @@
    "type": "Movie",
    "year": "2007",
    "poster": "https://image.tmdb.org/t/p/w342/tpwq5AHgj13uBE06B07xWqWQV5i.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "MGM+",
+    "Philo",
+    "Kanopy",
+    "Hoopla",
+    "The Roku Channel",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt0891527"
   },
   {
    "tmdb": "250114",
@@ -10439,7 +13376,16 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/2Z8lC8DUEZQrmEASJNADX7sj8a6.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Kanopy",
+    "Hoopla",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt3441700"
   },
   {
    "tmdb": "49797",
@@ -10447,7 +13393,13 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/zp5NrmYp80axIGiEiYPmm1CW6uH.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "aha",
+    "Philo"
+   ],
+   "imdb": "tt1588170"
   },
   {
    "tmdb": "14462",
@@ -10455,7 +13407,15 @@
    "type": "Movie",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/4xEWtEbKK2EXMZ8UPff8hDCSiVW.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Paramount+",
+    "Starz",
+    "Kanopy"
+   ],
+   "imdb": "tt0368008"
   },
   {
    "tmdb": "9479",
@@ -10463,7 +13423,14 @@
    "type": "Movie",
    "year": "1993",
    "poster": "https://image.tmdb.org/t/p/w342/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+",
+    "fuboTV",
+    "Freeform"
+   ],
+   "imdb": "tt0107688"
   },
   {
    "tmdb": "141043",
@@ -10471,7 +13438,19 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/ibtYPDUQXKK2CIYzMEWgt1VNMlP.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Magnolia Selects",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "YouTube Free"
+   ],
+   "imdb": "tt0458413"
   },
   {
    "tmdb": "10577",
@@ -10479,7 +13458,9 @@
    "type": "Movie",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/jnAfl6GSZbBMigL98RJGbOSk4V1.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt0219653"
   },
   {
    "tmdb": "926",
@@ -10487,7 +13468,15 @@
    "type": "Movie",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/fZXSwgZknp81vmciTb86rw0MejV.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "AMC+",
+    "YouTube TV",
+    "MGM+",
+    "Kanopy"
+   ],
+   "imdb": "tt0177789"
   },
   {
    "tmdb": "45612",
@@ -10495,7 +13484,16 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/nTr0lvAzeQmUjgSgDEHTJpnrxTz.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "MovieSphere+",
+    "Kanopy",
+    "Fawesome",
+    "Tubi"
+   ],
+   "imdb": "tt0945513"
   },
   {
    "tmdb": "82690",
@@ -10503,7 +13501,12 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/zWoIgZ7mgmPkaZjG0102BSKFIqQ.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt1772341"
   },
   {
    "tmdb": "254473",
@@ -10511,7 +13514,14 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/6OopiNRk7lWP0hPsY0eYqq2kQTi.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Philo",
+    "Starz",
+    "Kanopy"
+   ],
+   "imdb": "tt1430612"
   },
   {
    "tmdb": "13051",
@@ -10519,7 +13529,12 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/dxy17rpjiWVmhaGvMlScZj96i8h.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Starz"
+   ],
+   "imdb": "tt0467197"
   },
   {
    "tmdb": "13027",
@@ -10527,7 +13542,13 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/9KCOv0hL37IN3tWG3j86eZg3xDH.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt1059786"
   },
   {
    "tmdb": "18501",
@@ -10535,7 +13556,18 @@
    "type": "Movie",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/d5BTNmr87p7EvguTFW72vlL9l9H.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+",
+    "Howdy",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "Tubi"
+   ],
+   "imdb": "tt1034032"
   },
   {
    "tmdb": "97430",
@@ -10543,7 +13575,12 @@
    "type": "Movie",
    "year": "2012",
    "poster": "https://image.tmdb.org/t/p/w342/nHgkRj6Igx3QsHmTyF4oAfBjAE7.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Starz"
+   ],
+   "imdb": "tt1258972"
   },
   {
    "tmdb": "11329",
@@ -10551,7 +13588,15 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/hpBot7sqaskTdZS264c7hOhGiQ0.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "The Roku Channel",
+    "YouTube Free",
+    "Plex"
+   ],
+   "imdb": "tt0313542"
   },
   {
    "tmdb": "4256",
@@ -10559,7 +13604,15 @@
    "type": "Movie",
    "year": "2003",
    "poster": "https://image.tmdb.org/t/p/w342/8dLsax5KSwlCY5uWXETKjud5k6U.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Paramount+",
+    "Starz",
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0306047"
   },
   {
    "tmdb": "119283",
@@ -10567,7 +13620,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/ocTaizFzASVPClHsx6VRBi5yP9Z.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Tubi"
+   ],
+   "imdb": "tt1904996"
   },
   {
    "tmdb": "36345",
@@ -10575,7 +13633,9 @@
    "type": "Movie",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/9mz97kyWUxmwC0RMkR0A6kfmvu8.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt1467299"
   },
   {
    "tmdb": "10837",
@@ -10583,7 +13643,12 @@
    "type": "Movie",
    "year": "1990",
    "poster": "https://image.tmdb.org/t/p/w342/tXya1Z9SC51kNOHsFxRqL1GIBua.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt0099472"
   },
   {
    "tmdb": "76338",
@@ -10591,7 +13656,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/wp6OxE4poJ4G7c0U2ZIXasTSMR7.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt1981115"
   },
   {
    "tmdb": "10138",
@@ -10599,7 +13669,12 @@
    "type": "Movie",
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/6WBeq4fCfn7AN0o21W9qNcRF2l9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Disney+"
+   ],
+   "imdb": "tt1228705"
   },
   {
    "tmdb": "9477",
@@ -10607,7 +13682,12 @@
    "type": "Movie",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/iKLZEAnjzr51Ij7TJtNejc5CN3i.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video"
+   ],
+   "imdb": "tt0349683"
   },
   {
    "tmdb": "192577",
@@ -10615,7 +13695,9 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/mlHoTQLYsuzJJArO2fHS5rqnLqe.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt2668134"
   },
   {
    "tmdb": "209269",
@@ -10623,7 +13705,20 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/b36OAp2q5m0oZ4oUcwg2B0cTHrV.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Hoopla",
+    "Fawesome",
+    "Pluto TV",
+    "YouTube Free",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt2402603"
   },
   {
    "tmdb": "295209",
@@ -10631,7 +13726,9 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/eAPZXmMMp8QTYvchsN3VO46fVWj.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "imdb": "tt4068480"
   },
   {
    "tmdb": "326665",
@@ -10639,7 +13736,12 @@
    "type": "Movie",
    "year": "2015",
    "poster": "https://image.tmdb.org/t/p/w342/jmZKABNheJNx6etJlGTPAvmJce9.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix"
+   ],
+   "imdb": "tt4530184"
   },
   {
    "tmdb": "9991",
@@ -10647,7 +13749,12 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/ripTQsmWQJyccK6zB1dajSY3olv.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "YouTube Free"
+   ],
+   "imdb": "tt0291341"
   },
   {
    "tmdb": "6623",
@@ -10655,7 +13762,13 @@
    "type": "Movie",
    "year": "1997",
    "poster": "https://image.tmdb.org/t/p/w342/hc3p6pvIrfO4AmrVLb6qTviOwW2.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla"
+   ],
+   "imdb": "tt0119874"
   },
   {
    "tmdb": "6521",
@@ -10663,7 +13776,19 @@
    "type": "Movie",
    "year": "2000",
    "poster": "https://image.tmdb.org/t/p/w342/duRe0F2GYHIDvqe2bqIAMP4gWeP.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "Pluto TV",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0208874"
   },
   {
    "tmdb": "8665",
@@ -10671,7 +13796,29 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/vImR0HQkJs7Xs2qgdXEUDeX49m0.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "fuboTV",
+    "Peacock",
+    "History Vault",
+    "Night Flight Plus",
+    "Shout! Factory TV",
+    "The CW",
+    "Kanopy",
+    "Fawesome",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "Pluto TV",
+    "YouTube Free",
+    "Plex",
+    "Amazon Prime Video Free",
+    "Xumo Play",
+    "Tubi",
+    "Amazon MX Player"
+   ],
+   "imdb": "tt0267626"
   },
   {
    "tmdb": "167",
@@ -10679,7 +13826,12 @@
    "type": "Movie",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/tafXZX0I6rso7EyoEzfygfTqxq6.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "YouTube Free"
+   ],
+   "imdb": "tt0272152"
   },
   {
    "tmdb": "25757",
@@ -10687,7 +13839,16 @@
    "type": "Movie",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/v0uYgoh74LYr6QMz23vurLD7bMP.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0361462"
   },
   {
    "tmdb": "11652",
@@ -10695,7 +13856,15 @@
    "type": "Movie",
    "year": "2006",
    "poster": "https://image.tmdb.org/t/p/w342/oEaUMn5POAiMLnU6hKOBKoZbDpo.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "Disney+",
+    "YouTube TV",
+    "Starz"
+   ],
+   "imdb": "tt0445990"
   },
   {
    "tmdb": "176",
@@ -10703,7 +13872,13 @@
    "type": "Movie",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/4da0TS3iQ1IzuyhDS8elgkmOfrN.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+",
+    "Howdy"
+   ],
+   "imdb": "tt0387564"
   },
   {
    "tmdb": "215",
@@ -10711,7 +13886,13 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/gTnaTysN8HsvVQqTRUh8m35mmUA.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "MovieSphere+",
+    "Howdy"
+   ],
+   "imdb": "tt0432348"
   },
   {
    "tmdb": "60309",
@@ -10719,7 +13900,17 @@
    "type": "Movie",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/A4o3natL2ozyv4Krjn0wqnguccT.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Peacock",
+    "Lionsgate+",
+    "Kanopy",
+    "YouTube Free",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0968264"
   },
   {
    "tmdb": "254904",
@@ -10727,7 +13918,16 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/4ejNFbCgLMDAuy7jFQmc7cr6UAW.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Netflix",
+    "Amazon Prime Video",
+    "fuboTV",
+    "Paramount+",
+    "Kanopy"
+   ],
+   "imdb": "tt2402157"
   },
   {
    "tmdb": "13020",
@@ -10735,7 +13935,23 @@
    "type": "Movie",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/zezeOElCxlPui9SFGj5ToZ4W1Nh.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Amazon Prime Video",
+    "JustWatch TV Plus",
+    "Dox",
+    "Magnolia Selects",
+    "JustWatch TV Free",
+    "Kanopy",
+    "Hoopla",
+    "Philo",
+    "The Roku Channel",
+    "Fandango at Home Free",
+    "YouTube Free",
+    "Tubi"
+   ],
+   "imdb": "tt1016268"
   },
   {
    "tmdb": "93685",
@@ -10743,7 +13959,15 @@
    "type": "Movie",
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/cEIVkvx6mGSjnkOxlXh6eHd1Y4K.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "fuboTV",
+    "Fawesome",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt0284534"
   },
   {
    "tmdb": "253306",
@@ -10751,7 +13975,23 @@
    "type": "Movie",
    "year": "2014",
    "poster": "https://image.tmdb.org/t/p/w342/jPKEeHmUuoDnIaRs6VUqSr4qRGR.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Fandor",
+    "Screambox",
+    "Midnight Pulp",
+    "Bloodstream",
+    "Cineverse",
+    "ARROW",
+    "Kanopy",
+    "Hoopla",
+    "Fawesome",
+    "Pluto TV",
+    "Plex",
+    "Tubi"
+   ],
+   "imdb": "tt3504048"
   },
   {
    "tmdb": "17165",
@@ -10759,7 +13999,14 @@
    "type": "Movie",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/IfR2DrWLb26AAdQFwGkhvPTflX.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Hoopla",
+    "Pluto TV",
+    "Amasian TV"
+   ],
+   "imdb": "tt1339302"
   },
   {
    "tmdb": "212168",
@@ -10767,7 +14014,12 @@
    "type": "Movie",
    "year": "2013",
    "poster": "https://image.tmdb.org/t/p/w342/eC8babU050Nwnss5CnAJyymGkB.jpg",
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "s_d": "2026-12-16",
+   "s": [
+    "Crunchyroll"
+   ],
+   "imdb": "tt3017864"
   },
   {
    "tmdb": "798983",
@@ -20460,7 +23712,9 @@
    "type": "TV",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/pUhJGETy2sec4vEkiqJ9eGeIywc.jpg",
-   "date": "2026-12-09"
+   "date": "2026-12-09",
+   "of": 10,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "38472",
@@ -20468,7 +23722,9 @@
    "type": "TV",
    "year": "2015",
    "poster": "https://image.tmdb.org/t/p/w342/oxnWofiE9fHOgUfs9NJa6nG6NTR.jpg",
-   "date": "2026-12-09"
+   "date": "2026-12-09",
+   "of": 3,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "68812",
@@ -20524,7 +23780,9 @@
    "type": "TV",
    "year": "2006",
    "poster": "https://image.tmdb.org/t/p/w342/eYYQWACx7ttUzRwTNYuo6zveqpE.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 7,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "524",
@@ -20567,7 +23825,9 @@
    "type": "TV",
    "year": "1995",
    "poster": "https://image.tmdb.org/t/p/w342/1E2uZPVGz69aikN6vIgygvYSwGt.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 9,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "4607",
@@ -20575,7 +23835,9 @@
    "type": "TV",
    "year": "2004",
    "poster": "https://image.tmdb.org/t/p/w342/og6S0aTZU6YUJAbqxeKjCa3kY1E.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 6,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "19885",
@@ -20584,7 +23846,9 @@
    "year": "2010",
    "poster": "https://image.tmdb.org/t/p/w342/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",
    "date": "2026-12-08",
-   "rating": 8.0
+   "rating": 8.0,
+   "of": 4,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "1434",
@@ -20592,7 +23856,9 @@
    "type": "TV",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/3PFsEuAiyLkWsP4GG6dIV37Q6gu.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 24,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "1433",
@@ -20600,7 +23866,9 @@
    "type": "TV",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/eb9sH2am9IUSQ8GhXTNAVoujk8W.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 22,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "4556",
@@ -20608,7 +23876,9 @@
    "type": "TV",
    "year": "2001",
    "poster": "https://image.tmdb.org/t/p/w342/w7ri7byEYLdciSZOwWHj6TUAX7j.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 9,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "615",
@@ -20616,7 +23886,9 @@
    "type": "TV",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/eM8bbTn8C8vUwwS6upzzm7gX31u.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 11,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "8592",
@@ -20624,7 +23896,9 @@
    "type": "TV",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/5IOj62y2Eb2ngyYmEn1IJ7bFhzH.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 7,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "2426",
@@ -20632,7 +23906,9 @@
    "type": "TV",
    "year": "1999",
    "poster": "https://image.tmdb.org/t/p/w342/142tpNAfillE1aolOMI5iPYeUy9.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 5,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "15804",
@@ -20640,7 +23916,9 @@
    "type": "TV",
    "year": "2008",
    "poster": "https://image.tmdb.org/t/p/w342/tv2mOIRcPP4H0DhOH84xPgqui7d.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 3,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "160",
@@ -20648,7 +23926,9 @@
    "type": "TV",
    "year": "1987",
    "poster": "https://image.tmdb.org/t/p/w342/AaihPizftZo5YCqzEgHMwkceaEo.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 10,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "2384",
@@ -20656,7 +23936,9 @@
    "type": "TV",
    "year": "1982",
    "poster": "https://image.tmdb.org/t/p/w342/t57NXzTrwp5rnPXiaX4BThrDxt1.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 4,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "13943",
@@ -20664,7 +23946,9 @@
    "type": "TV",
    "year": "1993",
    "poster": "https://image.tmdb.org/t/p/w342/8BwmD9hMsfUHTAAsVephjJS8pIF.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 8,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "32726",
@@ -20672,7 +23956,9 @@
    "type": "TV",
    "year": "2011",
    "poster": "https://image.tmdb.org/t/p/w342/iIHsQe3Qjs3NH62HdamyQEPeqTR.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 16,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "4068",
@@ -20680,7 +23966,9 @@
    "type": "TV",
    "year": "1965",
    "poster": "https://image.tmdb.org/t/p/w342/qifpp3AmNx54Ko4obdwxOWNf0lo.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 6,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "2710",
@@ -20688,7 +23976,9 @@
    "type": "TV",
    "year": "2005",
    "poster": "https://image.tmdb.org/t/p/w342/o0tMMK33JqmtpcWw0H41cEr9xQB.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 18,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "2190",
@@ -20696,7 +23986,9 @@
    "type": "TV",
    "year": "1997",
    "poster": "https://image.tmdb.org/t/p/w342/k7n2EVge7G77eMr3brztRGG1fFU.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 29,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "2122",
@@ -20704,7 +23996,9 @@
    "type": "TV",
    "year": "1997",
    "poster": "https://image.tmdb.org/t/p/w342/lvf0q6kX0NCjFp7VxEuC6ArBa42.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 15,
+   "of_d": "2026-12-16"
   },
   {
    "tmdb": "1421",
@@ -20712,7 +24006,9 @@
    "type": "TV",
    "year": "2009",
    "poster": "https://image.tmdb.org/t/p/w342/k5Qg5rgPoKdh3yTJJrLtyoyYGwC.jpg",
-   "date": "2026-12-08"
+   "date": "2026-12-08",
+   "of": 11,
+   "of_d": "2026-12-16"
   }
  ],
  "dismissed": [
