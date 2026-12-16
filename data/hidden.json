@@ -1,6 +1,14 @@
 {
  "seen": [
   {
+   "tmdb": "100088",
+   "title": "The Last of Us",
+   "type": "TV",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg",
+   "date": "2026-12-15"
+  },
+  {
    "tmdb": "106",
    "title": "Predator",
    "type": "Movie",
