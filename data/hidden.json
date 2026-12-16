@@ -20717,6 +20717,38 @@
  ],
  "dismissed": [
   {
+   "tmdb": "443",
+   "title": "Ghost Hunters",
+   "type": "TV",
+   "year": "2004",
+   "poster": "https://image.tmdb.org/t/p/w342/yTJAKibxeynINA61p00oBsfc2mq.jpg",
+   "date": "2026-12-16"
+  },
+  {
+   "tmdb": "34045",
+   "title": "Sister Wives",
+   "type": "TV",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/lnSXPiP9nYx23AbaekTCdTBq722.jpg",
+   "date": "2026-12-16"
+  },
+  {
+   "tmdb": "5146",
+   "title": "The First 48",
+   "type": "TV",
+   "year": "2004",
+   "poster": "https://image.tmdb.org/t/p/w342/i6bSut4XPepaJ5VC6oG303iGKQU.jpg",
+   "date": "2026-12-16"
+  },
+  {
+   "tmdb": "33739",
+   "title": "Antiques Roadshow",
+   "type": "TV",
+   "year": "1997",
+   "poster": "https://image.tmdb.org/t/p/w342/uusKGwqL74Evkk2W3aZTxFjZydC.jpg",
+   "date": "2026-12-16"
+  },
+  {
    "tmdb": "60910",
    "title": "Life Below Zero",
    "type": "TV",
