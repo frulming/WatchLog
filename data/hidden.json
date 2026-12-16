@@ -20701,6 +20701,14 @@
  ],
  "dismissed": [
   {
+   "tmdb": "88987",
+   "title": "Helstrom",
+   "type": "TV",
+   "year": "2020",
+   "poster": "https://image.tmdb.org/t/p/w342/5QmcKsepYpO9XYsWNLwsiULoaAu.jpg",
+   "date": "2026-12-15"
+  },
+  {
    "tmdb": "590995",
    "title": "The Craft: Legacy",
    "type": "Movie",
