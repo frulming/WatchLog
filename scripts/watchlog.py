@@ -2104,6 +2104,50 @@ def us_certification(kind, d):
     return ""
 
 
+def lang_country(out, kind, d):
+    """Original language (ISO code) and first country, for the Language / Country filters."""
+    if d.get("original_language"):
+        out["lang"] = d["original_language"]
+    if not out.get("country"):
+        pc = [c.get("name") for c in d.get("production_countries") or [] if c.get("name")]
+        if pc:
+            out["country"] = {"United States of America": "United States", "United Kingdom of Great Britain and Northern Ireland": "United Kingdom"}.get(pc[0], pc[0])
+    if kind == "movie" and not out.get("runtime") and d.get("runtime"):
+        out["runtime"] = d["runtime"]
+
+
+LANG_PATCH_PER_RUN = 900
+
+
+def patch_lang():
+    """Older details were saved before language was: fill in language (and country/runtime if missing) from TMDB,
+    a few hundred a day, without re-fetching everything."""
+    if not TMDB_KEY:
+        return
+    left = LANG_PATCH_PER_RUN
+    for path, fmt in ((DETAILS_JSON, {"indent": 0}), (EXTRA_JSON, {"separators": (",", ":")}), (SEEN_DETAILS_JSON, {"separators": (",", ":")})):
+        store = load_json(path) or {}
+        todo = [k for k, v in store.items() if "lang" not in v and re.fullmatch(r"(movie|tv)/\d+", str(v.get("tmdb") or ""))][:left]
+        for k in todo:
+            kind, tid = store[k]["tmdb"].split("/")
+            try:
+                d = tmdb(f"/{kind}/{tid}") or {}
+            except Exception as ex:
+                print(f"Language: {k}: {ex}")
+                continue
+            lang_country(store[k], kind, d)
+            store[k].setdefault("lang", "")
+            time.sleep(0.03)
+        left -= len(todo)
+        if todo:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(store, f, ensure_ascii=False, sort_keys=True, **fmt)
+                f.write("\n")
+            print(f"Language: {len(todo)} filled in {os.path.basename(path)}.")
+        if left <= 0:
+            break
+
+
 def fetch_details(kind, imdb_id="", tmdb_id="", basics=False):
     """Plot, tagline, cast, director/creator, trailer, plus (v2) awards, critic scores, age rating, writers,
     keywords, collection and, for TV, the number of seasons and episodes per season."""
@@ -2142,6 +2186,7 @@ def fetch_details(kind, imdb_id="", tmdb_id="", basics=False):
                     "keywords": [k["name"] for k in kw[:12] if k.get("name")],
                     "rated": us_certification(kind, d),
                 })
+                lang_country(out, kind, d)
                 orig = (d.get("original_title") or d.get("original_name") or "").strip()
                 if orig and orig != (d.get("title") or d.get("name") or "").strip():
                     out["original"] = orig
@@ -3895,6 +3940,7 @@ if __name__ == "__main__":
         seen_show_lengths()
         seen_streaming()
         details_seen()
+        patch_lang()
     elif "--details-extra" in sys.argv:
         details_extra()
     elif "--leaving" in sys.argv:
