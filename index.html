@@ -432,6 +432,37 @@
   .ch-t { flex: 1; min-width: 0; } .ch-t b { font-weight: 600; font-size: 14px; display: block; overflow: hidden; text-overflow: ellipsis; }
   .ch-t small { color: var(--text-secondary); font-size: 12px; }
   .ch-list .btn { padding: 4px 12px; min-height: 0; font-size: 13px; }
+  .go-row.noted, .go-tile.noted { opacity: .55; } .go-row.noted:hover, .go-tile.noted:hover { opacity: .85; }
+  [data-gonote].on { border-color: var(--series-1); color: var(--series-1); }
+  #swipe { max-width: 420px; width: calc(100% - 24px); padding: 18px 20px 20px; }
+  .sw-card { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; touch-action: none; user-select: none; margin-top: 8px; }
+  .sw-post { position: relative; width: min(260px, 70vw); aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; background: var(--surface-1); cursor: grab; }
+  .sw-post img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .sw-post > span:not(.sw-stamp) { display: flex; height: 100%; align-items: center; justify-content: center; padding: 12px; }
+  .sw-stamp { position: absolute; top: 16px; padding: 3px 10px; border: 3px solid; border-radius: 8px; font-weight: 800; font-size: 18px; text-transform: uppercase; opacity: 0; background: rgba(0,0,0,.45); }
+  .sw-stamp.l { right: 12px; color: #ff6b6b; transform: rotate(12deg); } .sw-stamp.r { left: 12px; color: #6be39b; transform: rotate(-12deg); }
+  .sw-stamp.u { left: 50%; top: auto; bottom: 20px; transform: translateX(-50%); color: #ffd166; }
+  .sw-t { font-size: 16px; margin-top: 8px; cursor: pointer; } .sw-card small { color: var(--text-secondary); font-size: 13px; }
+  .sw-stars { display: flex; gap: 4px; margin-top: 6px; } .sw-stars button { border: 0; background: none; font-size: 28px; color: var(--border); cursor: pointer; padding: 0 2px; }
+  .sw-stars button.on { color: #f5b301; } .sw-stars.shake { animation: swshake .35s; }
+  @keyframes swshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .sw-btns { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .sw-b { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 12px; padding: 8px 10px; min-width: 62px; cursor: pointer; font: inherit; }
+  .sw-b span { font-size: 18px; } .sw-b small { font-size: 11px; color: var(--text-secondary); } .sw-b.go { border-color: var(--series-1); }
+  .sw-b:disabled { opacity: .4; cursor: default; }
+  .sw-done { text-align: center; padding: 30px 0; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .rep-card { border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; background: var(--surface-1); }
+  .rep-head h3 { margin: 0; font-size: 15px; } .rep-head h3 small { font-weight: 400; color: var(--text-secondary); font-size: 12px; }
+  .rep-list { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .rep-row { display: flex; align-items: center; gap: 10px; } .rep-row .pbtn { padding: 0; border: 0; background: none; cursor: pointer; flex: none; }
+  .rep-row img, .rep-row .thumb { width: 36px; height: 54px; border-radius: 4px; object-fit: cover; display: block; }
+  .rep-main { flex: 1; min-width: 0; display: flex; flex-direction: column; } .rep-main small { color: var(--text-secondary); font-size: 12px; }
+  .rep-row .btn { padding: 4px 12px; font-size: 13px; min-height: 0; }
+  .svc.rep { text-decoration: none; }
+  .bed-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin: 2px 0 10px; }
+  .bed-bar select { padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; font-size: 12px; }
+  .bed-bar label { display: flex; align-items: center; gap: 6px; }
+  .tw-end { font-size: 11px; color: var(--text-secondary); white-space: nowrap; } .tw-end.late { color: #e5484d; }
   .tw-ssl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; }
   .pu-h { margin: 0 0 10px; font-size: 15px; } .pu-h small { font-weight: 400; color: var(--text-secondary); font-size: 12px; margin-left: 6px; }
   .pu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
@@ -1553,7 +1584,7 @@
         <button class="tab" role="tab" data-sgtype="all">All</button>
         <button class="tab" role="tab" data-sgtype="Movie">Movies</button>
         <button class="tab" role="tab" data-sgtype="TV">TV shows</button>
-      </div><div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-sg"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div><button class="chip off pk-sel" type="button" id="sg-select" hidden aria-pressed="false" data-pktab="sg" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button></div>
+      </div><div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-sg"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div><button class="chip off pk-sel" type="button" id="sg-select" hidden aria-pressed="false" data-pktab="sg" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button><button class="chip off sw-open" type="button" data-swopen="suggested" hidden title="Go through suggestions one card at a time">🃏<span class="hide-sm"> Swipe</span></button></div>
     <div id="sg-grid"></div>
     <p class="credit">Suggestions come from TMDB recommendations for titles you rated 8 or higher, and only include titles on your services.
       Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>.</p>
@@ -1625,8 +1656,11 @@
     <div class="list-tools"><input id="tw-search" type="search" placeholder="Search your To Watch list…" aria-label="Search To Watch">
       <button class="chip off f-btn" type="button" id="twf-btn" aria-controls="twf-panel" aria-expanded="false">Filters</button>
       <button class="chip off" type="button" id="tw-select" hidden aria-pressed="false" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button>
+      <button class="chip off sw-open" type="button" data-swopen="towatch" hidden title="Go through the list one card at a time">🃏<span class="hide-sm"> Swipe</span></button>
       <select id="tw-sort" class="m-only" aria-label="Sort"></select></div>
     <div class="f-panel" id="twf-panel" hidden></div><div class="f-active" id="twf-chips" hidden></div>
+    <div class="bed-bar" id="bed-bar"></div>
+    <div class="rep-card" id="rep-card" hidden></div>
     <div class="list-scroll"><table id="tw-table"></table></div>
     <div id="tw-grid" class="lgrid-items" hidden></div>
     <div id="tw-cal" hidden></div>
@@ -1696,6 +1730,8 @@
     <button class="set-row" type="button" id="install-link" hidden><span class="ic" aria-hidden="true">📲</span><span class="st">Install app</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="set-token" hidden><span class="ic" aria-hidden="true">🔑</span><span class="st">GitHub access<small id="set-token-sub"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
 </dialog>
+<dialog id="swipe" aria-labelledby="sw-title"><div class="ch-head"><h2 id="sw-title">Swipe</h2><button class="x" type="button" data-swclose aria-label="Close">✕</button></div>
+  <p class="tiny" id="sw-sub"></p><div id="sw-body"></div></dialog>
 <dialog id="changes" aria-labelledby="ch-title"><div class="ch-head"><h2 id="ch-title">Recent changes</h2><button class="x" type="button" data-chclose aria-label="Close">✕</button></div>
   <p class="note">What you've changed from the site in the last 30 days, newest first. Undo saves the opposite change.</p><div id="ch-body"></div></dialog>
 
@@ -1897,6 +1933,7 @@
         <button class="tab" role="tab" data-pkmood="thoughtful">Thoughtful</button>
       </div>
       <button class="chip off" type="button" id="pk-others" aria-pressed="false" title="Only titles rated PG-13 / TV-14 or lower">👥 With others</button>
+      <button class="chip off" type="button" id="pk-bed" aria-pressed="false" title="Only what ends before your bedtime (set on To Watch)">🌙 Before bed</button>
     </div>
     <div class="pk-stage" id="pk-stage" aria-live="polite"></div>
     <div class="dlg-actions">
@@ -3806,6 +3843,115 @@ async function openChanges() {
 $("#changes-link").onclick = openChanges;
 chDlg.querySelector("[data-chclose]").onclick = () => chDlg.close();
 
+// ---------- Swipe: go through To Watch, Suggested or Unrated one card at a time ----------
+// Touch: drag the card. Keyboard: ← → ↑, 1–5 to rate (Unrated), Backspace to go back. ↶ cancels the last change if it's
+// still in its 5-second Undo window (otherwise it's saved: Settings → Recent changes can undo it).
+const swDlg = $("#swipe");
+const SW = {
+  towatch: { name: "To Watch", left: ["🗑", "Remove"], right: ["★", "Next up"], up: "Skip", rows: () => twShown.slice() },
+  suggested: { name: "Suggested", left: ["🚫", "Not interested"], right: ["＋", "To Watch"], up: "Skip", extra: ["👁", "Seen it"], rows: () => visibleSuggestions() },
+  unrated: { name: "Unrated", left: ["✕", "Didn't watch it"], right: ["★", "Rate"], up: "Not now", rows: () => unratedRows() },
+};
+let sw = null;
+function openSwipe(src) {
+  if (!getToken()) { openDlg(addForm); return; }
+  sw = { src, deck: SW[src].rows(), at: 0, history: [], stars: 0 };
+  renderSwipe(); if (!swDlg.open) swDlg.showModal();
+}
+function swCard(x) {
+  const mine = myServices(), svcs = (x.svc || (x.streaming || []).filter(sv => mine.has(sv.toLowerCase()))).slice(0, 3);
+  const mins = movieMins(x), meta = [String(x.year || "").slice(0, 4), x.type === "TV" ? "TV" : "Movie", mins ? fmtRuntime({ runtime: mins, type: "Movie" }) : "", svcs.join(", ")].filter(Boolean);
+  const poster = posterOk(x.poster) ? x.poster : (detailOf(x).poster || "");
+  return `<div class="sw-card" id="sw-card"><div class="sw-post">${posterOk(poster) ? `<img src="${esc(poster)}" alt="" referrerpolicy="no-referrer" draggable="false">` : `<span>${esc(x.title)}</span>`}
+      <span class="sw-stamp l" id="sw-sl"></span><span class="sw-stamp r" id="sw-sr"></span><span class="sw-stamp u" id="sw-su"></span></div>
+    <b class="sw-t">${esc(x.title)}</b><small>${esc(meta.join(" · "))}</small>
+    ${sw.src === "unrated" ? `<div class="sw-stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-swstar="${n}" aria-label="${n} star${n > 1 ? "s" : ""}" class="${sw.stars >= n * 2 ? "on" : ""}">★</button>`).join("")}</div>` : ""}
+    ${sw.src === "suggested" && x.because && x.because.length ? `<small>Because you liked ${esc(x.because.slice(0, 2).join(", "))}</small>` : ""}</div>`;
+}
+function renderSwipe() {
+  const cfg = SW[sw.src], x = sw.deck[sw.at], left = sw.deck.length - sw.at;
+  $("#sw-title").textContent = `${cfg.name} · swipe`;
+  $("#sw-sub").textContent = x ? `${fmt(sw.at + 1)} of ${fmt(sw.deck.length)} · ${sw.src === "unrated" ? "tap the stars, then swipe right" : "drag the card or use the buttons"} · arrow keys work too` : "";
+  if (!x) { $("#sw-body").innerHTML = `<div class="sw-done"><p>All done${sw.history.length ? ` · ${plural(sw.history.filter(h => h.act !== "up").length, "change")}` : ""}.</p>
+      ${sw.history.length ? `<button class="btn ghost" type="button" data-swback>↶ Back one</button>` : ""}<button class="btn" type="button" data-swclose2>Close</button></div>`;
+    const bk = $("#sw-body [data-swback]"); if (bk) bk.onclick = swBack;
+    $("#sw-body [data-swclose2]").onclick = () => swDlg.close(); return; }
+  sw.stars = sw.src === "unrated" ? sw.stars : 0;
+  $("#sw-body").innerHTML = swCard(x) + `<div class="sw-btns">
+      <button type="button" class="sw-b" data-swact="left" title="${cfg.left[1]} (←)"><span>${cfg.left[0]}</span><small>${cfg.left[1]}</small></button>
+      <button type="button" class="sw-b" data-swback title="Back one (Backspace)"${sw.history.length ? "" : " disabled"}><span>↶</span><small>Back</small></button>
+      <button type="button" class="sw-b" data-swact="up" title="${cfg.up} (↑)"><span>↑</span><small>${cfg.up}</small></button>
+      ${cfg.extra ? `<button type="button" class="sw-b" data-swact="extra" title="${cfg.extra[1]}"><span>${cfg.extra[0]}</span><small>${cfg.extra[1]}</small></button>` : ""}
+      <button type="button" class="sw-b go" data-swact="right" title="${cfg.right[1]} (→)"><span>${cfg.right[0]}</span><small>${cfg.right[1]}</small></button></div>`;
+  $("#sw-body").querySelectorAll("[data-swact]").forEach(b => b.onclick = () => swDo(b.dataset.swact));
+  $("#sw-body [data-swback]").onclick = swBack;
+  $("#sw-body").querySelectorAll("[data-swstar]").forEach(b => b.onclick = () => { sw.stars = +b.dataset.swstar * 2; renderSwipe(); });
+  const card = $("#sw-card"), post = card.querySelector(".sw-post"), x0 = {};
+  card.querySelector(".sw-t").onclick = () => openDetail({ ...x, kind: x.kind === "towatch" ? "towatch" : "listitem" });
+  post.onpointerdown = e => { x0.x = e.clientX; x0.y = e.clientY; x0.on = true; post.setPointerCapture(e.pointerId); card.style.transition = "none"; };
+  post.onpointermove = e => {
+    if (!x0.on) return;
+    const dx = e.clientX - x0.x, dy = e.clientY - x0.y;
+    card.style.transform = `translate(${dx}px, ${Math.min(dy, 0)}px) rotate(${dx / 18}deg)`;
+    $("#sw-sl").style.opacity = Math.max(0, -dx / 110); $("#sw-sr").style.opacity = Math.max(0, dx / 110); $("#sw-su").style.opacity = Math.max(0, -dy / 110 - Math.abs(dx) / 220);
+    $("#sw-sl").textContent = cfg.left[1]; $("#sw-sr").textContent = sw.src === "unrated" && sw.stars ? `${sw.stars / 2}★` : cfg.right[1]; $("#sw-su").textContent = cfg.up;
+  };
+  post.onpointerup = e => {
+    if (!x0.on) return; x0.on = false;
+    const dx = e.clientX - x0.x, dy = e.clientY - x0.y;
+    card.style.transition = "transform .2s"; card.style.transform = "";
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) { openDetail({ ...x, kind: x.kind === "towatch" ? "towatch" : "listitem" }); return; }
+    if (dx > 100) swDo("right"); else if (dx < -100) swDo("left"); else if (dy < -100) swDo("up");
+    else ["#sw-sl", "#sw-sr", "#sw-su"].forEach(id => $(id).style.opacity = 0);
+  };
+}
+async function swDo(act) {
+  const x = sw.deck[sw.at]; if (!x) return;
+  if (sw.src === "unrated" && act === "right" && !sw.stars) { const st = $("#sw-body .sw-stars"); if (st) { st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake"); } return; }
+  const stars = sw.stars; sw.history.push({ at: sw.at, act }); sw.at++; sw.stars = 0; renderSwipe();
+  const fake = { disabled: false, textContent: "" };
+  try {
+    if (act === "up") {
+      if (sw.src === "unrated") {
+        const key = "watchlog-unrated-skip"; let before = []; try { before = JSON.parse(localStorage.getItem(key) || "[]"); } catch {}
+        try { localStorage.setItem(key, JSON.stringify([...before, x.tmdb].slice(-1000))); } catch {}
+        submitIssue("Update settings: Unrated skip", null, [["Unrated Skip", x.tmdb]], `${x.title} (not now)`, { undo: true }).catch(() => {});
+      }
+      return;
+    }
+    if (sw.src === "towatch") {
+      if (act === "left") await submitIssue(`Delete to watch: ${x.title}`, null, [["Row", String(x.row)], ["Original", JSON.stringify(x.orig)]], `removing ${x.title}`, { undo: true }).then(() => { twGone.add(twKey(x)); renderToWatch(); });
+      else if (!x.next) { x.next = true; await submitIssue(`Edit to watch: ${x.title}`, null, [["Title", x.title], ["Type", x.type], ["Year", x.year], ["Notes", x.notes], ["IMDb Link", /^tt\d+$/.test(x.imdb) ? x.imdb : ""],
+        ["Priority", "Next up"], ["Row", String(x.row)], ["Original", JSON.stringify(x.orig)]], `${x.title} as Next up`, { undo: true }).catch(ex => { x.next = false; throw ex; }); renderToWatch(); }
+    } else if (sw.src === "suggested") {
+      await actOnSuggestion(x.tmdb, act === "right" ? "add" : act === "extra" ? "seen" : "no", fake);
+    } else if (sw.src === "unrated") {
+      if (act === "left") await hsApply([x], "unhide"); else await rateUnrated(x, stars);
+    }
+  } catch (ex) { if (!ex.undone) alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
+}
+function swBack() {
+  const h = sw.history.pop(); if (!h) return;
+  const hold = $("#activity .hold .lnk"); if (hold && h.act !== "up") hold.click();      // still waiting to send: cancel it
+  else if (h.act !== "up") alertBox("That change was already saved. Undo it from Settings → Recent changes.", true);
+  if (h.act === "up" && sw.src === "unrated") {
+    try { const key = "watchlog-unrated-skip", l = JSON.parse(localStorage.getItem(key) || "[]"); localStorage.setItem(key, JSON.stringify(l.filter(t => t !== sw.deck[h.at].tmdb))); } catch {}
+    const hl = $("#activity .hold .lnk"); if (hl) hl.click();
+  }
+  sw.at = h.at; renderSwipe();
+}
+swDlg.querySelector("[data-swclose]").onclick = () => swDlg.close();
+swDlg.addEventListener("click", e => { if (e.target === swDlg) swDlg.close(); });
+swDlg.addEventListener("close", () => { if (!sw) return; const s = sw.src; sw = null; if (s === "towatch") renderToWatch(); else if (s === "suggested") renderSuggestions(); else renderUnrated(); });
+swDlg.addEventListener("keydown", e => {
+  if (!sw || e.target.closest("input, select, textarea")) return;
+  const k = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up" }[e.key];
+  if (k) { e.preventDefault(); swDo(k); }
+  else if (e.key === "Backspace") { e.preventDefault(); swBack(); }
+  else if (sw.src === "unrated" && /^[1-5]$/.test(e.key)) { sw.stars = +e.key * 2; renderSwipe(); }
+});
+document.querySelectorAll("[data-swopen]").forEach(b => b.onclick = () => openSwipe(b.dataset.swopen));
+
 // ---------- Settings (⚙ Settings at the bottom of the page) ----------
 // Everything that used to be a footer link, plus My services, accent color and GitHub access. Each row opens the same
 // window as before; rows hide when they don't apply (and a section with nothing in it hides too).
@@ -4411,6 +4557,7 @@ function renderUnrated() {
   const shown = rows.slice(0, unrShow);
   el.innerHTML = head + `<div class="unr-bar sec-sub"><p class="tiny">Marked Seen it without a rating. Rate one and it leaves this list (4★ and up help Suggested). Left half of a star for ½.</p>
       <button class="chip ${hsSelOn("unrated") ? "on" : "off"}" type="button" data-hssel="unrated" aria-pressed="${hsSelOn("unrated")}" title="Pick several to change at once">☑ Select</button>
+      <button class="chip off" type="button" data-swopen="unrated" title="Rate them one card at a time">🃏 Swipe</button>
       <select id="unr-sort" aria-label="Sort unrated"><option value="recent">Recently marked</option><option value="title">Title</option><option value="movies">Movies first</option><option value="tv">TV first</option></select></div>
     ${svcChipsHTML(unf, unrSvc, "unr-svc")}${hsFilterHTML(unf, "unrated")}
     ${rows.length ? "" : `<p class="tiny">Nothing unrated matches those filters.</p>`}
@@ -4427,6 +4574,7 @@ function renderUnrated() {
   $("#unr-sort").onchange = e => { unrSort = e.target.value; renderUnrated(); };
   el.querySelectorAll("#unr-svc [data-svcf]").forEach(b => b.onclick = () => { unrSvc = b.dataset.svcf; unrShow = 24; renderUnrated(); });
   wireHsFilters(el, "unrated", () => { unrShow = 24; renderUnrated(); });
+  el.querySelectorAll("[data-swopen]").forEach(b => b.onclick = () => openSwipe(b.dataset.swopen));
   if ($("#unr-more")) $("#unr-more").onclick = () => { unrShow += 48; renderUnrated(); };
   el.querySelectorAll("[data-unropen]").forEach(b => b.onclick = () => hsSelOn("unrated") ? hsToggle(shown[+b.dataset.unropen]) : openDetail({ ...shown[+b.dataset.unropen], kind: "listitem" }));
   wireHsActs(el, shown, "unrated");
@@ -4974,6 +5122,7 @@ document.querySelectorAll("[data-pkb]").forEach(btn => btn.onclick = async () =>
 });
 
 function renderSuggestCount() {
+  const swb = $('[data-swopen="suggested"]'); if (swb) swb.hidden = !slug || !visibleSuggestions().length;
   const n = visibleSuggestions().length, a = visibleArrivals().length;
   $("#sg-count").textContent = n ? String(n) : ""; $("#nw-count").textContent = a ? String(a) : "";
 }
@@ -5069,6 +5218,7 @@ function setTwSelect(on) { twSel = on ? new Set() : null; renderToWatch(); }
 function renderTwBulk() {
   const b = $("#tw-select"), bar = $("#tw-bulk");
   b.hidden = !slug || !towatch.length;
+  $('[data-swopen="towatch"]').hidden = !slug || !towatch.length;
   b.setAttribute("aria-pressed", String(!!twSel));
   b.className = `chip ${twSel ? "on" : "off"}`;
   $("#towatch").classList.toggle("selecting", !!twSel);
@@ -5132,13 +5282,46 @@ function wireTwGrp(el) {
     renderToWatch();
   });
 }
+// ---------- Ends at / bedtime ----------
+// "Start now": when each movie would end, or how many episodes fit before your bedtime (kept on this device).
+const BED_KEY = "watchlog-bedtime", BED_HIDE = "watchlog-bed-hide";
+const bedtime = () => { try { return localStorage.getItem(BED_KEY) || "00:00"; } catch { return "00:00"; } };
+const bedHide = () => { try { return localStorage.getItem(BED_HIDE) === "1"; } catch { return false; } };
+const clockText = d => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+function minsToBed(now = new Date()) {
+  const [h, m] = bedtime().split(":").map(Number), bed = new Date(now); bed.setHours(h, m, 0, 0);
+  if (bed - now < -6 * 3600000) bed.setDate(bed.getDate() + 1);          // e.g. 10 PM now, midnight bedtime: tomorrow's 12:00 AM
+  return Math.round((bed - now) / 60000);
+}
+const epMins = i => (i.type === "TV" || i.kind === "season") ? (+i.runtime || +detailOf(i).ep_runtime || 0) : 0;
+// { text, late } for one title, or null when its length isn't known.
+function endInfo(i) {
+  const left = minsToBed(), now = new Date();
+  const m = movieMins(i);
+  if (m) { const end = new Date(now.getTime() + m * 60000); return { text: `ends ${clockText(end)}`, late: m > left }; }
+  const ep = epMins(i);
+  if (ep) { const n = Math.max(0, Math.floor(left / ep)); return { text: n ? `${plural(n, "episode")} before bed` : "past bedtime", late: !n }; }
+  return null;
+}
+const endHTML = i => { const e = endInfo(i); return e ? `<span class="tw-end${e.late ? " late" : ""}">${esc(e.text)}</span>` : ""; };
+const bedOk = i => !bedHide() || !(endInfo(i) || {}).late;
+function renderBedBar() {
+  const el = $("#bed-bar"); if (!el) return;
+  const cur = bedtime(), opts = []; for (let h = 20; h <= 26; h++) for (const mm of [0, 30]) { const hh = h % 24, v = `${String(hh).padStart(2, "0")}:${mm ? "30" : "00"}`;
+    const d = new Date(); d.setHours(hh, mm, 0, 0); opts.push(`<option value="${v}"${v === cur ? " selected" : ""}>${clockText(d)}</option>`); }
+  el.innerHTML = `<span>Start now (${esc(clockText(new Date()))}) · bedtime</span><select id="bed-time" aria-label="Bedtime">${opts.join("")}</select>
+    <label><input type="checkbox" id="bed-hide"${bedHide() ? " checked" : ""}> Hide what runs past bedtime</label>`;
+  $("#bed-time").onchange = e => { try { localStorage.setItem(BED_KEY, e.target.value); } catch {} renderToWatch(); };
+  $("#bed-hide").onchange = e => { try { localStorage.setItem(BED_HIDE, e.target.checked ? "1" : "0"); } catch {} renderToWatch(); };
+}
+setInterval(() => { if (state.view === "towatch" && !document.hidden) renderToWatch(); }, 5 * 60000);
 function renderToWatch() {
   renderHiddenButtons(); renderStale();
   const q = $("#tw-search").value.trim().toLowerCase(), mine = myServices(), hasMine = mine.size > 0;
   const ofType = towatch.filter(i => tw.type === "all" || i.type === tw.type);
   const info = new Map(ofType.map(i => [i, twInfo(i, mine)]));
   let rows = ofType
-    .filter(i => lenOk(i, tw.len))
+    .filter(i => lenOk(i, tw.len) && bedOk(i))
     .filter(i => !tw.mine || info.get(i).onMine.length)
     .filter(i => !tw.next || i.next)
     .filter(i => !tw.theaters || (theaterOf(i) || {}).status === "now")
@@ -5152,6 +5335,7 @@ function renderToWatch() {
   const shut = twGrpShut(), visible = grouping ? rows.filter(i => !shut[i.type]) : rows;
   const seq = !grouping ? rows : ["Movie", "TV"].flatMap(ty => [{ hdr: ty, n: rows.filter(i => i.type === ty).length, shut: !!shut[ty] }, ...visible.filter(i => i.type === ty)]);
   twShown = visible;
+  renderBedBar(); renderRepCard();
   renderFilterUI("towatch", "towatch", ofType, rows.length);
   renderTwBulk();
   renderSvcMenu(ofType);
@@ -5193,7 +5377,7 @@ function renderToWatch() {
       <td>${titleCell(i)}${ordered.length || i.runtime || theaterOf(i) || leavingFor(i) ? `<div class="m-only m-badges">${theaterBadge(i)}${leavingBadge(i)}${ordered.map(badge).join("")}${i.runtime ? `<small>${esc(fmtRuntime(i))}</small>` : ""}</div>` : ""}</td>
       <td class="col-type"><span class="pill">${i.type === "TV" ? "TV" : "Movie"}</span></td>
       <td class="col-stream">${theaterBadge(i)}${leavingBadge(i)}${ordered.map(badge).join("")}</td>
-      <td class="col-notes rt">${fmtRuntime(i)}${twSeenLabel(i) ? `<div class="tw-ssl">${esc(twSeenLabel(i))}</div>` : ""}</td>
+      <td class="col-notes rt">${fmtRuntime(i)}${endHTML(i) ? `<div>${endHTML(i)}</div>` : ""}${twSeenLabel(i) ? `<div class="tw-ssl">${esc(twSeenLabel(i))}</div>` : ""}</td>
       <td class="col-notes" style="color:var(--text-secondary)">${esc(i.notes)}</td>
       ${editable && !sel ? `<td class="act-cell"><div class="tw-acts">
         <button class="star${i.next ? " on" : ""}" type="button" data-star="${i.row}" aria-pressed="${i.next}" title="${i.next ? "Remove from Next up" : "Mark as Next up"}" aria-label="${i.next ? "Remove" : "Mark"} ${esc(i.title)} ${i.next ? "from" : "as"} Next up">${i.next ? "★" : "☆"}</button>
@@ -5234,7 +5418,7 @@ function renderToWatch() {
       <button class="pbtn" type="button" ${openAttrs(i)}>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}</button>
       ${i.next ? `<span class="lcheck next" title="Next up">★</span>` : ""}
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
-        <small>${[i.year, i.type === "TV" ? "TV" : "", i.type === "Movie" && i.runtime ? fmtRuntime(i) : "", twSeenLabel(i)].filter(Boolean).map(esc).join(" · ")}</small>
+        <small>${[i.year, i.type === "TV" ? "TV" : "", i.type === "Movie" && i.runtime ? fmtRuntime(i) : "", twSeenLabel(i)].filter(Boolean).map(esc).join(" · ")}</small>${endHTML(i) ? `<small>${endHTML(i)}</small>` : ""}
         ${why ? `<small class="tw-why">${esc(why)}</small>` : ""}</div>
       ${shown.length || theaterOf(i) || leavingFor(i) ? `<div class="tw-badges">${theaterBadge(i)}${leavingBadge(i)}${shown.map(badge).join("")}${i.streaming.length > 3 ? `<small class="tiny">+${i.streaming.length - 3}</small>` : ""}</div>` : ""}
       ${editable && !sel ? `<div class="tw-tacts">
@@ -5301,9 +5485,31 @@ async function hideLeaving(x, action, btn) {
     renderLeaving();
   } catch (ex) { btn.disabled = false; alertBox(`Couldn't update ${esc(x.title)}: ${esc(ex.message)}`); }
 }
-// Tab number: your To Watch titles leaving one of your services in the next 30 days; red when one leaves this week.
+// "✓ Noted": you've seen that a To Watch title is leaving. It stays listed (dimmed) but leaves the tab count. Saved in
+// settings.json (key → the leaving date you saw), so a new leaving date brings it back; pending clicks wait here.
+const LV_NOTED = "watchlog-leaving-noted";
+function notedMap() {
+  const m = { ...(settings.leavingNoted || {}) };
+  let p = {}; try { p = JSON.parse(localStorage.getItem(LV_NOTED) || "{}") || {}; } catch {}
+  for (const [k, v] of Object.entries(p)) { if (Date.now() - v.t > 2 * 86400000) continue; if (v.date) m[k] = v.date; else delete m[k]; }
+  return m;
+}
+const isNoted = x => !!x && notedMap()[goKey(x)] === isoOf(x.date);
+async function setNoted(x, on) {
+  if (!getToken()) { openDlg(addForm); return; }
+  const k = goKey(x), date = isoOf(x.date);
+  let p = {}; try { p = JSON.parse(localStorage.getItem(LV_NOTED) || "{}") || {}; } catch {}
+  const before = JSON.stringify(p);
+  p[k] = { date: on ? date : null, t: Date.now() };
+  try { localStorage.setItem(LV_NOTED, JSON.stringify(p)); } catch {}
+  renderLeaving(); renderLeavingCount();
+  try { await submitIssue("Update settings: Leaving noted", null, [["Leaving Noted", JSON.stringify([on ? { key: k, date } : { key: k, off: true }])]], on ? `${x.title} (noted)` : `${x.title} (back in the count)`, { undo: true }); }
+  catch (ex) { try { localStorage.setItem(LV_NOTED, before); } catch {} renderLeaving(); renderLeavingCount(); if (!ex.undone) alertBox(esc(ex.message)); }
+}
+// Tab number: your To Watch titles leaving one of your services in the next 30 days (minus the ones you've noted);
+// red when one leaves this week.
 function renderLeavingCount() {
-  const leaving = towatch.filter(i => !twGone.has(twKey(i))).map(leavingFor).filter(Boolean);
+  const leaving = towatch.filter(i => !twGone.has(twKey(i))).map(leavingFor).filter(x => x && !isNoted(x));
   const week = leaving.filter(x => daysUntil(x.date) <= 7).length, el = $("#go-count");
   el.textContent = leaving.length ? String(leaving.length) : "";
   el.classList.toggle("urgent", week > 0);
@@ -5361,12 +5567,13 @@ function renderLeaving() {
     const poster = posterOk(open.poster) ? open.poster : x.poster;
     const pills = leaves.filter(l => l.service === svc).map(l => { const n = daysUntil(l.date);
       return `<span class="go-pill ${n <= 7 ? "urgent" : "later"}">Leaves ${esc(whenLeaving(l.date))}${n > 1 && n <= 7 ? ` · ${n} days` : ""}</span>`; }).join("");
-    const acts = !slug ? "" : listed ? `<button class="btn ghost" type="button" data-gowatched="${listed.row}">Watched it</button>`
+    const lvx = listed ? leavingFor(listed) || leaves[0] : null, noted = !!lvx && isNoted(lvx);
+    const acts = !slug ? "" : listed ? `<button class="btn ghost" type="button" data-gowatched="${listed.row}">Watched it</button><button class="btn ghost${noted ? " on" : ""}" type="button" data-gonote="${lvx.row}" aria-pressed="${noted}" title="${noted ? "Noted: not counted in the tab. Click to count it again" : "You've seen it's leaving: take it out of the tab count"}">✓ Noted</button>`
       : `<button class="btn ghost" type="button" data-goadd="${x.row}">+ To Watch</button>${/^\d+$/.test(String(x.tmdb || "")) ? `<span class="sg-links">
         <button class="link" type="button" data-goseen="${x.row}" title="Hide it; it goes on your Seen it list">Seen it</button>
         <button class="link" type="button" data-gono="${x.row}">Not interested</button></span>` : ""}`;
     const pkk = goKey(x);
-    return `<div class="go-row${!listed && logs.length && !isTVItem(x) ? " seen" : ""}${pkOn("go", pkk) ? " picked" : ""}" data-pk="${esc(pkk)}">${pkMark("go", pkk)}
+    return `<div class="go-row${!listed && logs.length && !isTVItem(x) ? " seen" : ""}${noted ? " noted" : ""}${pkOn("go", pkk) ? " picked" : ""}" data-pk="${esc(pkk)}">${pkMark("go", pkk)}
       <button class="pbtn" type="button" ${openAttrs(open)} tabindex="-1" aria-hidden="true">${posterOk(poster) ? `<img src="${esc(poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">` : `<span class="thumb"></span>`}</button>
       <div class="go-main"><button class="tlink" type="button" ${openAttrs(open)}>${esc(x.title)}</button><small>${sub.map(esc).join(" · ")}</small></div>
       <div class="cal-events">${pills}</div>${acts ? `<div class="go-acts">${acts}</div>` : ""}
@@ -5387,12 +5594,13 @@ function renderLeaving() {
   const tile = ({ x, leaves }, svc) => {
     const listed = listedOf(x), open = listed || x, poster = posterOk(open.poster) ? open.poster : x.poster;
     const l = leaves.find(z => z.service === svc), n = daysUntil(l.date);
-    const acts = !slug ? "" : listed ? `<button class="btn ghost" type="button" data-gowatched="${listed.row}">Watched it</button>`
+    const lvx = listed ? leavingFor(listed) || leaves[0] : null, noted = !!lvx && isNoted(lvx);
+    const acts = !slug ? "" : listed ? `<button class="btn ghost" type="button" data-gowatched="${listed.row}">Watched it</button><button class="btn ghost${noted ? " on" : ""}" type="button" data-gonote="${lvx.row}" aria-pressed="${noted}" title="${noted ? "Noted: not counted in the tab. Click to count it again" : "You've seen it's leaving: take it out of the tab count"}">✓ Noted</button>`
       : `<button class="btn ghost" type="button" data-goadd="${x.row}">+ To Watch</button>${/^\d+$/.test(String(x.tmdb || "")) ? `<span class="sg-links">
         <button class="link" type="button" data-goseen="${x.row}" title="Hide it; it goes on your Seen it list">Seen it</button>
         <button class="link" type="button" data-gono="${x.row}">Not interested</button></span>` : ""}`;
     const pkk = goKey(x);
-    return `<div class="ltile go-tile${pkOn("go", pkk) ? " picked" : ""}" data-pk="${esc(pkk)}">${pkMark("go", pkk)}
+    return `<div class="ltile go-tile${pkOn("go", pkk) ? " picked" : ""}${noted ? " noted" : ""}" data-pk="${esc(pkk)}">${pkMark("go", pkk)}
       <button class="pbtn" type="button" ${openAttrs(open)}>${posterOk(poster) ? `<img src="${esc(poster)}" alt="${esc(x.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(x.title)}</span>`}</button>
       ${listed ? `<span class="lcheck next" title="On your To Watch">★</span>` : ""}
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(open)}>${esc(x.title)}</button><small>${esc([x.year, x.type === "TV" ? "TV" : "Movie"].filter(Boolean).join(" · "))}</small></div>
@@ -5415,6 +5623,7 @@ function renderLeaving() {
     try { await addToWatchQuick(leavingItems[+b.dataset.goadd]); b.textContent = "Added ✓"; } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
   });
   body.querySelectorAll("[data-gowatched]").forEach(b => b.onclick = () => openWatched(towatch[+b.dataset.gowatched]));
+  body.querySelectorAll("[data-gonote]").forEach(b => b.onclick = () => { const x = leavingItems[+b.dataset.gonote]; setNoted(x, !isNoted(x)); });
   body.querySelectorAll("[data-goseen]").forEach(b => b.onclick = () => hideLeaving(leavingItems[+b.dataset.goseen], "seen", b));
   body.querySelectorAll("[data-gono]").forEach(b => b.onclick = () => hideLeaving(leavingItems[+b.dataset.gono], "no", b));
   renderPkBar();
@@ -6390,14 +6599,14 @@ function loadData() {
 }
 async function loadDataNow() {
   await checkVersion();
-  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp, aw, rw, tp] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
+  const [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp, aw, rw, tp, rp] = await Promise.all([fetchText("data/movies.csv"), fetchText("data/tv.csv"),
     fetchText("data/towatch.csv").catch(() => ""), fetchText("data/settings.json").catch(() => ""),
     fetchText("data/suggestions.csv").catch(() => ""), fetchText("data/details.json").catch(() => ""), fetchText("data/jellyfin.json").catch(() => ""), fetchText("data/new-arrivals.csv").catch(() => ""),
     fetchText("data/new-seasons.json").catch(() => ""), fetchText("data/lists.json").catch(() => ""), fetchText("data/collections.json").catch(() => ""),
     fetchText("data/theaters.json").catch(() => ""), fetchText("data/likes.json").catch(() => ""), fetchText("data/leaving.json").catch(() => ""), fetchText("data/hidden.json").catch(() => ""), fetchText("data/jellyfin-plays.json").catch(() => ""),
-    fetchText("data/awards.json").catch(() => ""), fetchText("data/rewatch.json").catch(() => ""), fetchText("data/top10.json").catch(() => "")]);
+    fetchText("data/awards.json").catch(() => ""), fetchText("data/rewatch.json").catch(() => ""), fetchText("data/top10.json").catch(() => ""), fetchText("data/rep-theaters.json").catch(() => "")]);
   // Nothing new (a reload, or a check while a save is still running): keep the page exactly as it is.
-  const text = [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp, aw, rw, tp].join("\u0000");
+  const text = [mt, tt, wt, st, gt, dt, jt, at, nt, lt, ct, th, lk, lv, hd, jp, aw, rw, tp, rp].join("\u0000");
   if (text === lastText && (movies.length || seasons.length)) return lastText;
   // New data: the extra files loaded on demand (details for Franchise/Awards/Leaving titles, "More like this",
   // Jellyfin posters, Milestones) may be newer too, so fetch them again the next time they're needed.
@@ -6420,6 +6629,7 @@ async function loadDataNow() {
   try { awardsData = JSON.parse(aw || "{}") || {}; } catch { awardsData = {}; }
   try { rewatchData = JSON.parse(rw || "{}") || {}; } catch { rewatchData = {}; }
   try { topData = JSON.parse(tp || "{}") || {}; } catch { topData = {}; }
+  try { repData = JSON.parse(rp || "{}") || {}; } catch { repData = {}; }
   try { const hj = JSON.parse(hd || "{}") || {}; hiddenData = { seen: hj.seen || [], dismissed: hj.dismissed || [] }; } catch { hiddenData = { seen: [], dismissed: [] }; }
   leavingItems = (leavingData.leaving || []).map((x, n) => ({ kind: "leaving", row: n, title: x.title, type: x.type === "TV" ? "TV" : "Movie", year: x.year,
     imdb: x.imdb, tmdb: x.tmdb, poster: x.poster, streaming: [canonService(x.service)], service: canonService(x.service), link: x.link, date: parseISO(x.date), tmdbRating: x.rating }));
@@ -6819,6 +7029,7 @@ function fillOn(sel, value) {
 }
 function guessOn(i) {
   if (!i) return "";
+  if (repFor(i, -3).some(x => x.date <= todayISO())) return "Theater";      // a rep screening in the last few days
   const listed = towatch.find(t => sameTitle(t, { ...i, type: i.type || (i.kind === "season" ? "TV" : "Movie") }));
   const streaming = (i.streaming && i.streaming.length ? i.streaming : listed ? listed.streaming : []);
   const mine = myServices();
@@ -7951,6 +8162,47 @@ const sharedText = (() => {
   } catch { return ""; }
 })();
 
+// ---------- Chicago rep theaters: data/rep-theaters.json (Music Box, Siskel, Doc Films; read daily) ----------
+let repData = {};
+const REP_SHORT = { "Gene Siskel Film Center": "Siskel" };
+const repNorm = t => String(t || "").replace(/\s*[\(\[][^\)\]]*[\)\]]/g, " ").replace(/&/g, " and ").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "");
+// Upcoming screenings of this title (today on), soonest first.
+function repFor(i, fromDays = 0) {
+  if (!i || isTVItem(i) || !(repData.shows || []).length) return [];
+  const from = isoOf(new Date(Date.now() + fromDays * 86400000)), k = repNorm(i.title), y = parseInt(String(i.year || "").slice(0, 4), 10);
+  return repData.shows.filter(x => x.date >= from && ((i.tmdb && x.tmdb && String(i.tmdb) === String(x.tmdb))
+    || (repNorm(x.title) === k && (!y || !x.year || Math.abs(+x.year - y) <= 1))));
+}
+const repWhen = x => { const d = parseISO(x.date), n = daysUntil(d);
+  return `${n === 0 ? "Today" : n === 1 ? "Tomorrow" : d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })}${x.time ? ` ${x.time.replace(":00", "").replace(" ", "").toLowerCase()}` : ""}`; };
+function repBadge(i) {
+  const x = repFor(i)[0]; if (!x) return "";
+  return `<a class="svc theater rep" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.theater)} · ${esc(repWhen(x))} · ${esc(x.why)}">🎬 ${esc(REP_SHORT[x.theater] || x.theater)} ${esc(repWhen(x))}</a>`;
+}
+let repAll = false;
+function renderRepCard() {
+  const el = $("#rep-card"); if (!el) return;
+  const today = todayISO(), shows = (repData.shows || []).filter(x => x.date >= today);
+  if (!shows.length) { el.hidden = true; return; }
+  const byTitle = new Map(); for (const x of shows) { const k = repNorm(x.title) + "|" + x.theater; if (!byTitle.has(k)) byTitle.set(k, []); byTitle.get(k).push(x); }
+  const groups = [...byTitle.values()], shown = repAll ? groups : groups.slice(0, 5);
+  const bad = Object.entries(repData.theaters || {}).filter(([, v]) => !v.ok).map(([k]) => REP_SHORT[k] || k);
+  const itemOf = x => towatch.find(t => t.type === "Movie" && repNorm(t.title) === repNorm(x.title)) || { kind: "listitem", type: "Movie", title: x.title, year: x.year, tmdb: x.tmdb || "", imdb: x.imdb || "", poster: x.poster || "" };
+  el.hidden = false;
+  el.innerHTML = `<button class="still-toggle rep-head" type="button" data-repfold aria-expanded="${!repFold()}"><h3>🎬 On the big screen soon <small>· ${plural(groups.length, "title")} for you</small></h3><span class="chev" aria-hidden="true">▸</span></button>
+    ${repFold() ? "" : `<div class="rep-list">${shown.map((g, n) => { const x = g[0], it = itemOf(x), poster = posterOk(it.poster) ? it.poster : x.poster;
+      return `<div class="rep-row"><button class="pbtn" type="button" data-repopen="${n}" tabindex="-1" aria-hidden="true">${posterOk(poster) ? `<img src="${esc(poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
+        <div class="rep-main"><button class="tlink" type="button" data-repopen="${n}">${esc(x.title)}${x.year ? ` <small>(${esc(x.year)})</small>` : ""}</button>
+          <small>${esc(x.theater)} · ${g.slice(0, 3).map(repWhen).map(esc).join(", ")}${g.length > 3 ? ` +${g.length - 3} more` : ""} · ${esc(x.why)}</small></div>
+        <a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">Tickets</a></div>`; }).join("")}
+      ${groups.length > 5 ? `<button class="link" type="button" data-repall>${repAll ? "Show fewer" : `Show all ${groups.length}`}</button>` : ""}
+      <p class="tiny">From the Music Box, Siskel and Doc Films calendars, checked ${repData.checked ? esc(fmtDate(parseISO(repData.checked), true)) : "daily"}${bad.length ? ` · couldn't read ${esc(bad.join(", "))} this time` : ""}.</p></div>`}`;
+  el.querySelector("[data-repfold]").onclick = () => { try { localStorage.setItem("watchlog-rep-fold", repFold() ? "0" : "1"); } catch {} renderRepCard(); };
+  el.querySelectorAll("[data-repopen]").forEach(b => b.onclick = () => openDetail(itemOf(shown[+b.dataset.repopen][0])));
+  const all = el.querySelector("[data-repall]"); if (all) all.onclick = () => { repAll = !repAll; renderRepCard(); };
+}
+const repFold = () => { try { return localStorage.getItem("watchlog-rep-fold") === "1"; } catch { return false; } };
+
 // ---------- In theaters ----------
 function theaterOf(i) {
   if (!i || isTVItem(i)) return null;
@@ -7963,7 +8215,8 @@ function theaterOf(i) {
   return t;
 }
 const fandango = i => `https://www.fandango.com/search?q=${encodeURIComponent(i.title)}`;
-function theaterBadge(i) {
+function theaterBadge(i) { return repBadge(i) + theaterBadge0(i); }
+function theaterBadge0(i) {
   const t = theaterOf(i);
   if (!t) return "";
   const d = x => x ? fmtDate(parseISO(x), parseISO(x).getFullYear() !== new Date().getFullYear()) : "";
@@ -7972,6 +8225,11 @@ function theaterBadge(i) {
   return `<span class="svc theater digital" title="Out to rent or buy since ${d(t.digital)}">💳 Rent/buy since ${d(t.digital)}</span>`;
 }
 function theaterLine(i) {
+  const r = repFor(i), rl = r.length ? `🎬 ${esc(r[0].theater)} · ${r.slice(0, 3).map(repWhen).map(esc).join(", ")} · <a href="${esc(r[0].url)}" target="_blank" rel="noopener">tickets</a>` : "";
+  const t0 = theaterLine0(i);
+  return rl && t0 ? `${rl}<br>${t0}` : rl || t0;
+}
+function theaterLine0(i) {
   const t = theaterOf(i);
   if (!t) return "";
   const d = x => plainDate(parseISO(x));
@@ -8694,16 +8952,17 @@ const pickRuntime = i => i.runtime || detailOf(i).runtime || 0;
 function pickPool() {
   const mine = myServices();
   if (pk.src === "rewatch")
-    return rewatchPool().filter(i => (pk.len === "any" || pk.len === "ep" || (pickRuntime(i) && pickRuntime(i) < +pk.len)) && moodOk(i) && othersOk(i));
+    return rewatchPool().filter(i => (pk.len === "any" || pk.len === "ep" || (pickRuntime(i) && pickRuntime(i) < +pk.len)) && moodOk(i) && othersOk(i) && bedOk(i));
   return towatch.filter(i => (pk.len === "ep" ? i.type === "TV" && (!pickRuntime(i) || pickRuntime(i) <= 65) : pk.type === "all" || i.type === pk.type)
     && (pk.len === "any" || pk.len === "ep" || (i.type === "Movie" && pickRuntime(i) && pickRuntime(i) < +pk.len))
     && (!pk.mine || i.streaming.some(sv => mine.has(sv.toLowerCase())))
-    && (!pk.next || i.next) && moodOk(i) && othersOk(i));
+    && (!pk.next || i.next) && moodOk(i) && othersOk(i) && bedOk(i));
 }
 function syncPicker() {
   document.querySelectorAll(".tab[data-pktype]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.pktype === pk.type)));
   document.querySelectorAll(".tab[data-pkmood]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.pkmood === pk.mood)));
   $("#pk-others").className = `chip ${pk.others ? "on" : "off"}`; $("#pk-others").setAttribute("aria-pressed", String(pk.others));
+  $("#pk-bed").className = `chip ${bedHide() ? "on" : "off"}`; $("#pk-bed").setAttribute("aria-pressed", String(bedHide())); $("#pk-bed").title = `Only what ends before your bedtime (${bedtime() === "00:00" ? "midnight" : bedtime()}; change it on To Watch)`;
   document.querySelectorAll(".tab[data-pklen]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.pklen === pk.len)));
   document.querySelectorAll(".tab[data-pksrc]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.pksrc === pk.src)));
   const rw = pk.src === "rewatch";
@@ -8726,7 +8985,7 @@ function stageHTML(i, final) {
   return `${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}
     <div><h3>${esc(i.title)}${i.year ? ` <small>(${esc(i.year)})</small>` : ""}</h3>
       <p class="dt-meta">${[i.type === "TV" ? "TV" : "Movie", fmtRuntime({ ...i, runtime: pickRuntime(i) }), i.next ? "★ Next up" : "",
-        i.rewatch ? `you gave it ${starsText(i.rating)}${i.lastSeen ? ` · last seen ${fmtDate(i.lastSeen, true)}` : ""}` : ""].filter(Boolean).map(esc).join(" · ")}
+        i.rewatch ? `you gave it ${starsText(i.rating)}${i.lastSeen ? ` · last seen ${fmtDate(i.lastSeen, true)}` : ""}` : ""].filter(Boolean).map(esc).join(" · ")}${final && endHTML(i) ? ` · ${endHTML(i)}` : ""}
         ${final && !i.rewatch ? leavingBadge(i) : ""}</p>
       ${final ? `${on.length ? on.map(badge).join("") : `<span class="tiny">Not on a streaming service right now</span>`}
       ${d.plot ? `<p class="pk-plot">${esc(d.plot)}</p>` : i.notes ? `<p class="pk-plot">${esc(i.notes)}</p>` : ""}
@@ -8811,6 +9070,7 @@ document.querySelectorAll(".tab[data-pktype]").forEach(b => b.onclick = () => { 
 document.querySelectorAll(".tab[data-pklen]").forEach(b => b.onclick = () => { pk.len = b.dataset.pklen; refilter(); });
 document.querySelectorAll(".tab[data-pksrc]").forEach(b => b.onclick = () => { pk.src = b.dataset.pksrc; if (pk.src === "rewatch" && pk.len === "ep") pk.len = "any"; pk.current = null; pk.seen.clear(); refilter(); });
 $("#pk-mine").onclick = () => { pk.mine = !pk.mine; refilter(); };
+$("#pk-bed").onclick = () => { try { localStorage.setItem(BED_HIDE, bedHide() ? "0" : "1"); } catch {} refilter(); if (state.view === "towatch") renderToWatch(); };
 $("#pk-next").onclick = () => { pk.next = !pk.next; refilter(); };
 document.querySelectorAll(".tab[data-pkmood]").forEach(b => b.onclick = () => { pk.mood = b.dataset.pkmood; refilter(); });
 $("#pk-others").onclick = () => { pk.others = !pk.others; refilter(); };
