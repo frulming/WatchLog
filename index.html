@@ -399,6 +399,11 @@
   .svc-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
   .svc-chips .n { opacity: .7; font-size: 11px; margin-left: 2px; }
   .svc-wait { margin: 2px 0 10px; }
+  .hsf-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: -4px 0 12px; }
+  .hsf-lens { display: flex; gap: 6px; flex-wrap: wrap; }
+  .hsf-lens .n { opacity: .7; font-size: 11px; margin-left: 2px; }
+  .hsf-row select { padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; font-size: 12px; }
+  .hsf-tg { display: flex; gap: 6px; align-items: center; font-size: 12px; }
   .ss-badge { position: absolute; left: 5px; bottom: 5px; z-index: 2; font-size: 10px; font-weight: 700; color: #fff; background: rgba(0,0,0,.72); border-radius: 4px; padding: 1px 5px; pointer-events: none; }
   .dt-seasons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; width: 100%; }
   .ss-chip { font: inherit; font-size: 12px; padding: 2px 10px; border-radius: 12px; border: 1px solid var(--border); background: none; color: var(--text-primary); cursor: pointer; }
@@ -1578,6 +1583,8 @@
         <button class="tab" role="tab" data-twlen="any">Any<span class="hide-sm"> length</span></button>
         <button class="tab" role="tab" data-twlen="100">Under 100<span class="hide-sm"> min</span><span class="show-sm">m</span></button>
         <button class="tab" role="tab" data-twlen="120">Under 2<span class="hide-sm"> hrs</span><span class="show-sm">h</span></button>
+        <button class="tab" role="tab" data-twlen="over">Over 2<span class="hide-sm"> hrs</span><span class="show-sm">h</span></button>
+        <button class="tab" role="tab" data-twlen="short" title="TV: one season or 10 episodes or fewer">Short series</button>
         <div class="svc-dd" id="tw-svc-dd">
           <button class="tab" type="button" id="tw-svc-btn" aria-haspopup="menu" aria-expanded="false">Streaming ▾</button>
           <div class="svc-menu" id="tw-svc-menu" role="menu" hidden></div>
@@ -4182,15 +4189,51 @@ function svcChipsHTML(all, cur, id) {
   return `<div class="svc-chips" id="${id}" role="group" aria-label="Filter by streaming service">${chip("", "All", all.length)}${chip("mine", "On my services", on)}${[...counts].sort((a, b) => b[1] - a[1]).map(([sv, n]) => chip(sv, sv, n)).join("")}</div>`;
 }
 
+// Length / language / country / docs-and-shorts filters for Unrated and Seen it. The details for these titles are in
+// data/details-seen.json, loaded the first time either list is opened. "Hide docs and shorts" is remembered.
+const HS_NODOC = "watchlog-hs-nodoc";
+const hsF = { unrated: { len: "", lang: "", country: "" }, seenit: { len: "", lang: "", country: "" } };
+const hsNodoc = which => { try { return (JSON.parse(localStorage.getItem(HS_NODOC) || "{}") || {})[which] === true; } catch { return false; } };
+function setHsNodoc(which, on) { try { const o = JSON.parse(localStorage.getItem(HS_NODOC) || "{}") || {}; o[which] = on; localStorage.setItem(HS_NODOC, JSON.stringify(o)); } catch {} }
+function hsFilterRows(rows, which) {
+  const f = hsF[which], nodoc = hsNodoc(which);
+  if (!f.len && !f.lang && !f.country && !nodoc) return rows;
+  return rows.filter(x => lenOk(x, f.len) && (!f.lang || langOf(x) === f.lang) && (!f.country || countryOf(x) === f.country) && !(nodoc && isDocOrShort(x)));
+}
+const HS_LENS = [["", "Any length"], ["90", "Under 90 min"], ["90-120", "90–120"], ["over", "Over 2 hrs"], ["short", "Short series"]];
+function hsFilterHTML(all, which) {
+  if (seenDState !== "done") { if (seenDState !== "loading") loadSeenDetails().then(() => { which === "unrated" ? renderUnrated() : renderHidSecs(); }); return `<p class="tiny svc-wait">Loading length and language filters…</p>`; }
+  const f = hsF[which], nodoc = hsNodoc(which), has = all.filter(x => detailOf(x).tmdb).length;
+  if (!has) return `<p class="tiny svc-wait">Length, language and country filters fill in over the next few daily refreshes.</p>`;
+  const langs = [...countBy(all, x => langOf(x) || null)].sort((a, b) => b[1] - a[1]), ctry = [...countBy(all, x => countryOf(x) || null)].sort((a, b) => b[1] - a[1]);
+  const opt = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(t)}</option>`;
+  return `<div class="hsf-row" data-hsfrow="${which}">
+    <div class="hsf-lens" role="group" aria-label="Length">${HS_LENS.map(([v, t]) => `<button class="chip ${f.len === v ? "on" : "off"}" type="button" data-hsflen="${v}" aria-pressed="${f.len === v}">${t}${v ? ` <span class="n">${fmt(all.filter(x => lenOk(x, v)).length)}</span>` : ""}</button>`).join("")}</div>
+    <select data-hsflang aria-label="Language">${opt("", "Any language", f.lang)}${langs.map(([c, n]) => opt(c, `${langName(c)} (${fmt(n)})`, f.lang)).join("")}</select>
+    <select data-hsfctry aria-label="Country">${opt("", "Any country", f.country)}${ctry.map(([c, n]) => opt(c, `${c} (${fmt(n)})`, f.country)).join("")}</select>
+    <label class="hsf-tg"><input type="checkbox" data-hsfdoc${nodoc ? " checked" : ""}> Hide docs and shorts</label>
+    ${f.len || f.lang || f.country || nodoc ? `<button class="link" type="button" data-hsfclear>Clear filters</button>` : ""}
+    ${has < all.length ? `<span class="tiny">Details for ${fmt(has)} of ${fmt(all.length)} so far</span>` : ""}</div>`;
+}
+function wireHsFilters(el, which, rr) {
+  const row = el.querySelector(`[data-hsfrow="${which}"]`); if (!row) return;
+  const f = hsF[which];
+  row.querySelectorAll("[data-hsflen]").forEach(b => b.onclick = () => { f.len = f.len === b.dataset.hsflen ? "" : b.dataset.hsflen; rr(); });
+  row.querySelector("[data-hsflang]").onchange = e => { f.lang = e.target.value; rr(); };
+  row.querySelector("[data-hsfctry]").onchange = e => { f.country = e.target.value; rr(); };
+  row.querySelector("[data-hsfdoc]").onchange = e => { setHsNodoc(which, e.target.checked); rr(); };
+  const c = row.querySelector("[data-hsfclear]"); if (c) c.onclick = () => { f.len = f.lang = f.country = ""; setHsNodoc(which, false); rr(); };
+}
+
 // ---------- Unrated (Overview) ----------
 // Seen it titles with no rating yet. Rate one on its poster and it leaves the list; "Not now" skips it here only.
 let unrSort = "recent", unrShow = 24, unrSvc = "";
 const unrSkipped = () => new Set([...(settings.unratedSkip || []), ...(() => { try { return JSON.parse(localStorage.getItem("watchlog-unrated-skip") || "[]"); } catch { return []; } })()].map(String));
-function unratedRows() {
+function unratedRows(noFilter) {
   const skip = unrSkipped();
   let rows = hiddenLists().seen.filter(e => !(Number.isFinite(+e.rating) && +e.rating > 0) && !skip.has(String(e.tmdb)))
     .map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: null, seasons: e.seasons, of: e.of, svc: hsSvc(e), checked: !!e.s_d }));
-  rows = svcFilterRows(rows, unrSvc);
+  if (!noFilter) rows = hsFilterRows(svcFilterRows(rows, unrSvc), "unrated");
   const by = { title: (a, b) => (a.title || "").localeCompare(b.title || ""), movies: (a, b) => (a.type === "TV") - (b.type === "TV"), tv: (a, b) => (b.type === "TV") - (a.type === "TV") }[unrSort];
   if (by) rows = rows.map((x, i) => [x, i]).sort((p, q) => by(p[0], q[0]) || p[1] - q[1]).map(p => p[0]);
   return rows;
@@ -4198,7 +4241,7 @@ function unratedRows() {
 function renderUnrated() {
   const el = $("#unrated");
   const rows = slug ? unratedRows() : [];
-  const unf = slug && unrSvc ? (() => { const f = unrSvc; unrSvc = ""; const r = unratedRows(); unrSvc = f; return r; })() : rows;
+  const unf = slug ? unratedRows(true) : [];
   el.hidden = !unf.length;
   if (el.hidden) return;
   const head = secHead("unrated", "Unrated", `${plural(unf.length, "Seen it title")} without a rating`);
@@ -4207,8 +4250,8 @@ function renderUnrated() {
   el.innerHTML = head + `<div class="unr-bar sec-sub"><p class="tiny">Marked Seen it without a rating. Rate one and it leaves this list (4★ and up help Suggested). Left half of a star for ½.</p>
       <button class="chip ${hsSelOn("unrated") ? "on" : "off"}" type="button" data-hssel="unrated" aria-pressed="${hsSelOn("unrated")}" title="Pick several to change at once">☑ Select</button>
       <select id="unr-sort" aria-label="Sort unrated"><option value="recent">Recently marked</option><option value="title">Title</option><option value="movies">Movies first</option><option value="tv">TV first</option></select></div>
-    ${svcChipsHTML(unf, unrSvc, "unr-svc")}
-    ${rows.length ? "" : `<p class="tiny">Nothing unrated on that service.</p>`}
+    ${svcChipsHTML(unf, unrSvc, "unr-svc")}${hsFilterHTML(unf, "unrated")}
+    ${rows.length ? "" : `<p class="tiny">Nothing unrated matches those filters.</p>`}
     <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile">
       <div class="hs-pwrap">${svcPosterBadge(x)}${seasonsBadge(x)}${hsSelOn("unrated") ? `<span class="hs-ck${hsPicked(x) ? " on" : ""}" aria-hidden="true">${hsPicked(x) ? "✓" : ""}</span>` : ""}<button class="unr-post" type="button" data-unropen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
         ${hsSelOn("unrated") ? "" : `<button class="hs-dots" type="button" data-hsdots aria-label="More for ${esc(x.title)}" aria-haspopup="true">⋯</button>
@@ -4221,6 +4264,7 @@ function renderUnrated() {
   $("#unr-sort").value = unrSort;
   $("#unr-sort").onchange = e => { unrSort = e.target.value; renderUnrated(); };
   el.querySelectorAll("#unr-svc [data-svcf]").forEach(b => b.onclick = () => { unrSvc = b.dataset.svcf; unrShow = 24; renderUnrated(); });
+  wireHsFilters(el, "unrated", () => { unrShow = 24; renderUnrated(); });
   if ($("#unr-more")) $("#unr-more").onclick = () => { unrShow += 48; renderUnrated(); };
   el.querySelectorAll("[data-unropen]").forEach(b => b.onclick = () => hsSelOn("unrated") ? hsToggle(shown[+b.dataset.unropen]) : openDetail({ ...shown[+b.dataset.unropen], kind: "listitem" }));
   wireHsActs(el, shown, "unrated");
@@ -4368,12 +4412,12 @@ function wireHsActs(el, shown, which) {
 // Poster walls of the titles you've hidden from Suggested. Seen it: rate on the poster; ⋯ for Log it / Undo.
 // Not interested: ⋯ for + To Watch / Undo. Both start closed.
 const hidSec = { seenit: { show: 24, sort: "recent", svc: "" }, notint: { show: 24 } };
-function hidSecRows(which) {
+function hidSecRows(which, noFilter) {
   const h = hiddenLists();
   let rows = (which === "seenit" ? h.seen : h.dismissed).map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year,
     tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, seasons: e.seasons, of: e.of, svc: hsSvc(e), checked: !!e.s_d }));
   if (which === "seenit") {
-    rows = svcFilterRows(rows, hidSec.seenit.svc);
+    if (!noFilter) rows = hsFilterRows(svcFilterRows(rows, hidSec.seenit.svc), "seenit");
     const by = { unrated: (a, b) => (a.rating != null) - (b.rating != null), rating: (a, b) => (b.rating || 0) - (a.rating || 0), title: (a, b) => (a.title || "").localeCompare(b.title || "") }[hidSec.seenit.sort];
     if (by) rows = rows.map((x, i) => [x, i]).sort((p, q) => by(p[0], q[0]) || p[1] - q[1]).map(p => p[0]);
   }
@@ -4383,7 +4427,7 @@ function renderHidSecs() { renderHidSec("seenit"); renderHidSec("notint"); }
 function renderHidSec(which) {
   const el = $(`#${which}`), seen = which === "seenit", cfg = hidSec[which];
   const rows = hidSecRows(which);
-  const unf = seen && cfg.svc ? (() => { const f = cfg.svc; cfg.svc = ""; const r = hidSecRows(which); cfg.svc = f; return r; })() : rows;
+  const unf = seen ? hidSecRows(which, true) : rows;
   el.hidden = !unf.length;
   if (el.hidden) return;
   const rated = seen ? unf.filter(x => x.rating).length : 0;
@@ -4397,8 +4441,8 @@ function renderHidSec(which) {
       <div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div>
       ${seen && editable ? `<button class="chip ${hsSelOn("seenit") ? "on" : "off"}" type="button" data-hssel="seenit" aria-pressed="${hsSelOn("seenit")}" title="Pick several to change at once">☑ Select</button>` : ""}
       ${seen ? `<select id="seenit-sort" aria-label="Sort Seen it"><option value="recent">Recently marked</option><option value="unrated">Unrated first</option><option value="rating">Rating</option><option value="title">Title</option></select>` : ""}</div>
-    ${seen ? svcChipsHTML(unf, cfg.svc, "seenit-svc") : ""}
-    ${rows.length ? "" : `<p class="tiny">Nothing on Seen it on that service.</p>`}
+    ${seen ? svcChipsHTML(unf, cfg.svc, "seenit-svc") + hsFilterHTML(unf, "seenit") : ""}
+    ${rows.length ? "" : `<p class="tiny">Nothing on Seen it matches those filters.</p>`}
     <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile hs-tile">
       <div class="hs-pwrap">${seen ? svcPosterBadge(x) : ""}${seasonsBadge(x)}<button class="unr-post" type="button" data-hsopen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
         ${editable ? `<button class="hs-dots" type="button" data-hsdots aria-label="More for ${esc(x.title)}" aria-haspopup="true">⋯</button>
@@ -4413,7 +4457,8 @@ function renderHidSec(which) {
     ${rows.length > cfg.show ? `<div class="actions"><button class="btn ghost" type="button" data-hsmore>Show more (${fmt(rows.length - cfg.show)} left)</button></div>` : ""}`;
   wireSec(el, which, rr);
   if (seen) { $("#seenit-sort").value = cfg.sort; $("#seenit-sort").onchange = e => { cfg.sort = e.target.value; rr(); };
-    el.querySelectorAll("#seenit-svc [data-svcf]").forEach(b => b.onclick = () => { cfg.svc = b.dataset.svcf; cfg.show = 24; rr(); }); }
+    el.querySelectorAll("#seenit-svc [data-svcf]").forEach(b => b.onclick = () => { cfg.svc = b.dataset.svcf; cfg.show = 24; rr(); });
+    wireHsFilters(el, "seenit", () => { cfg.show = 24; rr(); }); }
   const more = el.querySelector("[data-hsmore]"); if (more) more.onclick = () => { cfg.show += 48; rr(); };
   el.querySelectorAll("[data-hsopen]").forEach(b => b.onclick = () => seen && hsSelOn("seenit") ? hsToggle(shown[+b.dataset.hsopen]) : openDetail({ ...shown[+b.dataset.hsopen], kind: "listitem" }));
   if (seen) wireHsActs(el, shown, "seenit");
@@ -4914,7 +4959,7 @@ function renderToWatch() {
   const ofType = towatch.filter(i => tw.type === "all" || i.type === tw.type);
   const info = new Map(ofType.map(i => [i, twInfo(i, mine)]));
   const rows = ofType
-    .filter(i => tw.len === "any" || (i.type === "Movie" && i.runtime && i.runtime < +tw.len))
+    .filter(i => lenOk(i, tw.len))
     .filter(i => !tw.mine || info.get(i).onMine.length)
     .filter(i => !tw.next || i.next)
     .filter(i => !tw.theaters || (theaterOf(i) || {}).status === "now")
@@ -5464,7 +5509,7 @@ function closeSvcMenu() { $("#tw-svc-menu").hidden = true; $("#tw-svc-btn").setA
 // Remembered per tab on this device.
 const FKEY = "watchlog-filters";
 const filt = (() => { try { return JSON.parse(localStorage.getItem(FKEY) || "{}") || {}; } catch { return {}; } })();
-const fOf = sc => { const f = filt[sc] || (filt[sc] = {}); f.genre = f.genre || []; f.decade = f.decade || []; f.rating = f.rating || ""; f.svc = f.svc || []; f.avail = f.avail || ""; return f; };
+const fOf = sc => { const f = filt[sc] || (filt[sc] = {}); f.genre = f.genre || []; f.decade = f.decade || []; f.rating = f.rating || ""; f.svc = f.svc || []; f.avail = f.avail || ""; f.lang = f.lang || []; f.country = f.country || []; f.nodoc = !!f.nodoc; return f; };
 // To Watch availability picks in the Streaming menu: titles you can't watch on your services, or that stream nowhere.
 const AVAIL = { notmine: "Not on my services", none: "Not streaming anywhere" };
 const availOk = (f, i) => !f.avail || (f.avail === "none" ? !i.streaming.length : !i.streaming.some(sv => myServices().has(sv.toLowerCase())));
@@ -5473,6 +5518,26 @@ const fPanelOpen = { list: false, towatch: false };
 const yearOfItem = i => parseInt(String(i.kind === "season" ? (i.aired || i.year || "") : (i.year || "")).match(/\d{4}/) || "", 10) || null;
 const decadeOf = i => { const y = yearOfItem(i); return y ? String(Math.floor(y / 10) * 10) : ""; };
 const genresOf = i => (i.genres && i.genres.length ? i.genres : detailOf(i).genres || []);
+// Language, country, length and "docs and shorts" come from the saved TMDB details (lang is an ISO code).
+const langOf = i => detailOf(i).lang || "";
+const countryOf = i => i.country || detailOf(i).country || "";
+const LANG_NAMES = (() => { try { return new Intl.DisplayNames(["en"], { type: "language" }); } catch { return null; } })();
+const langName = c => { if (!c) return ""; try { return (LANG_NAMES && LANG_NAMES.of(c)) || c; } catch { return c; } };
+const movieMins = i => (i.type === "TV" || i.kind === "season") ? 0 : (+i.runtime || +detailOf(i).runtime || 0);
+function shortSeries(i) {
+  if (!(i.type === "TV" || i.kind === "season")) return false;
+  const d = detailOf(i), eps = Object.values(d.episodes || {}).reduce((a, b) => a + (+b || 0), 0), ss = +d.seasons || +i.of || 0;
+  return (eps > 0 && eps <= 10) || ss === 1;
+}
+const isDocOrShort = i => genresOf(i).includes("Documentary") || (movieMins(i) > 0 && movieMins(i) < 40);
+// Length picks: under N minutes ("90", "100", "120"), "90-120", "over" (over 2 hrs) and "short" (a short series).
+function lenOk(i, v) {
+  if (!v || v === "any") return true;
+  if (v === "short") return shortSeries(i);
+  const m = movieMins(i);
+  if (!m) return false;
+  return v === "over" ? m > 120 : v === "90-120" ? m >= 90 && m <= 120 : m < +v;
+}
 const RATING_OPTS = [["", "Any"], ["6", "3★ and up"], ["8", "4★ and up"], ["10", "5★"], ["none", "Unrated"]];
 function passFilters(sc, i) {
   const f = fOf(sc);
@@ -5483,10 +5548,13 @@ function passFilters(sc, i) {
     if (f.rating === "none" ? Number.isFinite(r) : !(Number.isFinite(r) && r >= +f.rating)) return false;
   }
   if (f.svc.length && !(i.streaming || []).some(s => f.svc.includes(s))) return false;
+  if (f.lang.length && !f.lang.includes(langOf(i))) return false;
+  if (f.country.length && !f.country.includes(countryOf(i))) return false;
+  if (f.nodoc && isDocOrShort(i)) return false;
   if (sc === "towatch" && i.streaming && !availOk(f, i)) return false;
   return true;
 }
-const filterCount = sc => { const f = fOf(sc); return f.genre.length + f.decade.length + (f.rating && sc !== "towatch" ? 1 : 0) + f.svc.length + (sc === "towatch" && f.avail ? 1 : 0); };
+const filterCount = sc => { const f = fOf(sc); return f.genre.length + f.decade.length + (f.rating && sc !== "towatch" ? 1 : 0) + f.svc.length + (sc === "towatch" && f.avail ? 1 : 0) + f.lang.length + f.country.length + (f.nodoc ? 1 : 0); };
 // pool: the tab's items before filters (to offer only genres/decades that exist); shown: how many pass everything.
 function renderFilterUI(which, sc, pool, shown) {
   const f = fOf(sc), btn = $(which === "towatch" ? "#twf-btn" : "#f-btn"), panel = $(which === "towatch" ? "#twf-panel" : "#f-panel"),
@@ -5494,9 +5562,9 @@ function renderFilterUI(which, sc, pool, shown) {
   btn.className = `chip ${n ? "on" : "off"} f-btn`;
   btn.innerHTML = `<span aria-hidden="true">⚙</span> Filters${n ? ` · ${n}` : ""}`;
   btn.setAttribute("aria-expanded", String(fPanelOpen[which]));
-  const label = (k, v) => k === "rating" ? (RATING_OPTS.find(o => o[0] === v) || [, v])[1] : k === "decade" ? `${v}s` : k === "avail" ? AVAIL[v] : v;
+  const label = (k, v) => k === "rating" ? (RATING_OPTS.find(o => o[0] === v) || [, v])[1] : k === "decade" ? `${v}s` : k === "avail" ? AVAIL[v] : k === "lang" ? langName(v) : k === "nodoc" ? "No docs or shorts" : v;
   const active = [...f.genre.map(v => ["genre", v]), ...f.decade.map(v => ["decade", v]), ...(f.rating && sc !== "towatch" ? [["rating", f.rating]] : []), ...f.svc.map(v => ["svc", v]),
-    ...(sc === "towatch" && f.avail ? [["avail", f.avail]] : [])];
+    ...(sc === "towatch" && f.avail ? [["avail", f.avail]] : []), ...f.lang.map(v => ["lang", v]), ...f.country.map(v => ["country", v]), ...(f.nodoc ? [["nodoc", "1"]] : [])];
   chips.hidden = !active.length;
   chips.innerHTML = active.map(([k, v]) => `<button class="chip on" type="button" data-fx="${k}|${esc(v)}" aria-label="Remove filter ${esc(label(k, v))}">${esc(label(k, v))} <span aria-hidden="true">×</span></button>`).join("")
     + (active.length ? `<button class="link" type="button" data-fclear>Clear all</button><span class="f-count"${fPanelOpen[which] ? " hidden" : ""}>${`${fmt(shown)} ${shown === 1 ? "match" : "matches"}`}</span>` : "");
@@ -5511,6 +5579,9 @@ function renderFilterUI(which, sc, pool, shown) {
       + group("Decade", decades.map(d => chip("decade", d, f.decade.includes(d), `${d}s`)).join(""))
       + (sc !== "towatch" ? group("My rating", RATING_OPTS.map(([v, t]) => chip("rating", v, f.rating === v, t)).join("")) : "")
       + (sc === "towatch" ? group("Streaming on", mine.map(s => chip("svc", s, f.svc.includes(s))).join("")) : "")
+      + group("Language", [...countBy(pool, i => langOf(i) || null)].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([c, k]) => chip("lang", c, f.lang.includes(c), `${langName(c)} ${k}`)).join(""))
+      + group("Country", [...countBy(pool, i => countryOf(i) || null)].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([c, k]) => chip("country", c, f.country.includes(c), `${c} ${k}`)).join(""))
+      + group("Show", chip("nodoc", "1", f.nodoc, "Hide docs and shorts"))
       + `<div class="f-foot">${`${fmt(shown)} ${shown === 1 ? "match" : "matches"}`}${n ? ` · <button class="link" type="button" data-fclear>Clear all</button>` : ""}</div>`;
   }
   const rerender = () => { saveFilters(); which === "towatch" ? renderToWatch() : render(); };
@@ -5519,15 +5590,16 @@ function renderFilterUI(which, sc, pool, shown) {
     box.querySelectorAll("[data-fk]").forEach(b => b.onclick = () => {
       const k = b.dataset.fk, v = b.dataset.fv;
       if (k === "rating") f.rating = f.rating === v ? "" : v;
+      else if (k === "nodoc") f.nodoc = !f.nodoc;
       else { const a = f[k], at = a.indexOf(v); at >= 0 ? a.splice(at, 1) : a.push(v); if (k === "svc") f.avail = ""; }
       rerender();
     });
     box.querySelectorAll("[data-fx]").forEach(b => b.onclick = () => {
       const [k, v] = b.dataset.fx.split("|");
-      if (k === "rating") f.rating = ""; else if (k === "avail") f.avail = ""; else f[k] = f[k].filter(x => x !== v);
+      if (k === "rating") f.rating = ""; else if (k === "avail") f.avail = ""; else if (k === "nodoc") f.nodoc = false; else f[k] = f[k].filter(x => x !== v);
       rerender();
     });
-    box.querySelectorAll("[data-fclear]").forEach(b => b.onclick = () => { f.genre = []; f.decade = []; f.rating = ""; f.svc = []; f.avail = ""; rerender(); });
+    box.querySelectorAll("[data-fclear]").forEach(b => b.onclick = () => { f.genre = []; f.decade = []; f.rating = ""; f.svc = []; f.avail = ""; f.lang = []; f.country = []; f.nodoc = false; rerender(); });
   });
 }
 
@@ -6521,14 +6593,15 @@ function openWatched(item) {
   syncAdd(); openDlg(addForm);
   setTimeout(() => (item.type === "TV" ? $("#t-season") : $("#m-rating")).focus(), 30);
 }
-// "Watched on": your services (and Jellyfin), Theater, Other. Pre-filled with the service you have that it's on.
+// "Watched on": Theater first, then your services (and Jellyfin), then Other. Pre-filled with the service you have that it's on.
 function onOptions(extra) {
   const mine = [...(settings.services || []).map(canonService), ...(hasJellyfin() ? [JF] : [])].sort((a, b) => a.localeCompare(b));
   return [...new Set([...mine, "Theater", "Other", ...(extra ? [extra] : [])])];
 }
 function fillOn(sel, value) {
   const el = $(sel); if (!el) return;
-  el.innerHTML = `<option value="">—</option>` + onOptions(value).map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
+  const opt = o => `<option value="${esc(o)}">${esc(o)}</option>`, svcs = onOptions(value).filter(o => o !== "Theater" && o !== "Other");
+  el.innerHTML = `<option value="">—</option>${opt("Theater")}<optgroup label="Your services">${svcs.map(opt).join("")}</optgroup>${opt("Other")}`;
   el.value = value || "";
 }
 function guessOn(i) {
