@@ -471,6 +471,17 @@
   .dt-where-svcs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
   .dt-where .svc.on { background: color-mix(in srgb, var(--series-1) 22%, transparent); border-color: var(--series-1); }
   .dt-where .svc.other { opacity: .75; } .dt-where-none { margin: 0; font-size: 14px; }
+  .tw-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+  .tw-row .tabs { margin: 0; } .tw-row #tw-search { flex: 1; min-width: 160px; }
+  .tw-more-dd { position: relative; } #tw-more { font-size: 16px; line-height: 1; padding: 6px 12px; }
+  .tw-more-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; width: 270px; padding: 12px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 6px; }
+  .tw-more-menu .tabs { margin: 0; } .tw-more-menu select { width: 100%; } .tm-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tm-lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); margin-top: 4px; }
+  .tw-extra { border: 1px solid var(--border); border-bottom: 0; border-radius: 12px 12px 0 0; padding: 12px 14px 4px; background: var(--surface-0); display: flex; flex-direction: column; gap: 8px; }
+  .tw-extra + .f-panel { border-top-left-radius: 0; border-top-right-radius: 0; margin-top: 0; }
+  .tx-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .tx-row .f-label { min-width: 74px; margin: 0; } .tx-row .tabs { margin: 0; }
+  .tx-row .bed-bar { margin: 0; }
+  .rep-card.folded { padding: 6px 12px; display: inline-block; } .rep-card.folded .rep-head h3 { font-size: 13px; }
   .tw-ssl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; }
   .pu-h { margin: 0 0 10px; font-size: 15px; } .pu-h small { font-weight: 400; color: var(--text-secondary); font-size: 12px; margin-left: 6px; }
   .pu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
@@ -527,18 +538,29 @@
   .hr-bars span { display: block; width: 100%; border-radius: 3px; } .hr-col small { color: var(--text-secondary); font-size: 11px; } .hr-v { font-weight: 600; }
   .hr-m { background: var(--series-1); } .hr-s { background: #2a9a7a; }
   .hr-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-left: 4px; }
-  /* More ▾ (phones) */
-  .more-tab { display: none; }
-  .more-menu { position: fixed; z-index: 60; min-width: 200px; padding: 6px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
-  .more-menu button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 0; border-radius: 8px; background: none; color: var(--text-primary); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
-  .more-menu button:hover, .more-menu button[aria-current] { background: color-mix(in srgb, var(--series-1) 18%, transparent); }
+  /* Discover sub-tabs, sticky bar, phone bottom bar */
+  .disc-sub { display: flex; width: fit-content; margin: -8px auto 14px; }
+  .stuck-search { display: none; }
+  #viewtabs { position: sticky; top: 8px; z-index: 45; transition: padding .15s, box-shadow .15s; }
+  body.stuck #viewtabs { padding: 2px; box-shadow: 0 6px 20px rgba(0,0,0,.35); background: color-mix(in srgb, var(--surface-1) 92%, transparent); backdrop-filter: blur(8px); }
+  body.stuck #viewtabs > .tab { padding: 5px 11px; font-size: 13px; }
+  body.stuck .stuck-search { display: inline-flex; }
+  .bnav, .bn-sheet { display: none; }
   @media (max-width: 760px) {
-    #viewtabs .tab[data-view="suggested"], #viewtabs .tab[data-view="newweek"], #viewtabs .tab[data-view="leaving"], #viewtabs .tab[data-view="overview"] { display: none; }
-    #viewtabs .more-tab { display: inline-flex; align-items: center; gap: 2px; }
-    #viewtabs { justify-content: space-between; }
-    #viewtabs > .tab.tab { padding: 8px 7px; font-size: 13.5px; }
-    #viewtabs.tabs { gap: 0; width: 100%; }
-    #viewtabs .tab .tab-n { margin-left: 4px; }
+    #viewtabs { display: none; }
+    .disc-sub { margin: 0 auto 12px; width: 100%; justify-content: space-between; }
+    .disc-sub > .tab { padding: 7px 8px; font-size: 13px; flex: 1; justify-content: center; }
+    .bnav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; justify-content: space-around; padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--surface-1) 94%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--border); }
+    .bnav button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: 10.5px; font-weight: 600; padding: 4px 6px; min-width: 52px; cursor: pointer; }
+    .bnav button i { font-style: normal; font-size: 19px; line-height: 1.1; filter: grayscale(.6); opacity: .8; }
+    .bnav button[aria-current="true"] { color: var(--series-1); } .bnav button[aria-current="true"] i { filter: none; opacity: 1; }
+    .bn-n { position: absolute; top: 0; right: 6px; min-width: 16px; padding: 0 4px; border-radius: 8px; background: var(--series-1); color: #fff; font-size: 10px; line-height: 16px; }
+    .bn-n:empty { display: none; } .bn-n.urgent { background: #e5484d; }
+    .bn-sheet { position: fixed; right: 10px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 71; min-width: 200px; padding: 6px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.4); flex-direction: column; }
+    .bn-sheet:not([hidden]) { display: flex; }
+    .bn-sheet button { padding: 12px 14px; border: 0; border-radius: 8px; background: none; color: var(--text-primary); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+    body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    .dock { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
   }
   /* One look for "+ To Watch" everywhere */
   .ps-add, .dz-add, .fr-add, [data-sgadd], [data-aradd], [data-goadd], [data-padd], [data-stnext], .go-acts .btn.ghost, .sg-a .btn.ghost {
@@ -646,7 +668,8 @@
   .f-foot { margin-top: 12px; font-size: 13px; color: var(--text-secondary); border-top: 1px solid var(--border); padding-top: 8px; }
   .f-active { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: -2px 0 10px; }
   .f-active .link { font-size: 13px; } .f-count { font-size: 13px; color: var(--text-secondary); margin-left: auto; }
-  .list-tools input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
+  .list-tools input, .tw-row #tw-search { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; font-size: 14px; }
+  .tx-row #tw-svc-btn { font-size: 13px; font-weight: 500; padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: none; }
   .list-scroll { max-height: max(480px, calc(100vh - 240px)); overflow: auto; }
   #list-table td { padding-top: 8px; padding-bottom: 8px; font-size: 14.5px; }
   #list-table .mv span:not(.thumb) { font-size: 15.5px; font-weight: 500; }
@@ -1230,6 +1253,24 @@
 
   /* ---------- Detail panel ---------- */
   dialog.wide { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 32px); }
+  /* The details window as a panel: slides in from the right on a computer, up from the bottom on a phone */
+  .dt-grab { display: none; }
+  .dt-nav { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; } .dt-nav small { color: var(--text-secondary); font-size: 12px; min-width: 38px; text-align: center; }
+  .dt-nav .ib:disabled { opacity: .35; cursor: default; }
+  @media (min-width: 761px) {
+    dialog.panel { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(760px, 62vw); height: 100vh; height: 100dvh; max-height: none; border-radius: 16px 0 0 16px; border-right: 0; overflow-y: auto; }
+    dialog.panel[open] { animation: panelIn .22s ease-out; }
+    dialog.panel::backdrop { background: rgba(0,0,0,.28); }
+    @keyframes panelIn { from { transform: translateX(40px); opacity: .4; } }
+  }
+  @media (max-width: 760px) {
+    dialog.panel { position: fixed; inset: auto 0 0 0; margin: 0; width: 100%; max-width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 18px 18px 0 0; border-bottom: 0; overflow-y: auto; }
+    dialog.panel[open] { animation: sheetIn .24s ease-out; }
+    @keyframes sheetIn { from { transform: translateY(60px); opacity: .4; } }
+    dialog.panel .dt-grab { display: block; position: sticky; top: 0; z-index: 3; height: 18px; margin-bottom: -18px; }
+    dialog.panel .dt-grab::after { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--text-secondary) 55%, transparent); margin: 7px auto 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { dialog.panel[open] { animation: none; } }
   dialog.trailer { width: min(1100px, calc(100vw - 24px), calc((100vh - 90px) * 16 / 9)); max-height: none; background: #000; border-color: #000; overflow: hidden; }
   dialog.trailer::backdrop { background: rgba(0,0,0,.85); }
   .tr-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 14px; font-size: 13px; }
@@ -1406,7 +1447,7 @@
     .card { padding: 14px 14px 16px; border-radius: 12px; }
 
     /* One swipeable row of tabs, pinned to the top while you scroll */
-    #viewtabs { display: flex; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    #viewtabs { display: none; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;      /* phones use the bottom bar */
       position: sticky; top: env(safe-area-inset-top); z-index: 25; gap: 2px; padding: 4px; margin: 0 -2px 14px;
       background: color-mix(in srgb, var(--surface-1) 96%, transparent); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
     #viewtabs::-webkit-scrollbar { display: none; }
@@ -1440,6 +1481,7 @@
 
     /* Pop-ups fit the screen and scroll inside */
     dialog, dialog.wide { width: calc(100vw - 16px); max-width: none; max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow: auto; overscroll-behavior: contain; }
+    dialog.wide.panel { width: 100vw; max-height: 92dvh; }
     .dlg { padding: 18px 16px calc(16px + env(safe-area-inset-bottom)); }
     .dlg-actions { flex-wrap: wrap; }
     .hl-list { max-height: none; }
@@ -1460,6 +1502,28 @@
     .link { padding: 6px 0; }
     .svc { padding: 4px 10px; }
     .who, .hl-link { padding: 3px 0; }
+  }
+
+  /* ---------- One look everywhere: headings, cards, buttons and spacing ----------
+     Sections added at different times had drifted apart; these win over the older one-off rules. */
+  :root { --card-r: 12px; --sub-r: 10px; --gap-s: 8px; --gap-m: 12px; }
+  .card { border-radius: var(--card-r); }
+  .card h2, .still-toggle h2, .still-toggle h3, .rep-head h3, .pu-h, .dt-sim h3 { font-size: 15px; font-weight: 650; letter-spacing: 0; margin: 0; }
+  .card-head { margin-bottom: var(--gap-m); align-items: center; }
+  .note, .still-sum, .tiny { font-size: 12.5px; }
+  .dt-where h3, .dt-sim h3, .tm-lbl, .set-sec h4, .rv h4 { font-size: 11.5px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--text-secondary); }
+  .rep-card, .pu-t, .tw-extra, .f-panel, .go-row, .ch-list li, .fr-row, .sv-card, .ms-card { border-radius: var(--sub-r); }
+  .rep-card, .pu-t { border: 1px solid var(--border); background: var(--surface-1); }
+  .rep-row .btn, .pu-m .btn, .ch-list .btn, .go-acts .btn, .dt-acts .btn, .unr-links .btn { min-height: 30px; padding: 5px 12px; font-size: 13px; border-radius: 8px; }
+  .chip { min-height: 30px; }
+  .tabs.mini .tab { min-height: 30px; }
+  .still-toggle { gap: var(--gap-s); }
+  @media (max-width: 760px) {
+    /* Section headers: title on its own line, then the tools side by side (not one per line) */
+    .card-head, #suggested .card-head, #newweek .card-head, #leaving .card-head { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--gap-s); }
+    .card-head > :first-child { flex: 1 1 100%; }
+    .card-head > .tabs, .card-head > .chip, .card-head > .tw-acts { flex: none; margin: 0; }
+    .card { padding: 14px 14px 16px; }
   }
 </style>
 <script>
@@ -1518,14 +1582,29 @@
     <button class="tab" role="tab" data-view="movies">Movies</button>
     <button class="tab" role="tab" data-view="tv">TV<span class="tab-n" id="ns-count" title="New seasons out"></span></button>
     <button class="tab" role="tab" data-view="towatch">To Watch</button>
-    <button class="tab" role="tab" data-view="suggested">Suggested<span class="tab-n" id="sg-count"></span></button>
-    <button class="tab" role="tab" data-view="newweek">New this week<span class="tab-n" id="nw-count"></span></button>
-    <button class="tab" role="tab" data-view="leaving">Leaving soon<span class="tab-n" id="go-count" ></span></button>
+    <button class="tab" role="tab" type="button" id="disc-tab" aria-selected="false">Discover<span class="tab-n" id="disc-count"></span></button>
     <button class="tab" role="tab" data-view="lists">Lists</button>
     <button class="tab" role="tab" data-view="overview">Overview</button>
-    <button class="tab more-tab" type="button" id="more-tab" aria-haspopup="menu" aria-expanded="false"><span id="more-label">More</span><span class="tab-n" id="more-count"></span> ▾</button>
+    <button class="tab stuck-search" type="button" id="stuck-search" aria-label="Search" title="Search (/)">🔍</button>
   </div>
-  <div class="more-menu" id="more-menu" role="menu" hidden></div>
+  <div class="tabs disc-sub" id="disc-sub" role="tablist" aria-label="Discover" hidden>
+    <button class="tab" role="tab" data-view="suggested">Suggested<span class="tab-n" id="sg-count"></span></button>
+    <button class="tab" role="tab" data-view="newweek">New<span class="hide-sm"> this week</span><span class="tab-n" id="nw-count"></span></button>
+    <button class="tab" role="tab" data-view="leaving">Leaving<span class="hide-sm"> soon</span><span class="tab-n" id="go-count" ></span></button>
+  </div>
+  <nav class="bnav" id="bnav" aria-label="Sections">
+    <button type="button" data-bv="movies"><i aria-hidden="true">🎬</i>Movies</button>
+    <button type="button" data-bv="tv"><i aria-hidden="true">📺</i>TV<b class="bn-n" id="bn-tv"></b></button>
+    <button type="button" data-bv="towatch"><i aria-hidden="true">🔖</i>To Watch</button>
+    <button type="button" data-bv="disc"><i aria-hidden="true">✨</i>Discover<b class="bn-n" id="bn-disc"></b></button>
+    <button type="button" data-bv="overview"><i aria-hidden="true">📊</i>Overview</button>
+    <button type="button" data-bv="more" aria-haspopup="menu" aria-expanded="false"><i aria-hidden="true">⋯</i>More</button>
+  </nav>
+  <div class="bn-sheet" id="bn-sheet" role="menu" hidden>
+    <button type="button" role="menuitem" data-bm="lists">📚 Lists</button>
+    <button type="button" role="menuitem" data-bm="search">🔍 Search</button>
+    <button type="button" role="menuitem" data-bm="settings">⚙ Settings</button>
+  </div>
 
   <div id="error" class="error" hidden></div>
   <div class="dock" id="dock" aria-live="polite">
@@ -1637,40 +1716,50 @@
   <section class="card" id="towatch" hidden>
     <div class="card-head"><div><h2 id="tw-title">To Watch</h2><p class="note" id="tw-note"></p></div>
       <div class="tw-acts" style="gap:8px"><button class="btn pick-btn" type="button" id="pick-btn" title="Pick something at random from your list">🎲 Pick for me</button>
-      <button class="btn ghost" type="button" id="my-services-btn">My services</button></div></div>
-    <div class="tw-filters">
+      <button class="btn ghost" type="button" id="my-services-btn" hidden>My services</button></div></div>
+    <div class="tw-row">
       <div class="tabs mini" role="tablist" aria-label="Show">
         <button class="tab" role="tab" data-twtype="all">All</button>
         <button class="tab" role="tab" data-twtype="Movie">Movies</button>
         <button class="tab" role="tab" data-twtype="TV">TV</button>
       </div>
-      <div class="tabs mini" role="tablist" aria-label="Length">
-        <button class="tab" role="tab" data-twlen="any">Any<span class="hide-sm"> length</span></button>
-        <button class="tab" role="tab" data-twlen="100">Under 100<span class="hide-sm"> min</span><span class="show-sm">m</span></button>
-        <button class="tab" role="tab" data-twlen="120">Under 2<span class="hide-sm"> hrs</span><span class="show-sm">h</span></button>
-        <button class="tab" role="tab" data-twlen="over">Over 2<span class="hide-sm"> hrs</span><span class="show-sm">h</span></button>
-        <button class="tab" role="tab" data-twlen="short" title="TV: one season or 10 episodes or fewer">Short series</button>
+      <input id="tw-search" type="search" placeholder="Search To Watch" aria-label="Search To Watch">
+      <button class="chip off f-btn" type="button" id="twf-btn" aria-controls="twf-panel" aria-expanded="false">Filters</button>
+      <div class="tw-more-dd"><button class="chip off" type="button" id="tw-more" aria-haspopup="menu" aria-expanded="false" title="Select, Swipe, view and sort">⋯</button>
+        <div class="tw-more-menu" id="tw-more-menu" hidden>
+          <div class="tm-row"><button class="chip off" type="button" id="tw-select" hidden aria-pressed="false" title="Pick several titles to change at once">☑ Select</button>
+            <button class="chip off sw-open" type="button" data-swopen="towatch" hidden title="Go through the list one card at a time">🃏 Swipe</button></div>
+          <div class="tm-lbl">Show as</div>
+          <div class="tabs mini look-toggle" role="tablist" aria-label="Show as" id="tw-look">
+            <button class="tab" role="tab" data-twlook="list" aria-label="List" title="List">☰ List</button>
+            <button class="tab" role="tab" data-twlook="posters" aria-label="Posters" title="Posters">▦ Posters</button>
+            <button class="tab" role="tab" data-twlook="calendar" aria-label="Calendar" title="Upcoming dates">📅 Calendar</button>
+          </div>
+          <div class="tm-lbl">Poster size</div>
+          <div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-tw"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div>
+          <div class="tm-lbl">Sort</div>
+          <select id="tw-sort" aria-label="Sort"></select>
+        </div></div>
+    </div>
+    <div class="tw-extra" id="tw-extra" hidden>
+      <div class="tx-row"><span class="f-label">Length</span><div class="tabs mini" role="tablist" aria-label="Length">
+        <button class="tab" role="tab" data-twlen="any">Any</button>
+        <button class="tab" role="tab" data-twlen="100">Under 100 min</button>
+        <button class="tab" role="tab" data-twlen="120">Under 2 hrs</button>
+        <button class="tab" role="tab" data-twlen="over">Over 2 hrs</button>
+        <button class="tab" role="tab" data-twlen="short" title="TV: one season or 10 episodes or fewer">Short series</button></div></div>
+      <div class="tx-row"><span class="f-label">Streaming</span>
+        <button class="chip off" type="button" id="tw-mine" aria-pressed="false">On my services</button>
         <div class="svc-dd" id="tw-svc-dd">
-          <button class="tab" type="button" id="tw-svc-btn" aria-haspopup="menu" aria-expanded="false">Streaming ▾</button>
+          <button class="tab" type="button" id="tw-svc-btn" aria-haspopup="menu" aria-expanded="false">One service ▾</button>
           <div class="svc-menu" id="tw-svc-menu" role="menu" hidden></div>
         </div>
-      </div>
-      <button class="chip off" type="button" id="tw-mine" aria-pressed="false">On my services</button>
-      <button class="chip off" type="button" id="tw-next" aria-pressed="false">★ Next up</button>
-      <button class="chip off" type="button" id="tw-theaters" aria-pressed="false" hidden>🎬 In theaters</button>
-      <div class="tabs mini look-toggle" role="tablist" aria-label="Show as" id="tw-look">
-        <button class="tab" role="tab" data-twlook="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
-        <button class="tab" role="tab" data-twlook="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
-        <button class="tab" role="tab" data-twlook="calendar" aria-label="Calendar" title="Upcoming dates">📅<span class="hide-sm"> Calendar</span></button>
-      </div><div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-tw"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div>
+        <button class="chip off" type="button" id="tw-theaters" aria-pressed="false" hidden>🎬 In theaters</button></div>
+      <div class="tx-row"><span class="f-label">Priority</span><button class="chip off" type="button" id="tw-next" aria-pressed="false">★ Next up only</button></div>
+      <div class="tx-row"><span class="f-label">Bedtime</span><div class="bed-bar" id="bed-bar"></div></div>
     </div>
-    <div class="list-tools"><input id="tw-search" type="search" placeholder="Search your To Watch list…" aria-label="Search To Watch">
-      <button class="chip off f-btn" type="button" id="twf-btn" aria-controls="twf-panel" aria-expanded="false">Filters</button>
-      <button class="chip off" type="button" id="tw-select" hidden aria-pressed="false" title="Pick several titles to change at once">☑<span class="hide-sm"> Select</span></button>
-      <button class="chip off sw-open" type="button" data-swopen="towatch" hidden title="Go through the list one card at a time">🃏<span class="hide-sm"> Swipe</span></button>
-      <select id="tw-sort" class="m-only" aria-label="Sort"></select></div>
-    <div class="f-panel" id="twf-panel" hidden></div><div class="f-active" id="twf-chips" hidden></div>
-    <div class="bed-bar" id="bed-bar"></div>
+    <div class="f-panel" id="twf-panel" hidden></div>
+    <div class="f-active tw-xchips" id="tw-xchips" hidden></div><div class="f-active" id="twf-chips" hidden></div>
     <div class="rep-card" id="rep-card" hidden></div>
     <div class="list-scroll"><table id="tw-table"></table></div>
     <div id="tw-grid" class="lgrid-items" hidden></div>
@@ -1726,7 +1815,7 @@
   <div class="tr-bar"><a id="tr-yt" href="#" target="_blank" rel="noopener">Open on YouTube</a><button class="x" type="button" data-trclose aria-label="Close">×</button></div>
   <div class="tr-frame"><iframe id="tr-iframe" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 </dialog>
-<dialog id="detail" class="wide" aria-labelledby="dt-title"><div id="detail-body"></div></dialog>
+<dialog id="detail" class="wide panel" aria-labelledby="dt-title"><div class="dt-grab" aria-hidden="true"></div><div id="detail-body"></div></dialog>
 <dialog id="settings" aria-labelledby="set-title"><div class="ch-head"><h2 id="set-title">Settings</h2><button class="x" type="button" data-setclose aria-label="Close">✕</button></div>
   <div class="set-sec" data-sec><h4>Your streaming</h4>
     <button class="set-row" type="button" id="set-services" hidden><span class="ic" aria-hidden="true">📺</span><span class="st">My services<small id="set-services-sub"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
@@ -2458,31 +2547,41 @@ function showTip(el, html) {
 }
 const hideTip = () => { tip.style.opacity = 0; };
 
-// ---------- Phone tabs: the main five, the rest under More ▾ ----------
-const MORE_VIEWS = ["suggested", "newweek", "leaving", "overview"];
-function syncMoreTab() {
-  const on = MORE_VIEWS.includes(state.view), cur = on && document.querySelector(`.tab[data-view="${state.view}"]`);
-  $("#more-label").textContent = on ? ({ suggested: "Suggested", newweek: "New", leaving: "Leaving", overview: "Overview" })[state.view] : "More";
-  $("#more-tab").setAttribute("aria-selected", String(!!on));
-  const n = ["#sg-count", "#nw-count", "#go-count"].reduce((t, id) => t + (parseInt($(id).textContent, 10) || 0), 0);
-  $("#more-count").textContent = !on && n ? String(n) : "";
-  $("#more-count").classList.toggle("urgent", !on && $("#go-count").classList.contains("urgent"));
+// ---------- Discover (Suggested, New this week, Leaving soon) and the phone bottom bar ----------
+const DISC_VIEWS = ["suggested", "newweek", "leaving"];
+let lastDisc = (() => { try { return localStorage.getItem("watchlog-disc") || "suggested"; } catch { return "suggested"; } })();
+function syncMoreTab() {          // Discover's count = the three sub-tabs' counts; red when something on To Watch leaves this week
+  const on = DISC_VIEWS.includes(state.view);
+  if (on && lastDisc !== state.view) { lastDisc = state.view; try { localStorage.setItem("watchlog-disc", lastDisc); } catch {} }
+  $("#disc-tab").setAttribute("aria-selected", String(on));
+  $("#disc-sub").hidden = !on;
+  const n = ["#sg-count", "#nw-count", "#go-count"].reduce((t, id) => t + (parseInt($(id).textContent, 10) || 0), 0), urgent = $("#go-count").classList.contains("urgent");
+  $("#disc-count").textContent = n ? String(n) : ""; $("#disc-count").classList.toggle("urgent", urgent);
+  $("#bn-disc").textContent = n ? (n > 99 ? "99+" : String(n)) : ""; $("#bn-disc").classList.toggle("urgent", urgent);
+  const ns = $("#ns-count").textContent; $("#bn-tv").textContent = ns || "";
+  document.querySelectorAll("#bnav [data-bv]").forEach(b => b.setAttribute("aria-current", String(b.dataset.bv === state.view || (b.dataset.bv === "disc" && on) || (b.dataset.bv === "more" && state.view === "lists"))));
 }
-function closeMore() { $("#more-menu").hidden = true; $("#more-tab").setAttribute("aria-expanded", "false"); }
-$("#more-tab").onclick = e => {
-  e.stopPropagation();
-  const m = $("#more-menu");
-  if (!m.hidden) { closeMore(); return; }
-  m.innerHTML = MORE_VIEWS.map(v => { const t = document.querySelector(`.tab[data-view="${v}"]`), c = t.querySelector(".tab-n");
-    return `<button type="button" role="menuitem" data-morev="${v}"${state.view === v ? ` aria-current="page"` : ""}>${esc(t.childNodes[0].textContent.trim())}${c && c.textContent ? `<span class="tab-n${c.classList.contains("urgent") ? " urgent" : ""}">${esc(c.textContent)}</span>` : ""}</button>`; }).join("");
-  const r = $("#more-tab").getBoundingClientRect();
-  m.style.top = `${r.bottom + 6}px`; m.style.right = `${Math.max(8, window.innerWidth - r.right)}px`;
-  m.hidden = false; $("#more-tab").setAttribute("aria-expanded", "true");
-  m.querySelectorAll("[data-morev]").forEach(b => b.onclick = () => { closeMore(); document.querySelector(`.tab[data-view="${b.dataset.morev}"]`).click(); });
-};
-document.addEventListener("click", e => { if (!e.target.closest("#more-menu")) closeMore(); });
-window.addEventListener("scroll", closeMore, { passive: true });
-["#sg-count", "#nw-count", "#go-count"].forEach(id => new MutationObserver(syncMoreTab).observe($(id), { childList: true, characterData: true, subtree: true, attributes: true }));
+function goView(v) { const t = document.querySelector(`.tab[data-view="${v}"]`); if (t) t.click(); }
+$("#disc-tab").onclick = () => goView(DISC_VIEWS.includes(state.view) ? state.view : lastDisc);
+const bnClose = () => { $("#bn-sheet").hidden = true; document.querySelector('#bnav [data-bv="more"]').setAttribute("aria-expanded", "false"); };
+document.querySelectorAll("#bnav [data-bv]").forEach(b => b.onclick = e => {
+  const v = b.dataset.bv;
+  if (v === "more") { e.stopPropagation(); const sh = $("#bn-sheet"); sh.hidden = !sh.hidden; b.setAttribute("aria-expanded", String(!sh.hidden)); return; }
+  bnClose(); if (v === "disc") $("#disc-tab").click(); else goView(v);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.querySelectorAll("#bn-sheet [data-bm]").forEach(b => b.onclick = () => {
+  bnClose(); const v = b.dataset.bm;
+  if (v === "lists") { goView("lists"); window.scrollTo({ top: 0 }); }
+  else if (v === "search") { window.scrollTo({ top: 0 }); setTimeout(() => $("#gsearch").focus(), 50); }
+  else openSettings();
+});
+document.addEventListener("click", e => { if (!e.target.closest("#bn-sheet, #bnav")) bnClose(); });
+["#sg-count", "#nw-count", "#go-count", "#ns-count"].forEach(id => new MutationObserver(() => { try { syncMoreTab(); } catch {} }).observe($(id), { childList: true, characterData: true, subtree: true, attributes: true }));
+// Sticky bar: once the header scrolls away, the tabs stick to the top in a slim bar with a search button.
+const stuckObs = new IntersectionObserver(([en]) => document.body.classList.toggle("stuck", !en.isIntersecting), { rootMargin: "-1px 0px 0px 0px" });
+stuckObs.observe(document.querySelector(".wrap > header"));
+$("#stuck-search").onclick = () => { window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => $("#gsearch").focus(), 300); };
 
 // ---------- Rendering ----------
 function render() {
@@ -4949,6 +5048,26 @@ ntDlg.addEventListener("click", e => { if (e.target === ntDlg) ntDlg.close(); })
 
 // ---------- To Watch ----------
 const tw = { type: "all", len: "any", mine: false, next: false };
+// To Watch's other filters (length, my services, Next up, in theaters, bedtime) live in the Filters panel; the ones that
+// are on show as chips under the row and count toward "Filters · n".
+const TW_LEN_LABEL = { 100: "Under 100 min", 120: "Under 2 hrs", over: "Over 2 hrs", short: "Short series" };
+const twExtraCount = () => (tw.len !== "any" ? 1 : 0) + (tw.mine ? 1 : 0) + (tw.next ? 1 : 0) + (tw.theaters ? 1 : 0) + (bedHide() ? 1 : 0);
+function renderTwXChips() {
+  const el = $("#tw-xchips"); if (!el) return;
+  const c = [];
+  if (tw.len !== "any") c.push(["len", TW_LEN_LABEL[tw.len] || tw.len]);
+  if (tw.mine) c.push(["mine", "On my services"]);
+  if (tw.next) c.push(["next", "★ Next up only"]);
+  if (tw.theaters) c.push(["theaters", "🎬 In theaters"]);
+  if (bedHide()) c.push(["bed", `🌙 Ends by ${clockText((() => { const [h, m] = bedtime().split(":").map(Number), d = new Date(); d.setHours(h, m, 0, 0); return d; })())}`]);
+  el.hidden = !c.length;
+  el.innerHTML = c.map(([k, t]) => `<button class="chip on" type="button" data-twx="${k}" aria-label="Remove filter ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`).join("");
+  el.querySelectorAll("[data-twx]").forEach(b => b.onclick = () => {
+    const k = b.dataset.twx;
+    if (k === "len") tw.len = "any"; else if (k === "bed") { try { localStorage.setItem(BED_HIDE, "0"); } catch {} } else tw[k] = false;
+    renderToWatch();
+  });
+}
 const fmtRuntime = (i) => !i.runtime ? "" : i.type === "TV" ? `${i.runtime}m episodes`
   : i.runtime >= 60 ? `${Math.floor(i.runtime / 60)}h ${pad(i.runtime % 60)}m` : `${i.runtime}m`;
 function twInfo(i, mine) {
@@ -5344,7 +5463,7 @@ function renderToWatch() {
   const shut = twGrpShut(), visible = grouping ? rows.filter(i => !shut[i.type]) : rows;
   const seq = !grouping ? rows : ["Movie", "TV"].flatMap(ty => [{ hdr: ty, n: rows.filter(i => i.type === ty).length, shut: !!shut[ty] }, ...visible.filter(i => i.type === ty)]);
   twShown = visible;
-  renderBedBar(); renderRepCard();
+  renderBedBar(); renderRepCard(); renderTwXChips();
   renderFilterUI("towatch", "towatch", ofType, rows.length);
   renderTwBulk();
   renderSvcMenu(ofType);
@@ -5448,6 +5567,11 @@ document.querySelectorAll("[data-twlook]").forEach(b => b.onclick = () => {
 document.querySelectorAll(".tab[data-twtype]").forEach(b => b.onclick = () => { tw.type = b.dataset.twtype; renderToWatch(); });
 document.querySelectorAll(".tab[data-twlen]").forEach(b => b.onclick = () => { tw.len = b.dataset.twlen; renderToWatch(); });
 $("#tw-mine").onclick = () => { tw.mine = !tw.mine; renderToWatch(); };
+// ⋯ on To Watch: Select, Swipe, Show as, poster size, sort
+const twMoreClose = () => { $("#tw-more-menu").hidden = true; $("#tw-more").setAttribute("aria-expanded", "false"); };
+$("#tw-more").onclick = e => { e.stopPropagation(); const m = $("#tw-more-menu"); m.hidden = !m.hidden; $("#tw-more").setAttribute("aria-expanded", String(!m.hidden)); };
+document.addEventListener("click", e => { if (!e.target.closest(".tw-more-dd")) twMoreClose(); });
+$("#tw-more-menu").addEventListener("click", e => { if (e.target.closest("[data-swopen], #tw-select")) twMoreClose(); });
 $("#tw-next").onclick = () => { tw.next = !tw.next; renderToWatch(); };
 $("#tw-theaters").onclick = () => { tw.theaters = !tw.theaters; renderToWatch(); };
 $("#tw-search").oninput = () => renderToWatch();
@@ -5964,7 +6088,7 @@ const filterCount = sc => { const f = fOf(sc); return f.genre.length + f.decade.
 // pool: the tab's items before filters (to offer only genres/decades that exist); shown: how many pass everything.
 function renderFilterUI(which, sc, pool, shown) {
   const f = fOf(sc), btn = $(which === "towatch" ? "#twf-btn" : "#f-btn"), panel = $(which === "towatch" ? "#twf-panel" : "#f-panel"),
-    chips = $(which === "towatch" ? "#twf-chips" : "#f-chips"), n = filterCount(sc);
+    chips = $(which === "towatch" ? "#twf-chips" : "#f-chips"), n = filterCount(sc) + (which === "towatch" ? twExtraCount() : 0);
   btn.className = `chip ${n ? "on" : "off"} f-btn`;
   btn.innerHTML = `<span aria-hidden="true">⚙</span> Filters${n ? ` · ${n}` : ""}`;
   btn.setAttribute("aria-expanded", String(fPanelOpen[which]));
@@ -5975,6 +6099,7 @@ function renderFilterUI(which, sc, pool, shown) {
   chips.innerHTML = active.map(([k, v]) => `<button class="chip on" type="button" data-fx="${k}|${esc(v)}" aria-label="Remove filter ${esc(label(k, v))}">${esc(label(k, v))} <span aria-hidden="true">×</span></button>`).join("")
     + (active.length ? `<button class="link" type="button" data-fclear>Clear all</button><span class="f-count"${fPanelOpen[which] ? " hidden" : ""}>${`${fmt(shown)} ${shown === 1 ? "match" : "matches"}`}</span>` : "");
   panel.hidden = !fPanelOpen[which];
+  if (which === "towatch") $("#tw-extra").hidden = !fPanelOpen[which];
   if (fPanelOpen[which]) {
     const genres = [...countBy(pool, i => genresOf(i).length ? genresOf(i) : null)].sort((a, b) => b[1] - a[1]).map(x => x[0]);
     const decades = [...new Set(pool.map(decadeOf).filter(Boolean))].sort((a, b) => b - a);
@@ -7419,12 +7544,44 @@ function listItemAt(ref) {
   const [id, idx] = String(ref).split("|"), l = lists.find(x => x.id === id), x = l && l.items[+idx];
   return x ? { ...x, kind: "listitem", list: l.name } : null;
 }
+// The details panel remembers the list you opened it from (the titles around the one you clicked, in order on the page),
+// so ↑ ↓ (or the arrows in its header) go to the previous / next title without closing it.
+let detailCtx = null;
+const ctxRef = i => i.kind === "suggest" ? i.tmdb : i.kind === "arrival" ? i.key : i.kind === "jfplay" ? i.jk : i.row;
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-dk]");
   if (!b) return;
   const i = itemFrom(b.dataset.dk, b.dataset.dr);
-  if (i) { e.preventDefault(); openDetail(i); }
+  if (!i) return;
+  e.preventDefault();
+  detailCtx = null;
+  const box = b.closest("table, .lgrid-items, .unr-grid, .pick-grid, .go-body, .wall-grid, .rv-top, .top-list, .card, section");
+  if (box && !b.closest("dialog")) {
+    const refs = [], seen = new Set();
+    box.querySelectorAll("[data-dk]").forEach(x => { const k = x.dataset.dk + "|" + x.dataset.dr; if (!seen.has(k) && x.offsetParent !== null) { seen.add(k); refs.push([x.dataset.dk, x.dataset.dr]); } });
+    const at = refs.findIndex(([k, r]) => k === b.dataset.dk && r === b.dataset.dr);
+    if (refs.length > 1 && at >= 0) detailCtx = { refs, at };
+  }
+  openDetail(i);
 });
+function detailStep(d) {
+  if (!detailCtx) return;
+  const at = detailCtx.at + d; if (at < 0 || at >= detailCtx.refs.length) return;
+  const it = itemFrom(...detailCtx.refs[at]); if (!it) return;
+  detailCtx.at = at; openDetail(it, true);
+}
+detailDlg.addEventListener("keydown", e => {
+  if (!detailCtx || e.target.closest("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowDown") { e.preventDefault(); detailStep(1); } else if (e.key === "ArrowUp") { e.preventDefault(); detailStep(-1); }
+});
+detailDlg.addEventListener("close", () => { detailCtx = null; });
+// Phone: the panel is a sheet from the bottom; drag its top edge down to close it.
+(() => {
+  let y0 = null, dy = 0;
+  detailDlg.addEventListener("touchstart", e => { if (window.innerWidth > 760 || detailDlg.scrollTop > 0 || !e.target.closest(".dt-grab, .dlg-head, .dt-hero")) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; }, { passive: true });
+  detailDlg.addEventListener("touchmove", e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); detailDlg.style.transform = dy ? `translateY(${dy}px)` : ""; }, { passive: true });
+  detailDlg.addEventListener("touchend", () => { if (y0 === null) return; detailDlg.style.transition = "transform .2s"; detailDlg.style.transform = ""; if (dy > 110) detailDlg.close(); setTimeout(() => { detailDlg.style.transition = ""; }, 220); y0 = null; });
+})();
 const sameShow = (a, b) => (/^tt\d+$/.test(a.imdb || "") && /^tt\d+$/.test(b.imdb || "")) ? a.imdb === b.imdb : normTitle(a.title) === normTitle(b.title);
 // Everything you have on one title: every time you logged it, its To Watch entry, a suggestion.
 function related(i) {
@@ -7543,7 +7700,8 @@ async function saveDetailRate(t, r, opened) {
   } catch (ex) { try { saveHidPending(JSON.parse(snap)); } catch {} again(); renderSuggestCount(); alertBox(`Couldn't rate ${esc(t.title)}: ${esc(ex.message)}`); }
 }
 
-function openDetail(i) {
+function openDetail(i, fromStep) {
+  if (!fromStep && detailCtx) { const cur = detailCtx.refs[detailCtx.at]; if (!cur || cur[0] !== i.kind || String(cur[1]) !== String(ctxRef(i))) detailCtx = null; }
   lastDetail = i;
   if (needExtra(i) && extraState !== "loading") loadExtraDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   if (!simState) loadSimilar().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
@@ -7627,6 +7785,7 @@ function openDetail(i) {
         <div class="dt-likes">${editable ? `<button class="likebtn${liked ? " on" : ""}" type="button" data-dlike aria-pressed="${liked}" title="${liked ? "Unlike" : "Like"}">${liked ? "❤️" : "♡"}<span class="hide-sm"> ${liked ? "Liked" : "Like"}</span></button>
           <button class="likebtn fav${fav ? " on" : ""}" type="button" data-dfav aria-pressed="${fav}" title="${fav ? "Remove from your four favorites" : "Add to your four favorites"}">${fav ? "★" : "☆"}<span class="hide-sm"> Favorite</span></button>`
           : liked ? `<span class="likebtn on" title="Liked">❤️</span>` : ""}
+        ${detailCtx ? `<span class="dt-nav"><button type="button" class="ib" data-dstep="-1" aria-label="Previous title (↑)" title="Previous (↑)"${detailCtx.at ? "" : " disabled"}>↑</button><small>${detailCtx.at + 1}/${detailCtx.refs.length}</small><button type="button" class="ib" data-dstep="1" aria-label="Next title (↓)" title="Next (↓)"${detailCtx.at < detailCtx.refs.length - 1 ? "" : " disabled"}>↓</button></span>` : ""}
         <button class="x" type="button" data-close aria-label="Close">×</button></div></div>
       ${d.original ? `<p class="dt-orig" lang="">${esc(d.original)}</p>` : ""}
       ${theaterLine(i) ? `<p class="dt-theater">${theaterLine(i)}</p>` : ""}
@@ -7667,6 +7826,7 @@ function openDetail(i) {
 
   const box = $("#detail-body"), close = () => detailDlg.close();
   box.querySelector("[data-close]").onclick = close;
+  box.querySelectorAll("[data-dstep]").forEach(b => b.onclick = () => detailStep(+b.dataset.dstep));
   box.querySelectorAll("[data-who]").forEach(b => b.onclick = () => openPerson(b.dataset.who));
   box.querySelectorAll("[data-trailer]").forEach(a => a.onclick = e => { if (playTrailer(a.href, i.title)) e.preventDefault(); });
   if (editable) wireDetailRate(box, detailRateTarget(i, { tv, logs, listed, d }), i);
@@ -8238,10 +8398,11 @@ function renderRepCard() {
       ${groups.length > 5 ? `<button class="link" type="button" data-repall>${repAll ? "Show fewer" : `Show all ${groups.length}`}</button>` : ""}
       <p class="tiny">From the Music Box, Siskel and Doc Films calendars, checked ${repData.checked ? esc(fmtDate(parseISO(repData.checked), true)) : "daily"}${bad.length ? ` · couldn't read ${esc(bad.join(", "))} this time` : ""}.</p></div>`}`;
   el.querySelector("[data-repfold]").onclick = () => { try { localStorage.setItem("watchlog-rep-fold", repFold() ? "0" : "1"); } catch {} renderRepCard(); };
+  el.classList.toggle("folded", repFold());
   el.querySelectorAll("[data-repopen]").forEach(b => b.onclick = () => openDetail(itemOf(shown[+b.dataset.repopen][0])));
   const all = el.querySelector("[data-repall]"); if (all) all.onclick = () => { repAll = !repAll; renderRepCard(); };
 }
-const repFold = () => { try { return localStorage.getItem("watchlog-rep-fold") === "1"; } catch { return false; } };
+const repFold = () => { try { return localStorage.getItem("watchlog-rep-fold") !== "0"; } catch { return true; } };     // folded unless you opened it
 
 // ---------- In theaters ----------
 function theaterOf(i) {
