@@ -35,7 +35,8 @@ Optional:
   [Streaming Availability API](https://rapidapi.com/movie-of-the-night-movie-of-the-night-default/api/streaming-availability):
   sign up for RapidAPI → **Subscribe to Test** → pick the free **Basic** plan (no card needed) → copy the **X-RapidAPI-Key** shown on the API's page.
   Add it as a repository secret named `STREAMING_AVAILABILITY_KEY`, then run **Actions → Refresh streaming info** once. The free plan allows
-  100 requests a day; the daily refresh uses about 10 to 30.
+  1,000 requests a month (a hard limit, so it never charges). WatchLog checks every 5 days, about 75 requests each time
+  (around 450 a month), stops at 900, and if the API says the quota is used up it stops right away and tries again in 3 days.
 - **Not in US Central time?** **Settings → Secrets and variables → Actions → Variables → New repository variable**:
   `WATCHLOG_TZ` = your time zone, e.g. `America/New_York` or `America/Los_Angeles`. ("Today" for new entries and email dates use it.)
 - **On your phone:** open the dashboard in Safari and tap **Install** (Share → Add to Home Screen).
