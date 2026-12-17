@@ -2325,6 +2325,49 @@ def rep_theaters():
     return out
 
 
+# ---------- Where to watch (details window) ----------
+# data/where.json: "movie/123" → {"s": [services], "l": JustWatch link, "d": checked}. Covers every title with saved
+# details (log, Franchises, Awards, Seen it…), so the details window can say where anything streams. A few hundred a day:
+# never-checked first, then anything older than a week.
+WHERE_JSON = os.path.join(DATA, "where.json")
+WHERE_PER_RUN, WHERE_DAYS = 900, 7
+
+
+def where_to_watch():
+    if not TMDB_KEY:
+        return
+    ids = set()
+    for path in (DETAILS_JSON, EXTRA_JSON, SEEN_DETAILS_JSON):
+        for v in (load_json(path) or {}).values():
+            t = str((v or {}).get("tmdb") or "")
+            if re.fullmatch(r"(movie|tv)/\d+", t):
+                ids.add(t)
+    store = {k: v for k, v in (load_json(WHERE_JSON) or {}).items() if k in ids}
+    stale = (today() - datetime.timedelta(days=WHERE_DAYS)).isoformat()
+    todo = sorted([k for k in ids if k not in store] , key=str) + sorted([k for k in store if store[k].get("d", "") < stale], key=lambda k: store[k].get("d", ""))
+    done = 0
+    for k in todo[:WHERE_PER_RUN]:
+        kind, tid = k.split("/")
+        try:
+            res = ((tmdb(f"/{kind}/{tid}/watch/providers") or {}).get("results") or {}).get(WATCH_REGION) or {}
+        except Exception as ex:
+            print(f"Where to watch: {k}: {ex}")
+            continue
+        services = []
+        for group in ("flatrate", "free", "ads"):
+            for p_ in sorted(res.get(group) or [], key=lambda p_: p_.get("display_priority", 99)):
+                name = canon_service(p_.get("provider_name", ""))
+                if name and name not in services:
+                    services.append(name)
+        store[k] = {"s": services, "l": res.get("link", ""), "d": today().isoformat()}
+        done += 1
+        time.sleep(0.03)
+    with open(WHERE_JSON, "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        f.write("\n")
+    print(f"Where to watch: checked {done}; {len(store)} of {len(ids)} titles known.")
+
+
 def lang_country(out, kind, d):
     """Original language (ISO code) and first country, for the Language / Country filters."""
     if d.get("original_language"):
@@ -4164,6 +4207,7 @@ if __name__ == "__main__":
         seen_streaming()
         details_seen()
         patch_lang()
+        where_to_watch()
     elif "--details-extra" in sys.argv:
         details_extra()
     elif "--leaving" in sys.argv:
