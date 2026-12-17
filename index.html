@@ -467,7 +467,8 @@
   .tw-end { font-size: 11px; color: var(--text-secondary); white-space: nowrap; } .tw-end.late { color: #e5484d; }
   .pace-msg { display: block; } .pace-bar { height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; margin-bottom: 6px; }
   .pace-bar i { display: block; height: 100%; background: var(--series-1); transition: width .3s; }
-  .dt-where { margin-top: 18px; } .dt-where h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 8px; }
+  .dt-where { margin-top: 14px; margin-bottom: 14px; }
+  .dt-acts { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; } .dt-where h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 8px; }
   .dt-where-svcs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
   .dt-where .svc.on { background: color-mix(in srgb, var(--series-1) 22%, transparent); border-color: var(--series-1); }
   .dt-where .svc.other { opacity: .75; } .dt-where-none { margin: 0; font-size: 14px; }
@@ -582,6 +583,10 @@
   .skel i { aspect-ratio: 2 / 3; } .skel b { height: 10px; width: 80%; } .skel b + b { width: 50%; }
   @keyframes skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
   @media (prefers-reduced-motion: reduce) { .skel i, .skel b { animation: none; } }
+  .skel-rows td { padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .sk-p, .sk-b { display: block; border-radius: 6px; background: linear-gradient(90deg, var(--border) 0%, color-mix(in srgb, var(--border) 40%, transparent) 50%, var(--border) 100%); background-size: 200% 100%; animation: skel 1.2s ease-in-out 8; }
+  .sk-p { width: 34px; height: 50px; } .sk-b { height: 11px; width: 220px; max-width: 40vw; } .sk-b.s { width: 120px; margin-top: 7px; height: 9px; } .sk-b.xs { width: 60px; }
+  @media (prefers-reduced-motion: reduce) { .sk-p, .sk-b { animation: none; } }
   /* Same row look for Leaving soon, the Jellyfin queue and Fix-ups */
   .go-row { min-height: 84px; padding: 8px 6px; border-radius: 8px; }
   .go-row:hover { background: color-mix(in srgb, var(--text-primary) 4%, transparent); }
@@ -748,6 +753,14 @@
   .tab-n:empty { display: none; }
   .tab-n.urgent, .tab[aria-selected="true"] .tab-n.urgent { background: var(--bad); color: #fff; }
   .sg-empty { color: var(--text-secondary); padding: 8px 0 16px; font-size: 13.5px; }
+  .es { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 26px 16px 22px; margin: 8px 0; border: 1px dashed var(--border); border-radius: var(--card-r, 12px); color: var(--text-secondary); }
+  .es > b { color: var(--text-primary); font-size: 15px; }
+  .es p { margin: 0; font-size: 13.5px; max-width: 46ch; }
+  .es-ic { font-size: 28px; line-height: 1; }
+  .es-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+  .es-row { flex-direction: row; text-align: left; padding: 12px 16px; } .es-row > div:first-of-type { flex: 1; } .es-row b { color: var(--text-primary); }
+  .es-row .es-btns { margin: 0; }
+  td .es { margin: 4px 0; }
   .nw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
   .sg-b.nw { color: var(--good); font-weight: 600; }
   .nw-more { margin-top: 14px; }
@@ -901,6 +914,19 @@
   @media (max-width: 640px) { body.pz-S .lgrid-items, body.pz-S .unr-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px 6px; }
     body.pz-S .suggest-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
     body.pz-L .lgrid-items, body.pz-L .unr-grid, body.pz-L .suggest-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+  .qa-wrap { position: relative; line-height: 0; }
+  .qa-wrap > .pick-tile { width: 100%; }
+  .qa { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 2 / 3; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 6px; border-radius: 8px;
+    background: linear-gradient(transparent 35%, rgba(0,0,0,.88)); opacity: 0; pointer-events: none; transition: opacity .15s; line-height: 1.2; }
+  .qa button { border: 0; border-radius: 6px; padding: 5px 6px; background: rgba(255,255,255,.16); color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; backdrop-filter: blur(4px); }
+  .qa button:hover { background: rgba(255,255,255,.3); }
+  .qa button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps-tile .qa button, .dz-tile .qa button { font-size: 11px; padding: 4px; }
+  .qa button { pointer-events: none; }
+  @media (hover: hover) { .qa-wrap:hover .qa, .qa-wrap:focus-within .qa { opacity: 1; } .qa-wrap:hover .qa button, .qa-wrap:focus-within .qa button { pointer-events: auto; } }
+  .qa-on .qa { opacity: 1; } .qa-on .qa button { pointer-events: auto; }
+  .selecting .qa, .picking .qa { display: none; }
+  body.pz-S .qa button { font-size: 11px; padding: 3px 4px; }
   .pm-dots { position: absolute; top: 6px; right: 6px; z-index: 3; width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; background: rgba(0,0,0,.66); color: #fff;
              font-size: 15px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .15s; }
   .ltile:hover > .pm-dots, .sg:hover > .pm-dots, .pm-open > .pm-dots, .pm-dots:focus-visible { opacity: 1; }
@@ -1234,7 +1260,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23888' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E");
     color: var(--text-primary); }
   .gsearch input:focus { outline: 2px solid var(--series-1); outline-offset: -1px; }
-  .gresults { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(440px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow: auto;
+  .gresults { position: absolute; right: 0; top: calc(100% + 6px); z-index: 90; width: min(440px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow: auto;
     background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.25); padding: 6px; }
   .gr { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .gr .thumb { width: 32px; height: 48px; border-radius: 4px; }
@@ -1242,7 +1268,13 @@
   .gr .gt { font-weight: 600; font-size: 14px; line-height: 1.3; }
   .gr .gs { font-size: 12.5px; color: var(--text-secondary); line-height: 1.35; }
   .gr .gs b { font-weight: 600; color: var(--text-primary); }
-  .gr .pill { margin-left: auto; flex: none; align-self: center; }
+  .gr .pill { flex: none; }
+  .gr-end { margin-left: auto; flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .gr .gk { font-size: 11px; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; display: none; white-space: nowrap; }
+  .gr[aria-selected="true"] .gk { display: inline-block; }
+  .gr { transition: transform .15s; } .gr.gr-go { background: color-mix(in srgb, var(--series-1) 22%, transparent); }
+  @media (pointer: coarse) { .gr .gk { display: inline-block; } .gr .gk::before { content: "← "; font-size: 11px; } .gr .gk { font-size: 0; } .gr .gk::after { content: attr(data-a); font-size: 11px; } }
+  .gr .thumb.round { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
   .gempty { padding: 12px; color: var(--text-secondary); font-size: 13.5px; }
   .gfoot { padding: 6px 8px 4px; font-size: 12px; color: var(--text-secondary); border-top: 1px solid var(--border); margin-top: 4px; }
 
@@ -1526,6 +1558,22 @@
     .card-head > .tabs, .card-head > .chip, .card-head > .tw-acts { flex: none; margin: 0; }
     .card { padding: 14px 14px 16px; }
   }
+
+  /* Phones: every tap target at least 44px, a little more room between rows */
+  @media (max-width: 760px) and (pointer: coarse), (max-width: 520px) {
+    html body :is(.btn, .chip, .tab, select, .x, .ps-add, .dz-add, .bnav button, #bn-sheet button, .still-toggle, .nw-toggle, .tw-more-dd > button, .foot .link, #settings button,
+    input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file])) { min-height: 44px; }
+    .x { min-width: 44px; }
+    html body :is(.tab, .chip) { padding-left: 12px; padding-right: 12px; }
+    .qa button { min-height: 40px; font-size: 13px; }
+    .pm-dots, .fr-dots, .lcheck, .x { position: relative; }
+    .pm-dots::after, .fr-dots::after { content: ""; position: absolute; inset: -9px; }
+    .gr { min-height: 56px; }
+    #list-table td, #tw-table td { padding-top: 11px; padding-bottom: 11px; }
+    .menu button, [role=menu] button, #pmenu button, .dd-menu button { min-height: 44px; }
+    .link, .lnk, .tlink { padding-top: 6px; padding-bottom: 6px; }
+    .rows-gap > * + *, .go-row + .go-row { margin-top: 4px; }
+  }
 </style>
 <script>
   // Private: on the live site, a browser without the GitHub token sees only the "magic word" gate, not the log.
@@ -1762,7 +1810,7 @@
     <div class="f-panel" id="twf-panel" hidden></div>
     <div class="f-active tw-xchips" id="tw-xchips" hidden></div><div class="f-active" id="twf-chips" hidden></div>
     <div class="rep-card" id="rep-card" hidden></div>
-    <div class="list-scroll"><table id="tw-table"></table></div>
+    <div class="list-scroll"><table id="tw-table"><tbody class="skel-rows" role="status" aria-label="Loading"><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr></tbody></table></div>
     <div id="tw-grid" class="lgrid-items" hidden></div>
     <div id="tw-cal" hidden></div>
     <div class="stale" id="stale" hidden></div>
@@ -1790,7 +1838,7 @@
       <button class="chip off f-btn" type="button" id="f-btn" aria-controls="f-panel" aria-expanded="false">Filters</button>
       <select id="m-sort" class="m-only" aria-label="Sort"></select></div>
     <div class="f-panel" id="f-panel" hidden></div><div class="f-active" id="f-chips" hidden></div>
-    <div class="list-scroll"><table id="list-table"></table></div>
+    <div class="list-scroll"><table id="list-table"><tbody class="skel-rows" role="status" aria-label="Loading"><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr></tbody></table></div>
     <div id="list-grid" class="lgrid-items" hidden></div>
     <div id="list-cal" hidden></div>
   </section>
@@ -2969,8 +3017,25 @@ function renderSvcReport() {
 // ---------- Diary calendar (Overview) ----------
 const emptyListText = () => {
   const sc = curScope(), none = !VIEWS[sc].items().length;
-  return none ? `Nothing logged in ${state.year}${sc === "movies" ? " (movies)" : sc === "tv" ? " (TV)" : ""} yet.` : "Nothing matches.";
+  return none ? emptyState("🎬", `Nothing logged in ${state.year}${sc === "movies" ? " (movies)" : sc === "tv" ? " (TV)" : ""} yet`, "Log the last thing you watched and it shows up here.", [["log", "＋ Log something"]])
+    : emptyState("🔍", "Nothing matches", "Try a different search or fewer filters.", []);
 };
+// Friendly empty list: an icon, a line, and the button(s) for the obvious next step. Buttons need a token (slug) unless noted.
+function emptyState(icon, title, text, btns = []) {
+  const b = btns.filter(([a]) => slug || ["goview-suggested", "goview-newweek", "goview-movies", "goview-tv", "goview-towatch", "unr-all"].includes(a));
+  return `<div class="es"><span class="es-ic" aria-hidden="true">${icon}</span><b>${title}</b>${text ? `<p>${text}</p>` : ""}${b.length ? `<div class="es-btns">${b.map(([a, l], n) =>
+    `<button class="btn${n ? " ghost" : ""}" type="button" data-es="${esc(a)}">${l}</button>`).join("")}</div>` : ""}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-es]"); if (!b) return;
+  const a = b.dataset.es;
+  if (a.startsWith("goview-")) { goView(a.slice(7)); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  else if (a === "log" || a === "add") { const t = $("#add-btn"); if (t && !t.hidden) t.click(); else openDlg(addForm); }
+  else if (a === "services") { const m = $("#my-services-btn"); if (m && m.onclick) m.onclick(); }
+  else if (a === "newlist") { const n = $("#ls-new"); if (n) n.click(); }
+  else if (a === "unr-all") { unrSvc = ""; Object.assign(hsF.unrated, { len: "", lang: "", country: "" }); renderUnrated(); }
+  else if (a === "goleaving") goView("leaving");
+});
 // ---------- Poster size (S / M / L), per device ----------
 const pzGet = () => { try { return localStorage.getItem("watchlog-poster-size") || "M"; } catch { return "M"; } };
 function applyPosterSize(v) {
@@ -3111,17 +3176,57 @@ function addPosterMenus() {
   document.querySelectorAll("#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg").forEach(t => {
     const pb0 = t.querySelector(".pbtn[data-dk]");
     if (pb0 && !pb0.title) pb0.title = (pb0.getAttribute("aria-label") || "").replace(/^Details for /, "");
+    if (pb0 && slug && !t.closest(".selecting, .picking") && !pb0.parentElement.classList.contains("qa-wrap")) addQuickActions(t, pb0);
     if (t.querySelector(":scope > .pm-dots") || !pb0) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "pm-dots"; b.textContent = "⋯"; b.setAttribute("aria-label", "More actions"); b.setAttribute("aria-haspopup", "menu");
     b.onclick = e => { e.stopPropagation(); pmFor === t ? closePosterMenu() : openPosterMenu(t, b); };
     t.prepend(b);
   });
+  if (slug) document.querySelectorAll(".dz-tile, .ps-tile").forEach(t => {
+    const pb = t.querySelector(":scope > .pick-tile");
+    if (pb && !t.closest(".picking")) addQuickActions(t, pb, true);
+  });
 }
+// Quick actions on the poster itself (hover on a computer, long-press on a phone): the tile's own main buttons.
+function addQuickActions(t, pb, pick) {
+  const i = pick ? { title: pb.title } : itemFrom(pb.dataset.dk, pb.dataset.dr); if (!i) return;
+  const acts = [], q = sel => t.querySelector(sel);
+  if (pick) {                                     // Milestones / people / More like this tiles: use the tile's own buttons
+    const add = q("[data-dzadd], [data-padd], [data-dsimadd]"), seen = q("[data-pseen], [data-dzhide][data-why=seen]"), no = q("[data-pno], [data-dzhide][data-why=dismissed]");
+    if (add) acts.push(["＋ To Watch", () => add.click()]);
+    if (!t.matches(".seen, .dz-seen, .skip, .dz-skip")) acts.push(["✓ Log it", () => { pb.click(); setTimeout(() => { const b = $("#detail [data-dlog]"); if (b) b.click(); }, 60); }]);
+    else if (seen) acts.push(["👁 Seen it", () => seen.click()]);
+    if (no) acts.push(["🚫 Not interested", () => no.click()]);
+  } else {
+  const add = q("[data-aradd], [data-sgadd], [data-goadd]"), log = q("[data-watched], [data-gowatched]"), no = q("[data-arno], [data-sgno], [data-gono]"), star = q("[data-star]");
+  if (add && !add.disabled) acts.push(["＋ To Watch", () => add.click()]);
+  if (log && !log.disabled) acts.push(["✓ Log it", () => log.click()]);
+  else if (i.kind === "movie" && i.state !== "Watching") acts.push(["↻ Log again", () => openRewatch(i)]);
+  else if (i.kind === "towatch") acts.push(["✓ Log it", () => openWatched(i)]);
+  else if (i.kind !== "season" && i.kind !== "movie") acts.push(["✓ Log it", () => { openDetail(i); const b = $("#detail [data-dlog]"); if (b) b.click(); }]);
+  if (star && !star.disabled) acts.push([star.getAttribute("aria-pressed") === "true" ? "★ Next up ✓" : "☆ Next up", () => star.click()]);
+  if (no && !no.disabled) acts.push(["🚫 Not interested", () => no.click()]);
+  }
+  if (!acts.length) return;
+  const w = document.createElement("div"); w.className = "qa-wrap";
+  pb.before(w); w.append(pb);
+  const box = document.createElement("div"); box.className = "qa";
+  acts.slice(0, 3).forEach(([label, f]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+    b.onclick = e => { e.stopPropagation(); e.preventDefault(); t.classList.remove("qa-on"); f(); if (!pick) glowPoster(i); }; box.append(b); });
+  w.append(box);
+  let timer = null;
+  pb.addEventListener("touchstart", () => { timer = setTimeout(() => { t._lp = true; document.querySelectorAll(".qa-on").forEach(x => x.classList.remove("qa-on")); t.classList.add("qa-on"); }, 450); }, { passive: true });
+  ["touchend", "touchmove", "touchcancel"].forEach(ev => pb.addEventListener(ev, () => clearTimeout(timer), { passive: true }));
+  pb.addEventListener("click", e => { if (t._lp) { t._lp = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  pb.addEventListener("contextmenu", e => { if (t.classList.contains("qa-on")) e.preventDefault(); });
+}
+document.addEventListener("click", e => { if (!e.target.closest(".qa")) document.querySelectorAll(".qa-on").forEach(x => x.classList.remove("qa-on")); });
 // Re-add after any redraw of those grids (sorting, filters, Select mode…), not just a full render.
 let pmQueued = false;
 const pmObs = new MutationObserver(() => { if (pmQueued) return; pmQueued = true; requestAnimationFrame(() => { pmQueued = false; addPosterMenus(); }); });
 ["#list-grid", "#tw-grid", "#go-body", "#sg-grid", "#nw-grid"].forEach(sel => { const el = $(sel); if (el) pmObs.observe(el, { childList: true, subtree: true }); });
+pmObs.observe(document.body, { childList: true, subtree: true });   // details panel (More like this), people, Milestones
 document.addEventListener("click", e => { if (!e.target.closest("#pmenu")) closePosterMenu(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closePosterMenu(); });
 window.addEventListener("scroll", closePosterMenu, { passive: true });
@@ -4668,7 +4773,7 @@ function renderUnrated() {
       <button class="chip off" type="button" data-swopen="unrated" title="Rate them one card at a time">🃏 Swipe</button>
       <select id="unr-sort" aria-label="Sort unrated"><option value="recent">Recently marked</option><option value="title">Title</option><option value="movies">Movies first</option><option value="tv">TV first</option></select></div>
     ${svcChipsHTML(unf, unrSvc, "unr-svc")}${hsFilterHTML(unf, "unrated")}
-    ${rows.length ? "" : `<p class="tiny">Nothing unrated matches those filters.</p>`}
+    ${rows.length ? "" : emptyState("🔍", "Nothing unrated matches those filters", "", [["unr-all", "Show all unrated"]])}
     <div class="unr-grid">${shown.map((x, n) => `<div class="unr-tile">
       <div class="hs-pwrap">${svcPosterBadge(x)}${seasonsBadge(x)}${hsSelOn("unrated") ? `<span class="hs-ck${hsPicked(x) ? " on" : ""}" aria-hidden="true">${hsPicked(x) ? "✓" : ""}</span>` : ""}<button class="unr-post" type="button" data-unropen="${n}" aria-label="Details for ${esc(x.title)}">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span>${esc(x.title)}</span>`}</button>
         ${hsSelOn("unrated") ? "" : `<button class="hs-dots" type="button" data-hsdots aria-label="More for ${esc(x.title)}" aria-haspopup="true">⋯</button>
@@ -5138,11 +5243,11 @@ function renderNew() {
     return `<section class="sg-sec nw-sec">${head}
       ${items.length ? `<div class="suggest-grid">${shown.map(card).join("")}</div>
         ${more ? `<button class="link nw-more" type="button" data-armore>${arf.all ? "Show fewer" : `Show all ${items.length}`}</button>` : ""}`
-        : `<div class="sg-empty">No new ${type === "TV" ? "TV shows" : "movies"}${arf.svc !== "all" ? ` on ${esc(arf.svc)}` : ""} this week.</div>`}</section>`;
+        : emptyState("📭", `No new ${type === "TV" ? "TV shows" : "movies"}${arf.svc !== "all" ? ` on ${esc(arf.svc)}` : ""} this week`, "", [["goview-suggested", "See Suggested"]])}</section>`;
   };
   const chips = [["all", `All · ${every.length}`], ...[...counts].sort((a, b) => b[1] - a[1]).map(([sv, n]) => [sv, `${sv} · ${n}`])];
   $("#nw-grid").innerHTML = !arrivals.length || !every.length
-    ? `<div class="sg-empty">Nothing new on your services yet. This is checked once a week; the first check only takes a snapshot of each service, so new arrivals start showing the week after.</div>`
+    ? emptyState("📭", "Nothing new on your services yet", "This is checked once a week; the first check only takes a snapshot of each service, so new arrivals start showing the week after.", [["services", "Check my services"], ["goview-suggested", "See Suggested"]])
     : `<div class="chips nw-chips">${chips.map(([v, label]) => `<button class="chip ${arf.svc === v ? "on" : "off"}" type="button" data-arsvc="${esc(v)}" aria-pressed="${arf.svc === v}">${esc(label)}</button>`).join("")}</div>`
       + (nwf.type === "all" ? section("Movie", "Movies") + section("TV", "TV shows") : nwf.type === "Movie" ? section("Movie", "Movies") : section("TV", "TV shows"));
   const g = $("#nw-grid");
@@ -5286,7 +5391,7 @@ function renderSuggestions() {
       <h3>${name} <small>· ${items.length}</small></h3>${top.length ? `<span class="still-sum">${esc(top.map(([sv, n]) => `${sv} ${n}`).join(" · "))}</span>` : ""}<span class="chev" aria-hidden="true">▸</span></button>`;
     if (!open) return `<section class="sg-sec nw-sec">${head}</section>`;
     return `<section class="sg-sec nw-sec">${head}
-      ${items.length ? `<div class="suggest-grid">${items.map(card).join("")}</div>` : `<div class="sg-empty">${EMPTY[type]}</div>`}</section>`;
+      ${items.length ? `<div class="suggest-grid">${items.map(card).join("")}</div>` : emptyState("✨", type === "TV" ? "No TV picks yet" : "No movie picks right now", EMPTY[type], [["goview-" + (type === "TV" ? "tv" : "movies"), type === "TV" ? "Rate your shows" : "Rate your movies"]])}</section>`;
   };
   grid.innerHTML = sgf.type === "all" ? section("Movie", "Movies") + section("TV", "TV shows")
     : sgf.type === "Movie" ? section("Movie", "Movies") : section("TV", "TV shows");
@@ -5554,7 +5659,7 @@ function renderToWatch() {
         <button class="star${i.next ? " on" : ""}" type="button" data-star="${i.row}" aria-pressed="${i.next}" title="${i.next ? "Remove from Next up" : "Mark as Next up"}" aria-label="${i.next ? "Remove" : "Mark"} ${esc(i.title)} ${i.next ? "from" : "as"} Next up">${i.next ? "★" : "☆"}</button>
         <button class="btn ghost" type="button" data-watched="${i.row}" title="Log it in your watch log and take it off this list">Watched</button>
         <button class="edit-btn" type="button" data-twedit="${i.row}" aria-label="Edit ${esc(i.title)}" title="Edit or delete">✎</button></div>` : ""}
-    </div>`; }).join("") : `<div class="sg-empty">${towatch.length ? "Nothing matches." : "Your To Watch list is empty. Click the tape to add something."}</div>`;
+    </div>`; }).join("") : (towatch.length ? emptyState("🔍", "Nothing matches", "Try fewer filters or a different search.", []) : emptyState("🍿", "Your To Watch list is empty", "Add titles from Discover, from any details panel, or with the tape.", [["goview-suggested", "Browse Discover"], ["add", "＋ Add a title"]]));
   wireTwGrp(g);
   g.querySelectorAll("[data-twedit]").forEach(b => b.onclick = () => openEdit(towatch[+b.dataset.twedit]));
   g.querySelectorAll("[data-watched]").forEach(b => b.onclick = () => openWatched(towatch[+b.dataset.watched]));
@@ -5684,9 +5789,10 @@ function renderLeaving() {
     return;
   }
   if (!rows.length) {
-    body.innerHTML = `<div class="go-empty">${go.scope === "mine"
-      ? `Nothing on your To Watch list is leaving your services in the next ${leavingData.days || 30} days.${live.length ? ` <button class="link" type="button" data-goall>See everything that's leaving</button>` : ""}`
-      : "Nothing announced as leaving your services right now."}</div>`;
+    body.innerHTML = go.scope === "mine"
+      ? `<div class="es"><span class="es-ic" aria-hidden="true">🎉</span><b>Nothing on your To Watch is leaving soon</b><p>None of it leaves your services in the next ${leavingData.days || 30} days.</p>
+          <div class="es-btns">${live.length ? `<button class="btn" type="button" data-goall>See everything that's leaving</button>` : ""}<button class="btn ghost" type="button" data-es="goview-towatch">Open To Watch</button></div></div>`
+      : emptyState("🎉", "Nothing leaving your services right now", "Nothing's been announced as leaving.", [["goview-towatch", "Open To Watch"]]);
     const b = body.querySelector("[data-goall]"); if (b) b.onclick = () => { go.scope = "all"; renderLeaving(); };
     return;
   }
@@ -6484,6 +6590,12 @@ function renderWatchingMovies() {
   Object.values(lists).forEach(l => l.sort((a, b) => (a.start || 0) - (b.start || 0)));
   const fixed = state.view === "movies" ? "movies" : state.view === "tv" ? "tv" : "";
   const pu = state.view === "tv" ? pickupShows() : [];
+  if (fixed === "tv" && !lists.tv.length && !pu.length && slug && towatch.some(t => isTVItem(t))) {   // nothing in progress: point at To Watch shows
+    el.hidden = false;
+    el.innerHTML = `<div class="es es-row"><span class="es-ic" aria-hidden="true">📺</span><div><b>Not watching a show right now</b><p>Start one from your To Watch list and it shows up here with your progress.</p></div>
+      <div class="es-btns"><button class="btn ghost" type="button" data-es="goview-towatch">Pick a show</button></div></div>`;
+    return;
+  }
   if (!["all", "movies", "tv"].includes(state.view) || (fixed ? !lists[fixed].length && !pu.length : !lists.movies.length && !lists.tv.length)) { el.hidden = true; return; }
   let tab = fixed || stillTab || (lists.movies.length ? "movies" : "tv");
   if (!fixed && !lists[tab].length) tab = tab === "movies" ? "tv" : "movies";   // nothing on this side: show the other
@@ -7489,7 +7601,7 @@ function whereHTML(i, d, stream, tv) {
   let body;
   if (svcs === null && !jf) body = `<p class="tiny">${whereState === "done" ? "Checking where it streams, ready after the next daily refresh." : "Loading…"}${jwA}</p>`;
   else if (!list.length) body = `<p class="dt-where-none">Not streaming right now${jwA}</p>`;
-  else body = `<div class="dt-where-svcs">${yours.map(sv => `<span class="svc on">${esc(sv)} ✓</span>`).join("")}${others.map(sv => `<span class="svc other">${esc(sv)}</span>`).join("")}</div>
+  else body = `<div class="dt-where-svcs">${yours.map(sv => stream && (sv === JF ? stream.jf : stream.link) ? svcBadge(stream, sv, " on", " ✓") : `<span class="svc on">${esc(sv)} ✓</span>`).join("")}${others.map(sv => `<span class="svc other">${esc(sv)}</span>`).join("")}</div>
     <p class="tiny">${yours.length ? "✓ = one of your services" : "Not on any of your services"}${when ? ` · checked ${esc(fmtDate(parseISO(when), true))}` : ""}${jwA}</p>`;
   return `<div class="dt-where"><h3>Where to watch</h3>${body}</div>`;
 }
@@ -7810,13 +7922,12 @@ function openDetail(i, fromStep) {
       </dl>
       ${col ? `<div class="dt-col" id="dt-col" hidden></div>` : ""}
       ${history.length ? `<div class="dt-sec"><h3>${logs.length || listed ? "Your history" : sugg ? "Why it's here" : "In WatchLog"}</h3><ul>${history.join("")}</ul></div>` : ""}
-      ${badges ? `<div class="dt-sec"><h3>Streaming on</h3>${badges}</div>` : ""}
+      ${whereHTML(i, d, stream, tv)}
       <div class="dt-links">
         ${d.trailer ? `<a class="btn ghost" href="${esc(d.trailer)}" target="_blank" rel="noopener" data-trailer>▶ Trailer</a>` : ""}
         ${imdb ? `<a class="btn ghost" href="${imdbLink(imdb)}" target="_blank" rel="noopener">IMDb</a>` : ""}
         ${/^tt\d+$/.test(imdb || "") ? `<a class="btn ghost" href="https://www.imdb.com/title/${imdb}/trivia/" target="_blank" rel="noopener" title="Trivia on IMDb">💡 Trivia</a>` : ""}
         ${editable ? detailRateHTML(detailRateTarget(i, { tv, logs, listed, d })) : ""}
-        ${link ? `<a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener">Where to watch</a>` : ""}
       </div>
       ${editable && listed && tv && !logs.length ? twSeasonsHTML(listed, d) : ""}
       ${acts.length ? `<div class="dt-acts">${acts.join("")}</div>` : ""}
@@ -7825,7 +7936,6 @@ function openDetail(i, fromStep) {
         <button class="pick-tile" type="button" data-dsim="${n}" title="${esc(c.t)}${c.y ? ` (${c.y})` : ""}">${c.p ? `<img src="${esc(c.p)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(c.t)}</span>`}
         ${simSeen(c) ? `<span class="lcheck" title="Seen">✓</span>` : ""}<span class="pick-t">${esc(c.t)}${c.y ? ` <small>${esc(c.y)}</small>` : ""}</span></button>
         ${editable && !simSeen(c) && !towatch.some(t => (t.tmdb && t.tmdb === c.id) || normTitle(t.title) === normTitle(c.t)) ? `<button class="ps-add" type="button" data-dsimadd="${n}">+ To Watch</button>` : ""}</div>`).join("")}</div></div>` : ""}
-    ${whereHTML(i, d, stream, tv)}
     ${d.tmdb || d.plot ? `<p class="credit">Plot, cast and trailers from <a href="https://www.themoviedb.org/${esc(d.tmdb || "")}" target="_blank" rel="noopener">TMDB</a>.</p>` : ""}`;
 
   const box = $("#detail-body"), close = () => detailDlg.close();
@@ -8180,7 +8290,7 @@ function renderListIndex(box) {
       `<button class="tab" role="tab" data-lstab="${k}" aria-selected="${k === tab[0]}">${label}${counts[k] ? `<span class="tab-n">${counts[k]}</span>` : ""}</button>`).join("")}</div>`;
   box.innerHTML = `<div class="card-head"><div><h2>${mine ? "Lists" : tab[2]}</h2><p class="note">${mine ? "Your own collections, like a marathon or a theme. Add titles from any title's details (＋ List) or here." : ""}</p></div>
       <div class="tw-acts" style="gap:8px;flex-wrap:wrap">${sw}${slug && mine ? `<button class="btn" type="button" id="ls-new">＋ New list</button>` : ""}</div></div>
-    ${!mine ? `<div id="${tab[0]}"></div>` : lists.length ? `<div class="lgrid">${lists.map(card).join("")}</div>` : `<div class="sg-empty">No lists yet.${slug ? " Click <b>＋ New list</b> to make one, e.g. <i>Bond marathon</i> or <i>Comedy specials</i>." : ""}</div>`}`;
+    ${!mine ? `<div id="${tab[0]}"></div>` : lists.length ? `<div class="lgrid">${lists.map(card).join("")}</div>` : emptyState("🗂", "No lists yet", "Group titles for a marathon or a theme, e.g. <i>Bond marathon</i> or <i>Comedy specials</i>.", [["newlist", "＋ New list"]])}`;
   box.querySelectorAll("[data-lstab]").forEach(b => b.onclick = () => { lsTab = b.dataset.lstab; try { localStorage.setItem("watchlog-lists-tab", lsTab); } catch {} renderLists(); });
   if (!mine) {
     tab[3]();
@@ -9033,6 +9143,11 @@ function searchIndex() {
     if (out.some(e => e.item.kind === "suggest" && ((x.imdb && e.item.imdb === x.imdb) || normTitle(e.item.title) === normTitle(x.title)))) continue;
     out.push({ item: arrivals.find(a => a.key === x.key) || x, label: "New" });
   }
+  const have = new Set(out.map(e => normTitle(e.item.title)));
+  for (const h of hiddenLists().seen) {              // titles you marked Seen it (before this log)
+    if (have.has(normTitle(h.title))) continue;
+    out.push({ item: { kind: "hidden", type: h.type === "TV" ? "TV" : "Movie", title: h.title, year: h.year, tmdb: String(h.tmdb), poster: h.poster, rating: Number.isFinite(+h.rating) && +h.rating > 0 ? +h.rating : null, streaming: [] }, label: "Seen it" });
+  }
   for (const e of out) {
     const i = e.item, x = extra(i);
     e.fields = [
@@ -9064,20 +9179,54 @@ function runSearch(q) {
     }
     hits.push({ ...e, score, why });
   }
-  const kindOrder = { Movie: 0, TV: 1, "To Watch": 2, Suggested: 3, New: 4 };
+  // People (from the filmographies the refresh keeps): name matches, with how many of their titles you've logged
+  if (peopleData && whole.length >= 3) {
+    const loggedT = new Set([...movies, ...seasons].map(i => normTitle(i.title)));
+    for (const [name, pd] of Object.entries(peopleData)) {
+      const f = fold(name); if (!words.every(w => f.includes(w))) continue;
+      const n = new Set((pd.credits || []).filter(c => loggedT.has(normTitle(c.t))).map(c => normTitle(c.t))).size;
+      hits.push({ item: { kind: "person", title: name, poster: pd.photo || pd.p || "" }, label: "Person", score: f.startsWith(whole) ? 1.5 : 3.5, why: "", seenN: n });
+    }
+  }
+  const kindOrder = { Movie: 0, TV: 1, "To Watch": 2, Suggested: 3, New: 4, "Seen it": 5, Person: 6 };
   return hits.sort((a, b) => a.score - b.score || kindOrder[a.label] - kindOrder[b.label] || a.item.title.localeCompare(b.item.title));
+}
+// Where a logged / Seen it title streams now (data/where.json), your services only.
+function hitWhere(i) {
+  const mine = myServices(), tm = String(detailOf(i).tmdb || "").match(/^(movie|tv)\/\d+$/) ? detailOf(i).tmdb : (/^\d+$/.test(String(i.tmdb || "")) ? `${isTVItem(i) ? "tv" : "movie"}/${i.tmdb}` : "");
+  const w = tm && whereData[tm]; if (!w) return "";
+  const on = (w.s || []).map(canonService).filter(sv => mine.has(sv.toLowerCase()));
+  return on.length ? `on ${on.slice(0, 2).join(", ")}` : "";
 }
 function hitLine(h) {
   const i = h.item;
-  if (h.label === "Movie") return [i.date ? `Watched ${plainDate(i.date)}` : `Logged ${i.countYear}`, Number.isFinite(i.rating) ? starsText(i.rating) : "", h.times > 1 ? `${h.times} times` : ""];
+  if (h.label === "Person") return [h.seenN ? `${plural(h.seenN, "title")} you've logged` : ""];
+  if (h.label === "Seen it") return [i.type === "TV" ? "TV" : "Movie", Number.isFinite(i.rating) ? `${starsText(i.rating)} you` : "", hitWhere(i)];
+  if (h.label === "Movie") return [i.date ? `Watched ${plainDate(i.date)}` : `Logged ${i.countYear}`, Number.isFinite(i.rating) ? starsText(i.rating) : "", h.times > 1 ? `${h.times} times` : "", hitWhere(i)];
   if (h.label === "TV") {
     const nums = h.list.map(s => s.season).sort((a, b) => a - b);
     const w = h.list.find(s => s.state === "Watching");
-    return [nums.length > 1 ? `Seasons ${nums[0]}–${nums[nums.length - 1]}` : `Season ${nums[0]}`, w ? `watching S${w.season}` : ""];
+    return [nums.length > 1 ? `Seasons ${nums[0]}–${nums[nums.length - 1]}` : `Season ${nums[0]}`, w ? `watching S${w.season}` : "", hitWhere(i)];
   }
   const mine = myServices();
   const on = i.streaming.filter(sv => !mine.size || mine.has(sv.toLowerCase()));
   return [i.type === "TV" ? "TV" : "Movie", on.length ? `on ${on.slice(0, 2).join(", ")}` : "", i.next ? "★ Next up" : ""];
+}
+// ⇥ in search: the obvious next step for the highlighted result.
+function hitAction(h) {
+  const i = h.item, viaPanel = sel => () => { openDetail(i); const b = $(`#detail ${sel}`); if (b) b.click(); };
+  if (!slug || h.label === "Person") return null;
+  if (h.label === "Movie" || h.label === "TV") return ["Log again", viaPanel("[data-dlog]")];
+  if (h.label === "To Watch") return ["Log it", () => openWatched(i)];
+  if (h.label === "Seen it") return ["Log it", viaPanel("[data-dlog]")];
+  if (h.label === "Suggested") return ["＋ To Watch", viaPanel("[data-dsugg]")];
+  if (h.label === "New") return ["＋ To Watch", viaPanel("[data-darr], [data-dnew]")];
+  return null;
+}
+function runHitAction(n) {
+  const h = gHits[n], a = h && hitAction(h); if (!a) return false;
+  gBox.hidden = true; gInput.setAttribute("aria-expanded", "false"); gQuiet = true;
+  a[1](); return true;
 }
 function showResults() {
   const q = gInput.value.trim();
@@ -9085,24 +9234,34 @@ function showResults() {
   gHits = runSearch(q); gActive = 0;
   const shown = gHits.slice(0, 12);
   gBox.innerHTML = shown.map((h, n) => `<button class="gr" type="button" role="option" id="gr-${n}" aria-selected="${n === 0}" data-gi="${n}">
-      ${posterOk(h.item.poster) ? `<img class="thumb" src="${esc(h.item.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}
+      ${posterOk(h.item.poster) ? `<img class="thumb${h.label === "Person" ? " round" : ""}" src="${esc(h.item.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb${h.label === "Person" ? " round" : ""}"></span>`}
       <span><span class="gt">${esc(h.item.title)}${h.item.year && h.label !== "TV" ? ` <small class="dim-year">(${esc(h.item.year)})</small>` : ""}</span><br>
       <span class="gs">${[...hitLine(h).filter(Boolean).map(esc), h.why].filter(Boolean).join(" · ")}</span></span>
-      <span class="pill">${h.label}</span></button>`).join("")
+      <span class="gr-end"><span class="pill">${h.label}</span>${hitAction(h) ? `<span class="gk" aria-hidden="true" data-a="${esc(hitAction(h)[0])}">⇥ ${esc(hitAction(h)[0])}</span>` : ""}</span></button>`).join("")
     || `<div class="gempty">Nothing in your log or lists matches “${esc(q)}”.</div>`;
   if (gHits.length > shown.length) gBox.innerHTML += `<div class="gfoot">Showing 12 of ${gHits.length}. Keep typing to narrow it down.</div>`;
   gBox.hidden = false; gInput.setAttribute("aria-expanded", "true");
   gInput.setAttribute("aria-activedescendant", shown.length ? "gr-0" : "");
   gBox.querySelectorAll("[data-gi]").forEach(b => {
     b.onmousedown = ev => ev.preventDefault();           // keep focus in the box until the click lands
-    b.onclick = () => openHit(+b.dataset.gi);
+    b.onclick = () => { if (b._swiped) { b._swiped = false; return; } openHit(+b.dataset.gi); };
+    // Phone: swipe a result left to run its quick action
+    if (hitAction(gHits[+b.dataset.gi])) {
+      let x0 = 0, y0 = 0, dx = 0, on = false;
+      b.addEventListener("touchstart", e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; on = true; b.style.transition = "none"; }, { passive: true });
+      b.addEventListener("touchmove", e => { if (!on) return; const t = e.touches[0]; dx = t.clientX - x0;
+        if (Math.abs(t.clientY - y0) > 24 && Math.abs(dx) < 24) { on = false; b.style.transform = ""; return; }
+        if (dx < 0) { b.style.transform = `translateX(${Math.max(dx, -120)}px)`; b.classList.toggle("gr-go", dx < -70); } }, { passive: true });
+      b.addEventListener("touchend", () => { b.style.transition = ""; b.style.transform = ""; b.classList.remove("gr-go");
+        if (on && dx < -70) { b._swiped = true; runHitAction(+b.dataset.gi); } on = false; });
+    }
   });
 }
 function openHit(n) {
   const h = gHits[n]; if (!h) return;
   gBox.hidden = true; gInput.setAttribute("aria-expanded", "false");
   gQuiet = true;                                // focus comes back here when the panel closes; don't pop the list open again
-  openDetail(h.item);
+  if (h.label === "Person") openPerson(h.item.title); else openDetail(h.item);
 }
 function moveActive(step) {
   const opts = [...gBox.querySelectorAll(".gr")]; if (!opts.length) return;
@@ -9116,12 +9275,17 @@ const setPlaceholder = () => { gInput.placeholder = narrow.matches ? "Search" : 
 setPlaceholder(); narrow.addEventListener("change", () => { setPlaceholder(); if (LIST_VIEWS.includes(state.view)) render(); });
 function searchFor(text) { gInput.value = text; gInput.focus(); showResults(); }
 gInput.addEventListener("input", showResults);
-gInput.addEventListener("focus", () => { if (gQuiet) { gQuiet = false; return; } if (gInput.value.trim()) showResults(); });
+gInput.addEventListener("focus", () => {
+  // people and "where it streams" are only needed once you start searching
+  if (!peopleData) loadPeople().then(() => { if (document.activeElement === gInput && gInput.value.trim()) showResults(); });
+  if (!whereState) loadWhere().then(() => { if (document.activeElement === gInput && gInput.value.trim()) showResults(); });
+  if (gQuiet) { gQuiet = false; return; } if (gInput.value.trim()) showResults(); });
 gInput.addEventListener("click", () => { if (gBox.hidden && gInput.value.trim()) showResults(); });
 gInput.addEventListener("keydown", e => {
   if (e.key === "ArrowDown") { e.preventDefault(); moveActive(1); }
   else if (e.key === "ArrowUp") { e.preventDefault(); moveActive(-1); }
   else if (e.key === "Enter") { e.preventDefault(); openHit(gActive); }
+  else if (e.key === "Tab" && !e.shiftKey && !gBox.hidden && gHits.length) { if (runHitAction(gActive)) e.preventDefault(); }
   else if (e.key === "Escape") { if (gInput.value) { gInput.value = ""; showResults(); } else gInput.blur(); }
 });
 gInput.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== gInput) gBox.hidden = true; }, 150));
@@ -9276,7 +9440,7 @@ async function spin() {
   const pool = pickPool(), stage = $("#pk-stage");
   if (!pool.length) {
     pk.current = null; pk.alts = [];
-    stage.innerHTML = `<div class="pk-empty">${towatch.length ? "Nothing on your list matches those filters." : "Your To Watch list is empty."}</div>`;
+    stage.innerHTML = `<div class="pk-empty">${towatch.length ? "Nothing on your list matches those filters." : emptyState("🍿", "Your To Watch list is empty", "", [["goview-suggested", "Browse Discover"]])}</div>`;
     renderPickActs(); return;
   }
   const winner = choose(pool);
