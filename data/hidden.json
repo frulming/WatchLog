@@ -700,7 +700,10 @@
     "Sony Pictures Core",
     "Tubi"
    ],
-   "imdb": "tt2758950"
+   "imdb": "tt2758950",
+   "skip": [
+    2
+   ]
   },
   {
    "tmdb": "60626",
@@ -856,7 +859,10 @@
     "Hoopla",
     "Pluto TV"
    ],
-   "imdb": "tt1569972"
+   "imdb": "tt1569972",
+   "skip": [
+    3
+   ]
   },
   {
    "tmdb": "43865",
