@@ -1655,6 +1655,24 @@
 }
 ]
 },
+"747874": {
+"fetched": "2026-12-17",
+"name": "Heroes United Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/xCBBQMPxXsqIlZUAbpeSo1SVj6R.jpg",
+"title": "Iron Man & Hulk: Heroes United",
+"tmdb": "230896",
+"year": "2013"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/CX7eRlaxFXiW3UGQBdQUoSVZRi.jpg",
+"title": "Iron Man & Captain America: Heroes United",
+"tmdb": "284274",
+"year": "2014"
+}
+]
+},
 "758369": {
 "fetched": "2026-12-07",
 "name": "The Craft Collection",

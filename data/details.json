@@ -14029,6 +14029,55 @@
 "Christopher Roach"
 ]
 },
+"tt3221698": {
+"backdrop": "https://image.tmdb.org/t/p/w780/909eoRF1vXvoAzQLMSijjrf2ZJ.jpg",
+"bo": {
+"at": "2026-12-17",
+"o": 1,
+"r": "2013-12-03"
+},
+"cast": [
+"Adrian Pasdar",
+"Fred Tatasciore",
+"Dee Bradley Baker",
+"Robin Atkin Downes",
+"David Kaye",
+"Liam O'Brien"
+],
+"collection": {
+"id": 747874,
+"name": "Heroes United Collection"
+},
+"country": "United States",
+"crew": [
+"Leo Riley",
+"Eric Radomski"
+],
+"fetched": "2026-12-17",
+"g": [
+"Action",
+"Adventure",
+"Animation",
+"Family",
+"Science Fiction"
+],
+"keywords": [
+"superhero",
+"based on comic"
+],
+"lang": "en",
+"plot": "The Invincible Iron Man and the Incredible Hulk must join forces to save the Earth from its greatest threat yet! When two Hydra scientists try to supercharge a Stark Arc Reactor with Hulk's Gamma Energy, they unleash a being of pure electricity called Zzzax - and he's hungry for destruction. Together, Iron Man and Hulk are the only force that stands in the way of the Zzzax's planetary blackout. But first, the super heroic duo will have to get through snarling Wendigos, deadly robots and the scaly powerhouse, Abomination.  Can two of Marvel's mightiest heroes find a way to work together without smashing each other before time runs out?",
+"rated": "PG",
+"runtime": 71,
+"tagline": "Iron Man and the Hulk team up in groundbreaking Marvel CG Animation.",
+"tmdb": "movie/230896",
+"trailer": "https://www.youtube.com/watch?v=cr-cyTGtzy8",
+"v": 4,
+"writers": [
+"Henry Gilroy",
+"Brandon Auman"
+]
+},
 "tt32268156": {
 "backdrop": "https://image.tmdb.org/t/p/w780/1RhfevWmWCVHtEqxWBEjPOC5KG1.jpg",
 "bo": {
@@ -16717,7 +16766,7 @@
 "tt39396318": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
 "bo": {
-"at": "2026-12-16",
+"at": "2026-12-17",
 "r": "2026-12-10"
 },
 "cast": [
