@@ -463,6 +463,8 @@
   .bed-bar select { padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); font: inherit; font-size: 12px; }
   .bed-bar label { display: flex; align-items: center; gap: 6px; }
   .tw-end { font-size: 11px; color: var(--text-secondary); white-space: nowrap; } .tw-end.late { color: #e5484d; }
+  .pace-msg { display: block; } .pace-bar { height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; margin-bottom: 6px; }
+  .pace-bar i { display: block; height: 100%; background: var(--series-1); transition: width .3s; }
   .tw-ssl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; }
   .pu-h { margin: 0 0 10px; font-size: 15px; } .pu-h small { font-weight: 400; color: var(--text-secondary); font-size: 12px; margin-left: 6px; }
   .pu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
@@ -4699,10 +4701,11 @@ async function hsApply(items, action) {        // action: "unhide" (didn't watch
     if (items.length === 1 && action === "unhide")
       await submitIssue(`Unhide suggestion: ${items[0].title}`, null, [["Title", items[0].title], ["TMDB ID", String(items[0].tmdb)]], `${what} (didn't watch it)`, { undo: true });
     else
-      for (let i = 0; i < items.length; i += 150)
+      for (let i = 0; i < items.length; i += 150) {
+        if (i) await new Promise(r => setTimeout(r, IMPORT_GAP));          // more than 150: space the saves out
         await submitIssue(`Bulk suggestions: ${action === "unhide" ? "didn't watch" : "not interested"} (${Math.min(150, items.length - i)})`, null,
           [["Action", action], ["Items", JSON.stringify(items.slice(i, i + 150).map(x => ({ title: x.title, tmdb: String(x.tmdb), type: x.type, year: String(x.year || ""), poster: posterOk(x.poster) ? x.poster : "" })))]],
-          action === "unhide" ? `${what} (didn't watch)` : `${what} (not interested)`, i === 0 ? { undo: true } : {});
+          action === "unhide" ? `${what} (didn't watch)` : `${what} (not interested)`, i === 0 ? { undo: true } : {}); }
   } catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} hsRerender(); renderSuggestCount(); if (!ex.undone) alertBox(`Couldn't update ${esc(what)}: ${esc(ex.message)}`); }
 }
 document.querySelectorAll("[data-hsb]").forEach(b => b.onclick = () => {
@@ -8585,21 +8588,54 @@ function renderImport() {
     const go = $("#imp-go"); go.disabled = true; go.textContent = "Sending…";
     // Big histories go in parts (GitHub issues have a size limit); each part saves on its own.
     const parts = [];
-    if (useDates) for (let i = 0; i < p.dates.length; i += 150) parts.push({ dates: p.dates.slice(i, i + 150).map(({ label, ...x }) => x), seen: [] });
-    if (useSeen) for (let i = 0; i < p.seen.length; i += 120) parts.push({ dates: [], seen: p.seen.slice(i, i + 120).map(x => ({ title: x.title, type: x.type, year: x.last.slice(0, 4), ...(x.seasons ? { seasons: x.seasons } : {}) })) });
-    if (useSs) for (let i = 0; i < p.seasonUpd.length; i += 400) parts.push({ dates: [], seen: [], seasons: p.seasonUpd.slice(i, i + 400) });
+    if (useDates) for (const b of sizeBatches(p.dates.map(({ label, ...x }) => x), 300)) parts.push({ dates: b, seen: [] });
+    if (useSeen) for (const b of sizeBatches(p.seen.map(x => ({ title: x.title, type: x.type, year: x.last.slice(0, 4), ...(x.seasons ? { seasons: x.seasons } : {}) })), IMPORT_SEEN_MAX)) parts.push({ dates: [], seen: b });
+    if (useSs) for (const b of sizeBatches(p.seasonUpd, 500)) parts.push({ dates: [], seen: [], seasons: b });
     try {
-      for (const [n, part] of parts.entries())
-        await submitIssue(`Import history: part ${n + 1} of ${parts.length}`, null, [["Source", "Netflix"], ["Items", JSON.stringify(part)]],
-          `importing history (${n + 1}/${parts.length}: ${part.dates.length ? plural(part.dates.length, "date") : part.seen.length ? plural(part.seen.length, "Seen it title") : `seasons for ${plural(part.seasons.length, "show")}`})`);
+      const jobs = parts.map((part, n) => ({ title: `Import history: part ${n + 1} of ${parts.length}`, fields: [["Source", "Netflix"], ["Items", JSON.stringify(part)]],
+        desc: `importing history (${n + 1}/${parts.length}: ${part.dates.length ? plural(part.dates.length, "date") : part.seen.length ? plural(part.seen.length, "Seen it title") : `seasons for ${plural(part.seasons.length, "show")}`})` }));
+      const r = await pacedIssues(jobs, $("#imp-msg"), "part");
       impDlg.close();
-      alertBox(`Import sent in ${plural(parts.length, "part")}. Seen it titles are matched on TMDB as they save; anything that can't be matched is listed on its GitHub issue.`, true);
+      alertBox(r.stopped ? `Stopped after ${r.sent} of ${r.total} parts. Import the same file again later: what's already saved is skipped.`
+        : `Import sent in ${plural(parts.length, "part")}. Seen it titles are matched on TMDB as they save; anything that can't be matched is listed on its GitHub issue.`, true);
     } catch (ex) { go.disabled = false; go.textContent = "Import"; alertBox(`Couldn't send the import: ${esc(ex.message)}`); }
   };
 }
 $("#imp-link").onclick = () => { impPlan = null; $("#imp-file").value = ""; renderImport(); impDlg.showModal(); };
 $("#imp-file").onchange = async e => { const f = e.target.files[0]; if (!f) return; impPlan = readHistory(await f.text()); renderImport(); };
 impDlg.addEventListener("click", e => { if (e.target === impDlg) impDlg.close(); });
+
+// ---------- Paced saves for big imports ----------
+// Each save is a GitHub issue. A burst of them in a few seconds (especially from a new account) can look like spam to
+// GitHub's automatic checks, so imports send one batch, wait IMPORT_GAP, then the next, with a countdown and Cancel.
+// Closing the page stops the rest (what was sent stays saved).
+const IMPORT_GAP = 20000, IMPORT_SEEN_MAX = 150;      // the save script takes up to 150 Seen it titles per part
+let pacing = null;
+window.addEventListener("beforeunload", e => { if (pacing) { e.preventDefault(); e.returnValue = ""; } });
+async function pacedIssues(jobs, msgEl, what) {
+  if (pacing) throw new Error("Another import is still sending. Wait for it to finish first.");
+  const me = pacing = { cancel: false };
+  const show = html => { msgEl.hidden = false; msgEl.className = "msg info pace-msg"; msgEl.innerHTML = html; const c = msgEl.querySelector("[data-pacecancel]"); if (c) c.onclick = () => { me.cancel = true; }; };
+  const bar = n => `<div class="pace-bar"><i style="width:${Math.round(n / jobs.length * 100)}%"></i></div>`;
+  let sent = 0;
+  try {
+    for (const [n, j] of jobs.entries()) {
+      if (me.cancel) break;
+      show(`${bar(n)}Sending ${what} ${n + 1} of ${jobs.length}… <b>Keep this page open.</b>`);
+      await submitIssue(j.title, null, j.fields, j.desc);
+      sent++;
+      if (n < jobs.length - 1) for (let t = IMPORT_GAP / 1000; t > 0 && !me.cancel; t--) {
+        show(`${bar(n + 1)}Sent ${sent} of ${jobs.length}. Next in ${t}s · keep this page open (spacing the saves out keeps GitHub happy). <button class="link" type="button" data-pacecancel>Stop after this</button>`);
+        await new Promise(r => setTimeout(r, 1000));
+      }
+    }
+  } finally { pacing = null; }
+  msgEl.hidden = true;
+  return { sent, total: jobs.length, stopped: sent < jobs.length };
+}
+const sizeBatches = (items, maxN, maxChars = 50000) => { const out = []; let cur = [], size = 0;
+  for (const x of items) { const n = JSON.stringify(x).length + 1; if (cur.length && (size + n > maxChars || cur.length >= maxN)) { out.push(cur); cur = []; size = 0; } cur.push(x); size += n; }
+  if (cur.length) out.push(cur); return out; };
 
 // ---------- Letterboxd import / export ----------
 const lbxDlg = $("#lbx");
@@ -8698,15 +8734,13 @@ $("#lbx-go").onclick = async () => {
   if (!getToken()) { lbxDlg.close(); openDlg(addForm); return; }
   const btn = $("#lbx-go"), p = lbxParsed; btn.disabled = true;
   try {
-    const jobs = [...batches(p.diary).map(b => ["diary", b]), ...batches(p.watchlist).map(b => ["watchlist", b])];
-    let n = 0;
-    for (const [kind, items] of jobs) {
-      n++;
-      await submitIssue(`Import Letterboxd: ${kind} ${n} of ${jobs.length}`, null, [["Kind", kind], ["Items", JSON.stringify(items).replace(/#/g, "")]],
-        `Letterboxd ${kind} (${plural(items.length, "title")})`);
-    }
+    const raw = [...batches(p.diary).map(b => ["diary", b]), ...batches(p.watchlist).map(b => ["watchlist", b])];
+    const jobs = raw.map(([kind, items], n) => ({ title: `Import Letterboxd: ${kind} ${n + 1} of ${raw.length}`, fields: [["Kind", kind], ["Items", JSON.stringify(items).replace(/#/g, "")]],
+      desc: `Letterboxd ${kind} (${plural(items.length, "title")})` }));
+    const r = await pacedIssues(jobs, $("#lbx-msg"), "batch");
     lbxDlg.close();
-    alertBox(`Importing from Letterboxd in ${jobs.length === 1 ? "1 batch" : `${jobs.length} batches`}. It takes a few minutes; details like posters and genres fill in over the next day.`, true);
+    alertBox(r.stopped ? `Stopped after ${r.sent} of ${r.total} batches. Import the same files again later: what's already in WatchLog is skipped.`
+      : `Importing from Letterboxd in ${jobs.length === 1 ? "1 batch" : `${jobs.length} batches`}. It takes a few minutes; details like posters and genres fill in over the next day.`, true);
   } catch (ex) { handleGhError(ex, $("#lbx-msg")); } finally { btn.disabled = false; }
 };
 $("#lbx-link").onclick = openLetterboxd;
