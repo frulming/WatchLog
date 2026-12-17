@@ -1930,6 +1930,18 @@ def health():
         check(age <= 3, f"Streaming info hasn't updated in {'a while' if age == 999 else f'{age} days'}. "
                         "Check **Actions → Refresh streaming info** for errors.")
 
+    lv = load_json(LEAVING_JSON)
+    if lv and lv.get("services"):
+        try:
+            age = (today() - datetime.date.fromisoformat(lv.get("checked", ""))).days
+        except ValueError:
+            age = 999
+        if age > SA_STALE_DAYS:
+            why = (" The Streaming Availability API's monthly quota is used up; it'll pick up again after the quota resets "
+                   "(rapidapi.com → your Streaming Availability subscription shows when).") if lv.get("blocked_until") else \
+                  " Check **Actions → Refresh streaming info → What's leaving** for errors."
+            problems.append(f"Leaving soon was last checked {lv.get('checked') or 'never'}.{why}")
+
     jf = load_json(JELLYFIN_JSON)
     if jf:
         try:
@@ -3073,25 +3085,61 @@ def theaters(only_missing=False):
 
 
 # ---------- Leaving soon / arriving soon ----------
-# Services don't tell TMDB when titles leave, so this uses the Streaming Availability API (free key on RapidAPI,
-# 100 requests a day; this uses ~10–30 a day). Saved to data/leaving.json: what's leaving your services in the next
+# Services don't tell TMDB when titles leave, so this uses the Streaming Availability API (free BASIC key on RapidAPI:
+# 1,000 requests a month, hard limit; a full check is ~75 requests, every 5 days ≈ 450 a month). Saved to data/leaving.json: what's leaving your services in the next
 # LEAVING_DAYS days, plus what's arriving (used by the To Watch calendar). Without the key it does nothing.
 LEAVING_JSON = os.path.join(DATA, "leaving.json")
 SA_KEY = os.environ.get("STREAMING_AVAILABILITY_KEY", "").strip()
 SA_HOST = "streaming-availability.p.rapidapi.com"
 LEAVING_DAYS = 30          # the API allows at most 31 days ahead
 LEAVING_MAX_PAGES = 8       # per service and change type (25 titles a page)
-SA_BUDGET = 40              # requests per check
-LEAVING_EVERY_DAYS = 3      # check every 3 days (dates are known 30 days ahead), not on every run
-SA_MONTH_CAP = 400          # stop for the month after this many requests, to stay inside the free plan
+SA_BUDGET = 80              # requests per check (a full check of your services is ~75)
+LEAVING_EVERY_DAYS = 5      # check every 5 days (dates are known 30 days ahead), not on every run
+SA_MONTH_CAP = 900          # safety cap per calendar month; the plan itself allows 1,000 (it resets on your subscription date)
+SA_BLOCK_DAYS = 3           # when the API says the quota is used up, wait this long before trying again
+SA_STALE_DAYS = 7           # mention it in the health check once Leaving soon is older than this
+SA_SEED_USAGE = {"2026-12": 1000}   # December's quota was used up before the counter existed; don't try again before it resets
+
+
+class SaQuota(Exception):
+    """The API refused because the plan's quota (or rate limit) is used up."""
 SA_OPTION_TYPES = {"subscription", "free"}
 
 
 def sa(path, **params):
     url = f"https://{SA_HOST}{path}?" + urllib.parse.urlencode({k: v for k, v in params.items() if v not in (None, "")})
     req = urllib.request.Request(url, headers={"X-RapidAPI-Key": SA_KEY, "X-RapidAPI-Host": SA_HOST, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            raise SaQuota("HTTP 429: quota or rate limit used up") from e
+        if e.code == 403:
+            try:
+                body = e.read().decode("utf-8", "replace")
+            except Exception:
+                body = ""
+            if re.search(r"quota|exceeded|limit|upgrade", body, re.I):
+                raise SaQuota(f"HTTP 403: {body[:160]}") from e
+            raise urllib.error.HTTPError(e.url, e.code, body[:200] or e.reason, e.headers, None) from e
+        raise
+
+
+def sa_save_state(prev, **changes):
+    """Write leaving.json's bookkeeping (usage, blocked-until) without touching the titles."""
+    prev.update(changes)
+    with open(LEAVING_JSON, "w", encoding="utf-8") as f:
+        json.dump(prev, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
+def sa_usage(prev):
+    """This calendar month's request count, starting from the seed for months before the counter existed."""
+    usage = dict(SA_SEED_USAGE)
+    for k, v in (prev.get("usage") or {}).items():
+        usage[k] = max(int(v or 0), usage.get(k, 0))
+    return usage
 
 
 def sa_catalogs(mine):
@@ -3135,23 +3183,41 @@ def leaving():
     # Keep the API usage low: every few days, and never past the monthly cap (each request is counted in leaving.json).
     prev = load_json(LEAVING_JSON) or {}
     month = today().strftime("%Y-%m")
-    month_used = (prev.get("usage") or {}).get(month, 0)
+    usage = sa_usage(prev)
+    month_used = usage.get(month, 0)
     try:
         age = (today() - datetime.date.fromisoformat(prev.get("checked", ""))).days
     except ValueError:
         age = 999
+    blocked = prev.get("blocked_until", "")
+    if blocked and blocked > today().isoformat() and "--force" not in sys.argv:
+        print(f"Leaving soon: the API said the quota is used up; trying again on {blocked}. (Last checked {prev.get('checked') or 'never'}.)")
+        return
     if "--force" not in sys.argv and age < LEAVING_EVERY_DAYS:
         split_leaving_posters(prev)
         print(f"Leaving soon: checked {age} day(s) ago; next check in {LEAVING_EVERY_DAYS - age} day(s). ({month_used} API requests this month.)")
         return
     if month_used + SA_BUDGET > SA_MONTH_CAP:
-        print(f"Leaving soon: {month_used} API requests used this month (cap {SA_MONTH_CAP}); waiting for next month.")
+        print(f"Leaving soon: {month_used} API requests used this month (cap {SA_MONTH_CAP}); waiting for next month. (Last checked {prev.get('checked') or 'never'}.)")
         return
+    keep_usage = {k: v for k, v in usage.items() if k >= (today() - datetime.timedelta(days=62)).strftime("%Y-%m")}
+
+    def quota_hit(e, used):
+        keep_usage[month] = month_used + used        # the plan resets on the subscription date, not the 1st: just retry in a few days
+        until = (today() + datetime.timedelta(days=SA_BLOCK_DAYS)).isoformat()
+        sa_save_state(prev, usage=keep_usage, blocked_until=until)
+        print(f"Leaving soon: the Streaming Availability API says the quota is used up ({e}). Stopped; trying again on {until}. "
+              f"(Last checked {prev.get('checked') or 'never'}.)")
     settings = load_settings()
     mine = {norm(x) for x in settings.get("services", [])}
     try:
         cats = sa_catalogs(mine)
+    except SaQuota as e:
+        quota_hit(e, 1)
+        return
     except Exception as e:
+        keep_usage[month] = month_used + 1
+        sa_save_state(prev, usage=keep_usage)
         sys.exit(f"Streaming Availability API didn't answer: {e}")
     if not cats:
         print("None of your services are covered by the Streaming Availability API.")
@@ -3160,10 +3226,14 @@ def leaving():
     start, end = int(now.timestamp()), int((now + datetime.timedelta(days=LEAVING_DAYS)).timestamp())
     # One service at a time: the API refuses the whole request if any service in it doesn't support the change type
     # (dates aren't tracked for every service), so asking for them together could return nothing at all.
-    out, used, notes = {"leaving": [], "arriving": []}, 1, []
+    out, used, notes, stop = {"leaving": [], "arriving": []}, 1, [], None
     for change, bucket in (("expiring", "leaving"), ("upcoming", "arriving")):
+        if stop:
+            break
         seen = set()
         for cat, svc_name in cats.items():
+            if stop:
+                break
             cursor = ""
             for _ in range(LEAVING_MAX_PAGES):
                 if used >= SA_BUDGET:
@@ -3173,6 +3243,10 @@ def leaving():
                     res = sa("/changes", country=WATCH_REGION.lower(), change_type=change, item_type="show",
                              catalogs=cat, **{"from": start}, to=end, order_direction="asc",
                              include_unknown_dates="false", cursor=cursor)
+                except SaQuota as e:
+                    used += 1
+                    stop = e
+                    break
                 except urllib.error.HTTPError as e:
                     used += 1
                     msg = ""
@@ -3212,6 +3286,10 @@ def leaving():
                 cursor = res["nextCursor"]
                 time.sleep(0.3)
             time.sleep(0.2)
+    if stop:
+        # A half-finished check would make Leaving soon look emptier than it is: keep the last full list.
+        quota_hit(stop, used)
+        return
     for b in out.values():
         b.sort(key=lambda x: (x["date"], x["title"].casefold()))
     # The services' poster links are long signed URLs: they go in their own file, which the page loads after it's up.
@@ -3220,9 +3298,8 @@ def leaving():
         json.dump({"checked": today().isoformat(), "posters": posters}, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
     with open(LEAVING_JSON, "w", encoding="utf-8") as f:
-        usage = {k: v for k, v in (prev.get("usage") or {}).items() if k >= (today() - datetime.timedelta(days=62)).strftime("%Y-%m")}
-        usage[month] = month_used + used
-        json.dump({"checked": today().isoformat(), "days": LEAVING_DAYS, "services": sorted(set(cats.values())), "requests": used, "usage": usage,
+        keep_usage[month] = month_used + used
+        json.dump({"checked": today().isoformat(), "days": LEAVING_DAYS, "services": sorted(set(cats.values())), "requests": used, "usage": keep_usage,
                    "notes": list(dict.fromkeys(notes)), **out},
                   f, indent=1, ensure_ascii=False)
         f.write("\n")
