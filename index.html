@@ -44,9 +44,11 @@
   @media (max-width: 1180px) {   /* not enough room beside it: title on top, tools centered below */
     header { grid-template-columns: 1fr; }
     header > div:first-child, header .head-tools { grid-column: 1; }
+    header > div:first-child { display: none; }      /* the title is screen-reader only now: no empty row */
     header .head-tools { justify-self: center; }
   }
   h1 { font-size: 26px; margin: 0; letter-spacing: -0.01em; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .sub { color: var(--text-secondary); margin: 4px 0 0; font-size: 14px; }
   .head-tools { display: flex; align-items: center; gap: 10px; }
   select, input { font: inherit; }
@@ -465,6 +467,10 @@
   .tw-end { font-size: 11px; color: var(--text-secondary); white-space: nowrap; } .tw-end.late { color: #e5484d; }
   .pace-msg { display: block; } .pace-bar { height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; margin-bottom: 6px; }
   .pace-bar i { display: block; height: 100%; background: var(--series-1); transition: width .3s; }
+  .dt-where { margin-top: 18px; } .dt-where h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 8px; }
+  .dt-where-svcs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .dt-where .svc.on { background: color-mix(in srgb, var(--series-1) 22%, transparent); border-color: var(--series-1); }
+  .dt-where .svc.other { opacity: .75; } .dt-where-none { margin: 0; font-size: 14px; }
   .tw-ssl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; }
   .pu-h { margin: 0 0 10px; font-size: 15px; } .pu-h small { font-weight: 400; color: var(--text-secondary); font-size: 12px; margin-left: 6px; }
   .pu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
@@ -1482,7 +1488,7 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>WatchLog</h1>
+      <h1 class="sr-only">WatchLog</h1>
     </div>
     <div class="head-tools">
       <div class="gsearch">
@@ -6614,7 +6620,7 @@ async function loadDataNow() {
   if (text === lastText && (movies.length || seasons.length)) return lastText;
   // New data: the extra files loaded on demand (details for Franchise/Awards/Leaving titles, "More like this",
   // Jellyfin posters, Milestones) may be newer too, so fetch them again the next time they're needed.
-  if (lastText) { extraState = ""; seenDState = ""; simState = ""; ppState = ""; milesState = ""; altPosters = null; }
+  if (lastText) { extraState = ""; seenDState = ""; whereState = ""; simState = ""; ppState = ""; milesState = ""; altPosters = null; }
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -7334,6 +7340,35 @@ function loadSimilar() {
     simState = "done";
   })();
 }
+// data/where.json: where each title with saved details streams ("movie/123" → services, JustWatch link, checked).
+let whereData = {}, whereState = "", whereP = null;
+function loadWhere() {
+  if (whereState === "done") return Promise.resolve();
+  if (whereState === "loading" && whereP) return whereP;
+  whereState = "loading";
+  return whereP = (async () => { try { whereData = JSON.parse(await fetchText("data/where.json") || "{}") || {}; } catch { whereData = {}; } whereState = "done"; })();
+}
+// "Where to watch" in the details window: your services first (✓), then the rest; "not streaming" when nowhere.
+function whereHTML(i, d, stream, tv) {
+  const mine = myServices(), tm = String(d.tmdb || "").match(/^(movie|tv)\/(\d+)$/) ? d.tmdb : (/^\d+$/.test(String(i.tmdb || "")) ? `${tv ? "tv" : "movie"}/${i.tmdb}` : "");
+  const w = tm ? whereData[tm] : null, seenE = /^\d+$/.test(String(i.tmdb || "")) ? hiddenFind("seen", String(i.tmdb), tv ? "TV" : "Movie") : null;
+  let svcs = null, link = "", when = "";
+  if (stream && stream.streaming) { svcs = stream.streaming; link = stream.link || ""; when = stream.checked ? isoOf(stream.checked) : ""; }
+  if (w && (!svcs || (w.d || "") >= when)) { svcs = w.s || []; link = w.l || link; when = w.d || when; }
+  if (!svcs && seenE && seenE.s_d) { svcs = seenE.s || []; when = seenE.s_d; }
+  const jf = hasJellyfin() && (jellyfin.items || {})[jfKey({ imdb: pick0(i, d, "imdb"), title: i.title, year: String(i.year || "").slice(0, 4) })];
+  const list = [...new Set([...(jf ? [JF] : []), ...(svcs || []).map(canonService)])];
+  const yours = list.filter(sv => sv === JF || mine.has(sv.toLowerCase())), others = list.filter(sv => !yours.includes(sv));
+  const jw = link || (tm ? `https://www.themoviedb.org/${tm}/watch` : "");
+  const jwA = jw ? ` · <a href="${esc(jw)}" target="_blank" rel="noopener">${list.length ? "all options" : svcs === null ? "see" : "rent or buy"} on JustWatch</a>` : "";
+  let body;
+  if (svcs === null && !jf) body = `<p class="tiny">${whereState === "done" ? "Checking where it streams, ready after the next daily refresh." : "Loading…"}${jwA}</p>`;
+  else if (!list.length) body = `<p class="dt-where-none">Not streaming right now${jwA}</p>`;
+  else body = `<div class="dt-where-svcs">${yours.map(sv => `<span class="svc on">${esc(sv)} ✓</span>`).join("")}${others.map(sv => `<span class="svc other">${esc(sv)}</span>`).join("")}</div>
+    <p class="tiny">${yours.length ? "✓ = one of your services" : "Not on any of your services"}${when ? ` · checked ${esc(fmtDate(parseISO(when), true))}` : ""}${jwA}</p>`;
+  return `<div class="dt-where"><h3>Where to watch</h3>${body}</div>`;
+}
+const pick0 = (i, d, k) => i[k] || d[k] || "";
 const simOf = items => { for (const x of items) { const v = simData[detailKey(x)]; if (v && v.length) return v; } return []; };
 // data/leaving-posters.json: posters for Leaving soon, fetched once the page is showing (they're big signed links).
 // data/play-posters.json: posters for the Watched on Jellyfin queue (a small file; the full extra details load only when you open one).
@@ -7513,6 +7548,7 @@ function openDetail(i) {
   lastDetail = i;
   if (needExtra(i) && extraState !== "loading") loadExtraDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   if (!simState) loadSimilar().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
+  if (!whereState) loadWhere().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   if (needSeenDetails(i) && seenDState !== "loading") loadSeenDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   const { tv, logs, listed, sugg } = related(i);
   const all = [i, ...logs, listed, sugg].filter(Boolean);
@@ -7627,6 +7663,7 @@ function openDetail(i) {
         <button class="pick-tile" type="button" data-dsim="${n}" title="${esc(c.t)}${c.y ? ` (${c.y})` : ""}">${c.p ? `<img src="${esc(c.p)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(c.t)}</span>`}
         ${simSeen(c) ? `<span class="lcheck" title="Seen">✓</span>` : ""}<span class="pick-t">${esc(c.t)}${c.y ? ` <small>${esc(c.y)}</small>` : ""}</span></button>
         ${editable && !simSeen(c) && !towatch.some(t => (t.tmdb && t.tmdb === c.id) || normTitle(t.title) === normTitle(c.t)) ? `<button class="ps-add" type="button" data-dsimadd="${n}">+ To Watch</button>` : ""}</div>`).join("")}</div></div>` : ""}
+    ${whereHTML(i, d, stream, tv)}
     ${d.tmdb || d.plot ? `<p class="credit">Plot, cast and trailers from <a href="https://www.themoviedb.org/${esc(d.tmdb || "")}" target="_blank" rel="noopener">TMDB</a>.</p>` : ""}`;
 
   const box = $("#detail-body"), close = () => detailDlg.close();
