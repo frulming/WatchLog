@@ -105,6 +105,12 @@ jobs:
           WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
         run: python scripts/watchlog.py --rewatch
 
+      - name: Chicago rep theaters (To Watch → On the big screen)
+        continue-on-error: true
+        env:
+          WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}
+        run: python scripts/watchlog.py --rep-theaters
+
       - name: Famous lists (Lists → Milestones, monthly)
         continue-on-error: true
         env:
