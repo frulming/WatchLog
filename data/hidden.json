@@ -34,7 +34,11 @@
     "HBO Max",
     "Spectrum On Demand"
    ],
-   "imdb": "tt3581920"
+   "imdb": "tt3581920",
+   "seasons": [
+    1
+   ],
+   "rating": 9.0
   },
   {
    "tmdb": "106",
