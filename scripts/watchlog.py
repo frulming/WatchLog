@@ -971,7 +971,7 @@ def add_towatch(form):
         raise Problem(f"{title} is already on your To Watch list.")
     tmdb_id = form.get("TMDB ID", "").strip()
     r = [title, typ, year, form.get("Notes", ""), today().isoformat(), imdb_id, tmdb_id if tmdb_id.isdigit() else "", "", "", "", "",
-         "", parse_priority(form.get("Priority", "")), "", "", ",".join(map(str, parse_seasons(form.get("Seen Seasons", ""))))]
+         "", parse_priority(form.get("Priority", "")), "", "", seen_seasons_cell(form.get("Seen Seasons", ""))]
     info = refresh_row(r)
     rows.append(r)
     write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
@@ -993,7 +993,7 @@ def edit_towatch(form):
     imdb_id = parse_imdb(form.get("IMDb Link", ""))
     r = [title, typ, year, form.get("Notes", ""), old[4], imdb_id, old[6], old[7], old[8], old[9], old[10],
          old[11], parse_priority(form.get("Priority", old[12])), old[13], old[14],
-         ",".join(map(str, parse_seasons(form["Seen Seasons"]))) if "Seen Seasons" in form else old[15]]
+         seen_seasons_cell(form["Seen Seasons"]) if "Seen Seasons" in form else old[15]]
     # A different title, type, year or IMDb link means a different match: look it up from scratch.
     if (norm(title) != norm(old[0]) or typ != old[1] or year != old[2] or imdb_id != old[5]):
         r[6] = r[7] = r[8] = r[9] = r[11] = r[13] = r[14] = ""
@@ -1004,7 +1004,10 @@ def edit_towatch(form):
     rows[i] = r
     write_csv(TOWATCH_CSV, TOWATCH_HEADER, rows)
     if "Seen Seasons" in form and r[15] != old[15]:
-        return f"✅ **{title}**: seasons seen " + (f"S{r[15].replace(',', ', S')}" if r[15] else "cleared") + "."
+        seen = [t for t in r[15].split(",") if t.isdigit()]
+        skip = [t[1:] for t in r[15].split(",") if t.startswith("x")]
+        return (f"✅ **{title}**: seasons seen " + (f"S{', S'.join(seen)}" if seen else "cleared")
+                + (f"; skipped S{', S'.join(skip)}" if skip else "") + ".")
     return f"✅ Updated **{title}** on To Watch." + note
 
 
@@ -1470,6 +1473,14 @@ def parse_seasons(raw):
     return out
 
 
+def seen_seasons_cell(raw):
+    """To Watch's Seen Seasons cell: '1, x2' → '1,x2' (plain = seen; x = skipped, i.e. not finishing it)."""
+    toks = re.split(r"[\s,;]+", str(raw or ""))
+    seen = parse_seasons([t for t in toks if t.isdigit()])
+    skip = [k for k in parse_seasons([t[1:] for t in toks if re.fullmatch(r"[xX]\d+", t)]) if k not in seen]
+    return ",".join([str(k) for k in seen] + [f"x{k}" for k in skip])
+
+
 def rate_seen(form):
     """Set (or clear) the rating on a title in your Seen it list. Not counted toward any year."""
     tid = (form.get("TMDB ID", "") or "").strip()
@@ -1494,9 +1505,17 @@ def rate_seen(form):
             hit["seasons"] = ss
         else:
             hit.pop("seasons", None)
+        sk = []
+        if "Skipped" in form:              # seasons you're not finishing: count as done with (no "pick up" nudge)
+            sk = [k for k in parse_seasons(form.get("Skipped")) if k not in ss]
+            if sk:
+                hit["skip"] = sk
+            else:
+                hit.pop("skip", None)
         if "Rating" not in form:
             save_hidden(hidden)
-            return f"✅ **{title}**: seen " + (f"season{'s' if len(ss) > 1 else ''} {', '.join(map(str, ss))}." if ss else "(seasons cleared).")
+            return (f"✅ **{title}**: seen " + (f"season{'s' if len(ss) > 1 else ''} {', '.join(map(str, ss))}" if ss else "(seasons cleared)")
+                    + (f"; skipped {', '.join(map(str, sk))}" if sk else "") + ".")
     if rating:
         hit["rating"] = rating
     else:
