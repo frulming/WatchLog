@@ -158,6 +158,7 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Poster quick actions | Hover a poster on a computer (long-press on a phone) for ＋ To Watch, ✓ Log it / ↻ Log again and 🚫 Not interested. Works on Movies/TV/To Watch posters, Suggested, New this week, Leaving soon, More like this, people and Milestones. The ⋯ menu still has the rest. |
 | Loading placeholders and empty states | Gray rows/posters while lists load. Empty lists say why and give you a button for the next step. |
 | Phone-sized buttons | On phones every button and field is at least 44px tall, with a little more space between rows. |
+| Skip a season | In a show's details, tap a season chip to cycle **seen ✓ → skipped → clear**. A skipped season (one you're not finishing) counts as done with: the show stops showing up under *Pick up where you left off*, and labels read e.g. "S1 of 2 · skipped S2". Works on Seen it shows and To Watch shows. |
 | Poster wall: all of the year | Under the last month on the Overview poster wall, **All of 2026** opens the whole year on one wall: dated titles in the order you watched them, then the ones with no date. Follows the All / Movies / TV filter |
 | Find duplicates | **Fix-ups → Duplicates**: the same movie logged twice (not marked Rewatch, or on the same date) or the same season logged twice. Edit, delete, or mark *Not a duplicate* |
 | Better suggestions | Titles you rate **4★ or more on your Seen it list** are used for Suggested, alongside your log |

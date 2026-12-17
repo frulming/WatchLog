@@ -410,6 +410,7 @@
   .dt-seasons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; width: 100%; }
   .ss-chip { font: inherit; font-size: 12px; padding: 2px 10px; border-radius: 12px; border: 1px solid var(--border); background: none; color: var(--text-primary); cursor: pointer; }
   .ss-chip.on { background: var(--series-1); border-color: var(--series-1); color: var(--accent-ink); }
+  .ss-chip.skip { color: var(--text-secondary); text-decoration: line-through; border-style: dashed; }
   .pu { margin-top: 16px; }
   .tw-grp td { padding: 14px 4px 6px !important; border-bottom: 1px solid var(--border); }
   #tw-grid .tw-grp { grid-column: 1 / -1; padding: 6px 0 0; }
@@ -2326,7 +2327,8 @@ function toToWatch(text) {
     streaming: [...new Set(get("streaming").split(";").map(x => canonService(x)).filter(Boolean))], checked: parseISO(get("checked")),
     runtime: parseInt(get("runtime"), 10) || null, next: /next up/i.test(get("priority")),
     newOn: get("new on").split(";").map(x => canonService(x)).filter(Boolean), newSince: parseISO(get("new since")),
-    seenSeasons: [...new Set(get("seen seasons").split(/[^\d]+/).map(Number).filter(n => n > 0 && n < 100))].sort((a, b) => a - b),
+    seenSeasons: [...new Set(get("seen seasons").split(/[\s,;]+/).filter(t => /^\d+$/.test(t)).map(Number).filter(n => n > 0 && n < 100))].sort((a, b) => a - b),
+    skipSeasons: [...new Set(get("seen seasons").split(/[\s,;]+/).filter(t => /^x\d+$/i.test(t)).map(t => +t.slice(1)).filter(n => n > 0 && n < 100))].sort((a, b) => a - b),
     row, orig: { "Title": get("title"), "Type": get("type"), "Year": get("year") },
   }));
 }
@@ -4753,7 +4755,7 @@ const unrSkipped = () => new Set([...(settings.unratedSkip || []), ...(() => { t
 function unratedRows(noFilter) {
   const skip = unrSkipped();
   let rows = hiddenLists().seen.filter(e => !(Number.isFinite(+e.rating) && +e.rating > 0) && !skip.has(String(e.tmdb)))
-    .map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: null, seasons: e.seasons, of: e.of, svc: hsSvc(e), checked: !!e.s_d }));
+    .map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: null, seasons: e.seasons, skip: e.skip, of: e.of, svc: hsSvc(e), checked: !!e.s_d }));
   if (!noFilter) rows = hsFilterRows(svcFilterRows(rows, unrSvc), "unrated");
   const by = { title: (a, b) => (a.title || "").localeCompare(b.title || ""), movies: (a, b) => (a.type === "TV") - (b.type === "TV"), tv: (a, b) => (b.type === "TV") - (a.type === "TV") }[unrSort];
   if (by) rows = rows.map((x, i) => [x, i]).sort((p, q) => by(p[0], q[0]) || p[1] - q[1]).map(p => p[0]);
@@ -4821,31 +4823,40 @@ async function rateUnrated(x, r) {
 // hidden.json keeps which seasons you saw ("seasons") and how many the show has ("of", from TMDB).
 const ssRange = ss => { const a = [...ss].sort((x, y) => x - y), out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(i === j ? `${a[i]}` : `${a[i]}–${a[j]}`); i = j; } return out.join(", "); };
 function seasonsLabel(x) {
-  const ss = x.seasons || [], of = +x.of || 0;
-  if (!ss.length) return "Seasons ?";
+  const ss = x.seasons || [], sk = x.skip || [], of = +x.of || 0;
+  if (!ss.length) return sk.length ? `Skipped S${ssRange(sk)}` : "Seasons ?";
   if (of && ss.length >= of && ss.includes(of)) return of === 1 ? "All" : `All ${of}`;
-  return `S${ssRange(ss)}${of ? ` of ${of}` : ""}`;
+  return `S${ssRange(ss)}${of ? ` of ${of}` : ""}${sk.length ? ` · skipped S${ssRange(sk)}` : ""}`;
 }
 const seasonsBadge = x => x.type === "TV" ? `<span class="ss-badge" title="Seasons you've seen">${esc(seasonsLabel(x))}</span>` : "";
-const nextSeason = x => { const ss = x.seasons || [], of = +x.of || 0; if (!ss.length || !of) return 0; const n = Math.max(...ss) + 1; return n <= of ? n : 0; };
-async function saveSeenSeasons(t, list) {
+// Next season to watch: past the last one seen or skipped (a skipped season counts as done with).
+const nextSeason = x => { const ss = x.seasons || [], sk = x.skip || [], of = +x.of || 0; if (!ss.length || !of) return 0;
+  const done = new Set([...ss, ...sk]); let n = Math.max(...done) + 1; while (done.has(n)) n++; return n <= of ? n : 0; };
+// Season chips cycle: not seen → seen ✓ → skipped → not seen.
+function ssChip(k, ss, sk, attr) {
+  const st = ss.has(k) ? "on" : sk.has(k) ? "skip" : "";
+  return `<button type="button" class="ss-chip${st ? " " + st : ""}" ${attr}="${k}" aria-pressed="${!!st}" title="${st === "on" ? `S${k} seen · tap to mark skipped` : st === "skip" ? `S${k} skipped (not finishing it) · tap to clear` : `Tap if you've seen S${k}`}">S${k}${st === "on" ? " ✓" : ""}</button>`;
+}
+const ssCycle = (k, ss, sk) => { if (ss.has(k)) { ss.delete(k); sk.add(k); } else if (sk.has(k)) sk.delete(k); else ss.add(k); };
+const ssSorted = set => [...set].sort((a, b) => a - b);
+async function saveSeenSeasons(t, list, skip = t.skip || []) {
   if (!getToken()) { openDlg(addForm); return; }
   const p = hidPending(), before = JSON.stringify(p);
-  p.seasons = (p.seasons || []).filter(e => e.tmdb !== t.tmdb); p.seasons.push({ tmdb: t.tmdb, s: list, t: Date.now() }); saveHidPending(p);
-  t.seasons = list;
+  p.seasons = (p.seasons || []).filter(e => e.tmdb !== t.tmdb); p.seasons.push({ tmdb: t.tmdb, s: list, k: skip, t: Date.now() }); saveHidPending(p);
+  t.seasons = list; t.skip = skip;
   if (detailDlg.open && lastDetail) openDetail(lastDetail);
   renderUnrated(); renderHidSecs(); if (["tv", "movies"].includes(state.view)) renderWatchingMovies();
-  try { await submitIssue(`Rate seen: ${t.title} (seasons)`, null, [["Title", t.title], ["TMDB ID", t.tmdb], ["Type", "TV"], ["Seasons", list.join(",")]],
-    list.length ? `${t.title}: seen S${ssRange(list)}` : `${t.title}: seasons cleared`); }
+  try { await submitIssue(`Rate seen: ${t.title} (seasons)`, null, [["Title", t.title], ["TMDB ID", t.tmdb], ["Type", "TV"], ["Seasons", list.join(",")], ["Skipped", skip.join(",")]],
+    (list.length ? `${t.title}: seen S${ssRange(list)}` : `${t.title}: seasons cleared`) + (skip.length ? ` · skipped S${ssRange(skip)}` : "")); }
   catch (ex) { try { saveHidPending(JSON.parse(before)); } catch {} if (detailDlg.open && lastDetail) openDetail(lastDetail); alertBox(`Couldn't save the seasons for ${esc(t.title)}: ${esc(ex.message)}`); }
 }
 // Shows on Seen it you didn't finish: shown on the TV tab under Continue watching.
 function pickupShows() {
   const fromSeen = hiddenLists().seen.filter(e => e.type === "TV" && nextSeason(e))
-    .map(e => ({ kind: "hidden", type: "TV", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, seasons: e.seasons, of: e.of, date: e.date }));
+    .map(e => ({ kind: "hidden", type: "TV", title: e.title, year: e.year, tmdb: String(e.tmdb), poster: e.poster, seasons: e.seasons, skip: e.skip, of: e.of, date: e.date }));
   const have = new Set(fromSeen.map(x => normTitle(x.title)));
   const fromTw = towatch.filter(i => i.type === "TV" && i.seenSeasons.length && !have.has(normTitle(i.title)))      // To Watch shows with seasons marked seen
-    .map(i => ({ ...i, seasons: i.seenSeasons, of: +detailOf(i).seasons || 0, date: i.added ? isoOf(i.added) : "" })).filter(nextSeason);
+    .map(i => ({ ...i, seasons: i.seenSeasons, skip: i.skipSeasons, of: +detailOf(i).seasons || 0, date: i.added ? isoOf(i.added) : "" })).filter(nextSeason);
   return [...fromSeen, ...fromTw].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 }
 let pickupAll = false;
@@ -4942,7 +4953,7 @@ const hidSec = { seenit: { show: 24, sort: "recent", svc: "" }, notint: { show: 
 function hidSecRows(which, noFilter) {
   const h = hiddenLists();
   let rows = (which === "seenit" ? h.seen : h.dismissed).map(e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year,
-    tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, seasons: e.seasons, of: e.of, svc: hsSvc(e), checked: !!e.s_d }));
+    tmdb: String(e.tmdb), poster: e.poster, date: e.date, rating: Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, seasons: e.seasons, skip: e.skip, of: e.of, svc: hsSvc(e), checked: !!e.s_d }));
   if (which === "seenit") {
     if (!noFilter) rows = hsFilterRows(svcFilterRows(rows, hidSec.seenit.svc), "seenit");
     const by = { unrated: (a, b) => (a.rating != null) - (b.rating != null), rating: (a, b) => (b.rating || 0) - (a.rating || 0), title: (a, b) => (a.title || "").localeCompare(b.title || "") }[hidSec.seenit.sort];
@@ -6293,7 +6304,7 @@ function hiddenListsCalc() {
   }
   // Ratings you just changed (Seen it list) win over the saved ones until the save comes back.
   for (const r of p.rate || []) { const e = out.seen.find(x => String(x.tmdb) === r.tmdb); if (e) { const i = out.seen.indexOf(e); out.seen[i] = { ...e, rating: r.r || undefined }; } }
-  for (const r of p.seasons || []) { const i = out.seen.findIndex(x => String(x.tmdb) === r.tmdb); if (i >= 0) out.seen[i] = { ...out.seen[i], seasons: r.s }; }
+  for (const r of p.seasons || []) { const i = out.seen.findIndex(x => String(x.tmdb) === r.tmdb); if (i >= 0) out.seen[i] = { ...out.seen[i], seasons: r.s, ...(r.k ? { skip: r.k } : {}) }; }
   // Seen it: drops off once you log it. Not interested: drops off if it's on your To Watch list.
   const item = e => ({ kind: "hidden", type: e.type === "TV" ? "TV" : "Movie", title: e.title, year: e.year, tmdb: e.tmdb, poster: e.poster });
   // Quick first check by title, then the full match (so an import of thousands stays fast)
@@ -6402,25 +6413,24 @@ function renderHidden() {
 // Seasons seen on a To Watch show: for seasons you watched some time ago (no date, nothing logged). Saved on the
 // To Watch row ("Seen Seasons"); the list shows "S1 seen of 3" and the show stays on To Watch for the rest.
 function twSeasonsHTML(t, d) {
-  const ss = new Set(t.seenSeasons || []), of = +d.seasons || 0, n = Math.max(of, ...ss, 1) + (of ? 0 : 1);
-  return `<div class="dt-seasons tw-ss"><span class="tiny">Seasons seen</span>${Array.from({ length: n }, (_, k) => k + 1).map(k =>
-    `<button type="button" class="ss-chip${ss.has(k) ? " on" : ""}" data-twss="${k}" aria-pressed="${ss.has(k)}">S${k}</button>`).join("")}
-    <span class="tiny">already watched, no date needed · stays on To Watch</span></div>`;
+  const ss = new Set(t.seenSeasons || []), sk = new Set(t.skipSeasons || []), of = +d.seasons || 0, n = Math.max(of, ...ss, ...sk, 1) + (of ? 0 : 1);
+  return `<div class="dt-seasons tw-ss"><span class="tiny">Seasons</span>${Array.from({ length: n }, (_, k) => k + 1).map(k => ssChip(k, ss, sk, "data-twss")).join("")}
+    <span class="tiny">tap: seen ✓ → skipped → clear · no date needed</span></div>`;
 }
-const twSeenLabel = i => i.type === "TV" && i.seenSeasons && i.seenSeasons.length ? `S${ssRange(i.seenSeasons)} seen${+detailOf(i).seasons ? ` of ${+detailOf(i).seasons}` : ""}` : "";
-async function saveTwSeasons(i, list) {
+const twSeenLabel = i => i.type === "TV" && i.seenSeasons && i.seenSeasons.length ? `S${ssRange(i.seenSeasons)} seen${+detailOf(i).seasons ? ` of ${+detailOf(i).seasons}` : ""}${i.skipSeasons && i.skipSeasons.length ? ` · skipped S${ssRange(i.skipSeasons)}` : ""}` : "";
+async function saveTwSeasons(i, list, skip = i.skipSeasons || []) {
   if (!getToken()) { openDlg(addForm); return; }
-  const before = i.seenSeasons || [];
-  i.seenSeasons = list;
+  const before = i.seenSeasons || [], beforeSk = i.skipSeasons || [];
+  i.seenSeasons = list; i.skipSeasons = skip;
   if (detailDlg.open && lastDetail) openDetail(lastDetail);
   renderToWatch();
   try {
     await submitIssue(`Edit to watch: ${i.title}`, null,
       [["Title", i.title], ["Type", i.type], ["Year", i.year], ["Notes", i.notes], ["IMDb Link", /^tt\d+$/.test(i.imdb) ? i.imdb : ""],
-       ["Priority", i.next ? "Next up" : "none"], ["Seen Seasons", list.join(",")], ["Row", String(i.row)], ["Original", JSON.stringify(i.orig)]],
-      list.length ? `${i.title}: seen S${ssRange(list)}` : `${i.title}: seasons cleared`);
+       ["Priority", i.next ? "Next up" : "none"], ["Seen Seasons", [...list, ...skip.map(k => "x" + k)].join(",")], ["Row", String(i.row)], ["Original", JSON.stringify(i.orig)]],
+      (list.length ? `${i.title}: seen S${ssRange(list)}` : `${i.title}: seasons cleared`) + (skip.length ? ` · skipped S${ssRange(skip)}` : ""));
   } catch (ex) {
-    i.seenSeasons = before; if (detailDlg.open && lastDetail) openDetail(lastDetail); renderToWatch();
+    i.seenSeasons = before; i.skipSeasons = beforeSk; if (detailDlg.open && lastDetail) openDetail(lastDetail); renderToWatch();
     alertBox(`Couldn't save the seasons for ${esc(i.title)}: ${esc(ex.message)}`);
   }
 }
@@ -7737,7 +7747,7 @@ function detailRateTarget(i, { tv, logs, listed, d }) {
   if (!tm) return null;
   const type = tv ? "TV" : "Movie", e = hiddenFind("seen", tm, type);
   return { mode: "seen", tmdb: tm, type, title: i.title, year: String(i.year || d.year || "").slice(0, 4), poster: posterOk(i.poster) ? i.poster : (d.poster || ""),
-    rating: e && Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, onSeen: !!e, seasons: (e && e.seasons) || [], of: (e && +e.of) || +d.seasons || 0 };
+    rating: e && Number.isFinite(+e.rating) && +e.rating > 0 ? +e.rating : null, onSeen: !!e, seasons: (e && e.seasons) || [], skip: (e && e.skip) || [], of: (e && +e.of) || +d.seasons || 0 };
 }
 function detailRateHTML(t) {
   if (!t) return "";
@@ -7753,10 +7763,9 @@ function detailRateHTML(t) {
       <small class="dr-l">${label}${prev}</small>
       ${r != null && t.mode === "seen" ? `<button class="lnk dr-clear" type="button" data-drclear>clear</button>` : ""}</span>
     ${t.mode === "seen" && t.onSeen && t.type === "TV" ? (() => {
-      const ss = new Set(t.seasons || []), n = Math.max(t.of || 0, ...ss, 1) + (t.of ? 0 : 1);
-      return `<div class="dt-seasons" data-dseasons><span class="tiny">Seasons seen</span>${Array.from({ length: n }, (_, k) => k + 1).map(k =>
-        `<button type="button" class="ss-chip${ss.has(k) ? " on" : ""}" data-sschip="${k}" aria-pressed="${ss.has(k)}">S${k}</button>`).join("")}
-        <span class="tiny">${t.of ? "" : "season count not known yet · "}click to change</span></div>`; })() : ""}`;
+      const ss = new Set(t.seasons || []), sk = new Set(t.skip || []), n = Math.max(t.of || 0, ...ss, ...sk, 1) + (t.of ? 0 : 1);
+      return `<div class="dt-seasons" data-dseasons><span class="tiny">Seasons</span>${Array.from({ length: n }, (_, k) => k + 1).map(k => ssChip(k, ss, sk, "data-sschip")).join("")}
+        <span class="tiny">${t.of ? "" : "season count not known yet · "}tap: seen ✓ → skipped → clear</span></div>`; })() : ""}`;
 }
 function wireDetailRate(box, t, opened) {
   const w = box.querySelector("[data-drate]");
@@ -7775,9 +7784,9 @@ function wireDetailRate(box, t, opened) {
   const c = w.querySelector("[data-drclear]");
   if (c) c.onclick = () => saveDetailRate(t, null, opened);
   box.querySelectorAll("[data-sschip]").forEach(b => b.onclick = () => {
-    const k = +b.dataset.sschip, set = new Set(t.seasons || []);
-    set.has(k) ? set.delete(k) : set.add(k);
-    saveSeenSeasons(t, [...set].sort((a, b) => a - b));
+    const k = +b.dataset.sschip, set = new Set(t.seasons || []), sk = new Set(t.skip || []);
+    ssCycle(k, set, sk);
+    saveSeenSeasons(t, ssSorted(set), ssSorted(sk));
   });
 }
 async function saveDetailRate(t, r, opened) {
@@ -7945,9 +7954,9 @@ function openDetail(i, fromStep) {
   box.querySelectorAll("[data-trailer]").forEach(a => a.onclick = e => { if (playTrailer(a.href, i.title)) e.preventDefault(); });
   if (editable) wireDetailRate(box, detailRateTarget(i, { tv, logs, listed, d }), i);
   if (editable && listed && tv) box.querySelectorAll("[data-twss]").forEach(b => b.onclick = () => {
-    const k = +b.dataset.twss, set = new Set(listed.seenSeasons || []);
-    set.has(k) ? set.delete(k) : set.add(k);
-    saveTwSeasons(listed, [...set].sort((a, b) => a - b));
+    const k = +b.dataset.twss, set = new Set(listed.seenSeasons || []), sk = new Set(listed.skipSeasons || []);
+    ssCycle(k, set, sk);
+    saveTwSeasons(listed, ssSorted(set), ssSorted(sk));
   });
   box.querySelectorAll("[data-dedit]").forEach(b => b.onclick = () => { const [k, r] = b.dataset.dedit.split(":"); close(); closeOverlays(); openEdit(itemFrom(k, r)); });
   box.querySelectorAll("[data-dfinish]").forEach(b => b.onclick = () => { const x = seasons[+b.dataset.dfinish]; close(); closeOverlays(); openFinish(x.title, x.season, "Finished"); });
