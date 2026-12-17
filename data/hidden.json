@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "1562",
+   "title": "28 Weeks Later",
+   "type": "Movie",
+   "year": "2007",
+   "poster": "https://image.tmdb.org/t/p/w342/oix0aNv1lvW3nUGspUyvSIBlpbs.jpg",
+   "date": "2026-12-17",
+   "rating": 7.0
+  },
+  {
    "tmdb": "4020",
    "title": "8 Out of 10 Cats",
    "type": "TV",
@@ -24017,6 +24026,22 @@
   }
  ],
  "dismissed": [
+  {
+   "tmdb": "1702",
+   "title": "Death Machine",
+   "type": "Movie",
+   "year": "1995",
+   "poster": "https://image.tmdb.org/t/p/w342/vmDaabHFO4NvrEc6kT8aRMv9Rve.jpg",
+   "date": "2026-12-17"
+  },
+  {
+   "tmdb": "399894",
+   "title": "Daylight's End",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/nHVRzCZe3uHyh3DXhhMT9VcNyoX.jpg",
+   "date": "2026-12-17"
+  },
   {
    "tmdb": "1141182",
    "title": "Die Alone",
