@@ -939,6 +939,9 @@
   .starpick .sp-stars:focus-visible { outline: 2px solid var(--series-1); outline-offset: 3px; }
   .starpick .sp-val { font-size: 13px; color: var(--text-secondary); min-width: 44px; }
   .starpick .link { font-size: 13px; }
+  .starpick .sp-val b { display: block; font-size: 15px; color: var(--text-primary); font-weight: 600; } .starpick .sp-val small { font-size: 12px; }
+  .rate-field .starpick { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; background: var(--surface-0); gap: 14px; }
+  .rate-field .starpick .sp-stars { font-size: 32px; } .rate-field .starpick [data-spclear] { margin-left: auto; }
   @media (max-width: 560px) { .row2:has(.starpick) { grid-template-columns: 1fr; } }
   .field:has(.starpick) { position: relative; min-width: 0; }
   .rating-num { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
@@ -1985,23 +1988,21 @@
         <span class="tiny seen-hint" id="m-history" hidden></span></div>
       <div class="field" id="m-progress-field"><label for="m-progress">Progress</label>
         <select id="m-progress"><option value="Finished">Finished it</option><option value="Watching">Still watching (finish it later)</option></select></div>
-      <div class="row2" id="m-done">
-        <div class="field"><label for="m-rating">Rating <span class="hint">tap a star · left half for ½</span></label><input id="m-rating" class="rating-num" type="number" min="0" max="10" step="0.1" inputmode="decimal" tabindex="-1" aria-hidden="true"><div class="starpick" data-for="m-rating"></div></div>
-        <div class="field"><label for="m-date">Date watched</label><input id="m-date" type="date"></div>
+      <div class="field rate-field" id="m-done"><label for="m-rating">Rating <span class="hint">tap a star · left half for ½</span></label><input id="m-rating" class="rating-num" type="number" min="0" max="10" step="0.1" inputmode="decimal" tabindex="-1" aria-hidden="true"><div class="starpick" data-for="m-rating"></div></div>
+      <div class="row2">
+        <div class="field" id="m-date-wrap"><label for="m-date">Date watched</label><input id="m-date" type="date"></div>
+        <div class="field" id="m-started" hidden><label for="m-start">Started</label><input id="m-start" type="date"></div>
+        <div class="field"><label for="m-status">Watch status</label><select id="m-status"><option>New</option><option>Rewatch</option><option>Unsure</option></select></div>
       </div>
-      <div class="row2" id="m-started" hidden>
-        <div class="field"><label for="m-start">Started</label><input id="m-start" type="date"></div>
-        <div class="field"><span class="tiny" style="display:block;margin-top:26px">Rate it when you finish. It counts toward the day you finish it.</span></div>
-      </div>
+      <p class="tiny" id="m-started-tip" hidden>Rate it when you finish. It counts toward the day you finish it.</p>
       <div class="row2">
         <div class="field"><label for="m-year">Release year <span class="hint">optional</span></label><input id="m-year" inputmode="numeric" maxlength="4" placeholder="looked up if blank"></div>
-        <div class="field"><label for="m-status">Watch status</label><select id="m-status"><option>New</option><option>Rewatch</option><option>Unsure</option></select></div>
+        <div class="field"><label for="m-on">Watched on <span class="hint">optional</span></label><select id="m-on" class="on-select"></select></div>
       </div>
       <div class="row2">
         <div class="field"><label for="m-country">Country <span class="hint">optional</span></label><input id="m-country" maxlength="80" placeholder="looked up if blank" list="country-list"></div>
         <div class="field"><label for="m-imdb">IMDb link <span class="hint" id="m-imdb-hint">optional</span></label><input id="m-imdb" maxlength="200" autocomplete="off" placeholder="if lookup is wrong"></div>
       </div>
-<div class="field"><label for="m-on">Watched on <span class="hint">optional</span></label><select id="m-on" class="on-select"></select></div>
       <div class="field"><label for="m-note">Note <span class="hint">optional</span></label><textarea id="m-note" rows="2" maxlength="500" placeholder="Anything you want to remember: who you watched it with, what stood out…"></textarea></div>
       <p class="tiny">Tip: for remakes or shared titles, type the release year so the right version is matched.</p>
     </div>
@@ -2031,16 +2032,16 @@
           <select id="t-progress"><option value="Watching">Watching (just started)</option><option value="Finished">Finished</option><option value="Dropped">Dropped</option></select></div>
         <div class="field"><label for="t-start">Started</label><input id="t-start" type="date"></div>
       </div>
-      <div class="row2" id="t-done">
-        <div class="field"><label for="t-finish">Finished</label><input id="t-finish" type="date"></div>
-        <div class="field"><label for="t-rating">Rating <span class="hint" id="t-rating-hint">tap a star · left half for ½</span></label><input id="t-rating" class="rating-num" type="number" min="0" max="10" step="0.1" inputmode="decimal" tabindex="-1" aria-hidden="true"><div class="starpick" data-for="t-rating"></div></div>
+      <div class="field rate-field" id="t-done"><label for="t-rating">Rating <span class="hint" id="t-rating-hint">tap a star · left half for ½</span></label><input id="t-rating" class="rating-num" type="number" min="0" max="10" step="0.1" inputmode="decimal" tabindex="-1" aria-hidden="true"><div class="starpick" data-for="t-rating"></div></div>
+      <div class="row2">
+        <div class="field" id="t-finish-wrap"><label for="t-finish">Finished</label><input id="t-finish" type="date"></div>
+        <div class="field"><label for="t-status">Watch status</label><select id="t-status"><option>New</option><option>Rewatch</option><option>Unsure</option></select></div>
       </div>
       <div class="row2">
-        <div class="field"><label for="t-status">Watch status</label><select id="t-status"><option>New</option><option>Rewatch</option><option>Unsure</option></select></div>
+        <div class="field"><label for="t-on">Watched on <span class="hint">optional</span></label><select id="t-on" class="on-select"></select></div>
         <div class="field"><label for="t-country">Country <span class="hint">optional</span></label><input id="t-country" maxlength="80" placeholder="looked up if blank" list="country-list"></div>
       </div>
       <div class="field"><label for="t-imdb">IMDb link <span class="hint">optional, only if the lookup picks the wrong show</span></label><input id="t-imdb" maxlength="200" autocomplete="off" placeholder="https://www.imdb.com/title/tt…"></div>
-<div class="field"><label for="t-on">Watched on <span class="hint">optional</span></label><select id="t-on" class="on-select"></select></div>
       <div class="field"><label for="t-note">Note <span class="hint">optional</span></label><textarea id="t-note" rows="2" maxlength="500" placeholder="Anything you want to remember: who you watched it with, what stood out…"></textarea></div>
       <p class="tiny">Seasons count toward the year you finish them. Add the year the show first aired if there's more than one show with that name.</p>
     </div>
@@ -2082,10 +2083,8 @@
         <label><input type="radio" name="outcome" value="Dropped"><span>Dropped</span></label>
       </div>
     </div>
-    <div class="row2">
-      <div class="field"><label for="f-date">Date</label><input id="f-date" type="date"></div>
-      <div class="field"><label for="f-rating">Rating <span class="hint" id="f-rating-hint">tap a star · left half for ½</span></label><input id="f-rating" class="rating-num" type="number" min="0" max="10" step="0.1" inputmode="decimal" tabindex="-1" aria-hidden="true"><div class="starpick" data-for="f-rating"></div></div>
-    </div>
+    <div class="field rate-field"><label for="f-rating">Rating <span class="hint" id="f-rating-hint">tap a star · left half for ½</span></label><input id="f-rating" class="rating-num" type="number" min="0" max="10" step="0.1" inputmode="decimal" tabindex="-1" aria-hidden="true"><div class="starpick" data-for="f-rating"></div></div>
+    <div class="field"><label for="f-date">Date</label><input id="f-date" type="date"></div>
     <div class="field" id="f-on-field"><label for="f-on">Watched on <span class="hint">optional</span></label><select id="f-on" class="on-select"></select></div>
     <div class="field" id="f-mynote-field"><label for="f-mynote">Note <span class="hint">optional</span></label><textarea id="f-mynote" rows="2" maxlength="500" placeholder="Anything you want to remember about it"></textarea></div>
     <p class="tiny" id="f-note"></p>
@@ -6954,12 +6953,12 @@ const addKind = () => addForm.querySelector("input[name=kind]:checked").value;
 function syncAdd() {
   setTimeout(syncStarPickers, 0);
   const mw = $("#m-progress").value === "Watching" && !editing;
-  $("#m-done").hidden = mw; $("#m-started").hidden = !mw;
+  $("#m-done").hidden = mw; $("#m-date-wrap").hidden = mw; $("#m-started").hidden = !mw; $("#m-started-tip").hidden = !mw;
   $("#m-progress-field").hidden = !!editing;
   $("#t-year-field").hidden = !!editing;
   $("#movie-fields").hidden = addKind() !== "movie"; $("#tv-fields").hidden = addKind() !== "tv"; $("#towatch-fields").hidden = addKind() !== "towatch";
   const p = $("#t-progress").value;
-  $("#t-done").hidden = p === "Watching";
+  $("#t-done").hidden = $("#t-finish-wrap").hidden = p === "Watching";
   $("#t-rating-hint").textContent = p === "Dropped" ? "optional" : "1–10";
 }
 kindRadios.forEach(r => r.onchange = syncAdd);
@@ -8793,7 +8792,7 @@ function setupStarPicker(box) {
   const show = v => {
     const r = parseFloat(v), ok = Number.isFinite(r);
     fill.style.width = ok ? `${halves(r) * 10}%` : "0";
-    box.querySelector(".sp-val").textContent = ok ? `${r}/10` : "No rating";
+    box.querySelector(".sp-val").innerHTML = ok ? `<b>${halves(r) / 2}★</b><small>${r}/10</small>` : "No rating";
     box.querySelector("[data-spclear]").hidden = !ok;
     stars.setAttribute("aria-valuenow", ok ? String(r) : "0");
     stars.setAttribute("aria-valuetext", ok ? `${starsText(r) || "0"} (${r} out of 10)` : "No rating");
