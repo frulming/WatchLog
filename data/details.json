@@ -16014,6 +16014,58 @@
 "Guillem Clua"
 ]
 },
+"tt3911200": {
+"awards": "1 win & 1 nomination.",
+"backdrop": "https://image.tmdb.org/t/p/w780/zlfNpyumsbMhmQnq9GqSdFqHrzy.jpg",
+"bo": {
+"at": "2026-12-17",
+"o": 1,
+"r": "2014-07-29"
+},
+"cast": [
+"Adrian Pasdar",
+"Roger Craig Smith",
+"Fred Tatasciore",
+"David Kaye",
+"Clancy Brown",
+"Dee Bradley Baker",
+"Liam O'Brien"
+],
+"collection": {
+"id": 747874,
+"name": "Heroes United Collection"
+},
+"country": "United States",
+"crew": [
+"Leo Riley"
+],
+"fetched": "2026-12-17",
+"g": [
+"Adventure",
+"Animation",
+"Action",
+"Science Fiction"
+],
+"keywords": [
+"superhero",
+"based on comic",
+"sequel"
+],
+"lang": "en",
+"plot": "Iron Man and Captain America battle to keep the Red Skull and his triggerman, Taskmaster, from unleashing an army of Hydra Brutes on the world!  Sequel to the film \"Iron Man & Hulk: Heroes United\" and feature Iron Man teaming up with Captain America, it comes to accompany the live-action film \"Captain America: The Winter Soldier\".",
+"rated": "PG",
+"runtime": 71,
+"tagline": "Iron Man and Captain America team up in groundbreaking Marvel CG Animation.",
+"tmdb": "movie/284274",
+"trailer": "https://www.youtube.com/watch?v=thTmIcLY3O0",
+"v": 4,
+"writers": [
+"Todd Casey",
+"Henry Gilroy",
+"Brandon Auman",
+"Joe Simon"
+]
+},
 "tt39228706": {
 "backdrop": "https://image.tmdb.org/t/p/w780/wG2VyZvBjXwuZUvqK00UcUNIpCG.jpg",
 "bo": {
