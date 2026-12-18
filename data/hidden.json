@@ -3513,51 +3513,6 @@
    "rating": 8.0
   },
   {
-   "tmdb": "103786",
-   "title": "The Cuphead Show!",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/l6nGUyxKCi7ODvyfc8qQShliVEd.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt10611608"
-  },
-  {
-   "tmdb": "157285",
-   "title": "The Guardians of Justice",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/ezZDQ8neVO4GK1CizSdFt1IhsUE.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt16549788"
-  },
-  {
-   "tmdb": "99270",
-   "title": "Bill Burr Presents Immoral Compass",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/nm4ikGHfcejlwvbbgi20yQTWmB.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "The Roku Channel"
-   ],
-   "imdb": "tt11691834"
-  },
-  {
    "tmdb": "62479",
    "title": "W1A",
    "type": "TV",
@@ -3572,7 +3527,8 @@
     "BritBox",
     "Tubi"
    ],
-   "imdb": "tt3610926"
+   "imdb": "tt3610926",
+   "rating": 10.0
   },
   {
    "tmdb": "158646",
@@ -3587,21 +3543,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt18314214"
-  },
-  {
-   "tmdb": "93544",
-   "title": "Top Boy",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/mGZpOEaLZTRzWeQMq5SZM5BbDZg.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ]
+   "imdb": "tt18314214",
+   "rating": 5.0
   },
   {
    "tmdb": "119815",
@@ -3616,7 +3559,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11053426"
+   "imdb": "tt11053426",
+   "rating": 10.0
   },
   {
    "tmdb": "113984",
