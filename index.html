@@ -6701,20 +6701,8 @@ function renderWatchingMovies() {
   const head = `<button class="still-toggle" type="button" aria-expanded="${stillOpen}" aria-controls="still-body">
       <h2>Continue watching</h2><span class="still-sum">${parts.join(" · ")}</span><span class="chev" aria-hidden="true">▸</span></button>`;
   if (!stillOpen) {
-    // Folded: a strip of small posters (what's in progress, then shows to pick up); the arrow opens the full cards.
-    const strip = [...(fixed ? lists[fixed] : [...lists.movies, ...lists.tv]).map(i => {
-        const p = i.kind === "season" ? seasonProgress(i) : null;
-        return { i, open: openAttrs(i), lab: i.kind === "movie" ? "watching" : p && p.of ? `Ep ${Math.min(p.played + 1, p.of)}/${p.of}` : `S${i.season}` };
-      }),
-      ...pu.map((x, n) => ({ i: x, pu: n, lab: `S${nextSeason(x)} next` }))];
-    const shown = strip.slice(0, 12);
-    el.innerHTML = `<div class="w-head">${head}</div>` + (shown.length ? `<div class="cw-strip">${shown.map(t => `<button class="cw-mini" type="button" ${t.pu != null ? `data-pumini="${t.pu}"` : t.open} title="${esc(t.i.title)}">
-        ${posterOk(t.i.poster) ? `<img src="${esc(t.i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(t.i.title)}</span>`}
-        <b>${esc(t.i.title)}</b><small>${esc(t.lab)} ▸</small></button>`).join("")}
-        ${strip.length > shown.length ? `<button class="cw-more lnk" type="button" data-cwall>+${strip.length - shown.length} more</button>` : ""}</div>` : "");
+    el.innerHTML = `<div class="w-head">${head}</div>`;
     el.querySelector(".still-toggle").onclick = () => { stillOpen = true; renderWatchingMovies(); };
-    el.querySelectorAll("[data-pumini]").forEach(b => b.onclick = () => { const x = pu[+b.dataset.pumini]; openDetail(x.kind === "towatch" ? towatch.find(t => t.row === x.row) || x : { ...x, kind: "listitem" }); });
-    const more = el.querySelector("[data-cwall]"); if (more) more.onclick = () => { stillOpen = true; renderWatchingMovies(); };
     return;
   }
   el.innerHTML = `<div class="w-head">${head}
