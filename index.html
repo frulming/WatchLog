@@ -763,6 +763,16 @@
   .cw-mini:hover img { outline: 2px solid var(--series-1); outline-offset: 1px; }
   .cw-more { align-self: center; white-space: nowrap; }
   #unrated, #seenit, #notint { scroll-margin-top: 70px; }
+  .svc-more { border: 0; background: none; padding: 2px 4px; font: inherit; font-size: 12px; color: var(--series-1); cursor: pointer; vertical-align: middle; }
+  .svc-more:hover { text-decoration: underline; }
+  .svc-rest { display: contents; } .svc-rest[hidden] { display: none; }
+  #favs:not(.favs-empty) { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  #favs:not(.favs-empty) .card-head { margin: 0; padding: 0; border: 0; flex-direction: column; align-items: flex-start; gap: 6px; }
+  #favs .fav-row { grid-template-columns: repeat(4, 84px); max-width: none; gap: 12px; }
+  #favs .fav-slot .pick-t { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #favs.favs-empty { padding: 0; border-style: dashed; background: transparent; }
+  .fav-prompt { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 14px; font-size: 13.5px; color: var(--text-secondary); }
+  .fav-prompt b { color: var(--text-primary); font-weight: 600; }
   .libbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 2px 18px; }
   .libbar .lib-l { font-size: 13px; color: var(--text-secondary); margin-right: 2px; }
   .libbar .chip b { font-weight: 600; margin-left: 3px; opacity: .8; }
@@ -5250,7 +5260,8 @@ function twInfo(i, mine) {
   return { onMine, fresh, rank: i.next ? 0 : onMine.length ? 1 : i.streaming.length ? (mine.size ? 3 : 2) : 4 };
 }
 const sgf = { type: "all" };
-const sgOpen = { Movie: false, TV: false };   // Suggested: Movies / TV shows sections, closed each time the tab is opened
+const SEC_SMALL = 12;   // Discover sections with fewer titles than this start open (bigger ones start folded)
+const sgOpen = { Movie: null, TV: null };   // Suggested: Movies / TV shows sections; null = decide by size each time the tab is opened
 const mineSvc = sv => myServices().has(String(sv).toLowerCase());
 // Only services you have: show just those badges, and skip anything that's on none of them or already on your list.
 function visibleSuggestions() {
@@ -5276,7 +5287,7 @@ function visibleArrivals() {
     .sort((a, b) => b.popularity - a.popularity);
 }
 const nwf = { type: "all" };
-const nwOpen = { Movie: false, TV: false };   // Movies / TV shows sections: closed each time the tab is opened
+const nwOpen = { Movie: null, TV: null };   // Movies / TV shows sections; null = decide by size each time the tab is opened
 function renderNew() {
   renderSuggestCount();
   if (state.view !== "newweek") return;
@@ -5303,6 +5314,7 @@ function renderNew() {
     const items = bySvc.filter(x => x.type === type);
     const limited = nwf.type === "all" && !arf.all, shown = limited ? items.slice(0, NEW_SHOW) : items;
     const more = nwf.type === "all" && items.length > NEW_SHOW;
+    if (nwOpen[type] == null) nwOpen[type] = items.length > 0 && items.length < SEC_SMALL;
     const open = nwOpen[type], top = [...countBy(items, x => x.newOn)].sort((a, b) => b[1] - a[1]).slice(0, 3);
     const sum = top.map(([sv, n]) => `${sv} ${n}`).join(" · ");
     const head = `<button class="still-toggle nw-toggle" type="button" data-nwsec="${type}" aria-expanded="${open}">
@@ -5453,7 +5465,9 @@ function renderSuggestions() {
     TV: "No TV picks yet. They come from shows you finish and rate 8 or higher, and shows you're watching now. Refreshed weekly.",
   };
   const section = (type, name) => {
-    const items = list.filter(x => x.type === type), open = sgOpen[type];
+    const items = list.filter(x => x.type === type);
+    if (sgOpen[type] == null) sgOpen[type] = items.length > 0 && items.length < SEC_SMALL;
+    const open = sgOpen[type];
     const top = [...countBy(items, x => x.streaming.filter(sv => mineSvc(sv)))].sort((a, b) => b[1] - a[1]).slice(0, 3);
     const head = `<button class="still-toggle nw-toggle" type="button" data-sgsec="${type}" aria-expanded="${open}">
       <h3>${name} <small>· ${items.length}</small></h3>${top.length ? `<span class="still-sum">${esc(top.map(([sv, n]) => `${sv} ${n}`).join(" · "))}</span>` : ""}<span class="chev" aria-hidden="true">▸</span></button>`;
@@ -5674,11 +5688,16 @@ function renderToWatch() {
         return svcBadge(i, s, cls, isNew);
       };
       const ordered = [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a));
+      // Your services up front; everything else folds into "+N more" (tap to show). Not on yours: first 3, then fold.
+      const keep = hasMine && onMine.length ? onMine.length : 3;
+      const svcHTML = ordered.length > keep + 1
+        ? `${ordered.slice(0, keep).map(badge).join("")}<span class="svc-rest" hidden>${ordered.slice(keep).map(badge).join("")}</span><button class="svc-more" type="button" data-svcmore aria-expanded="false">+${ordered.length - keep} more</button>`
+        : ordered.map(badge).join("");
       return `<tr class="${dim && !sel ? "dimmed" : ""}${picked(i) ? " picked" : ""}" data-twrow="${i.row}">
       ${sel ? `<td class="sel-cell"><input type="checkbox" tabindex="-1" aria-label="Select ${esc(i.title)}"${picked(i) ? " checked" : ""}></td>` : ""}
-      <td>${titleCell(i)}${ordered.length || i.runtime || theaterOf(i) || leavingFor(i) ? `<div class="m-only m-badges">${theaterBadge(i)}${leavingBadge(i)}${ordered.map(badge).join("")}${i.runtime ? `<small>${esc(fmtRuntime(i))}</small>` : ""}</div>` : ""}</td>
+      <td>${titleCell(i)}${ordered.length || i.runtime || theaterOf(i) || leavingFor(i) ? `<div class="m-only m-badges">${theaterBadge(i)}${leavingBadge(i)}${svcHTML}${i.runtime ? `<small>${esc(fmtRuntime(i))}</small>` : ""}</div>` : ""}</td>
       <td class="col-type"><span class="pill">${i.type === "TV" ? "TV" : "Movie"}</span></td>
-      <td class="col-stream">${theaterBadge(i)}${leavingBadge(i)}${ordered.map(badge).join("")}</td>
+      <td class="col-stream">${theaterBadge(i)}${leavingBadge(i)}${svcHTML}</td>
       <td class="col-notes rt">${fmtRuntime(i)}${endHTML(i) ? `<div>${endHTML(i)}</div>` : ""}${twSeenLabel(i) ? `<div class="tw-ssl">${esc(twSeenLabel(i))}</div>` : ""}</td>
       <td class="col-notes" style="color:var(--text-secondary)">${esc(i.notes)}</td>
       ${editable && !sel ? `<td class="act-cell"><div class="tw-acts">
@@ -5742,6 +5761,11 @@ document.querySelectorAll(".tab[data-twtype]").forEach(b => b.onclick = () => { 
 document.querySelectorAll(".tab[data-twlen]").forEach(b => b.onclick = () => { tw.len = b.dataset.twlen; renderToWatch(); });
 $("#tw-mine").onclick = () => { tw.mine = !tw.mine; renderToWatch(); };
 // ⋯ on To Watch: Select, Swipe, Show as, poster size, sort
+document.addEventListener("click", e => {          // To Watch: "+N more" services
+  const b = e.target.closest("[data-svcmore]"); if (!b) return;
+  e.stopPropagation(); const r = b.previousElementSibling; r.hidden = !r.hidden;
+  b.setAttribute("aria-expanded", String(!r.hidden)); b.textContent = r.hidden ? `+${r.children.length} more` : "less";
+});
 $("#lv-btn").onclick = e => { e.stopPropagation(); const m = $("#lv-menu"); m.hidden = !m.hidden; $("#lv-btn").setAttribute("aria-expanded", String(!m.hidden)); };
 document.addEventListener("click", e => { if (!e.target.closest("#lv-dd")) { $("#lv-menu").hidden = true; $("#lv-btn").setAttribute("aria-expanded", "false"); } });
 const twMoreClose = () => { $("#tw-more-menu").hidden = true; $("#tw-more").setAttribute("aria-expanded", "false"); };
@@ -5917,9 +5941,10 @@ function renderLeaving() {
       <span class="go-pill ${n <= 7 ? "urgent" : "later"}"><span class="hide-sm">Leaves </span>${esc(whenLeaving(l.date))}${n > 1 && n <= 7 ? ` · ${n}<span class="hide-sm"> days</span><span class="show-sm">d</span>` : ""}</span>
       ${acts ? `<div class="go-tacts">${acts}</div>` : ""}</div>`;
   };
+  const goTotal = svcs.reduce((n, v) => n + v.list.length, 0);
   body.innerHTML = svcs.map(({ svc, list }) => {
     const k = `${go.scope}|${svc}`, next = list[0].date, soon = list.filter(e => daysUntil(e.date) <= 7).length;
-    if (!(k in goOpen)) goOpen[k] = go.scope === "mine" && daysUntil(next) <= 7;   // Everything is long: all closed at first
+    if (!(k in goOpen)) goOpen[k] = (go.scope === "mine" && daysUntil(next) <= 7) || goTotal < SEC_SMALL;   // Everything is long: closed at first unless it's short
     const open = goOpen[k];
     return `<section class="go-svc"><button class="still-toggle go-svc-head" type="button" data-gosvc="${esc(k)}" aria-expanded="${open}">
         <h3>${esc(svc)} <small>· ${list.length}</small></h3>
@@ -6898,8 +6923,8 @@ function renderList(view, all, items) {
 }
 
 // ---------- Controls ----------
-document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => { if (t.dataset.view === "newweek" && state.view !== "newweek") { nwOpen.Movie = nwOpen.TV = false; }
-  if (t.dataset.view === "suggested" && state.view !== "suggested") { sgOpen.Movie = sgOpen.TV = false; }
+document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => { if (t.dataset.view === "newweek" && state.view !== "newweek") { nwOpen.Movie = nwOpen.TV = null; }
+  if (t.dataset.view === "suggested" && state.view !== "suggested") { sgOpen.Movie = sgOpen.TV = null; }
   state.view = t.dataset.view; $("#search").value = ""; if (twSel && state.view !== "towatch") twSel = null; if (msel) msel = null; render(); renderTwBulk(); renderPkBar(); });
 document.querySelectorAll(".tab[data-scope]").forEach(t => t.onclick = () => { state.chartScope = t.dataset.scope; render(); });
 $("#year").onchange = e => { state.year = +e.target.value; Object.values(filters).forEach(f => f.clear()); render(); };
@@ -8732,7 +8757,9 @@ function renderFavs() {
   if (el.hidden) return;
   const favs = likesData.favorites.map(itemForKey).filter(Boolean), n = likesData.liked.length;
   likeRefs = favs;
-  el.innerHTML = `<div class="card-head"><div><h2>Favorites</h2><p class="note">${favs.length ? "Your four favorites" : "Pick up to four: open any title and tap ☆ Favorite"}</p></div>
+  el.innerHTML = !favs.length
+    ? `<div class="fav-prompt"><span>☆ Pick up to four favorites: open any title and tap <b>☆ Favorite</b></span>${n ? `<button class="link" type="button" id="liked-all">❤️ ${plural(n, "liked title")}</button>` : ""}</div>`
+    : `<div class="card-head"><div><h2>Favorites</h2></div>
       ${n ? `<button class="link" type="button" id="liked-all">❤️ ${plural(n, "liked title")}</button>` : ""}</div>
     ${!favs.length ? "" : `<div class="fav-row">${[0, 1, 2, 3].map(k => { const i = favs[k];
       if (!i) return `<div class="fav-slot empty">${slug ? "☆" : ""}</div>`;
