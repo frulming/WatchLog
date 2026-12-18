@@ -1,6 +1,33 @@
 {
  "seen": [
   {
+   "tmdb": "63266",
+   "title": "Justice League: Gods and Monsters Chronicles",
+   "type": "TV",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/sytZtuGtxKX6L6hyyMKtK41hLTa.jpg",
+   "date": "2026-12-17",
+   "rating": 8.0
+  },
+  {
+   "tmdb": "618355",
+   "title": "Superman: Red Son",
+   "type": "Movie",
+   "year": "2020",
+   "poster": "https://image.tmdb.org/t/p/w342/frSfz7olCSQsp2SmTyu2ciGGQiX.jpg",
+   "date": "2026-12-17",
+   "rating": 8.0
+  },
+  {
+   "tmdb": "23631",
+   "title": "Machete",
+   "type": "Movie",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/dcPSm1rGEFdiEc7DaKz0t5kb66b.jpg",
+   "date": "2026-12-17",
+   "rating": 7.0
+  },
+  {
    "tmdb": "110492",
    "title": "Peacemaker",
    "type": "TV",
