@@ -3467,21 +3467,6 @@
    "imdb": "tt10919486"
   },
   {
-   "tmdb": "78798",
-   "title": "Busted!",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/aBb8sRaHgxfTYrFzGG9kIEE1a1t.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8328460"
-  },
-  {
    "tmdb": "91545",
    "title": "Young Wallander",
    "type": "TV",
@@ -3600,21 +3585,6 @@
     3
    ],
    "rating": 7.0
-  },
-  {
-   "tmdb": "88728",
-   "title": "I Think You Should Leave with Tim Robinson",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/26fMaTPRczCrTUOQ5svA1Db7l4h.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt10050772"
   },
   {
    "tmdb": "128015",
@@ -3862,7 +3832,14 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7335184"
+   "imdb": "tt7335184",
+   "rating": 6.0,
+   "seasons": [
+    1,
+    2,
+    3,
+    4
+   ]
   },
   {
    "tmdb": "88803",
@@ -3885,21 +3862,6 @@
    "imdb": "tt10233448"
   },
   {
-   "tmdb": "203857",
-   "title": "The Diplomat",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/cUy0ZYme43lop08nOtbQLWL0dX.jpg",
-   "date": "2026-12-14",
-   "of": 4,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt17491088"
-  },
-  {
    "tmdb": "103836",
    "title": "Miriam Margolyes: Almost Australian",
    "type": "TV",
@@ -3912,7 +3874,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt12349930"
+   "imdb": "tt12349930",
+   "rating": 10.0
   },
   {
    "tmdb": "93816",
