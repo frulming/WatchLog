@@ -1,6 +1,33 @@
 {
  "seen": [
   {
+   "tmdb": "110492",
+   "title": "Peacemaker",
+   "type": "TV",
+   "year": "2022",
+   "poster": "https://image.tmdb.org/t/p/w342/yb4F1Oocq8GfQt6iIuAgYEBokhG.jpg",
+   "date": "2026-12-17",
+   "rating": 7.0
+  },
+  {
+   "tmdb": "219543",
+   "title": "Creature Commandos",
+   "type": "TV",
+   "year": "2024",
+   "poster": "https://image.tmdb.org/t/p/w342/bB3G6Ug1jfsOUptb0RJsqrgMVta.jpg",
+   "date": "2026-12-17",
+   "rating": 10.0
+  },
+  {
+   "tmdb": "1061474",
+   "title": "Superman",
+   "type": "Movie",
+   "year": "2025",
+   "poster": "https://image.tmdb.org/t/p/w342/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+   "date": "2026-12-17",
+   "rating": 8.0
+  },
+  {
    "tmdb": "341013",
    "title": "Atomic Blonde",
    "type": "Movie",
