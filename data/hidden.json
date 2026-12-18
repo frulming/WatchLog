@@ -2874,7 +2874,8 @@
     "Hoopla",
     "Plex"
    ],
-   "imdb": "tt7371868"
+   "imdb": "tt7371868",
+   "rating": 5.0
   },
   {
    "tmdb": "112164",
@@ -2953,7 +2954,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt5618256"
+   "imdb": "tt5618256",
+   "rating": 10.0
   },
   {
    "tmdb": "95202",
@@ -3366,17 +3368,6 @@
     "Netflix"
    ],
    "imdb": "tt9184994"
-  },
-  {
-   "tmdb": "155256",
-   "title": "Happy Toon",
-   "type": "TV",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/9Il7a5oQSpo12wGCkBwkB5S1H3O.jpg",
-   "date": "2026-12-14",
-   "of": 21,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15"
   },
   {
    "tmdb": "126396",
