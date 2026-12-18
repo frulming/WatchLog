@@ -2399,6 +2399,45 @@ def where_to_watch():
     print(f"Where to watch: checked {done}; {len(store)} of {len(ids)} titles known.")
 
 
+COMING_CREW_JSON = os.path.join(DATA, "coming-crew.json")
+COMING_CREW_PER_RUN, COMING_CREW_DAYS = 200, 7
+
+
+def coming_crew():
+    """Directors (movies) / creators (TV) of the upcoming titles on Lists → Coming soon: data/coming-crew.json,
+    "movie/123" → {"n": ["Name", …], "d": checked}. Not-yet-known ones are rechecked weekly (directors get announced late)."""
+    if not TMDB_KEY:
+        return
+    ids = set()
+    for p_ in (load_json(PEOPLE_JSON) or {}).values():
+        for c in (p_ or {}).get("soon") or []:
+            if c.get("id") and c.get("k") in ("movie", "tv"):
+                ids.add(f"{c['k']}/{c['id']}")
+    store = {k: v for k, v in (load_json(COMING_CREW_JSON) or {}).items() if k in ids}
+    stale = (today() - datetime.timedelta(days=COMING_CREW_DAYS)).isoformat()
+    todo = sorted(k for k in ids if k not in store) + sorted((k for k in store if store[k].get("d", "") < stale), key=lambda k: store[k].get("d", ""))
+    done = 0
+    for k in todo[:COMING_CREW_PER_RUN]:
+        kind, tid = k.split("/")
+        if kind == "movie":
+            res = tmdb(f"/movie/{tid}/credits")
+            if res is None:
+                continue
+            names = [c.get("name") for c in res.get("crew") or [] if c.get("job") == "Director" and c.get("name")]
+        else:
+            res = tmdb(f"/tv/{tid}")
+            if res is None:
+                continue
+            names = [c.get("name") for c in res.get("created_by") or [] if c.get("name")]
+        store[k] = {"n": list(dict.fromkeys(names))[:2], "d": today().isoformat()}
+        done += 1
+        time.sleep(0.03)
+    with open(COMING_CREW_JSON, "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        f.write("\n")
+    print(f"Coming soon directors: checked {done}; {sum(1 for v in store.values() if v.get('n'))} of {len(ids)} known.")
+
+
 def lang_country(out, kind, d):
     """Original language (ISO code) and first country, for the Language / Country filters."""
     if d.get("original_language"):
@@ -4304,6 +4343,7 @@ if __name__ == "__main__":
         details_seen()
         patch_lang()
         where_to_watch()
+        coming_crew()
     elif "--details-extra" in sys.argv:
         details_extra()
     elif "--leaving" in sys.argv:
