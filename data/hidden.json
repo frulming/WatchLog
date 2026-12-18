@@ -3266,21 +3266,6 @@
    "imdb": "tt7749176"
   },
   {
-   "tmdb": "118945",
-   "title": "Why Are You Like This?",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/bEeQkh4viZHrxnZzYR6y9xApYhO.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8540808"
-  },
-  {
    "tmdb": "91557",
    "title": "Ragnarok",
    "type": "TV",
@@ -3445,7 +3430,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10231312"
+   "imdb": "tt10231312",
+   "rating": 6.0
   },
   {
    "tmdb": "132316",
