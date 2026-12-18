@@ -774,6 +774,12 @@
   .fav-prompt { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 14px; font-size: 13.5px; color: var(--text-secondary); }
   .fav-prompt b { color: var(--text-primary); font-weight: 600; }
   /* Coming soon: on a computer the poster's hover has ＋ To Watch / 🚫; on a phone the buttons stay under the poster */
+  #coming .cs-h { font-size: 15px; font-weight: 600; margin: 14px 0 10px; display: flex; align-items: center; gap: 6px; }
+  #coming .cs-h small { font-weight: 400; color: var(--text-secondary); font-size: 13px; }
+  #coming .cs-tog { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; font-family: inherit; }
+  .dz-trl { position: absolute; left: 6px; bottom: 6px; z-index: 2; background: rgba(0,0,0,.78); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 7px; border-radius: 6px; cursor: pointer; line-height: 1; }
+  .dz-trl:hover, .dz-trl:focus-visible { background: var(--series-1); }
+  .qa-wrap:hover .dz-trl { bottom: auto; top: 6px; }
   #coming .dz-tile { flex-flow: row wrap; align-items: flex-start; column-gap: 6px; }
   #coming .dz-tile > * { flex: 0 0 100%; min-width: 0; }
   #coming .dz-tile > .dz-add, #coming .dz-tile > .dz-no { flex: 0 0 auto; }
@@ -4589,11 +4595,26 @@ function renderComing() {
   if (!list.length) { el.insertAdjacentHTML("beforeend", `<p class="tiny">Nothing announced yet. This fills in as the daily refresh updates filmographies (about a third each week).</p>`); return; }
   const items = new Map(list.map(e => [`${e.c.k}:${e.c.id}`, e.x]));
   const when = d => !d ? "Date not set" : d.length === 4 ? d : fmtDate(parseISO(d), parseISO(d).getFullYear() !== new Date().getFullYear());
+  const trl = e => (crewData && crewData[`${e.c.k}/${e.c.id}`] || {}).t || "";
+  const tile = e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}<br>${esc(comingCredit(e))}`,
+      badge: trl(e) ? `<span class="dz-trl" role="button" tabindex="0" data-trl="${esc(trl(e))}" title="Play the trailer">▶ Trailer</span>` : "",
+      extra: slug ? `<button class="btn ghost dz-no" type="button" data-dzhide="${e.c.k}:${e.c.id}" data-why="dismissed" title="Not interested" aria-label="Not interested in ${esc(e.x.title)}">🚫</button>` : "" });
+  const withT = list.filter(trl).slice(0, 30), noT = list.filter(e => !trl(e)).slice(0, 30);
+  const nNoT = list.filter(e => !trl(e)).length, nT = list.filter(trl).length;
   el.insertAdjacentHTML("beforeend", `<p class="note sec-sub">Upcoming titles from people whose work you rate 7.5+ on average, soonest first.</p>
-    <div class="dz-grid">${list.slice(0, 30).map(e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}<br>${esc(comingCredit(e))}`,
-      extra: slug ? `<button class="btn ghost dz-no" type="button" data-dzhide="${e.c.k}:${e.c.id}" data-why="dismissed" title="Not interested" aria-label="Not interested in ${esc(e.x.title)}">🚫</button>` : "" })).join("")}</div>`);
-  // Not out yet: no "Log it" in the poster's quick actions
-  el.querySelectorAll(".dz-grid > .dz-tile").forEach((t, n) => { const d = list[n] && list[n].c.d; if (!d || d.length === 4 || d > today) t.dataset.soon = "1"; });
+    ${withT.length ? `<h3 class="cs-h">Trailer out <small>· ${nT}</small></h3><div class="dz-grid">${withT.map(tile).join("")}</div>` : ""}
+    ${noT.length ? `<button class="still-toggle cs-h cs-tog" type="button" data-csnot aria-expanded="${comingNoTOpen || !withT.length}">No trailer yet <small>· ${nNoT}</small> <span aria-hidden="true">${comingNoTOpen || !withT.length ? "▾" : "▸"}</span></button>
+      ${comingNoTOpen || !withT.length ? `<div class="dz-grid">${noT.map(tile).join("")}</div>` : ""}` : ""}`);
+  const tog = el.querySelector("[data-csnot]"); if (tog && withT.length) tog.onclick = () => { comingNoTOpen = !comingNoTOpen; renderComing(); };
+  el.querySelectorAll(".dz-grid > .dz-tile").forEach(t => { t.dataset.soon = "1"; });     // none of these are out yet: no "Log it"
+  if (!el._trl) {                                  // ▶ Trailer on a poster plays it instead of opening the details
+    el._trl = true;
+    const play = ev => { const b = ev.target.closest("[data-trl]"); if (!b) return; ev.preventDefault(); ev.stopPropagation();
+      if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
+      const t = b.closest(".dz-tile"), name = t ? t.querySelector(".dz-t").childNodes[0].textContent.trim() : "";
+      const url = `https://www.youtube.com/watch?v=${b.dataset.trl}`; if (!playTrailer(url, name)) window.open(url, "_blank", "noopener"); };
+    el.addEventListener("click", play, true); el.addEventListener("keydown", e => { if (e.target.closest && e.target.closest("[data-trl]")) play(e); }, true);
+  }
   wireDisco(el, items, renderComing);
 }
 // Titles just added from Coming soon: hidden there until To Watch's data catches up (kept 3 days).
@@ -7716,7 +7737,7 @@ function loadSimilar() {
 // data/where.json: where each title with saved details streams ("movie/123" → services, JustWatch link, checked).
 let whereData = {}, whereState = "", whereP = null;
 // Coming soon: directors / creators of upcoming titles (data/coming-crew.json, from the daily refresh).
-let crewData = null, crewP = null;
+let crewData = null, crewP = null, comingNoTOpen = false;
 function loadCrew() { return crewP || (crewP = (async () => { try { crewData = JSON.parse(await fetchText("data/coming-crew.json") || "{}") || {}; } catch { crewData = {}; } })()); }
 function loadWhere() {
   if (whereState === "done") return Promise.resolve();
