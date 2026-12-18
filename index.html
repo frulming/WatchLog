@@ -3235,7 +3235,8 @@ function addQuickActions(t, pb, pick) {
   if (pick) {                                     // Milestones / people / More like this tiles: use the tile's own buttons
     const add = q("[data-dzadd], [data-padd], [data-dsimadd]"), seen = q("[data-pseen], [data-dzhide][data-why=seen]"), no = q("[data-pno], [data-dzhide][data-why=dismissed]");
     if (add) acts.push(["＋ To Watch", () => add.click()]);
-    if (!t.matches(".seen, .dz-seen, .skip, .dz-skip")) acts.push(["✓ Log it", () => { pb.click(); setTimeout(() => { const b = $("#detail [data-dlog]"); if (b) b.click(); }, 60); }]);
+    if (t.dataset.soon) { /* not released yet: nothing to log */ }
+    else if (!t.matches(".seen, .dz-seen, .skip, .dz-skip")) acts.push(["✓ Log it", () => { pb.click(); setTimeout(() => { const b = $("#detail [data-dlog]"); if (b) b.click(); }, 60); }]);
     else if (seen) acts.push(["👁 Seen it", () => seen.click()]);
     if (no) acts.push(["🚫 Not interested", () => no.click()]);
   } else {
@@ -4570,13 +4571,16 @@ function renderComing() {
     }
   }
   const list = [...byId.values()].map(e => ({ ...e, x: { kind: "listitem", type: e.c.k === "tv" ? "TV" : "Movie", title: e.c.t, year: e.c.y, tmdb: e.c.id, poster: tmdbPoster(e.c.p) } }))
-    .filter(e => !seenCredit(e.c)).sort((a, b) => (a.c.d || "9999").localeCompare(b.c.d || "9999") || b.score - a.score);
+    .filter(e => !seenCredit(e.c) && !skipCredit(e.c)).sort((a, b) => (a.c.d || "9999").localeCompare(b.c.d || "9999") || b.score - a.score);
   if (!list.length) { el.insertAdjacentHTML("beforeend", `<p class="tiny">Nothing announced yet. This fills in as the daily refresh updates filmographies (about a third each week).</p>`); return; }
   const items = new Map(list.map(e => [`${e.c.k}:${e.c.id}`, e.x]));
   const when = d => !d ? "Date not set" : d.length === 4 ? d : fmtDate(parseISO(d), parseISO(d).getFullYear() !== new Date().getFullYear());
   el.insertAdjacentHTML("beforeend", `<p class="note sec-sub">Upcoming titles from people whose work you rate 7.5+ on average, soonest first.</p>
-    <div class="dz-grid">${list.slice(0, 30).map(e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}<br>${e.who.slice(0, 2).map(esc).join(", ")}` })).join("")}</div>`);
-  wireDisco(el, items);
+    <div class="dz-grid">${list.slice(0, 30).map(e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}<br>${e.who.slice(0, 2).map(esc).join(", ")}`,
+      extra: `<span class="qa-src" hidden><button type="button" data-dzhide="${e.c.k}:${e.c.id}" data-why="dismissed">Not interested</button></span>` })).join("")}</div>`);
+  // Not out yet: no "Log it" in the poster's quick actions
+  el.querySelectorAll(".dz-grid > .dz-tile").forEach((t, n) => { const d = list[n] && list[n].c.d; if (!d || d.length === 4 || d > today) t.dataset.soon = "1"; });
+  wireDisco(el, items, renderComing);
 }
 function renderDirectors() {
   const el = $("#directors");
