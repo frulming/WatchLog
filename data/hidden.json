@@ -3215,7 +3215,8 @@
     "Hulu",
     "Crunchyroll"
    ],
-   "imdb": "tt4508902"
+   "imdb": "tt4508902",
+   "rating": 10.0
   },
   {
    "tmdb": "119773",
@@ -3327,21 +3328,6 @@
    "imdb": "tt14681732"
   },
   {
-   "tmdb": "223447",
-   "title": "Jentry Chau vs the Underworld",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/gCVwVPOajqfILlAUwKGmNwVZofb.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt27368999"
-  },
-  {
    "tmdb": "655",
    "title": "Star Trek: The Next Generation",
    "type": "TV",
@@ -3355,7 +3341,8 @@
     "Paramount+",
     "Pluto TV"
    ],
-   "imdb": "tt0092455"
+   "imdb": "tt0092455",
+   "rating": 10.0
   },
   {
    "tmdb": "71446",
@@ -3449,41 +3436,6 @@
    "imdb": "tt13735930"
   },
   {
-   "tmdb": "63593",
-   "title": "Documentary Now!",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/qqj9BRWRHa0sX7o1qvHGirQ8TNe.jpg",
-   "date": "2026-12-14",
-   "of": 4,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Philo",
-    "AMC+",
-    "YouTube TV",
-    "Spectrum On Demand",
-    "The Roku Channel",
-    "Plex"
-   ],
-   "imdb": "tt4677934"
-  },
-  {
-   "tmdb": "64369",
-   "title": "TV Animal Farm",
-   "type": "TV",
-   "year": "2001",
-   "poster": "https://image.tmdb.org/t/p/w342/1KlFhfN7PEWXHo70w8XejLyNdam.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "OnDemandKorea"
-   ],
-   "imdb": "tt25605188"
-  },
-  {
    "tmdb": "91056",
    "title": "Blown Away",
    "type": "TV",
@@ -3496,7 +3448,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9908860"
+   "imdb": "tt9908860",
+   "rating": 8.0
   },
   {
    "tmdb": "106651",
@@ -3556,7 +3509,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9359220"
+   "imdb": "tt9359220",
+   "rating": 8.0
   },
   {
    "tmdb": "103786",
