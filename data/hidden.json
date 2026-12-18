@@ -29235,6 +29235,22 @@
  ],
  "dismissed": [
   {
+   "tmdb": "1643755",
+   "title": "Untitled Danny McBride G.I. Joe Film",
+   "type": "Movie",
+   "year": "2028",
+   "poster": "",
+   "date": "2026-12-17"
+  },
+  {
+   "tmdb": "216527",
+   "title": "Avatar 4",
+   "type": "Movie",
+   "year": "2029",
+   "poster": "https://image.tmdb.org/t/p/w342/qzMYKnT4MG1d0gnhwytr4cKhUvS.jpg",
+   "date": "2026-12-17"
+  },
+  {
    "tmdb": "1615938",
    "title": "The Haunting of Hotel Transylvania",
    "type": "Movie",
