@@ -3298,21 +3298,6 @@
    "imdb": "tt9184994"
   },
   {
-   "tmdb": "126396",
-   "title": "Sophie: A Murder in West Cork",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/ggM1EUJ4KbxMY5uyZ6X0zfznoHY.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt14681732"
-  },
-  {
    "tmdb": "655",
    "title": "Star Trek: The Next Generation",
    "type": "TV",
@@ -3387,7 +3372,18 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt4786824"
+   "imdb": "tt4786824",
+   "seasons": [
+    1
+   ],
+   "rating": 8.0,
+   "skip": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "tmdb": "97727",
@@ -3449,7 +3445,11 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt12235718"
+   "imdb": "tt12235718",
+   "seasons": [
+    1
+   ],
+   "rating": 7.0
   },
   {
    "tmdb": "93811",
@@ -3632,21 +3632,6 @@
    "imdb": "tt13980362"
   },
   {
-   "tmdb": "130523",
-   "title": "Ganglands",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/3E6IPkHH541ii41NKpU5loI4fcr.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13278100"
-  },
-  {
    "tmdb": "236787",
    "title": "The Lørenskog Disappearance",
    "type": "TV",
@@ -3674,7 +3659,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10834220"
+   "imdb": "tt10834220",
+   "rating": 6.0
   },
   {
    "tmdb": "113988",
@@ -3688,22 +3674,8 @@
    "s_d": "2026-12-15",
    "s": [
     "Netflix"
-   ]
-  },
-  {
-   "tmdb": "205857",
-   "title": "Street Food: USA",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/3JS63O9pojbk93V0p29i39iNywE.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
    ],
-   "imdb": "tt21195488"
+   "rating": 8.0
   },
   {
    "tmdb": "208264",
