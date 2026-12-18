@@ -29235,6 +29235,30 @@
  ],
  "dismissed": [
   {
+   "tmdb": "1615938",
+   "title": "The Haunting of Hotel Transylvania",
+   "type": "Movie",
+   "year": "2027",
+   "poster": "https://image.tmdb.org/t/p/w342/6tZnYPMsRG25A4EdqkuTODNRPMT.jpg",
+   "date": "2026-12-17"
+  },
+  {
+   "tmdb": "1461519",
+   "title": "A Minecraft Movie Squared",
+   "type": "Movie",
+   "year": "2027",
+   "poster": "https://image.tmdb.org/t/p/w342/dTlFgQFiILG6stHBhXMDXblgdCw.jpg",
+   "date": "2026-12-17"
+  },
+  {
+   "tmdb": "1260649",
+   "title": "Jumanji: Open World",
+   "type": "Movie",
+   "year": "2026",
+   "poster": "https://image.tmdb.org/t/p/w342/ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg",
+   "date": "2026-12-17"
+  },
+  {
    "tmdb": "1139422",
    "title": "The Riders",
    "type": "Movie",

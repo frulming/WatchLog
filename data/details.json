@@ -11347,6 +11347,50 @@
 "Chris McKenna"
 ]
 },
+"tt22408968": {
+"backdrop": "https://image.tmdb.org/t/p/w780/9XZh1a1XbZYP6mHnIooYgzHFbtC.jpg",
+"bo": {
+"at": "2026-12-17",
+"o": 1,
+"r": "2027-10-13"
+},
+"cast": [
+"Brendan Fraser",
+"Rachel Weisz",
+"John Hannah",
+"Oded Fehr",
+"Arnold Vosloo",
+"Michael Johnston",
+"Numan Acar",
+"Kevin J. O'Connor"
+],
+"collection": {
+"id": 1733,
+"name": "The Mummy Collection"
+},
+"country": "United States",
+"crew": [
+"Matt Bettinelli-Olpin",
+"Tyler Gillett"
+],
+"fetched": "2026-12-17",
+"g": [
+"Adventure",
+"Fantasy",
+"Action"
+],
+"keywords": [
+"mummy",
+"sequel"
+],
+"lang": "en",
+"plot": "The fourth installment in the franchise. Plot TBA.",
+"tmdb": "movie/1574840",
+"v": 4,
+"writers": [
+"David Coggeshall"
+]
+},
 "tt23112594": {
 "backdrop": "https://image.tmdb.org/t/p/w780/uoXXbN2PrOxH6UKyP7kYwmGpAAP.jpg",
 "cast": [
@@ -15527,6 +15571,57 @@
 "writers": [
 "Lawrence Kasdan",
 "Jon Kasdan"
+]
+},
+"tt37833661": {
+"backdrop": "https://image.tmdb.org/t/p/w780/lX2TpAZxdIus6cnMCDBOrs96NBY.jpg",
+"bo": {
+"at": "2026-12-17",
+"b": 330000000,
+"o": 1,
+"r": "2027-07-07"
+},
+"cast": [
+"David Corenswet",
+"Nicholas Hoult",
+"Rachel Brosnahan",
+"Lars Eidinger",
+"Frank Grillo",
+"Isabela Merced",
+"Aaron Pierre",
+"Skyler Gisondo"
+],
+"collection": {
+"id": 1540907,
+"name": "Superman (DCU) Collection"
+},
+"country": "United States",
+"crew": [
+"James Gunn"
+],
+"fetched": "2026-12-17",
+"g": [
+"Action",
+"Science Fiction",
+"Adventure"
+],
+"keywords": [
+"ship",
+"superhero",
+"based on comic",
+"sequel",
+"super power",
+"evil robot",
+"power suit",
+"team up",
+"dc universe (dcu)"
+],
+"lang": "en",
+"plot": "Superman and Lex Luthor find themselves forced to work together—to a certain degree—against a much, much bigger threat when Brainiac sets his sights on Earth.",
+"tmdb": "movie/1523140",
+"v": 4,
+"writers": [
+"James Gunn"
 ]
 },
 "tt38192494": {

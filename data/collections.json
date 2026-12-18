@@ -383,6 +383,24 @@
 }
 ]
 },
+"1540907": {
+"fetched": "2026-12-17",
+"name": "Superman (DCU) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+"title": "Superman",
+"tmdb": "1061474",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/YUy9hmpzUbXABAvag8zR9y5dSL.jpg",
+"title": "Man of Tomorrow",
+"tmdb": "1523140",
+"year": "2027"
+}
+]
+},
 "1543569": {
 "fetched": "2026-12-07",
 "name": "The Last Witch Hunter Collection",
@@ -602,6 +620,36 @@
 "title": "Jackass: Best and Last",
 "tmdb": "1612018",
 "year": "2026"
+}
+]
+},
+"1733": {
+"fetched": "2026-12-17",
+"name": "The Mummy Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/yhIsVvcUm7QxzLfT6HW2wLf5ajY.jpg",
+"title": "The Mummy",
+"tmdb": "564",
+"year": "1999"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/kdJsW7hcy1lrj7tdMPycTAQPAiR.jpg",
+"title": "The Mummy Returns",
+"tmdb": "1734",
+"year": "2001"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/A3acM1lX5PNWQa6r5qeMAJOxbnT.jpg",
+"title": "The Mummy: Tomb of the Dragon Emperor",
+"tmdb": "1735",
+"year": "2008"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/pTr2Y0uGQeNEUdCgffbXeWk7fNk.jpg",
+"title": "The Mummy: Book of the Dead",
+"tmdb": "1574840",
+"year": "2027"
 }
 ]
 },
