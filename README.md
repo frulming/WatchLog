@@ -176,6 +176,8 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Seasonal touches | Snow on the year banner in December, a pumpkin-orange glow on posters in October, and a warmer, dimmer look after your bedtime. Turn off in Settings. |
 | VHS loading | While the lists load, a VHS tape rewinds. |
 | Release dates | Movie details show **Released** (TMDB's date) and the US theater date when it's different. The daily refresh fills them in for movies saved earlier, 500 a day, your logged movies first. |
+| This or that | Overview → Top 10 → **⚖️ Rank by picking**: pick the better of two to settle ties between titles with the same stars (about log₂ of the tie size per title, usually 10–20 picks). The result is a Top 10 draft; Save keeps it. Wrapped's "year in four" follows your saved Top 10. |
+| Double-tap to like | Double-tap (or double-click) a poster for a heart burst; it's added to your liked titles. Again to unlike. One tap still opens the details, a quarter second later. |
 | Poster wall: all of the year | Under the last month on the Overview poster wall, **All of 2026** opens the whole year on one wall: dated titles in the order you watched them, then the ones with no date. Follows the All / Movies / TV filter |
 | Find duplicates | **Fix-ups → Duplicates**: the same movie logged twice (not marked Rewatch, or on the same date) or the same season logged twice. Edit, delete, or mark *Not a duplicate* |
 | Better suggestions | Titles you rate **4★ or more on your Seen it list** are used for Suggested, alongside your log |

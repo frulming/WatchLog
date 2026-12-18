@@ -1723,6 +1723,23 @@
   @keyframes vhsspin { to { transform: rotate(-360deg); } }
   @media (prefers-reduced-motion: reduce) { .vhs-tape i, .hero .snow, .th-strip, .wr-in { animation: none; } }
   .dt-dim { color: var(--text-secondary); }
+
+  .duel { width: min(640px, calc(100vw - 24px)); }
+  #du-body { padding: 0 18px 18px; }
+  .du-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; }
+  .du-or { color: var(--text-secondary); font-weight: 600; }
+  .du-pick { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 6px; border-radius: 12px; }
+  .du-pick img, .du-pick .thumb { width: min(200px, 34vw); aspect-ratio: 2/3; object-fit: cover; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.35); transition: transform .15s, box-shadow .15s; }
+  .du-pick:hover img { transform: translateY(-3px) scale(1.02); box-shadow: 0 0 0 3px var(--series-1), 0 10px 24px rgba(0,0,0,.4); }
+  .du-pick.won img { transform: scale(1.06); box-shadow: 0 0 0 3px #EF9F27, 0 0 28px rgba(239,159,39,.5); }
+  .du-pick b { font-size: 14px; text-align: center; } .du-pick small { color: var(--text-secondary); font-size: 12px; }
+  .du-acts { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+  .du-ten { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+  .du-ten figure { margin: 0; text-align: center; font-size: 12px; } .du-ten img, .du-ten .thumb { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; display: block; }
+  .du-done { text-align: center; } .du-done > b { font-size: 16px; }
+  .heart-burst { position: fixed; z-index: 2147483001; font-size: 54px; pointer-events: none; transform: translate(-50%, -50%) scale(.2); animation: heartb .9s cubic-bezier(.2,.9,.3,1.3) forwards; filter: drop-shadow(0 4px 10px rgba(0,0,0,.4)); }
+  @keyframes heartb { 25% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; } 55% { transform: translate(-50%, -50%) scale(1); } 100% { transform: translate(-50%, -80%) scale(1.05); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .heart-burst { animation-duration: .01s; } }
 </style>
 <script>
   // Private: on the live site, a browser without the GitHub token sees only the "magic word" gate, not the log.
@@ -2019,6 +2036,8 @@
   <button class="x wr-x" type="button" data-wrclose aria-label="Close">✕</button><button class="wr-nav prev" type="button" aria-label="Previous"></button><button class="wr-nav next" type="button" aria-label="Next"></button></dialog>
 <dialog id="notint-dlg" class="notint-dlg" aria-labelledby="ni-title"><div class="ch-head"><h2 id="ni-title">Not interested</h2><button class="x" type="button" data-niclose aria-label="Close">✕</button></div>
   <section class="review" id="notint"></section></dialog>
+<dialog id="duel" class="duel" aria-labelledby="du-title"><div class="ch-head"><h2 id="du-title">Which did you like more?</h2><button class="x" type="button" data-duclose aria-label="Close">✕</button></div>
+  <p class="tiny" id="du-sub"></p><div id="du-body"></div></dialog>
 <dialog id="ticketbox" aria-labelledby="tb-title"><div class="ch-head"><h2 id="tb-title">Ticket box</h2><button class="x" type="button" data-tbclose aria-label="Close">✕</button></div><div id="tb-body"></div></dialog>
 <dialog id="trailer" class="trailer" aria-label="Trailer">
   <div class="tr-bar"><a id="tr-yt" href="#" target="_blank" rel="noopener">Open on YouTube</a><button class="x" type="button" data-trclose aria-label="Close">×</button></div>
@@ -3307,7 +3326,8 @@ function wrapCards(y) {
   if (diff && diff.d >= 1) cards.push({ bg: "#72243E", html: `<p>You loved it more than everyone</p><h1>${esc(diff.i.title)}</h1><p>You: ${esc(starsText(diff.i.rating))} · IMDb: ${diff.im.toFixed(1)}</p><div class="wr-ps">${posters([diff.i])}</div>` });
   const sc = countBy(all.map(i => (i.on || "").trim()).filter(o => o && !/^unsure$/i.test(o)), o => o), ts = [...sc].sort((a, b) => b[1] - a[1])[0];
   if (ts) cards.push({ bg: "#173404", html: `<p>Your go-to</p><h1>${esc(ts[0])}</h1><p>${plural(ts[1], "title")} watched there</p>` });
-  const top = all.filter(i => Number.isFinite(i.rating) && i.status !== "Rewatch").sort((a, b) => b.rating - a.rating || (b.date || 0) - (a.date || 0)).slice(0, 4);
+  const tc = topCurrent("movies", y);
+  const top = (tc.saved && tc.list.length >= 4 ? tc.list : all.filter(i => Number.isFinite(i.rating) && i.status !== "Rewatch").sort((a, b) => b.rating - a.rating || (b.date || 0) - (a.date || 0))).slice(0, 4);
   cards.push({ bg: "#2C2C2C", html: `<p>Your ${y} in four</p><div class="wr-top">${top.map(i => `<figure>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}<figcaption>${esc(i.title)}</figcaption></figure>`).join("")}</div><p class="wr-foot">${fmt(hrs)} hours · ${plural(all.length, "title")} · WatchLog</p>` });
   return cards;
 }
@@ -3408,6 +3428,98 @@ function applySeasonal() {
 }
 $("#set-seasonal").onchange = e => { try { localStorage.setItem("watchlog-seasonal", e.target.checked ? "1" : "0"); } catch {} applySeasonal(); renderHero(); };
 applySeasonal(); setInterval(applySeasonal, 10 * 60 * 1000);
+
+
+// ---------- This or that: settle ties in your Top 10 by picking the better of two ----------
+// Only titles that could make your top 10 are compared, and only against others with the same stars (your stars
+// still decide everything else). Each tie group is sorted by binary insertion, so a group of n takes about log2(n!) picks.
+// The result becomes a Top 10 draft: Save keeps it, the same as dragging.
+function startDuel(kind, y) {
+  const cur = topCurrent(kind, y), pool = cur.pool;
+  const savedIdx = new Map(cur.saved ? cur.list.map((i, n) => [topKey(i), n]) : []);
+  const base = [...pool].sort((a, b) => (b.rating || 0) - (a.rating || 0) || (savedIdx.has(topKey(a)) && savedIdx.has(topKey(b)) ? savedIdx.get(topKey(a)) - savedIdx.get(topKey(b)) : 0));
+  const cut = base.length > 10 ? (base[9].rating || 0) : -1;
+  const cands = base.filter(i => (i.rating || 0) >= cut);
+  const groups = []; for (const i of cands) { const g = groups[groups.length - 1]; if (g && (g[0].rating || 0) === (i.rating || 0)) g.push(i); else groups.push([i]); }
+  let est = 0, before = 0;
+  for (const g of groups) { const need = Math.min(g.length, 10 - before), m = g.length > need ? need + 6 : g.length;
+    for (let k = 1; k < m; k++) est += Math.ceil(Math.log2(Math.min(k, need) + 1)); before += need; if (before >= 10) break; }
+  const d = $("#duel"), body = $("#du-body");
+  d.querySelector("[data-duclose]").onclick = () => d.close();
+  if (!groups.some(g => g.length > 1)) {
+    $("#du-sub").textContent = "";
+    body.innerHTML = emptyState("⚖️", "No ties to settle", `Your stars already put every title in your top 10 in order.`, []);
+    d.showModal(); return;
+  }
+  let asked = 0, stop = false;
+  const label = i => i.kind === "season" ? `${i.title} · Season ${i.season}` : i.title;
+  const side = (i, k) => `<button class="du-pick" type="button" data-du="${k}">${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}
+      <b>${esc(label(i))}</b><small>${[i.year && i.kind === "movie" ? i.year : "", i.date ? `watched ${fmtDate(i.date)}` : ""].filter(Boolean).map(esc).join(" · ")}</small></button>`;
+  const ask = (a, b) => new Promise(res => {
+    asked++;
+    $("#du-sub").textContent = `${asked} of about ${Math.max(est, asked)} · both ${starsText(a.rating)}`;
+    body.innerHTML = `<div class="du-row">${side(a, "a")}<span class="du-or">or</span>${side(b, "b")}</div>
+      <div class="du-acts"><button class="btn ghost" type="button" data-du="tie">Can't decide</button><button class="btn ghost" type="button" data-du="done">Done for now</button></div>`;
+    body.querySelectorAll("[data-du]").forEach(x => x.onclick = () => { const v = x.dataset.du; if (v === "done") stop = true;
+      if (v === "a" || v === "b") { x.classList.add("won"); setTimeout(() => res(v), reduceMotion() ? 0 : 220); } else res("a"); });
+    d.onkeydown = e => { if (e.key === "ArrowLeft") { e.preventDefault(); res("a"); } else if (e.key === "ArrowRight") { e.preventDefault(); res("b"); } };
+  });
+  const run = async () => {
+    const out = [];
+    for (let g of groups) {
+      if (g.length === 1 || stop || out.length >= 10) { out.push(...g); continue; }
+      // The group that straddles #10 only needs its best few: compare a handful (your saved order / most recent first).
+      const need = Math.min(g.length, 10 - out.length), edge = g.length > need;
+      if (edge) g = g.slice(0, need + 6);
+      const sorted = [g[0]];
+      for (let k = 1; k < g.length; k++) {
+        if (stop) { sorted.push(...g.slice(k)); break; }
+        let lo = 0, hi = sorted.length;                  // find where g[k] goes: earlier = better
+        while (lo < hi && !stop) { const mid = (lo + hi) >> 1; const w = await ask(sorted[mid], g[k]); if (!d.open) return; if (w === "b") hi = mid; else lo = mid + 1; }
+        sorted.splice(lo, 0, g[k]);
+        if (edge && sorted.length > need) sorted.length = need;   // only the best `need` matter
+      }
+      out.push(...sorted);
+    }
+    const keys = out.slice(0, 10).map(topKey);
+    topDraft = { y, kind, keys }; topKind = kind;
+    body.innerHTML = `<div class="du-done"><b>Your top 10 is ready</b><div class="du-ten">${out.slice(0, 10).map((i, n) => `<figure>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}<figcaption>${n + 1}</figcaption></figure>`).join("")}</div>
+      <p class="tiny">It's a draft in Top 10: look it over and press Save to keep it.</p><div class="du-acts"><button class="btn" type="button" id="du-see">See it in Top 10</button></div></div>`;
+    $("#du-sub").textContent = `${asked} picks`;
+    $("#du-see").onclick = () => { d.close(); if (state.view !== "overview") goView("overview"); ovSetOpen("top10"); setTimeout(() => $("#top10").scrollIntoView({ behavior: "smooth", block: "start" }), 80); };
+    if (state.view === "overview") renderTop10();
+  };
+  d.showModal(); run();
+}
+
+// ---------- Double-tap (double-click) a poster to like it ----------
+// One tap still opens the details, a quarter second later so a second tap can count.
+(() => {
+  const POSTER = ".pbtn[data-dk]";
+  let pend = null, timer = null;
+  document.addEventListener("click", e => {
+    const el = e.target.closest && e.target.closest(POSTER);
+    if (!el || el._dtPass || e.target.closest(".qa, .pm-dots, .dz-trl, [data-ics]") || el.closest(".selecting, .picking, .top-list")) return;
+    e.stopPropagation(); e.preventDefault();
+    if (pend === el) {                                       // second tap: like / unlike
+      clearTimeout(timer); pend = null;
+      const i = itemFrom(el.dataset.dk, el.dataset.dr); if (!i) return;
+      if (!getToken()) { openDlg(addForm); return; }
+      const was = isLiked(i); heartBurst(el, !was);
+      toggleLike(i).catch(ex => alertBox(esc(ex.message)));
+      return;
+    }
+    pend = el; clearTimeout(timer);
+    timer = setTimeout(() => { pend = null; el._dtPass = true; try { el.click(); } finally { el._dtPass = false; } }, 250);
+  }, true);
+  document.addEventListener("dblclick", e => { if (e.target.closest && e.target.closest(POSTER)) e.preventDefault(); }, true);
+})();
+function heartBurst(el, on) {
+  const r = el.getBoundingClientRect(), h = document.createElement("span");
+  h.className = `heart-burst${on ? "" : " off"}`; h.textContent = on ? "❤️" : "💔"; h.setAttribute("aria-hidden", "true");
+  h.style.left = `${r.left + r.width / 2}px`; h.style.top = `${r.top + r.height * 0.45}px`;
+  document.body.append(h); setTimeout(() => h.remove(), 1000);
+}
 
 // ---------- Tab switch: a quick fade-in (skipped with "reduce motion") ----------
 function animateView() {
@@ -4531,6 +4643,7 @@ function renderTop10() {
       <div class="tw-acts" style="gap:8px;flex-wrap:wrap"><div class="tabs mini" role="tablist" aria-label="Top 10 of">
         <button class="tab" role="tab" data-topk="movies" aria-selected="${topKind === "movies"}"${mv.pool.length ? "" : " disabled"}>Movies</button>
         <button class="tab" role="tab" data-topk="tv" aria-selected="${topKind === "tv"}"${tv.pool.length ? "" : " disabled"}>TV</button></div>
+        ${slug && cur.pool.length > 2 ? `<button class="btn ghost" type="button" id="top-duel" title="Settle ties: pick the better of two, a few times">⚖️ Rank by picking</button>` : ""}
         <button class="btn ghost" type="button" id="top-share"${cur.list.length ? "" : " disabled"}>Share image</button></div></div>
     <ol class="top-list">${cur.list.map((i, n) => `<li class="top-row" draggable="${!!slug}" data-topi="${n}">
       <b class="top-n${n < 3 ? " podium" : ""}">${n + 1}</b>
@@ -4543,6 +4656,7 @@ function renderTop10() {
       ${cur.dirty || !cur.saved ? `<button class="btn" type="button" id="top-save"${cur.list.length ? "" : " disabled"}>Save</button>` : `<span class="tiny">Saved ✓</span>`}</div>` : ""}`;
   wireSec(el, "top10", renderTop10);
   el.querySelectorAll("[data-topk]").forEach(b => b.onclick = () => { topKind = b.dataset.topk; renderTop10(); });
+  const du = el.querySelector("#top-duel"); if (du) du.onclick = () => startDuel(topKind, y);
   const move = (from, to) => { const k = [...keys]; const [x] = k.splice(from, 1); k.splice(to, 0, x); setDraft(k); };
   el.querySelectorAll("[data-topup]").forEach(b => b.onclick = () => move(+b.dataset.topup, +b.dataset.topup - 1));
   el.querySelectorAll("[data-topdn]").forEach(b => b.onclick = () => move(+b.dataset.topdn, +b.dataset.topdn + 1));
