@@ -2458,7 +2458,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9581768"
+   "imdb": "tt9581768",
+   "rating": 5.0
   },
   {
    "tmdb": "84773",
@@ -2475,7 +2476,8 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt7631058"
+   "imdb": "tt7631058",
+   "rating": 5.0
   },
   {
    "tmdb": "72734",
