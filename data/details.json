@@ -16646,6 +16646,45 @@
 "tmdb": "tv/62238",
 "v": 4
 },
+"tt42321618": {
+"backdrop": "https://image.tmdb.org/t/p/w780/fGWPPryex9ffPGeYuJJYYIMkVvy.jpg",
+"cast": [
+"Paul Williams",
+"Rose Matafeo",
+"Bret McKenzie",
+"Joe Thomas",
+"Claudia O'Doherty",
+"Andy Lee",
+"Tony Armstrong",
+"Abby Howells"
+],
+"country": "New Zealand",
+"crew": [
+"Paul Williams"
+],
+"ep_runtime": 23,
+"episodes": {
+"1": 6
+},
+"fetched": "2026-12-17",
+"g": [
+"Comedy",
+"Drama"
+],
+"keywords": [
+"spy",
+"new zealand",
+"secret agent",
+"espionage",
+"kiwi"
+],
+"lang": "en",
+"plot": "The New Zealand Intelligence Agency’s on the hunt for new recruits. When the agency places an ad in the newspaper, only three decidedly unlikely candidates respond. Thrown headfirst into the murky world of espionage, the mismatched trio fumbles its way through betrayal, romance and escalating absurdity.",
+"seasons": 1,
+"tmdb": "tv/320348",
+"trailer": "https://www.youtube.com/watch?v=6unuz3A6ggE",
+"v": 4
+},
 "tt4305162": {
 "awards": "1 win & 2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/9UIVlzVipr5tl7LKHmAi6ipJErM.jpg",
