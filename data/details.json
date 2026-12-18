@@ -1495,55 +1495,6 @@
 "Terry Gilliam"
 ]
 },
-"tt0090501": {
-"awards": "Nominated for 3 Primetime Emmys. 2 wins & 5 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/o76eZkTfIAtcGsN3MCVtKDfDTNf.jpg",
-"cast": [
-"Bronson Pinchot",
-"Mark Linn-Baker",
-"Melanie Wilson",
-"Rebeca Arthur",
-"Sam Anderson",
-"Belita Moreno",
-"Jo Marie Payton",
-"Ernie Sabella"
-],
-"country": "United States",
-"crew": [
-"Dale McRaven"
-],
-"ep_runtime": 22,
-"episodes": {
-"1": 6,
-"2": 22,
-"3": 22,
-"4": 22,
-"5": 24,
-"6": 24,
-"7": 24,
-"8": 6
-},
-"fetched": "2026-12-14",
-"g": [
-"Comedy"
-],
-"keywords": [
-"chicago, illinois",
-"newspaper",
-"roommates",
-"friendship",
-"cousin relationship",
-"sitcom"
-],
-"lang": "en",
-"plot": "The chronicles of the rocky coexistence of midwestern American Larry Appleton and his distant cousin from eastern Mediterranean Europe, Balki Bartokomous.",
-"rated": "TV-PG",
-"seasons": 8,
-"tagline": "Now we are so happy we do the Dance of Joy!",
-"tmdb": "tv/1786",
-"trailer": "https://www.youtube.com/watch?v=zUkEPo8XG4U",
-"v": 4
-},
 "tt0092632": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/cxzMbuaAMaZkM8q8vF27lfdK2yv.jpg",
@@ -7009,56 +6960,6 @@
 "Xu Zhonglin"
 ]
 },
-"tt10638036": {
-"awards": "Nominated for 3 BAFTA Awards. 25 wins & 38 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/8cpXau1LjYMBjiaHUS75JmlgGsU.jpg",
-"cast": [
-"Joe Locke",
-"Kit Connor",
-"William Gao",
-"Yasmin Finney",
-"Tobie Donovan",
-"Rhea Norwood",
-"Corinna Brown",
-"Kizzy Edgell"
-],
-"country": "United Kingdom",
-"crew": [
-"Alice Oseman"
-],
-"ep_runtime": 36,
-"episodes": {
-"1": 8,
-"2": 8,
-"3": 8
-},
-"fetched": "2026-12-14",
-"g": [
-"Drama"
-],
-"keywords": [
-"coming out",
-"friendship",
-"high school",
-"love",
-"growing up",
-"romance",
-"coming of age",
-"based on graphic novel",
-"first love",
-"lgbt",
-"lgbt teen",
-"eating disorder"
-],
-"lang": "en",
-"plot": "Teens Charlie and Nick discover their unlikely friendship might be something more as they navigate school and young love.",
-"rated": "TV-14",
-"seasons": 3,
-"tagline": "The beginning of one thing can be the rest of everything.",
-"tmdb": "tv/124834",
-"trailer": "https://www.youtube.com/watch?v=FrK4xPy4ahg",
-"v": 4
-},
 "tt10640346": {
 "awards": "Nominated for 3 Oscars. 48 wins & 158 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/5fxTB08O7CW1hAcN2MWOKodp1h1.jpg",
@@ -7588,58 +7489,6 @@
 "Suzanne Heathcote",
 "Richard Osman"
 ]
-},
-"tt12004280": {
-"backdrop": "https://image.tmdb.org/t/p/w780/wV6YSaRbA1RNI7ge71yZn3CJGzN.jpg",
-"cast": [
-"Desiree Burch",
-"Flavia Laos Urbina",
-"Louis Russell",
-"Cam Holmes",
-"Christine Obanor",
-"Emily Faye Miller",
-"Elys Hutchinson",
-"Chase DeMoor"
-],
-"country": "United Kingdom",
-"crew": [
-"Laura Gibson",
-"Charlie Bennett"
-],
-"ep_runtime": 40,
-"episodes": {
-"1": 9,
-"2": 10,
-"3": 10,
-"4": 10,
-"5": 10,
-"6": 10
-},
-"fetched": "2026-12-14",
-"g": [
-"Reality"
-],
-"keywords": [
-"competition",
-"beach",
-"single",
-"love",
-"dating",
-"summer",
-"lust",
-"prize",
-"love tested",
-"dating show",
-"reality tv"
-],
-"lang": "en",
-"plot": "On the shores of paradise, gorgeous singles meet and mingle. But there’s a twist. To win a $100,000 grand prize, they’ll have to give up sex.",
-"rated": "TV-MA",
-"seasons": 6,
-"tagline": "To win a $100,000 grand prize, they’ll have to give up sex",
-"tmdb": "tv/102085",
-"trailer": "https://www.youtube.com/watch?v=2JgPJpgnut4",
-"v": 4
 },
 "tt12042730": {
 "awards": "12 wins & 15 nominations total",
@@ -8268,50 +8117,6 @@
 "writers": [
 "Matthew Robinson"
 ]
-},
-"tt13433812": {
-"awards": "1 win & 2 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/sf7NCqyVUNoyjYuwW5oJke1T1lH.jpg",
-"cast": [
-"Song Joong-ki",
-"Jeon Yeo-bin",
-"TAECYEON",
-"Kim Yeo-jin",
-"Kwak Dong-yeon",
-"Cho Han-chul",
-"Im Cheol-soo",
-"Yoon Byung-hee"
-],
-"country": "South Korea",
-"ep_runtime": 90,
-"episodes": {
-"1": 20
-},
-"fetched": "2026-12-14",
-"g": [
-"Action & Adventure",
-"Comedy",
-"Drama",
-"Crime"
-],
-"keywords": [
-"corruption",
-"dark comedy",
-"mafia",
-"lawyer",
-"raised abroad",
-"grand",
-"chaebol"
-],
-"lang": "ko",
-"original": "빈센조",
-"plot": "During a visit to his motherland, a Korean-Italian Mafia lawyer gives an unrivaled conglomerate a taste of its own medicine  with a side of justice.",
-"rated": "TV-14",
-"seasons": 1,
-"tagline": "Only evil can punish evil.",
-"tmdb": "tv/117376",
-"trailer": "https://www.youtube.com/watch?v=S12-4mXCNj4",
-"v": 4
 },
 "tt13640696": {
 "awards": "Nominated for 1 BAFTA Award. 4 nominations total",
@@ -15404,64 +15209,6 @@
 "trailer": "https://www.youtube.com/watch?v=cqlZSRvH7BU",
 "v": 4
 },
-"tt3868860": {
-"awards": "2 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/vGae24hpB08QxLIiaM6p4I6a86T.jpg",
-"cast": [
-"Pepper Schwartz",
-"Calvin Roberson",
-"Viviana Coles",
-"Jessica Griffin",
-"Joseph Cilona",
-"Logan Levkoff",
-"Greg Epstein",
-"Rachel DeAlto"
-],
-"country": "United States",
-"crew": [
-"Lotte Offenberg Bergqvist"
-],
-"ep_runtime": 53,
-"episodes": {
-"1": 11,
-"10": 18,
-"11": 17,
-"12": 21,
-"13": 20,
-"14": 22,
-"15": 20,
-"16": 26,
-"17": 25,
-"18": 21,
-"19": 14,
-"2": 15,
-"20": 20,
-"3": 15,
-"4": 16,
-"5": 18,
-"6": 17,
-"7": 17,
-"8": 16,
-"9": 15
-},
-"fetched": "2026-12-14",
-"g": [
-"Reality"
-],
-"keywords": [
-"experiment",
-"marriage",
-"dating"
-],
-"lang": "en",
-"plot": "The cart comes way before the horse in the reality series \"Married at First Sight.\" Based on a hit Danish format, \"Married...\" features people who agree to participate in an extreme experiment: Each covenants legal marriage with a complete stranger. Specialists -- including a spiritualist, a relationship coach and a sociologist -- use scientific matchmaking methods to determine each couple, who will not have met or had contact with each other until the wedding day. The series then documents the relationships, including honeymoons and other relatable events of married life. After several weeks, each couple must decide whether to remain together or go their individual ways.",
-"rated": "TV-14",
-"seasons": 20,
-"tagline": "Going in blind. Coming out hitched.",
-"tmdb": "tv/60989",
-"trailer": "https://www.youtube.com/watch?v=pEpl1-yDQOQ",
-"v": 4
-},
 "tt38807532": {
 "backdrop": "https://image.tmdb.org/t/p/w780/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
 "bo": {
@@ -18000,64 +17747,6 @@
 "Jay Chandrasekhar",
 "Paul Soter"
 ]
-},
-"tt9165438": {
-"awards": "2 wins & 7 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/qR4tS0urUUaFh6mlRhVUkDZGN5j.jpg",
-"cast": [
-"Laila Lockhart Kraner",
-"Sainty Nelsen",
-"Tucker Chandler",
-"Eduardo Franco",
-"Maggie Lowe",
-"Donovan Patton",
-"Juliet Donenfeld",
-"Tara Strong"
-],
-"country": "United States",
-"crew": [
-"Traci Paige Johnson",
-"Jennifer Twomey"
-],
-"ep_runtime": 24,
-"episodes": {
-"1": 10,
-"10": 6,
-"11": 6,
-"12": 5,
-"13": 5,
-"14": 4,
-"15": 1,
-"2": 8,
-"3": 7,
-"4": 8,
-"5": 6,
-"6": 6,
-"7": 6,
-"8": 7,
-"9": 6
-},
-"fetched": "2026-12-14",
-"g": [
-"Kids",
-"Comedy",
-"Animation",
-"Sci-Fi & Fantasy"
-],
-"keywords": [
-"educational",
-"kids",
-"3d animation",
-"explore",
-"disgusted"
-],
-"lang": "en",
-"plot": "This colorful series leads preschoolers room to room through a fantastical dollhouse of delightful mini-worlds and irresistible kitty characters.",
-"rated": "TV-Y",
-"seasons": 15,
-"tagline": "Get ready for cat-tastic surprises!",
-"tmdb": "tv/111474",
-"v": 4
 },
 "tt9376612": {
 "awards": "Nominated for 1 Oscar. 19 wins & 72 nominations total",
