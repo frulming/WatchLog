@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "5",
+   "title": "Four Rooms",
+   "type": "Movie",
+   "year": "1995",
+   "poster": "https://image.tmdb.org/t/p/w342/75aHn1NOYXh4M7L5shoeQ6NGykP.jpg",
+   "date": "2026-12-17",
+   "rating": 7.0
+  },
+  {
    "tmdb": "1991",
    "title": "Death Proof",
    "type": "Movie",
