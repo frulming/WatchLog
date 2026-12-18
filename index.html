@@ -2660,6 +2660,7 @@ $("#stuck-search").onclick = () => { window.scrollTo({ top: 0, behavior: "smooth
 
 // ---------- Rendering ----------
 function render() {
+  if (state.view !== "movies" && state.view !== "tv") { $("#libbar").hidden = true; libOpen = ""; }
   try { renderMosaic(); } catch {}
   const scope = curScope(), view = VIEWS[scope], all = view.items(), items = all.filter(matches(scope));
   const isList = LIST_VIEWS.includes(state.view);
