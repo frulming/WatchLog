@@ -31335,6 +31335,46 @@
  ],
  "dismissed": [
   {
+   "tmdb": "56998",
+   "title": "High School of the Dead",
+   "type": "TV",
+   "year": "2010",
+   "poster": "https://image.tmdb.org/t/p/w342/oPiNGGZyBzst3hKGFU1mteT0zhe.jpg",
+   "date": "2026-12-18"
+  },
+  {
+   "tmdb": "113218",
+   "title": "Imlie",
+   "type": "TV",
+   "year": "2020",
+   "poster": "https://image.tmdb.org/t/p/w342/sltUDXvpDZK3aVIdtkbImhcJv8t.jpg",
+   "date": "2026-12-18"
+  },
+  {
+   "tmdb": "3406",
+   "title": "ReGenesis",
+   "type": "TV",
+   "year": "2004",
+   "poster": "https://image.tmdb.org/t/p/w342/yJ8ThIxnEZ9snyI6zsq4Ataz9mB.jpg",
+   "date": "2026-12-18"
+  },
+  {
+   "tmdb": "2650",
+   "title": "The Centurions",
+   "type": "TV",
+   "year": "1986",
+   "poster": "https://image.tmdb.org/t/p/w342/iQpTDb8VTMylGRK861BPxkLwVbs.jpg",
+   "date": "2026-12-18"
+  },
+  {
+   "tmdb": "1831",
+   "title": "Grand Designs",
+   "type": "TV",
+   "year": "1999",
+   "poster": "https://image.tmdb.org/t/p/w342/4UiJCgR77N7cd8eJ4tolxhs8fGX.jpg",
+   "date": "2026-12-18"
+  },
+  {
    "tmdb": "94954",
    "title": "Hazbin Hotel",
    "type": "TV",
