@@ -9998,61 +9998,6 @@
 "Allan Rice"
 ]
 },
-"tt1713476": {
-"awards": "1 win & 1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/qCaDSX1UjgWRGeh5Cmj9SAUbS1L.jpg",
-"bo": {
-"at": "2026-12-16",
-"b": 2000000,
-"o": 1,
-"r": "2012-09-13",
-"u": 30668,
-"w": 1581252
-},
-"cast": [
-"Kristen Connolly",
-"Will Rogers",
-"Michael Beasley",
-"Christopher Denham",
-"Kenny Alfonso",
-"Kether Donohue",
-"Anthony Reynolds",
-"Frank Deal"
-],
-"country": "United States",
-"crew": [
-"Barry Levinson"
-],
-"fetched": "2026-12-16",
-"g": [
-"Horror",
-"Science Fiction",
-"Thriller"
-],
-"keywords": [
-"zombie",
-"parasite",
-"found footage",
-"pov (point of view)",
-"cautionary tale",
-"multiple organisms",
-"pseudo-documentary",
-"faux documentary"
-],
-"lang": "en",
-"mc": "65",
-"plot": "Chaos breaks out in a small Maryland town after an ecological disaster occurs.",
-"rated": "R",
-"rt": "75%",
-"runtime": 85,
-"tagline": "Panic feeds on fear.",
-"tmdb": "movie/123105",
-"trailer": "https://www.youtube.com/watch?v=ctkkn1qSYKw",
-"v": 4,
-"writers": [
-"Michael Wallach"
-]
-},
 "tt17490712": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4EAAwpylq313qrDqpCxulUrXBNF.jpg",
@@ -11908,6 +11853,53 @@
 "tmdb": "tv/225008",
 "trailer": "https://www.youtube.com/watch?v=j7MAFbDe-fM",
 "v": 4
+},
+"tt27706987": {
+"backdrop": "https://image.tmdb.org/t/p/w780/bi09GxFu3SezbZI35IRi9XOuxaK.jpg",
+"bo": {
+"at": "2026-12-17",
+"o": 1,
+"r": "2027-01-13"
+},
+"cast": [
+"Nicolas Cage",
+"Bill Skarsgård",
+"Laura Harrier",
+"Sylvia Hoeks",
+"Greg Tarzan Davis",
+"Max Kraus",
+"Georgina Beedle",
+"Jules Smekens"
+],
+"collection": {
+"id": 1245317,
+"name": "Lord of War Collection"
+},
+"country": "France",
+"crew": [
+"Andrew Niccol"
+],
+"fetched": "2026-12-17",
+"g": [
+"Crime",
+"Thriller",
+"Drama"
+],
+"keywords": [
+"warlord",
+"arms dealer",
+"sequel"
+],
+"lang": "en",
+"plot": "Yuri Orlov, the world's most famous arms dealer, discovers that he has a son, Anton who is trying to outdo his father by raising an army of mercenaries to fight in America's Middle Eastern conflicts, triggering a father-son rivalry.",
+"rated": "R",
+"tagline": "When arms dealers go to war, there's no shortage of ammunition.",
+"tmdb": "movie/1124006",
+"trailer": "https://www.youtube.com/watch?v=Bk4i7i-HsVk",
+"v": 4,
+"writers": [
+"Andrew Niccol"
+]
 },
 "tt27766132": {
 "backdrop": "https://image.tmdb.org/t/p/w780/2SgUjDH5WaSwSyWvezvy9bSoIQ4.jpg",
@@ -16360,51 +16352,6 @@
 "Matthew Wilder",
 "Edward Bunker"
 ]
-},
-"tt4176370": {
-"awards": "2 wins & 2 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/9yAhhj9toqP9z6CeoMbhJdNhXN3.jpg",
-"cast": [
-"Will Friedle",
-"Trevor Devall",
-"Vanessa Marshall",
-"David Sobolov",
-"Jeff Bennett",
-"Jonathan Adams",
-"Kevin Michael Richardson",
-"Ming-Na Wen"
-],
-"country": "United States",
-"crew": [
-"Dan Abnett",
-"Andy Lanning",
-"Henry Gilroy"
-],
-"ep_runtime": 22,
-"episodes": {
-"1": 26,
-"2": 25,
-"3": 26
-},
-"fetched": "2026-12-16",
-"g": [
-"Animation",
-"Action & Adventure",
-"Sci-Fi & Fantasy"
-],
-"keywords": [
-"based on comic",
-"space",
-"superhero team"
-],
-"lang": "en",
-"plot": "Peter Quill is Star-Lord, the brash adventurer who, to save the universe from its greatest threats, joins forces with a quartet of disparate misfits — fan-favorite Rocket Raccoon, a tree-like humanoid named Groot, the enigmatic, expert fighter Gamora and the rough edged warrior Drax the Destroyer.",
-"rated": "TV-Y7-FV",
-"seasons": 3,
-"tagline": "We're back. You're welcome.",
-"tmdb": "tv/63181",
-"trailer": "https://www.youtube.com/watch?v=dzVf7OaT80g",
-"v": 4
 },
 "tt4197508": {
 "awards": "2 nominations",

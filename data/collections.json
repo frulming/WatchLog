@@ -167,6 +167,24 @@
 }
 ]
 },
+"1245317": {
+"fetched": "2026-12-17",
+"name": "Lord of War Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/3MGQD4yXokufNlW1AyRXdiy7ytP.jpg",
+"title": "Lord of War",
+"tmdb": "1830",
+"year": "2005"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/4hcXS1P9oZtchKgRfAOjDA2MyP1.jpg",
+"title": "Lords of War",
+"tmdb": "1124006",
+"year": "2027"
+}
+]
+},
 "1262937": {
 "fetched": "2026-12-07",
 "name": "Sisu Collection",
