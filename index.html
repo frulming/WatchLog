@@ -4567,13 +4567,15 @@ function renderComing() {
   el.innerHTML = head;
   wireSec(el, "coming", renderComing);
   if (needPeople(el, renderComing)) return;
+  if (!crewData) { loadCrew().then(() => { if ($("#coming") && secOpen.coming) renderComing(); }); }
   const today = todayISO(), byId = new Map();
   for (const { name, p, avg } of likedPeople().filter(x => x.avg >= 7.5)) {
     for (const c of p.soon || []) {
       if (c.d && c.d < today) continue;
       const k = `${c.k}:${c.id}`, who = `${name}${p.dept === "Directing" ? " (director)" : p.dept === "Writing" ? " (writer)" : ""}`;
-      if (!byId.has(k)) byId.set(k, { c, who: [], score: 0 });
+      if (!byId.has(k)) byId.set(k, { c, who: [], dirs: [], score: 0 });
       const e = byId.get(k); e.who.push(who); e.score = Math.max(e.score, avg);
+      if (p.dept === "Directing") e.dirs.push(name);
     }
   }
   const list = [...byId.values()].map(e => ({ ...e, x: { kind: "listitem", type: e.c.k === "tv" ? "TV" : "Movie", title: e.c.t, year: e.c.y, tmdb: e.c.id, poster: tmdbPoster(e.c.p) } }))
@@ -4582,11 +4584,17 @@ function renderComing() {
   const items = new Map(list.map(e => [`${e.c.k}:${e.c.id}`, e.x]));
   const when = d => !d ? "Date not set" : d.length === 4 ? d : fmtDate(parseISO(d), parseISO(d).getFullYear() !== new Date().getFullYear());
   el.insertAdjacentHTML("beforeend", `<p class="note sec-sub">Upcoming titles from people whose work you rate 7.5+ on average, soonest first.</p>
-    <div class="dz-grid">${list.slice(0, 30).map(e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}<br>${e.who.slice(0, 2).map(esc).join(", ")}`,
+    <div class="dz-grid">${list.slice(0, 30).map(e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}<br>${esc(comingCredit(e))}`,
       extra: slug ? `<button class="btn ghost dz-no" type="button" data-dzhide="${e.c.k}:${e.c.id}" data-why="dismissed" title="Not interested" aria-label="Not interested in ${esc(e.x.title)}">🚫</button>` : "" })).join("")}</div>`);
   // Not out yet: no "Log it" in the poster's quick actions
   el.querySelectorAll(".dz-grid > .dz-tile").forEach((t, n) => { const d = list[n] && list[n].c.d; if (!d || d.length === 4 || d > today) t.dataset.soon = "1"; });
   wireDisco(el, items, renderComing);
+}
+// Under a Coming soon poster: the director (TV: creator); the actor(s) you like only until a director is announced.
+function comingCredit(e) {
+  const c = crewData && crewData[`${e.c.k}/${e.c.id}`], names = (c && c.n && c.n.length ? c.n : e.dirs).slice(0, 2);
+  if (names.length) return `${e.c.k === "tv" ? "Created by" : "Dir."} ${names.join(", ")}`;
+  return e.who.slice(0, 2).join(", ");
 }
 function renderDirectors() {
   const el = $("#directors");
@@ -7693,6 +7701,9 @@ function loadSimilar() {
 }
 // data/where.json: where each title with saved details streams ("movie/123" → services, JustWatch link, checked).
 let whereData = {}, whereState = "", whereP = null;
+// Coming soon: directors / creators of upcoming titles (data/coming-crew.json, from the daily refresh).
+let crewData = null, crewP = null;
+function loadCrew() { return crewP || (crewP = (async () => { try { crewData = JSON.parse(await fetchText("data/coming-crew.json") || "{}") || {}; } catch { crewData = {}; } })()); }
 function loadWhere() {
   if (whereState === "done") return Promise.resolve();
   if (whereState === "loading" && whereP) return whereP;
