@@ -29235,6 +29235,22 @@
  ],
  "dismissed": [
   {
+   "tmdb": "1139422",
+   "title": "The Riders",
+   "type": "Movie",
+   "year": "2027",
+   "poster": "https://image.tmdb.org/t/p/w342/uPvni8LDxBnN7CeGavZV1Sp3cxf.jpg",
+   "date": "2026-12-17"
+  },
+  {
+   "tmdb": "1537546",
+   "title": "Babies",
+   "type": "Movie",
+   "year": "2027",
+   "poster": "https://image.tmdb.org/t/p/w342/qthjxiZ2cNvyQvVbbJz6rfUCEgk.jpg",
+   "date": "2026-12-17"
+  },
+  {
    "tmdb": "123105",
    "title": "The Bay",
    "type": "Movie",
