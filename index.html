@@ -4433,6 +4433,12 @@ function wireDisco(el, items, rerender) {
   el.querySelectorAll("[data-dzadd]").forEach(b => b.onclick = async () => {
     const x = items.get(b.dataset.dzadd); if (!x) return;
     if (!getToken()) { openDlg(addForm); return; }
+    if (el.id === "coming") {                        // Coming soon: it moves to To Watch, so it leaves this row (Undo puts it back)
+      const k = b.dataset.dzadd; comingAdded(k, true); renderComing();
+      try { await addToWatchQuick(x, { undo: true }); }
+      catch (ex) { comingAdded(k, false); renderComing(); if (!ex.undone) alertBox(esc(ex.message)); }
+      return;
+    }
     b.disabled = true;
     try { await addToWatchQuick(x); b.textContent = "Added ✓"; } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
   });
@@ -4579,7 +4585,7 @@ function renderComing() {
     }
   }
   const list = [...byId.values()].map(e => ({ ...e, x: { kind: "listitem", type: e.c.k === "tv" ? "TV" : "Movie", title: e.c.t, year: e.c.y, tmdb: e.c.id, poster: tmdbPoster(e.c.p) } }))
-    .filter(e => !seenCredit(e.c) && !skipCredit(e.c)).sort((a, b) => (a.c.d || "9999").localeCompare(b.c.d || "9999") || b.score - a.score);
+    .filter(e => !seenCredit(e.c) && !skipCredit(e.c) && !onToWatch(e.x) && !comingAdded(`${e.c.k}:${e.c.id}`)).sort((a, b) => (a.c.d || "9999").localeCompare(b.c.d || "9999") || b.score - a.score);
   if (!list.length) { el.insertAdjacentHTML("beforeend", `<p class="tiny">Nothing announced yet. This fills in as the daily refresh updates filmographies (about a third each week).</p>`); return; }
   const items = new Map(list.map(e => [`${e.c.k}:${e.c.id}`, e.x]));
   const when = d => !d ? "Date not set" : d.length === 4 ? d : fmtDate(parseISO(d), parseISO(d).getFullYear() !== new Date().getFullYear());
@@ -4589,6 +4595,14 @@ function renderComing() {
   // Not out yet: no "Log it" in the poster's quick actions
   el.querySelectorAll(".dz-grid > .dz-tile").forEach((t, n) => { const d = list[n] && list[n].c.d; if (!d || d.length === 4 || d > today) t.dataset.soon = "1"; });
   wireDisco(el, items, renderComing);
+}
+// Titles just added from Coming soon: hidden there until To Watch's data catches up (kept 3 days).
+function comingAdded(k, on) {
+  let m = {}; try { m = JSON.parse(localStorage.getItem("watchlog-coming-added") || "{}") || {}; } catch {}
+  const now = Date.now(); for (const [x, t] of Object.entries(m)) if (now - t > 3 * 864e5) delete m[x];
+  if (on === true) m[k] = now; else if (on === false) delete m[k];
+  if (on !== undefined) try { localStorage.setItem("watchlog-coming-added", JSON.stringify(m)); } catch {}
+  return k in m;
 }
 // Under a Coming soon poster: the director (TV: creator); the actor(s) you like only until a director is announced.
 function comingCredit(e) {
@@ -8946,9 +8960,9 @@ function itemForCredit(c) {
 personDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => personDlg.close());
 personDlg.addEventListener("click", e => { if (e.target === personDlg) personDlg.close(); });
 personDlg.addEventListener("close", () => { if (state.view === "lists") renderLists(); });     // Directors counts follow Seen it
-async function addToWatchQuick(i) {
+async function addToWatchQuick(i, opts) {
   await submitIssue(`Add to watch: ${i.title}`, null, [["Title", i.title], ["Type", i.type === "TV" ? "TV" : "Movie"], ["Year", String(i.year || "").slice(0, 4)],
-    ["Notes", ""], ["IMDb Link", /^tt\d+$/.test(i.imdb || "") ? i.imdb : ""], ["Priority", "none"], ...(i.tmdb ? [["TMDB ID", String(i.tmdb)]] : [])], `${i.title} (to your list)`);
+    ["Notes", ""], ["IMDb Link", /^tt\d+$/.test(i.imdb || "") ? i.imdb : ""], ["Priority", "none"], ...(i.tmdb ? [["TMDB ID", String(i.tmdb)]] : [])], `${i.title} (to your list)`, opts);
 }
 
 // ---------- Import watch history (Netflix and similar) ----------
