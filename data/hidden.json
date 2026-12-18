@@ -3575,37 +3575,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10203880"
-  },
-  {
-   "tmdb": "90293",
-   "title": "Ghost in the Shell: SAC_2045",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/tPK8BER0Pyq68IGKHrTemGlxBV4.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt9466298"
-  },
-  {
-   "tmdb": "255358",
-   "title": "THE GHOST IN THE SHELL",
-   "type": "TV",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/nUXjSyXAQZhOf32e6lkLX6C6Rf3.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Amazon Prime Video"
-   ],
-   "imdb": "tt36517689"
+   "imdb": "tt10203880",
+   "rating": 5.0
   },
   {
    "tmdb": "4278",
@@ -3622,7 +3593,13 @@
     "Disney+",
     "Paramount+"
    ],
-   "imdb": "tt0758745"
+   "imdb": "tt0758745",
+   "seasons": [
+    1,
+    2,
+    3
+   ],
+   "rating": 7.0
   },
   {
    "tmdb": "88728",
