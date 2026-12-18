@@ -3201,21 +3201,6 @@
    "imdb": "tt14057360"
   },
   {
-   "tmdb": "98187",
-   "title": "The Irregulars",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/qN6HCKR3ZRqbpGBWFctVlSTKR2k.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt10893694"
-  },
-  {
    "tmdb": "63926",
    "title": "One-Punch Man",
    "type": "TV",
@@ -3257,7 +3242,8 @@
    "of": 3,
    "of_d": "2026-12-16",
    "s_d": "2026-12-15",
-   "imdb": "tt4051832"
+   "imdb": "tt4051832",
+   "rating": 8.0
   },
   {
    "tmdb": "76506",
@@ -3322,22 +3308,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7985576"
-  },
-  {
-   "tmdb": "99617",
-   "title": "Halston",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/uBRpPFcYAYLM7V3x6x7bP3Ucumj.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt9569546"
+   "imdb": "tt7985576",
+   "rating": 9.0
   },
   {
    "tmdb": "100226",
