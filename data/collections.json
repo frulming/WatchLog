@@ -365,24 +365,6 @@
 }
 ]
 },
-"1458864": {
-"fetched": "2026-12-14",
-"name": "How to Train Your Dragon (Live-Action) Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/53dsJ3oEnBhTBVMigWJ9tkA5bzJ.jpg",
-"title": "How to Train Your Dragon",
-"tmdb": "1087192",
-"year": "2025"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/cCWu39xB8P5SFRCaCxgkzmxy9jE.jpg",
-"title": "How to Train Your Dragon 2",
-"tmdb": "1458319",
-"year": "2027"
-}
-]
-},
 "149191": {
 "fetched": "2026-12-07",
 "name": "Lady Snowblood Collection",
@@ -668,36 +650,6 @@
 "title": "The Mummy: Book of the Dead",
 "tmdb": "1574840",
 "year": "2027"
-}
-]
-},
-"173710": {
-"fetched": "2026-12-14",
-"name": "Planet of the Apes (Reboot) Collection",
-"parts": [
-{
-"poster": "https://image.tmdb.org/t/p/w342/oqA45qMyyo1TtrnVEBKxqmTPhbN.jpg",
-"title": "Rise of the Planet of the Apes",
-"tmdb": "61791",
-"year": "2011"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/mSmAc9G25fhOHH45SLEeagR0qi7.jpg",
-"title": "Dawn of the Planet of the Apes",
-"tmdb": "119450",
-"year": "2014"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/3vYhLLxrTtZLysXtIWktmd57Snv.jpg",
-"title": "War for the Planet of the Apes",
-"tmdb": "281338",
-"year": "2017"
-},
-{
-"poster": "https://image.tmdb.org/t/p/w342/gKkl37BQuKTanygYQG1pyYgLVgf.jpg",
-"title": "Kingdom of the Planet of the Apes",
-"tmdb": "653346",
-"year": "2024"
 }
 ]
 },
