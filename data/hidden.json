@@ -1,6 +1,33 @@
 {
  "seen": [
   {
+   "tmdb": "1991",
+   "title": "Death Proof",
+   "type": "Movie",
+   "year": "2007",
+   "poster": "https://image.tmdb.org/t/p/w342/vtu6H4NWnQVqEp3aanUq3hNeeot.jpg",
+   "date": "2026-12-17",
+   "rating": 8.0
+  },
+  {
+   "tmdb": "24",
+   "title": "Kill Bill: Vol. 1",
+   "type": "Movie",
+   "year": "2003",
+   "poster": "https://image.tmdb.org/t/p/w342/v7TaX8kXMXs5yFFGR41guUDNcnB.jpg",
+   "date": "2026-12-17",
+   "rating": 8.0
+  },
+  {
+   "tmdb": "393",
+   "title": "Kill Bill: Vol. 2",
+   "type": "Movie",
+   "year": "2004",
+   "poster": "https://image.tmdb.org/t/p/w342/2yhg0mZQMhDyvUQ4rG1IZ4oIA8L.jpg",
+   "date": "2026-12-17",
+   "rating": 8.0
+  },
+  {
    "tmdb": "366924",
    "title": "Batman: Bad Blood",
    "type": "Movie",
