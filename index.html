@@ -1694,6 +1694,8 @@
   .ms-n { width: 40px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-size: 11px; font-weight: 700; background: #FAC775; letter-spacing: .1em; }
   .mstub.theater .ms-n { background: #F7C1C1; }
   .mstub:hover { transform: translateY(-2px) rotate(-.5deg); }
+  .notint-dlg { width: min(980px, calc(100vw - 24px)); max-height: 88dvh; }
+  .notint-dlg #notint { padding: 0 18px 18px; }
   #ticketbox { width: min(980px, calc(100vw - 24px)); max-height: 88dvh; }
   #tb-body { overflow-y: auto; max-height: calc(88dvh - 70px); padding: 0 18px 18px; }
   .tb-m { font-size: 14px; margin: 16px 0 8px; } .tb-m small { font-weight: 400; color: var(--text-secondary); }
@@ -1836,7 +1838,6 @@
   <section class="card review" id="fixups" hidden></section>
   <section class="card review" id="unrated" hidden></section>
   <section class="card review" id="seenit" hidden></section>
-  <section class="card review" id="notint" hidden></section>
   <section class="card review" id="friends" hidden></section>
 
   <section class="card collapsed" id="wall" hidden>
@@ -2015,6 +2016,8 @@
 
 <dialog id="wrapped" class="wrapped" aria-label="Your year, wrapped"><div class="wr-bars" id="wr-bars"></div><div class="wr-card" id="wr-card"></div>
   <button class="x wr-x" type="button" data-wrclose aria-label="Close">✕</button><button class="wr-nav prev" type="button" aria-label="Previous"></button><button class="wr-nav next" type="button" aria-label="Next"></button></dialog>
+<dialog id="notint-dlg" class="notint-dlg" aria-labelledby="ni-title"><div class="ch-head"><h2 id="ni-title">Not interested</h2><button class="x" type="button" data-niclose aria-label="Close">✕</button></div>
+  <section class="review" id="notint"></section></dialog>
 <dialog id="ticketbox" aria-labelledby="tb-title"><div class="ch-head"><h2 id="tb-title">Ticket box</h2><button class="x" type="button" data-tbclose aria-label="Close">✕</button></div><div id="tb-body"></div></dialog>
 <dialog id="trailer" class="trailer" aria-label="Trailer">
   <div class="tr-bar"><a id="tr-yt" href="#" target="_blank" rel="noopener">Open on YouTube</a><button class="x" type="button" data-trclose aria-label="Close">×</button></div>
@@ -2025,6 +2028,7 @@
   <div class="set-sec" data-sec><h4>Your streaming</h4>
     <button class="set-row" type="button" id="set-services" hidden><span class="ic" aria-hidden="true">📺</span><span class="st">My services<small id="set-services-sub"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
   <div class="set-sec" data-sec><h4>Your data</h4>
+    <button class="set-row" type="button" id="set-notint" hidden><span class="ic" aria-hidden="true">🚫</span><span class="st">Not interested<small id="set-notint-sub"></small></span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="changes-link" hidden><span class="ic" aria-hidden="true">🕘</span><span class="st">Recent changes<small>Undo anything from the last 30 days</small></span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="imp-link" hidden><span class="ic" aria-hidden="true">⇪</span><span class="st">Import watch history<small>Netflix and other viewing history files</small></span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="lbx-link"><span class="ic" aria-hidden="true">⇄</span><span class="st">Letterboxd import / export</span><span class="chev" aria-hidden="true">›</span></button>
@@ -2819,8 +2823,8 @@ function render() {
   $("#vsimdb").hidden = state.view !== "overview";
   $("#diary").hidden = true;                 // the diary is now the Calendar view on Movies and TV
   ["#taste", "#friends", "#awards", "#fixups", "#top10", "#hours"].forEach(id => { $(id).hidden = state.view !== "overview"; });
-  if (state.view !== libView) { libView = state.view; libOpen = ""; ["unrated", "seenit", "notint"].forEach(k => { if (!ovOpen || ovOpen !== k) secOpen[k] = false; }); }
-  if (state.view === "overview") renderLibBar(); else ["#unrated", "#seenit", "#notint"].forEach(id => { if (state.view !== "movies" && state.view !== "tv") $(id).hidden = true; });
+  if (state.view !== libView) { libView = state.view; libOpen = ""; ["unrated", "seenit"].forEach(k => { if (!ovOpen || ovOpen !== k) secOpen[k] = false; }); }
+  if (state.view === "overview") renderLibBar(); else ["#unrated", "#seenit"].forEach(id => { if (state.view !== "movies" && state.view !== "tv") $(id).hidden = true; });
   renderJfQueue();
   $("#charts").hidden = state.view !== "overview";
   $("#listcard").hidden = !isList;
@@ -2873,7 +2877,7 @@ const OV_TILES = [
   { k: "wall", el: "#wall", g: "year", t: "Poster wall" }, { k: "friends", el: "#friends", g: "year", t: "Friends" },
   { k: "fixups", el: "#fixups", g: "todo", t: "Fix-ups" }, { k: "unrated", el: "#unrated", g: "todo", t: "Unrated" },
   { k: "awards", el: "#awards", g: "todo", t: "Awards season" },
-  { k: "seenit", el: "#seenit", g: "lists", t: "Seen it" }, { k: "notint", el: "#notint", g: "lists", t: "Not interested" },
+  { k: "seenit", el: "#seenit", g: "lists", t: "Seen it" },
 ];
 const OV_GROUPS = [["year", y => `Your ${y}`], ["todo", () => "To do"], ["lists", () => "Your lists"]];
 let ovOpen = "";
@@ -4466,6 +4470,9 @@ function renderSettings() {
   const n = (settings.services || []).length;
   $("#set-services-sub").textContent = `${n ? plural(n, "service") + " picked" : "None picked yet"}${hasJellyfin() ? " · Jellyfin connected" : ""}`;
   $("#set-accent").hidden = !slug;
+  const ni = slug ? hiddenLists().dismissed.length : 0;
+  $("#set-notint").hidden = !slug;
+  $("#set-notint-sub").textContent = ni ? `${plural(ni, "title")} you skipped · put any back` : "Nothing skipped yet";
   let cur = ""; try { cur = localStorage.getItem("watchlog-accent") || ""; } catch {}
   const acc = $("#set-accent .set-acc");
   acc.innerHTML = ACCENTS.map(([v, name, sw]) => `<button type="button" role="radio" aria-checked="${cur === v}" aria-label="${name}" title="${name}" data-acc="${v}" style="background:${sw || v}"></button>`).join("");
@@ -4481,6 +4488,9 @@ setDlg.addEventListener("click", e => { if (e.target === setDlg) setDlg.close();
 // Rows that open another window close Settings first (the backup row stays: it just downloads).
 ["#changes-link", "#imp-link", "#lbx-link", "#notif-link", "#install-link"].forEach(id => $(id).addEventListener("click", () => { if (setDlg.open) setDlg.close(); }, true));
 $("#set-services").onclick = () => { setDlg.close(); $("#my-services-btn").onclick(); };
+$("#set-notint").onclick = () => { setDlg.close(); const d = $("#notint-dlg"); d.showModal(); renderHidSec("notint"); d.scrollTop = 0; };
+$("#notint-dlg").querySelector("[data-niclose]").onclick = () => $("#notint-dlg").close();
+$("#notint-dlg").addEventListener("click", e => { if (e.target === $("#notint-dlg")) $("#notint-dlg").close(); });
 $("#set-token").onclick = () => { setDlg.close(); openDlg(tokenForm); };
 chDlg.addEventListener("click", e => { if (e.target === chDlg) chDlg.close(); });
 
@@ -5104,10 +5114,11 @@ function unratedRows(noFilter) {
 // Movies / TV: Unrated, Seen it and Not interested live as chips under the list (the Library row) and open one at a
 // time right under it. On Overview they're tiles, as before.
 let libOpen = "", libView = "";
-const LIB = [["unrated", "Unrated"], ["seenit", "Seen it"], ["notint", "Not interested"]];
+const LIB = [["unrated", "Unrated"], ["seenit", "Seen it"]];   // Not interested lives in Settings
 const libCounts = {};
 const onLibView = () => state.view === "movies" || state.view === "tv";
 function libShow(which, el, count) {
+  if (el.closest("dialog")) { SEC_FLAT.add(which); secOpen[which] = true; el.hidden = false; return true; }   // Settings → Not interested
   libCounts[which] = count;
   if (!onLibView()) { el.hidden = !count || state.view !== "overview"; renderLibBar(); return !el.hidden; }
   if (libOpen === which && !secOpen[which]) libOpen = "";          // folded from its own heading
@@ -5331,7 +5342,7 @@ function hidSecRows(which, noFilter) {
   }
   return rows;
 }
-function renderHidSecs() { renderHidSec("seenit"); renderHidSec("notint"); }
+function renderHidSecs() { renderHidSec("seenit"); if ($("#notint-dlg").open) renderHidSec("notint"); }
 function renderHidSec(which) {
   const el = $(`#${which}`), seen = which === "seenit", cfg = hidSec[which];
   const rows = hidSecRows(which);
