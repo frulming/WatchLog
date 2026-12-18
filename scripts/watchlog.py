@@ -2493,6 +2493,63 @@ def patch_lang():
             break
 
 
+def us_release(d):
+    """Earliest US theatrical release date (YYYY-MM-DD) from TMDB's release_dates, or ""."""
+    for c in (d.get("release_dates") or {}).get("results") or []:
+        if c.get("iso_3166_1") == "US":
+            ds = sorted((r.get("release_date") or "")[:10] for r in c.get("release_dates") or [] if r.get("type") in (2, 3) and r.get("release_date"))
+            return ds[0] if ds else ""
+    return ""
+
+
+def movie_dates(out, d):
+    """Movies: release date (TMDB's main one) and the US theater date when it's a different day."""
+    rel = (d.get("release_date") or "")[:10]
+    if rel:
+        out["released"] = rel
+    us = us_release(d)
+    if us and us != rel:
+        out["us_rel"] = us
+    else:
+        out.pop("us_rel", None)
+    out["rel_v"] = 1
+
+
+RELEASE_PATCH_PER_RUN = 500
+
+
+def patch_release():
+    """Movies' release dates (and US theater date) for details saved before they were kept: a few hundred a day,
+    your logged movies first."""
+    if not TMDB_KEY:
+        return
+    left = RELEASE_PATCH_PER_RUN
+    for path, fmt in ((DETAILS_JSON, {"indent": 0}), (EXTRA_JSON, {"separators": (",", ":")}), (SEEN_DETAILS_JSON, {"separators": (",", ":")})):
+        store = load_json(path) or {}
+        todo = [k for k, v in store.items() if not v.get("rel_v") and re.fullmatch(r"movie/\d+", str(v.get("tmdb") or ""))][:left]
+        done = 0
+        for k in todo:
+            tid = store[k]["tmdb"].split("/")[1]
+            try:
+                d = tmdb(f"/movie/{tid}", append_to_response="release_dates")
+            except Exception as ex:
+                print(f"Release dates: {k}: {ex}")
+                continue
+            if d is None:
+                continue
+            movie_dates(store[k], d)
+            done += 1
+            time.sleep(0.03)
+        left -= len(todo)
+        if done:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(store, f, ensure_ascii=False, sort_keys=True, **fmt)
+                f.write("\n")
+            print(f"Release dates: {done} filled in {os.path.basename(path)}.")
+        if left <= 0:
+            break
+
+
 def fetch_details(kind, imdb_id="", tmdb_id="", basics=False):
     """Plot, tagline, cast, director/creator, trailer, plus (v2) awards, critic scores, age rating, writers,
     keywords, collection and, for TV, the number of seasons and episodes per season."""
@@ -2532,6 +2589,8 @@ def fetch_details(kind, imdb_id="", tmdb_id="", basics=False):
                     "rated": us_certification(kind, d),
                 })
                 lang_country(out, kind, d)
+                if kind == "movie":
+                    movie_dates(out, d)
                 orig = (d.get("original_title") or d.get("original_name") or "").strip()
                 if orig and orig != (d.get("title") or d.get("name") or "").strip():
                     out["original"] = orig
@@ -4355,6 +4414,7 @@ if __name__ == "__main__":
         patch_lang()
         where_to_watch()
         coming_crew()
+        patch_release()
     elif "--details-extra" in sys.argv:
         details_extra()
     elif "--leaving" in sys.argv:
