@@ -10566,6 +10566,71 @@
 "Tim Rose Price"
 ]
 },
+"tt1872181": {
+"awards": "4 wins & 30 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/k0hlAzTryCYX1O1LyC6P8tAa8s0.jpg",
+"bo": {
+"at": "2026-12-18",
+"b": 200000000,
+"o": 1,
+"r": "2014-04-16",
+"u": 203605622,
+"w": 716934779
+},
+"cast": [
+"Andrew Garfield",
+"Emma Stone",
+"Jamie Foxx",
+"Dane DeHaan",
+"Colm Feore",
+"Felicity Jones",
+"Paul Giamatti",
+"Sally Field"
+],
+"collection": {
+"id": 125574,
+"name": "The Amazing Spider-Man Collection"
+},
+"country": "United States",
+"crew": [
+"Marc Webb"
+],
+"fetched": "2026-12-18",
+"g": [
+"Action",
+"Adventure",
+"Science Fiction"
+],
+"keywords": [
+"new york city",
+"experiment",
+"obsession",
+"secret identity",
+"superhero",
+"based on comic",
+"sequel",
+"electrocution",
+"super power",
+"masked superhero",
+"teen superhero"
+],
+"lang": "en",
+"mc": "53",
+"plot": "For Peter Parker, life is busy. Between taking out the bad guys as Spider-Man and spending time with the person he loves, Gwen Stacy, high school graduation cannot come quickly enough. Peter has not forgotten about the promise he made to Gwen’s father to protect her by staying away, but that is a promise he cannot keep. Things will change for Peter when a new villain, Electro, emerges, an old friend, Harry Osborn, returns, and Peter uncovers new clues about his past.",
+"rated": "PG-13",
+"rt": "51%",
+"runtime": 141,
+"tagline": "His greatest battle begins.",
+"tmdb": "movie/102382",
+"trailer": "https://www.youtube.com/watch?v=DlM2CWNTQ84",
+"v": 4,
+"writers": [
+"Alex Kurtzman",
+"Jeff Pinkner",
+"Roberto Orci",
+"James Vanderbilt"
+]
+},
 "tt1954299": {
 "awards": "3 wins & 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/nTNUQbEGqIIv8VTTpbrR63gr5zK.jpg",
