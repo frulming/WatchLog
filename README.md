@@ -167,6 +167,14 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Coming soon trailers | Coming soon is split into **Trailer out** (▶ Trailer on the poster plays it) and **No trailer yet** (folded). The daily refresh checks TMDB for trailers along with directors (same request, `data/coming-crew.json`): every 5 days while there's none, weekly after. |
 | Poster colors and tilt | The details panel picks up the poster's main color (a glow, the poster's shadow and the main button), worked out in your browser. On a computer, posters tilt slightly toward the pointer. |
 | Ticket stub | Logging a movie or a season with a date prints a ticket stub at the bottom for 8.5 seconds: title, date, seat (where you watched it), your stars and its number for the year. Theater logs get a red one with a punched hole. To Watch adds still get the VHS GIF. |
+| Your year, Wrapped | From December (or any past year), **▶ 2026 Wrapped** in the year banner opens tap-through cards: hours, movies and seasons, biggest month, director of the year, top genre, the one you loved more than IMDb did, your go-to service, and your year in four posters. Tap right/left (or ←/→), hold to pause. |
+| Watch days | A heatmap of the year on Overview, one square per day; hover for what you watched, click to open it. |
+| Ticket box | Overview keeps a stub for everything you logged this year. **Open the box** to flip through them by month; theater ones are red. |
+| Coming soon countdowns | Each upcoming title shows "in 6 days" (red in release week) and a 📅 button that saves the release day to your calendar (.ics). Titles stay a week after release as **Out now 🎉**. |
+| Theater mode | When a trailer plays, the page goes dark and your posters drift slowly behind it. |
+| Pick for me reel | The 🎲 picker spins like a slot machine and the winner pops in a gold frame. |
+| Seasonal touches | Snow on the year banner in December, a pumpkin-orange glow on posters in October, and a warmer, dimmer look after your bedtime. Turn off in Settings. |
+| VHS loading | While the lists load, a VHS tape rewinds. |
 | Poster wall: all of the year | Under the last month on the Overview poster wall, **All of 2026** opens the whole year on one wall: dated titles in the order you watched them, then the ones with no date. Follows the All / Movies / TV filter |
 | Find duplicates | **Fix-ups → Duplicates**: the same movie logged twice (not marked Rewatch, or on the same date) or the same season logged twice. Edit, delete, or mark *Not a duplicate* |
 | Better suggestions | Titles you rate **4★ or more on your Seen it list** are used for Suggested, alongside your log |

@@ -1645,6 +1645,81 @@
     .link, .lnk, .tlink { padding-top: 6px; padding-bottom: 6px; }
     .rows-gap > * + *, .go-row + .go-row { margin-top: 4px; }
   }
+
+  /* ---- Fun round ---- */
+  .hero-wrap { background: linear-gradient(90deg, rgba(127,119,221,.35), rgba(212,83,126,.35)) !important; }
+  .hero .snow { position: absolute; inset: -100% 0 0 0; pointer-events: none; z-index: 1; opacity: .55;
+    background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent), radial-gradient(2px 2px at 120px 80px, #fff, transparent), radial-gradient(1.5px 1.5px at 220px 140px, #fff, transparent),
+      radial-gradient(2px 2px at 330px 40px, #fff, transparent), radial-gradient(1.5px 1.5px at 420px 110px, #fff, transparent), radial-gradient(2px 2px at 520px 170px, #fff, transparent);
+    background-size: 600px 200px; animation: snowfall 14s linear infinite; will-change: transform; }
+  @keyframes snowfall { to { transform: translateY(50%); } }
+  .hero .hero-in { position: relative; z-index: 2; }
+  body.oct .pbtn img, body.oct .pick-tile img { box-shadow: 0 0 0 2px #EF9F27, 0 0 14px rgba(239,159,39,.35); }
+  body.late::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; background: rgba(60,25,0,.16); }
+  .wrapped { width: min(420px, 100vw); height: min(760px, 100dvh); max-height: 100dvh; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #111; color: #fff; }
+  .wrapped::backdrop { background: rgba(0,0,0,.85); }
+  .wr-bars { position: absolute; top: 10px; left: 12px; right: 52px; display: flex; gap: 4px; z-index: 3; }
+  .wr-bars span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .wr-bars span i { display: block; height: 100%; width: 0; background: #fff; }
+  .wr-bars .done i { width: 100%; } .wr-bars .now i { animation: wrbar 5.5s linear forwards; }
+  .wrapped.held .wr-bars .now i { animation-play-state: paused; }
+  @keyframes wrbar { to { width: 100%; } }
+  .wr-card { position: absolute; inset: 0; display: flex; align-items: center; padding: 56px 28px 28px; transition: background .5s; }
+  .wr-in { animation: wrin .5s ease both; width: 100%; }
+  @keyframes wrin { from { opacity: 0; transform: translateY(16px); } }
+  .wr-in p { margin: 0; font-size: 17px; opacity: .85; } .wr-in h1 { margin: 6px 0 10px; font-size: clamp(34px, 9vw, 52px); line-height: 1.05; font-weight: 800; }
+  .wr-ps { display: flex; gap: 8px; margin-top: 18px; } .wr-ps img { width: 64px; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+  .wr-top { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
+  .wr-top figure { margin: 0; } .wr-top img, .wr-top .thumb { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 8px; display: block; }
+  .wr-top figcaption { font-size: 12px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wr-foot { font-size: 13px !important; opacity: .6 !important; }
+  .wr-x { position: absolute; top: 4px; right: 6px; z-index: 4; color: #fff; }
+  .wr-nav { position: absolute; top: 40px; bottom: 0; z-index: 2; background: none; border: 0; cursor: pointer; } .wr-nav.prev { left: 0; width: 30%; } .wr-nav.next { right: 0; width: 70%; }
+  .heat-scroll { overflow-x: auto; padding-bottom: 4px; }
+  .heat-grid { display: grid; grid-template-rows: repeat(7, 12px); grid-auto-flow: column; grid-auto-columns: 12px; gap: 3px; width: max-content; }
+  .heat-grid > *, .heat-key i { width: 12px; height: 12px; border-radius: 3px; border: 0; padding: 0; display: inline-block; }
+  .h0 { background: var(--border); } .h1 { background: color-mix(in srgb, var(--series-1) 40%, transparent); } .h2 { background: color-mix(in srgb, var(--series-1) 70%, transparent); } .h3 { background: var(--series-1); }
+  .hx { visibility: hidden; } .hf { background: transparent; outline: 1px dashed var(--border); outline-offset: -1px; }
+  .heat-grid button { cursor: pointer; } .heat-grid button:hover { outline: 2px solid var(--text-primary); }
+  .heat-key { display: inline-flex; align-items: center; gap: 3px; } .heat-key i { width: 10px; height: 10px; }
+  .tbox-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .tbox-stack { position: relative; width: 250px; height: 110px; flex: none; }
+  .tbox-s { position: absolute; left: 0; top: 14px; width: 230px; } .tbox-s.s0 { transform: rotate(-7deg); left: 0; } .tbox-s.s1 { transform: rotate(3deg); left: 10px; top: 6px; } .tbox-s.s2 { transform: rotate(-1deg); left: 20px; top: 10px; }
+  .mstub { display: flex; width: 100%; border: 0; padding: 0; border-radius: 7px; overflow: hidden; background: #FAEEDA; color: #412402; font-family: var(--font-mono, ui-monospace, Menlo, monospace); text-align: left; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+  .mstub.theater { background: #FCEBEB; color: #501313; }
+  .ms-main { flex: 1; min-width: 0; padding: 8px 10px; border-right: 2px dashed #BA7517; display: flex; flex-direction: column; gap: 2px; font-size: 10.5px; }
+  .mstub.theater .ms-main { border-right-color: #A32D2D; }
+  .ms-main b { font-family: var(--font-sans, system-ui); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ms-top { letter-spacing: .12em; font-size: 9.5px; opacity: .8; } .ms-st { color: #854F0B; } .mstub.theater .ms-st { color: #A32D2D; }
+  .ms-n { width: 40px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-size: 11px; font-weight: 700; background: #FAC775; letter-spacing: .1em; }
+  .mstub.theater .ms-n { background: #F7C1C1; }
+  .mstub:hover { transform: translateY(-2px) rotate(-.5deg); }
+  #ticketbox { width: min(980px, calc(100vw - 24px)); max-height: 88dvh; }
+  #tb-body { overflow-y: auto; max-height: calc(88dvh - 70px); padding: 0 18px 18px; }
+  .tb-m { font-size: 14px; margin: 16px 0 8px; } .tb-m small { font-weight: 400; color: var(--text-secondary); }
+  .tb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .tb-grid .mstub:nth-child(3n) { transform: rotate(-.6deg); } .tb-grid .mstub:nth-child(3n+1) { transform: rotate(.5deg); }
+  #theater-bg { position: fixed; inset: 0; z-index: 2147482000; background: #000; opacity: 0; transition: opacity 1s; pointer-events: none; overflow: hidden; }
+  #theater-bg.on { opacity: 1; }
+  .th-strip { position: absolute; top: 50%; left: 0; display: flex; gap: 18px; transform: translateY(-50%); opacity: .16; animation: thdrift 90s linear infinite; will-change: transform; }
+  .th-strip img { height: 46vh; aspect-ratio: 2/3; object-fit: cover; border-radius: 10px; flex: none; }
+  @keyframes thdrift { to { transform: translate(-50%, -50%); } }
+  body.theater #trailer::backdrop { background: transparent; }
+  .dz-cdrow { display: flex; align-items: center; gap: 4px; margin: 3px 0; }
+  .dz-cd { background: var(--border); color: var(--text-primary); font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; line-height: 1.1; }
+  .dz-cd.soon { background: #A32D2D; color: #fff; } .dz-cd.out { background: #EF9F27; color: #412402; }
+  .dz-ics { border: 0; background: none; padding: 2px 4px; font-size: 14px; cursor: pointer; border-radius: 6px; line-height: 1; }
+  .dz-ics:hover { background: var(--border); }
+  .pk-stage.spinning > img, .pk-stage.spinning > .thumb { animation: pkreel .09s linear; box-shadow: 0 0 0 3px #EF9F27, 0 6px 18px rgba(0,0,0,.3); }
+  @keyframes pkreel { from { transform: translateY(-30%); opacity: .4; } }
+  .pk-stage.won > img, .pk-stage.won > .thumb { animation: pkwon .5s cubic-bezier(.2,.9,.3,1.4); box-shadow: 0 0 0 3px #EF9F27, 0 0 30px rgba(239,159,39,.5); }
+  @keyframes pkwon { from { transform: scale(.85); } }
+  .vhs { display: flex; align-items: center; gap: 16px; padding: 26px 8px; font-family: var(--font-mono, ui-monospace, Menlo, monospace); }
+  .vhs b { display: block; letter-spacing: .08em; } .vhs small { color: var(--text-secondary); font-family: var(--font-sans, system-ui); }
+  .vhs-tape { width: 120px; height: 68px; border-radius: 7px; background: #222; display: flex; align-items: center; justify-content: space-around; box-shadow: inset 0 0 0 2px #333; flex: none; }
+  .vhs-tape i { width: 28px; height: 28px; border-radius: 50%; border: 5px dashed #aaa; animation: vhsspin 1s linear infinite; }
+  @keyframes vhsspin { to { transform: rotate(-360deg); } }
+  @media (prefers-reduced-motion: reduce) { .vhs-tape i, .hero .snow, .th-strip, .wr-in { animation: none; } }
 </style>
 <script>
   // Private: on the live site, a browser without the GitHub token sees only the "magic word" gate, not the log.
@@ -1744,6 +1819,8 @@
   <section class="card" id="jfq" hidden></section>
   <section class="card favs" id="favs" hidden></section>
   <section class="ov-tiles" id="ov-tiles" hidden></section>
+  <section class="card heat" id="heat" hidden></section>
+  <section class="card tbox" id="tickets" hidden></section>
   <div id="ov-hold" hidden></div>
   <section class="card summary" id="summary">
     <div class="kpis" id="kpis"></div>
@@ -1881,7 +1958,7 @@
     <div class="f-panel" id="twf-panel" hidden></div>
     <div class="f-active tw-xchips" id="tw-xchips" hidden></div><div class="f-active" id="twf-chips" hidden></div>
     <div class="rep-card" id="rep-card" hidden></div>
-    <div class="list-scroll"><table id="tw-table"><tbody class="skel-rows" role="status" aria-label="Loading"><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr></tbody></table></div>
+    <div class="list-scroll"><table id="tw-table"><tbody class="skel-rows" role="status" aria-label="Loading"><tr><td><div class="vhs"><div class="vhs-tape"><i></i><i></i></div><div><b>◀◀ REWINDING</b><small>Be kind, please rewind</small></div></div></td></tr></tbody></table></div>
     <div id="tw-grid" class="lgrid-items" hidden></div>
     <div id="tw-cal" hidden></div>
     <div class="stale" id="stale" hidden></div>
@@ -1913,7 +1990,7 @@
       <div class="tw-more-dd lv-dd" id="lv-dd" hidden><button class="chip off" type="button" id="lv-btn" aria-haspopup="menu" aria-expanded="false" title="List, posters or calendar; poster size">▦ ▾</button>
         <div class="tw-more-menu lv-menu" id="lv-menu" hidden><p class="tiny">Show as</p><div id="lv-slot"></div><p class="tiny lv-pz-l">Poster size</p><div id="pz-slot"></div></div></div></div>
     <div class="f-panel" id="f-panel" hidden></div><div class="f-active" id="f-chips" hidden></div>
-    <div class="list-scroll"><table id="list-table"><tbody class="skel-rows" role="status" aria-label="Loading"><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr></tbody></table></div>
+    <div class="list-scroll"><table id="list-table"><tbody class="skel-rows" role="status" aria-label="Loading"><tr><td><div class="vhs"><div class="vhs-tape"><i></i><i></i></div><div><b>◀◀ REWINDING</b><small>Be kind, please rewind</small></div></div></td></tr></tbody></table></div>
     <div id="list-grid" class="lgrid-items" hidden></div>
     <div id="list-cal" hidden></div>
   </section>
@@ -1936,6 +2013,9 @@
 </dialog>
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 
+<dialog id="wrapped" class="wrapped" aria-label="Your year, wrapped"><div class="wr-bars" id="wr-bars"></div><div class="wr-card" id="wr-card"></div>
+  <button class="x wr-x" type="button" data-wrclose aria-label="Close">✕</button><button class="wr-nav prev" type="button" aria-label="Previous"></button><button class="wr-nav next" type="button" aria-label="Next"></button></dialog>
+<dialog id="ticketbox" aria-labelledby="tb-title"><div class="ch-head"><h2 id="tb-title">Ticket box</h2><button class="x" type="button" data-tbclose aria-label="Close">✕</button></div><div id="tb-body"></div></dialog>
 <dialog id="trailer" class="trailer" aria-label="Trailer">
   <div class="tr-bar"><a id="tr-yt" href="#" target="_blank" rel="noopener">Open on YouTube</a><button class="x" type="button" data-trclose aria-label="Close">×</button></div>
   <div class="tr-frame"><iframe id="tr-iframe" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -1952,6 +2032,7 @@
   <div class="set-sec" data-sec><h4>App</h4>
     <div class="set-row set-static" id="set-accent" hidden><span class="ic" aria-hidden="true">🎨</span><span class="st">Accent color</span><span class="set-acc" role="radiogroup" aria-label="Accent color"></span></div>
     <button class="set-row" type="button" id="notif-link" hidden><span class="ic" aria-hidden="true">🔔</span><span class="st">Notifications</span><span class="chev" aria-hidden="true">›</span></button>
+    <label class="set-row set-static" for="set-seasonal"><span class="ic" aria-hidden="true">❄️</span><span class="st">Seasonal touches<small>Snow in December, pumpkins in October, a warmer look after bedtime</small></span><input type="checkbox" id="set-seasonal"></label>
     <button class="set-row" type="button" id="install-link" hidden><span class="ic" aria-hidden="true">📲</span><span class="st">Install app</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="set-token" hidden><span class="ic" aria-hidden="true">🔑</span><span class="st">GitHub access<small id="set-token-sub"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
 </dialog>
@@ -2760,6 +2841,8 @@ function render() {
 
   if (state.view === "overview" && ovOpenFromUrl) { const k = ovOpenFromUrl; ovOpenFromUrl = ""; if (OV_TILES.some(t => t.k === k)) ovSetOpen(k, true); }
   if (state.view === "movies" || state.view === "tv") { renderUnrated(); renderHidSecs(); }
+  $("#heat").hidden = $("#tickets").hidden = state.view !== "overview";
+  if (state.view === "overview") { renderHeat(); renderTicketBox(); }
   if (state.view === "overview") { renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); renderOvTiles(); }
   if (state.view === "overview" && ovOpen === "charts") {        // Breakdown charts: only built while that tile is open
     const panels = $("#panels");
@@ -3183,17 +3266,143 @@ function renderHero() {
       <div class="hero-txt"><h2>Your ${y}</h2>
         ${top ? `<p>Backdrop: <button class="lnk" type="button" ${openAttrs(top)}>${esc(top.title)}</button>, your top-rated this year</p>` : ""}</div>
       <div class="hero-stats">${chip("movies", ym.length, ym.length === 1 ? "movie" : "movies")}${chip("tv", ys.length, ys.length === 1 ? "season" : "seasons")}
-        ${chip("hours", hrs, "hours")}${streak > 1 ? chip("streak", streak, "day streak") : ""}${still ? chip("still", still, "still watching") : ""}</div>
-    </div>
+        ${chip("hours", hrs, "hours")}${streak > 1 ? chip("streak", streak, "day streak") : ""}${still ? chip("still", still, "still watching") : ""}
+        ${wrapReady(y, ym.length + ys.length) ? `<button class="hero-stat hero-wrap" type="button" data-hero="wrapped"><b>▶</b>${y} Wrapped</button>` : ""}</div>
+    </div>${seasonalOn() && new Date().getMonth() === 11 && !reduceMotion() ? `<div class="snow" aria-hidden="true"></div>` : ""}
 `;
   el.querySelectorAll("[data-hero]").forEach(b => b.onclick = () => {
     const k = b.dataset.hero;
+    if (k === "wrapped") { openWrapped(y); return; }
     if (k === "movies" || k === "tv") { state.view = k; render(); $("#listcard").scrollIntoView({ behavior: "smooth", block: "start" }); }
     else if (k === "hours") { state.view = "overview"; secOpen.hours = true; render(); setTimeout(() => $("#hours").scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
     else if (k === "streak") { state.view = "movies"; try { const l = listLook(); l.movies = "calendar"; localStorage.setItem("watchlog-list-look", JSON.stringify(l)); } catch {} render(); $("#listcard").scrollIntoView({ behavior: "smooth", block: "start" }); }
     else if (k === "still") { if (!["movies", "tv"].includes(state.view)) state.view = moviesWatching.length ? "movies" : "tv"; stillOpen = true; render(); setTimeout(() => $("#watching-movies").scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
   });
 }
+
+
+// ---------- Your year, Wrapped ----------
+const wrapReady = (y, n) => n >= 5 && (y < new Date().getFullYear() || new Date().getMonth() >= 11);
+function wrapCards(y) {
+  const ym = movies.filter(i => i.countYear === y && i.state !== "Watching"), ys = seasons.filter(i => i.countYear === y && i.state === "Finished");
+  const all = [...ym, ...ys], h = hoursFor(y), hrs = Math.round(h.total / 60), cards = [];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const posters = list => list.filter(i => posterOk(i.poster)).slice(0, 5).map(i => `<img src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">`).join("");
+  cards.push({ bg: "#26215C", html: `<p>In ${y} you spent</p><h1>${fmt(hrs)} hours</h1><p>watching. That's ${Math.round(hrs / 24 * 10) / 10} full days${h.unknown ? `, not counting ${h.unknown} without a runtime` : ""}.</p>` });
+  cards.push({ bg: "#04342C", html: `<p>You logged</p><h1>${plural(ym.length, "movie")}</h1><p>and ${plural(ys.length, "season")} of TV.</p><div class="wr-ps">${posters([...ym].sort((a, b) => (b.date || 0) - (a.date || 0)))}</div>` });
+  const byM = Array.from({ length: 12 }, () => []);
+  for (const i of all) if (i.date && i.date.getFullYear() === y) byM[i.date.getMonth()].push(i);
+  const bm = byM.reduce((b, l, k) => l.length > byM[b].length ? k : b, 0);
+  if (byM[bm].length) cards.push({ bg: "#4A1B0C", html: `<p>Your biggest month</p><h1>${MONTHS[bm]}</h1><p>${plural(byM[bm].length, "title")} · ${Math.round(h.months[bm].m / 60 + h.months[bm].s / 60)} hours</p><div class="wr-ps">${posters(byM[bm])}</div>` });
+  const dc = countBy(ym.flatMap(i => i.directors || []), d => d), td = [...dc].sort((a, b) => b[1] - a[1])[0];
+  if (td && td[1] >= 2) cards.push({ bg: "#042C53", html: `<p>Your director of the year</p><h1>${esc(td[0])}</h1><p>${plural(td[1], "movie")}: ${ym.filter(i => (i.directors || []).includes(td[0])).slice(0, 4).map(i => esc(i.title)).join(", ")}</p>` });
+  const gc = countBy(all.flatMap(i => i.genres || []), g => g), tg = [...gc].sort((a, b) => b[1] - a[1])[0];
+  if (tg) cards.push({ bg: "#3C3489", html: `<p>Your top genre</p><h1>${esc(tg[0])}</h1><p>${Math.round(tg[1] / all.length * 100)}% of everything you watched</p>` });
+  const diff = ym.map(i => ({ i, im: +(detailOf(i).imdbRating || i.imdbRating || 0) })).filter(x => x.im && Number.isFinite(x.i.rating)).map(x => ({ ...x, d: x.i.rating - x.im })).sort((a, b) => b.d - a.d)[0];
+  if (diff && diff.d >= 1) cards.push({ bg: "#72243E", html: `<p>You loved it more than everyone</p><h1>${esc(diff.i.title)}</h1><p>You: ${esc(starsText(diff.i.rating))} · IMDb: ${diff.im.toFixed(1)}</p><div class="wr-ps">${posters([diff.i])}</div>` });
+  const sc = countBy(all.map(i => (i.on || "").trim()).filter(o => o && !/^unsure$/i.test(o)), o => o), ts = [...sc].sort((a, b) => b[1] - a[1])[0];
+  if (ts) cards.push({ bg: "#173404", html: `<p>Your go-to</p><h1>${esc(ts[0])}</h1><p>${plural(ts[1], "title")} watched there</p>` });
+  const top = all.filter(i => Number.isFinite(i.rating) && i.status !== "Rewatch").sort((a, b) => b.rating - a.rating || (b.date || 0) - (a.date || 0)).slice(0, 4);
+  cards.push({ bg: "#2C2C2C", html: `<p>Your ${y} in four</p><div class="wr-top">${top.map(i => `<figure>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}<figcaption>${esc(i.title)}</figcaption></figure>`).join("")}</div><p class="wr-foot">${fmt(hrs)} hours · ${plural(all.length, "title")} · WatchLog</p>` });
+  return cards;
+}
+const WR_MS = 5500;
+function openWrapped(y) {
+  const d = $("#wrapped"), cards = wrapCards(y);
+  let at = 0, t = null, held = false;
+  $("#wr-bars").innerHTML = cards.map(() => `<span><i></i></span>`).join("");
+  const show = n => {
+    at = Math.max(0, Math.min(cards.length - 1, n)); clearTimeout(t);
+    $("#wr-card").style.background = cards[at].bg; $("#wr-card").innerHTML = `<div class="wr-in">${cards[at].html}</div>`;
+    [...$("#wr-bars").children].forEach((b, k) => { b.className = k < at ? "done" : k === at ? "now" : ""; });
+    const bar = $("#wr-bars").children[at].firstElementChild; bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+    if (at < cards.length - 1) t = setTimeout(() => { if (!held) show(at + 1); }, WR_MS);
+  };
+  d.querySelector(".wr-nav.next").onclick = () => at < cards.length - 1 ? show(at + 1) : d.close();
+  d.querySelector(".wr-nav.prev").onclick = () => show(at - 1);
+  d.querySelector("[data-wrclose]").onclick = () => d.close();
+  d.onkeydown = e => { if (e.key === "ArrowRight") show(at + 1); else if (e.key === "ArrowLeft") show(at - 1); };
+  d.onpointerdown = () => { held = true; d.classList.add("held"); clearTimeout(t); };
+  d.onpointerup = d.onpointercancel = () => { if (!held) return; held = false; d.classList.remove("held"); if (at < cards.length - 1) t = setTimeout(() => show(at + 1), WR_MS / 2); };
+  d.addEventListener("close", () => clearTimeout(t), { once: true });
+  d.showModal(); show(0);
+}
+
+// ---------- Watch-day heatmap (Overview) ----------
+let heatKey = "";
+const HEAT_FMT = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" });
+function renderHeat() {
+  const el = $("#heat"), y = state.year;
+  const days = new Map();
+  for (const i of [...movies, ...seasons]) if (i.date && i.date.getFullYear() === y && (i.kind !== "season" || i.state === "Finished")) {
+    const k = isoOf(i.date); if (!days.has(k)) days.set(k, []); days.get(k).push(i);
+  }
+  const key = y + "|" + [...days.keys()].length + "|" + movies.length + "|" + seasons.length;
+  if (key === heatKey && el.innerHTML) return;
+  heatKey = key;
+  if (!days.size) { el.hidden = true; return; }
+  const start = new Date(y, 0, 1), lead = start.getDay(), now = new Date(), cells = [];
+  for (let k = 0; k < lead; k++) cells.push(`<i class="hx"></i>`);
+  const n = (new Date(y + 1, 0, 1) - start) / 864e5;
+  for (let k = 0; k < n; k++) {
+    const d = new Date(y, 0, 1 + k), iso = isoOf(d), l = days.get(iso) || [];
+    if (d > now) { cells.push(`<i class="hf"></i>`); continue; }
+    const lv = Math.min(3, l.length), t = `${HEAT_FMT.format(d)}${l.length ? " · " + l.map(i => i.kind === "season" ? `${i.title} S${i.season}` : i.title).join(", ") : " · nothing"}`;
+    cells.push(l.length ? `<button type="button" class="h${lv}" title="${esc(t)}" ${openAttrs(l[0])}></button>` : `<i class="h0" title="${esc(t)}"></i>`);
+  }
+  const active = [...days.keys()].length;
+  el.innerHTML = `<div class="card-head"><div><h2>Watch days</h2><p class="note">${plural(active, "day")} with something watched in ${y}</p></div>
+    <span class="heat-key tiny">less <i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i> more</span></div>
+    <div class="heat-scroll"><div class="heat-grid">${cells.join("")}</div></div>`;
+}
+
+// ---------- Ticket box (Overview): a stub for everything logged this year ----------
+function stubHTML(i, n, big) {
+  const theater = /theat|cinema/i.test(i.on || ""), name = i.kind === "season" ? `${i.title} · S${i.season}` : i.title;
+  const day = i.date ? i.date.toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase() : "";
+  return `<button type="button" class="mstub${theater ? " theater" : ""}" ${openAttrs(i)} title="${esc(name)}"><span class="ms-main"><span class="ms-top">${theater ? "AT THE MOVIES" : "ADMIT ONE"}</span>
+    <b>${esc(name)}</b><span>${esc(day)}${i.on ? ` · ${esc(i.on.toUpperCase())}` : ""}</span>${Number.isFinite(i.rating) ? `<span class="ms-st">${esc(starsText(i.rating))}</span>` : ""}</span><span class="ms-n">#${n}</span></button>`;
+}
+function yearStubs(y) {
+  return [...movies, ...seasons].filter(i => i.date && i.countYear === y && i.state !== "Watching" && (i.kind !== "season" || i.state === "Finished"))
+    .sort((a, b) => a.date - b.date || a.title.localeCompare(b.title));
+}
+let tboxKey = "";
+function renderTicketBox() {
+  const el = $("#tickets"), y = state.year, list = yearStubs(y);
+  const key = y + "|" + list.length + "|" + (list.length ? isoOf(list[list.length - 1].date) : "");
+  if (key === tboxKey && el.innerHTML) return;
+  tboxKey = key;
+  if (!list.length) { el.hidden = true; return; }
+  const last = list.slice(-3);
+  el.innerHTML = `<div class="tbox-row"><div class="tbox-stack">${last.map((i, k) => `<div class="tbox-s s${k}">${stubHTML(i, list.length - last.length + k + 1)}</div>`).join("")}</div>
+    <div><h2>Ticket box</h2><p class="note">${plural(list.length, "stub")} from ${y}${list.some(i => /theat|cinema/i.test(i.on || "")) ? `, ${list.filter(i => /theat|cinema/i.test(i.on || "")).length} from the theater` : ""}</p>
+    <button class="btn" type="button" id="tbox-open">Open the box</button></div></div>`;
+  $("#tbox-open").onclick = () => openTicketBox(y);
+}
+function openTicketBox(y) {
+  const list = yearStubs(y), MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const byM = new Map();
+  list.forEach((i, k) => { const m = i.date.getMonth(); if (!byM.has(m)) byM.set(m, []); byM.get(m).push(stubHTML(i, k + 1)); });
+  $("#tb-title").textContent = `Ticket box · ${y}`;
+  $("#tb-body").innerHTML = [...byM].reverse().map(([m, h]) => `<h3 class="tb-m">${MONTHS[m]} <small>· ${h.length}</small></h3><div class="tb-grid">${h.reverse().join("")}</div>`).join("");
+  $("#ticketbox").showModal(); $("#tb-body").scrollTop = 0;
+}
+$("#ticketbox").querySelector("[data-tbclose]").onclick = () => $("#ticketbox").close();
+$("#ticketbox").addEventListener("click", e => { if (e.target === $("#ticketbox")) $("#ticketbox").close(); });
+
+// ---------- Seasonal touches ----------
+const seasonalOn = () => { try { return localStorage.getItem("watchlog-seasonal") !== "0"; } catch { return true; } };
+function applySeasonal() {
+  const on = seasonalOn(), now = new Date(), h = now.getHours() + now.getMinutes() / 60;
+  let bed = 0; try { const b = localStorage.getItem(BED_KEY) || ""; const m = b.match(/^(\d{1,2}):(\d{2})$/); if (m) bed = +m[1] + +m[2] / 60; } catch {}
+  const late = on && (bed ? (h >= bed || (bed > 18 && h < 5)) : (h < 5));
+  document.body.classList.toggle("oct", on && now.getMonth() === 9);
+  document.body.classList.toggle("late", !!late);
+  const cb = $("#set-seasonal"); if (cb) cb.checked = on;
+}
+$("#set-seasonal").onchange = e => { try { localStorage.setItem("watchlog-seasonal", e.target.checked ? "1" : "0"); } catch {} applySeasonal(); renderHero(); };
+applySeasonal(); setInterval(applySeasonal, 10 * 60 * 1000);
 
 // ---------- Tab switch: a quick fade-in (skipped with "reduce motion") ----------
 function animateView() {
@@ -4612,7 +4821,8 @@ function renderComing() {
   const today = todayISO(), byId = new Map();
   for (const { name, p, avg } of likedPeople().filter(x => x.avg >= 7.5)) {
     for (const c of p.soon || []) {
-      if (c.d && c.d < today) continue;
+      if (c.d && c.d.length > 4 && c.d < today && daysUntil(parseISO(c.d)) < -7) continue;   // out for over a week: gone
+      if (c.d && c.d.length === 4 && c.d < today.slice(0, 4)) continue;
       const k = `${c.k}:${c.id}`, who = `${name}${p.dept === "Directing" ? " (director)" : p.dept === "Writing" ? " (writer)" : ""}`;
       if (!byId.has(k)) byId.set(k, { c, who: [], dirs: [], score: 0 });
       const e = byId.get(k); e.who.push(who); e.score = Math.max(e.score, avg);
@@ -4625,7 +4835,13 @@ function renderComing() {
   const items = new Map(list.map(e => [`${e.c.k}:${e.c.id}`, e.x]));
   const when = d => !d ? "Date not set" : d.length === 4 ? d : fmtDate(parseISO(d), parseISO(d).getFullYear() !== new Date().getFullYear());
   const trl = e => (crewData && crewData[`${e.c.k}/${e.c.id}`] || {}).t || "";
-  const tile = e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}<br>${esc(comingCredit(e))}`,
+  const cd = e => {                                 // countdown badge (top right); 📅 in it saves a calendar event
+    const d = e.c.d; if (!d || d.length === 4) return "";
+    const n = daysUntil(parseISO(d));
+    if (n <= 0) return `<span class="dz-cd out">Out now 🎉</span>`;
+    return `<span class="dz-cd${n <= 7 ? " soon" : ""}">${n === 1 ? "tomorrow" : `in ${n} days`}</span><button type="button" class="dz-ics" data-ics="${esc(e.c.k)}:${esc(e.c.id)}" title="Add the release day to your calendar" aria-label="Add ${esc(e.c.t)} to your calendar">📅</button>`;
+  };
+  const tile = e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}${cd(e) ? `<span class="dz-cdrow">${cd(e)}</span>` : "<br>"}${esc(comingCredit(e))}`,
       badge: trl(e) ? `<span class="dz-trl" role="button" tabindex="0" data-trl="${esc(trl(e))}" title="Play the trailer">▶ Trailer</span>` : "",
       extra: slug ? `<button class="btn ghost dz-no" type="button" data-dzhide="${e.c.k}:${e.c.id}" data-why="dismissed" title="Not interested" aria-label="Not interested in ${esc(e.x.title)}">🚫</button>` : "" });
   const withT = list.filter(trl).slice(0, 30), noT = list.filter(e => !trl(e)).slice(0, 30);
@@ -4635,14 +4851,18 @@ function renderComing() {
     ${noT.length ? `<button class="still-toggle cs-h cs-tog" type="button" data-csnot aria-expanded="${comingNoTOpen || !withT.length}">No trailer yet <small>· ${nNoT}</small> <span aria-hidden="true">${comingNoTOpen || !withT.length ? "▾" : "▸"}</span></button>
       ${comingNoTOpen || !withT.length ? `<div class="dz-grid">${noT.map(tile).join("")}</div>` : ""}` : ""}`);
   const tog = el.querySelector("[data-csnot]"); if (tog && withT.length) tog.onclick = () => { comingNoTOpen = !comingNoTOpen; renderComing(); };
-  el.querySelectorAll(".dz-grid > .dz-tile").forEach(t => { t.dataset.soon = "1"; });     // none of these are out yet: no "Log it"
+  el.querySelectorAll(".dz-grid > .dz-tile").forEach(t => { if (!t.querySelector(".dz-cd.out")) t.dataset.soon = "1"; });   // not out yet: no "Log it"
+  comingIcs = new Map(list.map(e => [`${e.c.k}:${e.c.id}`, e]));
   if (!el._trl) {                                  // ▶ Trailer on a poster plays it instead of opening the details
     el._trl = true;
-    const play = ev => { const b = ev.target.closest("[data-trl]"); if (!b) return; ev.preventDefault(); ev.stopPropagation();
+    const play = ev => {
+      const ic = ev.target.closest("[data-ics]");
+      if (ic) { ev.preventDefault(); ev.stopPropagation(); if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return; const e = comingIcs.get(ic.dataset.ics); if (e) downloadIcs(e); return; }
+      const b = ev.target.closest("[data-trl]"); if (!b) return; ev.preventDefault(); ev.stopPropagation();
       if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
       const t = b.closest(".dz-tile"), name = t ? t.querySelector(".dz-t").childNodes[0].textContent.trim() : "";
       const url = `https://www.youtube.com/watch?v=${b.dataset.trl}`; if (!playTrailer(url, name)) window.open(url, "_blank", "noopener"); };
-    el.addEventListener("click", play, true); el.addEventListener("keydown", e => { if (e.target.closest && e.target.closest("[data-trl]")) play(e); }, true);
+    el.addEventListener("click", play, true); el.addEventListener("keydown", e => { if (e.target.closest && e.target.closest("[data-trl], [data-ics]")) play(e); }, true);
   }
   wireDisco(el, items, renderComing);
 }
@@ -6616,13 +6836,27 @@ async function toggleNext(i, btn) {
   } finally { btn.disabled = false; }
 }
 // Trailer plays in a pop-up over the page; falls back to opening YouTube if the link isn't a YouTube video.
+// Theater mode: while a trailer plays the page goes dark and a few of your posters drift slowly behind it.
+function theaterOn() {
+  if (reduceMotion() || $("#theater-bg")) return;
+  const ps = [...new Set([...movies, ...seasons].map(i => i.poster).filter(posterOk))].slice(0, 16);
+  const bg = document.createElement("div"); bg.id = "theater-bg"; bg.setAttribute("aria-hidden", "true");
+  bg.innerHTML = `<div class="th-strip">${[...ps, ...ps].map(src => `<img src="${esc(src)}" alt="" decoding="async" referrerpolicy="no-referrer">`).join("")}</div>`;
+  document.body.append(bg); document.body.classList.add("theater");
+  requestAnimationFrame(() => bg.classList.add("on"));
+  $("#trailer").addEventListener("close", theaterOff, { once: true });
+}
+function theaterOff() {
+  const bg = $("#theater-bg"); document.body.classList.remove("theater"); if (!bg) return;
+  bg.classList.remove("on"); setTimeout(() => bg.remove(), 900);
+}
 function playTrailer(url, title) {
   const m = String(url).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
   if (!m) return false;
   const d = $("#trailer"), f = $("#tr-iframe");
   f.src = `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
   f.title = `Trailer: ${title || ""}`; $("#tr-yt").href = url;
-  d.showModal(); return true;
+  d.showModal(); theaterOn(); return true;
 }
 {
   const d = $("#trailer");
@@ -7796,7 +8030,18 @@ function loadSimilar() {
 // data/where.json: where each title with saved details streams ("movie/123" → services, JustWatch link, checked).
 let whereData = {}, whereState = "", whereP = null;
 // Coming soon: directors / creators of upcoming titles (data/coming-crew.json, from the daily refresh).
-let crewData = null, crewP = null, comingNoTOpen = false;
+let crewData = null, crewP = null, comingNoTOpen = false, comingIcs = new Map();
+// 📅 on a Coming soon countdown: an all-day calendar event (.ics) on the release day.
+function downloadIcs(e) {
+  const d = e.c.d.replace(/-/g, ""), nd = new Date(parseISO(e.c.d).getTime() + 864e5), d2 = `${nd.getFullYear()}${String(nd.getMonth() + 1).padStart(2, "0")}${String(nd.getDate()).padStart(2, "0")}`;
+  const esc2 = t => String(t).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, " ");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//WatchLog//EN", "BEGIN:VEVENT", `UID:watchlog-${e.c.k}-${e.c.id}@watchlog`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${d2}`,
+    `SUMMARY:${esc2(e.c.t)} comes out`, `DESCRIPTION:${esc2(`${e.c.k === "tv" ? "TV" : "Movie"} · from WatchLog`)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = `${e.c.t.replace(/[^\w\s-]/g, "").trim() || "release"}.ics`; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
 function loadCrew() { return crewP || (crewP = (async () => { try { crewData = JSON.parse(await fetchText("data/coming-crew.json") || "{}") || {}; } catch { crewData = {}; } })()); }
 function loadWhere() {
   if (whereState === "done") return Promise.resolve();
@@ -9744,6 +9989,7 @@ async function spin() {
   pk.current = winner; pk.seen.add(winner); pk.spinning = false;
   pickAlts(pool);
   showPick(winner);
+  if (!reduceMotion()) { stage.classList.remove("won"); void stage.offsetWidth; stage.classList.add("won"); }
 }
 // Two more ideas under the pick (weighted the same way); clicking one makes it the pick.
 function pickAlts(pool) {
