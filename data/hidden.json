@@ -1,6 +1,24 @@
 {
  "seen": [
   {
+   "tmdb": "366924",
+   "title": "Batman: Bad Blood",
+   "type": "Movie",
+   "year": "2016",
+   "poster": "https://image.tmdb.org/t/p/w342/ktjbGsGm5GKlHDvvwQajXvDW2BN.jpg",
+   "date": "2026-12-17",
+   "rating": 7.0
+  },
+  {
+   "tmdb": "321528",
+   "title": "Batman vs. Robin",
+   "type": "Movie",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/aGp9XDXmVM5lCKHWtgBC15S7XLr.jpg",
+   "date": "2026-12-17",
+   "rating": 7.0
+  },
+  {
    "tmdb": "7737",
    "title": "Resident Evil: Extinction",
    "type": "Movie",
