@@ -1722,6 +1722,7 @@
   .vhs-tape i { width: 28px; height: 28px; border-radius: 50%; border: 5px dashed #aaa; animation: vhsspin 1s linear infinite; }
   @keyframes vhsspin { to { transform: rotate(-360deg); } }
   @media (prefers-reduced-motion: reduce) { .vhs-tape i, .hero .snow, .th-strip, .wr-in { animation: none; } }
+  .dt-dim { color: var(--text-secondary); }
 </style>
 <script>
   // Private: on the live site, a browser without the GitHub token sees only the "magic word" gate, not the log.
@@ -8352,6 +8353,12 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(pr
   }, { passive: true });
   document.addEventListener("pointerleave", () => { if (cur) { reset(cur); cur = null; } });
 }
+// "Sep 24, 2025" (future: "Dec 25, 2026 · in 7 days")
+function relDate(iso) {
+  const d = parseISO(String(iso).slice(0, 10)); if (!d || isNaN(d)) return String(iso);
+  const s = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }), n = daysUntil(d);
+  return n > 0 ? `${s} · in ${plural(n, "day")}` : s;
+}
 function openDetail(i, fromStep) {
   if (!fromStep && detailCtx) { const cur = detailCtx.refs[detailCtx.at]; if (!cur || cur[0] !== i.kind || String(cur[1]) !== String(ctxRef(i))) detailCtx = null; }
   lastDetail = i;
@@ -8449,6 +8456,7 @@ function openDetail(i, fromStep) {
       ${d.plot ? `<p class="dt-plot">${esc(d.plot)}</p>` : `<p class="dt-plot none">No plot summary yet. It's added the next time the daily refresh runs${imdb || i.tmdb ? "" : " (this title needs an IMDb link first)"}.</p>`}
       <dl class="dt-facts">
         ${directors.length ? `<dt>${tv ? "Created by" : "Directed by"}</dt><dd>${who(directors)}</dd>` : ""}
+        ${!tv && d.released ? `<dt>Released</dt><dd>${esc(relDate(d.released))}${d.us_rel ? ` <span class="dt-dim">· US ${esc(relDate(d.us_rel))}</span>` : ""}</dd>` : ""}
         ${writers.length ? `<dt>Written by</dt><dd>${who(writers)}</dd>` : ""}
         ${cast.length ? `<dt>Cast</dt><dd>${who(cast.slice(0, 8))}</dd>` : ""}
         ${rated.length || before || imdbRating || d.rt || d.mc ? `<dt>Ratings</dt><dd>${[rated.length ? `You: ${rated.map(x => starsHTML(x.rating)).join(" ")}` : before ? `<span title="Rated when you marked it Seen it; not counted toward a year">You (seen before): ${starsHTML(before)}</span>` : "", imdbRating ? `IMDb: ${(+imdbRating).toFixed(1)}` : "",

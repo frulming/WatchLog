@@ -175,6 +175,7 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Pick for me reel | The 🎲 picker spins like a slot machine and the winner pops in a gold frame. |
 | Seasonal touches | Snow on the year banner in December, a pumpkin-orange glow on posters in October, and a warmer, dimmer look after your bedtime. Turn off in Settings. |
 | VHS loading | While the lists load, a VHS tape rewinds. |
+| Release dates | Movie details show **Released** (TMDB's date) and the US theater date when it's different. The daily refresh fills them in for movies saved earlier, 500 a day, your logged movies first. |
 | Poster wall: all of the year | Under the last month on the Overview poster wall, **All of 2026** opens the whole year on one wall: dated titles in the order you watched them, then the ones with no date. Follows the All / Movies / TV filter |
 | Find duplicates | **Fix-ups → Duplicates**: the same movie logged twice (not marked Rewatch, or on the same date) or the same season logged twice. Edit, delete, or mark *Not a duplicate* |
 | Better suggestions | Titles you rate **4★ or more on your Seen it list** are used for Suggested, alongside your log |
