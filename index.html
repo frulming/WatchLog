@@ -1358,13 +1358,13 @@
   #detail { transition: background-color .4s; }
   .ticket { position: fixed; left: 50%; bottom: 28px; z-index: 1000; display: flex; width: min(340px, calc(100vw - 32px)); border-radius: 10px; overflow: hidden; cursor: pointer;
     background: #FAEEDA; color: #412402; font-family: var(--font-mono, ui-monospace, Menlo, monospace); box-shadow: 0 14px 40px rgba(0,0,0,.45);
-    transform: translateX(-50%); animation: tk-in .5s cubic-bezier(.2,.9,.3,1.2) both, tk-out .35s ease-in 5.65s forwards; }
+    transform: translateX(-50%); animation: tk-in .5s cubic-bezier(.2,.9,.3,1.2) both, tk-out .35s ease-in 8.15s forwards; }
   .tk-main { flex: 1; min-width: 0; padding: 12px 14px; border-right: 2px dashed #BA7517; animation: tk-print .9s steps(10) both; }
   .tk-top { font-size: 10.5px; letter-spacing: .12em; }
   .tk-name { font-family: var(--font-sans, system-ui); font-weight: 700; font-size: 16px; margin: 5px 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tk-l { font-size: 12px; } .tk-stars { font-size: 15px; margin-top: 4px; color: #854F0B; letter-spacing: 1px; }
   .tk-stub { width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #FAC775;
-    animation: tk-tear .7s ease-in 4.6s forwards; transform-origin: left center; }
+    animation: tk-tear .7s ease-in 7s forwards; transform-origin: left center; }
   .tk-n { writing-mode: vertical-rl; letter-spacing: .15em; font-size: 12px; font-weight: 700; }
   .ticket.theater { background: #FCEBEB; color: #501313; } .ticket.theater .tk-main { border-right-color: #A32D2D; }
   .ticket.theater .tk-stub { background: #F7C1C1; } .ticket.theater .tk-stars { color: #A32D2D; }
@@ -7243,7 +7243,7 @@ function showTicket(t) {
     <div class="tk-stub">${t.theater ? `<span class="tk-hole"></span>` : ""}<span class="tk-n">#${t.n}</span></div>`;
   el.onclick = hideTicket;
   document.body.append(el);
-  showTicket.t = setTimeout(hideTicket, 6000);
+  showTicket.t = setTimeout(hideTicket, 8500);
 }
 function hideTicket() { clearTimeout(showTicket.t); const el = $("#ticket"); if (el) el.remove(); }
 // "I have to return some videotapes." (GIF) Shown for 3 seconds after adding a movie, TV season or To Watch title.
