@@ -686,6 +686,23 @@
 "at": "2026-12-17"
 },
 {
+"imdb": "tt0117797",
+"title": "Butterfly",
+"cats": [
+{
+"c": "Best Animated Short Film",
+"won": false
+}
+],
+"tmdb": "8426",
+"poster": "https://image.tmdb.org/t/p/w342/wbHrboUJnLFvAG5eiB9LJaErjPn.jpg",
+"year": "1996",
+"streaming": [],
+"link": "",
+"runtime": "148",
+"at": "2026-12-17"
+},
+{
 "imdb": "tt34966013",
 "title": "Come See Me in the Good Light",
 "cats": [
@@ -871,7 +888,7 @@
 },
 {
 "imdb": "tt34965515",
-"title": "Mr. Nobody Against Putin",
+"title": "Mr Nobody Against Putin",
 "cats": [
 {
 "c": "Best Documentary Feature Film",
@@ -888,6 +905,46 @@
 ],
 "link": "https://www.themoviedb.org/movie/1393151-mr-nobody-mod-putin/watch?locale=US",
 "runtime": "90",
+"at": "2026-12-17"
+},
+{
+"imdb": "tt32205767",
+"title": "Perfectly a Strangeness",
+"cats": [
+{
+"c": "Best Documentary Short Film",
+"won": false
+}
+],
+"tmdb": "1278954",
+"poster": "https://image.tmdb.org/t/p/w342/biPnnMyECGRhtUj5zGg7T7XSCk7.jpg",
+"year": "2024",
+"streaming": [
+"Criterion Channel",
+"Kanopy"
+],
+"link": "https://www.themoviedb.org/movie/1278954-une-parfaite-etrangete/watch?locale=US",
+"runtime": "15",
+"at": "2026-12-17"
+},
+{
+"imdb": "tt14827638",
+"title": "Retirement Plan",
+"cats": [
+{
+"c": "Best Animated Short Film",
+"won": false
+}
+],
+"tmdb": "866346",
+"poster": "https://image.tmdb.org/t/p/w342/kv4n3xgRWtkldaD4kyy1FvpW6bO.jpg",
+"year": "2023",
+"streaming": [
+"Amazon Prime Video",
+"Hulu"
+],
+"link": "https://www.themoviedb.org/movie/866346-the-retirement-plan/watch?locale=US",
+"runtime": "103",
 "at": "2026-12-17"
 },
 {
@@ -908,23 +965,6 @@
 ],
 "link": "https://www.themoviedb.org/movie/1371185-song-sung-blue/watch?locale=US",
 "runtime": "133",
-"at": "2026-12-17"
-},
-{
-"imdb": "tt0117797",
-"title": "Swallowtail Butterfly",
-"cats": [
-{
-"c": "Best Animated Short Film",
-"won": false
-}
-],
-"tmdb": "8426",
-"poster": "https://image.tmdb.org/t/p/w342/wbHrboUJnLFvAG5eiB9LJaErjPn.jpg",
-"year": "1996",
-"streaming": [],
-"link": "",
-"runtime": "148",
 "at": "2026-12-17"
 },
 {
@@ -1018,26 +1058,6 @@
 ],
 "link": "https://www.themoviedb.org/movie/1400782-the-perfect-neighbor/watch?locale=US",
 "runtime": "97",
-"at": "2026-12-17"
-},
-{
-"imdb": "tt14827638",
-"title": "The Retirement Plan",
-"cats": [
-{
-"c": "Best Animated Short Film",
-"won": false
-}
-],
-"tmdb": "866346",
-"poster": "https://image.tmdb.org/t/p/w342/kv4n3xgRWtkldaD4kyy1FvpW6bO.jpg",
-"year": "2023",
-"streaming": [
-"Amazon Prime Video",
-"Hulu"
-],
-"link": "https://www.themoviedb.org/movie/866346-the-retirement-plan/watch?locale=US",
-"runtime": "103",
 "at": "2026-12-17"
 },
 {
@@ -1215,26 +1235,6 @@
 ],
 "link": "https://www.themoviedb.org/movie/1084242-zootopia-2/watch?locale=US",
 "runtime": "108",
-"at": "2026-12-17"
-},
-{
-"imdb": "tt32205767",
-"title": "perfectly a strangeness",
-"cats": [
-{
-"c": "Best Documentary Short Film",
-"won": false
-}
-],
-"tmdb": "1278954",
-"poster": "https://image.tmdb.org/t/p/w342/biPnnMyECGRhtUj5zGg7T7XSCk7.jpg",
-"year": "2024",
-"streaming": [
-"Criterion Channel",
-"Kanopy"
-],
-"link": "https://www.themoviedb.org/movie/1278954-une-parfaite-etrangete/watch?locale=US",
-"runtime": "15",
 "at": "2026-12-17"
 }
 ]
