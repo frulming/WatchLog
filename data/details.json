@@ -9783,6 +9783,66 @@
 "Jeff Wadlow"
 ]
 },
+"tt16360004": {
+"backdrop": "https://image.tmdb.org/t/p/w780/7tT2w75p69nll5PvALpWFCYx5dU.jpg",
+"bo": {
+"at": "2026-12-17",
+"b": 125000000,
+"o": 1,
+"r": "2027-06-16"
+},
+"cast": [
+"Shameik Moore",
+"Jharrel Jerome",
+"Brian Tyree Henry",
+"Oscar Isaac",
+"Hailee Steinfeld",
+"Luna Lauren Vélez",
+"Mahershala Ali",
+"Jason Schwartzman"
+],
+"collection": {
+"id": 573436,
+"name": "Spider-Man: Spider-Verse Collection"
+},
+"country": "United States",
+"crew": [
+"Bob Persichetti",
+"Justin K. Thompson"
+],
+"fetched": "2026-12-17",
+"g": [
+"Animation",
+"Action",
+"Adventure",
+"Science Fiction"
+],
+"keywords": [
+"new york city",
+"hero",
+"superhero",
+"villain",
+"portal",
+"based on comic",
+"sequel",
+"family",
+"brooklyn, new york city",
+"superhero team",
+"super villain",
+"teenage romance"
+],
+"lang": "en",
+"plot": "Hunted by Miguel O'Hara's Spider Society and uncertain whether he can trust the friends who once stood beside him, Miles finds himself trapped in a universe where he comes face-to-face with the Prowler - an alternate version of himself who never became Spider-Man. With his father's life at stake, Miles has to find his way home and fight to change a future he refuses to believe is already written.",
+"tagline": "You gotta make a choice. Or the choice makes you.",
+"tmdb": "movie/911916",
+"trailer": "https://www.youtube.com/watch?v=pDFKv81BxFU",
+"v": 4,
+"writers": [
+"Christopher Miller",
+"Phil Lord",
+"David Callaham"
+]
+},
 "tt1673430": {
 "backdrop": "https://image.tmdb.org/t/p/w780/xw8nAd3ZJEbfg5n2H55dAxKvzDA.jpg",
 "bo": {
@@ -12095,6 +12155,51 @@
 "writers": [
 "John Francis Daley",
 "Jonathan Goldstein"
+]
+},
+"tt28069611": {
+"backdrop": "https://image.tmdb.org/t/p/w780/oVjiUAsIQ4WZ9W6p7ElnXneoho3.jpg",
+"bo": {
+"at": "2026-12-17",
+"b": 226500000,
+"o": 1,
+"r": "2027-05-26"
+},
+"cast": [
+"Ryan Gosling",
+"Flynn Gray",
+"Mia Goth",
+"Matt Smith",
+"Aaron Pierre",
+"Jamael Westman",
+"Daniel Ings",
+"Amy Adams"
+],
+"country": "United States",
+"crew": [
+"Shawn Levy"
+],
+"fetched": "2026-12-17",
+"g": [
+"Science Fiction",
+"Adventure",
+"Action"
+],
+"keywords": [
+"galaxy",
+"starship",
+"space",
+"battle",
+"space opera",
+"space adventure"
+],
+"lang": "en",
+"plot": "When cynical rogue Kade Auberon is confronted by his mysterious past, he is hurled into a dangerous adventure across the galaxy that puts him on a crash course with destiny.",
+"tmdb": "movie/1417668",
+"trailer": "https://www.youtube.com/watch?v=-2--8j4JRcI",
+"v": 4,
+"writers": [
+"Jonathan Tropper"
 ]
 },
 "tt28090490": {

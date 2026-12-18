@@ -1277,6 +1277,30 @@
 }
 ]
 },
+"573436": {
+"fetched": "2026-12-17",
+"name": "Spider-Man: Spider-Verse Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
+"title": "Spider-Man: Into the Spider-Verse",
+"tmdb": "324857",
+"year": "2018"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+"title": "Spider-Man: Across the Spider-Verse",
+"tmdb": "569094",
+"year": "2023"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/jsMslDmt9Epo7Psq1JQph6Wukm3.jpg",
+"title": "Spider-Man: Beyond the Spider-Verse",
+"tmdb": "911916",
+"year": "2027"
+}
+]
+},
 "618529": {
 "fetched": "2026-12-07",
 "name": "Doctor Strange Collection",
