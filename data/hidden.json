@@ -26524,6 +26524,22 @@
  ],
  "dismissed": [
   {
+   "tmdb": "123105",
+   "title": "The Bay",
+   "type": "Movie",
+   "year": "2012",
+   "poster": "https://image.tmdb.org/t/p/w342/fnmYgr4AOOE09zKa7omPW1FWT8K.jpg",
+   "date": "2026-12-17"
+  },
+  {
+   "tmdb": "63181",
+   "title": "Marvel's Guardians of the Galaxy",
+   "type": "TV",
+   "year": "2015",
+   "poster": "https://image.tmdb.org/t/p/w342/oXwe3wVhdvvxiixL9UJf6PgBybZ.jpg",
+   "date": "2026-12-17"
+  },
+  {
    "tmdb": "152",
    "title": "Star Trek: The Motion Picture",
    "type": "Movie",
