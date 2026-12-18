@@ -773,6 +773,12 @@
   #favs.favs-empty { padding: 0; border-style: dashed; background: transparent; }
   .fav-prompt { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 14px; font-size: 13.5px; color: var(--text-secondary); }
   .fav-prompt b { color: var(--text-primary); font-weight: 600; }
+  /* Coming soon: on a computer the poster's hover has ＋ To Watch / 🚫; on a phone the buttons stay under the poster */
+  #coming .dz-tile { flex-flow: row wrap; align-items: flex-start; column-gap: 6px; }
+  #coming .dz-tile > * { flex: 0 0 100%; min-width: 0; }
+  #coming .dz-tile > .dz-add, #coming .dz-tile > .dz-no { flex: 0 0 auto; }
+  #coming .dz-no { padding-left: 12px; padding-right: 12px; }
+  @media (hover: hover) and (pointer: fine) { #coming .dz-add, #coming .dz-no { display: none; } }
   .libbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 2px 18px; }
   .libbar .lib-l { font-size: 13px; color: var(--text-secondary); margin-right: 2px; }
   .libbar .chip b { font-weight: 600; margin-left: 3px; opacity: .8; }
@@ -4577,7 +4583,7 @@ function renderComing() {
   const when = d => !d ? "Date not set" : d.length === 4 ? d : fmtDate(parseISO(d), parseISO(d).getFullYear() !== new Date().getFullYear());
   el.insertAdjacentHTML("beforeend", `<p class="note sec-sub">Upcoming titles from people whose work you rate 7.5+ on average, soonest first.</p>
     <div class="dz-grid">${list.slice(0, 30).map(e => discoTile(e.x, { ref: `${e.c.k}:${e.c.id}`, sub: `${esc(when(e.c.d))}${e.c.k === "tv" ? " · TV" : ""}<br>${e.who.slice(0, 2).map(esc).join(", ")}`,
-      extra: `<span class="qa-src" hidden><button type="button" data-dzhide="${e.c.k}:${e.c.id}" data-why="dismissed">Not interested</button></span>` })).join("")}</div>`);
+      extra: slug ? `<button class="btn ghost dz-no" type="button" data-dzhide="${e.c.k}:${e.c.id}" data-why="dismissed" title="Not interested" aria-label="Not interested in ${esc(e.x.title)}">🚫</button>` : "" })).join("")}</div>`);
   // Not out yet: no "Log it" in the poster's quick actions
   el.querySelectorAll(".dz-grid > .dz-tile").forEach((t, n) => { const d = list[n] && list[n].c.d; if (!d || d.length === 4 || d > today) t.dataset.soon = "1"; });
   wireDisco(el, items, renderComing);
