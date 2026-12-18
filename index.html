@@ -784,6 +784,9 @@
   #coming .dz-tile > .dz-add, #coming .dz-tile > .dz-no { flex: 0 0 auto; }
   #coming .dz-no { padding-left: 12px; padding-right: 12px; }
   @media (hover: hover) and (pointer: fine) { #coming .dz-add, #coming .dz-no { display: none; } }
+  /* Movies / TV: no title row; the tabs and the year banner already say where you are */
+  #listcard > .card-head { display: none; }
+  #listcard > .watching-inline { border-top: 0; padding-top: 0; }
   .libbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 2px 18px; }
   .libbar .lib-l { font-size: 13px; color: var(--text-secondary); margin-right: 2px; }
   .libbar .chip b { font-weight: 600; margin-left: 3px; opacity: .8; }
