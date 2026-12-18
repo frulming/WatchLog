@@ -3689,23 +3689,8 @@
    "s_d": "2026-12-15",
    "s": [
     "Netflix"
-   ]
-  },
-  {
-   "tmdb": "39793",
-   "title": "Call the Midwife",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/b1p0nL00x563ACkcmGNIRP4ZnkA.jpg",
-   "date": "2026-12-14",
-   "of": 15,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix",
-    "Hoopla"
    ],
-   "imdb": "tt1983079"
+   "rating": 9.0
   },
   {
    "tmdb": "212870",
@@ -3720,7 +3705,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt22646714"
+   "imdb": "tt22646714",
+   "rating": 10.0
   },
   {
    "tmdb": "68421",
@@ -3735,22 +3721,12 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2261227"
-  },
-  {
-   "tmdb": "195530",
-   "title": "Tekken: Bloodline",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/bi3XOKS38K7FdH9nPtsZCcmeL1F.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
+   "imdb": "tt2261227",
+   "seasons": [
+    1,
+    2
    ],
-   "imdb": "tt19875850"
+   "rating": 8.0
   },
   {
    "tmdb": "213134",
@@ -3765,7 +3741,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt23022276"
+   "imdb": "tt23022276",
+   "rating": 10.0
   },
   {
    "tmdb": "80623",
