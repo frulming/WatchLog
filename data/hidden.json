@@ -3312,21 +3312,6 @@
    "rating": 9.0
   },
   {
-   "tmdb": "100226",
-   "title": "Sexify",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/fTSZcItpRyRpolA82EfdKinmLRL.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt14315542"
-  },
-  {
    "tmdb": "88236",
    "title": "How to Sell Drugs Online (Fast)",
    "type": "TV",
@@ -3401,37 +3386,6 @@
     "Netflix"
    ],
    "imdb": "tt6468322"
-  },
-  {
-   "tmdb": "78319",
-   "title": "James Acaster: Repertoire",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/oYmfMa9yaMZID0q4gPIsmJw9cEF.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt7818686"
-  },
-  {
-   "tmdb": "96658",
-   "title": "Masters of the Universe: Revelation",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/y93cJr4fCYt9j5f23j5p3TXv5Ar.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix",
-    "Hoopla"
-   ],
-   "imdb": "tt10826054"
   },
   {
    "tmdb": "124416",
