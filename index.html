@@ -754,6 +754,18 @@
   .tab-n:empty { display: none; }
   .tab-n.urgent, .tab[aria-selected="true"] .tab-n.urgent { background: var(--bad); color: #fff; }
   .sg-empty { color: var(--text-secondary); padding: 8px 0 16px; font-size: 13.5px; }
+  .cw-strip { display: flex; gap: 12px; overflow-x: auto; padding: 10px 2px 4px; scrollbar-width: thin; align-items: flex-start; }
+  .cw-mini { flex: none; width: 78px; border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+  .cw-mini img, .cw-mini .wph { width: 78px; aspect-ratio: 2 / 3; height: auto; border-radius: 6px; object-fit: cover; display: block; }
+  .cw-mini .wph { display: flex; align-items: center; justify-content: center; font-size: 10px; padding: 4px; background: var(--surface-2); text-align: center; }
+  .cw-mini b { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cw-mini small { font-size: 11px; color: var(--series-1); }
+  .cw-mini:hover img { outline: 2px solid var(--series-1); outline-offset: 1px; }
+  .cw-more { align-self: center; white-space: nowrap; }
+  #unrated, #seenit, #notint { scroll-margin-top: 70px; }
+  .libbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 2px 18px; }
+  .libbar .lib-l { font-size: 13px; color: var(--text-secondary); margin-right: 2px; }
+  .libbar .chip b { font-weight: 600; margin-left: 3px; opacity: .8; }
   .es { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 26px 16px 22px; margin: 8px 0; border: 1px dashed var(--border); border-radius: var(--card-r, 12px); color: var(--text-secondary); }
   .es > b { color: var(--text-primary); font-size: 15px; }
   .es p { margin: 0; font-size: 13.5px; max-width: 46ch; }
@@ -871,11 +883,18 @@
   .lcheck { position: absolute; top: 6px; left: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--good); color: #fff; font-weight: 700;
             display: flex; align-items: center; justify-content: center; font-size: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.4); pointer-events: none; }
   .lcheck.watching { background: var(--series-1); font-size: 10px; }
+  .ltile .pbtn { position: relative; }
+  .pb-s { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.78); color: #fff; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 5px; pointer-events: none; }
+  body.pz-S .pb-s { font-size: 10px; padding: 2px 4px; right: 4px; bottom: 4px; }
+  .lg-month { grid-column: 1 / -1; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); margin: 6px 0 -8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .lg-month:first-child { margin-top: 0; }
   .lrm { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.75); color: #fff;
          font-size: 18px; line-height: 1; cursor: pointer; }
   .lrm:hover { background: var(--bad); }
   #listcard.posters .list-scroll, #listcard.lcal .list-scroll { display: none; }
   #listcard.lcal #m-sort { display: none; }
+  .lv-menu { width: min(320px, calc(100vw - 40px)); } .lv-menu .tiny { margin: 0 0 6px; } .lv-menu .tabs + .tiny, #lv-slot + .tiny { margin-top: 10px; }
+  .lv-menu #lv-toggle, .lv-menu #pz-list { display: flex; } .lv-menu #lv-toggle[hidden], .lv-menu #pz-list[hidden] { display: none; }
   .hero { position: relative; margin: 0 0 14px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
           background: var(--surface-1); min-height: 132px; display: flex; align-items: flex-end; }
   .hero[hidden] { display: none; }
@@ -1827,6 +1846,8 @@
 
   <section class="card" id="listcard">
     <div class="card-head"><div><h2 id="list-title">All</h2><p class="note" id="list-note"></p></div>
+      </div>
+    <div class="lv-park" hidden>
       <div class="tabs mini" role="tablist" aria-label="Show as" id="lv-toggle" hidden>
         <button class="tab" role="tab" data-lv="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
         <button class="tab" role="tab" data-lv="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
@@ -1837,12 +1858,15 @@
     <div class="watching watching-inline" id="watching-movies" hidden></div>
     <div class="list-tools"><input id="search" type="search" placeholder="Search…" aria-label="Search">
       <button class="chip off f-btn" type="button" id="f-btn" aria-controls="f-panel" aria-expanded="false">Filters</button>
-      <select id="m-sort" class="m-only" aria-label="Sort"></select></div>
+      <select id="m-sort" class="m-only" aria-label="Sort"></select>
+      <div class="tw-more-dd lv-dd" id="lv-dd" hidden><button class="chip off" type="button" id="lv-btn" aria-haspopup="menu" aria-expanded="false" title="List, posters or calendar; poster size">▦ ▾</button>
+        <div class="tw-more-menu lv-menu" id="lv-menu" hidden><p class="tiny">Show as</p><div id="lv-slot"></div><p class="tiny lv-pz-l">Poster size</p><div id="pz-slot"></div></div></div></div>
     <div class="f-panel" id="f-panel" hidden></div><div class="f-active" id="f-chips" hidden></div>
     <div class="list-scroll"><table id="list-table"><tbody class="skel-rows" role="status" aria-label="Loading"><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr><tr><td><span class="sk-p"></span></td><td><span class="sk-b"></span><span class="sk-b s"></span></td><td><span class="sk-b xs"></span></td><td><span class="sk-b xs"></span></td></tr></tbody></table></div>
     <div id="list-grid" class="lgrid-items" hidden></div>
     <div id="list-cal" hidden></div>
   </section>
+  <div class="libbar" id="libbar" hidden></div>
 </div>
 <footer class="foot" id="foot"><p class="sub foot-updated" id="updated"></p><button class="link" type="button" id="settings-link">⚙ Settings</button></footer>
 <dialog id="qa" aria-label="Quick add">
@@ -2661,7 +2685,9 @@ function render() {
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
   $("#diary").hidden = true;                 // the diary is now the Calendar view on Movies and TV
-  ["#taste", "#friends", "#awards", "#fixups", "#unrated", "#seenit", "#notint", "#top10", "#hours"].forEach(id => { $(id).hidden = state.view !== "overview"; });
+  ["#taste", "#friends", "#awards", "#fixups", "#top10", "#hours"].forEach(id => { $(id).hidden = state.view !== "overview"; });
+  if (state.view !== libView) { libView = state.view; libOpen = ""; ["unrated", "seenit", "notint"].forEach(k => { if (!ovOpen || ovOpen !== k) secOpen[k] = false; }); }
+  if (state.view === "overview") renderLibBar(); else ["#unrated", "#seenit", "#notint"].forEach(id => { if (state.view !== "movies" && state.view !== "tv") $(id).hidden = true; });
   renderJfQueue();
   $("#charts").hidden = state.view !== "overview";
   $("#listcard").hidden = !isList;
@@ -2681,6 +2707,7 @@ function render() {
   renderYears();
 
   if (state.view === "overview" && ovOpenFromUrl) { const k = ovOpenFromUrl; ovOpenFromUrl = ""; if (OV_TILES.some(t => t.k === k)) ovSetOpen(k, true); }
+  if (state.view === "movies" || state.view === "tv") { renderUnrated(); renderHidSecs(); }
   if (state.view === "overview") { renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); renderOvTiles(); }
   if (state.view === "overview" && ovOpen === "charts") {        // Breakdown charts: only built while that tile is open
     const panels = $("#panels");
@@ -4761,12 +4788,42 @@ function unratedRows(noFilter) {
   if (by) rows = rows.map((x, i) => [x, i]).sort((p, q) => by(p[0], q[0]) || p[1] - q[1]).map(p => p[0]);
   return rows;
 }
+// Movies / TV: Unrated, Seen it and Not interested live as chips under the list (the Library row) and open one at a
+// time right under it. On Overview they're tiles, as before.
+let libOpen = "", libView = "";
+const LIB = [["unrated", "Unrated"], ["seenit", "Seen it"], ["notint", "Not interested"]];
+const libCounts = {};
+const onLibView = () => state.view === "movies" || state.view === "tv";
+function libShow(which, el, count) {
+  libCounts[which] = count;
+  if (!onLibView()) { el.hidden = !count || state.view !== "overview"; renderLibBar(); return !el.hidden; }
+  if (libOpen === which && !secOpen[which]) libOpen = "";          // folded from its own heading
+  el.hidden = !count || libOpen !== which;
+  renderLibBar();
+  return !el.hidden;
+}
+function renderLibBar() {
+  const bar = $("#libbar"), items = LIB.filter(([k]) => libCounts[k]);
+  bar.hidden = !onLibView() || !items.length;
+  if (bar.hidden) return;
+  bar.innerHTML = `<span class="lib-l">Library</span>` + items.map(([k, t]) => `<button class="chip ${libOpen === k ? "on" : "off"}" type="button" data-lib="${k}" aria-expanded="${libOpen === k}">${t} <b>${fmt(libCounts[k])}</b></button>`).join("");
+  bar.querySelectorAll("[data-lib]").forEach(b => b.onclick = () => libToggle(b.dataset.lib));
+}
+function libToggle(k) {
+  const was = libOpen;
+  for (const [x] of LIB) { secOpen[x] = false; if (x !== k) $("#" + x).hidden = true; }
+  libOpen = was === k ? "" : k;
+  const el = $("#" + k);
+  if (libOpen) { secOpen[k] = true; $("#libbar").after(el); }
+  k === "unrated" ? renderUnrated() : renderHidSec(k);
+  renderLibBar();
+  if (libOpen) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 function renderUnrated() {
   const el = $("#unrated");
   const rows = slug ? unratedRows() : [];
   const unf = slug ? unratedRows(true) : [];
-  el.hidden = !unf.length;
-  if (el.hidden) return;
+  if (!libShow("unrated", el, unf.length)) return;
   const head = secHead("unrated", "Unrated", `${plural(unf.length, "Seen it title")} without a rating`);
   if (!secOpen.unrated) { el.innerHTML = head; wireSec(el, "unrated", renderUnrated); return; }
   const shown = rows.slice(0, unrShow);
@@ -4966,8 +5023,7 @@ function renderHidSec(which) {
   const el = $(`#${which}`), seen = which === "seenit", cfg = hidSec[which];
   const rows = hidSecRows(which);
   const unf = seen ? hidSecRows(which, true) : rows;
-  el.hidden = !unf.length;
-  if (el.hidden) return;
+  if (!libShow(which, el, unf.length)) return;
   const rated = seen ? unf.filter(x => x.rating).length : 0;
   const head = secHead(which, seen ? "Seen it" : "Not interested", seen ? `${plural(unf.length, "title")} · ${fmt(rated)} rated` : plural(rows.length, "title"));
   const rr = () => renderHidSec(which);
@@ -5685,6 +5741,8 @@ document.querySelectorAll(".tab[data-twtype]").forEach(b => b.onclick = () => { 
 document.querySelectorAll(".tab[data-twlen]").forEach(b => b.onclick = () => { tw.len = b.dataset.twlen; renderToWatch(); });
 $("#tw-mine").onclick = () => { tw.mine = !tw.mine; renderToWatch(); };
 // ⋯ on To Watch: Select, Swipe, Show as, poster size, sort
+$("#lv-btn").onclick = e => { e.stopPropagation(); const m = $("#lv-menu"); m.hidden = !m.hidden; $("#lv-btn").setAttribute("aria-expanded", String(!m.hidden)); };
+document.addEventListener("click", e => { if (!e.target.closest("#lv-dd")) { $("#lv-menu").hidden = true; $("#lv-btn").setAttribute("aria-expanded", "false"); } });
 const twMoreClose = () => { $("#tw-more-menu").hidden = true; $("#tw-more").setAttribute("aria-expanded", "false"); };
 $("#tw-more").onclick = e => { e.stopPropagation(); const m = $("#tw-more-menu"); m.hidden = !m.hidden; $("#tw-more").setAttribute("aria-expanded", String(!m.hidden)); };
 document.addEventListener("click", e => { if (!e.target.closest(".tw-more-dd")) twMoreClose(); });
@@ -6617,8 +6675,20 @@ function renderWatchingMovies() {
   const head = `<button class="still-toggle" type="button" aria-expanded="${stillOpen}" aria-controls="still-body">
       <h2>Continue watching</h2><span class="still-sum">${parts.join(" · ")}</span><span class="chev" aria-hidden="true">▸</span></button>`;
   if (!stillOpen) {
-    el.innerHTML = `<div class="w-head">${head}</div>`;
+    // Folded: a strip of small posters (what's in progress, then shows to pick up); the arrow opens the full cards.
+    const strip = [...(fixed ? lists[fixed] : [...lists.movies, ...lists.tv]).map(i => {
+        const p = i.kind === "season" ? seasonProgress(i) : null;
+        return { i, open: openAttrs(i), lab: i.kind === "movie" ? "watching" : p && p.of ? `Ep ${Math.min(p.played + 1, p.of)}/${p.of}` : `S${i.season}` };
+      }),
+      ...pu.map((x, n) => ({ i: x, pu: n, lab: `S${nextSeason(x)} next` }))];
+    const shown = strip.slice(0, 12);
+    el.innerHTML = `<div class="w-head">${head}</div>` + (shown.length ? `<div class="cw-strip">${shown.map(t => `<button class="cw-mini" type="button" ${t.pu != null ? `data-pumini="${t.pu}"` : t.open} title="${esc(t.i.title)}">
+        ${posterOk(t.i.poster) ? `<img src="${esc(t.i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(t.i.title)}</span>`}
+        <b>${esc(t.i.title)}</b><small>${esc(t.lab)} ▸</small></button>`).join("")}
+        ${strip.length > shown.length ? `<button class="cw-more lnk" type="button" data-cwall>+${strip.length - shown.length} more</button>` : ""}</div>` : "");
     el.querySelector(".still-toggle").onclick = () => { stillOpen = true; renderWatchingMovies(); };
+    el.querySelectorAll("[data-pumini]").forEach(b => b.onclick = () => { const x = pu[+b.dataset.pumini]; openDetail(x.kind === "towatch" ? towatch.find(t => t.row === x.row) || x : { ...x, kind: "listitem" }); });
+    const more = el.querySelector("[data-cwall]"); if (more) more.onclick = () => { stillOpen = true; renderWatchingMovies(); };
     return;
   }
   el.innerHTML = `<div class="w-head">${head}
@@ -6765,6 +6835,10 @@ function renderList(view, all, items) {
   const scope = curScope(), canWall = scope === "movies" || scope === "tv", look = canWall ? listLook()[scope] : "";
   const wall = look === "posters", lcal = look === "calendar";
   $("#lv-toggle").hidden = !canWall;
+  $("#lv-dd").hidden = !canWall;
+  if ($("#lv-toggle").parentElement.id !== "lv-slot") { $("#lv-slot").append($("#lv-toggle")); $("#pz-slot").append($("#pz-list")); }
+  $("#lv-btn").textContent = `${wall ? "▦" : lcal ? "▤" : "☰"} ▾`;
+  document.querySelector(".lv-pz-l").hidden = !wall;
   document.querySelectorAll("#lv-toggle [data-lv]").forEach(b => b.setAttribute("aria-selected", String((wall ? "posters" : lcal ? "calendar" : "list") === b.dataset.lv)));
   $("#listcard").classList.toggle("posters", wall);
   $("#pz-list").hidden = !wall;
@@ -6773,15 +6847,21 @@ function renderList(view, all, items) {
   if (lcal) renderListCal(rows, scope);
   const grid = $("#list-grid"); grid.hidden = !wall;
   if (wall) {
+    const byDate = !ss.key || ss.key === "date" || ss.key === "start";
+    let lastM = null;
+    const monthHead = i => {                       // "December" dividers while the wall is in date order
+      if (!byDate) return "";
+      const m = i.state === "Watching" ? "Watching now" : i.date ? i.date.toLocaleString("en-US", { month: "long" }) + (i.date.getFullYear() !== state.year ? ` ${i.date.getFullYear()}` : "") : "No date";
+      if (m === lastM) return ""; lastM = m; return `<div class="lg-month">${esc(m)}</div>`;
+    };
     grid.innerHTML = rows.length ? rows.map(i => {
       const src = posterOk(i.poster) ? i.poster : "";
       const when = i.state === "Watching" ? "watching" : i.date ? fmtDate(i.date) : "";
-      return `<div class="ltile">
-        <button class="pbtn" type="button" ${openAttrs(i)}>${src ? `<img src="${esc(src)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}</button>
+      return monthHead(i) + `<div class="ltile">
+        <button class="pbtn" type="button" ${openAttrs(i)}>${src ? `<img src="${esc(src)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="pb-s" title="Season ${i.season}">S${i.season}</span>` : ""}</button>
         ${i.state === "Watching" ? `<span class="lcheck watching" title="Watching now">▶</span>` : ""}
-        ${i.kind === "season" ? `<span class="lcheck wbadge-s">S${i.season}</span>` : ""}
         <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
-          <small>${[starsHTML(i.rating), esc(i.kind === "season" ? `Season ${i.season}` : i.year || ""), esc(when)].filter(Boolean).join(" · ")}</small></div></div>`;
+          <small>${[starsHTML(i.rating), esc(when || (i.kind === "movie" ? i.year || "" : ""))].filter(Boolean).join(" · ")}</small></div></div>`;
     }).join("") : `<div class="sg-empty">${emptyListText()}</div>`;
   }
   t.querySelectorAll("[data-lfinish]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.lfinish]; openFinish(i.title, i.season, "Finished"); });
@@ -6799,8 +6879,8 @@ function renderList(view, all, items) {
   const ca = chips.querySelector("[data-clear]"); if (ca) ca.onclick = () => { f.clear(); render(); };
 
   $("#list-title").textContent = `${f.size ? "Matching " + view.title.toLowerCase() : view.title} · ${state.year}`;
-  $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${all.length} shown`
-    : `${curScope() === "tv" ? "Most recently finished first" : "Most recently watched first"}${narrow.matches || ["posters", "calendar"].includes(listLook()[curScope()]) ? "" : " · click a column to sort"} · click a bar in Overview to filter`;
+  const unit = curScope() === "tv" ? "season" : curScope() === "movies" ? "movie" : "title";
+  $("#list-note").textContent = (q || f.size) ? `${rows.length} of ${plural(all.length, unit)} shown` : plural(all.length, unit);
   $("#search").placeholder = `Search ${view.title.toLowerCase()}…`;
   renderWatchingMovies();
   // Phones hide the column headers, so sorting moves into a menu.
