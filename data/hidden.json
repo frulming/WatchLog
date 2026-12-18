@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "7737",
+   "title": "Resident Evil: Extinction",
+   "type": "Movie",
+   "year": "2007",
+   "poster": "https://image.tmdb.org/t/p/w342/AjZl19aWAE9zb14uCmxfnFDcxgE.jpg",
+   "date": "2026-12-17",
+   "rating": 6.0
+  },
+  {
    "tmdb": "256695",
    "title": "Regular Show: The Lost Tapes",
    "type": "TV",
@@ -26514,6 +26523,14 @@
   }
  ],
  "dismissed": [
+  {
+   "tmdb": "152",
+   "title": "Star Trek: The Motion Picture",
+   "type": "Movie",
+   "year": "1979",
+   "poster": "https://image.tmdb.org/t/p/w342/wfiAfNwH6CMKxz4vRaW8CPTabtk.jpg",
+   "date": "2026-12-17"
+  },
   {
    "tmdb": "616820",
    "title": "Halloween Ends",

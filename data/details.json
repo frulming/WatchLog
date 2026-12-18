@@ -1095,70 +1095,6 @@
 "Michael Elias"
 ]
 },
-"tt0079945": {
-"awards": "Nominated for 3 Oscars. 4 wins & 21 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/rPaOAtK6OpnHQ9r61WPM4WWNxaH.jpg",
-"bo": {
-"at": "2026-12-16",
-"b": 44000000,
-"o": 1,
-"r": "1979-12-07",
-"u": 82604699,
-"w": 139346243
-},
-"cast": [
-"William Shatner",
-"Leonard Nimoy",
-"DeForest Kelley",
-"James Doohan",
-"George Takei",
-"Walter Koenig",
-"Nichelle Nichols",
-"Stephen Collins"
-],
-"collection": {
-"id": 151,
-"name": "Star Trek: The Original Series Collection"
-},
-"country": "United States",
-"crew": [
-"Robert Wise"
-],
-"fetched": "2026-12-16",
-"g": [
-"Science Fiction",
-"Adventure",
-"Mystery"
-],
-"keywords": [
-"spacecraft",
-"man vs machine",
-"artificial intelligence (a.i.)",
-"self sacrifice",
-"teleportation",
-"san francisco, california",
-"starship",
-"space opera",
-"reunited friends",
-"outer space",
-"lighthearted",
-"didactic"
-],
-"lang": "en",
-"mc": "50",
-"plot": "When an unidentified alien destroys three powerful Klingon cruisers, Captain James T. Kirk returns to the newly transformed U.S.S. Enterprise to take command.",
-"rated": "G",
-"rt": "52%",
-"runtime": 132,
-"tagline": "The human adventure is just beginning.",
-"tmdb": "movie/152",
-"trailer": "https://www.youtube.com/watch?v=zrXvBaFFu80",
-"v": 4,
-"writers": [
-"Harold Livingston",
-"Alan Dean Foster"
-]
-},
 "tt0080661": {
 "awards": "1 win & 10 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/8UZfEjAlFq1iUiAkHMkJViq4ZO0.jpg",
@@ -6474,68 +6410,6 @@
 "tmdb": "tv/3406",
 "trailer": "https://www.youtube.com/watch?v=8tNG5Gy-LoY",
 "v": 4
-},
-"tt0432021": {
-"awards": "2 wins & 2 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/mcEMCgoTCr7EGv64y2CyUSTlRlA.jpg",
-"bo": {
-"at": "2026-12-16",
-"b": 45000000,
-"o": 1,
-"r": "2007-09-20",
-"u": 50648679,
-"w": 147717833
-},
-"cast": [
-"Milla Jovovich",
-"Oded Fehr",
-"Ali Larter",
-"Iain Glen",
-"Ashanti",
-"Christopher Egan",
-"Spencer Locke",
-"Matthew Marsden"
-],
-"collection": {
-"id": 17255,
-"name": "Resident Evil Collection"
-},
-"country": "Canada",
-"crew": [
-"Russell Mulcahy"
-],
-"fetched": "2026-12-16",
-"g": [
-"Horror",
-"Action",
-"Science Fiction"
-],
-"keywords": [
-"clone",
-"dystopia",
-"mutant",
-"post-apocalyptic future",
-"sequel",
-"conspiracy",
-"evil corporation",
-"zombie",
-"based on video game",
-"awestruck",
-"skräck"
-],
-"lang": "en",
-"mc": "41",
-"plot": "Years after the Racoon City catastrophe, survivors travel across the Nevada desert, hoping to make it to Alaska. Alice joins the caravan and their fight against hordes of zombies and the evil Umbrella Corp.",
-"rated": "R",
-"rt": "24%",
-"runtime": 94,
-"tagline": "All bets are off.",
-"tmdb": "movie/7737",
-"trailer": "https://www.youtube.com/watch?v=eDMjVARsCOk",
-"v": 4,
-"writers": [
-"Paul W. S. Anderson"
-]
 },
 "tt0443701": {
 "backdrop": "https://image.tmdb.org/t/p/w780/fCdc3TZNNHGk1ZQBXENdWLqjUio.jpg",
