@@ -3757,7 +3757,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14825954"
+   "imdb": "tt14825954",
+   "rating": 6.0
   },
   {
    "tmdb": "106541",
@@ -3772,22 +3773,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt12785720"
-  },
-  {
-   "tmdb": "112160",
-   "title": "The Way of the Househusband",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/p63rAZt0s8kedJtdxGwD5VYZafc.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13357124"
+   "imdb": "tt12785720",
+   "rating": 5.0
   },
   {
    "tmdb": "157080",
@@ -3802,7 +3789,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt16450274"
+   "imdb": "tt16450274",
+   "rating": 6.0
   },
   {
    "tmdb": "136283",
@@ -3820,36 +3808,6 @@
    "imdb": "tt21344706"
   },
   {
-   "tmdb": "210905",
-   "title": "Physical: 100",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/vl9XwsuGGzvbAWlHLTNTFIWcgK6.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt25274446"
-  },
-  {
-   "tmdb": "195923",
-   "title": "Case Closed: The Culprit Hanzawa",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/gL8OdtyhWQ9i8vY7CbmJtqSbMPC.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt26346675"
-  },
-  {
    "tmdb": "79063",
    "title": "Cunk on...",
    "type": "TV",
@@ -3858,7 +3816,8 @@
    "date": "2026-12-14",
    "of": 2,
    "of_d": "2026-12-16",
-   "s_d": "2026-12-15"
+   "s_d": "2026-12-15",
+   "rating": 9.0
   },
   {
    "tmdb": "111111",
@@ -3874,21 +3833,6 @@
     "Netflix"
    ],
    "imdb": "tt10009170"
-  },
-  {
-   "tmdb": "218896",
-   "title": "The Law According to Lidia Poët",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/bhTLskf3XNALpk3tZGm7lG2ChAx.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt15441160"
   },
   {
    "tmdb": "112166",
