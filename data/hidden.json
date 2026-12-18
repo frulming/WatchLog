@@ -3745,21 +3745,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "80623",
-   "title": "BAKI",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/zILdYTEETOdaigYkoTvifxzdufN.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-15",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6357658"
-  },
-  {
    "tmdb": "127325",
    "title": "exception",
    "type": "TV",
