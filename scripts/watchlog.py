@@ -2400,7 +2400,7 @@ def where_to_watch():
 
 
 COMING_CREW_JSON = os.path.join(DATA, "coming-crew.json")
-COMING_CREW_PER_RUN, COMING_CREW_DAYS, COMING_NO_TRAILER_DAYS = 200, 7, 3
+COMING_CREW_PER_RUN, COMING_CREW_DAYS, COMING_NO_TRAILER_DAYS = 200, 7, 5
 
 
 def pick_trailer(videos):
@@ -2416,7 +2416,7 @@ def pick_trailer(videos):
 def coming_crew():
     """Directors (movies) / creators (TV) and trailers of the upcoming titles on Lists → Coming soon: data/coming-crew.json,
     "movie/123" → {"n": ["Name", …], "t": YouTube key or "", "d": checked}. One TMDB request per title; rechecked weekly,
-    every 3 days while there's no trailer yet (directors and trailers get announced late)."""
+    every 5 days while there's no trailer yet (directors and trailers get announced late)."""
     if not TMDB_KEY:
         return
     ids = set()
