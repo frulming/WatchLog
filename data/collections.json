@@ -1295,6 +1295,30 @@
 }
 ]
 },
+"556": {
+"fetched": "2026-12-18",
+"name": "Spider-Man Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/or6XJBVpcEbIkma0V9zshnbEtx4.jpg",
+"title": "Spider-Man",
+"tmdb": "557",
+"year": "2002"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/aGuvNAaaZuWXYQQ6N2v7DeuP6mB.jpg",
+"title": "Spider-Man 2",
+"tmdb": "558",
+"year": "2004"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/qFmwhVUoUSXjkKRmca5yGDEXBIj.jpg",
+"title": "Spider-Man 3",
+"tmdb": "559",
+"year": "2007"
+}
+]
+},
 "573436": {
 "fetched": "2026-12-17",
 "name": "Spider-Man: Spider-Verse Collection",

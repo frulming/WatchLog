@@ -5790,6 +5790,72 @@
 "Joyce Brabner"
 ]
 },
+"tt0316654": {
+"awards": "Won 1 Oscar. 25 wins & 60 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/6al048Lat3eLVQOuKtc9h6Tu94d.jpg",
+"bo": {
+"at": "2026-12-18",
+"b": 200000000,
+"o": 1,
+"r": "2004-06-25",
+"u": 375087840,
+"w": 788976453
+},
+"cast": [
+"Tobey Maguire",
+"Kirsten Dunst",
+"James Franco",
+"Alfred Molina",
+"Rosemary Harris",
+"J.K. Simmons",
+"Donna Murphy",
+"Daniel Gillies"
+],
+"collection": {
+"id": 556,
+"name": "Spider-Man Collection"
+},
+"country": "United States",
+"crew": [
+"Sam Raimi"
+],
+"fetched": "2026-12-18",
+"g": [
+"Action",
+"Adventure",
+"Science Fiction"
+],
+"keywords": [
+"new york city",
+"dual identity",
+"love of one's life",
+"secret identity",
+"superhero",
+"pizza boy",
+"based on comic",
+"sequel",
+"romance",
+"doctor",
+"scientist",
+"tentacle"
+],
+"lang": "en",
+"mc": "83",
+"plot": "Peter Parker is going through a major identity crisis. Burned out from being Spider-Man, he decides to shelve his superhero alter ego, which leaves the city suffering in the wake of carnage left by the evil Doc Ock. In the meantime, Parker still can't act on his feelings for Mary Jane Watson, a girl he's loved since childhood. A certain anger begins to brew in his best friend Harry Osborn as well...",
+"rated": "PG-13",
+"rel_v": 1,
+"released": "2004-06-25",
+"rt": "93%",
+"runtime": 127,
+"tagline": "There's a hero in all of us.",
+"tmdb": "movie/558",
+"trailer": "https://www.youtube.com/watch?v=CA5vsCnLm34",
+"us_rel": "2004-06-30",
+"v": 4,
+"writers": [
+"Alvin Sargent"
+]
+},
 "tt0331953": {
 "backdrop": "https://image.tmdb.org/t/p/w780/6Mh45I2bE4uEjy19Jk45THEmLd0.jpg",
 "bo": {
