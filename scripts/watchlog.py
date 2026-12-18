@@ -2400,12 +2400,23 @@ def where_to_watch():
 
 
 COMING_CREW_JSON = os.path.join(DATA, "coming-crew.json")
-COMING_CREW_PER_RUN, COMING_CREW_DAYS = 200, 7
+COMING_CREW_PER_RUN, COMING_CREW_DAYS, COMING_NO_TRAILER_DAYS = 200, 7, 3
+
+
+def pick_trailer(videos):
+    """Best YouTube trailer key from a TMDB videos list: official trailers first, then any trailer, then a teaser."""
+    vs = [v for v in (videos or {}).get("results") or [] if v.get("site") == "YouTube" and v.get("key")]
+    for want in (lambda v: v.get("type") == "Trailer" and v.get("official"), lambda v: v.get("type") == "Trailer", lambda v: v.get("type") == "Teaser"):
+        hit = sorted((v for v in vs if want(v)), key=lambda v: v.get("published_at") or "", reverse=True)
+        if hit:
+            return hit[0]["key"]
+    return ""
 
 
 def coming_crew():
-    """Directors (movies) / creators (TV) of the upcoming titles on Lists → Coming soon: data/coming-crew.json,
-    "movie/123" → {"n": ["Name", …], "d": checked}. Not-yet-known ones are rechecked weekly (directors get announced late)."""
+    """Directors (movies) / creators (TV) and trailers of the upcoming titles on Lists → Coming soon: data/coming-crew.json,
+    "movie/123" → {"n": ["Name", …], "t": YouTube key or "", "d": checked}. One TMDB request per title; rechecked weekly,
+    every 3 days while there's no trailer yet (directors and trailers get announced late)."""
     if not TMDB_KEY:
         return
     ids = set()
@@ -2415,27 +2426,27 @@ def coming_crew():
                 ids.add(f"{c['k']}/{c['id']}")
     store = {k: v for k, v in (load_json(COMING_CREW_JSON) or {}).items() if k in ids}
     stale = (today() - datetime.timedelta(days=COMING_CREW_DAYS)).isoformat()
-    todo = sorted(k for k in ids if k not in store) + sorted((k for k in store if store[k].get("d", "") < stale), key=lambda k: store[k].get("d", ""))
+    stale_nt = (today() - datetime.timedelta(days=COMING_NO_TRAILER_DAYS)).isoformat()
+    due = lambda v: "t" not in v or v.get("d", "") < (stale if v.get("t") else stale_nt)
+    todo = sorted(k for k in ids if k not in store) + sorted((k for k in store if due(store[k])), key=lambda k: store[k].get("d", ""))
     done = 0
     for k in todo[:COMING_CREW_PER_RUN]:
         kind, tid = k.split("/")
+        res = tmdb(f"/{kind}/{tid}", append_to_response="credits,videos" if kind == "movie" else "videos")
+        if res is None:
+            continue
         if kind == "movie":
-            res = tmdb(f"/movie/{tid}/credits")
-            if res is None:
-                continue
-            names = [c.get("name") for c in res.get("crew") or [] if c.get("job") == "Director" and c.get("name")]
+            names = [c.get("name") for c in (res.get("credits") or {}).get("crew") or [] if c.get("job") == "Director" and c.get("name")]
         else:
-            res = tmdb(f"/tv/{tid}")
-            if res is None:
-                continue
             names = [c.get("name") for c in res.get("created_by") or [] if c.get("name")]
-        store[k] = {"n": list(dict.fromkeys(names))[:2], "d": today().isoformat()}
+        store[k] = {"n": list(dict.fromkeys(names))[:2], "t": pick_trailer(res.get("videos")), "d": today().isoformat()}
         done += 1
         time.sleep(0.03)
     with open(COMING_CREW_JSON, "w", encoding="utf-8") as f:
         json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         f.write("\n")
-    print(f"Coming soon directors: checked {done}; {sum(1 for v in store.values() if v.get('n'))} of {len(ids)} known.")
+    print(f"Coming soon: checked {done}; directors for {sum(1 for v in store.values() if v.get('n'))} and trailers for "
+          f"{sum(1 for v in store.values() if v.get('t'))} of {len(ids)} titles.")
 
 
 def lang_country(out, kind, d):
