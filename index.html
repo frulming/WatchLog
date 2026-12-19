@@ -1772,6 +1772,7 @@
     #tw-table .tw-acts > .star.on, .tw-tacts > .star.on { opacity: 1; }
   }
   .bar.thr { background: #A32D2D; }
+  .dt-on { color: var(--text-secondary); }
 </style>
 <script>
   // Private: on the live site, a browser without the GitHub token sees only the "magic word" gate, not the log.
@@ -8602,6 +8603,8 @@ function openDetail(i, fromStep) {
     const acts = editable ? (tv && x.state === "Watching"
         ? `<button class="btn ghost" type="button" data-dfinish="${x.row}">Finish</button><button class="btn ghost" type="button" data-ddrop="${x.row}">Drop</button>` : "")
       + `<button class="edit-btn" type="button" data-dedit="${x.kind}:${x.row}" aria-label="Edit" title="Edit or delete">✎</button>` : "";
+    const on = (x.on || "").trim(), onTxt = !on || /^unsure$/i.test(on) ? "" : /theat|cinema/i.test(on) ? "🎟 in theaters" : `on ${canonService(on)}`;
+    if (onTxt) line += ` · <span class="dt-on">${esc(onTxt)}</span>`;
     return `<li><span>${line}${x.note ? `<span class="dnote">📝 ${esc(x.note)}</span>` : ""}</span>${acts}</li>`;
   });
   if (listed) history.push(`<li><span>On your To Watch list${listed.added ? ` since ${esc(plainDate(listed.added))}` : ""}${listed.next ? ` · <span class="nextup" style="margin-left:0">★ Next up</span>` : ""}${listed.notes ? ` · ${esc(listed.notes)}` : ""}</span>
