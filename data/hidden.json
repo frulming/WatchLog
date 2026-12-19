@@ -2818,21 +2818,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "90937",
-   "title": "BEASTARS",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/Ac60Pi9UsVirPE8vt2lrVckR2tr.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11043632"
-  },
-  {
    "tmdb": "72313",
    "title": "Sick Note",
    "type": "TV",
@@ -2842,22 +2827,8 @@
    "of": 2,
    "of_d": "2026-12-15",
    "s_d": "2026-12-18",
-   "imdb": "tt5770788"
-  },
-  {
-   "tmdb": "67148",
-   "title": "Haters Back Off",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/kSF3AymHUK4XLuh1rzIX1TnRXAM.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5467814"
+   "imdb": "tt5770788",
+   "rating": 7.0
   },
   {
    "tmdb": "1411",
@@ -2873,22 +2844,8 @@
     "Amazon Prime Video",
     "Peacock"
    ],
-   "imdb": "tt1839578"
-  },
-  {
-   "tmdb": "102905",
-   "title": "History 101",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/3wY1EwinwrtpNZCwFmpDHZ5ISaK.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11958648"
+   "imdb": "tt1839578",
+   "rating": 7.0
   },
   {
    "tmdb": "40008",
@@ -2923,24 +2880,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5269594"
-  },
-  {
-   "tmdb": "436",
-   "title": "Still Game",
-   "type": "TV",
-   "year": "2002",
-   "poster": "https://image.tmdb.org/t/p/w342/b5O5zTFlaiwXb8FrqqTA0sihJPO.jpg",
-   "date": "2026-12-14",
-   "of": 9,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Amazon Prime Video Free",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt0281491"
+   "imdb": "tt5269594",
+   "rating": 6.0
   },
   {
    "tmdb": "33880",
@@ -2955,22 +2896,8 @@
    "s": [
     "Paramount+"
    ],
-   "imdb": "tt1695360"
-  },
-  {
-   "tmdb": "67026",
-   "title": "Designated Survivor",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/5R125JAIh1N38pzHp2dRsBpOVNY.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5296406"
+   "imdb": "tt1695360",
+   "rating": 8.0
   },
   {
    "tmdb": "2693",
@@ -2988,7 +2915,8 @@
     "Britbox",
     "BritBox"
    ],
-   "imdb": "tt0445114"
+   "imdb": "tt0445114",
+   "rating": 10.0
   },
   {
    "tmdb": "87739",
@@ -3003,7 +2931,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10048342"
+   "imdb": "tt10048342",
+   "rating": 10.0
   },
   {
    "tmdb": "97405",
