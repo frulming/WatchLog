@@ -1807,15 +1807,34 @@
   body.vhs-covers :is(#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg) .pbtn { position: relative; overflow: hidden; border-radius: 3px; }
   body.vhs-covers :is(#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg) .pbtn img { border-radius: 3px; }
   body.vhs-covers :is(#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg) .pbtn::before {
-    content: "VHS"; position: absolute; left: 0; top: 0; bottom: 0; width: 13%; z-index: 2; background: #0d0d0d; color: #fff;
-    writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: flex-end; padding-top: 10px;
-    font: italic 800 clamp(8px, 1vw, 12px)/1 var(--font-sans, system-ui); letter-spacing: .25em; box-shadow: -2px 0 0 #EF9F27 inset; }
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 9%; z-index: 2; background: #0d0d0d; box-shadow: -2px 0 0 #EF9F27 inset; }
   body.vhs-covers :is(#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg) .pbtn::after {
-    content: "HI-FI STEREO"; position: absolute; inset: 0; z-index: 1; pointer-events: none; padding-left: 13%;
-    font: 600 clamp(6px, .65vw, 9px)/14px var(--font-sans, system-ui); letter-spacing: .14em; color: #fff; text-align: center;
-    background: linear-gradient(rgba(0,0,0,.72) 0 14px, transparent 14px), repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px);
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 0 22px rgba(0,0,0,.45); border-radius: 3px; }
   .vhs-stk { display: none; }
+  /* VHS tape: slides out of the box on hover (long-press on a phone); built on first hover only */
+  .vt { display: none; }
+  body.vhs-covers .vt { display: block; position: absolute; top: 3%; bottom: 3%; left: 5%; width: 80%; z-index: 0; pointer-events: none; border-radius: 4px;
+    background: linear-gradient(90deg, #1b1b1b, #0e0e0e); box-shadow: inset 0 0 0 1px #2c2c2c, 0 6px 14px rgba(0,0,0,.55); transition: transform .5s cubic-bezier(.25,.9,.3,1.1); }
+  body.vhs-covers .vt-host { position: relative; }
+  body.vhs-covers .vt-host > .pbtn, body.vhs-covers .vt-host > .qa { z-index: 1; }
+  body.vhs-covers .vt-host > .qa { z-index: 3; }
+  .vt-sp { position: absolute; top: 5%; bottom: 5%; left: 6%; width: 17%; background: #f4efe4; color: #2a2a2a; border-radius: 1px; box-shadow: inset 3px 0 0 #d9372b;
+    writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    font: 500 clamp(7px, .75vw, 10px)/1 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .vt-art { position: absolute; left: 29%; right: 6%; top: 5%; height: 52%; border-radius: 2px; background: #333 center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+  .vt-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.2), transparent 40%); }
+  .vt-win { position: absolute; left: 31%; right: 8%; top: 61%; bottom: 5%; border-radius: 3px; background: linear-gradient(rgba(70,60,55,.85), rgba(30,25,22,.9));
+    box-shadow: inset 0 0 0 1px #3a3a3a; display: flex; align-items: center; justify-content: center; }
+  .vt-reel { width: min(70%, 44px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #e9e9e9 0 17%, #bdbdbd 17% 25%, #3b2414 26%); }
+  body.vhs-covers .vt-out { z-index: 6; }
+  body.vhs-covers :is(.vt-out, .qa-on) .vt { transform: translateX(110%); }
+  body.vhs-covers :is(.vt-out, .qa-on).vt-left .vt { transform: translateX(-110%); }
+  body.vhs-covers :is(.vt-out, .qa-on) .vt-reel { animation: vtspin 1.4s linear infinite; }
+  @keyframes vtspin { to { transform: rotate(360deg); } }
+  body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
+  @media (prefers-reduced-motion: reduce) { body.vhs-covers .vt { transition: none; } body.vhs-covers .vt-reel { animation: none !important; } }
   body.vhs-covers .vhs-stk { display: block; position: absolute; z-index: 3; pointer-events: none; font: 700 clamp(7px, .7vw, 10px)/1.15 var(--font-sans, system-ui); text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
   body.vhs-covers .vhs-stk.price { right: 6%; top: 18%; background: #FAC775; color: #412402; padding: 3px 5px; border-radius: 2px; transform: rotate(6deg); }
   body.vhs-covers .vhs-stk.kind, body.vhs-covers .vhs-stk.newr { left: 17%; bottom: 7%; background: #E24B4A; color: #fff; padding: 5px 6px; border-radius: 50% / 42%; transform: rotate(-8deg); }
@@ -3809,6 +3828,37 @@ function openRewatch(i) {
   $("#add-title").textContent = `Log a rewatch of “${i.title}”`;
 }
 // Add the ⋯ button to poster tiles after each render (Movies/TV posters, To Watch, Suggested, New this week, Leaving soon).
+// ---------- VHS tape slide-out (VHS covers on): the tape is built the first time a poster is hovered or touched
+const VT_TILES = "#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg";
+let vtCur = null;
+function vtBuild(t) {
+  if (t._vt) return t._vt;
+  const pb = t.querySelector(".pbtn[data-dk]"); if (!pb) return null;
+  const img = pb.querySelector("img"), host = pb.parentElement;
+  const v = document.createElement("div"); v.className = "vt"; v.setAttribute("aria-hidden", "true");
+  const sp = document.createElement("div"); sp.className = "vt-sp"; sp.textContent = (pb.title || pb.getAttribute("aria-label") || "").replace(/^Details for /, "");
+  const art = document.createElement("div"); art.className = "vt-art"; if (img && img.src) art.style.backgroundImage = `url("${img.src.replace(/"/g, "%22")}")`;
+  v.append(sp, art); v.insertAdjacentHTML("beforeend", '<div class="vt-win"><span class="vt-reel"></span></div>');
+  host.classList.add("vt-host"); host.prepend(v); t._vt = v; return v;
+}
+function vtSide(t) {
+  const r = t.getBoundingClientRect(), box = t.closest("#sg-grid, #nw-grid, .lgrid-items, #tw-grid, #go-body");
+  const edge = Math.min(window.innerWidth, box ? box.getBoundingClientRect().right : window.innerWidth);
+  t.classList.toggle("vt-left", r.right + r.width * .85 > edge + 4);
+}
+function vtOut(t) {
+  if (vtCur && vtCur !== t) vtCur.classList.remove("vt-out");
+  vtCur = t; if (!t) return;
+  const fresh = !t._vt; if (!vtBuild(t)) return; vtSide(t);
+  fresh ? requestAnimationFrame(() => requestAnimationFrame(() => vtCur === t && t.classList.add("vt-out"))) : t.classList.add("vt-out");
+}
+document.addEventListener("pointerover", e => {
+  if (!document.body.classList.contains("vhs-covers")) return;
+  const t = e.target.closest && e.target.closest(VT_TILES);
+  if (e.pointerType === "touch") { if (t && !t._vt) { vtBuild(t); vtSide(t); } return; }   // phone: long-press (.qa-on) slides it out
+  if (t !== vtCur) vtOut(t);
+});
+document.addEventListener("pointerleave", () => vtOut(null));
 function addPosterMenus() {
   document.querySelectorAll("#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg").forEach(t => {
     const pb0 = t.querySelector(".pbtn[data-dk]");
