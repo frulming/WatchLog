@@ -17372,6 +17372,73 @@
 "Jim Reardon"
 ]
 },
+"tt6320628": {
+"awards": "11 wins & 26 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/34jW8LvjRplM8Pv06cBFDpLlenR.jpg",
+"bo": {
+"at": "2026-12-18",
+"b": 160000000,
+"o": 1,
+"r": "2019-06-28",
+"u": 391283774,
+"w": 1132723226
+},
+"cast": [
+"Tom Holland",
+"Jake Gyllenhaal",
+"Samuel L. Jackson",
+"Marisa Tomei",
+"Jon Favreau",
+"Zendaya",
+"Jacob Batalon",
+"Tony Revolori"
+],
+"collection": {
+"id": 531241,
+"name": "Spider-Man (MCU) Collection"
+},
+"country": "United States",
+"crew": [
+"Jon Watts"
+],
+"fetched": "2026-12-18",
+"g": [
+"Action",
+"Adventure",
+"Science Fiction"
+],
+"keywords": [
+"venice, italy",
+"secret identity",
+"superhero",
+"school trip",
+"europe",
+"based on comic",
+"sequel",
+"travel",
+"aftercreditsstinger",
+"duringcreditsstinger",
+"marvel cinematic universe (mcu)",
+"masked superhero"
+],
+"lang": "en",
+"mc": "69",
+"plot": "Peter Parker and his friends go on a summer trip to Europe. However, they will hardly be able to rest - Peter will have to agree to help Nick Fury uncover the mystery of creatures that cause natural disasters and destruction throughout the continent.",
+"rated": "PG-13",
+"rel_v": 1,
+"released": "2019-06-28",
+"rt": "91%",
+"runtime": 129,
+"tagline": "It's time to step up.",
+"tmdb": "movie/429617",
+"trailer": "https://www.youtube.com/watch?v=LFoz8ZJWmPs",
+"us_rel": "2019-07-02",
+"v": 4,
+"writers": [
+"Chris McKenna",
+"Erik Sommers"
+]
+},
 "tt6334354": {
 "awards": "5 wins & 44 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/jlGmlFOcfo8n5tURmhC7YVd4Iyy.jpg",
