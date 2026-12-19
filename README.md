@@ -178,7 +178,6 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Release dates | Movie details show **Released** (TMDB's date) and the US theater date when it's different. The daily refresh fills them in for movies saved earlier, 500 a day, your logged movies first. |
 | This or that | Overview → Top 10 → **⚖️ Rank by picking**: pick the better of two to settle ties between titles with the same stars (about log₂ of the tie size per title, usually 10–20 picks). The result is a Top 10 draft; Save keeps it. Wrapped's "year in four" follows your saved Top 10. |
 | Double-tap to like | Double-tap (or double-click) a poster for a heart burst; it's added to your liked titles. Again to unlike. One tap still opens the details, a quarter second later. |
-| Flip a poster | On the Movies / TV poster wall, ⓘ (on hover) flips a poster to its back: your stars, date, where you watched it, new or rewatch, how many times you've logged it, and your My Notes. Tap the back to flip it again. |
 | Quieter To Watch rows | On a computer, ☆ / Watched it / ✎ only show when you hover a row (a ★ Next up star always shows). |
 | Watched on breakdown | Overview → Breakdown has a **Watched on** chart (All / Movies / TV) of the titles where you recorded Watched on when logging; titles without it aren't counted. Hover a bar for hours; click it for the titles. |
 | Where you watched it | Each line in a title's **Your history** ends with where you watched it ("on Hulu", "🎟 in theaters") when you recorded Watched on. |

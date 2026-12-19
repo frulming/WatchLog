@@ -1745,25 +1745,8 @@
   @keyframes heartb { 25% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; } 55% { transform: translate(-50%, -50%) scale(1); } 100% { transform: translate(-50%, -80%) scale(1.05); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .heart-burst { animation-duration: .01s; } }
 
-  .lt-card { position: relative; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3,.7,.3,1); }
-  .lt-card > .pbtn, .lt-card > .qa-wrap { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-  .ltile.flipped .lt-card { transform: rotateY(180deg); }
-  .lt-back { position: absolute; inset: 0 0 auto 0; aspect-ratio: 2/3; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
     background: #FAEEDA; color: #412402; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 3px; overflow: hidden; cursor: pointer;
     font-family: var(--font-mono, ui-monospace, Menlo, monospace); font-size: 10.5px; line-height: 1.35; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
-  .lt-back.theater { background: #FCEBEB; color: #501313; }
-  .lt-back b { font-family: var(--font-sans, system-ui); font-size: 13px; line-height: 1.2; padding-right: 24px; }
-  .ltile.flipped > .pm-dots { display: none; }
-  .ltile.flipped > .lt-flip { top: 6px; }
-  .lb-st { color: #854F0B; font-size: 14px; letter-spacing: 1px; } .lt-back.theater .lb-st { color: #A32D2D; }
-  .lb-note { font-family: var(--font-sans, system-ui); font-style: italic; font-size: 12px; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; quotes: "“" "”"; }
-  .lb-more { align-self: flex-start; border: 0; background: none; padding: 0; color: #854F0B; font: inherit; text-decoration: underline; cursor: pointer; }
-  .lb-none { opacity: .65; margin-top: 4px; font-family: var(--font-sans, system-ui); }
-  .lt-flip { position: absolute; top: 38px; right: 6px; z-index: 3; width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; background: rgba(0,0,0,.66); color: #fff; font: italic 700 14px/1 Georgia, "Times New Roman", serif; box-shadow: inset 0 0 0 1.5px #fff; cursor: pointer; opacity: 0; transition: opacity .15s; }
-  .ltile:hover > .lt-flip, .ltile.flipped > .lt-flip, .lt-flip:focus-visible { opacity: 1; }
-  @media (hover: none) { .lt-flip { opacity: .9; } }
-  body.pz-S .lt-flip { display: none; }
-  body.pz-L .lt-back { font-size: 12px; padding: 14px; } body.pz-L .lt-back b { font-size: 15px; } body.pz-L .lb-note { -webkit-line-clamp: 7; font-size: 13px; }
   @media (prefers-reduced-motion: reduce) { .lt-card { transition: none; } }
   /* To Watch: row buttons only on hover / keyboard focus (computers); a Next up star always shows */
   @media (hover: hover) and (pointer: fine) {
@@ -3637,29 +3620,6 @@ function heartBurst(el, on) {
 }
 
 
-// ---------- Flip a poster (Movies / TV poster wall): the back is a card with your log ----------
-function flipBack(i) {
-  const { logs } = related(i), times = logs.filter(x => x.kind === i.kind && (i.kind !== "season" || x.season === i.season)).length || 1;
-  const theater = /theat|cinema/i.test(i.on || "");
-  const date = i.state === "Watching" ? "WATCHING NOW" : i.date ? `WATCHED ${i.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase()}` : `LOGGED ${i.countYear || ""}`;
-  return `<div class="lt-back${theater ? " theater" : ""}"><b>${esc(i.kind === "season" ? `${i.title} · S${i.season}` : i.title)}</b>
-    ${Number.isFinite(i.rating) ? `<span class="lb-st">${esc(starsText(i.rating))}</span>` : ""}
-    <span>${esc(date)}</span>${i.on ? `<span>ON ${esc(i.on.toUpperCase())}${i.status ? ` · ${esc(i.status.toUpperCase())}` : ""}</span>` : i.status ? `<span>${esc(i.status.toUpperCase())}</span>` : ""}
-    <span>${times > 1 ? `SEEN ${times} TIMES` : "1ST TIME LOGGED"}</span>
-    ${i.note ? `<q class="lb-note">${esc(i.note)}</q><button class="lb-more" type="button" ${openAttrs(i)}>more…</button>` : `<span class="lb-none">No note. Add one with ✎ Edit.</span>`}</div>`;
-}
-document.addEventListener("click", e => {
-  const f = e.target.closest && e.target.closest("[data-flip]"); if (!f) return;
-  e.preventDefault(); e.stopPropagation();
-  const t = f.closest(".ltile"), card = t.querySelector(".lt-card");
-  if (!card.querySelector(".lt-back")) {
-    const pb = card.querySelector(".pbtn[data-dk]"), i = pb && itemFrom(pb.dataset.dk, pb.dataset.dr); if (!i) return;
-    card.insertAdjacentHTML("beforeend", flipBack(i));
-    card.querySelector(".lt-back").addEventListener("click", ev => { if (!ev.target.closest(".lb-more")) { ev.stopPropagation(); t.classList.remove("flipped"); } });
-  }
-  t.classList.toggle("flipped");
-  f.setAttribute("aria-pressed", String(t.classList.contains("flipped")));
-}, true);
 
 
 // ---------- Your year in color: one stripe per title, from its poster, in watch order ----------
@@ -7603,7 +7563,7 @@ function renderList(view, all, items) {
       if (!isOpen(mOf(i))) return monthHead(i);       // folded month: just its heading
       if (shelf) return monthHead(i) + spineHTML(i);
       return monthHead(i) + `<div class="ltile">
-        <div class="lt-card"><button class="pbtn" type="button" ${openAttrs(i)}>${src ? `<img src="${esc(src)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="pb-s" title="Season ${i.season}">S${i.season}</span>` : ""}</button></div><button class="lt-flip" type="button" data-flip aria-label="Flip ${esc(i.title)}" title="Your log for this title">i</button>
+        <div class="lt-card"><button class="pbtn" type="button" ${openAttrs(i)}>${src ? `<img src="${esc(src)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="pb-s" title="Season ${i.season}">S${i.season}</span>` : ""}</button></div>
         ${i.state === "Watching" ? `<span class="lcheck watching" title="Watching now">▶</span>` : ""}
         <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
           <small>${[starsHTML(i.rating), esc(when || (i.kind === "movie" ? i.year || "" : ""))].filter(Boolean).join(" · ")}</small></div></div>`;
