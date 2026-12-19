@@ -1755,7 +1755,7 @@
   .lb-note { font-family: var(--font-sans, system-ui); font-style: italic; font-size: 12px; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; quotes: "“" "”"; }
   .lb-more { align-self: flex-start; border: 0; background: none; padding: 0; color: #854F0B; font: inherit; text-decoration: underline; cursor: pointer; }
   .lb-none { opacity: .65; margin-top: 4px; font-family: var(--font-sans, system-ui); }
-  .lt-flip { position: absolute; top: 38px; right: 6px; z-index: 3; width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; background: rgba(0,0,0,.66); color: #fff; font-size: 14px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .15s; }
+  .lt-flip { position: absolute; top: 38px; right: 6px; z-index: 3; width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; background: rgba(0,0,0,.66); color: #fff; font: italic 700 14px/1 Georgia, "Times New Roman", serif; box-shadow: inset 0 0 0 1.5px #fff; cursor: pointer; opacity: 0; transition: opacity .15s; }
   .ltile:hover > .lt-flip, .ltile.flipped > .lt-flip, .lt-flip:focus-visible { opacity: 1; }
   @media (hover: none) { .lt-flip { opacity: .9; } }
   body.pz-S .lt-flip { display: none; }
@@ -1767,6 +1767,9 @@
     #tw-table tr:hover .tw-acts > *, #tw-table tr:focus-within .tw-acts > *, .ltile:hover .tw-tacts > *, .ltile:focus-within .tw-tacts > *,
     #tw-table .tw-acts > .star.on, .tw-tacts > .star.on { opacity: 1; }
   }
+  .bar.on-bar { background: linear-gradient(90deg, var(--series-1) 0 var(--rec), transparent var(--rec)),
+      repeating-linear-gradient(45deg, color-mix(in srgb, var(--series-1) 55%, transparent) 0 4px, color-mix(in srgb, var(--series-1) 28%, transparent) 4px 8px); }
+  .bar.on-bar.thr { --series-1: #A32D2D; } .bar.on-bar.unk { background: var(--border); }
 </style>
 <script>
   // Private: on the live site, a browser without the GitHub token sees only the "magic word" gate, not the log.
@@ -2630,7 +2633,19 @@ const DIMS = {
   length:   { name: "Length",   get: i => !i.runtime ? null : i.runtime < 90 ? "Under 90 min" : i.runtime < 120 ? "90–119 min" : i.runtime <= 150 ? "2–2½ hours" : "Over 2½ hours",
               order: ["Under 90 min", "90–119 min", "2–2½ hours", "Over 2½ hours"] },
   weekday: { name: "Day",     get: i => i.date ? (i.date.getDay() + 6) % 7 : null, label: v => WEEKDAYS[v], fill: () => [0, 1, 2, 3, 4, 5, 6] },
+  on:      { name: "Watched on", get: i => onOf(i).svc, byCount: true, last: "Unknown" },
 };
+// Watched on: what you recorded, or a best guess (Jellyfin, or one of your services it streams on now), else Unknown.
+function onOf(i) {
+  const rec = (i.on || "").trim();
+  if (rec && !/^(unsure|other)$/i.test(rec)) return { svc: /theat|cinema/i.test(rec) ? "Theater" : canonService(rec), rec: true };
+  if (i.jf) return { svc: JF, rec: false };
+  const mine = myServices(), d = detailOf(i);
+  const tm = String(d.tmdb || "").match(/^(movie|tv)\/\d+$/) ? d.tmdb : "";
+  const w = tm && whereData[tm], list = [...(i.streaming || []), ...((w && w.s) || [])].map(canonService);
+  const hit = list.find(sv => mine.has(sv.toLowerCase()));
+  return hit ? { svc: hit, rec: false } : { svc: "Unknown", rec: false };
+}
 function monthsFor(year) {
   const now = new Date(), last = year === now.getFullYear() ? now.getMonth() : 11;
   return Array.from({ length: last + 1 }, (_, i) => i);
@@ -2662,6 +2677,7 @@ const VIEWS = {
       { dim: "rating", title: "Ratings", note: "Highest first" },
       ...(items.some(i => i.genres && i.genres.length) ? [{ dim: "genre", title: "Genres", note: "A title counts once for each of its genres" }] : []),
       { dim: "country", title: "Country of origin" },
+      { dim: "on", title: "Watched on", note: "Solid: you recorded it · striped: best guess (it streams there)" },
     ],
     cols: [
       { k: "kind", h: "Type", w: 7, v: i => i.kind === "movie" ? "Movie" : "TV", html: i => `<span class="pill">${i.kind === "movie" ? "Movie" : "TV"}</span>` },
@@ -2689,6 +2705,7 @@ const VIEWS = {
         ...(items.some(i => i.runtime) ? [{ dim: "length", title: "Length" }] : []),
         ...(items.some(i => i.directors.length) ? [{ dim: "director", title: "Directors", note: "Watched 2 or more of their movies" }] : []),
         ...(items.some(i => i.actors.length) ? [{ dim: "actor", title: "Actors", note: "In 2 or more movies you watched (top-billed cast)" }] : []),
+        { dim: "on", title: "Watched on", note: "Solid: you recorded it · striped: best guess (it streams there)" },
       ];
     },
     cols: [
@@ -2716,6 +2733,7 @@ const VIEWS = {
       { dim: "status", title: "Watch status", note: "Unsure = not sure if seen before" },
       ...(items.some(i => i.genres.length) ? [{ dim: "genre", title: "Genres" }] : []),
       { dim: "country", title: "Country of origin" },
+      { dim: "on", title: "Watched on", note: "Solid: you recorded it · striped: best guess (it streams there)" },
     ],
     cols: [
       { k: "title", h: "Show", w: 28, v: i => i.title, html: titleCell },
@@ -7258,14 +7276,21 @@ function renderPanel(el, { dim, title, note }, items) {
     const r = items.filter(i => Number.isFinite(i.rating) && hasValue(DIMS[dim].get(i), e.value)).map(i => i.rating);
     return r.length >= 2 ? r.reduce((t, x) => t + x, 0) / r.length : null;
   };
+  if (dim === "on" && !whereState) loadWhere().then(() => { if (el.isConnected) renderPanel(el, { dim, title, note }, items); });
+  const onSplit = e => {                             // Watched on: how many you recorded, and hours
+    const hit = items.filter(i => onOf(i).svc === e.value), rec = hit.filter(i => onOf(i).rec).length;
+    const mins = hit.reduce((t, i) => t + (titleMins(i) || 0), 0);
+    return { rec, hrs: Math.round(mins / 60) };
+  };
   const bars = dim === "rating" ? ratingHist(entries, total, word, isSel, sel) : entries.map((e, i) => {
-    const pct = total ? e.count / total * 100 : 0, avg = avgOf(e);
+    const pct = total ? e.count / total * 100 : 0, avg = avgOf(e), sp = dim === "on" ? onSplit(e) : null;
     return `<div class="bar-row${sel ? (isSel(e) ? " sel" : " dim") : ""}">
       <div class="bar-label">${esc(e.label)}</div>
       <div class="bar-track" tabindex="0" role="button" aria-pressed="${isSel(e)}" data-i="${i}"
            aria-label="${esc(`${e.label}: ${plural(e.count, word)}. ${isSel(e) ? "Shown below, click to close" : "Click to see them"}`)}"
-           data-tip="<strong>${esc(esc(e.label))}</strong><span>${plural(e.count, word)} · ${pct.toFixed(1)}%${breakdown(e)}<br>${isSel(e) ? "Click to close" : "Click to see them"}</span>">
-        <div class="bar${e.count ? "" : " zero"}" style="width:${(e.count / max * 85).toFixed(2)}%"></div>
+           data-tip="<strong>${esc(esc(e.label))}</strong><span>${plural(e.count, word)} · ${pct.toFixed(1)}%${breakdown(e)}${sp ? `<br>${sp.rec} recorded, ${e.count - sp.rec} best guess${sp.hrs ? ` · about ${sp.hrs} hours` : ""}` : ""}<br>${isSel(e) ? "Click to close" : "Click to see them"}</span>">
+        ${sp ? `<div class="bar on-bar${e.value === "Unknown" ? " unk" : e.value === "Theater" ? " thr" : ""}" style="width:${(e.count / max * 85).toFixed(2)}%;--rec:${(e.count ? sp.rec / e.count * 100 : 0).toFixed(1)}%"></div>`
+          : `<div class="bar${e.count ? "" : " zero"}" style="width:${(e.count / max * 85).toFixed(2)}%"></div>`}
         <span class="bar-val">${fmt(e.count)}${avg != null ? ` <span class="bar-avg" title="Your average rating">${(avg / 2).toFixed(1)}★</span>` : ""}</span>
       </div></div>`;
   }).join("");
@@ -7366,7 +7391,7 @@ function renderList(view, all, items) {
       const src = posterOk(i.poster) ? i.poster : "";
       const when = i.state === "Watching" ? "watching" : i.date ? fmtDate(i.date) : "";
       return monthHead(i) + `<div class="ltile">
-        <div class="lt-card"><button class="pbtn" type="button" ${openAttrs(i)}>${src ? `<img src="${esc(src)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="pb-s" title="Season ${i.season}">S${i.season}</span>` : ""}</button></div><button class="lt-flip" type="button" data-flip aria-label="Flip ${esc(i.title)}" title="Flip it over">↻</button>
+        <div class="lt-card"><button class="pbtn" type="button" ${openAttrs(i)}>${src ? `<img src="${esc(src)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="pb-s" title="Season ${i.season}">S${i.season}</span>` : ""}</button></div><button class="lt-flip" type="button" data-flip aria-label="Flip ${esc(i.title)}" title="Your log for this title">i</button>
         ${i.state === "Watching" ? `<span class="lcheck watching" title="Watching now">▶</span>` : ""}
         <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
           <small>${[starsHTML(i.rating), esc(when || (i.kind === "movie" ? i.year || "" : ""))].filter(Boolean).join(" · ")}</small></div></div>`;
