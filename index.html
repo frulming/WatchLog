@@ -1822,7 +1822,7 @@
 
   /* VHS covers (body.vhs): Movies / TV / To Watch / Leaving walls and Discover cards */
   body.vhs-covers :is(#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg) .pbtn { position: relative; overflow: hidden; border-radius: 3px; }
-  body.vhs-covers :is(#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg) .pbtn img { filter: saturate(.82) sepia(.14) contrast(1.06); border-radius: 3px; }
+  body.vhs-covers :is(#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg) .pbtn img { border-radius: 3px; }
   body.vhs-covers :is(#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg) .pbtn::before {
     content: "VHS"; position: absolute; left: 0; top: 0; bottom: 0; width: 13%; z-index: 2; background: #0d0d0d; color: #fff;
     writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: flex-end; padding-top: 10px;
@@ -1830,7 +1830,7 @@
   body.vhs-covers :is(#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg) .pbtn::after {
     content: "HI-FI STEREO"; position: absolute; inset: 0; z-index: 1; pointer-events: none; padding-left: 13%;
     font: 600 clamp(6px, .65vw, 9px)/14px var(--font-sans, system-ui); letter-spacing: .14em; color: #fff; text-align: center;
-    background: linear-gradient(rgba(0,0,0,.72) 0 14px, transparent 14px), repeating-linear-gradient(0deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px), rgba(255,240,210,.08);
+    background: linear-gradient(rgba(0,0,0,.72) 0 14px, transparent 14px), repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 0 22px rgba(0,0,0,.45); border-radius: 3px; }
   .vhs-stk { display: none; }
   body.vhs-covers .vhs-stk { display: block; position: absolute; z-index: 3; pointer-events: none; font: 700 clamp(7px, .7vw, 10px)/1.15 var(--font-sans, system-ui); text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
@@ -2160,7 +2160,7 @@
   <div class="set-sec" data-sec><h4>App</h4>
     <div class="set-row set-static" id="set-accent" hidden><span class="ic" aria-hidden="true">🎨</span><span class="st">Accent color</span><span class="set-acc" role="radiogroup" aria-label="Accent color"></span></div>
     <button class="set-row" type="button" id="notif-link" hidden><span class="ic" aria-hidden="true">🔔</span><span class="st">Notifications</span><span class="chev" aria-hidden="true">›</span></button>
-    <label class="set-row set-static" for="set-vhs"><span class="ic" aria-hidden="true">📼</span><span class="st">VHS covers<small>Poster walls look like 90s rental boxes, stickers and all</small></span><input type="checkbox" id="set-vhs"></label>
+    <label class="set-row set-static" for="set-vhs"><span class="ic" aria-hidden="true">📼</span><span class="st">VHS covers<small>Poster walls look like VHS boxes</small></span><input type="checkbox" id="set-vhs"></label>
     <label class="set-row set-static" for="set-seasonal"><span class="ic" aria-hidden="true">❄️</span><span class="st">Seasonal touches<small>Snow in December, pumpkins in October, a warmer look after bedtime</small></span><input type="checkbox" id="set-seasonal"></label>
     <button class="set-row" type="button" id="install-link" hidden><span class="ic" aria-hidden="true">📲</span><span class="st">Install app</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="set-token" hidden><span class="ic" aria-hidden="true">🔑</span><span class="st">GitHub access<small id="set-token-sub"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
@@ -3787,7 +3787,6 @@ function vhsStickers(i) {
 function applyVhs() {
   document.body.classList.toggle("vhs-covers", vhsOn());
   const cb = $("#set-vhs"); if (cb) cb.checked = vhsOn();
-  if (vhsOn()) addPosterMenus();
 }
 $("#set-vhs").onchange = e => { try { localStorage.setItem("watchlog-vhs", e.target.checked ? "1" : "0"); } catch {} applyVhs(); };
 document.body.classList.toggle("vhs-covers", vhsOn()); $("#set-vhs").checked = vhsOn();   // stickers are added as poster walls render
@@ -3855,7 +3854,6 @@ function addPosterMenus() {
     const pb0 = t.querySelector(".pbtn[data-dk]");
     if (pb0 && !pb0.title) pb0.title = (pb0.getAttribute("aria-label") || "").replace(/^Details for /, "");
     if (pb0 && slug && !t.closest(".selecting, .picking") && !pb0.parentElement.classList.contains("qa-wrap")) addQuickActions(t, pb0);
-    if (pb0 && vhsOn() && !pb0.querySelector(".vhs-stk")) pb0.insertAdjacentHTML("beforeend", vhsStickers(itemFrom(pb0.dataset.dk, pb0.dataset.dr)));
     if (t.querySelector(":scope > .pm-dots") || !pb0) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "pm-dots"; b.textContent = "⋯"; b.setAttribute("aria-label", "More actions"); b.setAttribute("aria-haspopup", "menu");

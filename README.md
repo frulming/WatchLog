@@ -186,7 +186,7 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Shelf view | ▦ menu → 📚 Shelf on Movies / TV: titles as DVD spines (colored by poster, taller = longer) on a shelf per month. Hover pulls a spine out and shows the cover. |
 | Couch mode | To Watch → ⋯ → 📺 Couch mode: full screen, big posters, rows for Next up, To Watch, Suggested and New this week. Arrow keys move, ↵ plays the trailer, i opens details, Esc exits. |
 | Person pages | Your average for them, your favorite of theirs, what to watch next, and a timeline of their work (filled = seen, gold = your favorite). |
-| VHS covers | Settings → 📼 VHS covers (on by default): poster walls on Movies, TV, To Watch, Leaving soon and Discover look like 90s rental boxes: black VHS side band, HI-FI STEREO strip, faded colors and scanlines, a price sticker, plus STAFF PICK on your 5-star titles, NEW RELEASE on this year's, or BE KIND REWIND. |
+| VHS covers | Settings → 📼 VHS covers (on by default): poster walls on Movies, TV, To Watch, Leaving soon and Discover look like VHS boxes: black VHS side band, HI-FI STEREO strip, light scanlines and worn edges. |
 | Poster wall: all of the year | Under the last month on the Overview poster wall, **All of 2026** opens the whole year on one wall: dated titles in the order you watched them, then the ones with no date. Follows the All / Movies / TV filter |
 | Find duplicates | **Fix-ups → Duplicates**: the same movie logged twice (not marked Rewatch, or on the same date) or the same season logged twice. Edit, delete, or mark *Not a duplicate* |
 | Better suggestions | Titles you rate **4★ or more on your Seen it list** are used for Suggested, alongside your log |
