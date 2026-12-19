@@ -180,7 +180,7 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Double-tap to like | Double-tap (or double-click) a poster for a heart burst; it's added to your liked titles. Again to unlike. One tap still opens the details, a quarter second later. |
 | Flip a poster | On the Movies / TV poster wall, ⓘ (on hover) flips a poster to its back: your stars, date, where you watched it, new or rewatch, how many times you've logged it, and your My Notes. Tap the back to flip it again. |
 | Quieter To Watch rows | On a computer, ☆ / Watched it / ✎ only show when you hover a row (a ★ Next up star always shows). |
-| Watched on breakdown | Overview → Breakdown has a **Watched on** chart (All / Movies / TV): solid = you recorded it, striped = best guess (Jellyfin, or one of your services it streams on now), plus Unknown. Hover for recorded vs guessed and hours; click a bar for the titles. |
+| Watched on breakdown | Overview → Breakdown has a **Watched on** chart (All / Movies / TV) of the titles where you recorded Watched on when logging; titles without it aren't counted. Hover a bar for hours; click it for the titles. |
 | Poster wall: all of the year | Under the last month on the Overview poster wall, **All of 2026** opens the whole year on one wall: dated titles in the order you watched them, then the ones with no date. Follows the All / Movies / TV filter |
 | Find duplicates | **Fix-ups → Duplicates**: the same movie logged twice (not marked Rewatch, or on the same date) or the same season logged twice. Edit, delete, or mark *Not a duplicate* |
 | Better suggestions | Titles you rate **4★ or more on your Seen it list** are used for Suggested, alongside your log |
