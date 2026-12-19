@@ -182,6 +182,10 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Quieter To Watch rows | On a computer, ☆ / Watched it / ✎ only show when you hover a row (a ★ Next up star always shows). |
 | Watched on breakdown | Overview → Breakdown has a **Watched on** chart (All / Movies / TV) of the titles where you recorded Watched on when logging; titles without it aren't counted. Hover a bar for hours; click it for the titles. |
 | Where you watched it | Each line in a title's **Your history** ends with where you watched it ("on Hulu", "🎟 in theaters") when you recorded Watched on. |
+| Your year in color | Overview strip of every poster's main color in the order you watched; hover for the title, click to open. Colors are worked out in your browser once and remembered. |
+| Shelf view | ▦ menu → 📚 Shelf on Movies / TV: titles as DVD spines (colored by poster, taller = longer) on a shelf per month. Hover pulls a spine out and shows the cover. |
+| Couch mode | To Watch → ⋯ → 📺 Couch mode: full screen, big posters, rows for Next up, To Watch, Suggested and New this week. Arrow keys move, ↵ plays the trailer, i opens details, Esc exits. |
+| Person pages | Your average for them, your favorite of theirs, what to watch next, and a timeline of their work (filled = seen, gold = your favorite). |
 | Poster wall: all of the year | Under the last month on the Overview poster wall, **All of 2026** opens the whole year on one wall: dated titles in the order you watched them, then the ones with no date. Follows the All / Movies / TV filter |
 | Find duplicates | **Fix-ups → Duplicates**: the same movie logged twice (not marked Rewatch, or on the same date) or the same season logged twice. Edit, delete, or mark *Not a duplicate* |
 | Better suggestions | Titles you rate **4★ or more on your Seen it list** are used for Suggested, alongside your log |
