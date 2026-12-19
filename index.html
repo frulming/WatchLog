@@ -910,7 +910,11 @@
   .ltile .pbtn { position: relative; }
   .pb-s { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.78); color: #fff; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 5px; pointer-events: none; }
   body.pz-S .pb-s { font-size: 10px; padding: 2px 4px; right: 4px; bottom: 4px; }
-  .lg-month { grid-column: 1 / -1; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); margin: 6px 0 -8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .lg-month { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border); cursor: pointer;
+    font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); margin: 6px 0 -8px; padding: 6px 0; }
+  .lg-month small { font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .lg-month .chev { width: 12px; } .lg-month:hover { color: var(--text-primary); }
+  .lg-month[aria-expanded="false"] { margin-bottom: 0; }
   .lg-month:first-child { margin-top: 0; }
   .lrm { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0,0,0,.75); color: #fff;
          font-size: 18px; line-height: 1; cursor: pointer; }
@@ -5292,6 +5296,12 @@ function unratedRows(noFilter) {
 // Movies / TV: Unrated, Seen it and Not interested live as chips under the list (the Library row) and open one at a
 // time right under it. On Overview they're tiles, as before.
 let libOpen = "", libView = "";
+const lgOpen = new Map();   // poster wall: open month groups per "tab|year"
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("#list-grid [data-lgm]"); if (!b) return;
+  const gk = `${curScope()}|${state.year}`, set = lgOpen.get(gk) || new Set(), m = b.dataset.lgm;
+  set.has(m) ? set.delete(m) : set.add(m); lgOpen.set(gk, set); render();
+});
 const LIB = [["unrated", "Unrated"], ["seenit", "Seen it"]];   // Not interested lives in Settings
 const libCounts = {};
 const onLibView = () => state.view === "movies" || state.view === "tv";
@@ -7369,14 +7379,24 @@ function renderList(view, all, items) {
   if (wall) {
     const byDate = !ss.key || ss.key === "date" || ss.key === "start";
     let lastM = null;
+    const mOf = i => i.state === "Watching" ? "Watching now" : i.date ? i.date.toLocaleString("en-US", { month: "long" }) + (i.date.getFullYear() !== state.year ? ` ${i.date.getFullYear()}` : "") : "No date";
+    // Month groups fold: only the newest month (the current one, in the current year) starts open; searching or
+    // filtering opens them all. Your opening / folding is kept per tab and year until you reload.
+    const counts = byDate ? countBy(rows, mOf) : new Map(), gk = `${curScope()}|${state.year}`;
+    const firstM = rows.map(mOf).find(m => m !== "Watching now");
+    if (!lgOpen.has(gk)) lgOpen.set(gk, new Set(["Watching now", firstM]));
+    const openSet = lgOpen.get(gk), searching = !!q || [...(filters[curScope()] || [])].length > 0;
+    const isOpen = m => !byDate || searching || openSet.has(m);
     const monthHead = i => {                       // "December" dividers while the wall is in date order
       if (!byDate) return "";
-      const m = i.state === "Watching" ? "Watching now" : i.date ? i.date.toLocaleString("en-US", { month: "long" }) + (i.date.getFullYear() !== state.year ? ` ${i.date.getFullYear()}` : "") : "No date";
-      if (m === lastM) return ""; lastM = m; return `<div class="lg-month">${esc(m)}</div>`;
+      const m = mOf(i);
+      if (m === lastM) return ""; lastM = m;
+      return `<button type="button" class="lg-month" data-lgm="${esc(m)}" aria-expanded="${isOpen(m)}"><span class="chev" aria-hidden="true">${isOpen(m) ? "▾" : "▸"}</span>${esc(m)} <small>· ${counts.get(m) || 0}</small></button>`;
     };
     grid.innerHTML = rows.length ? rows.map(i => {
       const src = posterOk(i.poster) ? i.poster : "";
       const when = i.state === "Watching" ? "watching" : i.date ? fmtDate(i.date) : "";
+      if (!isOpen(mOf(i))) return monthHead(i);       // folded month: just its heading
       return monthHead(i) + `<div class="ltile">
         <div class="lt-card"><button class="pbtn" type="button" ${openAttrs(i)}>${src ? `<img src="${esc(src)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="pb-s" title="Season ${i.season}">S${i.season}</span>` : ""}</button></div><button class="lt-flip" type="button" data-flip aria-label="Flip ${esc(i.title)}" title="Your log for this title">i</button>
         ${i.state === "Watching" ? `<span class="lcheck watching" title="Watching now">▶</span>` : ""}
