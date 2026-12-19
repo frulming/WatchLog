@@ -14581,60 +14581,6 @@
 "James Gray"
 ]
 },
-"tt34584846": {
-"backdrop": "https://image.tmdb.org/t/p/w780/jEvff0AJue5DtzNd2rvFDgSNVuH.jpg",
-"bo": {
-"at": "2026-12-14",
-"o": 1,
-"r": "2026-07-03"
-},
-"cast": [
-"LaMonica Garrett",
-"Andrew Howard",
-"Linds Edwards",
-"Rosmary Yaneva",
-"Daniel Bernhardt",
-"Jason Patric",
-"Greg Burridge",
-"Max Kraus"
-],
-"country": "United States",
-"crew": [
-"William Kaufman"
-],
-"fetched": "2026-12-14",
-"g": [
-"Action",
-"Thriller",
-"War"
-],
-"keywords": [
-"orphanage",
-"mercenary",
-"rescue mission",
-"u.s. navy seal",
-"niece",
-"behind enemy lines",
-"aid worker",
-"russian invasion of ukraine (2022)",
-"war in ukraine",
-"kharkiv, ukraine",
-"cia officer or operative"
-],
-"lang": "en",
-"plot": "When an aid worker vanishes in the first hours of war in Ukraine, a former Navy SEAL and CIA operative crosses into the shattered country to bring her home-facing mercenaries, shifting battle lines, and ghosts he thought he left behind.",
-"rated": "R",
-"rel_v": 1,
-"released": "2026-07-03",
-"runtime": 111,
-"tmdb": "movie/1705729",
-"trailer": "https://www.youtube.com/watch?v=q0_t2HOsDsY",
-"v": 4,
-"writers": [
-"William Kaufman",
-"Paul Reichelt"
-]
-},
 "tt34611082": {
 "backdrop": "https://image.tmdb.org/t/p/w780/z1hekwU7a7FUP6XvqDwJjxAbrXJ.jpg",
 "bo": {
