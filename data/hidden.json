@@ -1323,28 +1323,6 @@
    "imdb": "tt1710308"
   },
   {
-   "tmdb": "60741",
-   "title": "Ascension",
-   "type": "TV",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/lBfc0PXqQkRYTmIyN2fmbhy365e.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Howdy",
-    "Fawesome",
-    "The Roku Channel",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt3696720"
-  },
-  {
    "tmdb": "2604",
    "title": "The Boondocks",
    "type": "TV",
@@ -2743,7 +2721,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt1285482"
+   "imdb": "tt1285482",
+   "rating": 2.0
   },
   {
    "tmdb": "80968",
@@ -2760,21 +2739,6 @@
    ],
    "imdb": "tt8714904",
    "rating": 10.0
-  },
-  {
-   "tmdb": "97861",
-   "title": "Night on Earth",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/dKrX0hF1CqLWlCXnksd7jvrb7tw.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11497922"
   },
   {
    "tmdb": "100407",
@@ -2852,18 +2816,6 @@
    ],
    "imdb": "tt11318602",
    "rating": 10.0
-  },
-  {
-   "tmdb": "101690",
-   "title": "Inhuman Resources",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/izgG2cJeuZKuMpGzcrhzD9IotOA.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "imdb": "tt12101170"
   },
   {
    "tmdb": "90937",
