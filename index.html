@@ -1834,6 +1834,24 @@
   body.vhs-covers :is(.vt-out, .qa-on) .vt-reel { animation: vtspin 1.4s linear infinite; }
   @keyframes vtspin { to { transform: rotate(360deg); } }
   body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
+  /* Lobby card details (Settings → Lobby card details): the details panel as a vintage cream lobby card */
+  body.lobby-card #detail { --surface-0: #e9d9b6; --surface-1: #f1e6cc; --border: #b8925e; --grid: #e0cda6; --text-primary: #2a1d0e; --text-secondary: #6b5236;
+    --series-1: #7a1e14; --series-1-hover: #962a1d; --accent-ink: #fff; background: #f1e6cc; color: #2a1d0e; background-image: none !important; }
+  body.lobby-card #detail-body.has-bd::before, body.lobby-card #detail-body.has-bd::after { display: none; }
+  body.lobby-card #detail .dt { margin: 16px; border: 2px solid #8a5a2a; outline: 1px solid #8a5a2a; outline-offset: 4px; background: #f4ead3; }
+  body.lobby-card #detail .dt-body, body.lobby-card #detail .dt-plot, body.lobby-card #detail .dt-facts { font-family: Georgia, "Times New Roman", serif; }
+  body.lobby-card #detail .dt h2 { font-family: Georgia, serif; text-transform: uppercase; letter-spacing: .03em; color: #7a1e14; font-size: 26px; line-height: 1.08; }
+  body.lobby-card #detail .dt h2 small { text-transform: none; color: #6b5236; font-style: italic; }
+  body.lobby-card #detail :is(.dt-meta, .dt-orig, .dt-tag) { font-style: italic; color: #4a3520; }
+  body.lobby-card #detail .dt-facts { border: 1px solid #8a5a2a; padding: 8px 12px; background: rgba(255,255,255,.25); }
+  body.lobby-card #detail .dt-facts dt { font-variant: small-caps; letter-spacing: .06em; font-weight: 700; color: #4a3520; }
+  body.lobby-card #detail .dt-poster img, body.lobby-card #detail .dt-poster .thumb { border-radius: 0; box-shadow: 3px 4px 0 rgba(60,35,10,.3) !important; }
+  body.lobby-card #detail :is(.dt-where h3, .dt-sim h3, .lbx-h) { font-family: Georgia, serif; font-variant: small-caps; text-transform: none; letter-spacing: .08em; font-size: 14px; color: #7a1e14; }
+  body.lobby-card #detail .stars > i { color: #b07a10; }
+  body.lobby-card #detail a { color: #7a1e14; }
+  body.lobby-card #detail :is(button, input, select, textarea, .btn, .chip, .svc) { font-family: var(--font-sans, system-ui); }
+  @media (max-width: 760px) { body.lobby-card #detail .dt { margin: 10px; outline-offset: 3px; } }
+
   /* Drive-in: Coming soon trailers play on an outdoor screen under the stars (Settings → Drive-in trailers) */
   #theater-bg.drive { background: radial-gradient(ellipse at 50% 115%, #1c2746 0%, #0a0f1e 45%, #03050b 75%); }
   .di-star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .75; animation: di-tw 1.8s ease-in-out infinite alternate; }
@@ -2289,6 +2307,7 @@
     <div class="set-row set-static" id="set-accent" hidden><span class="ic" aria-hidden="true">🎨</span><span class="st">Accent color</span><span class="set-acc" role="radiogroup" aria-label="Accent color"></span></div>
     <button class="set-row" type="button" id="notif-link" hidden><span class="ic" aria-hidden="true">🔔</span><span class="st">Notifications</span><span class="chev" aria-hidden="true">›</span></button>
     <label class="set-row set-static" for="set-vhs"><span class="ic" aria-hidden="true">📼</span><span class="st">VHS covers<small>Poster walls look like VHS boxes</small></span><input type="checkbox" id="set-vhs"></label>
+    <label class="set-row set-static" for="set-lobby"><span class="ic" aria-hidden="true">🎞</span><span class="st">Lobby card details<small>The details panel looks like a vintage lobby card</small></span><input type="checkbox" id="set-lobby"></label>
     <label class="set-row set-static" for="set-drive"><span class="ic" aria-hidden="true">🚗</span><span class="st">Drive-in trailers<small>Coming soon trailers play on a drive-in screen under the stars</small></span><input type="checkbox" id="set-drive"></label>
     <label class="set-row set-static" for="set-seasonal"><span class="ic" aria-hidden="true">❄️</span><span class="st">Seasonal touches<small>Snow in December, pumpkins in October, a warmer look after bedtime</small></span><input type="checkbox" id="set-seasonal"></label>
     <button class="set-row" type="button" id="install-link" hidden><span class="ic" aria-hidden="true">📲</span><span class="st">Install app</span><span class="chev" aria-hidden="true">›</span></button>
@@ -7439,6 +7458,9 @@ async function toggleNext(i, btn) {
 }
 // Trailer plays in a pop-up over the page; falls back to opening YouTube if the link isn't a YouTube video.
 // Theater mode: while a trailer plays the page goes dark and a few of your posters drift slowly behind it.
+const lobbyOn = () => { try { return localStorage.getItem("watchlog-lobby") === "1"; } catch { return false; } };
+document.body.classList.toggle("lobby-card", lobbyOn()); $("#set-lobby").checked = lobbyOn();
+$("#set-lobby").onchange = e => { try { localStorage.setItem("watchlog-lobby", e.target.checked ? "1" : "0"); } catch {} document.body.classList.toggle("lobby-card", e.target.checked); };
 const driveOn = () => { try { return localStorage.getItem("watchlog-drive") !== "0"; } catch { return true; } };
 $("#set-drive").checked = driveOn();
 $("#set-drive").onchange = e => { try { localStorage.setItem("watchlog-drive", e.target.checked ? "1" : "0"); } catch {} };
