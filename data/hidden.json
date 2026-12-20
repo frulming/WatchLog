@@ -3017,21 +3017,6 @@
    "rating": 8.0
   },
   {
-   "tmdb": "97173",
-   "title": "Behind Her Eyes",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/sfd90NIf778KoBFmpdBTow4xTm7.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt9698442"
-  },
-  {
    "tmdb": "119337",
    "title": "Murder Among the Mormons",
    "type": "TV",
@@ -3161,36 +3146,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "71446",
-   "title": "Money Heist",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6468322"
-  },
-  {
-   "tmdb": "124416",
-   "title": "Hit & Run",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/6qiKrLdGQRUp2vgmkpOR3fwmzA.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt9073940"
-  },
-  {
    "tmdb": "97400",
    "title": "Midnight Mass",
    "type": "TV",
@@ -3248,21 +3203,6 @@
    "rating": 6.0
   },
   {
-   "tmdb": "132316",
-   "title": "The Unlikely Murderer",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/j5doyEwXiowg2mrjKsS9NSvPs53.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13735930"
-  },
-  {
    "tmdb": "91056",
    "title": "Blown Away",
    "type": "TV",
@@ -3310,7 +3250,11 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10919486"
+   "imdb": "tt10919486",
+   "seasons": [
+    1
+   ],
+   "rating": 7.0
   },
   {
    "tmdb": "91545",
@@ -3377,21 +3321,6 @@
    ],
    "imdb": "tt11053426",
    "rating": 10.0
-  },
-  {
-   "tmdb": "113984",
-   "title": "Anatomy of a Scandal",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/e1pUQkXbFNI6xH4oDuHnyJoOSib.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12748084"
   },
   {
    "tmdb": "88584",
