@@ -1834,6 +1834,36 @@
   body.vhs-covers :is(.vt-out, .qa-on) .vt-reel { animation: vtspin 1.4s linear infinite; }
   @keyframes vtspin { to { transform: rotate(360deg); } }
   body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
+  /* Drive-in: Coming soon trailers play on an outdoor screen under the stars (Settings → Drive-in trailers) */
+  #theater-bg.drive { background: radial-gradient(ellipse at 50% 115%, #1c2746 0%, #0a0f1e 45%, #03050b 75%); }
+  .di-star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .75; animation: di-tw 1.8s ease-in-out infinite alternate; }
+  @keyframes di-tw { to { opacity: .15; } }
+  .di-post { position: absolute; bottom: 0; top: 62%; width: 12px; background: linear-gradient(90deg, #1a1a1a, #333, #1a1a1a); }
+  .di-cars { position: absolute; left: 0; right: 0; bottom: 0; height: 15vh; }
+  .di-car { position: absolute; bottom: -4px; background: #000; border-radius: 40% 46% 6px 6px / 70% 70% 6px 6px; }
+  .di-car::before { content: ""; position: absolute; left: 24%; top: -42%; width: 46%; height: 55%; background: #000; border-radius: 40% 45% 0 0 / 80% 80% 0 0; }
+  .di-car::after { content: ""; position: absolute; left: 30%; top: -30%; width: 34%; height: 30%; border-radius: 30% 35% 0 0; background: rgba(120,150,220,.12); }
+  body.theater dialog.trailer.drive { width: min(900px, 78vw, calc((70vh - 60px) * 16 / 9)); margin-top: 7vh; border: 8px solid #d8d2c4; border-radius: 2px;
+    box-shadow: 0 0 80px rgba(170,190,255,.35), 0 0 0 1px #000; }
+  body.theater dialog.trailer.drive .tr-bar { background: #d8d2c4; color: #222; } body.theater dialog.trailer.drive .tr-bar a, body.theater dialog.trailer.drive .tr-bar .x { color: #222; }
+  @media (max-width: 760px) { body.theater dialog.trailer.drive { width: 94vw; margin-top: 18vh; border-width: 5px; } .di-cars { height: 11vh; } }
+
+  /* 8-bit mode (↑↑↓↓←→←→BA): pixel type, hard shadows, square corners, blocky posters. Reload or the code again to go back. */
+  body.bit8 { --surface-0: #1d1a3a; --surface-1: #2a2556; --border: #000; --grid: #3a3470; --text-primary: #fff; --text-secondary: #b8b0ff; --series-1: #E24B4A; --series-1-hover: #ff6a5a; --accent-ink: #fff;
+    background: #1d1a3a !important; color: #fff; }
+  body.bit8 *:not(svg):not(svg *) { font-family: "VT323", ui-monospace, Menlo, monospace !important; border-radius: 0 !important; letter-spacing: 0 !important; font-size-adjust: .58; }
+  body.bit8 :is(h1, h2, .nav-tabs .tab, #view-tabs .tab, .tabs .tab) { font-family: "Press Start 2P", "VT323", monospace !important; font-size-adjust: none; }
+  body.bit8 :is(h1, h2) { font-size: 13px !important; line-height: 1.6 !important; }
+  body.bit8 :is(.card, .btn, .chip, .tab, button.pbtn, .ltile .pbtn, dialog) { box-shadow: 3px 3px 0 #000 !important; }
+  body.bit8 img { image-rendering: pixelated; filter: url(#px8) saturate(1.4) contrast(1.1); }
+  body.bit8 .stars, body.bit8 .stars > i { color: #FAC775; }
+  body.bit8 #bg-mosaic, body.bit8 .mosaic { filter: saturate(1.6) contrast(1.2); }
+  .bit8-hud { position: fixed; left: 12px; bottom: 12px; z-index: 900; background: #000; color: #3BE07A; padding: 6px 10px; box-shadow: 3px 3px 0 #E24B4A;
+    font: 14px "Press Start 2P", monospace; font-size: 10px; pointer-events: none; }
+  .bit8-flash { position: fixed; inset: 0; z-index: 2147483000; background: #fff; pointer-events: none; animation: b8f .5s steps(3) forwards; }
+  @keyframes b8f { to { opacity: 0; } }
+  @media (max-width: 760px) { .bit8-hud { bottom: calc(78px + env(safe-area-inset-bottom)); } }
+
   /* VCR: logging something you watched at home pushes its tape into a VCR (theater logs keep the ticket stub) */
   .vcr-pop { position: fixed; left: 50%; bottom: 26px; z-index: 1000; width: min(300px, calc(100vw - 32px)); transform: translateX(-50%); cursor: pointer;
     animation: tk-in .45s cubic-bezier(.2,.9,.3,1.2) both, vcr-out .35s ease-in 5.6s forwards; }
@@ -2270,6 +2300,7 @@
     <div class="set-row set-static" id="set-accent" hidden><span class="ic" aria-hidden="true">🎨</span><span class="st">Accent color</span><span class="set-acc" role="radiogroup" aria-label="Accent color"></span></div>
     <button class="set-row" type="button" id="notif-link" hidden><span class="ic" aria-hidden="true">🔔</span><span class="st">Notifications</span><span class="chev" aria-hidden="true">›</span></button>
     <label class="set-row set-static" for="set-vhs"><span class="ic" aria-hidden="true">📼</span><span class="st">VHS covers<small>Poster walls look like VHS boxes</small></span><input type="checkbox" id="set-vhs"></label>
+    <label class="set-row set-static" for="set-drive"><span class="ic" aria-hidden="true">🚗</span><span class="st">Drive-in trailers<small>Coming soon trailers play on a drive-in screen under the stars</small></span><input type="checkbox" id="set-drive"></label>
     <label class="set-row set-static" for="set-seasonal"><span class="ic" aria-hidden="true">❄️</span><span class="st">Seasonal touches<small>Snow in December, pumpkins in October, a warmer look after bedtime</small></span><input type="checkbox" id="set-seasonal"></label>
     <button class="set-row" type="button" id="install-link" hidden><span class="ic" aria-hidden="true">📲</span><span class="st">Install app</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="set-token" hidden><span class="ic" aria-hidden="true">🔑</span><span class="st">GitHub access<small id="set-token-sub"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
@@ -5446,7 +5477,7 @@ function renderComing() {
       const b = ev.target.closest("[data-trl]"); if (!b) return; ev.preventDefault(); ev.stopPropagation();
       if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
       const t = b.closest(".dz-tile"), name = t ? t.querySelector(".dz-t").childNodes[0].textContent.trim() : "";
-      const url = `https://www.youtube.com/watch?v=${b.dataset.trl}`; if (!playTrailer(url, name)) window.open(url, "_blank", "noopener"); };
+      const url = `https://www.youtube.com/watch?v=${b.dataset.trl}`; if (!playTrailer(url, name, { drive: true })) window.open(url, "_blank", "noopener"); };
     el.addEventListener("click", play, true); el.addEventListener("keydown", e => { if (e.target.closest && e.target.closest("[data-trl], [data-ics]")) play(e); }, true);
   }
   wireDisco(el, items, renderComing);
@@ -7489,32 +7520,69 @@ async function toggleNext(i, btn) {
 }
 // Trailer plays in a pop-up over the page; falls back to opening YouTube if the link isn't a YouTube video.
 // Theater mode: while a trailer plays the page goes dark and a few of your posters drift slowly behind it.
-function theaterOn() {
+const driveOn = () => { try { return localStorage.getItem("watchlog-drive") !== "0"; } catch { return true; } };
+$("#set-drive").checked = driveOn();
+$("#set-drive").onchange = e => { try { localStorage.setItem("watchlog-drive", e.target.checked ? "1" : "0"); } catch {} };
+function theaterOn(drive) {
   if (reduceMotion() || $("#theater-bg")) return;
-  const ps = [...new Set([...movies, ...seasons].map(i => i.poster).filter(posterOk))].slice(0, 16);
   const bg = document.createElement("div"); bg.id = "theater-bg"; bg.setAttribute("aria-hidden", "true");
-  bg.innerHTML = `<div class="th-strip">${[...ps, ...ps].map(src => `<img src="${esc(src)}" alt="" decoding="async" referrerpolicy="no-referrer">`).join("")}</div>`;
+  $("#trailer").classList.toggle("drive", !!drive);
+  if (drive) {                                    // the drive-in: stars, the screen's two posts, a row of parked cars
+    bg.className = "drive";
+    const stars = Array.from({ length: 70 }, () => `<span class="di-star" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 58).toFixed(1)}%;animation-delay:${(Math.random() * 1.8).toFixed(2)}s"></span>`).join("");
+    const cars = [[2, 15, 11], [17, 19, 13], [36, 14, 10], [60, 18, 12], [79, 17, 11.5]].map(([l, w, h]) => `<span class="di-car" style="left:${l}%;width:${w}vw;height:${h}vh;max-height:120px"></span>`).join("");
+    bg.innerHTML = stars + `<span class="di-post" style="left:calc(50% - min(300px, 26vw))"></span><span class="di-post" style="left:calc(50% + min(288px, 25vw))"></span><div class="di-cars">${cars}</div>`;
+  } else {
+    const ps = [...new Set([...movies, ...seasons].map(i => i.poster).filter(posterOk))].slice(0, 16);
+    bg.innerHTML = `<div class="th-strip">${[...ps, ...ps].map(src => `<img src="${esc(src)}" alt="" decoding="async" referrerpolicy="no-referrer">`).join("")}</div>`;
+  }
   document.body.append(bg); document.body.classList.add("theater");
   requestAnimationFrame(() => bg.classList.add("on"));
   $("#trailer").addEventListener("close", theaterOff, { once: true });
 }
 function theaterOff() {
   const bg = $("#theater-bg"); document.body.classList.remove("theater"); if (!bg) return;
-  bg.classList.remove("on"); setTimeout(() => bg.remove(), 900);
+  bg.classList.remove("on"); setTimeout(() => { bg.remove(); if (!$("#theater-bg")) $("#trailer").classList.remove("drive"); }, 900);
 }
-function playTrailer(url, title) {
+function playTrailer(url, title, o = {}) {
   const m = String(url).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
   if (!m) return false;
   const d = $("#trailer"), f = $("#tr-iframe");
   f.src = `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
   f.title = `Trailer: ${title || ""}`; $("#tr-yt").href = url;
-  d.showModal(); theaterOn(); return true;
+  d.showModal(); theaterOn(!!o.drive && driveOn()); return true;
 }
 {
   const d = $("#trailer");
   d.querySelector("[data-trclose]").onclick = () => d.close();
   d.addEventListener("click", e => { if (e.target === d) d.close(); });
   d.addEventListener("close", () => { $("#tr-iframe").src = "about:blank"; });  // stops playback
+}
+// ---------- Easter egg: ↑↑↓↓←→←→BA flips the site into 8-bit mode (again, or a reload, to go back) ----------
+{
+  const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  let pos = 0, mo = null;
+  const small = img => { const u = img.getAttribute("src") || ""; if (/image\.tmdb\.org\/t\/p\/w(?!92\/)\d+\//.test(u)) img.src = u.replace(/\/t\/p\/w\d+\//, "/t/p/w92/"); };
+  const on = () => {
+    if (!document.getElementById("b8-fonts")) document.head.insertAdjacentHTML("beforeend", `<link id="b8-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">`);
+    if (!document.getElementById("px8-svg")) document.body.insertAdjacentHTML("beforeend", `<svg id="px8-svg" width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="px8" x="0" y="0">
+      <feFlood x="2" y="2" height="1" width="1"/><feComposite width="6" height="6"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="3"/></filter></svg>`);
+    document.body.classList.add("bit8");
+    document.querySelectorAll("img").forEach(small);
+    mo = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.tagName === "IMG") small(n); else n.querySelectorAll && n.querySelectorAll("img").forEach(small); })));
+    mo.observe(document.body, { childList: true, subtree: true });
+    const hud = document.createElement("div"); hud.className = "bit8-hud"; hud.id = "bit8-hud"; hud.textContent = `PLAYER 1 · LOGS ${movies.length + seasons.length}`; document.body.append(hud);
+  };
+  const off = () => { document.body.classList.remove("bit8"); if (mo) mo.disconnect(); mo = null; const h = $("#bit8-hud"); if (h) h.remove(); };
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    pos = k === code[pos] ? pos + 1 : k === code[0] ? 1 : 0;
+    if (pos < code.length) return;
+    pos = 0;
+    const fl = document.createElement("div"); fl.className = "bit8-flash"; document.body.append(fl); setTimeout(() => fl.remove(), 600);
+    document.body.classList.contains("bit8") ? off() : on();
+  });
 }
 function alertBox(html, ok) {
   if (!ok && /\bUndone$/.test(html)) return;           // the person pressed Undo: nothing went wrong
