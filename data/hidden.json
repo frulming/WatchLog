@@ -4387,7 +4387,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9660182"
+   "imdb": "tt9660182",
+   "rating": 5.0
   },
   {
    "tmdb": "1220",
@@ -4410,34 +4411,8 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt0924651"
-  },
-  {
-   "tmdb": "4405",
-   "title": "Maalaala Mo Kaya",
-   "type": "TV",
-   "year": "1991",
-   "poster": "https://image.tmdb.org/t/p/w342/aXDUxPkMswvgmwWuNjkTe4UgzfL.jpg",
-   "date": "2026-12-14",
-   "of": 31,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "imdb": "tt0399989"
-  },
-  {
-   "tmdb": "216082",
-   "title": "Zero Day",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/odIyR46aAX59dvQ1ON4P53ow1aE.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt23872886"
+   "imdb": "tt0924651",
+   "rating": 8.0
   },
   {
    "tmdb": "242054",
@@ -4452,84 +4427,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8740614"
-  },
-  {
-   "tmdb": "109819",
-   "title": "Barbecue Showdown",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/4yf81AlYGP5sDKtAwluGmcPjMlU.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12938472"
-  },
-  {
-   "tmdb": "203740",
-   "title": "Moonrise",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/mqok8du6LvnaigAJo5omAq1BPye.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt20672482"
-  },
-  {
-   "tmdb": "94244",
-   "title": "Obliterated",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/tWPAKr5RaZCQ1jaO2VRmvcIOrKh.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11097240"
-  },
-  {
-   "tmdb": "251608",
-   "title": "Bad Thoughts",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/fekkWALV563XGUaBiwYHdV4UBQ6.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt32082636"
-  },
-  {
-   "tmdb": "119772",
-   "title": "The Devil Judge",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/41wc4n7juC0A4XNROYTDvlndi0E.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "The Roku Channel",
-    "Rakuten Viki",
-    "Tubi"
-   ],
-   "imdb": "tt14169770"
+   "imdb": "tt8740614",
+   "rating": 6.0
   },
   {
    "tmdb": "156902",
@@ -4544,52 +4443,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt15438246"
-  },
-  {
-   "tmdb": "245703",
-   "title": "Dept. Q",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/8WdxigrmISyE84bxViHDX2hTI4T.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt27995114"
-  },
-  {
-   "tmdb": "283776",
-   "title": "Mad Unicorn",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/pKHgfFTsviq9C6NZmkQKciFH4Qc.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt35675668"
-  },
-  {
-   "tmdb": "37680",
-   "title": "Suits",
-   "type": "TV",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/vQiryp6LioFxQThywxbC6TuoDjy.jpg",
-   "date": "2026-12-14",
-   "of": 9,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt1632701"
+   "imdb": "tt15438246",
+   "rating": 6.0
   },
   {
    "tmdb": "33907",
@@ -4610,7 +4465,8 @@
     "PBS Masterpiece",
     "WETA+"
    ],
-   "imdb": "tt1606375"
+   "imdb": "tt1606375",
+   "rating": 10.0
   },
   {
    "tmdb": "61828",
@@ -4636,37 +4492,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt4082744"
-  },
-  {
-   "tmdb": "286840",
-   "title": "The Diamond Heist",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/yhbwLnjKzTqTNEIrf88e2MI0Xyi.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt31806040"
-  },
-  {
-   "tmdb": "105489",
-   "title": "Fear City: New York vs The Mafia",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/jQntaJvCakqbGJs8ihahXV8xk9f.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12588372"
+   "imdb": "tt4082744",
+   "rating": 10.0
   },
   {
    "tmdb": "90802",
@@ -4696,55 +4523,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7183074"
-  },
-  {
-   "tmdb": "88052",
-   "title": "Black Summer",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/d27fZpY8jSZDOs1k0JCL0RY0b94.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8923854"
-  },
-  {
-   "tmdb": "248852",
-   "title": "UNTAMED",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/tclYY8RGieQwkJXDxZGf505Zybr.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt31710822"
-  },
-  {
-   "tmdb": "61628",
-   "title": "World Trigger",
-   "type": "TV",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/lchqxvVvOeSfkpuvVAIxaDm8Mth.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Crunchyroll",
-    "Hoopla",
-    "Tubi"
-   ],
-   "imdb": "tt3950102"
+   "imdb": "tt7183074",
+   "rating": 7.0
   },
   {
    "tmdb": "123548",
@@ -4759,7 +4539,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14833612"
+   "imdb": "tt14833612",
+   "rating": 8.0
   },
   {
    "tmdb": "320534",
@@ -4771,23 +4552,8 @@
    "of": 1,
    "of_d": "2026-12-16",
    "s_d": "2026-12-18",
-   "imdb": "tt30425533"
-  },
-  {
-   "tmdb": "2171",
-   "title": "Cold Case",
-   "type": "TV",
-   "year": "2003",
-   "poster": "https://image.tmdb.org/t/p/w342/5dmiNE8UdAqIyjjwZZWsjMhhV0b.jpg",
-   "date": "2026-12-14",
-   "of": 7,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "YouTube TV",
-    "The Roku Channel"
-   ],
-   "imdb": "tt0368479"
+   "imdb": "tt30425533",
+   "rating": 9.0
   },
   {
    "tmdb": "4613",
@@ -4802,7 +4568,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt0185906"
+   "imdb": "tt0185906",
+   "rating": 10.0
   },
   {
    "tmdb": "31941",
@@ -4826,22 +4593,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt1344204"
-  },
-  {
-   "tmdb": "255752",
-   "title": "Haunted Hotel",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/4arTlVw8oceZDOhGv9GFrgGztUq.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt32499579"
+   "imdb": "tt1344204",
+   "rating": 8.0
   },
   {
    "tmdb": "69740",
@@ -4856,7 +4609,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5071412"
+   "imdb": "tt5071412",
+   "rating": 8.0
   },
   {
    "tmdb": "249039",
