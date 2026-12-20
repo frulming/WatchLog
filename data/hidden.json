@@ -7448,7 +7448,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt1433108"
+   "imdb": "tt1433108",
+   "rating": 6.0
   },
   {
    "tmdb": "72387",
@@ -7466,7 +7467,8 @@
     "Hoopla",
     "Fawesome"
    ],
-   "imdb": "tt1656190"
+   "imdb": "tt1656190",
+   "rating": 6.0
   },
   {
    "tmdb": "1647",
@@ -7476,28 +7478,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/xInKytrHV3EJeCAulOpn5Q0bMxh.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0292506"
-  },
-  {
-   "tmdb": "75190",
-   "title": "Jeff Dunham: Controlled Chaos",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/8LPGtz6m4g1JB9ZdkpmEcwRXNbn.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Hoopla",
-    "Fandango at Home Free",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Cineverse",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt2058636"
+   "imdb": "tt0292506",
+   "rating": 8.0
   },
   {
    "tmdb": "1613",
@@ -7522,30 +7504,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt0227984"
-  },
-  {
-   "tmdb": "2067",
-   "title": "Mission to Mars",
-   "type": "Movie",
-   "year": "2000",
-   "poster": "https://image.tmdb.org/t/p/w342/cTKWoBpN5Gvi0vpMb9mLtYlwXqT.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV"
-   ],
-   "imdb": "tt0183523"
-  },
-  {
-   "tmdb": "78686",
-   "title": "Thaandavam",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/j9Cp5bfTmBSjxT9wSxsjXhUYg1B.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt2271641"
+   "imdb": "tt0227984",
+   "rating": 6.0
   },
   {
    "tmdb": "1992",
@@ -7559,55 +7519,8 @@
     "MovieSphere+",
     "Howdy"
    ],
-   "imdb": "tt1077258"
-  },
-  {
-   "tmdb": "137144",
-   "title": "Jeff Dunham: Minding the Monsters",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/ra1UaHU8bKBesaQ6BqIOaSvRk07.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Hoopla",
-    "Fandango at Home Free",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Cineverse",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt2461736"
-  },
-  {
-   "tmdb": "181330",
-   "title": "Kevin Hart: Let Me Explain",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/lzYQkVuEN0zw2JvJsMUsOU47nb4.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Philo",
-    "ALLBLK"
-   ],
-   "imdb": "tt2609912"
-  },
-  {
-   "tmdb": "10191",
-   "title": "How to Train Your Dragon",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Paramount+",
-    "Peacock"
-   ],
-   "imdb": "tt0892769"
+   "imdb": "tt1077258",
+   "rating": 9.0
   },
   {
    "tmdb": "55846",
@@ -7636,21 +7549,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt1297919"
-  },
-  {
-   "tmdb": "239155",
-   "title": "Schooled: The Price of College Sports",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/5wsEtPXp40tGbWsQRSnusKsgRwR.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Strand Releasing",
-    "Fandango at Home Free"
-   ],
-   "imdb": "tt3057718"
+   "imdb": "tt1297919",
+   "rating": 9.0
   },
   {
    "tmdb": "12182",
@@ -7660,28 +7560,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/cndxWgZEHnSUtytrMjal97ye34E.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0981227"
-  },
-  {
-   "tmdb": "172533",
-   "title": "Drinking Buddies",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/iunbsMWtkwfrtRzU7hdCHhPjjJf.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Amazon Prime Video",
-    "Magnolia Selects",
-    "Kanopy",
-    "Hoopla",
-    "Philo",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Tubi"
-   ],
-   "imdb": "tt2265398"
+   "imdb": "tt0981227",
+   "rating": 9.0
   },
   {
    "tmdb": "1226863",
@@ -7695,37 +7575,6 @@
     "Netflix"
    ],
    "imdb": "tt28650488"
-  },
-  {
-   "tmdb": "180679",
-   "title": "Sexy Evil Genius",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/7si7cfccPwrwlZcNR7rVpJp1B3A.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Lionsgate+",
-    "Starz",
-    "Fandango at Home Free",
-    "Tubi"
-   ],
-   "imdb": "tt1801096"
-  },
-  {
-   "tmdb": "11590",
-   "title": "Slap Shot",
-   "type": "Movie",
-   "year": "1977",
-   "poster": "https://image.tmdb.org/t/p/w342/k5dvEA7ajd90mf3KrF6m6LnYXOv.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "TNT",
-    "TBS",
-    "tru TV"
-   ],
-   "imdb": "tt0076723"
   },
   {
    "tmdb": "22327",
@@ -7743,17 +7592,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0403702"
-  },
-  {
-   "tmdb": "97683",
-   "title": "Fat Kid Rules The World",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/jG4zHt58EdEfU3roStWjzO9lK7Z.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1995304"
+   "imdb": "tt0403702",
+   "rating": 7.0
   },
   {
    "tmdb": "131631",
@@ -7763,32 +7603,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/4FAA18ZIja70d1Tu5hr5cj2q1sB.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt1951265"
-  },
-  {
-   "tmdb": "56275",
-   "title": "Reggie Watts: Why Shit So Crazy?",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/oDcsSnhDtr1LKAVgv4NCf4DLm0c.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1683941"
-  },
-  {
-   "tmdb": "10529",
-   "title": "Outlander",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/nCZzrFonDkWfYkfxzsPByBY4Lvk.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "The CW",
-    "Fandango at Home Free",
-    "YouTube Free"
-   ],
-   "imdb": "tt0462465"
+   "imdb": "tt1951265",
+   "rating": 5.0
   },
   {
    "tmdb": "71676",
@@ -7803,7 +7619,8 @@
     "Sony Pictures Core",
     "YouTube Free"
    ],
-   "imdb": "tt1071875"
+   "imdb": "tt1071875",
+   "rating": 6.0
   },
   {
    "tmdb": "80035",
@@ -7816,7 +7633,8 @@
    "s": [
     "Cinemax"
    ],
-   "imdb": "tt1298649"
+   "imdb": "tt1298649",
+   "rating": 7.0
   },
   {
    "tmdb": "673",
@@ -7850,7 +7668,8 @@
     "Xumo Play",
     "Tubi"
    ],
-   "imdb": "tt2101441"
+   "imdb": "tt2101441",
+   "rating": 4.0
   },
   {
    "tmdb": "47327",
@@ -7867,7 +7686,8 @@
     "Fawesome",
     "The Roku Channel"
    ],
-   "imdb": "tt1502404"
+   "imdb": "tt1502404",
+   "rating": 6.0
   },
   {
    "tmdb": "4141",
@@ -7880,29 +7700,8 @@
    "s": [
     "Howdy"
    ],
-   "imdb": "tt0465602"
-  },
-  {
-   "tmdb": "59108",
-   "title": "Tower Heist",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/jQrroNwP8hbFiUlNMs20emauwPE.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video"
-   ],
-   "imdb": "tt0471042"
-  },
-  {
-   "tmdb": "1790283",
-   "title": "London Pirate Radio",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/ffRPkWDXsI3DwLL45KLRHlkgRgF.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18"
+   "imdb": "tt0465602",
+   "rating": 9.0
   },
   {
    "tmdb": "230896",
@@ -7937,7 +7736,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0988047"
+   "imdb": "tt0988047",
+   "rating": 6.0
   },
   {
    "tmdb": "13260",
@@ -7950,7 +7750,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0839980"
+   "imdb": "tt0839980",
+   "rating": 5.0
   },
   {
    "tmdb": "82675",
@@ -7963,7 +7764,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt1397280"
+   "imdb": "tt1397280",
+   "rating": 6.0
   },
   {
    "tmdb": "50456",
@@ -7973,7 +7775,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/6QDeHwBXDHbCbuzStgUpuUAqnap.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0993842"
+   "imdb": "tt0993842",
+   "rating": 6.0
   },
   {
    "tmdb": "547016",
@@ -7986,41 +7789,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7556122"
-  },
-  {
-   "tmdb": "746",
-   "title": "The Last Emperor",
-   "type": "Movie",
-   "year": "1987",
-   "poster": "https://image.tmdb.org/t/p/w342/7TILJhdeJAaEyDiwvJZMo9SQBoe.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "HBO Max",
-    "Criterion Channel",
-    "Cinemax"
-   ],
-   "imdb": "tt0093389"
-  },
-  {
-   "tmdb": "250539",
-   "title": "Nick Thune: Folk Hero",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/dH3qFbr0yzk5ioQgPN58Wt7RSWS.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Hoopla",
-    "Amazon Prime Video Free",
-    "Cineverse",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt5602922"
+   "imdb": "tt7556122",
+   "rating": 6.0
   },
   {
    "tmdb": "169934",
