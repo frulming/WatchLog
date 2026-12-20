@@ -5002,22 +5002,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "292044",
-   "title": "The Story Untold",
-   "type": "TV",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/vq4bNiDaWt4ikusrEBi4wWJwzFy.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Rakuten Viki"
-   ],
-   "imdb": "tt26658447",
-   "of": 1,
-   "of_d": "2026-12-16"
-  },
-  {
    "tmdb": "71024",
    "title": "Castlevania",
    "type": "TV",
@@ -5587,7 +5571,13 @@
     "YouTube TV",
     "FOX One"
    ],
-   "imdb": "tt21376524"
+   "imdb": "tt21376524",
+   "seasons": [
+    1,
+    2,
+    3
+   ],
+   "rating": 8.0
   },
   {
    "tmdb": "289517",
@@ -5602,7 +5592,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt36458668"
+   "imdb": "tt36458668",
+   "rating": 7.0
   },
   {
    "tmdb": "290193",
@@ -5620,40 +5611,6 @@
    "imdb": "tt36996011"
   },
   {
-   "tmdb": "124364",
-   "title": "FROM",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/pRtJagIxpfODzzb0T0NAvZSzErC.jpg",
-   "date": "2026-12-14",
-   "of": 4,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "fuboTV",
-    "MGM+",
-    "Philo",
-    "Spectrum On Demand"
-   ],
-   "imdb": "tt9813792"
-  },
-  {
-   "tmdb": "314271",
-   "title": "Bass X Machina",
-   "type": "TV",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/q7eWmFOfdHqm15YrKiYmR8XEVRx.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt39957390"
-  },
-  {
    "tmdb": "207332",
    "title": "SAKAMOTO DAYS",
    "type": "TV",
@@ -5666,7 +5623,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt17069148"
+   "imdb": "tt17069148",
+   "rating": 9.0
   },
   {
    "tmdb": "240411",
@@ -5686,7 +5644,8 @@
     "Adult Swim",
     "Rakuten Viki"
    ],
-   "imdb": "tt30217403"
+   "imdb": "tt30217403",
+   "rating": 10.0
   },
   {
    "tmdb": "225385",
@@ -5701,7 +5660,11 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt27995113"
+   "imdb": "tt27995113",
+   "seasons": [
+    1
+   ],
+   "rating": 8.0
   },
   {
    "tmdb": "335981",
