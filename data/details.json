@@ -7373,6 +7373,73 @@
 "Brent Dillon"
 ]
 },
+"tt10872600": {
+"awards": "Nominated for 1 Oscar. 35 wins & 72 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/iQFcwSGbZXMkeyKrxbPnwnRo5fl.jpg",
+"bo": {
+"at": "2026-12-19",
+"b": 200000000,
+"o": 1,
+"r": "2021-12-15",
+"u": 814866759,
+"w": 1921426073
+},
+"cast": [
+"Tom Holland",
+"Zendaya",
+"Benedict Cumberbatch",
+"Jacob Batalon",
+"Jon Favreau",
+"Jamie Foxx",
+"Willem Dafoe",
+"Alfred Molina"
+],
+"collection": {
+"id": 531241,
+"name": "Spider-Man (MCU) Collection"
+},
+"country": "United States",
+"crew": [
+"Jon Watts"
+],
+"fetched": "2026-12-19",
+"g": [
+"Action",
+"Adventure",
+"Science Fiction"
+],
+"keywords": [
+"new york city",
+"hero",
+"showdown",
+"magic",
+"loss of loved one",
+"secret identity",
+"superhero",
+"villain",
+"portal",
+"based on comic",
+"sequel",
+"vigilante"
+],
+"lang": "en",
+"mc": "71",
+"plot": "Peter Parker is unmasked and no longer able to separate his normal life from the high-stakes of being a super-hero. When he asks for help from Doctor Strange the stakes become even more dangerous, forcing him to discover what it truly means to be Spider-Man.",
+"rated": "PG-13",
+"rel_v": 1,
+"released": "2021-12-15",
+"rt": "93%",
+"runtime": 148,
+"tagline": "Enter the Multiverse.",
+"tmdb": "movie/634649",
+"trailer": "https://www.youtube.com/watch?v=1mTjfMFyPi8",
+"us_rel": "2021-12-17",
+"v": 4,
+"writers": [
+"Chris McKenna",
+"Erik Sommers"
+]
+},
 "tt11128440": {
 "backdrop": "https://image.tmdb.org/t/p/w780/1IGi6NEwuJAHU29RQfF2WrpxWZL.jpg",
 "bo": {
