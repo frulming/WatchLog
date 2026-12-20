@@ -4625,23 +4625,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt23055142"
-  },
-  {
-   "tmdb": "30983",
-   "title": "Detective Conan",
-   "type": "TV",
-   "year": "1996",
-   "poster": "https://image.tmdb.org/t/p/w342/iHfA63x7rFaWbP2C832uCe2r0zy.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Crunchyroll"
-   ],
-   "imdb": "tt0131179"
+   "imdb": "tt23055142",
+   "rating": 7.0
   },
   {
    "tmdb": "110316",
@@ -4656,19 +4641,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10795658"
-  },
-  {
-   "tmdb": "62560",
-   "title": "Mr. Robot",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/kv1nRqgebSsREnd7vdC2pSGjpLo.jpg",
-   "date": "2026-12-14",
-   "of": 4,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "imdb": "tt4158110"
+   "imdb": "tt10795658",
+   "rating": 10.0
   },
   {
    "tmdb": "86893",
@@ -4684,7 +4658,8 @@
     "YouTube TV",
     "tru TV"
    ],
-   "imdb": "tt8026448"
+   "imdb": "tt8026448",
+   "rating": 8.0
   },
   {
    "tmdb": "282201",
@@ -4699,22 +4674,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt35435624"
-  },
-  {
-   "tmdb": "118169",
-   "title": "Colin in Black and White",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/q1qnSWuSRG8OxRnn7c5We2bwNoQ.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12624928"
+   "imdb": "tt35435624",
+   "rating": 8.0
   },
   {
    "tmdb": "60059",
@@ -4729,7 +4690,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt3032476"
+   "imdb": "tt3032476",
+   "rating": 9.0
   },
   {
    "tmdb": "61222",
@@ -4744,41 +4706,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt3398228"
-  },
-  {
-   "tmdb": "245219",
-   "title": "Death by Lightning",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/d9w6mjuFkVTaMyuIc9Y3deNDHvw.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt31121364"
-  },
-  {
-   "tmdb": "29200",
-   "title": "G.I. Joe: A Real American Hero",
-   "type": "TV",
-   "year": "1983",
-   "poster": "https://image.tmdb.org/t/p/w342/nq3hyd68PeUbm1Wz3nQMkUUaYZ1.jpg",
-   "date": "2026-12-14",
-   "of": 4,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Hoopla",
-    "The Roku Channel",
-    "Pluto TV",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt0337762"
+   "imdb": "tt3398228",
+   "rating": 7.0
   },
   {
    "tmdb": "102349",
@@ -4793,22 +4722,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt12027034"
-  },
-  {
-   "tmdb": "215866",
-   "title": "American Primeval",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/ff0s9OHGNSZL6cVteIb7LNvTnJD.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt24069848"
+   "imdb": "tt12027034",
+   "rating": 10.0
   },
   {
    "tmdb": "66732",
@@ -4823,54 +4738,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt4574334"
-  },
-  {
-   "tmdb": "61664",
-   "title": "Sense8",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/kmyvlQ9QKzgdZY31rXaUlgCnzrB.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt2431438"
-  },
-  {
-   "tmdb": "39702",
-   "title": "House of Lies",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/xrrNWeMC9p2J0fEUCYYsyA67EdB.jpg",
-   "date": "2026-12-14",
-   "of": 5,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Paramount+",
-    "Spectrum On Demand"
-   ],
-   "imdb": "tt1797404"
-  },
-  {
-   "tmdb": "34967",
-   "title": "Falling Skies",
-   "type": "TV",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/uP6p0aWcIpYwA0HjY4bYR4naz5g.jpg",
-   "date": "2026-12-14",
-   "of": 5,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt1462059"
+   "imdb": "tt4574334",
+   "rating": 8.0
   },
   {
    "tmdb": "86831",
@@ -4885,7 +4754,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9561862"
+   "imdb": "tt9561862",
+   "rating": 10.0
   },
   {
    "tmdb": "64464",
@@ -4900,7 +4770,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2879552"
+   "imdb": "tt2879552",
+   "rating": 8.0
   },
   {
    "tmdb": "252193",
@@ -4915,7 +4786,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt32237534"
+   "imdb": "tt32237534",
+   "rating": 8.0
   },
   {
    "tmdb": "94225",
@@ -4927,34 +4799,8 @@
    "of": 3,
    "of_d": "2026-12-16",
    "s_d": "2026-12-18",
-   "imdb": "tt39159596"
-  },
-  {
-   "tmdb": "305062",
-   "title": "Karma",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/hhsoEvFlf8R4ivCWEsusaovmkMG.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "imdb": "tt38896081"
-  },
-  {
-   "tmdb": "232766",
-   "title": "Mercy for None",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/AjL335mFBe7LgCqo3w0RNBSbbZU.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt29650530"
+   "imdb": "tt39159596",
+   "rating": 7.0
   },
   {
    "tmdb": "292601",
@@ -4969,7 +4815,8 @@
    "s": [
     "FOX One"
    ],
-   "imdb": "tt11457418"
+   "imdb": "tt11457418",
+   "rating": 7.0
   },
   {
    "tmdb": "209110",
@@ -4984,22 +4831,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt37218592"
-  },
-  {
-   "tmdb": "271885",
-   "title": "As You Stood By",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/3ciqsMz21p8xp5udriFjRGM5OYs.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt33550045"
+   "imdb": "tt37218592",
+   "rating": 7.0
   },
   {
    "tmdb": "207784",
@@ -5014,7 +4847,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt21621494"
+   "imdb": "tt21621494",
+   "rating": 7.0
   },
   {
    "tmdb": "116799",
@@ -5030,7 +4864,8 @@
     "Netflix",
     "Amazon Prime Video"
    ],
-   "imdb": "tt13833978"
+   "imdb": "tt13833978",
+   "rating": 7.0
   },
   {
    "tmdb": "40632",
@@ -5051,7 +4886,8 @@
    ],
    "imdb": "tt2058303",
    "of": 4,
-   "of_d": "2026-12-16"
+   "of_d": "2026-12-16",
+   "rating": 9.0
   },
   {
    "tmdb": "68106",
@@ -5066,7 +4902,8 @@
    ],
    "imdb": "tt5912064",
    "of": 5,
-   "of_d": "2026-12-16"
+   "of_d": "2026-12-16",
+   "rating": 8.0
   },
   {
    "tmdb": "35305",
@@ -5081,19 +4918,8 @@
    ],
    "imdb": "tt1553644",
    "of": 3,
-   "of_d": "2026-12-16"
-  },
-  {
-   "tmdb": "31153",
-   "title": "The Forsyte Saga",
-   "type": "TV",
-   "year": "1967",
-   "poster": "https://image.tmdb.org/t/p/w342/2ncPOmRNLB6RDx2orRjwfYtyKfY.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt0061253",
-   "of": 1,
-   "of_d": "2026-12-16"
+   "of_d": "2026-12-16",
+   "rating": 9.0
   },
   {
    "tmdb": "302540",
@@ -5108,22 +4934,8 @@
    ],
    "imdb": "tt31392119",
    "of": 2,
-   "of_d": "2026-12-16"
-  },
-  {
-   "tmdb": "306207",
-   "title": "Silent Truth",
-   "type": "TV",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/lQ61h2XUGn25sTzAv04NsvRrWti.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt39297325",
-   "of": 1,
-   "of_d": "2026-12-16"
+   "of_d": "2026-12-16",
+   "rating": 5.0
   },
   {
    "tmdb": "74100",
@@ -5138,31 +4950,8 @@
    ],
    "imdb": "tt7453996",
    "of": 5,
-   "of_d": "2026-12-16"
-  },
-  {
-   "tmdb": "77240",
-   "title": "Captain Tsubasa",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/zHgc9nTXiP77qoy14BO7WUFTwkp.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Amazon Prime Video",
-    "Crunchyroll",
-    "RetroCrush",
-    "Hoopla",
-    "The Roku Channel",
-    "Pluto TV",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt7784442",
-   "of": 2,
-   "of_d": "2026-12-16"
+   "of_d": "2026-12-16",
+   "rating": 10.0
   },
   {
    "tmdb": "83639",
@@ -5192,7 +4981,8 @@
    ],
    "imdb": "tt30400535",
    "of": 2,
-   "of_d": "2026-12-16"
+   "of_d": "2026-12-16",
+   "rating": 9.0
   },
   {
    "tmdb": "59717",
@@ -5207,7 +4997,8 @@
    ],
    "imdb": "tt2314952",
    "of": 11,
-   "of_d": "2026-12-16"
+   "of_d": "2026-12-16",
+   "rating": 6.0
   },
   {
    "tmdb": "306762",
@@ -5222,7 +5013,8 @@
    ],
    "imdb": "tt39050141",
    "of": 1,
-   "of_d": "2026-12-16"
+   "of_d": "2026-12-16",
+   "rating": 7.0
   },
   {
    "tmdb": "292044",
@@ -5241,38 +5033,6 @@
    "of_d": "2026-12-16"
   },
   {
-   "tmdb": "80230",
-   "title": "Black Monday",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/yidvzRidnDDpLxAXpO7aLNXRsS8.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt7406334",
-   "of": 3,
-   "of_d": "2026-12-16"
-  },
-  {
-   "tmdb": "223500",
-   "title": "WIND BREAKER",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/h9IHHVR6piicaaWOgNLSsvRSC3r.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Crunchyroll",
-    "Adult Swim"
-   ],
-   "imdb": "tt29605391",
-   "of": 1,
-   "of_d": "2026-12-16"
-  },
-  {
    "tmdb": "71024",
    "title": "Castlevania",
    "type": "TV",
@@ -5285,7 +5045,8 @@
    ],
    "imdb": "tt6517102",
    "of": 4,
-   "of_d": "2026-12-16"
+   "of_d": "2026-12-16",
+   "rating": 10.0
   },
   {
    "tmdb": "223386",
@@ -5300,7 +5061,8 @@
    ],
    "imdb": "tt27331527",
    "of": 1,
-   "of_d": "2026-12-16"
+   "of_d": "2026-12-16",
+   "rating": 6.0
   },
   {
    "tmdb": "45923",
