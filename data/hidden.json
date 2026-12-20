@@ -6276,17 +6276,8 @@
     "Disney+",
     "fuboTV"
    ],
-   "imdb": "tt8790086"
-  },
-  {
-   "tmdb": "147276",
-   "title": "Jay and Silent Bob Go Down Under",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/cVHOQsm5eJzShsTO5qThT43h0sX.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt2557848"
+   "imdb": "tt8790086",
+   "rating": 5.0
   },
   {
    "tmdb": "48838",
@@ -6296,7 +6287,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/naQKmThKMtlur92CDgCP6b9aoQE.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt1213648"
+   "imdb": "tt1213648",
+   "rating": 8.0
   },
   {
    "tmdb": "2163",
@@ -6332,64 +6324,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt1349451"
-  },
-  {
-   "tmdb": "241004",
-   "title": "Tintin and the Lake of Sharks",
-   "type": "Movie",
-   "year": "1972",
-   "poster": "https://image.tmdb.org/t/p/w342/8oV32sipspRjgTvSwfmdn24dNzr.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt0069383"
-  },
-  {
-   "tmdb": "71797",
-   "title": "Kung Fu Magoo",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/pT1gEkHGwfFXQ9oSOlkP26UXvyz.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1186365"
-  },
-  {
-   "tmdb": "1374640",
-   "title": "The Flaw",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/xo2nE58iUrNJWke6mLE5vzhGnYW.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt34164081"
-  },
-  {
-   "tmdb": "121100",
-   "title": "Horatio's Drive: America's First Road Trip",
-   "type": "Movie",
-   "year": "2003",
-   "poster": "https://image.tmdb.org/t/p/w342/iglGxGhlo2ul2ciXXxDAHg3lv3x.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "PBS Masterpiece",
-    "PBS Documentaries",
-    "WETA+",
-    "Kanopy",
-    "Hoopla"
-   ],
-   "imdb": "tt0382744"
-  },
-  {
-   "tmdb": "110112",
-   "title": "Nitro Circus: The Movie",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/ofDDFfZ40dnGUPyjaDSPwqCQ12K.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1815852"
+   "imdb": "tt1349451",
+   "rating": 8.0
   },
   {
    "tmdb": "500",
@@ -6404,7 +6340,8 @@
     "MovieSphere+",
     "Howdy"
    ],
-   "imdb": "tt0105236"
+   "imdb": "tt0105236",
+   "rating": 10.0
   },
   {
    "tmdb": "530",
@@ -6414,65 +6351,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/8fJHkmlfFAKtGx62WdYlIdn9pny.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0104361"
-  },
-  {
-   "tmdb": "22640",
-   "title": "Shrink",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/pg6649ymX3M5otI7siheMggBsz7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Lionsgate+",
-    "Fawesome",
-    "The Roku Channel",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt1247692"
-  },
-  {
-   "tmdb": "49014",
-   "title": "Cosmopolis",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/kXoaAmh0kkcAqW0ikafWEvqVezJ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Philo",
-    "Starz",
-    "Lionsgate+",
-    "Howdy",
-    "Kanopy",
-    "Hoopla",
-    "Fandango at Home Free",
-    "Tubi"
-   ],
-   "imdb": "tt1480656"
-  },
-  {
-   "tmdb": "132866",
-   "title": "40 Minutes of Hell",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/3yILjnWJEsbnBWWPP6KhAZlIIsM.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt2302491"
-  },
-  {
-   "tmdb": "97470",
-   "title": "The Announcement",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/n2RhI9Xjv1fvMF7DDQF1hq4gD0r.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt2296987"
+   "imdb": "tt0104361",
+   "rating": 10.0
   },
   {
    "tmdb": "118",
@@ -6489,7 +6369,8 @@
     "TBS",
     "tru TV"
    ],
-   "imdb": "tt0367594"
+   "imdb": "tt0367594",
+   "rating": 3.0
   },
   {
    "tmdb": "9298",
@@ -6502,7 +6383,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt0284837"
+   "imdb": "tt0284837",
+   "rating": 6.0
   },
   {
    "tmdb": "9471",
@@ -6516,73 +6398,8 @@
     "Amazon Prime Video",
     "Paramount+"
    ],
-   "imdb": "tt0305357"
-  },
-  {
-   "tmdb": "13611",
-   "title": "Heckler",
-   "type": "Movie",
-   "year": "2007",
-   "poster": "https://image.tmdb.org/t/p/w342/wDcnCvPTBqAhMqyfpxVtA2WZwd8.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Fawesome",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt0903849"
-  },
-  {
-   "tmdb": "18971",
-   "title": "Rosencrantz & Guildenstern Are Dead",
-   "type": "Movie",
-   "year": "1991",
-   "poster": "https://image.tmdb.org/t/p/w342/6RI9sYpRxIdqlmsF6kBOiF7Bxug.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "MGM+",
-    "Philo",
-    "AcornTV",
-    "Acorn TV",
-    "Hoopla",
-    "The Roku Channel",
-    "YouTube Free",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt0100519"
-  },
-  {
-   "tmdb": "10549",
-   "title": "Hamlet",
-   "type": "Movie",
-   "year": "1996",
-   "poster": "https://image.tmdb.org/t/p/w342/ilurgUOp6SCl4cuhfjctj1qxlfZ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Howdy",
-    "YouTube Free"
-   ],
-   "imdb": "tt0116477"
-  },
-  {
-   "tmdb": "9281",
-   "title": "Witness",
-   "type": "Movie",
-   "year": "1985",
-   "poster": "https://image.tmdb.org/t/p/w342/kOymD1rChAMykmDVEzJpIh4OYS7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Kanopy",
-    "Hoopla"
-   ],
-   "imdb": "tt0090329"
+   "imdb": "tt0305357",
+   "rating": 7.0
   },
   {
    "tmdb": "9331",
@@ -6597,7 +6414,8 @@
     "Hoopla",
     "Tubi"
    ],
-   "imdb": "tt0109444"
+   "imdb": "tt0109444",
+   "rating": 6.0
   },
   {
    "tmdb": "4477",
@@ -6610,17 +6428,8 @@
    "s": [
     "Xumo Play"
    ],
-   "imdb": "tt0118972"
-  },
-  {
-   "tmdb": "271302",
-   "title": "Tim Tebow: On a Mission",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/6ohuB6iIzNGi6F52bVBn5CelPx7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt2457032"
+   "imdb": "tt0118972",
+   "rating": 6.0
   },
   {
    "tmdb": "48138",
@@ -6630,7 +6439,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/zCuenUdbo0GQzqtj64a2Y8gcbiK.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt1401152"
+   "imdb": "tt1401152",
+   "rating": 6.0
   },
   {
    "tmdb": "66195",
