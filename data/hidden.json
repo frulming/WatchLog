@@ -4069,36 +4069,6 @@
    "imdb": "tt0112104"
   },
   {
-   "tmdb": "252257",
-   "title": "AMERICA'S SWEETHEARTS: Dallas Cowboys Cheerleaders",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/dM3fGD2uDhE9Z5HDieeWXhpXyG0.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt32146518"
-  },
-  {
-   "tmdb": "107671",
-   "title": "Chef's Table: BBQ",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/dCOAKGHVKPgpLZNrkiqgcRxkSmZ.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12917170"
-  },
-  {
    "tmdb": "101146",
    "title": "The Victims' Game",
    "type": "TV",
@@ -4129,36 +4099,6 @@
    "imdb": "tt29629770"
   },
   {
-   "tmdb": "213254",
-   "title": "Snack vs Chef",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/5wSrfDKiQfjKmXg6qkVkpNWCXTJ.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt21840894"
-  },
-  {
-   "tmdb": "211084",
-   "title": "Easy-Bake Battle: The Home Cooking Competition",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/5gL3f66XCah2tjHN9P6KNLtPYOb.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt21839652"
-  },
-  {
    "tmdb": "1396",
    "title": "Breaking Bad",
    "type": "TV",
@@ -4171,52 +4111,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0903747"
-  },
-  {
-   "tmdb": "220801",
-   "title": "Fool Me Once",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/Ertv4WLEyHgi8zN4ldOKgPcGAZ.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5611024"
-  },
-  {
-   "tmdb": "67676",
-   "title": "The Disastrous Life of Saiki K.",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/tpym31HVeQgenaubvCxkMF3kFHy.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6354518"
-  },
-  {
-   "tmdb": "225120",
-   "title": "A Man in Full",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/o6iM2JDs15CwEGEcNMUU8HtLivE.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt15845610"
+   "imdb": "tt0903747",
+   "rating": 10.0
   },
   {
    "tmdb": "95479",
@@ -4237,18 +4133,6 @@
    "imdb": "tt12343534"
   },
   {
-   "tmdb": "66437",
-   "title": "The Windsors",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/mW3mUGxpuzgvRVdxNDfcuXemFzw.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "imdb": "tt5692740"
-  },
-  {
    "tmdb": "273801",
    "title": "It's Florida, Man.",
    "type": "TV",
@@ -4261,7 +4145,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt33745056"
+   "imdb": "tt33745056",
+   "rating": 7.0
   },
   {
    "tmdb": "69293",
