@@ -6740,7 +6740,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt0132347"
+   "imdb": "tt0132347",
+   "rating": 6.0
   },
   {
    "tmdb": "135647",
@@ -7095,48 +7096,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "84336",
-   "title": "Shadow Dancer",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/ihkceEMJK4XtHXgw97ggsrE3ExP.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Magnolia Selects",
-    "Warriors and Gangsters",
-    "Kanopy",
-    "Hoopla",
-    "Philo",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Tubi"
-   ],
-   "imdb": "tt1770734"
-  },
-  {
-   "tmdb": "350",
-   "title": "The Devil Wears Prada",
-   "type": "Movie",
-   "year": "2006",
-   "poster": "https://image.tmdb.org/t/p/w342/8912AsVuS7Sj915apArUFbv6F9L.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Disney+",
-    "Hulu",
-    "YouTube TV",
-    "TNT",
-    "TBS",
-    "tru TV",
-    "Tubi"
-   ],
-   "imdb": "tt0458352"
-  },
-  {
    "tmdb": "103620",
    "title": "Maniac",
    "type": "Movie",
@@ -7155,43 +7114,6 @@
    "imdb": "tt2103217"
   },
   {
-   "tmdb": "44249",
-   "title": "The Legend Is Born: Ip Man",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/ekJxJ037GWBrqIR8FX7Kh7daaR9.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1641638"
-  },
-  {
-   "tmdb": "104542",
-   "title": "The Marinovich Project",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/p2dqUXEspi4EBtUd2ljvlG4YJNi.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt2123325"
-  },
-  {
-   "tmdb": "203570",
-   "title": "Late Rounders",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "DocuramaFilms",
-    "Hoopla",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "Cineverse"
-   ],
-   "imdb": "tt1786551"
-  },
-  {
    "tmdb": "359410",
    "title": "Road House",
    "type": "Movie",
@@ -7203,21 +7125,8 @@
     "Amazon Prime Video",
     "Hulu"
    ],
-   "imdb": "tt3359350"
-  },
-  {
-   "tmdb": "10329",
-   "title": "Congo",
-   "type": "Movie",
-   "year": "1995",
-   "poster": "https://image.tmdb.org/t/p/w342/hPNSToNIIpRO6y5Rh973leqQqNr.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "MGM+",
-    "Hoopla"
-   ],
-   "imdb": "tt0112715"
+   "imdb": "tt3359350",
+   "rating": 6.0
   },
   {
    "tmdb": "60747",
@@ -7235,7 +7144,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt1234719"
+   "imdb": "tt1234719",
+   "rating": 7.0
   },
   {
    "tmdb": "87818",
@@ -7249,28 +7159,8 @@
     "Amazon Prime Video",
     "Kanopy"
    ],
-   "imdb": "tt1333125"
-  },
-  {
-   "tmdb": "46429",
-   "title": "Gallowwalkers",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/cGBmTiNomYCk6Lr4Gkhbssg0m82.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "MovieSphere+",
-    "Howdy",
-    "Fawesome",
-    "The Roku Channel",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt0829176"
+   "imdb": "tt1333125",
+   "rating": 5.0
   },
   {
    "tmdb": "275",
@@ -7290,7 +7180,8 @@
     "The Roku Channel",
     "Tubi"
    ],
-   "imdb": "tt0116282"
+   "imdb": "tt0116282",
+   "rating": 10.0
   },
   {
    "tmdb": "12569",
@@ -7303,7 +7194,8 @@
    "s": [
     "Kanopy"
    ],
-   "imdb": "tt1225822"
+   "imdb": "tt1225822",
+   "rating": 8.0
   },
   {
    "tmdb": "19959",
@@ -7316,7 +7208,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt0986263"
+   "imdb": "tt0986263",
+   "rating": 7.0
   },
   {
    "tmdb": "9946",
@@ -7326,17 +7219,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/pY8FbKKl3VD0jRI1iDFrwN6alLa.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0146675"
-  },
-  {
-   "tmdb": "6723",
-   "title": "The Rookie",
-   "type": "Movie",
-   "year": "1990",
-   "poster": "https://image.tmdb.org/t/p/w342/pr37i12Qe1gGxMBf6GTIDZvfFIT.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt0100514"
+   "imdb": "tt0146675",
+   "rating": 6.0
   },
   {
    "tmdb": "10313",
@@ -7357,41 +7241,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1234548"
-  },
-  {
-   "tmdb": "27579",
-   "title": "The American",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/5OEOsRaBsSxD0qBtAhus0iKDzr.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1440728"
-  },
-  {
-   "tmdb": "212410",
-   "title": "Dave Foley: Relatively Well",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/55lSQ3P0G0ysNxmqV6ulwBXCi6Z.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Fandango at Home Free",
-    "Tubi"
-   ],
-   "imdb": "tt2523876"
-  },
-  {
-   "tmdb": "1147572",
-   "title": "Narnia: The Magician's Nephew",
-   "type": "Movie",
-   "year": "2027",
-   "poster": "https://image.tmdb.org/t/p/w342/yrqR0qquy4JOfqZCsFJV7vJoOSh.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt9077514"
+   "imdb": "tt1234548",
+   "rating": 6.0
   },
   {
    "tmdb": "34626",
@@ -7410,41 +7261,8 @@
     "Philo",
     "Tubi"
    ],
-   "imdb": "tt1368116"
-  },
-  {
-   "tmdb": "23854",
-   "title": "The Assailant",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/Gx36iu3gOhNFx2nxzEv1ffncmx.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "MovieSphere+"
-   ],
-   "imdb": "tt1322277"
-  },
-  {
-   "tmdb": "75948",
-   "title": "The Sorcerer and the White Snake",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/5Jfv3CtMULd41C5jpLR8PGAMgE3.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Magnolia Selects",
-    "Warriors and Gangsters",
-    "Kanopy",
-    "Philo",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "YouTube Free"
-   ],
-   "imdb": "tt1857913"
+   "imdb": "tt1368116",
+   "rating": 7.0
   },
   {
    "tmdb": "86838",
@@ -7458,7 +7276,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt1931533"
+   "imdb": "tt1931533",
+   "rating": 7.0
   },
   {
    "tmdb": "40807",
@@ -7475,7 +7294,8 @@
     "Fawesome",
     "Tubi"
    ],
-   "imdb": "tt1306980"
+   "imdb": "tt1306980",
+   "rating": 6.0
   },
   {
    "tmdb": "581528",
@@ -7501,7 +7321,8 @@
     "Amasian TV",
     "Amazon MX Player"
    ],
-   "imdb": "tt10208198"
+   "imdb": "tt10208198",
+   "rating": 7.0
   },
   {
    "tmdb": "134126",
@@ -7523,7 +7344,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt2371486"
+   "imdb": "tt2371486",
+   "rating": 7.0
   },
   {
    "tmdb": "65086",
@@ -7538,17 +7360,8 @@
     "MGM+",
     "Philo"
    ],
-   "imdb": "tt1596365"
-  },
-  {
-   "tmdb": "76025",
-   "title": "Shame",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/cAWLz9kFv4xc6IsEXTj2DrcqD55.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1723811"
+   "imdb": "tt1596365",
+   "rating": 6.0
   },
   {
    "tmdb": "8584",
@@ -7558,7 +7371,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/b0WwWRcDiDahkah5vZ0KjB4N9ZZ.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0184894"
+   "imdb": "tt0184894",
+   "rating": 6.0
   },
   {
    "tmdb": "4442",
@@ -7573,7 +7387,8 @@
     "Paramount+",
     "Kanopy"
    ],
-   "imdb": "tt0355295"
+   "imdb": "tt0355295",
+   "rating": 6.0
   },
   {
    "tmdb": "5176",
@@ -7588,23 +7403,8 @@
     "Lionsgate+",
     "Outside TV Features Amzon Channel"
    ],
-   "imdb": "tt0381849"
-  },
-  {
-   "tmdb": "240700",
-   "title": "Rise of the Fellowship",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/3hdIlNHEDe2DNmvI8JLtO4uFrGZ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Fawesome",
-    "The Roku Channel",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt1669814"
+   "imdb": "tt0381849",
+   "rating": 6.0
   },
   {
    "tmdb": "9341",
@@ -7619,61 +7419,8 @@
     "Kanopy",
     "YouTube Free"
    ],
-   "imdb": "tt0298814"
-  },
-  {
-   "tmdb": "1507696",
-   "title": "Apocalypse Z: New World",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/wXln4DUrwcyjcFPwgQxFPYTlG1Z.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video"
-   ],
-   "imdb": "tt37522541"
-  },
-  {
-   "tmdb": "74513",
-   "title": "Special Forces",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/xpe9F3214mNrk8tnIqZvHSmIV1I.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Tubi"
-   ],
-   "imdb": "tt1656192"
-  },
-  {
-   "tmdb": "11022",
-   "title": "Narc",
-   "type": "Movie",
-   "year": "2002",
-   "poster": "https://image.tmdb.org/t/p/w342/uGHFyVdMQKvIXlsLAoXa5nOUGF.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "MGM+",
-    "Philo"
-   ],
-   "imdb": "tt0272207"
-  },
-  {
-   "tmdb": "3515",
-   "title": "I'll Sleep When I'm Dead",
-   "type": "Movie",
-   "year": "2003",
-   "poster": "https://image.tmdb.org/t/p/w342/azbXPYe22TpcxNOkLZNjtN84olR.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Hoopla"
-   ],
-   "imdb": "tt0319531"
+   "imdb": "tt0298814",
+   "rating": 6.0
   },
   {
    "tmdb": "9543",
@@ -7686,7 +7433,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0473075"
+   "imdb": "tt0473075",
+   "rating": 6.0
   },
   {
    "tmdb": "41283",
