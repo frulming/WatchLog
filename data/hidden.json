@@ -5395,22 +5395,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "688",
-   "title": "The West Wing",
-   "type": "TV",
-   "year": "1999",
-   "poster": "https://image.tmdb.org/t/p/w342/yz1qWFZ8kjgQjqB9NX5kWMetX4w.jpg",
-   "date": "2026-12-14",
-   "of": 7,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "HBO Max"
-   ],
-   "imdb": "tt0200276"
-  },
-  {
    "tmdb": "99954",
    "title": "Unabomber: In His Own Words",
    "type": "TV",
@@ -5423,7 +5407,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11833494"
+   "imdb": "tt11833494",
+   "rating": 7.0
   },
   {
    "tmdb": "300131",
@@ -5443,7 +5428,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt39443399"
+   "imdb": "tt39443399",
+   "rating": 7.0
   },
   {
    "tmdb": "121040",
@@ -5458,55 +5444,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13353168"
-  },
-  {
-   "tmdb": "258165",
-   "title": "East of Eden",
-   "type": "TV",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/axdUor6gLMTrrB1UF4Qfy0TTSyX.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt21097264"
-  },
-  {
-   "tmdb": "303914",
-   "title": "SCTV Network 90",
-   "type": "TV",
-   "year": "1981",
-   "poster": "https://image.tmdb.org/t/p/w342/l6xmwKLiWNioCdkNyYqv5TDIyCX.jpg",
-   "date": "2026-12-14",
-   "of": 6,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "imdb": "tt0081925"
-  },
-  {
-   "tmdb": "50042",
-   "title": "Below Deck",
-   "type": "TV",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/xMkYEWMGB7F7YfzJ24DPXoDj8vo.jpg",
-   "date": "2026-12-14",
-   "of": 13,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Peacock",
-    "Philo",
-    "YouTube TV",
-    "NBC",
-    "Bravo TV",
-    "Spectrum On Demand"
-   ],
-   "imdb": "tt2342499"
+   "imdb": "tt13353168",
+   "rating": 9.0
   },
   {
    "tmdb": "17287",
@@ -5532,25 +5471,8 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt1073507"
-  },
-  {
-   "tmdb": "296232",
-   "title": "SNOWBALL EARTH",
-   "type": "TV",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/cF09k4csKKjzr9C1Qw1S2WlK8YJ.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Hulu",
-    "Crunchyroll",
-    "Rakuten Viki"
-   ],
-   "imdb": "tt39229727"
+   "imdb": "tt1073507",
+   "rating": 9.0
   },
   {
    "tmdb": "201874",
@@ -5565,7 +5487,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt16124614"
+   "imdb": "tt16124614",
+   "rating": 7.0
   },
   {
    "tmdb": "225180",
@@ -5580,7 +5503,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13309742"
+   "imdb": "tt13309742",
+   "rating": 10.0
   },
   {
    "tmdb": "105248",
@@ -5595,22 +5519,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt12590266"
-  },
-  {
-   "tmdb": "249023",
-   "title": "North of North",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/h1gTM6eEsXqlTh4RykSgM22gIG9.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt27370649"
+   "imdb": "tt12590266",
+   "rating": 8.0
   },
   {
    "tmdb": "64254",
@@ -5625,37 +5535,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt4635276"
-  },
-  {
-   "tmdb": "83478",
-   "title": "Daybreak",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/AbnOGmAe7harXNwRAz7XywpHr8F.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8755226"
-  },
-  {
-   "tmdb": "94924",
-   "title": "Trese",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/zNYPSo9nhrLyy453s5SsC0MCTuz.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt9310336"
+   "imdb": "tt4635276",
+   "rating": 7.0
   },
   {
    "tmdb": "69470",
@@ -5670,7 +5551,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5580540"
+   "imdb": "tt5580540",
+   "rating": 8.0
   },
   {
    "tmdb": "321221",
@@ -5685,7 +5567,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt42220724"
+   "imdb": "tt42220724",
+   "rating": 6.0
   },
   {
    "tmdb": "214162",
