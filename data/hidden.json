@@ -8226,20 +8226,8 @@
     "fuboTV",
     "Sony Pictures Core"
    ],
-   "imdb": "tt1355644"
-  },
-  {
-   "tmdb": "159770",
-   "title": "The Dirties",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/1oPjkd0200Nt7sdLRqp5Ot1oPxK.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "AMC+"
-   ],
-   "imdb": "tt2334896"
+   "imdb": "tt1355644",
+   "rating": 8.0
   },
   {
    "tmdb": "109451",
@@ -8252,22 +8240,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt1985966"
-  },
-  {
-   "tmdb": "175574",
-   "title": "Free Birds",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/gnSU2wUBq2gTkBEkxY8C1d1fXAQ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Paramount+",
-    "Starz"
-   ],
-   "imdb": "tt1621039"
+   "imdb": "tt1985966",
+   "rating": 6.0
   },
   {
    "tmdb": "20278",
@@ -8300,28 +8274,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt0041098"
-  },
-  {
-   "tmdb": "184846",
-   "title": "Dear Mr. Watterson",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/gg1JaYaeYZh4L75UMSWOEqFnaHy.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Kanopy",
-    "Hoopla",
-    "Pluto TV",
-    "YouTube Free",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt2222206"
+   "imdb": "tt0041098",
+   "rating": 7.0
   },
   {
    "tmdb": "158752",
@@ -8331,43 +8285,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/g3qZofBWiLauJviv27f8zpEFbki.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt2187884"
-  },
-  {
-   "tmdb": "101519",
-   "title": "A Fantastic Fear of Everything",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/sMZyKSo8b47VW1h2zjjGUZIefV1.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Shout! Factory TV",
-    "Kanopy",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt2006040"
-  },
-  {
-   "tmdb": "199373",
-   "title": "The Frozen Ground",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/hHDj1h3lJvYd9Cervoswz9crhWg.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Lionsgate+"
-   ],
-   "imdb": "tt2005374"
+   "imdb": "tt2187884",
+   "rating": 7.0
   },
   {
    "tmdb": "23963",
@@ -8380,7 +8299,8 @@
    "s": [
     "Philo"
    ],
-   "imdb": "tt1226681"
+   "imdb": "tt1226681",
+   "rating": 5.0
   },
   {
    "tmdb": "10539",
@@ -8393,7 +8313,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0116683"
+   "imdb": "tt0116683",
+   "rating": 7.0
   },
   {
    "tmdb": "1368",
@@ -8409,7 +8330,8 @@
     "YouTube TV",
     "Kanopy"
    ],
-   "imdb": "tt0083944"
+   "imdb": "tt0083944",
+   "rating": 8.0
   },
   {
    "tmdb": "2043",
@@ -8425,128 +8347,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt0164334"
-  },
-  {
-   "tmdb": "253675",
-   "title": "Unlocking Sherlock",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/n4EhHf6nktDotI9zfQzpfRNP2D3.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt3711030"
-  },
-  {
-   "tmdb": "198287",
-   "title": "After the Dark",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/mTSBjTriWuvYp27dsTWF9hs25HB.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1928340"
-  },
-  {
-   "tmdb": "77949",
-   "title": "The Awakening",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/txmiJkl8su0jkEABLIHZBqVHrTj.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Cohen Media",
-    "Kanopy",
-    "Fawesome",
-    "Philo",
-    "Tubi"
-   ],
-   "imdb": "tt1687901"
-  },
-  {
-   "tmdb": "475",
-   "title": "Bonnie and Clyde",
-   "type": "Movie",
-   "year": "1967",
-   "poster": "https://image.tmdb.org/t/p/w342/sCSQFK9kMsprT4jgWqgw82dT6WI.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "TCM"
-   ],
-   "imdb": "tt0061418"
-  },
-  {
-   "tmdb": "216652",
-   "title": "Mike Birbiglia: My Girlfriend's Boyfriend",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/gGLGbjB68fJ8Z0hhCUoCeWiwq1P.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Hoopla",
-    "The CW",
-    "Amazon Prime Video Free",
-    "Cineverse",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt2937390"
-  },
-  {
-   "tmdb": "259395",
-   "title": "Tom Segura: Completely Normal",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/hguiOqqFzYPwIIm6GZBjTAjiqzH.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "The CW",
-    "Hoopla",
-    "Fandango at Home Free",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt3500822"
-  },
-  {
-   "tmdb": "226632",
-   "title": "Marc Maron: Thinky Pain",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/r3GOExDsgFuae3cthe11rkeVnDh.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Hoopla",
-    "The CW",
-    "Tubi"
-   ],
-   "imdb": "tt3004634"
-  },
-  {
-   "tmdb": "24271",
-   "title": "The Maiden Heist",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/vrp0dqlp74A02YaUiwNpLElgTR0.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Amazon Prime Video Free",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt1107860"
+   "imdb": "tt0164334",
+   "rating": 7.0
   },
   {
    "tmdb": "60304",
@@ -8559,7 +8361,8 @@
    "s": [
     "Paramount+"
    ],
-   "imdb": "tt1428538"
+   "imdb": "tt1428538",
+   "rating": 7.0
   },
   {
    "tmdb": "76170",
@@ -8573,7 +8376,8 @@
     "Disney+",
     "HBO Max"
    ],
-   "imdb": "tt1430132"
+   "imdb": "tt1430132",
+   "rating": 10.0
   },
   {
    "tmdb": "177699",
