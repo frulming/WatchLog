@@ -3688,21 +3688,6 @@
    "rating": 9.0
   },
   {
-   "tmdb": "217945",
-   "title": "Zombieverse",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/8Rg8pTs6s8dRjGJnhs6pUIRsdDU.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt26770113"
-  },
-  {
    "tmdb": "157221",
    "title": "My Dad the Bounty Hunter",
    "type": "TV",
@@ -3715,7 +3700,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13433814"
+   "imdb": "tt13433814",
+   "rating": 7.0
   },
   {
    "tmdb": "76148",
@@ -3730,39 +3716,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7120662"
-  },
-  {
-   "tmdb": "213608",
-   "title": "Our Universe",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/h2vjL6bUmoTu3vLVrkgoNjTgIhN.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt23181168"
-  },
-  {
-   "tmdb": "68708",
-   "title": "Roman Empire",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/uzgEzk9wve2O0uDPMy68SDLkjTl.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "The Great Courses",
-    "Hoopla"
-   ],
-   "imdb": "tt6233538"
+   "imdb": "tt7120662",
+   "rating": 10.0
   },
   {
    "tmdb": "43082",
