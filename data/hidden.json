@@ -4084,21 +4084,6 @@
    "imdb": "tt12079212"
   },
   {
-   "tmdb": "238151",
-   "title": "Carol & the End of the World",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/eqXQL8XGvL2tn2NfXKirBHQKo2d.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt29629770"
-  },
-  {
    "tmdb": "1396",
    "title": "Breaking Bad",
    "type": "TV",
@@ -4149,38 +4134,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "69293",
-   "title": "Little Witch Academia",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/93Lz0LwbScZ5bmuqoIngLv1LKNb.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6352180"
-  },
-  {
-   "tmdb": "117465",
-   "title": "Hell's Paradise",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/1V9I7SvZbYoMbSvdtnlkkq9SB1k.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Hulu",
-    "Crunchyroll"
-   ],
-   "imdb": "tt13911284"
-  },
-  {
    "tmdb": "228421",
    "title": "Average Joe",
    "type": "TV",
@@ -4201,63 +4154,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "128904",
-   "title": "Dark Winds",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/kDlrMN0P9ByrEH2GoRbBFeZHbcf.jpg",
-   "date": "2026-12-14",
-   "of": 5,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Philo",
-    "AMC+",
-    "Spectrum On Demand",
-    "Amazon Prime Video",
-    "Hoopla"
-   ],
-   "imdb": "tt15017118"
-  },
-  {
-   "tmdb": "207863",
-   "title": "Mayfair Witches",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/eDl1veju2Hf3tyFmGAedtGXb9Yv.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Philo",
-    "AMC+",
-    "AMC",
-    "Spectrum On Demand",
-    "Amazon Prime Video",
-    "Hoopla",
-    "The Roku Channel"
-   ],
-   "imdb": "tt15428778"
-  },
-  {
-   "tmdb": "34307",
-   "title": "Shameless",
-   "type": "TV",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/Yi3WVT6hOkPahOwwvmLmif1jhs.jpg",
-   "date": "2026-12-14",
-   "of": 11,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt1586680"
-  },
-  {
    "tmdb": "213609",
    "title": "Life on Our Planet",
    "type": "TV",
@@ -4273,21 +4169,6 @@
    "imdb": "tt23181388"
   },
   {
-   "tmdb": "45356",
-   "title": "The Gutsy Frog",
-   "type": "TV",
-   "year": "1972",
-   "poster": "https://image.tmdb.org/t/p/w342/tINZLA1slqie76LvFDrVR7kMB0E.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Pluto TV"
-   ],
-   "imdb": "tt0305020"
-  },
-  {
    "tmdb": "102621",
    "title": "KAOS",
    "type": "TV",
@@ -4300,22 +4181,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8550732"
-  },
-  {
-   "tmdb": "42368",
-   "title": "Lilyhammer",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/o5I2D5oeIEafpyFw30v11AwkhnB.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt1958961"
+   "imdb": "tt8550732",
+   "rating": 7.0
   },
   {
    "tmdb": "241257",
@@ -4330,37 +4197,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt21072112"
-  },
-  {
-   "tmdb": "155421",
-   "title": "All the Light We Cannot See",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/5vctOvdEXakZWTJrP8bgPEoCbqS.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt15320362"
-  },
-  {
-   "tmdb": "158141",
-   "title": "Supacell",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/vHtNgRLWdMk7wIV2WbqkOzU7HHI.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt16283758"
+   "imdb": "tt21072112",
+   "rating": 8.0
   },
   {
    "tmdb": "97333",
@@ -4415,22 +4253,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt0877057"
-  },
-  {
-   "tmdb": "69866",
-   "title": "Detroiters",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/hBxeoEzVola4LyhW3C7FjseFeWm.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Paramount+"
-   ],
-   "imdb": "tt4779762"
+   "imdb": "tt0877057",
+   "rating": 9.0
   },
   {
    "tmdb": "1405",
@@ -4461,7 +4285,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5290382"
+   "imdb": "tt5290382",
+   "rating": 10.0
   },
   {
    "tmdb": "1695",
@@ -4478,7 +4303,8 @@
     "Philo",
     "The Roku Channel"
    ],
-   "imdb": "tt0312172"
+   "imdb": "tt0312172",
+   "rating": 10.0
   },
   {
    "tmdb": "252372",
@@ -4493,22 +4319,11 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt30217222"
-  },
-  {
-   "tmdb": "96608",
-   "title": "The Stranger",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/qKtjZ6f8ip6M7pYiDcVs0QXUAly.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
+   "imdb": "tt30217222",
+   "seasons": [
+    1
    ],
-   "imdb": "tt9698480"
+   "rating": 8.0
   },
   {
    "tmdb": "219443",
@@ -4525,68 +4340,8 @@
     "The Roku Channel",
     "Tubi"
    ],
-   "imdb": "tt22889176"
-  },
-  {
-   "tmdb": "117830",
-   "title": "Tomb Raider: The Legend of Lara Croft",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/1WF982MFHGmsURH13HMQP51Dgr3.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13930822"
-  },
-  {
-   "tmdb": "64196",
-   "title": "Overlord",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/K8ZUjxaj9F0t3AwJDz8ypzBynM.jpg",
-   "date": "2026-12-14",
-   "of": 4,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Crunchyroll"
-   ],
-   "imdb": "tt4869896"
-  },
-  {
-   "tmdb": "239287",
-   "title": "Terminator Zero",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/v4sbn6IsJGAIZNHjdB4CprvS7zo.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt14153236"
-  },
-  {
-   "tmdb": "245312",
-   "title": "A Man on the Inside",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/c09XdTLpLku2tqHt158NZBgC4hi.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt26670955"
+   "imdb": "tt22889176",
+   "rating": 9.0
   },
   {
    "tmdb": "195339",
