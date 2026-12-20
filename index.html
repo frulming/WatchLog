@@ -4037,7 +4037,7 @@ function openRewatch(i) {
 }
 // Add the ⋯ button to poster tiles after each render (Movies/TV posters, To Watch, Suggested, New this week, Leaving soon).
 // ---------- VHS tape slide-out (VHS covers on): the tape is built the first time a poster is hovered or touched
-const VT_TILES = "#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg";
+const VT_TILES = "#list-grid .ltile";   // logged titles only (Movies / TV walls)
 let vtCur = null;
 function vtBuild(t) {
   if (t._vt) return t._vt;
