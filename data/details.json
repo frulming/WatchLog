@@ -11269,6 +11269,56 @@
 "Chris McKenna"
 ]
 },
+"tt22352854": {
+"awards": "2 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/peVe0NQNdZMXwtTohnv8iwJQb2d.jpg",
+"cast": [
+"Park Seo-jun",
+"Han So-hee",
+"Kim Hae-sook",
+"Choi Young-jun",
+"Claudia Kim",
+"Cho Han-chul",
+"Park Ji-hwan",
+"Hyun Bong-sik"
+],
+"country": "South Korea",
+"crew": [
+"Kang Eun-kyung"
+],
+"ep_runtime": 57,
+"episodes": {
+"1": 10,
+"2": 7
+},
+"fetched": "2026-12-20",
+"g": [
+"Sci-Fi & Fantasy",
+"Mystery",
+"Action & Adventure",
+"Drama"
+],
+"keywords": [
+"monster",
+"survival",
+"hospital",
+"1940s",
+"satirical",
+"japanese occupation of korea",
+"dramatic",
+"horror",
+"audacious"
+],
+"lang": "ko",
+"original": "경성크리처",
+"plot": "Gyeongseong, 1945. In Seoul's grim era under colonial rule, an entrepreneur and a sleuth fight for survival and face a monster born out of human greed.",
+"rated": "TV-MA",
+"seasons": 2,
+"tagline": "Behold, the powers of destiny. Beware, the powers of karma.",
+"tmdb": "tv/135238",
+"trailer": "https://www.youtube.com/watch?v=V5YbzU3aGDE",
+"v": 4
+},
 "tt22408968": {
 "backdrop": "https://image.tmdb.org/t/p/w780/9XZh1a1XbZYP6mHnIooYgzHFbtC.jpg",
 "bo": {
@@ -16139,7 +16189,7 @@
 "tt39396318": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
 "bo": {
-"at": "2026-12-19",
+"at": "2026-12-20",
 "r": "2026-12-10"
 },
 "cast": [
