@@ -5855,22 +5855,6 @@
    "imdb": "tt0314331"
   },
   {
-   "tmdb": "23751",
-   "title": "Complicity",
-   "type": "Movie",
-   "year": "2000",
-   "poster": "https://image.tmdb.org/t/p/w342/husGd176lXL8aY2FFxZ2z3G2GBM.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Fawesome",
-    "The Roku Channel",
-    "Plex"
-   ],
-   "imdb": "tt0188518"
-  },
-  {
    "tmdb": "3989",
    "title": "Team America: World Police",
    "type": "Movie",
@@ -7647,7 +7631,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt0304141"
+   "imdb": "tt0304141",
+   "rating": 8.0
   },
   {
    "tmdb": "122081",
@@ -7816,27 +7801,8 @@
    "s": [
     "Hoopla"
    ],
-   "imdb": "tt0300556"
-  },
-  {
-   "tmdb": "37714",
-   "title": "The Assassin Next Door",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/EWG78UUowHBMOsDXvDtHol07N3.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "The CW",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "Pluto TV",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt1198153"
+   "imdb": "tt0300556",
+   "rating": 6.0
   },
   {
    "tmdb": "8978",
@@ -7849,7 +7815,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0398712"
+   "imdb": "tt0398712",
+   "rating": 6.0
   },
   {
    "tmdb": "10684",
@@ -7859,17 +7826,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/vDJurMJkrx049AiXa3DJx5Zx7a4.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0115956"
-  },
-  {
-   "tmdb": "45094",
-   "title": "Conviction",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/rUxznyFz7D0HgC5zcYigzP1XUi4.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1244754"
+   "imdb": "tt0115956",
+   "rating": 6.0
   },
   {
    "tmdb": "13150",
@@ -7879,7 +7837,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/8VZ1ABbtXqwPcc06yXbf3gj3anG.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0482572"
+   "imdb": "tt0482572",
+   "rating": 6.0
   },
   {
    "tmdb": "62835",
@@ -7894,7 +7853,8 @@
     "Starz",
     "Tubi"
    ],
-   "imdb": "tt1657507"
+   "imdb": "tt1657507",
+   "rating": 6.0
   },
   {
    "tmdb": "77950",
@@ -7904,7 +7864,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/inTKQni4YW8syrfgnXHwzmNeSo4.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt1860353"
+   "imdb": "tt1860353",
+   "rating": 6.0
   },
   {
    "tmdb": "20526",
@@ -7933,7 +7894,8 @@
     "MGM+",
     "Philo"
    ],
-   "imdb": "tt0985699"
+   "imdb": "tt0985699",
+   "rating": 7.0
   },
   {
    "tmdb": "1375",
@@ -7947,7 +7909,8 @@
     "Amazon Prime Video",
     "HBO Max"
    ],
-   "imdb": "tt0100507"
+   "imdb": "tt0100507",
+   "rating": 8.0
   },
   {
    "tmdb": "1246",
@@ -7961,7 +7924,8 @@
     "Amazon Prime Video",
     "HBO Max"
    ],
-   "imdb": "tt0479143"
+   "imdb": "tt0479143",
+   "rating": 7.0
   },
   {
    "tmdb": "103731",
@@ -7980,22 +7944,8 @@
     "Fawesome",
     "Tubi"
    ],
-   "imdb": "tt1935179"
-  },
-  {
-   "tmdb": "2114",
-   "title": "Final Fantasy: The Spirits Within",
-   "type": "Movie",
-   "year": "2001",
-   "poster": "https://image.tmdb.org/t/p/w342/47b1EwFqqSWxYna7NtUM7iML4oT.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Sony Pictures Core",
-    "The Roku Channel",
-    "Tubi"
-   ],
-   "imdb": "tt0173840"
+   "imdb": "tt1935179",
+   "rating": 7.0
   },
   {
    "tmdb": "31011",
@@ -8016,7 +7966,8 @@
     "Fandango at Home Free",
     "Xumo Play"
    ],
-   "imdb": "tt0485947"
+   "imdb": "tt0485947",
+   "rating": 8.0
   },
   {
    "tmdb": "8489",
@@ -8030,7 +7981,8 @@
     "Netflix",
     "fuboTV"
    ],
-   "imdb": "tt0248667"
+   "imdb": "tt0248667",
+   "rating": 8.0
   },
   {
    "tmdb": "8960",
@@ -8048,26 +8000,8 @@
     "TBS",
     "tru TV"
    ],
-   "imdb": "tt0448157"
-  },
-  {
-   "tmdb": "28019",
-   "title": "Give 'em Hell, Malone",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/4sB381jV9oZCVxj2b5DlCHQ1EVy.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Starz",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt1258137"
+   "imdb": "tt0448157",
+   "rating": 7.0
   },
   {
    "tmdb": "7450",
@@ -8080,20 +8014,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt0120913"
-  },
-  {
-   "tmdb": "9994",
-   "title": "The Great Mouse Detective",
-   "type": "Movie",
-   "year": "1986",
-   "poster": "https://image.tmdb.org/t/p/w342/9uDr7vfjCFr39KGCcqrk44Cg7fQ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Disney+"
-   ],
-   "imdb": "tt0091149"
+   "imdb": "tt0120913",
+   "rating": 8.0
   },
   {
    "tmdb": "10680",
@@ -8106,7 +8028,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0116000"
+   "imdb": "tt0116000",
+   "rating": 6.0
   },
   {
    "tmdb": "202960",
@@ -8135,17 +8058,8 @@
    "s": [
     "Sony Pictures Core"
    ],
-   "imdb": "tt0098282"
-  },
-  {
-   "tmdb": "146837",
-   "title": "Jim Jefferies: Fully Functional",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/ospzpJrBaCorNQlZC6VFBqwwUjk.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt2274356"
+   "imdb": "tt0098282",
+   "rating": 10.0
   },
   {
    "tmdb": "13092",
@@ -8160,7 +8074,8 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt0455538"
+   "imdb": "tt0455538",
+   "rating": 7.0
   },
   {
    "tmdb": "4513",
@@ -8173,7 +8088,8 @@
    "s": [
     "Sony Pictures Core"
    ],
-   "imdb": "tt0389722"
+   "imdb": "tt0389722",
+   "rating": 6.0
   },
   {
    "tmdb": "72190",
@@ -8189,7 +8105,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0816711"
+   "imdb": "tt0816711",
+   "rating": 8.0
   },
   {
    "tmdb": "179826",
@@ -8209,46 +8126,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1767354"
-  },
-  {
-   "tmdb": "10212",
-   "title": "Ravenous",
-   "type": "Movie",
-   "year": "1999",
-   "poster": "https://image.tmdb.org/t/p/w342/5f7pY4Uzyt4ZNWhHyd1dJhIF4Gc.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Hoopla"
-   ],
-   "imdb": "tt0129332"
-  },
-  {
-   "tmdb": "57353",
-   "title": "Cat Run",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/2QnqQn7W2IjVEgK6mmUIkfQWY19.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1446147"
-  },
-  {
-   "tmdb": "3472",
-   "title": "Dirty Pretty Things",
-   "type": "Movie",
-   "year": "2002",
-   "poster": "https://image.tmdb.org/t/p/w342/nWpXOqB1STDq8ji3rQawcg1fGS9.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Kanopy",
-    "Hoopla",
-    "YouTube Free"
-   ],
-   "imdb": "tt0301199"
+   "imdb": "tt1767354",
+   "rating": 8.0
   },
   {
    "tmdb": "9398",
@@ -8264,37 +8143,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0196229"
-  },
-  {
-   "tmdb": "16136",
-   "title": "Juice",
-   "type": "Movie",
-   "year": "1992",
-   "poster": "https://image.tmdb.org/t/p/w342/hfXFPMhNjLnCugBHMN0nrtKW7Ra.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Philo",
-    "Starz",
-    "Hoopla",
-    "YouTube Free"
-   ],
-   "imdb": "tt0104573"
-  },
-  {
-   "tmdb": "46959",
-   "title": "Dial Code Santa Claus",
-   "type": "Movie",
-   "year": "1990",
-   "poster": "https://image.tmdb.org/t/p/w342/3XcvA3QElu0oqEO9xTVGsrKQQIe.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Philo",
-    "Fawesome"
-   ],
-   "imdb": "tt0096741"
+   "imdb": "tt0196229",
+   "rating": 10.0
   },
   {
    "tmdb": "41602",
@@ -8312,29 +8162,8 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt1196948"
-  },
-  {
-   "tmdb": "202220",
-   "title": "Badges of Fury",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/z0hHegblrOHWpEGv0lhh1k9Ux9g.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Hi-YAH",
-    "Kanopy",
-    "Fawesome",
-    "The Roku Channel",
-    "Pluto TV",
-    "YouTube Free",
-    "Plex",
-    "Xumo Play",
-    "Tubi",
-    "Amasian TV"
-   ],
-   "imdb": "tt2644714"
+   "imdb": "tt1196948",
+   "rating": 7.0
   },
   {
    "tmdb": "29427",
@@ -8351,7 +8180,8 @@
     "Hoopla",
     "The Roku Channel"
    ],
-   "imdb": "tt0455407"
+   "imdb": "tt0455407",
+   "rating": 6.0
   },
   {
    "tmdb": "134411",
@@ -8364,7 +8194,8 @@
    "s": [
     "Lionsgate+"
    ],
-   "imdb": "tt0882977"
+   "imdb": "tt0882977",
+   "rating": 6.0
   },
   {
    "tmdb": "4958",
@@ -8379,52 +8210,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0146984"
-  },
-  {
-   "tmdb": "19457",
-   "title": "The Yards",
-   "type": "Movie",
-   "year": "2000",
-   "poster": "https://image.tmdb.org/t/p/w342/AtwXtU8CDWvVADgOwRkOSRZFPWI.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Hoopla"
-   ],
-   "imdb": "tt0138946"
-  },
-  {
-   "tmdb": "78215",
-   "title": "Into the White",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/bk9RD0kH51GoDURk7xgWDoTcRl7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Magnolia Selects",
-    "Warriors and Gangsters",
-    "Kanopy",
-    "Hoopla",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Xumo Play"
-   ],
-   "imdb": "tt1876277"
-  },
-  {
-   "tmdb": "10747",
-   "title": "The Outlaw Josey Wales",
-   "type": "Movie",
-   "year": "1976",
-   "poster": "https://image.tmdb.org/t/p/w342/92BZIFPbyCPNhExyFScxA3xF1dy.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt0075029"
+   "imdb": "tt0146984",
+   "rating": 7.0
   },
   {
    "tmdb": "274870",
