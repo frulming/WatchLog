@@ -4181,54 +4181,6 @@
    "imdb": "tt13911284"
   },
   {
-   "tmdb": "4357",
-   "title": "Mission: Impossible",
-   "type": "TV",
-   "year": "1966",
-   "poster": "https://image.tmdb.org/t/p/w342/1PnUBKbDR1F2w5qicblLg1QGTif.jpg",
-   "date": "2026-12-14",
-   "of": 7,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Paramount+"
-   ],
-   "imdb": "tt0060009"
-  },
-  {
-   "tmdb": "195841",
-   "title": "Wellmania",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/c3F9aMUSwQovZkpEBynxBxN3keo.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt16402422"
-  },
-  {
-   "tmdb": "58928",
-   "title": "Dracula",
-   "type": "TV",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/oQUU8LKVl10ejpxJC0qfsSuPZeF.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Philo",
-    "AMC+",
-    "Shudder",
-    "Spectrum On Demand"
-   ],
-   "imdb": "tt2296682"
-  },
-  {
    "tmdb": "228421",
    "title": "Average Joe",
    "type": "TV",
@@ -4242,7 +4194,11 @@
     "Netflix",
     "Paramount+"
    ],
-   "imdb": "tt18070984"
+   "imdb": "tt18070984",
+   "seasons": [
+    1
+   ],
+   "rating": 7.0
   },
   {
    "tmdb": "128904",
