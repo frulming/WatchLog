@@ -6001,23 +6001,8 @@
     "Pluto TV",
     "YouTube Free"
    ],
-   "imdb": "tt0094226"
-  },
-  {
-   "tmdb": "35780",
-   "title": "Thunderbirds Are GO",
-   "type": "Movie",
-   "year": "1966",
-   "poster": "https://image.tmdb.org/t/p/w342/rYzxKzIX2gznr3E20w5HgkJBr6n.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "MGM+",
-    "Philo"
-   ],
-   "imdb": "tt0061094"
+   "imdb": "tt0094226",
+   "rating": 8.0
   },
   {
    "tmdb": "11595",
@@ -6061,65 +6046,8 @@
     "Hoopla",
     "Pluto TV"
    ],
-   "imdb": "tt0092644"
-  },
-  {
-   "tmdb": "1757174",
-   "title": "The Christmas Switch",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/9kHrUoPF2rl5Hj0QMquAy3xznXT.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt39313557"
-  },
-  {
-   "tmdb": "16320",
-   "title": "Serenity",
-   "type": "Movie",
-   "year": "2005",
-   "poster": "https://image.tmdb.org/t/p/w342/4sqUOaPFoP2W81mq1UYqZqf5WzA.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt0379786"
-  },
-  {
-   "tmdb": "1757274",
-   "title": "Brothers in Blood: Black in Vietnam",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/oERVj7HftmnOo5lD1MyuMobvgTn.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt27390781"
-  },
-  {
-   "tmdb": "89563",
-   "title": "Cartoon Noir",
-   "type": "Movie",
-   "year": "1999",
-   "poster": "https://image.tmdb.org/t/p/w342/fzXlayBWG0Xg57n4jnUwN0oo14a.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt0225346"
-  },
-  {
-   "tmdb": "44129",
-   "title": "The Company Men",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/tKX6E1nOf4vZN903YbkjQe7x1fv.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Paramount+",
-    "Lionsgate+"
-   ],
-   "imdb": "tt1172991"
+   "imdb": "tt0092644",
+   "rating": 6.0
   },
   {
    "tmdb": "650",
@@ -6132,26 +6060,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0101507"
-  },
-  {
-   "tmdb": "7214",
-   "title": "Coach Carter",
-   "type": "Movie",
-   "year": "2005",
-   "poster": "https://image.tmdb.org/t/p/w342/y3HOTTyM5nLsdUzXFtFCohG28qj.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Paramount+",
-    "YouTube TV",
-    "Starz",
-    "Kanopy",
-    "YouTube Free"
-   ],
-   "imdb": "tt0393162"
+   "imdb": "tt0101507",
+   "rating": 8.0
   },
   {
    "tmdb": "70436",
@@ -6167,7 +6077,8 @@
     "Starz",
     "Kanopy"
    ],
-   "imdb": "tt1486192"
+   "imdb": "tt1486192",
+   "rating": 6.0
   },
   {
    "tmdb": "153",
@@ -6177,7 +6088,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/3jCLmYDIIiSMPujbwygNpqdpM8N.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0335266"
+   "imdb": "tt0335266",
+   "rating": 8.0
   },
   {
    "tmdb": "9647",
@@ -6229,7 +6141,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0787475"
+   "imdb": "tt0787475",
+   "rating": 7.0
   },
   {
    "tmdb": "13996",
@@ -6256,7 +6169,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0914797"
+   "imdb": "tt0914797",
+   "rating": 8.0
   },
   {
    "tmdb": "37686",
@@ -6270,17 +6184,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt1650062"
-  },
-  {
-   "tmdb": "323128",
-   "title": "Going Big",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/ztH02AbpaLrcodP1ixPPfTi6i5y.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt3029382"
+   "imdb": "tt1650062",
+   "rating": 6.0
   },
   {
    "tmdb": "84332",
@@ -6293,7 +6198,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt1862079"
+   "imdb": "tt1862079",
+   "rating": 7.0
   },
   {
    "tmdb": "57157",
@@ -6307,7 +6213,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt1625346"
+   "imdb": "tt1625346",
+   "rating": 7.0
   },
   {
    "tmdb": "4232",
@@ -6323,7 +6230,8 @@
     "Paramount+",
     "Kanopy"
    ],
-   "imdb": "tt0117571"
+   "imdb": "tt0117571",
+   "rating": 10.0
   },
   {
    "tmdb": "4965",
@@ -6340,16 +6248,6 @@
    "imdb": "tt0160399"
   },
   {
-   "tmdb": "173886",
-   "title": "26 Years: The Dewey Bozella Story",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/stYHQRc1qjcXSkuUcNjsjvjsJmy.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt2308435"
-  },
-  {
    "tmdb": "4248",
    "title": "Scary Movie 2",
    "type": "Movie",
@@ -6363,17 +6261,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0257106"
-  },
-  {
-   "tmdb": "345159",
-   "title": "NOVA scienceNOW: How Does The Brain Work?",
-   "type": "Movie",
-   "year": "",
-   "poster": "",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1830166"
+   "imdb": "tt0257106",
+   "rating": 6.0
   },
   {
    "tmdb": "539972",
