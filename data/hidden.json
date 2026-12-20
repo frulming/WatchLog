@@ -946,18 +946,6 @@
    ]
   },
   {
-   "tmdb": "60626",
-   "title": "From Dusk Till Dawn: The Series",
-   "type": "TV",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/pAfTOb7lHvRlTa86jw99nM8iU3K.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "imdb": "tt3337194"
-  },
-  {
    "tmdb": "2418",
    "title": "The Venture Bros.",
    "type": "TV",
@@ -1105,22 +1093,6 @@
     4,
     5
    ]
-  },
-  {
-   "tmdb": "43865",
-   "title": "Psycho-Pass",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/zXMYLmqRrKDz28unvu9HRI5uNCM.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Crunchyroll"
-   ],
-   "imdb": "tt2379308"
   },
   {
    "tmdb": "9907",
@@ -1696,18 +1668,6 @@
     "Netflix"
    ],
    "imdb": "tt3339966"
-  },
-  {
-   "tmdb": "62412",
-   "title": "Kevin from Work",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/x4IZKQDS8fh1EJuRglfDYNkDxnu.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "imdb": "tt4334446"
   },
   {
    "tmdb": "47523",
@@ -3037,22 +2997,8 @@
     "YouTube TV",
     "TBS"
    ],
-   "imdb": "tt0386676"
-  },
-  {
-   "tmdb": "113268",
-   "title": "The Uncanny Counter",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/tKU34QiJUfVipcuhAs5S3TdCpAF.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13273826"
+   "imdb": "tt0386676",
+   "rating": 7.0
   },
   {
    "tmdb": "73021",
@@ -3097,37 +3043,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13651632"
-  },
-  {
-   "tmdb": "111761",
-   "title": "The Minions of Midas",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/kj3dBq2B98HRH2qcMcUP27c9Uqb.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt10147520"
-  },
-  {
-   "tmdb": "116989",
-   "title": "Crime Scene: The Vanishing at the Cecil Hotel",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/9s5Za1RYXSjIA1g0KO1R7uywGlA.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13837672"
+   "imdb": "tt13651632",
+   "rating": 8.0
   },
   {
    "tmdb": "97173",
