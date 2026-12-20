@@ -2263,21 +2263,6 @@
    "imdb": "tt3865236"
   },
   {
-   "tmdb": "79126",
-   "title": "Evil Genius",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/rXaq7vl7sXynXFBVLPrNzj6CGUp.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8342862"
-  },
-  {
    "tmdb": "13579",
    "title": "The Blue Planet",
    "type": "TV",
@@ -2542,21 +2527,6 @@
     2,
     3
    ]
-  },
-  {
-   "tmdb": "97062",
-   "title": "Killer Inside: The Mind of Aaron Hernandez",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/2MfrqxkMGIqsCHYTz2pMhEoOJpB.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11475228"
   },
   {
    "tmdb": "89490",
@@ -3077,54 +3047,6 @@
    "imdb": "tt13987620"
   },
   {
-   "tmdb": "110412",
-   "title": "A Perfect Crime",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/r2g4LcosEOoEOxD2ICeIlw5agMJ.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12939836"
-  },
-  {
-   "tmdb": "44969",
-   "title": "The Innocent Man",
-   "type": "TV",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/fEKReZ29cgtUeeQLlvmwADWwcm0.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Rakuten Viki",
-    "OnDemandKorea",
-    "Kocowa"
-   ],
-   "imdb": "tt2593336"
-  },
-  {
-   "tmdb": "118815",
-   "title": "The Lost Pirate Kingdom",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/gQZpVysbT5FGYVYrsjuwQa2XIay.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Fawesome"
-   ],
-   "imdb": "tt14057360"
-  },
-  {
    "tmdb": "63926",
    "title": "One-Punch Man",
    "type": "TV",
@@ -3141,21 +3063,6 @@
    ],
    "imdb": "tt4508902",
    "rating": 10.0
-  },
-  {
-   "tmdb": "119773",
-   "title": "Law School",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/52LCQBgB9Lu0djjIU24p6YI5sQk.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13885336"
   },
   {
    "tmdb": "62668",
