@@ -5871,31 +5871,6 @@
    "imdb": "tt0188518"
   },
   {
-   "tmdb": "63154",
-   "title": "Zenith",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/lAP73nFXe75ea0atvVITBzeHMsU.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Hoopla",
-    "Fawesome",
-    "Filmtap",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Plex",
-    "Filmzie",
-    "Amazon Prime Video Free",
-    "Cineverse",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt1363468"
-  },
-  {
    "tmdb": "3989",
    "title": "Team America: World Police",
    "type": "Movie",
@@ -6291,20 +6266,6 @@
    "rating": 8.0
   },
   {
-   "tmdb": "2163",
-   "title": "Breakdown",
-   "type": "Movie",
-   "year": "1997",
-   "poster": "https://image.tmdb.org/t/p/w342/m3VB59ppr1RlpxNUYRUfZTgjgU.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Kanopy",
-    "Hoopla"
-   ],
-   "imdb": "tt0118771"
-  },
-  {
    "tmdb": "79697",
    "title": "Butter",
    "type": "Movie",
@@ -6460,27 +6421,8 @@
     "Mometu",
     "Tubi"
    ],
-   "imdb": "tt1334553"
-  },
-  {
-   "tmdb": "5353",
-   "title": "The Hunting Party",
-   "type": "Movie",
-   "year": "2007",
-   "poster": "https://image.tmdb.org/t/p/w342/kXUfQGa7BoW856hDYAFtZLtiAAQ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Starz",
-    "MovieSphere+",
-    "Howdy",
-    "Kanopy",
-    "Fawesome",
-    "Fandango at Home Free",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt0455782"
+   "imdb": "tt1334553",
+   "rating": 7.0
   },
   {
    "tmdb": "11660",
@@ -6497,7 +6439,8 @@
     "Sundance Now",
     "Kanopy"
    ],
-   "imdb": "tt0154506"
+   "imdb": "tt0154506",
+   "rating": 8.0
   },
   {
    "tmdb": "32063",
@@ -6510,17 +6453,8 @@
    "s": [
     "Kanopy"
    ],
-   "imdb": "tt0413615"
-  },
-  {
-   "tmdb": "218166",
-   "title": "Beyond the Movie: The Return of the King",
-   "type": "Movie",
-   "year": "2003",
-   "poster": "https://image.tmdb.org/t/p/w342/mVIJapNx0MehdVWgIRlaY0in0XY.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt0405185"
+   "imdb": "tt0413615",
+   "rating": 10.0
   },
   {
    "tmdb": "38356",
@@ -6537,7 +6471,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt1399103"
+   "imdb": "tt1399103",
+   "rating": 6.0
   },
   {
    "tmdb": "75761",
@@ -6556,7 +6491,8 @@
     "Hoopla",
     "Pluto TV"
    ],
-   "imdb": "tt1783732"
+   "imdb": "tt1783732",
+   "rating": 7.0
   },
   {
    "tmdb": "46838",
@@ -6578,7 +6514,8 @@
     "Fandango at Home Free",
     "Tubi"
    ],
-   "imdb": "tt1465522"
+   "imdb": "tt1465522",
+   "rating": 9.0
   },
   {
    "tmdb": "74306",
@@ -6598,7 +6535,8 @@
     "Philo",
     "Fandango at Home Free"
    ],
-   "imdb": "tt1912398"
+   "imdb": "tt1912398",
+   "rating": 6.0
   },
   {
    "tmdb": "103328",
@@ -6622,7 +6560,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt2076220"
+   "imdb": "tt2076220",
+   "rating": 7.0
   },
   {
    "tmdb": "9342",
@@ -6636,7 +6575,8 @@
     "Sony Pictures Core",
     "YouTube Free"
    ],
-   "imdb": "tt0120746"
+   "imdb": "tt0120746",
+   "rating": 6.0
   },
   {
    "tmdb": "1995",
@@ -6651,7 +6591,8 @@
     "Paramount+",
     "Kanopy"
    ],
-   "imdb": "tt0146316"
+   "imdb": "tt0146316",
+   "rating": 6.0
   },
   {
    "tmdb": "69798",
@@ -6673,43 +6614,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt1716772"
-  },
-  {
-   "tmdb": "109513",
-   "title": "Hit & Run",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/2n3FTpj2AmucfvgZ5tunZxZ2Jvf.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Peacock",
-    "Shout! Factory TV",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Plex",
-    "Xumo Play",
-    "Tubi"
-   ],
-   "imdb": "tt2097307"
-  },
-  {
-   "tmdb": "37414",
-   "title": "The Killer Inside Me",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/koG0cH736rdOOGWXAKtMa9x3T66.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Philo",
-    "Kanopy"
-   ],
-   "imdb": "tt0954947"
+   "imdb": "tt1716772",
+   "rating": 9.0
   },
   {
    "tmdb": "764",
@@ -6723,45 +6629,8 @@
     "Sony Pictures Core",
     "Pluto TV"
    ],
-   "imdb": "tt0083907"
-  },
-  {
-   "tmdb": "122044",
-   "title": "Offender",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/gYzE8XlHGMH1nmlwlPksBzj8kZH.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1821427"
-  },
-  {
-   "tmdb": "118737",
-   "title": "Interview with a Hitman",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/5RitmzYivc4WTncMIlOsrgjKzcd.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "YouTube Free",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt2061712"
-  },
-  {
-   "tmdb": "83721",
-   "title": "The Great Magician",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/96k1xo0HLv0uzwefbUoAafaXBJg.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1869721"
+   "imdb": "tt0083907",
+   "rating": 8.0
   },
   {
    "tmdb": "1091",
@@ -6771,7 +6640,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/tzGY49kseSE9QAKk47uuDGwnSCu.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0084787"
+   "imdb": "tt0084787",
+   "rating": 10.0
   },
   {
    "tmdb": "37495",
@@ -6791,7 +6661,8 @@
     "Philo",
     "Tubi"
    ],
-   "imdb": "tt1341167"
+   "imdb": "tt1341167",
+   "rating": 8.0
   },
   {
    "tmdb": "680",
@@ -6805,7 +6676,8 @@
     "Paramount+",
     "YouTube TV"
    ],
-   "imdb": "tt0110912"
+   "imdb": "tt0110912",
+   "rating": 10.0
   },
   {
    "tmdb": "11381",
@@ -6820,23 +6692,8 @@
     "Paramount+",
     "YouTube TV"
    ],
-   "imdb": "tt0114694"
-  },
-  {
-   "tmdb": "77234",
-   "title": "The Numbers Station",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/bcpaJ2JYM2WKzzuRUAB869uMWnK.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Hoopla",
-    "Philo",
-    "The Roku Channel",
-    "Plex"
-   ],
-   "imdb": "tt1659338"
+   "imdb": "tt0114694",
+   "rating": 9.0
   },
   {
    "tmdb": "13204",
@@ -6854,7 +6711,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0817910"
+   "imdb": "tt0817910",
+   "rating": 7.0
   },
   {
    "tmdb": "140873",
@@ -6868,7 +6726,8 @@
     "The CW",
     "Fandango at Home Free"
    ],
-   "imdb": "tt2402200"
+   "imdb": "tt2402200",
+   "rating": 8.0
   },
   {
    "tmdb": "9824",
