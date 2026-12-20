@@ -816,22 +816,6 @@
    "imdb": "tt0206501"
   },
   {
-   "tmdb": "15260",
-   "title": "Adventure Time",
-   "type": "TV",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/qk3eQ8jW4opJ48gFWYUXWaMT4l.jpg",
-   "date": "2026-12-14",
-   "of": 10,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Hulu",
-    "HBO Max"
-   ],
-   "imdb": "tt1305826"
-  },
-  {
    "tmdb": "653",
    "title": "Metalocalypse",
    "type": "TV",
@@ -2113,21 +2097,6 @@
    "imdb": "tt7570990"
   },
   {
-   "tmdb": "72615",
-   "title": "Alias Grace",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/m6ChYjCPMpzAPzR7jm0omLbu9hS.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt1034007"
-  },
-  {
    "tmdb": "73467",
    "title": "Godless",
    "type": "TV",
@@ -2185,7 +2154,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7053920"
+   "imdb": "tt7053920",
+   "rating": 7.0
   },
   {
    "tmdb": "4194",
@@ -3754,18 +3724,6 @@
     "Netflix"
    ],
    "imdb": "tt15101670"
-  },
-  {
-   "tmdb": "76386",
-   "title": "Ultraviolet",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/3AAxYTjoMMBgu79bzMrilStWOoo.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "imdb": "tt7514746"
   },
   {
    "tmdb": "127529",
