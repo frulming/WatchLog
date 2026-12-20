@@ -1569,7 +1569,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt0262150"
+   "imdb": "tt0262150",
+   "rating": 7.0
   },
   {
    "tmdb": "58474",
@@ -2936,18 +2937,6 @@
    "imdb": "tt9100822"
   },
   {
-   "tmdb": "98537",
-   "title": "Reckoning",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/iqZHB3aVm1tyMTdtTwfZGbWlW3f.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "imdb": "tt8690440"
-  },
-  {
    "tmdb": "82469",
    "title": "Pine Gap",
    "type": "TV",
@@ -2966,33 +2955,6 @@
    "rating": 5.0
   },
   {
-   "tmdb": "112164",
-   "title": "Aunty Donna's Big Ol House of Fun",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/xvoxuozDkw43hGP4CAmoSSW1cnq.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13316746"
-  },
-  {
-   "tmdb": "43424",
-   "title": "Undercover",
-   "type": "TV",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/evIjfFZrqGW9gUkQr4Lh3lEDg5p.jpg",
-   "date": "2026-12-14",
-   "of": 6,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "imdb": "tt1909015"
-  },
-  {
    "tmdb": "110115",
    "title": "Good Morning, Verônica",
    "type": "TV",
@@ -3006,21 +2968,6 @@
     "Netflix"
    ],
    "imdb": "tt12987918"
-  },
-  {
-   "tmdb": "104999",
-   "title": "Floor Is Lava",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/wvEISymvZ9qc2cgQuhQAifYPilU.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12370124"
   },
   {
    "tmdb": "72597",
@@ -3044,18 +2991,6 @@
    ],
    "imdb": "tt5618256",
    "rating": 10.0
-  },
-  {
-   "tmdb": "95202",
-   "title": "To the Lake",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/miwLlQleUq3br4ozZl3p3hCLrkv.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "imdb": "tt9151230"
   },
   {
    "tmdb": "110186",
