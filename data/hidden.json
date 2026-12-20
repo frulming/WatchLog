@@ -3943,36 +3943,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "112162",
-   "title": "Pacific Rim: The Black",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/wz2tUYzlUnfQWpBpoerFDbEZdzz.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt9288848"
-  },
-  {
-   "tmdb": "210098",
-   "title": "House of Ninjas",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/AoEuSoSnwSSnX1YzykDdOiKAZNB.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt22012992"
-  },
-  {
    "tmdb": "18347",
    "title": "Community",
    "type": "TV",
@@ -3987,7 +3957,8 @@
     "Peacock",
     "Philo"
    ],
-   "imdb": "tt1439629"
+   "imdb": "tt1439629",
+   "rating": 9.0
   },
   {
    "tmdb": "236235",
@@ -4002,50 +3973,11 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13210838"
-  },
-  {
-   "tmdb": "87689",
-   "title": "Warrior Nun",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/fLP0mA7FiERZhDP1NJUaHpm6XM8.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
+   "imdb": "tt13210838",
+   "seasons": [
+    1
    ],
-   "imdb": "tt9059350"
-  },
-  {
-   "tmdb": "253",
-   "title": "Star Trek",
-   "type": "TV",
-   "year": "1966",
-   "poster": "https://image.tmdb.org/t/p/w342/f2wbC7fxiOJqzTb6HPr4N6bsjLF.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Paramount+",
-    "Pluto TV"
-   ],
-   "imdb": "tt0060028"
-  },
-  {
-   "tmdb": "7141",
-   "title": "Important Things with Demetri Martin",
-   "type": "TV",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/oCq8YkCw5kwOexDPQC2UAa9JOCI.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "imdb": "tt1118038"
+   "rating": 7.0
   },
   {
    "tmdb": "108545",
@@ -4060,7 +3992,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13016388"
+   "imdb": "tt13016388",
+   "rating": 7.0
   },
   {
    "tmdb": "96580",
@@ -4094,21 +4027,6 @@
    "imdb": "tt21874396"
   },
   {
-   "tmdb": "249812",
-   "title": "The Grimm Variations",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/jjk6nHiZGlRu2f6fWyjNWL0hp0k.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt14872196"
-  },
-  {
    "tmdb": "84200",
    "title": "Justice League Unlimited",
    "type": "TV",
@@ -4122,22 +4040,8 @@
     "HBO Max",
     "Tubi"
    ],
-   "imdb": "tt6025022"
-  },
-  {
-   "tmdb": "132750",
-   "title": "Dead Boy Detectives",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/346ju9C5zy0tkzfQoetOYtM74gw.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt15358446"
+   "imdb": "tt6025022",
+   "rating": 8.0
   },
   {
    "tmdb": "79525",
@@ -4152,7 +4056,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8420184"
+   "imdb": "tt8420184",
+   "rating": 10.0
   },
   {
    "tmdb": "2883",
