@@ -1942,16 +1942,6 @@
   @media (max-width: 760px) { .cs-ctl small { display: none; } .cs-info { padding: 14px 16px 18px; } }
   @media (prefers-reduced-motion: reduce) { .cs-static.go { animation: none; } }
 
-  /* Taste map (Overview): the people you watch most, linked when they share a title */
-  .tmap svg { width: 100%; height: auto; display: block; }
-  .tm-e { stroke: var(--text-secondary); opacity: .22; transition: opacity .15s; }
-  .tm-n { cursor: pointer; outline: none; } .tm-n circle { stroke: var(--surface-1, #1c1c1c); stroke-width: 2; transition: opacity .15s; }
-  .tm-n text { font-size: 11px; fill: var(--text-primary); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: var(--surface-1, #1c1c1c); stroke-width: 3px; }
-  .tm-n text.lo { display: none; }
-  .tmap svg.hl .tm-e { opacity: .05; } .tmap svg.hl .tm-e.on { opacity: .8; } .tmap svg.hl .tm-n circle { opacity: .2; } .tmap svg.hl .tm-n.on circle { opacity: 1; }
-  .tmap svg.hl .tm-n.on text.lo { display: inline; }
-  .tm-key { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; }
-  .tm-key i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
   /* Movies / TV wall: the rating rides on the tape; under the poster just "Watched <date>" */
   .lt-wp { display: none; }
   body.vhs-covers #list-grid .lt-wp { display: inline; }
@@ -2069,7 +2059,6 @@
   <section class="ov-tiles" id="ov-tiles" hidden></section>
   <section class="card heat" id="heat" hidden></section>
   <section class="card ycol" id="ycolor" hidden></section>
-  <section class="card tmap" id="tmap" hidden></section>
   <section class="card tbox" id="tickets" hidden></section>
   <div id="ov-hold" hidden></div>
   <section class="card summary" id="summary">
@@ -3121,7 +3110,7 @@ function render() {
   if (state.view === "overview" && ovOpenFromUrl) { const k = ovOpenFromUrl; ovOpenFromUrl = ""; if (OV_TILES.some(t => t.k === k)) ovSetOpen(k, true); }
   if (state.view === "movies" || state.view === "tv") { renderUnrated(); renderHidSecs(); }
   $("#heat").hidden = $("#tickets").hidden = $("#ycolor").hidden = state.view !== "overview";
-  if (state.view === "overview") { renderHeat(); renderTicketBox(); renderYearColor(); renderTasteMap(); }
+  if (state.view === "overview") { renderHeat(); renderTicketBox(); renderYearColor(); }
   if (state.view === "overview") { renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); renderOvTiles(); }
   if (state.view === "overview" && ovOpen === "charts") {        // Breakdown charts: only built while that tile is open
     const panels = $("#panels");
@@ -3796,76 +3785,6 @@ function renderYearColor() {
   if (ycolObs) ycolObs.disconnect();
   ycolObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ycolObs.disconnect(); fill(); } }, { rootMargin: "200px" });
   ycolObs.observe(el);
-}
-
-// ---------- Taste map: the ~36 people you've watched most (directors + top-billed cast), linked when they share a title ----------
-let tmapKey = "", tmapObs = null;
-function renderTasteMap() {
-  const el = $("#tmap"), all = [...movies, ...seasons];
-  const key = all.length + "|" + Object.keys(details).length;
-  if (key === tmapKey && el.innerHTML) return;
-  tmapKey = key;
-  const draw = () => {
-    const seenK = new Set(), titles = [];
-    for (const i of all) { const k = likeKey(i); if (!seenK.has(k)) { seenK.add(k); titles.push(i); } }
-    const cnt = new Map(), dir = new Set(), per = [];
-    titles.forEach(i => {
-      const d = detailOf(i), ds = (d.crew && d.crew.length ? d.crew : i.directors || []).slice(0, 2), cast = (d.cast && d.cast.length ? d.cast : i.actors || []).slice(0, 5);
-      const ppl = [...new Set([...ds, ...cast])]; ds.forEach(n => dir.add(n)); ppl.forEach(n => cnt.set(n, (cnt.get(n) || 0) + 1)); per.push(ppl);
-    });
-    const top = [...cnt].filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1]).slice(0, 36);
-    if (top.length < 4) { el.hidden = true; el.innerHTML = ""; return; }
-    const idx = new Map(top.map(([n], k) => [n, k])), edges = new Map();
-    per.forEach(ppl => { const inn = ppl.filter(n => idx.has(n)); for (let a = 0; a < inn.length; a++) for (let b = a + 1; b < inn.length; b++) {
-      const k = [idx.get(inn[a]), idx.get(inn[b])].sort((x, y) => x - y).join("-"); edges.set(k, (edges.get(k) || 0) + 1); } });
-    const W = 800, H = 440, N = top.length, P = top.map((_, k) => ({ x: W / 2 + Math.cos(k * 2.4) * (60 + k * 6), y: H / 2 + Math.sin(k * 2.4) * (40 + k * 4) }));
-    const E = [...edges].map(([k, w]) => { const [a, b] = k.split("-").map(Number); return { a, b, w }; });
-    const R = k => 6 + Math.sqrt(top[k][1]) * 3.2;
-    for (let it = 0; it < 260; it++) {                         // a small force layout: push apart, pull linked people together, keep near the middle
-      const F = P.map(() => ({ x: 0, y: 0 })), cool = 1 - it / 260;
-      for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) {
-        const dx = P[a].x - P[b].x, dy = P[a].y - P[b].y, d2 = dx * dx + dy * dy + .01, d = Math.sqrt(d2); let f = 5200 / d2;
-        const min = R(a) + R(b) + 40; if (d < min) f += (min - d) * .6;
-        F[a].x += dx / d * f; F[a].y += dy / d * f; F[b].x -= dx / d * f; F[b].y -= dy / d * f;
-      }
-      E.forEach(({ a, b, w }) => { const dx = P[b].x - P[a].x, dy = P[b].y - P[a].y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - 90) * .02 * Math.min(3, w);
-        F[a].x += dx / d * f; F[a].y += dy / d * f; F[b].x -= dx / d * f; F[b].y -= dy / d * f; });
-      P.forEach((p, k) => { F[k].x += (W / 2 - p.x) * .006; F[k].y += (H / 2 - p.y) * .01;
-        p.x = Math.max(R(k) + 30, Math.min(W - R(k) - 30, p.x + Math.max(-12, Math.min(12, F[k].x)) * cool));
-        p.y = Math.max(R(k) + 6, Math.min(H - R(k) - 18, p.y + Math.max(-12, Math.min(12, F[k].y)) * cool)); });
-    }
-    // stretch the result to fill the card, then label the biggest people whose names don't bump into each other
-    const xs = P.map(p => p.x), ys = P.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    P.forEach(p => { p.x = 70 + (p.x - x0) / ((x1 - x0) || 1) * (W - 140); p.y = 26 + (p.y - y0) / ((y1 - y0) || 1) * (H - 62); });
-    const lbl = new Set(), boxes = [];
-    top.slice(0, 18).forEach(([n], k) => { const w = n.length * 6.2 + 6, bx = { l: P[k].x - w / 2, r: P[k].x + w / 2, t: P[k].y + R(k) + 2, b: P[k].y + R(k) + 16 };
-      const hit = boxes.some(o => bx.l < o.r && bx.r > o.l && bx.t < o.b && bx.b > o.t) || top.some((_, j) => j !== k && Math.hypot(P[j].x - P[k].x, P[j].y - (bx.t + 7)) < R(j) + 4);
-      if (!hit) { lbl.add(n); boxes.push(bx); } });
-    const f1 = v => v.toFixed(1);
-    el.innerHTML = `<div class="card-head"><div><h2>Your taste map</h2><p class="note">The ${N} people you've watched most, linked when they're in the same title · hover to light up their links, click to open their page</p></div></div>
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Taste map of ${N} people">
-      ${E.map(({ a, b, w }) => `<line class="tm-e" data-a="${a}" data-b="${b}" x1="${f1(P[a].x)}" y1="${f1(P[a].y)}" x2="${f1(P[b].x)}" y2="${f1(P[b].y)}" stroke-width="${Math.min(4, w)}"/>`).join("")}
-      ${top.map(([n, c], k) => `<g class="tm-n" data-k="${k}" data-who="${esc(n)}" tabindex="0" role="button" aria-label="${esc(n)}, ${c} titles"><title>${esc(n)} · ${c} titles</title>
-        <circle cx="${f1(P[k].x)}" cy="${f1(P[k].y)}" r="${f1(R(k))}" fill="${dir.has(n) ? "#378ADD" : "#E24B4A"}"/>
-        <text class="${lbl.has(n) ? "" : "lo"}" x="${f1(P[k].x)}" y="${f1(P[k].y + R(k) + 13)}">${esc(n)}</text></g>`).join("")}</svg>
-      <div class="tm-key"><span><i style="background:#378ADD"></i>Director</span><span><i style="background:#E24B4A"></i>Actor</span><span>Bigger = in more of what you've watched · thicker line = more titles together</span></div>`;
-    el.hidden = false;
-    const svg = el.querySelector("svg");
-    const hl = k => {
-      svg.classList.toggle("hl", k != null); svg.querySelectorAll(".on").forEach(x => x.classList.remove("on")); if (k == null) return;
-      svg.querySelector(`.tm-n[data-k="${k}"]`).classList.add("on");
-      svg.querySelectorAll(`.tm-e[data-a="${k}"], .tm-e[data-b="${k}"]`).forEach(l => { l.classList.add("on"); svg.querySelector(`.tm-n[data-k="${l.dataset.a == k ? l.dataset.b : l.dataset.a}"]`).classList.add("on"); });
-    };
-    svg.querySelectorAll(".tm-n").forEach(g => {
-      g.onmouseenter = g.onfocus = () => hl(g.dataset.k); g.onmouseleave = g.onblur = () => hl(null);
-      g.onclick = e => { e.stopPropagation(); openPerson(g.dataset.who); };
-      g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPerson(g.dataset.who); } };
-    });
-  };
-  el.hidden = false; if (!el.innerHTML) el.innerHTML = `<div class="card-head"><div><h2>Your taste map</h2></div></div>`;
-  if (tmapObs) tmapObs.disconnect();
-  tmapObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { tmapObs.disconnect(); draw(); } }, { rootMargin: "200px" });
-  tmapObs.observe(el);
 }
 
 // ---------- Shelf view: movies as DVD spines on a shelf, one shelf per month ----------
