@@ -2421,21 +2421,6 @@
    "imdb": "tt2222352"
   },
   {
-   "tmdb": "94813",
-   "title": "The Devil Next Door",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/sLv7OzCqqCoMG2l464BNXhwni3q.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11165002"
-  },
-  {
    "tmdb": "81355",
    "title": "When They See Us",
    "type": "TV",
@@ -3771,52 +3756,6 @@
    "imdb": "tt15101670"
   },
   {
-   "tmdb": "35370",
-   "title": "Face Off",
-   "type": "TV",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/rlEzwvdlBJ0PvUVr4nzZbau9yKX.jpg",
-   "date": "2026-12-14",
-   "of": 13,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "YouTube TV",
-    "Fandango at Home Free"
-   ],
-   "imdb": "tt1663641"
-  },
-  {
-   "tmdb": "70573",
-   "title": "GLOW",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/aqQlgRgUwVTfbdxe33vfDEMiCa2.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5770786"
-  },
-  {
-   "tmdb": "106308",
-   "title": "Somebody Somewhere",
-   "type": "TV",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/1GkoExnlnyTcyGWIoHA4YG8mysc.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "HBO Max"
-   ],
-   "imdb": "tt12759100"
-  },
-  {
    "tmdb": "76386",
    "title": "Ultraviolet",
    "type": "TV",
@@ -3827,21 +3766,6 @@
    "of_d": "2026-12-16",
    "s_d": "2026-12-18",
    "imdb": "tt7514746"
-  },
-  {
-   "tmdb": "96777",
-   "title": "The Silent Sea",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/fFT0IgqtCOks4munDTxQwkvNJkd.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11570202"
   },
   {
    "tmdb": "127529",
@@ -3886,7 +3810,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt16969708"
+   "imdb": "tt16969708",
+   "rating": 7.0
   },
   {
    "tmdb": "62884",
@@ -3910,7 +3835,8 @@
     "Pluto TV",
     "Tubi"
    ],
-   "imdb": "tt4680444"
+   "imdb": "tt4680444",
+   "rating": 8.0
   },
   {
    "tmdb": "70830",
@@ -3926,7 +3852,8 @@
     "Netflix",
     "HBO Max"
    ],
-   "imdb": "tt6963504"
+   "imdb": "tt6963504",
+   "rating": 8.0
   },
   {
    "tmdb": "52268",
@@ -3942,7 +3869,8 @@
     "Britbox",
     "BritBox"
    ],
-   "imdb": "tt3063454"
+   "imdb": "tt3063454",
+   "rating": 8.0
   },
   {
    "tmdb": "2490",
@@ -3964,22 +3892,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt0487831"
-  },
-  {
-   "tmdb": "123446",
-   "title": "The Great Jahy Will Not Be Defeated!",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/9hrlzVgSK0y2sA6Q3Nk8oSOIYUD.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Crunchyroll"
-   ],
-   "imdb": "tt14470072"
+   "imdb": "tt0487831",
+   "rating": 8.0
   },
   {
    "tmdb": "242073",
