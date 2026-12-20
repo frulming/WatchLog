@@ -3896,21 +3896,6 @@
    "rating": 8.0
   },
   {
-   "tmdb": "242073",
-   "title": "Kübra",
-   "type": "TV",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/amlpVWYgv1KXiFfZKvY2t0fqvMf.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt26760483"
-  },
-  {
    "tmdb": "72710",
    "title": "The Continental: From the World of John Wick",
    "type": "TV",
