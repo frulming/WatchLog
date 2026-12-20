@@ -3908,7 +3908,8 @@
    "s": [
     "Peacock"
    ],
-   "imdb": "tt6486762"
+   "imdb": "tt6486762",
+   "rating": 7.0
   },
   {
    "tmdb": "137893",
@@ -3926,32 +3927,6 @@
    "imdb": "tt15837600"
   },
   {
-   "tmdb": "79033",
-   "title": "High Score",
-   "type": "TV",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/5NYXyNKU9GyyTCsY7qIPSeeW0FH.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18"
-  },
-  {
-   "tmdb": "79410",
-   "title": "After Life",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/6eJf4h9XcvqK64vbx27EFlLVURm.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8398600"
-  },
-  {
    "tmdb": "227004",
    "title": "The Brothers Sun",
    "type": "TV",
@@ -3964,7 +3939,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt17632862"
+   "imdb": "tt17632862",
+   "rating": 7.0
   },
   {
    "tmdb": "112162",
