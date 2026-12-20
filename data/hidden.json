@@ -2627,22 +2627,6 @@
    "rating": 8.0
   },
   {
-   "tmdb": "79746",
-   "title": "Explained",
-   "type": "TV",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/4iiV2Fh4EA5of5B9Wtgllu0WDWA.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Tubi"
-   ],
-   "imdb": "tt8005374"
-  },
-  {
    "tmdb": "87083",
    "title": "Formula 1: Drive to Survive",
    "type": "TV",
@@ -2950,18 +2934,6 @@
     "Hoopla"
    ],
    "imdb": "tt9100822"
-  },
-  {
-   "tmdb": "66357",
-   "title": "Secret City",
-   "type": "TV",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/c8MWyp6WuA3QT1WwTc3SmASEhN2.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "imdb": "tt4976512"
   },
   {
    "tmdb": "98537",
