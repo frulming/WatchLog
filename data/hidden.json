@@ -6743,22 +6743,6 @@
    "imdb": "tt0132347"
   },
   {
-   "tmdb": "16311",
-   "title": "The Hard Word",
-   "type": "Movie",
-   "year": "2002",
-   "poster": "https://image.tmdb.org/t/p/w342/c6QRglUdMJfWPQrjb9tqKK2EwUU.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Lionsgate+",
-    "Starz",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt0280490"
-  },
-  {
    "tmdb": "135647",
    "title": "The Details",
    "type": "Movie",
@@ -6773,20 +6757,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1433207"
-  },
-  {
-   "tmdb": "132185",
-   "title": "Two Days In April",
-   "type": "Movie",
-   "year": "2007",
-   "poster": "https://image.tmdb.org/t/p/w342/hckcwjFEHJeZaZHsVneG0hD77qT.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Kanopy"
-   ],
-   "imdb": "tt0970965"
+   "imdb": "tt1433207",
+   "rating": 8.0
   },
   {
    "tmdb": "76493",
@@ -6799,7 +6771,8 @@
    "s": [
     "Hoopla"
    ],
-   "imdb": "tt1645170"
+   "imdb": "tt1645170",
+   "rating": 8.0
   },
   {
    "tmdb": "290",
@@ -6812,7 +6785,8 @@
    "s": [
     "Hoopla"
    ],
-   "imdb": "tt0101410"
+   "imdb": "tt0101410",
+   "rating": 10.0
   },
   {
    "tmdb": "22970",
@@ -6827,7 +6801,8 @@
     "Kanopy",
     "The Roku Channel"
    ],
-   "imdb": "tt1259521"
+   "imdb": "tt1259521",
+   "rating": 8.0
   },
   {
    "tmdb": "112090",
@@ -6837,7 +6812,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/8YE4OfV1sHketYGy78AOCMI7j7T.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt1368440"
+   "imdb": "tt1368440",
+   "rating": 6.0
   },
   {
    "tmdb": "76163",
@@ -6850,34 +6826,8 @@
    "s": [
     "MovieSphere+"
    ],
-   "imdb": "tt1764651"
-  },
-  {
-   "tmdb": "33427",
-   "title": "LEGO: The Adventures of Clutch Powers",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/sa9UQfzagl6VjSwkoknZcqfeWQE.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1587414"
-  },
-  {
-   "tmdb": "116613",
-   "title": "The Sweeney",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/nwGo7AoYXG4C03wbyfdeYvcVbnV.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "MovieSphere+",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt0857190"
+   "imdb": "tt1764651",
+   "rating": 6.0
   },
   {
    "tmdb": "13554",
@@ -6895,7 +6845,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt0095082"
+   "imdb": "tt0095082",
+   "rating": 8.0
   },
   {
    "tmdb": "72843",
@@ -6928,21 +6879,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0270288"
-  },
-  {
-   "tmdb": "55632",
-   "title": "Peep World",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/eFXPjkMKNA7MZAqpaeNv6vaoPX2.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Paramount+"
-   ],
-   "imdb": "tt1103273"
+   "imdb": "tt0270288",
+   "rating": 7.0
   },
   {
    "tmdb": "77597",
@@ -6961,7 +6899,8 @@
     "Cineverse",
     "Tubi"
    ],
-   "imdb": "tt1276475"
+   "imdb": "tt1276475",
+   "rating": 6.0
   },
   {
    "tmdb": "9012",
@@ -6976,26 +6915,8 @@
     "Paramount+",
     "Pluto TV"
    ],
-   "imdb": "tt0322802"
-  },
-  {
-   "tmdb": "27231",
-   "title": "Colin",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/o2n6IfxHoBSFmvKd7R04qFTF5eG.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Fawesome",
-    "YOW.tv",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Plex",
-    "Cineverse",
-    "Tubi"
-   ],
-   "imdb": "tt1278322"
+   "imdb": "tt0322802",
+   "rating": 7.0
   },
   {
    "tmdb": "10358",
@@ -7010,7 +6931,8 @@
     "Fawesome",
     "Tubi"
    ],
-   "imdb": "tt1007028"
+   "imdb": "tt1007028",
+   "rating": 6.0
   },
   {
    "tmdb": "8068",
@@ -7023,7 +6945,8 @@
    "s": [
     "Plex"
    ],
-   "imdb": "tt0112851"
+   "imdb": "tt0112851",
+   "rating": 7.0
   },
   {
    "tmdb": "10159",
@@ -7038,7 +6961,8 @@
     "fuboTV",
     "Starz"
    ],
-   "imdb": "tt0327850"
+   "imdb": "tt0327850",
+   "rating": 6.0
   },
   {
    "tmdb": "150",
@@ -7071,16 +6995,6 @@
    "imdb": "tt0462200"
   },
   {
-   "tmdb": "40658",
-   "title": "Starsuckers",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/1z05uhHmSdXV8LGM8DPnBkf86DU.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1510934"
-  },
-  {
    "tmdb": "49021",
    "title": "Killer Elite",
    "type": "Movie",
@@ -7101,7 +7015,8 @@
     "Xumo Play",
     "Tubi"
    ],
-   "imdb": "tt1448755"
+   "imdb": "tt1448755",
+   "rating": 7.0
   },
   {
    "tmdb": "37861",
@@ -7117,7 +7032,8 @@
     "Kanopy",
     "Plex"
    ],
-   "imdb": "tt0862467"
+   "imdb": "tt0862467",
+   "rating": 8.0
   },
   {
    "tmdb": "29917",
@@ -7135,7 +7051,8 @@
     "Kanopy",
     "Tubi"
    ],
-   "imdb": "tt1258197"
+   "imdb": "tt1258197",
+   "rating": 7.0
   },
   {
    "tmdb": "107811",
@@ -7148,16 +7065,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt1711425"
-  },
-  {
-   "tmdb": "1526900",
-   "title": "Burke and Hare: The Musical",
-   "type": "Movie",
-   "year": "1997",
-   "poster": "https://image.tmdb.org/t/p/w342/p7CJTIy8k6YXnagqr3Gibp5HYG5.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18"
+   "imdb": "tt1711425",
+   "rating": 6.0
   },
   {
    "tmdb": "100",
@@ -7167,7 +7076,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/6pJB2t3MbQUy9m5pFIBHXLqnqNd.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0120735"
+   "imdb": "tt0120735",
+   "rating": 9.0
   },
   {
    "tmdb": "36800",
@@ -7181,7 +7091,8 @@
     "fuboTV",
     "Kanopy"
    ],
-   "imdb": "tt0985058"
+   "imdb": "tt0985058",
+   "rating": 10.0
   },
   {
    "tmdb": "84336",
