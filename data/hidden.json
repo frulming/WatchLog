@@ -5631,7 +5631,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt47021035"
+   "imdb": "tt47021035",
+   "rating": 10.0
   },
   {
    "tmdb": "251941",
@@ -5650,7 +5651,12 @@
     "YouTube TV",
     "NBC"
    ],
-   "imdb": "tt21433690"
+   "imdb": "tt21433690",
+   "seasons": [
+    1,
+    2
+   ],
+   "rating": 8.0
   },
   {
    "tmdb": "300523",
@@ -5665,7 +5671,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt38336631"
+   "imdb": "tt38336631",
+   "rating": 5.0
   },
   {
    "tmdb": "71912",
@@ -5785,16 +5792,6 @@
    "s_d": "2026-12-18"
   },
   {
-   "tmdb": "324140",
-   "title": "Saturday Night Live: The Best of Chris Rock",
-   "type": "Movie",
-   "year": "1999",
-   "poster": "https://image.tmdb.org/t/p/w342/bX8MwPg2WTYk7LhJSHdK3bmNEI3.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt0255574"
-  },
-  {
    "tmdb": "45269",
    "title": "The King's Speech",
    "type": "Movie",
@@ -5809,7 +5806,8 @@
     "Lionsgate+",
     "Wonder Project"
    ],
-   "imdb": "tt1504320"
+   "imdb": "tt1504320",
+   "rating": 6.0
   },
   {
    "tmdb": "44826",
@@ -5910,7 +5908,8 @@
     "MGM+",
     "Philo"
    ],
-   "imdb": "tt0372588"
+   "imdb": "tt0372588",
+   "rating": 10.0
   },
   {
    "tmdb": "103269",
@@ -5923,7 +5922,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt2224455"
+   "imdb": "tt2224455",
+   "rating": 7.0
   },
   {
    "tmdb": "1018",
@@ -5934,22 +5934,6 @@
    "date": "2026-12-14",
    "s_d": "2026-12-18",
    "imdb": "tt0166924"
-  },
-  {
-   "tmdb": "45650",
-   "title": "The Hole",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/tQMxsrsVtpB2D2n01nUqgOMmSWD.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Fawesome",
-    "The Roku Channel",
-    "YouTube Free"
-   ],
-   "imdb": "tt1085779"
   },
   {
    "tmdb": "54110",
@@ -5972,15 +5956,6 @@
    "imdb": "tt1822239"
   },
   {
-   "tmdb": "400538",
-   "title": "The Spy Factory: Nova",
-   "type": "Movie",
-   "year": "",
-   "poster": "",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18"
-  },
-  {
    "tmdb": "8292",
    "title": "Four Brothers",
    "type": "Movie",
@@ -5994,24 +5969,8 @@
     "Hoopla",
     "YouTube Free"
    ],
-   "imdb": "tt0430105"
-  },
-  {
-   "tmdb": "22073",
-   "title": "Hoodlum",
-   "type": "Movie",
-   "year": "1997",
-   "poster": "https://image.tmdb.org/t/p/w342/hZrwqVXLyxxsNJHVc6bJKSUDkXA.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "MGM+",
-    "Philo",
-    "YouTube Free",
-    "Tubi"
-   ],
-   "imdb": "tt0119311"
+   "imdb": "tt0430105",
+   "rating": 6.0
   },
   {
    "tmdb": "43641",
