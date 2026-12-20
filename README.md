@@ -168,8 +168,7 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Poster colors and tilt | The details panel picks up the poster's main color (a glow, the poster's shadow and the main button), worked out in your browser. On a computer, posters tilt slightly toward the pointer. |
 | Ticket stub | Logging a movie or a season with a date prints a ticket stub at the bottom for 8.5 seconds: title, date, seat (where you watched it), your stars and its number for the year. Theater logs get a red one with a punched hole. To Watch adds still get the VHS GIF. |
 | Your year, Wrapped | From December (or any past year), **▶ 2026 Wrapped** in the year banner opens tap-through cards: hours, movies and seasons, biggest month, director of the year, top genre, the one you loved more than IMDb did, your go-to service, and your year in four posters. Tap right/left (or ←/→), hold to pause. |
-| Watch days | A heatmap of the year on Overview, one square per day; hover for what you watched, click to open it. |
-| Ticket box | Overview keeps a stub for everything you logged this year. **Open the box** to flip through them by month; theater ones are red. |
+| Ticket chest | Overview → Ticket chest: a pixel-art treasure chest with your stub count for the year. Click it (or Tab + Enter) and the lid swings open with light beams and sparkles, stubs fly out, then all your tickets appear by month. The chest closes again when you close the window. |
 | Coming soon countdowns | Each upcoming title shows "in 6 days" (red in release week) and a 📅 button that saves the release day to your calendar (.ics). Titles stay a week after release as **Out now 🎉**. |
 | Theater mode | When a trailer plays, the page goes dark and your posters drift slowly behind it. |
 | Pick for me reel | The 🎲 picker spins like a slot machine and the winner pops in a gold frame. |
@@ -181,7 +180,6 @@ Dates are `YYYY-MM-DD`. Both files can be downloaded, edited in a spreadsheet, a
 | Quieter To Watch rows | On a computer, ☆ / Watched it / ✎ only show when you hover a row (a ★ Next up star always shows). |
 | Watched on breakdown | Overview → Breakdown has a **Watched on** chart (All / Movies / TV) of the titles where you recorded Watched on when logging; titles without it aren't counted. Hover a bar for hours; click it for the titles. |
 | Where you watched it | Each line in a title's **Your history** ends with where you watched it ("on Hulu", "🎟 in theaters") when you recorded Watched on. |
-| Your year in color | Overview strip of every poster's main color in the order you watched; hover for the title, click to open. Colors are worked out in your browser once and remembered. |
 | Shelf view | ▦ menu → 📚 Shelf on Movies / TV: titles as DVD spines (colored by poster, taller = longer) on a shelf per month. Hover pulls a spine out and shows the cover. |
 | Couch mode | To Watch → ⋯ → 📺 Couch mode: full screen, big posters, rows for Next up, To Watch, Suggested and New this week. Arrow keys move, ↵ plays the trailer, i opens details, Esc exits. |
 | Person pages | Your average for them, your favorite of theirs, what to watch next, and a timeline of their work (filled = seen, gold = your favorite). |

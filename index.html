@@ -1679,14 +1679,30 @@
   .wr-foot { font-size: 13px !important; opacity: .6 !important; }
   .wr-x { position: absolute; top: 4px; right: 6px; z-index: 4; color: #fff; }
   .wr-nav { position: absolute; top: 40px; bottom: 0; z-index: 2; background: none; border: 0; cursor: pointer; } .wr-nav.prev { left: 0; width: 30%; } .wr-nav.next { right: 0; width: 70%; }
-  .heat-scroll { overflow-x: auto; padding-bottom: 4px; }
-  .heat-grid { display: grid; grid-template-rows: repeat(7, 12px); grid-auto-flow: column; grid-auto-columns: 12px; gap: 3px; width: max-content; }
-  .heat-grid > *, .heat-key i { width: 12px; height: 12px; border-radius: 3px; border: 0; padding: 0; display: inline-block; }
-  .h0 { background: var(--border); } .h1 { background: color-mix(in srgb, var(--series-1) 40%, transparent); } .h2 { background: color-mix(in srgb, var(--series-1) 70%, transparent); } .h3 { background: var(--series-1); }
-  .hx { visibility: hidden; } .hf { background: transparent; outline: 1px dashed var(--border); outline-offset: -1px; }
-  .heat-grid button { cursor: pointer; } .heat-grid button:hover { outline: 2px solid var(--text-primary); }
-  .heat-key { display: inline-flex; align-items: center; gap: 3px; } .heat-key i { width: 10px; height: 10px; }
   .tbox-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  /* Ticket chest (Overview): click the pixel chest, it opens, stubs fly out, then the tickets appear */
+  .tchest { position: relative; width: 180px; height: 215px; flex: none; cursor: pointer; border: 0; background: none; padding: 0; border-radius: 12px; }
+  .tchest:focus-visible { outline: 2px solid var(--series-1); outline-offset: 4px; }
+  .tc-box { position: absolute; left: 25px; bottom: 8px; width: 130px; }
+  .tc-box svg { display: block; width: 130px; height: auto; shape-rendering: crispEdges; }
+  .tc-lid { position: absolute; left: 0; bottom: 59px; width: 130px; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+  .tchest:hover .tc-lid { transform: translateY(-3px) rotate(-2deg); }
+  .tchest.open .tc-lid { transform: perspective(300px) rotateX(-110deg) translateY(-6px); }
+  .tc-beams { position: absolute; left: 50%; bottom: 66px; width: 210px; height: 180px; margin-left: -105px; opacity: 0; pointer-events: none; transition: opacity .3s .25s;
+    background: conic-gradient(from 180deg at 50% 100%, transparent 0 120deg, rgba(255,220,120,.55) 135deg, transparent 145deg, rgba(255,220,120,.45) 165deg, transparent 175deg,
+      rgba(255,220,120,.55) 190deg, transparent 200deg, rgba(255,220,120,.45) 215deg, transparent 225deg, transparent 360deg);
+    -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); }
+  .tchest.open .tc-beams { opacity: 1; animation: tc-pulse 1.2s .5s infinite alternate; }
+  @keyframes tc-pulse { to { opacity: .6; } }
+  .tc-tk { position: absolute; left: 70px; bottom: 66px; width: 42px; height: 21px; background: #FAEEDA; border-right: 6px solid #FAC775; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,.3); opacity: 0; }
+  .tc-tk.r { background: #FCEBEB; border-right-color: #F7C1C1; }
+  .tchest.open .tc-tk { animation: tc-fly .9s var(--d) cubic-bezier(.2,.8,.3,1) forwards; }
+  @keyframes tc-fly { 0% { opacity: 0; transform: translate(0, 20px); } 30% { opacity: 1; } 100% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+  .tc-sp { position: absolute; width: 4px; height: 4px; background: #FFE08A; opacity: 0; }
+  .tchest.open .tc-sp { animation: tc-spk .8s var(--d) steps(4) forwards; }
+  @keyframes tc-spk { 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
+  @media (prefers-reduced-motion: reduce) { .tc-lid, .tchest.open .tc-tk, .tchest.open .tc-sp, .tchest.open .tc-beams { transition: none; animation: none; } }
+
   .tbox-stack { position: relative; width: 250px; height: 110px; flex: none; }
   .tbox-s { position: absolute; left: 0; top: 14px; width: 230px; } .tbox-s.s0 { transform: rotate(-7deg); left: 0; } .tbox-s.s1 { transform: rotate(3deg); left: 10px; top: 6px; } .tbox-s.s2 { transform: rotate(-1deg); left: 20px; top: 10px; }
   .mstub { display: flex; width: 100%; border: 0; padding: 0; border-radius: 7px; overflow: hidden; background: #FAEEDA; color: #412402; font-family: var(--font-mono, ui-monospace, Menlo, monospace); text-align: left; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
@@ -1757,11 +1773,6 @@
   .bar.thr { background: #A32D2D; }
   .dt-on { color: var(--text-secondary); }
 
-  /* year in color */
-  .ycol-strip { display: flex; height: 64px; border-radius: 8px; overflow: hidden; }
-  .ycol-strip .yc { flex: 1 1 0; min-width: 1px; border: 0; padding: 0; cursor: pointer; transition: transform .12s, flex-grow .12s; }
-  .ycol-strip .yc:hover { flex-grow: 6; transform: scaleY(1.06); }
-  .ycol-m { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
   /* shelf */
   #list-grid.shelf-mode { display: block; }
   .shelf-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 3px; padding: 14px 12px 0; margin: 6px 0 0; border-radius: 8px 8px 0 0;
@@ -2083,8 +2094,6 @@
   <section class="card" id="jfq" hidden></section>
   <section class="card favs" id="favs" hidden></section>
   <section class="ov-tiles" id="ov-tiles" hidden></section>
-  <section class="card heat" id="heat" hidden></section>
-  <section class="card ycol" id="ycolor" hidden></section>
   <section class="card tbox" id="tickets" hidden></section>
   <div id="ov-hold" hidden></div>
   <section class="card summary" id="summary">
@@ -3136,8 +3145,8 @@ function render() {
 
   if (state.view === "overview" && ovOpenFromUrl) { const k = ovOpenFromUrl; ovOpenFromUrl = ""; if (OV_TILES.some(t => t.k === k)) ovSetOpen(k, true); }
   if (state.view === "movies" || state.view === "tv") { renderUnrated(); renderHidSecs(); }
-  $("#heat").hidden = $("#tickets").hidden = $("#ycolor").hidden = state.view !== "overview";
-  if (state.view === "overview") { renderHeat(); renderTicketBox(); renderYearColor(); }
+  $("#tickets").hidden = state.view !== "overview";
+  if (state.view === "overview") { renderTicketBox(); }
   if (state.view === "overview") { renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); renderOvTiles(); }
   if (state.view === "overview" && ovOpen === "charts") {        // Breakdown charts: only built while that tile is open
     const panels = $("#panels");
@@ -3624,34 +3633,6 @@ function openWrapped(y) {
   d.showModal(); show(0);
 }
 
-// ---------- Watch-day heatmap (Overview) ----------
-let heatKey = "";
-const HEAT_FMT = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" });
-function renderHeat() {
-  const el = $("#heat"), y = state.year;
-  const days = new Map();
-  for (const i of [...movies, ...seasons]) if (i.date && i.date.getFullYear() === y && (i.kind !== "season" || i.state === "Finished")) {
-    const k = isoOf(i.date); if (!days.has(k)) days.set(k, []); days.get(k).push(i);
-  }
-  const key = y + "|" + [...days.keys()].length + "|" + movies.length + "|" + seasons.length;
-  if (key === heatKey && el.innerHTML) return;
-  heatKey = key;
-  if (!days.size) { el.hidden = true; return; }
-  const start = new Date(y, 0, 1), lead = start.getDay(), now = new Date(), cells = [];
-  for (let k = 0; k < lead; k++) cells.push(`<i class="hx"></i>`);
-  const n = (new Date(y + 1, 0, 1) - start) / 864e5;
-  for (let k = 0; k < n; k++) {
-    const d = new Date(y, 0, 1 + k), iso = isoOf(d), l = days.get(iso) || [];
-    if (d > now) { cells.push(`<i class="hf"></i>`); continue; }
-    const lv = Math.min(3, l.length), t = `${HEAT_FMT.format(d)}${l.length ? " · " + l.map(i => i.kind === "season" ? `${i.title} S${i.season}` : i.title).join(", ") : " · nothing"}`;
-    cells.push(l.length ? `<button type="button" class="h${lv}" title="${esc(t)}" ${openAttrs(l[0])}></button>` : `<i class="h0" title="${esc(t)}"></i>`);
-  }
-  const active = [...days.keys()].length;
-  el.innerHTML = `<div class="card-head"><div><h2>Watch days</h2><p class="note">${plural(active, "day")} with something watched in ${y}</p></div>
-    <span class="heat-key tiny">less <i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i> more</span></div>
-    <div class="heat-scroll"><div class="heat-grid">${cells.join("")}</div></div>`;
-}
-
 // ---------- Ticket box (Overview): a stub for everything logged this year ----------
 function stubHTML(i, n, big) {
   const theater = /theat|cinema/i.test(i.on || ""), name = i.kind === "season" ? `${i.title} · S${i.season}` : i.title;
@@ -3670,21 +3651,30 @@ function renderTicketBox() {
   if (key === tboxKey && el.innerHTML) return;
   tboxKey = key;
   if (!list.length) { el.hidden = true; return; }
-  const last = list.slice(-3);
-  el.innerHTML = `<div class="tbox-row"><div class="tbox-stack">${last.map((i, k) => `<div class="tbox-s s${k}">${stubHTML(i, list.length - last.length + k + 1)}</div>`).join("")}</div>
-    <div><h2>Ticket box</h2><p class="note">${plural(list.length, "stub")} from ${y}${list.some(i => /theat|cinema/i.test(i.on || "")) ? `, ${list.filter(i => /theat|cinema/i.test(i.on || "")).length} from the theater` : ""}</p>
-    <button class="btn" type="button" id="tbox-open">Open the box</button></div></div>`;
-  $("#tbox-open").onclick = () => openTicketBox(y);
+  const th = list.filter(i => /theat|cinema/i.test(i.on || "")).length;
+  const tks = [[-66, -92, -18, .35], [-8, -112, 6, .45, 1], [48, -96, 16, .55], [-38, -58, -8, .65], [28, -62, 10, .75, 1]]
+    .map(([x, yy, r, d, red]) => `<span class="tc-tk${red ? " r" : ""}" style="--x:${x}px;--y:${yy}px;--r:${r}deg;--d:${d}s"></span>`).join("");
+  el.innerHTML = `<div class="tbox-row"><button type="button" class="tchest" id="tbox-open" aria-label="Open the ticket chest: ${plural(list.length, "stub")} from ${y}" title="Open the chest">
+      <span class="tc-beams"></span>${tks}<span class="tc-sp" style="left:55px;bottom:86px;--d:.4s"></span><span class="tc-sp" style="left:120px;bottom:96px;--d:.5s"></span><span class="tc-sp" style="left:88px;bottom:116px;--d:.6s"></span>
+      <span class="tc-box"><svg viewBox="0 0 28 13" aria-hidden="true"><rect width="28" height="13" fill="#2a1608"/><rect x="1" y="1" width="26" height="11" fill="#8a4a1c"/><rect x="1" y="1" width="26" height="2" fill="#a85e26"/><rect x="1" y="5" width="26" height="1" fill="#6b3812"/><rect x="1" y="9" width="26" height="1" fill="#6b3812"/><rect x="3" width="2" height="13" fill="#3a3a44"/><rect x="23" width="2" height="13" fill="#3a3a44"/><rect x="12" width="4" height="5" fill="#e0a020"/><rect x="13" y="1" width="2" height="3" fill="#ffd25a"/><rect x="13" y="3" width="2" height="1" fill="#2a1608"/></svg>
+        <span class="tc-lid"><svg viewBox="0 0 28 10" aria-hidden="true"><rect y="2" width="28" height="8" fill="#2a1608"/><rect x="2" width="24" height="3" fill="#2a1608"/><rect x="1" y="3" width="26" height="6" fill="#8a4a1c"/><rect x="3" y="1" width="22" height="2" fill="#a85e26"/><rect x="1" y="6" width="26" height="1" fill="#6b3812"/><rect x="3" y="1" width="2" height="9" fill="#3a3a44"/><rect x="23" y="1" width="2" height="9" fill="#3a3a44"/><rect x="12" y="7" width="4" height="3" fill="#e0a020"/><rect x="13" y="8" width="2" height="1" fill="#ffd25a"/></svg></span></span></button>
+    <div><h2>Ticket chest</h2><p class="note">${plural(list.length, "stub")} from ${y}${th ? `, ${th} from the theater` : ""}</p><p class="tiny">Click the chest to open it</p></div></div>`;
+  $("#tbox-open").onclick = e => {
+    const c = e.currentTarget; if (c.classList.contains("open")) return;
+    if (reduceMotion()) { openTicketBox(y); return; }
+    c.classList.add("open"); setTimeout(() => openTicketBox(y), 1050);
+  };
 }
 function openTicketBox(y) {
   const list = yearStubs(y), MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const byM = new Map();
   list.forEach((i, k) => { const m = i.date.getMonth(); if (!byM.has(m)) byM.set(m, []); byM.get(m).push(stubHTML(i, k + 1)); });
-  $("#tb-title").textContent = `Ticket box · ${y}`;
+  $("#tb-title").textContent = `Ticket chest · ${y}`;
   $("#tb-body").innerHTML = [...byM].reverse().map(([m, h]) => `<h3 class="tb-m">${MONTHS[m]} <small>· ${h.length}</small></h3><div class="tb-grid">${h.reverse().join("")}</div>`).join("");
   $("#ticketbox").showModal(); $("#tb-body").scrollTop = 0;
 }
 $("#ticketbox").querySelector("[data-tbclose]").onclick = () => $("#ticketbox").close();
+$("#ticketbox").addEventListener("close", () => { const c = $("#tbox-open"); if (c) c.classList.remove("open"); });   // the chest closes with the window
 $("#ticketbox").addEventListener("click", e => { if (e.target === $("#ticketbox")) $("#ticketbox").close(); });
 
 // ---------- Seasonal touches ----------
@@ -3794,25 +3784,6 @@ function heartBurst(el, on) {
 
 
 
-
-// ---------- Your year in color: one stripe per title, from its poster, in watch order ----------
-let ycolKey = "", ycolObs = null;
-function renderYearColor() {
-  const el = $("#ycolor"), y = state.year;
-  const list = yearStubs(y).filter(i => posterOk(i.poster));
-  const key = y + "|" + list.length;
-  if (key === ycolKey && el.innerHTML) return;
-  ycolKey = key;
-  if (list.length < 5) { el.hidden = true; return; }
-  const col = i => { const c = pcKnown(i.poster); return c ? `rgb(${c})` : c === "" ? "#555" : "var(--border)"; };
-  el.innerHTML = `<div class="card-head"><div><h2>Your ${y} in color</h2><p class="note">Every poster's main color, in the order you watched · hover for the title</p></div></div>
-    <div class="ycol-strip">${list.map(i => `<button type="button" class="yc" data-pc-url="${esc(i.poster)}" style="background:${col(i)}" title="${esc(`${i.date ? fmtDate(i.date) + " · " : ""}${i.kind === "season" ? `${i.title} S${i.season}` : i.title}${Number.isFinite(i.rating) ? " " + starsText(i.rating) : ""}`)}" ${openAttrs(i)}></button>`).join("")}</div>
-    <div class="ycol-m">${MONTHS.slice(0, 12).map(m => `<span>${m}</span>`).join("")}</div>`;
-  const fill = () => pcFill(list.map(i => i.poster), (u, c) => el.querySelectorAll(`[data-pc-url="${CSS.escape(u)}"]`).forEach(b => b.style.background = c ? `rgb(${c})` : "#555"));
-  if (ycolObs) ycolObs.disconnect();
-  ycolObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ycolObs.disconnect(); fill(); } }, { rootMargin: "200px" });
-  ycolObs.observe(el);
-}
 
 // ---------- Shelf view: movies as DVD spines on a shelf, one shelf per month ----------
 const hueOf = t => { let h = 0; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
