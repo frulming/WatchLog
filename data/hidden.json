@@ -2935,7 +2935,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10262630"
+   "imdb": "tt10262630",
+   "rating": 10.0
   },
   {
    "tmdb": "2316",
@@ -2968,7 +2969,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5363918"
+   "imdb": "tt5363918",
+   "rating": 6.0
   },
   {
    "tmdb": "96677",
@@ -3000,21 +3002,6 @@
    ],
    "imdb": "tt13651632",
    "rating": 8.0
-  },
-  {
-   "tmdb": "119337",
-   "title": "Murder Among the Mormons",
-   "type": "TV",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/l38W4H1oeuJiAi5ZCVokjwMAdyh.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13987620"
   },
   {
    "tmdb": "63926",
@@ -3734,38 +3721,8 @@
     "Hoopla",
     "Pluto TV"
    ],
-   "imdb": "tt1981558"
-  },
-  {
-   "tmdb": "71411",
-   "title": "El Chapo",
-   "type": "TV",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/3FzlvQ5Ea35Zdz71Ye7JSvB6VdB.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "REELZ+"
-   ],
-   "imdb": "tt6692188"
-  },
-  {
-   "tmdb": "231677",
-   "title": "GOOD NIGHT WORLD",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/k91PSMjahbvSOIJ1oB9BxjFDDRH.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt28521881"
+   "imdb": "tt1981558",
+   "rating": 10.0
   },
   {
    "tmdb": "233629",
@@ -3780,22 +3737,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt18347622"
-  },
-  {
-   "tmdb": "91997",
-   "title": "PLUTO",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/agf5sETjlO35s3EDA7wwGliZ5UW.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt26737616"
+   "imdb": "tt18347622",
+   "rating": 7.0
   },
   {
    "tmdb": "216572",
