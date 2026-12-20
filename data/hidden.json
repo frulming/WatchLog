@@ -2885,21 +2885,6 @@
    "rating": 5.0
   },
   {
-   "tmdb": "110115",
-   "title": "Good Morning, Verônica",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/pCjXfCDnbO46N0My7rJ23zQ5K1c.jpg",
-   "date": "2026-12-14",
-   "of": 3,
-   "of_d": "2026-12-15",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12987918"
-  },
-  {
    "tmdb": "72597",
    "title": "Manhunt",
    "type": "TV",
@@ -3652,21 +3637,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "93816",
-   "title": "Great Pretender",
-   "type": "TV",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/Ang6RR0n5a49lEsKRqQrmGyDekF.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11680468"
-  },
-  {
    "tmdb": "83880",
    "title": "Our Planet",
    "type": "TV",
@@ -3679,7 +3649,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9253866"
+   "imdb": "tt9253866",
+   "rating": 10.0
   },
   {
    "tmdb": "221300",
@@ -3694,22 +3665,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13064902"
-  },
-  {
-   "tmdb": "283387",
-   "title": "Everybody's Live with John Mulaney",
-   "type": "TV",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/c9hRxGJh6FjArAEpHnfk2IMkRkC.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt35630627"
+   "imdb": "tt13064902",
+   "rating": 7.0
   },
   {
    "tmdb": "93405",
@@ -3724,19 +3681,11 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10919420"
-  },
-  {
-   "tmdb": "87356",
-   "title": "Cheat",
-   "type": "TV",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/wRs2y3xWjdGhaNMo71PqxUvW26.jpg",
-   "date": "2026-12-14",
-   "of": 1,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "imdb": "tt9131136"
+   "imdb": "tt10919420",
+   "seasons": [
+    1
+   ],
+   "rating": 9.0
   },
   {
    "tmdb": "217945",
