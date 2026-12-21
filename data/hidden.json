@@ -10975,7 +10975,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/1wSJCiVCkoXzvO9X24IfjSHVpe0.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1681665"
+   "imdb": "tt1681665",
+   "rating": 6.0
   },
   {
    "tmdb": "9434",
@@ -10989,31 +10990,8 @@
     "Amazon Prime Video",
     "Hoopla"
    ],
-   "imdb": "tt0119229"
-  },
-  {
-   "tmdb": "189215",
-   "title": "The Untold History Of The United States",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/qGiBpv3qKlJtBHA17xymVdN3U44.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt1494191"
-  },
-  {
-   "tmdb": "278927",
-   "title": "The Jungle Book",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/2Epx7F9X7DrFptn4seqn4mzBVks.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Disney+",
-    "Xumo Play"
-   ],
-   "imdb": "tt3040964"
+   "imdb": "tt0119229",
+   "rating": 9.0
   },
   {
    "tmdb": "396830",
@@ -11023,7 +11001,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/g5yqtVWAWfIwTHWzKi9zKICUk4r.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt4356698"
+   "imdb": "tt4356698",
+   "rating": 10.0
   },
   {
    "tmdb": "374460",
@@ -11033,33 +11012,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/AocpjUgQ36xR4tHh0tpaY9Tx3HZ.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt5304980"
-  },
-  {
-   "tmdb": "429126",
-   "title": "Reggie Watts: Spatial",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/qijBsmr2rsP4Jad8IyDu1wtZ1ua.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5861260"
-  },
-  {
-   "tmdb": "425498",
-   "title": "Michael Che Matters",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/pr60Hn5pu5HMiHrj6xxC3ok1DY7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6209400"
+   "imdb": "tt5304980",
+   "rating": 10.0
   },
   {
    "tmdb": "334517",
@@ -11075,20 +11029,6 @@
    "imdb": "tt3922798"
   },
   {
-   "tmdb": "153518",
-   "title": "The Angry Birds Movie",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/iOH0fEFtV9z9rZp9zmBFGGeWicv.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Paramount+",
-    "YouTube Free"
-   ],
-   "imdb": "tt1985949"
-  },
-  {
    "tmdb": "756",
    "title": "Fantasia",
    "type": "Movie",
@@ -11099,17 +11039,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0032455"
-  },
-  {
-   "tmdb": "14609",
-   "title": "Ultimate Avengers: The Movie",
-   "type": "Movie",
-   "year": "2006",
-   "poster": "https://image.tmdb.org/t/p/w342/iMCkGHVrYRdqKROPRPmVaJVSlg3.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt0491703"
+   "imdb": "tt0032455",
+   "rating": 10.0
   },
   {
    "tmdb": "13647",
@@ -11119,7 +11050,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/eebNTSRa5Hh5skPKGdGJIJpo9Ls.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0903135"
+   "imdb": "tt0903135",
+   "rating": 9.0
   },
   {
    "tmdb": "30675",
@@ -11129,7 +11061,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/5wCzY3sAs6zHIzzHIcTKN2g0pu8.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1483025"
+   "imdb": "tt1483025",
+   "rating": 10.0
   },
   {
    "tmdb": "9802",
@@ -11142,17 +11075,8 @@
    "s": [
     "YouTube TV"
    ],
-   "imdb": "tt0117500"
-  },
-  {
-   "tmdb": "14611",
-   "title": "Ultimate Avengers 2",
-   "type": "Movie",
-   "year": "2006",
-   "poster": "https://image.tmdb.org/t/p/w342/sMFyYZR9krqcQC99G6jnb10Zv4P.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt0803093"
+   "imdb": "tt0117500",
+   "rating": 10.0
   },
   {
    "tmdb": "617126",
@@ -11165,7 +11089,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt10676052"
+   "imdb": "tt10676052",
+   "rating": 8.0
   },
   {
    "tmdb": "422153",
@@ -11178,35 +11103,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt6173902"
-  },
-  {
-   "tmdb": "710965",
-   "title": "Hitler's Riches",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/bTl9q18UjWapQP5vamp3swit67N.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "fuboTV",
-    "Paramount+"
-   ],
-   "imdb": "tt5184530"
-  },
-  {
-   "tmdb": "300424",
-   "title": "LEGO DC Comics Super Heroes: Batman Be-Leaguered",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/7JmTzxQx78PfRKVuQjpG80jjXoM.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Peacock",
-    "Tubi"
-   ],
-   "imdb": "tt4189294"
+   "imdb": "tt6173902",
+   "rating": 6.0
   },
   {
    "tmdb": "616",
@@ -11220,7 +11118,8 @@
     "Apple TV+",
     "VIX"
    ],
-   "imdb": "tt0325710"
+   "imdb": "tt0325710",
+   "rating": 8.0
   },
   {
    "tmdb": "4944",
@@ -11230,7 +11129,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/jdwSkQu3XirmX18MNj8CqFWsCk.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0887883"
+   "imdb": "tt0887883",
+   "rating": 10.0
   },
   {
    "tmdb": "13811",
