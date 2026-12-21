@@ -8394,7 +8394,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0469021"
+   "imdb": "tt0469021",
+   "rating": 8.0
   },
   {
    "tmdb": "19901",
@@ -8579,20 +8580,8 @@
    "s": [
     "Hulu"
    ],
-   "imdb": "tt0359950"
-  },
-  {
-   "tmdb": "88005",
-   "title": "Seeking a Friend for the End of the World",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/rBbCwFLyt7Q25yaw2bEOQh7RMG1.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "YouTube Free"
-   ],
-   "imdb": "tt1307068"
+   "imdb": "tt0359950",
+   "rating": 6.0
   },
   {
    "tmdb": "7443",
@@ -8606,7 +8595,8 @@
     "The Roku Channel",
     "YouTube Free"
    ],
-   "imdb": "tt0120630"
+   "imdb": "tt0120630",
+   "rating": 8.0
   },
   {
    "tmdb": "11543",
@@ -8622,7 +8612,8 @@
     "Paramount+",
     "Philo"
    ],
-   "imdb": "tt0116778"
+   "imdb": "tt0116778",
+   "rating": 10.0
   },
   {
    "tmdb": "65058",
@@ -8640,7 +8631,8 @@
     "Philo",
     "Fandango at Home Free"
    ],
-   "imdb": "tt1864288"
+   "imdb": "tt1864288",
+   "rating": 10.0
   },
   {
    "tmdb": "208134",
@@ -8654,7 +8646,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt3063516"
+   "imdb": "tt3063516",
+   "rating": 5.0
   },
   {
    "tmdb": "24428",
@@ -8667,21 +8660,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0848228"
-  },
-  {
-   "tmdb": "273641",
-   "title": "Jackass Presents: Bad Grandpa .5",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/4FBfykfsiFHp3EPlG1rH7S5XwF3.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Paramount+"
-   ],
-   "imdb": "tt3766424"
+   "imdb": "tt0848228",
+   "rating": 7.0
   },
   {
    "tmdb": "10634",
@@ -8696,7 +8676,8 @@
     "Vimeo",
     "Pluto TV"
    ],
-   "imdb": "tt0113118"
+   "imdb": "tt0113118",
+   "rating": 9.0
   },
   {
    "tmdb": "10426",
@@ -8709,7 +8690,8 @@
    "s": [
     "Peacock"
    ],
-   "imdb": "tt0293815"
+   "imdb": "tt0293815",
+   "rating": 8.0
   },
   {
    "tmdb": "6415",
@@ -8723,7 +8705,8 @@
     "Hoopla",
     "VIX"
    ],
-   "imdb": "tt0120188"
+   "imdb": "tt0120188",
+   "rating": 8.0
   },
   {
    "tmdb": "11679",
@@ -8739,7 +8722,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0329774"
+   "imdb": "tt0329774",
+   "rating": 6.0
   },
   {
    "tmdb": "146015",
@@ -8763,7 +8747,8 @@
     "Xumo Play",
     "Tubi"
    ],
-   "imdb": "tt1825157"
+   "imdb": "tt1825157",
+   "rating": 6.0
   },
   {
    "tmdb": "201086",
@@ -8780,7 +8765,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt2390237"
+   "imdb": "tt2390237",
+   "rating": 6.0
   },
   {
    "tmdb": "110146",
@@ -8800,7 +8786,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt1673697"
+   "imdb": "tt1673697",
+   "rating": 6.0
   },
   {
    "tmdb": "45324",
