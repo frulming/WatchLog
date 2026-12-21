@@ -2198,7 +2198,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6729080"
+   "imdb": "tt6729080",
+   "nr": 1
   },
   {
    "tmdb": "47450",
@@ -10588,7 +10589,8 @@
    "s": [
     "Hi-YAH"
    ],
-   "imdb": "tt3341072"
+   "imdb": "tt3341072",
+   "nr": 1
   },
   {
    "tmdb": "10775",
@@ -10709,7 +10711,8 @@
     "Midnight Pulp",
     "Tubi"
    ],
-   "imdb": "tt0226018"
+   "imdb": "tt0226018",
+   "nr": 1
   },
   {
    "tmdb": "14337",
@@ -10916,7 +10919,8 @@
     "The Roku Channel",
     "Filmzie"
    ],
-   "imdb": "tt3714804"
+   "imdb": "tt3714804",
+   "nr": 1
   },
   {
    "tmdb": "9482",
@@ -13633,29 +13637,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "27573",
-   "title": "The Bounty Hunter",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/fJPKar0jnAsS09l3xfP6LL8sUkX.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Sony Pictures Core"
-   ],
-   "imdb": "tt1038919"
-  },
-  {
-   "tmdb": "22954",
-   "title": "Invictus",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/runuhBAAX7PmdjGhqRKCyl4bh7z.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt1057500"
-  },
-  {
    "tmdb": "11975",
    "title": "The Rainmaker",
    "type": "Movie",
@@ -13667,7 +13648,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt0119978"
+   "imdb": "tt0119978",
+   "rating": 9.0
   },
   {
    "tmdb": "72976",
@@ -13680,48 +13662,8 @@
    "s": [
     "Peacock"
    ],
-   "imdb": "tt0443272"
-  },
-  {
-   "tmdb": "648090",
-   "title": "Shelby American",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/aN0G8yWGkURebCFp258npFqhkhn.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Kanopy",
-    "Tubi"
-   ],
-   "imdb": "tt10922508"
-  },
-  {
-   "tmdb": "651724",
-   "title": "The Irishman: In Conversation",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/fF704pR8xsNjI7dVi4M4rPUqxvU.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11353562"
-  },
-  {
-   "tmdb": "2320",
-   "title": "Executive Decision",
-   "type": "Movie",
-   "year": "1996",
-   "poster": "https://image.tmdb.org/t/p/w342/hLjXkFr9fHlWzRVwu1T31QSVHRq.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "The Roku Channel",
-    "Plex"
-   ],
-   "imdb": "tt0116253"
+   "imdb": "tt0443272",
+   "rating": 8.0
   },
   {
    "tmdb": "11412",
@@ -13734,7 +13676,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt0116908"
+   "imdb": "tt0116908",
+   "rating": 6.0
   },
   {
    "tmdb": "30963",
@@ -13749,7 +13692,8 @@
     "Hoopla",
     "The Roku Channel"
    ],
-   "imdb": "tt0103978"
+   "imdb": "tt0103978",
+   "rating": 8.0
   },
   {
    "tmdb": "10607",
@@ -13762,22 +13706,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0116126"
-  },
-  {
-   "tmdb": "433056",
-   "title": "Oklahoma City",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/tWzjeZjdoOVmcq7FBsRKRtFp183.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "PBS Documentaries",
-    "Kanopy",
-    "The Roku Channel"
-   ],
-   "imdb": "tt6333090"
+   "imdb": "tt0116126",
+   "rating": 7.0
   },
   {
    "tmdb": "566222",
@@ -13790,7 +13720,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt4736550"
+   "imdb": "tt4736550",
+   "nr": 1
   },
   {
    "tmdb": "2059",
@@ -13803,7 +13734,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0368891"
+   "imdb": "tt0368891",
+   "rating": 8.0
   },
   {
    "tmdb": "76544",
@@ -13829,7 +13761,8 @@
     "Xumo Play",
     "Amazon MX Player"
    ],
-   "imdb": "tt2016940"
+   "imdb": "tt2016940",
+   "rating": 8.0
   },
   {
    "tmdb": "147441",
@@ -13842,7 +13775,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt1528100"
+   "imdb": "tt1528100",
+   "rating": 6.0
   },
   {
    "tmdb": "558341",
@@ -13855,7 +13789,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9170648"
+   "imdb": "tt9170648",
+   "nr": 1
   },
   {
    "tmdb": "640",
@@ -13872,7 +13807,8 @@
     "Philo",
     "YouTube Free"
    ],
-   "imdb": "tt0264464"
+   "imdb": "tt0264464",
+   "rating": 6.0
   },
   {
    "tmdb": "84154",
@@ -13882,7 +13818,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/yWNAh2aJ4pgXXrC926gtOoeWam.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt2345525"
+   "imdb": "tt2345525",
+   "rating": 7.0
   },
   {
    "tmdb": "638072",
@@ -13895,7 +13832,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10977680"
+   "imdb": "tt10977680",
+   "rating": 6.0
   },
   {
    "tmdb": "51209",
@@ -13916,7 +13854,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1416801"
+   "imdb": "tt1416801",
+   "rating": 6.0
   },
   {
    "tmdb": "27205",
@@ -13929,7 +13868,8 @@
    "s": [
     "VIX"
    ],
-   "imdb": "tt1375666"
+   "imdb": "tt1375666",
+   "rating": 6.0
   },
   {
    "tmdb": "37710",
@@ -13944,7 +13884,8 @@
     "ViX Premium",
     "Sony Pictures Core"
    ],
-   "imdb": "tt1243957"
+   "imdb": "tt1243957",
+   "rating": 5.0
   },
   {
    "tmdb": "96936",
@@ -13964,7 +13905,8 @@
     "Xumo Play",
     "Tubi"
    ],
-   "imdb": "tt2132285"
+   "imdb": "tt2132285",
+   "rating": 5.0
   },
   {
    "tmdb": "9869",
@@ -13978,7 +13920,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt0105112"
+   "imdb": "tt0105112",
+   "rating": 6.0
   },
   {
    "tmdb": "484901",
@@ -13991,7 +13934,8 @@
    "s": [
     "France Channel"
    ],
-   "imdb": "tt6527586"
+   "imdb": "tt6527586",
+   "nr": 1
   },
   {
    "tmdb": "440767",
@@ -14004,7 +13948,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6562866"
+   "imdb": "tt6562866",
+   "nr": 1
   },
   {
    "tmdb": "415842",
@@ -14018,7 +13963,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt1961175"
+   "imdb": "tt1961175",
+   "rating": 6.0
   },
   {
    "tmdb": "22947",
@@ -14033,7 +13979,8 @@
     "Paramount+",
     "Kanopy"
    ],
-   "imdb": "tt1193138"
+   "imdb": "tt1193138",
+   "nr": 1
   },
   {
    "tmdb": "430040",
@@ -14047,7 +13994,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt5360952"
+   "imdb": "tt5360952",
+   "rating": 6.0
   },
   {
    "tmdb": "395925",
@@ -14064,7 +14012,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt4146622"
+   "imdb": "tt4146622",
+   "rating": 6.0
   },
   {
    "tmdb": "27581",
@@ -14079,17 +14028,8 @@
     "fuboTV",
     "Starz"
    ],
-   "imdb": "tt1386588"
-  },
-  {
-   "tmdb": "585759",
-   "title": "The Coldest Game",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/7YRO2Jamqb6ck5vJqrwWgMFWuPW.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt6445414"
+   "imdb": "tt1386588",
+   "rating": 7.0
   },
   {
    "tmdb": "673768",
@@ -14102,20 +14042,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11474156"
-  },
-  {
-   "tmdb": "505225",
-   "title": "The Last Thing He Wanted",
-   "type": "Movie",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/4mDbGqi8mloDdxkviq13SKCfuFH.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt7456312"
+   "imdb": "tt11474156",
+   "rating": 6.0
   },
   {
    "tmdb": "49444",
@@ -14128,7 +14056,8 @@
    "s": [
     "Peacock"
    ],
-   "imdb": "tt1302011"
+   "imdb": "tt1302011",
+   "rating": 7.0
   },
   {
    "tmdb": "671652",
@@ -14141,7 +14070,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11738792"
+   "imdb": "tt11738792",
+   "rating": 6.0
   },
   {
    "tmdb": "49519",
@@ -14154,50 +14084,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0481499"
-  },
-  {
-   "tmdb": "528888",
-   "title": "Dolemite Is My Name",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/uoAqJg7ZSmftnBGOkupU1ySZQU0.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8526872"
-  },
-  {
-   "tmdb": "136",
-   "title": "Freaks",
-   "type": "Movie",
-   "year": "1932",
-   "poster": "https://image.tmdb.org/t/p/w342/5ugC23Pprg2UOgu5pT8t2loDRVY.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "YouTube TV",
-    "Bloodstream",
-    "FlixHouse",
-    "Darkroom",
-    "Fawesome"
-   ],
-   "imdb": "tt0022913"
-  },
-  {
-   "tmdb": "675267",
-   "title": "Bert Kreischer: Hey Big Boy",
-   "type": "Movie",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/5aqafBYRCqUK0ys59xRn1dK9wyF.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11810424"
+   "imdb": "tt0481499",
+   "rating": 6.0
   },
   {
    "tmdb": "36643",
@@ -14210,20 +14098,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt0143145"
-  },
-  {
-   "tmdb": "621561",
-   "title": "Our Planet: Behind the Scenes",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/rLQWByPlwOyLfQAoDA1t9pQaEKV.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt10746342"
+   "imdb": "tt0143145",
+   "rating": 7.0
   },
   {
    "tmdb": "11393",
@@ -14233,7 +14109,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/fwn1gYeOkS1XHKVFdNorKSIpix8.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0087781"
+   "imdb": "tt0087781",
+   "rating": 6.0
   },
   {
    "tmdb": "70435",
