@@ -20225,7 +20225,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/weVvNPfk6FM9vBg3BXtRtNAmiYM.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-17",
-   "imdb": "tt1390411"
+   "imdb": "tt1390411",
+   "rating": 7.0
   },
   {
    "tmdb": "300671",
@@ -20238,7 +20239,8 @@
    "s": [
     "Paramount+"
    ],
-   "imdb": "tt4172430"
+   "imdb": "tt4172430",
+   "rating": 6.0
   },
   {
    "tmdb": "9804",
@@ -20252,7 +20254,8 @@
     "Starz",
     "YouTube Free"
    ],
-   "imdb": "tt0114898"
+   "imdb": "tt0114898",
+   "nr": 1
   },
   {
    "tmdb": "97630",
@@ -20266,7 +20269,8 @@
     "Sony Pictures Core",
     "Fandango at Home Free"
    ],
-   "imdb": "tt1790885"
+   "imdb": "tt1790885",
+   "rating": 6.0
   },
   {
    "tmdb": "353070",
@@ -20279,7 +20283,8 @@
    "s": [
     "Howdy"
    ],
-   "imdb": "tt2568862"
+   "imdb": "tt2568862",
+   "rating": 6.0
   },
   {
    "tmdb": "9277",
@@ -20293,7 +20298,8 @@
     "Amazon Prime Video",
     "YouTube TV"
    ],
-   "imdb": "tt0070735"
+   "imdb": "tt0070735",
+   "rating": 9.0
   },
   {
    "tmdb": "152760",
@@ -20306,25 +20312,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt2177771"
-  },
-  {
-   "tmdb": "927107",
-   "title": "The Bricklayer",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/36pYugctLa70NmwMEgXTR1G31Kq.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Amazon Prime Video",
-    "The Roku Channel",
-    "YouTube Free",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt2016303"
+   "imdb": "tt2177771",
+   "rating": 8.0
   },
   {
    "tmdb": "991708",
@@ -20337,7 +20326,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt21113540"
+   "imdb": "tt21113540",
+   "rating": 8.0
   },
   {
    "tmdb": "993710",
@@ -20350,7 +20340,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt21191806"
+   "imdb": "tt21191806",
+   "rating": 6.0
   },
   {
    "tmdb": "141052",
@@ -20363,20 +20354,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt0974015"
-  },
-  {
-   "tmdb": "760336",
-   "title": "Munich - The Edge of War",
-   "type": "Movie",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/1SOiUTDnwW9gU4GzSIsOCQUlHJF.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt7475578"
+   "imdb": "tt0974015",
+   "rating": 6.0
   },
   {
    "tmdb": "5820",
@@ -20389,7 +20368,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt0443632"
+   "imdb": "tt0443632",
+   "rating": 7.0
   },
   {
    "tmdb": "8848",
@@ -20404,7 +20384,8 @@
     "Kanopy",
     "Fawesome"
    ],
-   "imdb": "tt0200465"
+   "imdb": "tt0200465",
+   "rating": 8.0
   },
   {
    "tmdb": "21575",
@@ -20414,7 +20395,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/x9Jb8kewBHPzjTtgCQvoQoDsy4d.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-17",
-   "imdb": "tt1235166"
+   "imdb": "tt1235166",
+   "rating": 9.0
   },
   {
    "tmdb": "2109",
@@ -20424,7 +20406,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/3WsLE6FtxEPRa6U9sbY1ckrn39s.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-17",
-   "imdb": "tt0120812"
+   "imdb": "tt0120812",
+   "rating": 10.0
   },
   {
    "tmdb": "5174",
@@ -20438,20 +20421,8 @@
     "ViX Premium",
     "VIX"
    ],
-   "imdb": "tt0293564"
-  },
-  {
-   "tmdb": "539651",
-   "title": "Don't Let Go",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/uNHueGo5TYCTLzoGULse65GC32Q.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6803212"
+   "imdb": "tt0293564",
+   "rating": 7.0
   },
   {
    "tmdb": "5175",
@@ -20461,7 +20432,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/aBQf2vMiCINeVC9v6BGVYKXurTh.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-17",
-   "imdb": "tt0266915"
+   "imdb": "tt0266915",
+   "rating": 7.0
   },
   {
    "tmdb": "68724",
@@ -20474,24 +20446,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1535108"
-  },
-  {
-   "tmdb": "807356",
-   "title": "Watcher",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/dXCjoI3jdtBrwPHgVsyNLkl8Rvs.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Philo",
-    "AMC+",
-    "Shudder",
-    "The Roku Channel",
-    "Plex"
-   ],
-   "imdb": "tt12004038"
+   "imdb": "tt1535108",
+   "rating": 6.0
   },
   {
    "tmdb": "912649",
@@ -20507,7 +20463,8 @@
     "YouTube TV",
     "Netflix"
    ],
-   "imdb": "tt16366836"
+   "imdb": "tt16366836",
+   "rating": 6.0
   },
   {
    "tmdb": "593643",
@@ -20523,7 +20480,8 @@
     "YouTube TV",
     "FXNow"
    ],
-   "imdb": "tt9764362"
+   "imdb": "tt9764362",
+   "rating": 9.0
   },
   {
    "tmdb": "675353",
@@ -20538,7 +20496,8 @@
     "Paramount+",
     "Philo"
    ],
-   "imdb": "tt12412888"
+   "imdb": "tt12412888",
+   "rating": 7.0
   },
   {
    "tmdb": "203801",
@@ -20552,7 +20511,8 @@
     "YouTube",
     "YouTube Free"
    ],
-   "imdb": "tt1638355"
+   "imdb": "tt1638355",
+   "rating": 9.0
   },
   {
    "tmdb": "844185",
@@ -20565,7 +20525,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14914430"
+   "imdb": "tt14914430",
+   "rating": 8.0
   },
   {
    "tmdb": "310307",
@@ -20578,7 +20539,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt4276820"
+   "imdb": "tt4276820",
+   "rating": 8.0
   },
   {
    "tmdb": "305470",
@@ -20591,7 +20553,8 @@
    "s": [
     "MovieSphere+"
    ],
-   "imdb": "tt3717490"
+   "imdb": "tt3717490",
+   "rating": 5.0
   },
   {
    "tmdb": "763215",
@@ -20604,35 +20567,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13452446"
-  },
-  {
-   "tmdb": "73961",
-   "title": "Richie Rich's Christmas Wish",
-   "type": "Movie",
-   "year": "1998",
-   "poster": "https://image.tmdb.org/t/p/w342/dELsdRZDsIvMwVkayiYZszk6V3P.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Amazon Prime Video",
-    "Disney+",
-    "Freeform"
-   ],
-   "imdb": "tt0155110"
-  },
-  {
-   "tmdb": "1442440",
-   "title": "Con Mum",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/iA5ZHflyzsxmR09Ce53w9Ng0tIx.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt35955855"
+   "imdb": "tt13452446",
+   "rating": 5.0
   },
   {
    "tmdb": "568620",
@@ -20645,7 +20581,8 @@
    "s": [
     "Paramount+"
    ],
-   "imdb": "tt8404256"
+   "imdb": "tt8404256",
+   "rating": 5.0
   },
   {
    "tmdb": "49026",
@@ -20659,22 +20596,8 @@
     "HBO Max",
     "YouTube TV"
    ],
-   "imdb": "tt1345836"
-  },
-  {
-   "tmdb": "407375",
-   "title": "Sniper: Ghost Shooter",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/92YFviTZnjA6rj2jADoA2gmsjsz.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Amazon Prime Video",
-    "The Roku Channel",
-    "YouTube Free"
-   ],
-   "imdb": "tt5090828"
+   "imdb": "tt1345836",
+   "rating": 6.0
   },
   {
    "tmdb": "400106",
@@ -20687,7 +20610,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5519340"
+   "imdb": "tt5519340",
+   "rating": 6.0
   },
   {
    "tmdb": "769",
@@ -20700,7 +20624,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt0099685"
+   "imdb": "tt0099685",
+   "rating": 10.0
   },
   {
    "tmdb": "400535",
@@ -20715,7 +20640,8 @@
     "Sony Pictures Core",
     "Tubi"
    ],
-   "imdb": "tt5052474"
+   "imdb": "tt5052474",
+   "rating": 9.0
   },
   {
    "tmdb": "995206",
@@ -20728,7 +20654,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt26594589"
+   "imdb": "tt26594589",
+   "nr": 1
   },
   {
    "tmdb": "587996",
@@ -20741,7 +20668,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9845564"
+   "imdb": "tt9845564",
+   "nr": 1
   },
   {
    "tmdb": "1405338",
@@ -20754,20 +20682,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt35111035"
-  },
-  {
-   "tmdb": "1225915",
-   "title": "Jewel Thief - The Heist Begins",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/eujLbO0kf1eqWC8XpHUJdtAVW2J.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt27843798"
+   "imdb": "tt35111035",
+   "nr": 1
   },
   {
    "tmdb": "1276073",
@@ -20780,7 +20696,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt33452974"
+   "imdb": "tt33452974",
+   "rating": 6.0
   },
   {
    "tmdb": "200505",
@@ -20797,7 +20714,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt2223990"
+   "imdb": "tt2223990",
+   "rating": 7.0
   },
   {
    "tmdb": "1371202",
@@ -20810,7 +20728,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt31181421"
+   "imdb": "tt31181421",
+   "rating": 6.0
   },
   {
    "tmdb": "359940",
@@ -20824,7 +20743,8 @@
     "HBO Max",
     "Cinemax"
    ],
-   "imdb": "tt5027774"
+   "imdb": "tt5027774",
+   "rating": 7.0
   },
   {
    "tmdb": "39513",
@@ -20838,7 +20758,8 @@
     "Starz",
     "Tubi"
    ],
-   "imdb": "tt1092026"
+   "imdb": "tt1092026",
+   "rating": 7.0
   },
   {
    "tmdb": "1233069",
@@ -20851,7 +20772,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt30876483"
+   "imdb": "tt30876483",
+   "nr": 1
   },
   {
    "tmdb": "777443",
@@ -20864,7 +20786,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7766378"
+   "imdb": "tt7766378",
+   "rating": 6.0
   },
   {
    "tmdb": "849869",
@@ -20877,7 +20800,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt16900880"
+   "imdb": "tt16900880",
+   "rating": 7.0
   },
   {
    "tmdb": "532267",
@@ -20887,7 +20811,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/mqU9Nul024ekNC4q94cITHwDIjy.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-17",
-   "imdb": "tt8676426"
+   "imdb": "tt8676426",
+   "rating": 6.0
   },
   {
    "tmdb": "734519",
