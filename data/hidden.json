@@ -10162,7 +10162,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt0284978"
+   "imdb": "tt0284978",
+   "rating": 6.0
   },
   {
    "tmdb": "6795",
@@ -10500,27 +10501,6 @@
    "imdb": "tt3508840"
   },
   {
-   "tmdb": "227783",
-   "title": "The Nut Job",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/4iHnGlmOjAj2k5zUftYDIzSITCf.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Shout! Factory TV",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Xumo Play",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt1821658"
-  },
-  {
    "tmdb": "11770",
    "title": "Shaolin Soccer",
    "type": "Movie",
@@ -10738,7 +10718,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/xEoq2WmDzpzxhkHEsmOYOg6BPg6.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0390384"
+   "imdb": "tt0390384",
+   "rating": 8.0
   },
   {
    "tmdb": "6973",
@@ -10751,28 +10732,6 @@
    "imdb": "tt0478134"
   },
   {
-   "tmdb": "294993",
-   "title": "Rise of the Legend",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/2j1CJjqNhDXZQtAYKz6XGBC1e1T.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Hi-YAH",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Plex",
-    "Tubi",
-    "Amasian TV"
-   ],
-   "imdb": "tt3469592"
-  },
-  {
    "tmdb": "257346",
    "title": "Avengers Confidential: Black Widow & Punisher",
    "type": "Movie",
@@ -10783,17 +10742,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt3482378"
-  },
-  {
-   "tmdb": "400668",
-   "title": "KidPoker",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/hdXT8gAuql3sjjSg0YKNRk7X9ah.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt5641138"
+   "imdb": "tt3482378",
+   "rating": 7.0
   },
   {
    "tmdb": "347945",
