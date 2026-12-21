@@ -13465,39 +13465,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8110640"
-  },
-  {
-   "tmdb": "624989",
-   "title": "Sturgill Simpson Presents Sound & Fury",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/a3EwM8LiN8w3dGXEqrMgOBXjRip.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt10682000"
-  },
-  {
-   "tmdb": "71688",
-   "title": "The Iron Lady",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/fx7wpKXOht7WOkeOslvErbrf69Q.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Britbox",
-    "Lionsgate+",
-    "Howdy",
-    "Kanopy",
-    "Hoopla",
-    "YouTube Free",
-    "Tubi"
-   ],
-   "imdb": "tt1007029"
+   "imdb": "tt8110640",
+   "rating": 5.0
   },
   {
    "tmdb": "284053",
@@ -13510,17 +13479,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt3501632"
-  },
-  {
-   "tmdb": "619278",
-   "title": "Inside Man: Most Wanted",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/zcDZisqVQK9akfKgyrB9HYzYuVh.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt7832848"
+   "imdb": "tt3501632",
+   "rating": 9.0
   },
   {
    "tmdb": "517909",
