@@ -9062,16 +9062,6 @@
    "imdb": "tt1374992"
   },
   {
-   "tmdb": "55420",
-   "title": "Another Earth",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/qvGJK3lFzpifAdyIupMNdWNX0qr.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1549572"
-  },
-  {
    "tmdb": "5551",
    "title": "Space Cowboys",
    "type": "Movie",
@@ -9216,7 +9206,8 @@
     "fuboTV",
     "Freeform"
    ],
-   "imdb": "tt0107688"
+   "imdb": "tt0107688",
+   "rating": 10.0
   },
   {
    "tmdb": "141043",
@@ -9236,7 +9227,8 @@
     "Fandango at Home Free",
     "YouTube Free"
    ],
-   "imdb": "tt0458413"
+   "imdb": "tt0458413",
+   "rating": 7.0
   },
   {
    "tmdb": "10577",
@@ -9246,7 +9238,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/jnAfl6GSZbBMigL98RJGbOSk4V1.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0219653"
+   "imdb": "tt0219653",
+   "rating": 5.0
   },
   {
    "tmdb": "926",
@@ -9262,7 +9255,8 @@
     "MGM+",
     "Kanopy"
    ],
-   "imdb": "tt0177789"
+   "imdb": "tt0177789",
+   "rating": 9.0
   },
   {
    "tmdb": "45612",
@@ -9279,7 +9273,8 @@
     "Fawesome",
     "Tubi"
    ],
-   "imdb": "tt0945513"
+   "imdb": "tt0945513",
+   "rating": 8.0
   },
   {
    "tmdb": "82690",
@@ -9295,21 +9290,6 @@
    "imdb": "tt1772341"
   },
   {
-   "tmdb": "254473",
-   "title": "Brick Mansions",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/6OopiNRk7lWP0hPsY0eYqq2kQTi.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Philo",
-    "Starz",
-    "Kanopy"
-   ],
-   "imdb": "tt1430612"
-  },
-  {
    "tmdb": "13051",
    "title": "Max Payne",
    "type": "Movie",
@@ -9320,7 +9300,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0467197"
+   "imdb": "tt0467197",
+   "rating": 5.0
   },
   {
    "tmdb": "13027",
@@ -9334,7 +9315,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt1059786"
+   "imdb": "tt1059786",
+   "rating": 7.0
   },
   {
    "tmdb": "18501",
@@ -9353,20 +9335,8 @@
     "The Roku Channel",
     "Tubi"
    ],
-   "imdb": "tt1034032"
-  },
-  {
-   "tmdb": "97430",
-   "title": "The Man with the Iron Fists",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/nHgkRj6Igx3QsHmTyF4oAfBjAE7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Starz"
-   ],
-   "imdb": "tt1258972"
+   "imdb": "tt1034032",
+   "rating": 6.0
   },
   {
    "tmdb": "11329",
@@ -9382,7 +9352,8 @@
     "YouTube Free",
     "Plex"
    ],
-   "imdb": "tt0313542"
+   "imdb": "tt0313542",
+   "rating": 8.0
   },
   {
    "tmdb": "4256",
@@ -9399,42 +9370,6 @@
     "Hoopla"
    ],
    "imdb": "tt0306047"
-  },
-  {
-   "tmdb": "119283",
-   "title": "Parker",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/ocTaizFzASVPClHsx6VRBi5yP9Z.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Tubi"
-   ],
-   "imdb": "tt1904996"
-  },
-  {
-   "tmdb": "36345",
-   "title": "Blade of the Phantom Master",
-   "type": "Movie",
-   "year": "2004",
-   "poster": "https://image.tmdb.org/t/p/w342/9mz97kyWUxmwC0RMkR0A6kfmvu8.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1467299"
-  },
-  {
-   "tmdb": "10837",
-   "title": "DuckTales: The Movie - Treasure of the Lost Lamp",
-   "type": "Movie",
-   "year": "1990",
-   "poster": "https://image.tmdb.org/t/p/w342/tXya1Z9SC51kNOHsFxRqL1GIBua.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Disney+"
-   ],
-   "imdb": "tt0099472"
   },
   {
    "tmdb": "76338",
@@ -9460,7 +9395,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt1228705"
+   "imdb": "tt1228705",
+   "rating": 6.0
   },
   {
    "tmdb": "9477",
