@@ -10102,7 +10102,8 @@
     "Paramount+",
     "Tubi"
    ],
-   "imdb": "tt1409024"
+   "imdb": "tt1409024",
+   "rating": 6.0
   },
   {
    "tmdb": "49049",
@@ -10118,17 +10119,8 @@
     "VIX",
     "Plex"
    ],
-   "imdb": "tt1343727"
-  },
-  {
-   "tmdb": "303867",
-   "title": "World of Tomorrow",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/5s7DSOek7Bk2CvcG1zX01bJzJ0x.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt4171032"
+   "imdb": "tt1343727",
+   "rating": 10.0
   },
   {
    "tmdb": "790",
@@ -10148,7 +10140,8 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt0080749"
+   "imdb": "tt0080749",
+   "rating": 6.0
   },
   {
    "tmdb": "9705",
@@ -10163,7 +10156,8 @@
     "Howdy",
     "Hoopla"
    ],
-   "imdb": "tt0244244"
+   "imdb": "tt0244244",
+   "rating": 6.0
   },
   {
    "tmdb": "10133",
@@ -10189,7 +10183,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0406375"
+   "imdb": "tt0406375",
+   "rating": 6.0
   },
   {
    "tmdb": "310135",
@@ -10211,7 +10206,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt3672742"
+   "imdb": "tt3672742",
+   "rating": 6.0
   },
   {
    "tmdb": "102780",
@@ -10233,7 +10229,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1531901"
+   "imdb": "tt1531901",
+   "rating": 6.0
   },
   {
    "tmdb": "9884",
@@ -10248,7 +10245,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0233469"
+   "imdb": "tt0233469",
+   "rating": 6.0
   },
   {
    "tmdb": "10003",
@@ -10264,7 +10262,8 @@
     "Hoopla",
     "Tubi"
    ],
-   "imdb": "tt0120053"
+   "imdb": "tt0120053",
+   "rating": 6.0
   },
   {
    "tmdb": "9486",
@@ -10274,7 +10273,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/mmzW88tnkB2MnOV3Un2F9IUxSnZ.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0274166"
+   "imdb": "tt0274166",
+   "rating": 8.0
   },
   {
    "tmdb": "8202",
@@ -10289,7 +10289,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0402022"
+   "imdb": "tt0402022",
+   "rating": 6.0
   },
   {
    "tmdb": "72432",
@@ -10309,7 +10310,8 @@
     "Xumo Play",
     "Amazon MX Player"
    ],
-   "imdb": "tt1582248"
+   "imdb": "tt1582248",
+   "rating": 7.0
   },
   {
    "tmdb": "13455",
@@ -10327,7 +10329,8 @@
     "Hoopla",
     "Fawesome"
    ],
-   "imdb": "tt0465580"
+   "imdb": "tt0465580",
+   "rating": 7.0
   },
   {
    "tmdb": "7350",
@@ -10337,43 +10340,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/idbNSe8zsYKQL97dJApfOrDSdya.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0825232"
-  },
-  {
-   "tmdb": "8266",
-   "title": "Female Agents",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/drOSLa0lNoitjRyku7wBgf6bNyu.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "France Channel",
-    "Kanopy",
-    "Hoopla",
-    "Tubi"
-   ],
-   "imdb": "tt0824330"
-  },
-  {
-   "tmdb": "127560",
-   "title": "The Railway Man",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/yuADLCxGCA5rFWk2QDXvX5plBrD.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Lionsgate+",
-    "Kanopy",
-    "Hoopla",
-    "Fawesome",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Tubi"
-   ],
-   "imdb": "tt2058107"
+   "imdb": "tt0825232",
+   "rating": 8.0
   },
   {
    "tmdb": "251768",
