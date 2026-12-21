@@ -8790,26 +8790,6 @@
    "rating": 6.0
   },
   {
-   "tmdb": "45324",
-   "title": "Casino Jack",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/3Dpicp6VEtCSj39XBG5mnbe5TQ9.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Fawesome",
-    "YOW.tv",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt1194417"
-  },
-  {
    "tmdb": "38055",
    "title": "Megamind",
    "type": "Movie",
@@ -8817,7 +8797,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/uZ9ytt3sPTx62XTfN56ILSuYWRe.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt1001526"
+   "imdb": "tt1001526",
+   "rating": 7.0
   },
   {
    "tmdb": "72197",
@@ -8831,17 +8812,8 @@
     "Sony Pictures Core",
     "Tubi"
    ],
-   "imdb": "tt1430626"
-  },
-  {
-   "tmdb": "139406",
-   "title": "Radio Free Albemuth",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/2avFnLQzLcqpRcDRstRUBUHomKh.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1129396"
+   "imdb": "tt1430626",
+   "rating": 8.0
   },
   {
    "tmdb": "765172",
@@ -8854,7 +8826,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9784708"
+   "imdb": "tt9784708",
+   "rating": 6.0
   },
   {
    "tmdb": "49530",
@@ -8870,22 +8843,8 @@
     "YouTube TV",
     "YouTube Free"
    ],
-   "imdb": "tt1637688"
-  },
-  {
-   "tmdb": "20662",
-   "title": "Robin Hood",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/9NS5QGOfck24yL3bZqWeW06PgPC.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "HBO Max",
-    "Cinemax"
-   ],
-   "imdb": "tt0955308"
+   "imdb": "tt1637688",
+   "rating": 4.0
   },
   {
    "tmdb": "97370",
@@ -8899,7 +8858,8 @@
     "JustWatch TV Plus",
     "JustWatch TV Free"
    ],
-   "imdb": "tt1441395"
+   "imdb": "tt1441395",
+   "rating": 8.0
   },
   {
    "tmdb": "787",
@@ -8914,7 +8874,8 @@
     "The Roku Channel",
     "YouTube Free"
    ],
-   "imdb": "tt0356910"
+   "imdb": "tt0356910",
+   "rating": 8.0
   },
   {
    "tmdb": "2502",
@@ -8929,19 +8890,6 @@
     "Starz"
    ],
    "imdb": "tt0372183"
-  },
-  {
-   "tmdb": "263614",
-   "title": "Virunga",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/7ULqkiqpxWfQxNHRq5PeZjJQ3f6.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt3455224"
   },
   {
    "tmdb": "5876",
