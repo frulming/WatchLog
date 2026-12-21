@@ -16310,7 +16310,8 @@
     "Starz",
     "Howdy"
    ],
-   "imdb": "tt1599348"
+   "imdb": "tt1599348",
+   "rating": 7.0
   },
   {
    "tmdb": "132363",
@@ -16324,7 +16325,8 @@
     "Amazon Prime Video",
     "MovieSphere+"
    ],
-   "imdb": "tt1327773"
+   "imdb": "tt1327773",
+   "rating": 6.0
   },
   {
    "tmdb": "461955",
@@ -16334,22 +16336,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/4wVeP9BHsQul7CRgdrfiUt1Rds1.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt6990734"
-  },
-  {
-   "tmdb": "412656",
-   "title": "Chaos Walking",
-   "type": "Movie",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/xAYGdGBGptNkisXRpmhZSry6SPF.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "fuboTV",
-    "YouTube TV",
-    "FXNow"
-   ],
-   "imdb": "tt2076822"
+   "imdb": "tt6990734",
+   "nr": 1
   },
   {
    "tmdb": "489929",
@@ -16362,7 +16350,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt6987770"
+   "imdb": "tt6987770",
+   "rating": 6.0
   },
   {
    "tmdb": "1417",
@@ -16375,7 +16364,8 @@
    "s": [
     "Hoopla"
    ],
-   "imdb": "tt0457430"
+   "imdb": "tt0457430",
+   "rating": 8.0
   },
   {
    "tmdb": "839100",
@@ -16388,26 +16378,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14837960"
-  },
-  {
-   "tmdb": "530254",
-   "title": "The Witch: Part 1. The Subversion",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/4i2wo2ja5g2PmUxWa1a2eYIboZf.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Philo",
-    "Fandor",
-    "Screambox",
-    "Midnight Pulp",
-    "OnDemandKorea",
-    "Amasian TV"
-   ],
-   "imdb": "tt8574252"
+   "imdb": "tt14837960",
+   "rating": 5.0
   },
   {
    "tmdb": "796499",
@@ -16420,23 +16392,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13024674"
-  },
-  {
-   "tmdb": "28",
-   "title": "Apocalypse Now",
-   "type": "Movie",
-   "year": "1979",
-   "poster": "https://image.tmdb.org/t/p/w342/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Paramount+",
-    "Lionsgate+",
-    "Howdy",
-    "Plex"
-   ],
-   "imdb": "tt0078788"
+   "imdb": "tt13024674",
+   "rating": 6.0
   },
   {
    "tmdb": "581600",
@@ -16449,7 +16406,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8629748"
+   "imdb": "tt8629748",
+   "rating": 6.0
   },
   {
    "tmdb": "326",
@@ -16459,7 +16417,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/i0ynvZ89tV1t8MAL9FmeQELfXH0.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0417148"
+   "imdb": "tt0417148",
+   "rating": 6.0
   },
   {
    "tmdb": "4982",
@@ -16474,7 +16433,8 @@
     "YouTube TV",
     "Starz"
    ],
-   "imdb": "tt0765429"
+   "imdb": "tt0765429",
+   "rating": 8.0
   },
   {
    "tmdb": "419835",
@@ -16489,22 +16449,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt1869347"
-  },
-  {
-   "tmdb": "82687",
-   "title": "The Guilt Trip",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/55JqWqocsMNx5uanELDRDFqu40J.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "fuboTV",
-    "Paramount+",
-    "Kanopy"
-   ],
-   "imdb": "tt1694020"
+   "imdb": "tt1869347",
+   "nr": 1
   },
   {
    "tmdb": "734265",
@@ -16517,7 +16463,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10752004"
+   "imdb": "tt10752004",
+   "nr": 1
   },
   {
    "tmdb": "512195",
@@ -16530,7 +16477,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7991608"
+   "imdb": "tt7991608",
+   "rating": 5.0
   },
   {
    "tmdb": "548066",
@@ -16545,7 +16493,8 @@
     "Fandango at Home Free",
     "Tubi"
    ],
-   "imdb": "tt4006302"
+   "imdb": "tt4006302",
+   "nr": 1
   },
   {
    "tmdb": "12113",
@@ -16558,7 +16507,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0758774"
+   "imdb": "tt0758774",
+   "rating": 8.0
   },
   {
    "tmdb": "9362",
@@ -16568,17 +16518,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/cA4ggkZ3r1d5r9hOAUWC8x5ul2i.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0100814"
-  },
-  {
-   "tmdb": "520901",
-   "title": "Doom: Annihilation",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/b7pEmwnayMZCVlnSq33izWcOlPI.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "imdb": "tt8328716"
+   "imdb": "tt0100814",
+   "rating": 9.0
   },
   {
    "tmdb": "646380",
@@ -16591,7 +16532,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11286314"
+   "imdb": "tt11286314",
+   "rating": 7.0
   },
   {
    "tmdb": "68718",
@@ -16606,7 +16548,8 @@
     "Starz",
     "Fawesome"
    ],
-   "imdb": "tt1853728"
+   "imdb": "tt1853728",
+   "rating": 8.0
   },
   {
    "tmdb": "675319",
@@ -16619,7 +16562,8 @@
    "s": [
     "Hoopla"
    ],
-   "imdb": "tt8545482"
+   "imdb": "tt8545482",
+   "nr": 1
   },
   {
    "tmdb": "904263",
@@ -16632,7 +16576,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt16259786"
+   "imdb": "tt16259786",
+   "rating": 8.0
   },
   {
    "tmdb": "567971",
@@ -16645,7 +16590,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8976576"
+   "imdb": "tt8976576",
+   "rating": 6.0
   },
   {
    "tmdb": "20533",
@@ -16655,7 +16601,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/xwAdu0lOO2Y5sXjK87glhJg3c6r.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt1075747"
+   "imdb": "tt1075747",
+   "rating": 6.0
   },
   {
    "tmdb": "1271",
@@ -16668,23 +16615,8 @@
    "s": [
     "ViX Premium"
    ],
-   "imdb": "tt0416449"
-  },
-  {
-   "tmdb": "4257",
-   "title": "Scary Movie 4",
-   "type": "Movie",
-   "year": "2006",
-   "poster": "https://image.tmdb.org/t/p/w342/dEwlu8S0z1AibuX1weLwUyiRWFl.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Paramount+",
-    "MovieSphere+",
-    "Fawesome"
-   ],
-   "imdb": "tt0362120"
+   "imdb": "tt0416449",
+   "rating": 9.0
   },
   {
    "tmdb": "13183",
@@ -16697,7 +16629,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt0409459"
+   "imdb": "tt0409459",
+   "rating": 8.0
   },
   {
    "tmdb": "890656",
@@ -16710,7 +16643,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14158554"
+   "imdb": "tt14158554",
+   "nr": 1
   },
   {
    "tmdb": "845222",
@@ -16723,7 +16657,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13412252"
+   "imdb": "tt13412252",
+   "nr": 1
   },
   {
    "tmdb": "463684",
@@ -16736,7 +16671,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7043012"
+   "imdb": "tt7043012",
+   "rating": 6.0
   },
   {
    "tmdb": "933738",
@@ -16749,7 +16685,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt17542000"
+   "imdb": "tt17542000",
+   "nr": 1
   },
   {
    "tmdb": "931034",
@@ -16759,21 +16696,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/phBYksmk15iwt5NqnAfzkhwbdTX.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt17321170"
-  },
-  {
-   "tmdb": "588",
-   "title": "Silent Hill",
-   "type": "Movie",
-   "year": "2006",
-   "poster": "https://image.tmdb.org/t/p/w342/6cZmJOZ6jpLF4jflBZqGCa2f4IP.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Sony Pictures Core",
-    "Tubi"
-   ],
-   "imdb": "tt0384537"
+   "imdb": "tt17321170",
+   "rating": 6.0
   },
   {
    "tmdb": "7485",
@@ -16790,7 +16714,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0822854"
+   "imdb": "tt0822854",
+   "rating": 8.0
   },
   {
    "tmdb": "7552",
@@ -16804,7 +16729,8 @@
     "Netflix",
     "Sony Pictures Core"
    ],
-   "imdb": "tt0369441"
+   "imdb": "tt0369441",
+   "rating": 10.0
   },
   {
    "tmdb": "937348",
@@ -16817,7 +16743,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt18096250"
+   "imdb": "tt18096250",
+   "nr": 1
   },
   {
    "tmdb": "760868",
@@ -16830,7 +16757,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6708668"
+   "imdb": "tt6708668",
+   "rating": 6.0
   },
   {
    "tmdb": "271404",
@@ -16846,7 +16774,8 @@
     "The Roku Channel",
     "Tubi"
    ],
-   "imdb": "tt1724970"
+   "imdb": "tt1724970",
+   "nr": 1
   },
   {
    "tmdb": "696806",
@@ -16859,7 +16788,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2463208"
+   "imdb": "tt2463208",
+   "rating": 6.0
   },
   {
    "tmdb": "877657",
@@ -16872,20 +16802,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt15292806"
-  },
-  {
-   "tmdb": "765119",
-   "title": "The Bubble",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/edYk5TSowZIDv138bCpF5ls3XI5.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13610562"
+   "imdb": "tt15292806",
+   "rating": 6.0
   },
   {
    "tmdb": "828146",
