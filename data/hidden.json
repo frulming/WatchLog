@@ -19205,20 +19205,8 @@
     "Starz",
     "Sony Pictures Core"
    ],
-   "imdb": "tt1276104"
-  },
-  {
-   "tmdb": "852448",
-   "title": "I Came By",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/pFB9jZDl52jBNbMPVSlISXD1ggS.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt15083184"
+   "imdb": "tt1276104",
+   "rating": 7.0
   },
   {
    "tmdb": "520663",
@@ -19231,7 +19219,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6111574"
+   "imdb": "tt6111574",
+   "nr": 1
   },
   {
    "tmdb": "567748",
@@ -19244,7 +19233,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9421570"
+   "imdb": "tt9421570",
+   "rating": 6.0
   },
   {
    "tmdb": "328425",
@@ -19263,7 +19253,8 @@
     "Darkroom",
     "Fawesome"
    ],
-   "imdb": "tt4178092"
+   "imdb": "tt4178092",
+   "nr": 1
   },
   {
    "tmdb": "38199",
@@ -19273,81 +19264,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/6yQqguytl10FhImngDHV90Aqewa.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0914863"
-  },
-  {
-   "tmdb": "704673",
-   "title": "Trigger Warning",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/6XJM3C47iGOK9nFU6yLFCSf4U5c.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5834874"
-  },
-  {
-   "tmdb": "455839",
-   "title": "Time Trap",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/583rpyMn8UL8F2oH26Sz6WoKDDe.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "YouTube Free",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt4815122"
-  },
-  {
-   "tmdb": "10790",
-   "title": "The Abandoned",
-   "type": "Movie",
-   "year": "2006",
-   "poster": "https://image.tmdb.org/t/p/w342/32DhJlTTmLeaPNQeh2oHuDNRmqF.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Midnight Pulp",
-    "Bloodstream",
-    "Fawesome",
-    "Cineverse",
-    "Tubi"
-   ],
-   "imdb": "tt0475937"
-  },
-  {
-   "tmdb": "1061990",
-   "title": "City Hunter",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/cjQzJ9xFdaN9KAwu7HUImIgbc2Y.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt24478470"
-  },
-  {
-   "tmdb": "54752",
-   "title": "Firstborn",
-   "type": "Movie",
-   "year": "1984",
-   "poster": "https://image.tmdb.org/t/p/w342/99jvmDl1fmXLeeEow06zi88PqA6.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Kanopy"
-   ],
-   "imdb": "tt0087263"
+   "imdb": "tt0914863",
+   "nr": 1
   },
   {
    "tmdb": "1090446",
@@ -19362,59 +19280,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt21215388"
-  },
-  {
-   "tmdb": "280180",
-   "title": "Beverly Hills Cop: Axel F",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/yE0iZBxkL8aKYNkkeHoUzx5M88c.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt3083016"
-  },
-  {
-   "tmdb": "8987",
-   "title": "The River Wild",
-   "type": "Movie",
-   "year": "1994",
-   "poster": "https://image.tmdb.org/t/p/w342/wVgQ2T63ThjIsY4R0qoHXjyllql.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "YouTube Free"
-   ],
-   "imdb": "tt0110997"
-  },
-  {
-   "tmdb": "1016392",
-   "title": "Miss Shampoo",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/pNHvHwSrsDbA3jtUyxS2UZ34sqZ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt27671269"
-  },
-  {
-   "tmdb": "1007962",
-   "title": "The Post-Truth World",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/4pkOlAU5QUrx2C2AMDRc4buoZq5.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt22463402"
+   "imdb": "tt21215388",
+   "rating": 10.0
   },
   {
    "tmdb": "1046090",
@@ -19427,52 +19294,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt29319990"
-  },
-  {
-   "tmdb": "43678",
-   "title": "The Champion",
-   "type": "Movie",
-   "year": "1915",
-   "poster": "https://image.tmdb.org/t/p/w342/jRLpmw9VfbdHVT1NAAFKESVok3P.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "imdb": "tt0005074"
-  },
-  {
-   "tmdb": "292280",
-   "title": "The Bye Bye Man",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/bape74Eeli5NJ6x4UKuUr604xXh.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "MovieSphere+",
-    "Kanopy",
-    "Fawesome",
-    "YouTube Free",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt4030600"
-  },
-  {
-   "tmdb": "545742",
-   "title": "One Piece: Episode of Skypiea",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/whvgyEpPqvKXP0vZE4PMkoUmRqb.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix",
-    "Crunchyroll"
-   ],
-   "imdb": "tt11744496"
+   "imdb": "tt29319990",
+   "rating": 6.0
   },
   {
    "tmdb": "1079810",
@@ -19485,7 +19308,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7738330"
+   "imdb": "tt7738330",
+   "rating": 7.0
   },
   {
    "tmdb": "9622",
@@ -19499,7 +19323,8 @@
     "Sony Pictures Core",
     "YouTube Free"
    ],
-   "imdb": "tt0118708"
+   "imdb": "tt0118708",
+   "rating": 10.0
   },
   {
    "tmdb": "12280",
@@ -19509,7 +19334,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/pGPrFbucRLwVtCKCeinwAklAl0l.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0110771"
+   "imdb": "tt0110771",
+   "rating": 8.0
   },
   {
    "tmdb": "40576",
@@ -19519,7 +19345,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/dpfjRWsLTafJR4PXsnSqQqghZXJ.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0412769"
+   "imdb": "tt0412769",
+   "nr": 1
   },
   {
    "tmdb": "363845",
@@ -19528,7 +19355,8 @@
    "year": "2014",
    "poster": "",
    "date": "2026-12-14",
-   "s_d": "2026-12-20"
+   "s_d": "2026-12-20",
+   "nr": 1
   },
   {
    "tmdb": "1261406",
@@ -19537,7 +19365,8 @@
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/dUQtUJRCuqlWfCvkOBLcrfS9aiI.jpg",
    "date": "2026-12-14",
-   "s_d": "2026-12-20"
+   "s_d": "2026-12-20",
+   "nr": 1
   },
   {
    "tmdb": "1900",
@@ -19547,7 +19376,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/jbccmnqE4oAPI67bApgt2JiRPz8.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0181865"
+   "imdb": "tt0181865",
+   "rating": 7.0
   },
   {
    "tmdb": "1261409",
@@ -19556,7 +19386,8 @@
    "year": "2002",
    "poster": "https://image.tmdb.org/t/p/w342/yHc2WDfgitoKk6C6NW0GgCLY6bn.jpg",
    "date": "2026-12-14",
-   "s_d": "2026-12-20"
+   "s_d": "2026-12-20",
+   "nr": 1
   },
   {
    "tmdb": "1812427",
@@ -19565,7 +19396,8 @@
    "year": "1919",
    "poster": "https://image.tmdb.org/t/p/w342/mk5AbKFczE4mLhvgPLBRrLQ0LoR.jpg",
    "date": "2026-12-14",
-   "s_d": "2026-12-20"
+   "s_d": "2026-12-20",
+   "nr": 1
   },
   {
    "tmdb": "1812497",
@@ -19574,7 +19406,8 @@
    "year": "1919",
    "poster": "https://image.tmdb.org/t/p/w342/2ZBEx2wN58yov1DFT4JD9gD7Zup.jpg",
    "date": "2026-12-14",
-   "s_d": "2026-12-20"
+   "s_d": "2026-12-20",
+   "nr": 1
   },
   {
    "tmdb": "1812520",
@@ -19583,7 +19416,8 @@
    "year": "1919",
    "poster": "https://image.tmdb.org/t/p/w342/zD9kDMOQBm8UHe5TucKjdCef2vr.jpg",
    "date": "2026-12-14",
-   "s_d": "2026-12-20"
+   "s_d": "2026-12-20",
+   "nr": 1
   },
   {
    "tmdb": "967847",
@@ -19599,7 +19433,8 @@
     "YouTube TV",
     "FXNow"
    ],
-   "imdb": "tt21235248"
+   "imdb": "tt21235248",
+   "rating": 7.0
   },
   {
    "tmdb": "545609",
@@ -19612,7 +19447,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8936646"
+   "imdb": "tt8936646",
+   "rating": 10.0
   },
   {
    "tmdb": "628914",
@@ -19630,7 +19466,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt9054192"
+   "imdb": "tt9054192",
+   "rating": 8.0
   },
   {
    "tmdb": "975773",
@@ -19644,7 +19481,8 @@
     "Hulu",
     "YouTube TV"
    ],
-   "imdb": "tt20234774"
+   "imdb": "tt20234774",
+   "rating": 7.0
   },
   {
    "tmdb": "810693",
@@ -19660,7 +19498,8 @@
     "Hulu",
     "Crunchyroll"
    ],
-   "imdb": "tt14331144"
+   "imdb": "tt14331144",
+   "rating": 7.0
   },
   {
    "tmdb": "830721",
@@ -19673,7 +19512,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt12712604"
+   "imdb": "tt12712604",
+   "nr": 1
   },
   {
    "tmdb": "1315161",
@@ -19686,7 +19526,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt32875161"
+   "imdb": "tt32875161",
+   "nr": 1
   },
   {
    "tmdb": "75780",
@@ -19704,7 +19545,8 @@
     "Starz",
     "Kanopy"
    ],
-   "imdb": "tt0790724"
+   "imdb": "tt0790724",
+   "rating": 8.0
   },
   {
    "tmdb": "11592",
@@ -19714,7 +19556,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/vAZkFho9YdIXPmMdHMwr10Go2FF.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-17",
-   "imdb": "tt0111127"
+   "imdb": "tt0111127",
+   "nr": 1
   },
   {
    "tmdb": "544431",
@@ -19735,7 +19578,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt6269368"
+   "imdb": "tt6269368",
+   "rating": 6.0
   },
   {
    "tmdb": "955916",
@@ -19748,7 +19592,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14371878"
+   "imdb": "tt14371878",
+   "nr": 1
   },
   {
    "tmdb": "379149",
@@ -19770,7 +19615,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt1615160"
+   "imdb": "tt1615160",
+   "rating": 7.0
   },
   {
    "tmdb": "44896",
@@ -19786,7 +19632,8 @@
     "Kanopy",
     "YouTube Free"
    ],
-   "imdb": "tt1192628"
+   "imdb": "tt1192628",
+   "rating": 8.0
   },
   {
    "tmdb": "11619",
@@ -19799,47 +19646,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0424095"
-  },
-  {
-   "tmdb": "1266321",
-   "title": "Inside the Mind of a Dog",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/rajrUCW4fkvdK4EDickfpK9wLbO.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt32907397"
-  },
-  {
-   "tmdb": "929436",
-   "title": "Forgive Us Our Trespasses",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/onc5fMwe0eBlrw8DgXv3ZYgjEil.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt17162524"
-  },
-  {
-   "tmdb": "369557",
-   "title": "Sing Street",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/sUWpVlrvzU2SJbnVZqIeKulPKwk.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "HBO Max",
-    "Starz"
-   ],
-   "imdb": "tt3544112"
+   "imdb": "tt0424095",
+   "rating": 7.0
   },
   {
    "tmdb": "1098110",
