@@ -16816,7 +16816,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14539726"
+   "imdb": "tt14539726",
+   "rating": 10.0
   },
   {
    "tmdb": "396371",
@@ -16831,7 +16832,8 @@
     "Paramount+",
     "Lionsgate+"
    ],
-   "imdb": "tt4209788"
+   "imdb": "tt4209788",
+   "rating": 8.0
   },
   {
    "tmdb": "606402",
@@ -16844,7 +16846,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt12663250"
+   "imdb": "tt12663250",
+   "nr": 1
   },
   {
    "tmdb": "529210",
@@ -16857,7 +16860,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7104984"
+   "imdb": "tt7104984",
+   "rating": 6.0
   },
   {
    "tmdb": "1775491",
@@ -16866,7 +16870,8 @@
    "year": "",
    "poster": "",
    "date": "2026-12-14",
-   "s_d": "2026-12-20"
+   "s_d": "2026-12-20",
+   "nr": 1
   },
   {
    "tmdb": "728116",
@@ -16879,7 +16884,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11423784"
+   "imdb": "tt11423784",
+   "nr": 1
   },
   {
    "tmdb": "41980",
@@ -16889,7 +16895,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/uAS8a3YT8TUSm4pp3MMemGlsNDv.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt1611840"
+   "imdb": "tt1611840",
+   "nr": 1
   },
   {
    "tmdb": "424121",
@@ -16902,20 +16909,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6217306"
-  },
-  {
-   "tmdb": "968967",
-   "title": "A Farewell to Ozark",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/wNxnVljephNMyLKK9j4jRuByRFG.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt21024510"
+   "imdb": "tt6217306",
+   "rating": 7.0
   },
   {
    "tmdb": "432976",
@@ -16928,7 +16923,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6333060"
+   "imdb": "tt6333060",
+   "rating": 8.0
   },
   {
    "tmdb": "828853",
@@ -16941,20 +16937,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt18258584"
-  },
-  {
-   "tmdb": "831946",
-   "title": "Interceptor",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/jBKNAfANo4e3rzJtb7aHfYNd7b3.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt14174940"
+   "imdb": "tt18258584",
+   "rating": 8.0
   },
   {
    "tmdb": "664996",
@@ -16967,7 +16951,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7978758"
+   "imdb": "tt7978758",
+   "rating": 7.0
   },
   {
    "tmdb": "4566",
@@ -16977,7 +16962,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/hhkW4yVIGo8Bee3UITKvqOvhNMG.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0465538"
+   "imdb": "tt0465538",
+   "rating": 9.0
   },
   {
    "tmdb": "96721",
@@ -16987,7 +16973,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/yqR7mzBKCv1ih6F2cXa0I8vFh3v.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt1979320"
+   "imdb": "tt1979320",
+   "rating": 8.0
   },
   {
    "tmdb": "725201",
@@ -17000,7 +16987,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1649418"
+   "imdb": "tt1649418",
+   "rating": 6.0
   },
   {
    "tmdb": "39538",
@@ -17014,7 +17002,8 @@
     "HBO Max",
     "Cinemax"
    ],
-   "imdb": "tt1598778"
+   "imdb": "tt1598778",
+   "nr": 1
   },
   {
    "tmdb": "335787",
@@ -17030,7 +17019,8 @@
     "YouTube TV",
     "FXNow"
    ],
-   "imdb": "tt1464335"
+   "imdb": "tt1464335",
+   "rating": 6.0
   },
   {
    "tmdb": "755566",
@@ -17043,7 +17033,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13314558"
+   "imdb": "tt13314558",
+   "rating": 6.0
   },
   {
    "tmdb": "117263",
@@ -17066,20 +17057,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt2302755"
-  },
-  {
-   "tmdb": "800345",
-   "title": "Carter",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/uzAh3Ub2YttCz13cnyB9PvhpmIL.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt21237030"
+   "imdb": "tt2302755",
+   "rating": 6.0
   },
   {
    "tmdb": "325348",
@@ -17094,7 +17073,8 @@
     "Howdy",
     "Kanopy"
    ],
-   "imdb": "tt3072482"
+   "imdb": "tt3072482",
+   "rating": 10.0
   },
   {
    "tmdb": "9593",
@@ -17108,7 +17088,8 @@
     "Sony Pictures Core",
     "VIX"
    ],
-   "imdb": "tt0107362"
+   "imdb": "tt0107362",
+   "rating": 8.0
   },
   {
    "tmdb": "509467",
@@ -17125,7 +17106,8 @@
     "Amasian TV",
     "Amazon MX Player"
    ],
-   "imdb": "tt6955298"
+   "imdb": "tt6955298",
+   "nr": 1
   },
   {
    "tmdb": "916740",
@@ -17138,7 +17120,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13978306"
+   "imdb": "tt13978306",
+   "nr": 1
   },
   {
    "tmdb": "47854",
@@ -17159,7 +17142,8 @@
     "Amasian TV",
     "Amazon MX Player"
    ],
-   "imdb": "tt1456661"
+   "imdb": "tt1456661",
+   "rating": 6.0
   },
   {
    "tmdb": "298",
@@ -17174,7 +17158,8 @@
     "YouTube TV",
     "Starz"
    ],
-   "imdb": "tt0496806"
+   "imdb": "tt0496806",
+   "rating": 5.0
   },
   {
    "tmdb": "49017",
@@ -17184,7 +17169,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/bR5WxAytrI8fgoxNhaxey6bxicZ.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0829150"
+   "imdb": "tt0829150",
+   "rating": 6.0
   },
   {
    "tmdb": "9886",
@@ -17198,7 +17184,8 @@
     "Sony Pictures Core",
     "Pluto TV"
    ],
-   "imdb": "tt0113481"
+   "imdb": "tt0113481",
+   "rating": 8.0
   },
   {
    "tmdb": "829280",
@@ -17211,7 +17198,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14641788"
+   "imdb": "tt14641788",
+   "rating": 6.0
   },
   {
    "tmdb": "396263",
@@ -17221,7 +17209,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/9yTuw6ddf28lItHwgeqFSNtXsaG.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt5923962"
+   "imdb": "tt5923962",
+   "rating": 7.0
   },
   {
    "tmdb": "16411",
@@ -17239,7 +17228,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0439630"
+   "imdb": "tt0439630",
+   "nr": 1
   },
   {
    "tmdb": "830788",
@@ -17255,7 +17245,8 @@
     "YouTube TV",
     "FXNow"
    ],
-   "imdb": "tt12873562"
+   "imdb": "tt12873562",
+   "nr": 1
   },
   {
    "tmdb": "573917",
@@ -17268,7 +17259,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8466562"
+   "imdb": "tt8466562",
+   "rating": 8.0
   },
   {
    "tmdb": "9390",
@@ -17285,7 +17277,8 @@
     "TBS",
     "tru TV"
    ],
-   "imdb": "tt0116695"
+   "imdb": "tt0116695",
+   "rating": 9.0
   },
   {
    "tmdb": "800815",
@@ -17298,20 +17291,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14138650"
-  },
-  {
-   "tmdb": "703451",
-   "title": "Your Place or Mine",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/3oFfY1HpzJDlRzKSCBF2sA5mb9U.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12823454"
+   "imdb": "tt14138650",
+   "rating": 5.0
   },
   {
    "tmdb": "1865",
@@ -17324,7 +17305,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt1298650"
+   "imdb": "tt1298650",
+   "nr": 1
   },
   {
    "tmdb": "843794",
@@ -17337,7 +17319,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt22352848"
+   "imdb": "tt22352848",
+   "rating": 6.0
   },
   {
    "tmdb": "339792",
@@ -17350,7 +17333,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt3137630"
+   "imdb": "tt3137630",
+   "rating": 9.0
   },
   {
    "tmdb": "136400",
@@ -17365,7 +17349,8 @@
     "Starz",
     "YouTube Free"
    ],
-   "imdb": "tt1272878"
+   "imdb": "tt1272878",
+   "rating": 8.0
   },
   {
    "tmdb": "1065890",
@@ -17378,7 +17363,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt23571908"
+   "imdb": "tt23571908",
+   "rating": 8.0
   },
   {
    "tmdb": "2789",
@@ -17401,34 +17387,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt15255288"
-  },
-  {
-   "tmdb": "9930",
-   "title": "Legal Eagles",
-   "type": "Movie",
-   "year": "1986",
-   "poster": "https://image.tmdb.org/t/p/w342/RH9bXtsxy12YKXqvAwKd5XmGvq.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "YouTube TV",
-    "YouTube Free"
-   ],
-   "imdb": "tt0091396"
-  },
-  {
-   "tmdb": "736790",
-   "title": "Chupa",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/ra3xm8KFAkwK0CdbPRkfYADJYTB.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt14923260"
+   "imdb": "tt15255288",
+   "rating": 7.0
   },
   {
    "tmdb": "22538",
@@ -17441,7 +17401,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt0446029"
+   "imdb": "tt0446029",
+   "rating": 9.0
   },
   {
    "tmdb": "937278",
@@ -17456,7 +17417,8 @@
     "fuboTV",
     "YouTube TV"
    ],
-   "imdb": "tt7405458"
+   "imdb": "tt7405458",
+   "rating": 8.0
   },
   {
    "tmdb": "552688",
