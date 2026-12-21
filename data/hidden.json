@@ -14129,7 +14129,8 @@
     "YouTube Free",
     "Plex"
    ],
-   "imdb": "tt1506999"
+   "imdb": "tt1506999",
+   "rating": 7.0
   },
   {
    "tmdb": "5255",
@@ -14144,7 +14145,8 @@
     "HBO Max",
     "Philo"
    ],
-   "imdb": "tt0338348"
+   "imdb": "tt0338348",
+   "rating": 6.0
   },
   {
    "tmdb": "64689",
@@ -14163,7 +14165,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1764234"
+   "imdb": "tt1764234",
+   "rating": 9.0
   },
   {
    "tmdb": "187",
@@ -14178,7 +14181,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0401792"
+   "imdb": "tt0401792",
+   "rating": 10.0
   },
   {
    "tmdb": "363088",
@@ -14191,7 +14195,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt5095030"
+   "imdb": "tt5095030",
+   "rating": 6.0
   },
   {
    "tmdb": "534",
@@ -14201,7 +14206,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/gw6JhlekZgtKUFlDTezq3j5JEPK.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0438488"
+   "imdb": "tt0438488",
+   "rating": 6.0
   },
   {
    "tmdb": "15371",
@@ -14215,7 +14221,8 @@
     "Hoopla",
     "Tubi"
    ],
-   "imdb": "tt0079833"
+   "imdb": "tt0079833",
+   "rating": 6.0
   },
   {
    "tmdb": "461130",
@@ -14229,7 +14236,8 @@
     "Netflix",
     "Hoopla"
    ],
-   "imdb": "tt6259380"
+   "imdb": "tt6259380",
+   "rating": 6.0
   },
   {
    "tmdb": "9024",
@@ -14239,7 +14247,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/cXkkdmC0EJxZ1JuN1RBHwqktxiT.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0106941"
+   "imdb": "tt0106941",
+   "rating": 7.0
   },
   {
    "tmdb": "140823",
@@ -14252,7 +14261,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt2140373"
+   "imdb": "tt2140373",
+   "rating": 7.0
   },
   {
    "tmdb": "470401",
@@ -14269,51 +14279,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt3444312"
-  },
-  {
-   "tmdb": "411009",
-   "title": "Amanda Knox",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/he85BGyoCi42KWtwkC2sXlqdkWQ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5952332"
-  },
-  {
-   "tmdb": "342169",
-   "title": "Puerto Ricans in Paris",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/mKAYhj9H5hkhZgeCkeTQ3QD2Iwi.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "imdb": "tt3730510"
-  },
-  {
-   "tmdb": "468339",
-   "title": "Once Upon a Time in London",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/8q0XUs50t12CP9Movhb5SkzBPpI.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Philo",
-    "Fandor",
-    "Midnight Pulp",
-    "Filmzie",
-    "Amazon Prime Video Free",
-    "Cineverse",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt4444956"
+   "imdb": "tt3444312",
+   "rating": 6.0
   },
   {
    "tmdb": "180",
@@ -14328,33 +14295,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt0181689"
-  },
-  {
-   "tmdb": "19848",
-   "title": "The Players Club",
-   "type": "Movie",
-   "year": "1998",
-   "poster": "https://image.tmdb.org/t/p/w342/8Y0ipbrZ6oiXffZkI1D9eahVsZ1.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Starz"
-   ],
-   "imdb": "tt0119905"
-  },
-  {
-   "tmdb": "597594",
-   "title": "Circus of Books",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/y19U39IccjFpn70UmYIET9B3dBV.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8727582"
+   "imdb": "tt0181689",
+   "rating": 9.0
   },
   {
    "tmdb": "10466",
@@ -14364,7 +14306,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/bohhidIi1WWU5NNYF9l5wLQu3Ii.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0091541"
+   "imdb": "tt0091541",
+   "rating": 7.0
   },
   {
    "tmdb": "8587",
@@ -14377,7 +14320,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0110357"
+   "imdb": "tt0110357",
+   "rating": 10.0
   },
   {
    "tmdb": "270487",
@@ -14387,30 +14331,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/qvecZ7WyemhGW8fuJ8190p472jQ.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0475290"
-  },
-  {
-   "tmdb": "19419",
-   "title": "Screwed",
-   "type": "Movie",
-   "year": "2000",
-   "poster": "https://image.tmdb.org/t/p/w342/m6FfMbH1ga1Kp5QI9Nm0ETOIG64.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "imdb": "tt0156323"
-  },
-  {
-   "tmdb": "689723",
-   "title": "Dangerous Lies",
-   "type": "Movie",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/6G1v6iFroz0Xw3VNxhMWjiS5hLa.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt10183816"
+   "imdb": "tt0475290",
+   "rating": 7.0
   },
   {
    "tmdb": "324542",
@@ -14432,20 +14354,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt2072233"
-  },
-  {
-   "tmdb": "542917",
-   "title": "Twin Murders: The Silence of the White City",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/xOA4MbyJZVJHGZ38wC4LPpruBBX.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8393332"
+   "imdb": "tt2072233",
+   "rating": 5.0
   },
   {
    "tmdb": "57089",
@@ -14459,28 +14369,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt0844993"
-  },
-  {
-   "tmdb": "323368",
-   "title": "Hangman",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/u7HwjTX9h4B8kuolyKiztYjtqna.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Lionsgate+",
-    "Howdy",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt3011960"
+   "imdb": "tt0844993",
+   "rating": 6.0
   },
   {
    "tmdb": "429200",
@@ -14499,7 +14389,8 @@
     "Xumo Play",
     "Tubi"
    ],
-   "imdb": "tt4846232"
+   "imdb": "tt4846232",
+   "rating": 10.0
   },
   {
    "tmdb": "2024",
@@ -14514,7 +14405,8 @@
     "Sony Pictures Core",
     "Tubi"
    ],
-   "imdb": "tt0187393"
+   "imdb": "tt0187393",
+   "rating": 8.0
   },
   {
    "tmdb": "576156",
@@ -14527,7 +14419,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8851668"
+   "imdb": "tt8851668",
+   "rating": 6.0
   },
   {
    "tmdb": "8656",
@@ -14542,7 +14435,8 @@
     "Hoopla",
     "Tubi"
    ],
-   "imdb": "tt0120647"
+   "imdb": "tt0120647",
+   "rating": 6.0
   },
   {
    "tmdb": "8065",
@@ -14552,7 +14446,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/efG8Po57alqSlhqHU1lXJ3duG6t.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0478087"
+   "imdb": "tt0478087",
+   "rating": 6.0
   },
   {
    "tmdb": "7299",
@@ -14566,17 +14461,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0238380"
-  },
-  {
-   "tmdb": "400387",
-   "title": "Riphagen the Untouchable",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/u8OWkOvW6p31QsmQ4j32ZphPL24.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "imdb": "tt4969044"
+   "imdb": "tt0238380",
+   "rating": 8.0
   },
   {
    "tmdb": "563",
@@ -14591,7 +14477,8 @@
     "AMC+",
     "YouTube TV"
    ],
-   "imdb": "tt0120201"
+   "imdb": "tt0120201",
+   "rating": 10.0
   },
   {
    "tmdb": "664",
@@ -14606,7 +14493,8 @@
     "Paramount+",
     "YouTube TV"
    ],
-   "imdb": "tt0117998"
+   "imdb": "tt0117998",
+   "rating": 8.0
   },
   {
    "tmdb": "9772",
@@ -14622,7 +14510,8 @@
     "Philo",
     "Sony Pictures Core"
    ],
-   "imdb": "tt0118571"
+   "imdb": "tt0118571",
+   "rating": 7.0
   },
   {
    "tmdb": "50014",
@@ -14636,31 +14525,8 @@
     "Amazon Prime Video",
     "YouTube TV"
    ],
-   "imdb": "tt1454029"
-  },
-  {
-   "tmdb": "14299",
-   "title": "Cadillac Records",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/u2GtllItFwaXMLj4uCeKYt9wf4l.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Tubi"
-   ],
-   "imdb": "tt1042877"
-  },
-  {
-   "tmdb": "13207",
-   "title": "Friday the 13th",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/3Ppxf9tQEkDgVS2JmdQ47LD56jG.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "imdb": "tt0758746"
+   "imdb": "tt1454029",
+   "rating": 6.0
   },
   {
    "tmdb": "526007",
@@ -14674,7 +14540,8 @@
     "Starz",
     "Hoopla"
    ],
-   "imdb": "tt7979142"
+   "imdb": "tt7979142",
+   "rating": 6.0
   },
   {
    "tmdb": "339095",
@@ -14687,7 +14554,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1552211"
+   "imdb": "tt1552211",
+   "rating": 6.0
   },
   {
    "tmdb": "371638",
@@ -14697,7 +14565,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/jj84nF5vYRD0HUTowBKcrKk8hZP.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt3521126"
+   "imdb": "tt3521126",
+   "rating": 7.0
   },
   {
    "tmdb": "38321",
@@ -14710,22 +14579,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0822847"
-  },
-  {
-   "tmdb": "1883",
-   "title": "Malcolm X",
-   "type": "Movie",
-   "year": "1992",
-   "poster": "https://image.tmdb.org/t/p/w342/o2s9ow0uRRm1BcF3teznk5twd90.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "YouTube TV",
-    "Starz",
-    "Tubi"
-   ],
-   "imdb": "tt0104797"
+   "imdb": "tt0822847",
+   "rating": 6.0
   },
   {
    "tmdb": "81796",
@@ -14739,7 +14594,8 @@
     "The Roku Channel",
     "Tubi"
    ],
-   "imdb": "tt1592525"
+   "imdb": "tt1592525",
+   "rating": 5.0
   },
   {
    "tmdb": "27576",
@@ -14754,7 +14610,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt0944835"
+   "imdb": "tt0944835",
+   "rating": 6.0
   },
   {
    "tmdb": "21610",
@@ -14767,7 +14624,8 @@
    "s": [
     "Darkroom"
    ],
-   "imdb": "tt0082817"
+   "imdb": "tt0082817",
+   "rating": 6.0
   },
   {
    "tmdb": "11690",
@@ -14790,7 +14648,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt0092675"
+   "imdb": "tt0092675",
+   "rating": 6.0
   },
   {
    "tmdb": "432301",
