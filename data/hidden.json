@@ -10834,19 +10834,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "363618",
-   "title": "Painkillers",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/3p3k3VSCiqd2pdb4Qtyon3XlMrA.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Hoopla"
-   ],
-   "imdb": "tt3171176"
-  },
-  {
    "tmdb": "301608",
    "title": "The Trust",
    "type": "Movie",
@@ -10854,7 +10841,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/ps5FhW4WQuH1Ure2msdZkH7psqK.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt3733774"
+   "imdb": "tt3733774",
+   "rating": 6.0
   },
   {
    "tmdb": "12094",
@@ -10869,7 +10857,8 @@
     "Paramount+",
     "Pluto TV"
    ],
-   "imdb": "tt0493430"
+   "imdb": "tt0493430",
+   "rating": 8.0
   },
   {
    "tmdb": "470416",
@@ -10879,17 +10868,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/iBMITNl9FcSmjzRZ52dNCxAqI9o.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt4625306"
-  },
-  {
-   "tmdb": "250693",
-   "title": "Moving Art: Oceans",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt3630430"
+   "imdb": "tt4625306",
+   "rating": 10.0
   },
   {
    "tmdb": "11450",
@@ -10902,7 +10882,8 @@
    "s": [
     "Hoopla"
    ],
-   "imdb": "tt0110932"
+   "imdb": "tt0110932",
+   "rating": 7.0
   },
   {
    "tmdb": "121677",
@@ -10915,7 +10896,8 @@
    "s": [
     "Kanopy"
    ],
-   "imdb": "tt2032557"
+   "imdb": "tt2032557",
+   "rating": 6.0
   },
   {
    "tmdb": "404531",
