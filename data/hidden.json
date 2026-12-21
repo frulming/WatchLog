@@ -15691,7 +15691,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/fptnZJbLzKUHeNlYrAynbyoL5YJ.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt4857264"
+   "imdb": "tt4857264",
+   "nr": 1
   },
   {
    "tmdb": "556509",
@@ -15704,7 +15705,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7299298"
+   "imdb": "tt7299298",
+   "nr": 1
   },
   {
    "tmdb": "493551",
@@ -15719,7 +15721,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt5208252"
+   "imdb": "tt5208252",
+   "nr": 1
   },
   {
    "tmdb": "82525",
@@ -15729,7 +15732,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/a5h5FvryxiALwfv3FzgUKxJHHPG.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt1615065"
+   "imdb": "tt1615065",
+   "rating": 7.0
   },
   {
    "tmdb": "346685",
@@ -15742,7 +15746,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt3631112"
+   "imdb": "tt3631112",
+   "rating": 6.0
   },
   {
    "tmdb": "316021",
@@ -15752,7 +15757,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/fItgZrUw7iUAgQb4CGdSkfT3vlT.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt1290138"
+   "imdb": "tt1290138",
+   "nr": 1
   },
   {
    "tmdb": "484619",
@@ -15762,7 +15768,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/Agb13P1v74GnkEksdy8xJMMxe3Y.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt8411990"
+   "imdb": "tt8411990",
+   "nr": 1
   },
   {
    "tmdb": "390734",
@@ -15775,7 +15782,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5595168"
+   "imdb": "tt5595168",
+   "nr": 1
   },
   {
    "tmdb": "549294",
@@ -15799,7 +15807,8 @@
     "Xumo Play",
     "Tubi"
    ],
-   "imdb": "tt9016974"
+   "imdb": "tt9016974",
+   "nr": 1
   },
   {
    "tmdb": "376290",
@@ -15813,7 +15822,8 @@
     "HBO Max",
     "Cinemax"
    ],
-   "imdb": "tt4540710"
+   "imdb": "tt4540710",
+   "rating": 7.0
   },
   {
    "tmdb": "857",
@@ -15827,20 +15837,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt0120815"
-  },
-  {
-   "tmdb": "460790",
-   "title": "Starship Troopers: Traitor of Mars",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/dzqEq8Jbvb5SYGoYPqLyIRrt6Cm.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Hulu"
-   ],
-   "imdb": "tt6977240"
+   "imdb": "tt0120815",
+   "rating": 10.0
   },
   {
    "tmdb": "423204",
@@ -15854,7 +15852,8 @@
     "Netflix",
     "Shout! Factory TV"
    ],
-   "imdb": "tt6189022"
+   "imdb": "tt6189022",
+   "rating": 7.0
   },
   {
    "tmdb": "102362",
@@ -15869,7 +15868,8 @@
     "Philo",
     "VIX"
    ],
-   "imdb": "tt2101341"
+   "imdb": "tt2101341",
+   "rating": 6.0
   },
   {
    "tmdb": "106747",
@@ -15887,7 +15887,8 @@
     "Fandango at Home Free",
     "Plex"
    ],
-   "imdb": "tt2002718"
+   "imdb": "tt2002718",
+   "rating": 6.0
   },
   {
    "tmdb": "144336",
@@ -15905,7 +15906,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1742334"
+   "imdb": "tt1742334",
+   "rating": 6.0
   },
   {
    "tmdb": "501929",
@@ -15918,7 +15920,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7979580"
+   "imdb": "tt7979580",
+   "rating": 9.0
   },
   {
    "tmdb": "50646",
@@ -15932,7 +15935,8 @@
     "HBO Max",
     "Cinemax"
    ],
-   "imdb": "tt1570728"
+   "imdb": "tt1570728",
+   "rating": 8.0
   },
   {
    "tmdb": "59968",
@@ -15949,7 +15953,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1637706"
+   "imdb": "tt1637706",
+   "rating": 7.0
   },
   {
    "tmdb": "567970",
@@ -15962,7 +15967,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt3111426"
+   "imdb": "tt3111426",
+   "rating": 6.0
   },
   {
    "tmdb": "787428",
@@ -15975,7 +15981,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13472984"
+   "imdb": "tt13472984",
+   "rating": 7.0
   },
   {
    "tmdb": "824865",
@@ -15988,20 +15995,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt12939812"
-  },
-  {
-   "tmdb": "831982",
-   "title": "Creating an Army of the Dead",
-   "type": "Movie",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/4Gbg2z4Kf026NDwyThYpdRpIYqV.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt22942650"
+   "imdb": "tt12939812",
+   "rating": 6.0
   },
   {
    "tmdb": "2069",
@@ -16016,7 +16011,8 @@
     "AMC+",
     "Pluto TV"
    ],
-   "imdb": "tt0190138"
+   "imdb": "tt0190138",
+   "rating": 7.0
   },
   {
    "tmdb": "9944",
@@ -16026,7 +16022,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/7B1HS0SqfJR1jbeHS6V0ZWdzLXP.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0107798"
+   "imdb": "tt0107798",
+   "rating": 7.0
   },
   {
    "tmdb": "179",
@@ -16039,7 +16036,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0373926"
+   "imdb": "tt0373926",
+   "rating": 5.0
   },
   {
    "tmdb": "10591",
@@ -16053,7 +16051,8 @@
     "The Roku Channel",
     "Plex"
    ],
-   "imdb": "tt0265208"
+   "imdb": "tt0265208",
+   "rating": 6.0
   },
   {
    "tmdb": "578908",
@@ -16066,7 +16065,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9684220"
+   "imdb": "tt9684220",
+   "rating": 6.0
   },
   {
    "tmdb": "646207",
@@ -16079,7 +16079,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt3758814"
+   "imdb": "tt3758814",
+   "rating": 6.0
   },
   {
    "tmdb": "739542",
@@ -16092,7 +16093,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6733874"
+   "imdb": "tt6733874",
+   "rating": 6.0
   },
   {
    "tmdb": "280",
@@ -16109,7 +16111,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0103064"
+   "imdb": "tt0103064",
+   "rating": 9.0
   },
   {
    "tmdb": "529106",
@@ -16119,7 +16122,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/4PsiX8or0QHg3LKLbh4VyF0bLj1.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt7601480"
+   "imdb": "tt7601480",
+   "rating": 5.0
   },
   {
    "tmdb": "574060",
@@ -16132,7 +16136,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8368408"
+   "imdb": "tt8368408",
+   "rating": 6.0
   },
   {
    "tmdb": "449985",
@@ -16156,7 +16161,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt6643972"
+   "imdb": "tt6643972",
+   "rating": 6.0
   },
   {
    "tmdb": "665251",
@@ -16169,54 +16175,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9310328"
-  },
-  {
-   "tmdb": "557968",
-   "title": "Revenger",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/7zUTOTCi5PfvboAOYFgDf6vejmr.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt9426186"
-  },
-  {
-   "tmdb": "420426",
-   "title": "Bleach",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/dWiwxqAtP09fBfYyzH85u8nFwOH.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5979872"
-  },
-  {
-   "tmdb": "731738",
-   "title": "The Paper Tigers",
-   "type": "Movie",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/x54tAgLfS51fO5EcipNJJ9tfSRK.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Hi-YAH",
-    "Kanopy",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "YouTube Free",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt6060444"
+   "imdb": "tt9310328",
+   "rating": 6.0
   },
   {
    "tmdb": "597433",
@@ -16229,33 +16189,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10230994"
-  },
-  {
-   "tmdb": "857563",
-   "title": "Phil Wang: Philly Philly Wang Wang",
-   "type": "Movie",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/A4arZmJOFHw8QOjiAlqqRjdoiw4.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt15091640"
-  },
-  {
-   "tmdb": "726429",
-   "title": "Xtreme",
-   "type": "Movie",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/cwUhVcDeMYYeu8fq5q1OPOoSbZ7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt11658120"
+   "imdb": "tt10230994",
+   "rating": 5.0
   },
   {
    "tmdb": "34813",
@@ -16265,20 +16200,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/e5oD3fuQpjZ8Po6WNW0VkUJmW52.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0480255"
-  },
-  {
-   "tmdb": "630004",
-   "title": "The Vault",
-   "type": "Movie",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/kWhXubAiIcHW0xn5GThflqaKZqh.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Hoopla"
-   ],
-   "imdb": "tt9742794"
+   "imdb": "tt0480255",
+   "rating": 6.0
   },
   {
    "tmdb": "760883",
@@ -16291,7 +16214,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6402468"
+   "imdb": "tt6402468",
+   "nr": 1
   },
   {
    "tmdb": "4553",
@@ -16306,7 +16230,8 @@
     "Fawesome",
     "YouTube Free"
    ],
-   "imdb": "tt0361862"
+   "imdb": "tt0361862",
+   "rating": 9.0
   },
   {
    "tmdb": "729720",
@@ -16319,7 +16244,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt12808182"
+   "imdb": "tt12808182",
+   "nr": 1
   },
   {
    "tmdb": "44912",
@@ -16333,7 +16259,8 @@
     "HBO Max",
     "Cinemax"
    ],
-   "imdb": "tt1133985"
+   "imdb": "tt1133985",
+   "rating": 5.0
   },
   {
    "tmdb": "783820",
@@ -16352,7 +16279,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt6889042"
+   "imdb": "tt6889042",
+   "nr": 1
   },
   {
    "tmdb": "597891",
@@ -16365,7 +16293,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7737528"
+   "imdb": "tt7737528",
+   "rating": 6.0
   },
   {
    "tmdb": "59961",
