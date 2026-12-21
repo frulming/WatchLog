@@ -7081,7 +7081,8 @@
     "Philo",
     "Plex"
    ],
-   "imdb": "tt2103217"
+   "imdb": "tt2103217",
+   "rating": 6.0
   },
   {
    "tmdb": "359410",
@@ -10520,22 +10521,6 @@
    "imdb": "tt1821658"
   },
   {
-   "tmdb": "248376",
-   "title": "Once Upon a Time in Shanghai",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/3JM8BDv5nkW43vC1FUy0eqEPrh4.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "fuboTV",
-    "Plex",
-    "Xumo Play",
-    "Tubi"
-   ],
-   "imdb": "tt2290567"
-  },
-  {
    "tmdb": "11770",
    "title": "Shaolin Soccer",
    "type": "Movie",
@@ -10552,26 +10537,6 @@
    "imdb": "tt0286112"
   },
   {
-   "tmdb": "37034",
-   "title": "True Legend",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/6UICxESwvJbvRHdgT0jenH1xPmW.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Hi-YAH",
-    "Shout! Factory TV",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt1425257"
-  },
-  {
    "tmdb": "11375",
    "title": "Hollywood Homicide",
    "type": "Movie",
@@ -10584,7 +10549,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0329717"
+   "imdb": "tt0329717",
+   "rating": 7.0
   },
   {
    "tmdb": "2207",
@@ -10602,7 +10568,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0450232"
+   "imdb": "tt0450232",
+   "rating": 6.0
   },
   {
    "tmdb": "7007",
