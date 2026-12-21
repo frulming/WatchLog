@@ -9060,7 +9060,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt1374992"
+   "imdb": "tt1374992",
+   "rating": 6.0
   },
   {
    "tmdb": "5551",
@@ -9884,16 +9885,6 @@
    "rating": 6.0
   },
   {
-   "tmdb": "261818",
-   "title": "Glass Chin",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/ekA2kCqUMWqgZ8btZdWYXSGfko3.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt1714843"
-  },
-  {
    "tmdb": "13195",
    "title": "Flawless",
    "type": "Movie",
@@ -10368,7 +10359,8 @@
     "HBO Max",
     "Cinemax"
    ],
-   "imdb": "tt1611224"
+   "imdb": "tt1611224",
+   "rating": 6.0
   },
   {
    "tmdb": "263341",
@@ -10381,7 +10373,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2652118"
+   "imdb": "tt2652118",
+   "rating": 7.0
   },
   {
    "tmdb": "182127",
@@ -10406,51 +10399,8 @@
     "Amasian TV",
     "Amazon MX Player"
    ],
-   "imdb": "tt2495118"
-  },
-  {
-   "tmdb": "290864",
-   "title": "Kung Fu Jungle",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/myZQ4WocOQQCXNGVJkHeeJ1jTEj.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Philo",
-    "Hi-YAH",
-    "ViX Premium",
-    "Kanopy",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "VIX",
-    "YouTube Free",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Xumo Play",
-    "Tubi",
-    "Amasian TV",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt2952602"
-  },
-  {
-   "tmdb": "372631",
-   "title": "Marvel Super Hero Adventures: Frost Fight!",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/h7pgMFwnx2dhSZypbBYdoVCV1eT.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Disney+"
-   ],
-   "imdb": "tt5272052"
+   "imdb": "tt2495118",
+   "rating": 7.0
   },
   {
    "tmdb": "1266",
@@ -10464,7 +10414,8 @@
     "Amazon Prime Video",
     "Starz"
    ],
-   "imdb": "tt0421073"
+   "imdb": "tt0421073",
+   "rating": 8.0
   },
   {
    "tmdb": "1535",
@@ -10474,7 +10425,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/6y8M1rxjKofQCRKKe6xeV91K2Fc.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0266987"
+   "imdb": "tt0266987",
+   "rating": 6.0
   },
   {
    "tmdb": "12123",
@@ -10484,37 +10436,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/4ahjVHwXXsq5zK57ds8FwWY73MS.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0115857"
-  },
-  {
-   "tmdb": "40171",
-   "title": "Woochi: The Demon Slayer",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/al1V9H2GEjMQNcAnUpWZvkXX0gt.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Shout! Factory TV"
-   ],
-   "imdb": "tt1274293"
-  },
-  {
-   "tmdb": "30596",
-   "title": "Bodyguards and Assassins",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/hEqqA5pSm62IcJ4YJAuMByme3zr.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Shout! Factory TV",
-    "Fawesome",
-    "Pluto TV",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt1403130"
+   "imdb": "tt0115857",
+   "rating": 8.0
   },
   {
    "tmdb": "9268",
@@ -10527,7 +10450,8 @@
    "s": [
     "Howdy"
    ],
-   "imdb": "tt0116213"
+   "imdb": "tt0116213",
+   "rating": 7.0
   },
   {
    "tmdb": "70670",
@@ -10546,7 +10470,8 @@
     "Hoopla",
     "Philo"
    ],
-   "imdb": "tt1614989"
+   "imdb": "tt1614989",
+   "rating": 8.0
   },
   {
    "tmdb": "253450",
