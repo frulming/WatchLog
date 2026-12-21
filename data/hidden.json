@@ -15197,7 +15197,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt2076298"
+   "imdb": "tt2076298",
+   "rating": 7.0
   },
   {
    "tmdb": "212778",
@@ -15213,7 +15214,8 @@
     "YouTube Free",
     "Plex"
    ],
-   "imdb": "tt2883512"
+   "imdb": "tt2883512",
+   "rating": 10.0
   },
   {
    "tmdb": "664280",
@@ -15226,7 +15228,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11989890"
+   "imdb": "tt11989890",
+   "rating": 10.0
   },
   {
    "tmdb": "614911",
@@ -15239,7 +15242,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10539608"
+   "imdb": "tt10539608",
+   "nr": 1
   },
   {
    "tmdb": "146198",
@@ -15257,7 +15261,8 @@
     "Kanopy",
     "YouTube Free"
    ],
-   "imdb": "tt1712261"
+   "imdb": "tt1712261",
+   "rating": 6.0
   },
   {
    "tmdb": "773655",
@@ -15270,7 +15275,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt13567480"
+   "imdb": "tt13567480",
+   "nr": 1
   },
   {
    "tmdb": "615667",
@@ -15283,37 +15289,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10514222"
-  },
-  {
-   "tmdb": "497370",
-   "title": "The Drug King",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/d3n0mUGIqISBjke1hrGVkF7P6CZ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6914542"
-  },
-  {
-   "tmdb": "411728",
-   "title": "The Professor and the Madman",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/gtGCDLhfjW96qVarwctnuTpGOtD.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Kanopy",
-    "Hoopla",
-    "Fawesome",
-    "YouTube Free"
-   ],
-   "imdb": "tt5932728"
+   "imdb": "tt10514222",
+   "rating": 7.0
   },
   {
    "tmdb": "571785",
@@ -15326,7 +15303,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11777040"
+   "imdb": "tt11777040",
+   "rating": 6.0
   },
   {
    "tmdb": "775996",
@@ -15339,7 +15317,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10451914"
+   "imdb": "tt10451914",
+   "rating": 5.0
   },
   {
    "tmdb": "615177",
@@ -15352,53 +15331,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9898858"
-  },
-  {
-   "tmdb": "1263337",
-   "title": "Heart of the Beast",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "imdb": "tt7526136"
-  },
-  {
-   "tmdb": "493065",
-   "title": "Cut Throat City",
-   "type": "Movie",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/9702nIZf5EVxS3FrzycamQUlSjw.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Peacock",
-    "ViX Premium",
-    "Kanopy",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Plex",
-    "Xumo Play",
-    "Tubi"
-   ],
-   "imdb": "tt3547306"
-  },
-  {
-   "tmdb": "671039",
-   "title": "Rogue City",
-   "type": "Movie",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/9HT9982bzgN5on1sLRmc1GMn6ZC.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt10127684"
+   "imdb": "tt9898858",
+   "rating": 6.0
   },
   {
    "tmdb": "451184",
@@ -15411,7 +15345,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6760876"
+   "imdb": "tt6760876",
+   "rating": 6.0
   },
   {
    "tmdb": "438396",
@@ -15424,7 +15359,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5827790"
+   "imdb": "tt5827790",
+   "nr": 1
   },
   {
    "tmdb": "392207",
@@ -15437,7 +15373,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt4924942"
+   "imdb": "tt4924942",
+   "nr": 1
   },
   {
    "tmdb": "613099",
@@ -15450,7 +15387,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7304802"
+   "imdb": "tt7304802",
+   "nr": 1
   },
   {
    "tmdb": "673174",
@@ -15463,7 +15401,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7304824"
+   "imdb": "tt7304824",
+   "nr": 1
   },
   {
    "tmdb": "649087",
@@ -15476,7 +15415,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11307814"
+   "imdb": "tt11307814",
+   "nr": 1
   },
   {
    "tmdb": "9416",
@@ -15491,7 +15431,8 @@
     "Howdy",
     "Kanopy"
    ],
-   "imdb": "tt0119695"
+   "imdb": "tt0119695",
+   "rating": 6.0
   },
   {
    "tmdb": "581389",
@@ -15504,7 +15445,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt12838766"
+   "imdb": "tt12838766",
+   "rating": 5.0
   },
   {
    "tmdb": "11324",
@@ -15520,7 +15462,8 @@
     "MGM+",
     "Kanopy"
    ],
-   "imdb": "tt1130884"
+   "imdb": "tt1130884",
+   "rating": 9.0
   },
   {
    "tmdb": "502164",
@@ -15530,7 +15473,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/cvCbbNy5NOTQGfDNFwGyh7NtnJi.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt7983794"
+   "imdb": "tt7983794",
+   "rating": 6.0
   },
   {
    "tmdb": "576560",
@@ -15548,7 +15492,8 @@
     "Pluto TV",
     "Tubi"
    ],
-   "imdb": "tt5807330"
+   "imdb": "tt5807330",
+   "nr": 1
   },
   {
    "tmdb": "601666",
@@ -15561,7 +15506,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9893250"
+   "imdb": "tt9893250",
+   "rating": 7.0
   },
   {
    "tmdb": "263472",
@@ -15580,43 +15526,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt3605418"
-  },
-  {
-   "tmdb": "614560",
-   "title": "Mank",
-   "type": "Movie",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/4yzTcAtvzyZLLto4z04xobUK9el.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt10618286"
-  },
-  {
-   "tmdb": "463088",
-   "title": "The Game Changers",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/eufF3xEif5EZ1gTjdubw3KWh9xU.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "imdb": "tt7455754"
-  },
-  {
-   "tmdb": "693906",
-   "title": "Made You Look: A True Story About Fake Art",
-   "type": "Movie",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/6ANquD7ZQTU4yZVLG478BbzRMAG.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Tubi"
-   ],
-   "imdb": "tt11994750"
+   "imdb": "tt3605418",
+   "rating": 4.0
   },
   {
    "tmdb": "793723",
@@ -15629,7 +15540,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11734264"
+   "imdb": "tt11734264",
+   "nr": 1
   },
   {
    "tmdb": "284427",
@@ -15639,7 +15551,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/oR3tbNzJMJmCKS5O5fanU9yxIOk.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt3042408"
+   "imdb": "tt3042408",
+   "rating": 7.0
   },
   {
    "tmdb": "43539",
@@ -15656,35 +15569,8 @@
     "Fawesome",
     "The Roku Channel"
    ],
-   "imdb": "tt1458175"
-  },
-  {
-   "tmdb": "453759",
-   "title": "London Heist",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/eehIEkSGYVWJnT85R8iOgJsBrk5.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Philo",
-    "Starz"
-   ],
-   "imdb": "tt1024855"
-  },
-  {
-   "tmdb": "395991",
-   "title": "Only the Brave",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/db5IkOJu9UHktrKroNktw1Z8ARY.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Tubi"
-   ],
-   "imdb": "tt3829920"
+   "imdb": "tt1458175",
+   "rating": 8.0
   },
   {
    "tmdb": "6479",
@@ -15694,7 +15580,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/fhbiz5BsGUVEZmzPP72SoPlbMz0.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0480249"
+   "imdb": "tt0480249",
+   "rating": 7.0
   },
   {
    "tmdb": "799555",
@@ -15707,7 +15594,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14111734"
+   "imdb": "tt14111734",
+   "rating": 7.0
   },
   {
    "tmdb": "694681",
@@ -15721,7 +15609,8 @@
     "fuboTV",
     "Tubi"
    ],
-   "imdb": "tt8704802"
+   "imdb": "tt8704802",
+   "rating": 7.0
   },
   {
    "tmdb": "26039",
@@ -15734,7 +15623,8 @@
    "s": [
     "YouTube TV"
    ],
-   "imdb": "tt0062138"
+   "imdb": "tt0062138",
+   "nr": 1
   },
   {
    "tmdb": "1168190",
@@ -15747,20 +15637,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt33046197"
-  },
-  {
-   "tmdb": "653744",
-   "title": "Sergio",
-   "type": "Movie",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/tABtj9BwYVDCM69h7AK38MDgw64.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8750570"
+   "imdb": "tt33046197",
+   "nr": 1
   },
   {
    "tmdb": "158011",
@@ -15773,7 +15651,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt1911644"
+   "imdb": "tt1911644",
+   "rating": 5.0
   },
   {
    "tmdb": "590854",
@@ -15783,7 +15662,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/fX3XYJZLumDtTfncHY233Cwiorj.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt9506474"
+   "imdb": "tt9506474",
+   "nr": 1
   },
   {
    "tmdb": "568091",
@@ -15796,7 +15676,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt4332232"
+   "imdb": "tt4332232",
+   "rating": 6.0
   },
   {
    "tmdb": "411088",
