@@ -12186,7 +12186,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/3XGicNCyXnqddftVilE2asVn0C4.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt3234906"
+   "imdb": "tt3234906",
+   "rating": 6.0
   },
   {
    "tmdb": "476926",
@@ -12339,7 +12340,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0790636"
+   "imdb": "tt0790636",
+   "rating": 7.0
   },
   {
    "tmdb": "284274",
@@ -12353,38 +12355,6 @@
     "Disney+"
    ],
    "imdb": "tt3911200"
-  },
-  {
-   "tmdb": "113082",
-   "title": "Berserk: The Golden Age Arc I - The Egg of the King",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/bIOHfyVo1mU2dGrn4hZHELsRe41.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt2210479"
-  },
-  {
-   "tmdb": "13389",
-   "title": "Righteous Kill",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/wKL5pzUfGOqOFjf0VN47nXlZOAL.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Peacock",
-    "Starz",
-    "MovieSphere+",
-    "Kanopy",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "VIX",
-    "Tubi"
-   ],
-   "imdb": "tt1034331"
   },
   {
    "tmdb": "322506",
@@ -12402,23 +12372,8 @@
     "The Roku Channel",
     "Fandango at Home Free"
    ],
-   "imdb": "tt4558042"
-  },
-  {
-   "tmdb": "484886",
-   "title": "Singularity",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/hMWiOdsN5VK5hgZYocUDxXWSjtQ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Hoopla",
-    "The Roku Channel",
-    "Tubi"
-   ],
-   "imdb": "tt7312940"
+   "imdb": "tt4558042",
+   "rating": 7.0
   },
   {
    "tmdb": "8321",
@@ -12428,7 +12383,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/vz3Vd6nfq9YZrVvyYx5RHFaYKV3.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0780536"
+   "imdb": "tt0780536",
+   "rating": 10.0
   },
   {
    "tmdb": "9614",
@@ -12442,20 +12398,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt0116483"
-  },
-  {
-   "tmdb": "424",
-   "title": "Schindler's List",
-   "type": "Movie",
-   "year": "1993",
-   "poster": "https://image.tmdb.org/t/p/w342/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Peacock"
-   ],
-   "imdb": "tt0108052"
+   "imdb": "tt0116483",
+   "rating": 9.0
   },
   {
    "tmdb": "330",
@@ -12470,7 +12414,8 @@
     "YouTube TV",
     "Starz"
    ],
-   "imdb": "tt0119567"
+   "imdb": "tt0119567",
+   "rating": 6.0
   },
   {
    "tmdb": "331",
@@ -12485,69 +12430,8 @@
     "YouTube TV",
     "Starz"
    ],
-   "imdb": "tt0163025"
-  },
-  {
-   "tmdb": "88751",
-   "title": "Journey to the Center of the Earth",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/kL55wY0s2H9JdwfjoWIp9plvYnl.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Midnight Pulp"
-   ],
-   "imdb": "tt0373051"
-  },
-  {
-   "tmdb": "532374",
-   "title": "Jim Jefferies: This Is Me Now",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/wwsPAZuz5WUkzjZJMgM0sFXjZES.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8617844"
-  },
-  {
-   "tmdb": "429415",
-   "title": "Extinction",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/qjnNdjrZIdi7d316SjjkgEjJRSg.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt3201640"
-  },
-  {
-   "tmdb": "241239",
-   "title": "A Most Violent Year",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/gYTUNxLcFomCdXe3D4Hq8OLwgv0.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix",
-    "HBO Max",
-    "JustWatch TV Plus",
-    "JustWatch TV Free",
-    "Kanopy",
-    "Hoopla",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Plex",
-    "Xumo Play",
-    "Tubi"
-   ],
-   "imdb": "tt2937898"
+   "imdb": "tt0163025",
+   "rating": 7.0
   },
   {
    "tmdb": "155",
@@ -12561,7 +12445,8 @@
     "HBO Max",
     "YouTube TV"
    ],
-   "imdb": "tt0468569"
+   "imdb": "tt0468569",
+   "rating": 10.0
   },
   {
    "tmdb": "7131",
@@ -12575,39 +12460,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt0338526"
-  },
-  {
-   "tmdb": "11881",
-   "title": "Miracle on 34th Street",
-   "type": "Movie",
-   "year": "1947",
-   "poster": "https://image.tmdb.org/t/p/w342/vehuIm3y6BeMI7mYjxzaA1H8M0k.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Disney+",
-    "Hulu",
-    "Philo",
-    "Criterion Channel",
-    "AMC",
-    "Wonder Project"
-   ],
-   "imdb": "tt0039628"
-  },
-  {
-   "tmdb": "342917",
-   "title": "Batman Unlimited: Monster Mayhem",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/jceXBNFMPLAKlo2MPJGJlXJBQJL.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "YouTube Free"
-   ],
-   "imdb": "tt4729754"
+   "imdb": "tt0338526",
+   "rating": 6.0
   },
   {
    "tmdb": "11323",
@@ -12621,7 +12475,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1130080"
+   "imdb": "tt1130080",
+   "rating": 8.0
   },
   {
    "tmdb": "6977",
@@ -12636,7 +12491,8 @@
     "Paramount+",
     "YouTube Free"
    ],
-   "imdb": "tt0477348"
+   "imdb": "tt0477348",
+   "rating": 10.0
   },
   {
    "tmdb": "368993",
@@ -12650,20 +12506,8 @@
     "Netflix",
     "IndieFlix"
    ],
-   "imdb": "tt4936176"
-  },
-  {
-   "tmdb": "451480",
-   "title": "The Guernsey Literary & Potato Peel Pie Society",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/55oz5d6NdH7ohbM1I1Euh1Tt6PN.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt1289403"
+   "imdb": "tt4936176",
+   "rating": 6.0
   },
   {
    "tmdb": "430043",
@@ -12681,27 +12525,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt5653514"
-  },
-  {
-   "tmdb": "106021",
-   "title": "Erased",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/42OvgvP795xTfVINk48PAYWEFt7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Peacock",
-    "Lionsgate+",
-    "Howdy",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt1645155"
+   "imdb": "tt5653514",
+   "rating": 6.0
   },
   {
    "tmdb": "260514",
@@ -12714,7 +12539,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt3606752"
+   "imdb": "tt3606752",
+   "rating": 6.0
   },
   {
    "tmdb": "10890",
@@ -12728,32 +12554,8 @@
     "Philo",
     "AMC"
    ],
-   "imdb": "tt0083131"
-  },
-  {
-   "tmdb": "921",
-   "title": "Cinderella Man",
-   "type": "Movie",
-   "year": "2005",
-   "poster": "https://image.tmdb.org/t/p/w342/wkeOjIcpuqLMW4GnVowlM9VI0JE.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt0352248"
-  },
-  {
-   "tmdb": "2567",
-   "title": "The Aviator",
-   "type": "Movie",
-   "year": "2004",
-   "poster": "https://image.tmdb.org/t/p/w342/lx4kWcZc3o9PaNxlQpEJZM17XUI.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "fuboTV",
-    "Paramount+",
-    "Kanopy"
-   ],
-   "imdb": "tt0338751"
+   "imdb": "tt0083131",
+   "rating": 8.0
   },
   {
    "tmdb": "277355",
@@ -12771,7 +12573,8 @@
     "Fawesome",
     "Tubi"
    ],
-   "imdb": "tt1945084"
+   "imdb": "tt1945084",
+   "rating": 6.0
   },
   {
    "tmdb": "3638",
@@ -12787,7 +12590,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0481141"
+   "imdb": "tt0481141",
+   "rating": 6.0
   },
   {
    "tmdb": "33",
