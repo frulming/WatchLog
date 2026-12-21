@@ -13314,28 +13314,6 @@
    "imdb": "tt3922818"
   },
   {
-   "tmdb": "309242",
-   "title": "Mississippi Grind",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/vS3Bc6BiuZtAbSQpKhhRzPa7c2d.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "JustWatch TV Plus",
-    "JustWatch TV Free",
-    "Kanopy",
-    "Hoopla",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Plex",
-    "Xumo Play",
-    "Tubi"
-   ],
-   "imdb": "tt2349144"
-  },
-  {
    "tmdb": "74387",
    "title": "Goon",
    "type": "Movie",
@@ -13373,7 +13351,8 @@
     "Starz",
     "The CW"
    ],
-   "imdb": "tt2172985"
+   "imdb": "tt2172985",
+   "rating": 6.0
   },
   {
    "tmdb": "338766",
@@ -13386,7 +13365,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt2582782"
+   "imdb": "tt2582782",
+   "rating": 7.0
   },
   {
    "tmdb": "514999",
@@ -13399,17 +13379,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1618434"
-  },
-  {
-   "tmdb": "394355",
-   "title": "Hulk Vs.",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/cjUNXJIXBHmKjpI0oH5MmEKgOTt.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt1325753"
+   "imdb": "tt1618434",
+   "rating": 8.0
   },
   {
    "tmdb": "98566",
@@ -13423,20 +13394,8 @@
     "Paramount+",
     "Hoopla"
    ],
-   "imdb": "tt1291150"
-  },
-  {
-   "tmdb": "611468",
-   "title": "Kidnapping Stella",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/Vs89HqchcSoksB7No3ZBugGTVK.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8613876"
+   "imdb": "tt1291150",
+   "rating": 5.0
   },
   {
    "tmdb": "570352",
@@ -13465,7 +13424,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/85zUipgVy2QbvAJ6djZXYaGckMv.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0814314"
+   "imdb": "tt0814314",
+   "rating": 6.0
   },
   {
    "tmdb": "7453",
@@ -13475,7 +13435,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/4fOFbNMjq708CQ7ou71by6rI6wZ.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0371724"
+   "imdb": "tt0371724",
+   "rating": 9.0
   },
   {
    "tmdb": "18487",
@@ -13490,7 +13451,8 @@
     "YouTube TV",
     "Tubi"
    ],
-   "imdb": "tt1111422"
+   "imdb": "tt1111422",
+   "rating": 6.0
   },
   {
    "tmdb": "530382",
