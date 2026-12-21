@@ -10917,32 +10917,6 @@
    "imdb": "tt3714804"
   },
   {
-   "tmdb": "204968",
-   "title": "Jack Strong",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/g68bLH7cljIj0XbsfQUmrkDNF2M.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Philo",
-    "Fandor",
-    "Kanopy",
-    "Hoopla",
-    "Darkroom",
-    "Fawesome",
-    "The Roku Channel",
-    "YouTube Free",
-    "Amazon Prime Video Free",
-    "Cineverse",
-    "Xumo Play",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt2785288"
-  },
-  {
    "tmdb": "9482",
    "title": "Judge Dredd",
    "type": "Movie",
@@ -10950,20 +10924,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/cfSnKn8NDU3m8UxihjVcYprA0Aq.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0113492"
-  },
-  {
-   "tmdb": "423122",
-   "title": "Dana Carvey: Straight White Male, 60",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/fL0q2Po8uD75wcU2mu8MPN4pjge.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6217368"
+   "imdb": "tt0113492",
+   "rating": 6.0
   },
   {
    "tmdb": "238466",
@@ -10973,7 +10935,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/gTMYu8oaAu31PW3wPooGLuM5maA.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt3345310"
+   "imdb": "tt3345310",
+   "rating": 9.0
   },
   {
    "tmdb": "134",
@@ -10986,7 +10949,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt0190590"
+   "imdb": "tt0190590",
+   "rating": 10.0
   },
   {
    "tmdb": "2668",
@@ -11000,7 +10964,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0162661"
+   "imdb": "tt0162661",
+   "rating": 8.0
   },
   {
    "tmdb": "135717",
