@@ -10661,33 +10661,6 @@
    "imdb": "tt3697566"
   },
   {
-   "tmdb": "512200",
-   "title": "Jumanji: The Next Level",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/2RyMYPKmlUcT4BkVmPIOUV4X2iC.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Hulu",
-    "YouTube TV",
-    "TNT",
-    "TBS",
-    "tru TV"
-   ],
-   "imdb": "tt7975244"
-  },
-  {
-   "tmdb": "25413",
-   "title": "The Suspect",
-   "type": "Movie",
-   "year": "1945",
-   "poster": "https://image.tmdb.org/t/p/w342/kHInEMFDY5PG7tigy872pKzg1bm.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt0037330"
-  },
-  {
    "tmdb": "355008",
    "title": "Special Correspondents",
    "type": "Movie",
@@ -10698,7 +10671,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt4181052"
+   "imdb": "tt4181052",
+   "rating": 8.0
   },
   {
    "tmdb": "10393",
@@ -10708,7 +10682,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/6qerI41HqkdRlio1sG0d5HLZcFN.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0191397"
+   "imdb": "tt0191397",
+   "rating": 8.0
   },
   {
    "tmdb": "11287",
@@ -10726,26 +10701,8 @@
     "Sony Pictures Core",
     "YouTube Free"
    ],
-   "imdb": "tt0104694"
-  },
-  {
-   "tmdb": "367551",
-   "title": "American Hero",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/uYHb5CG90zHp5CDj3dJDP98c77q.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "fuboTV",
-    "The CW",
-    "Fawesome",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt4733536"
+   "imdb": "tt0104694",
+   "rating": 7.0
   },
   {
    "tmdb": "6038",
@@ -10755,30 +10712,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/vVNQStMlZS9mn2AKBEpadRunHgt.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0300471"
-  },
-  {
-   "tmdb": "3040",
-   "title": "Night Watch",
-   "type": "Movie",
-   "year": "2004",
-   "poster": "https://image.tmdb.org/t/p/w342/mWdfItjr9tZtsSgjkqB8YhORF8T.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt0403358"
-  },
-  {
-   "tmdb": "389053",
-   "title": "The Do-Over",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/z9VCm2E6gCAwbM2SELRawfqdXBO.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt4769836"
+   "imdb": "tt0300471",
+   "rating": 7.0
   },
   {
    "tmdb": "64912",
