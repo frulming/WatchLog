@@ -11679,39 +11679,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt1480660"
-  },
-  {
-   "tmdb": "356296",
-   "title": "Suburra",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/ml6iNvTVrWxDusMhbizphQjCHPw.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Midnight Pulp",
-    "Cineverse",
-    "Kanopy",
-    "Hoopla",
-    "Darkroom",
-    "Fawesome",
-    "The Roku Channel",
-    "Plex",
-    "Filmzie",
-    "Tubi"
-   ],
-   "imdb": "tt4025514"
-  },
-  {
-   "tmdb": "435023",
-   "title": "UFO Chronicles: Alien Arrivals",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/6YKLma6lKwwtzwF99AxlXuR3ye.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt6662318"
+   "imdb": "tt1480660",
+   "rating": 6.0
   },
   {
    "tmdb": "18476",
@@ -11726,7 +11695,8 @@
     "Hoopla",
     "Tubi"
    ],
-   "imdb": "tt0892767"
+   "imdb": "tt0892767",
+   "rating": 5.0
   },
   {
    "tmdb": "151368",
@@ -11756,7 +11726,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt2409818"
+   "imdb": "tt2409818",
+   "rating": 7.0
   },
   {
    "tmdb": "408626",
@@ -11766,7 +11737,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/eX9iEZdU2w1elGQhNY50DmKqiaE.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1966385"
+   "imdb": "tt1966385",
+   "rating": 6.0
   },
   {
    "tmdb": "252822",
@@ -11784,20 +11756,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt2675914"
-  },
-  {
-   "tmdb": "196750",
-   "title": "Ghost in the Shell: Arise - Border 1: Ghost Pain",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/p0kHK9nJoLzpqa6tqOzPgPkdxYN.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Crunchyroll"
-   ],
-   "imdb": "tt2636124"
+   "imdb": "tt2675914",
+   "rating": 7.0
   },
   {
    "tmdb": "86828",
@@ -11817,7 +11777,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1727770"
+   "imdb": "tt1727770",
+   "rating": 7.0
   },
   {
    "tmdb": "6145",
@@ -11833,50 +11794,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0488120"
-  },
-  {
-   "tmdb": "339103",
-   "title": "Gotti",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/6vdCoMp68u6JbnlqeXEvxrTNPSm.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Peacock",
-    "The CW",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "YouTube Free",
-    "Tubi"
-   ],
-   "imdb": "tt1801552"
-  },
-  {
-   "tmdb": "27",
-   "title": "9 Songs",
-   "type": "Movie",
-   "year": "2004",
-   "poster": "https://image.tmdb.org/t/p/w342/91O7z0vo7MiNWd5xD2BoivwbQsb.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Kanopy"
-   ],
-   "imdb": "tt0411705"
-  },
-  {
-   "tmdb": "732816",
-   "title": "Secrets of Underground London",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/oR7jawj46XiqRF8dIivNtI3RYbm.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt4912016"
+   "imdb": "tt0488120",
+   "rating": 6.0
   },
   {
    "tmdb": "17578",
@@ -11890,7 +11809,8 @@
     "Paramount+",
     "Kanopy"
    ],
-   "imdb": "tt0983193"
+   "imdb": "tt0983193",
+   "rating": 10.0
   },
   {
    "tmdb": "271110",
@@ -11903,33 +11823,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt3498820"
-  },
-  {
-   "tmdb": "460846",
-   "title": "Security",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/9FN5n8wGYrfSJaKGF9uObdKimIh.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Peacock",
-    "Shout! Factory TV",
-    "Plex"
-   ],
-   "imdb": "tt3501112"
-  },
-  {
-   "tmdb": "1696254",
-   "title": "Identity V STAGE Episode 5 [Break the Golden Night]",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/pB4Mp0nb8VxY8cALa9VuRB43Ut5.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19"
+   "imdb": "tt3498820",
+   "rating": 7.0
   },
   {
    "tmdb": "403605",
@@ -11943,7 +11838,8 @@
     "Netflix",
     "Hoopla"
    ],
-   "imdb": "tt5147214"
+   "imdb": "tt5147214",
+   "rating": 6.0
   },
   {
    "tmdb": "320882",
@@ -11961,7 +11857,8 @@
     "Kanopy",
     "Tubi"
    ],
-   "imdb": "tt4136056"
+   "imdb": "tt4136056",
+   "rating": 6.0
   },
   {
    "tmdb": "198184",
@@ -11974,7 +11871,8 @@
    "s": [
     "Sony Pictures Core"
    ],
-   "imdb": "tt1823672"
+   "imdb": "tt1823672",
+   "rating": 6.0
   },
   {
    "tmdb": "77948",
@@ -11994,7 +11892,8 @@
     "YouTube Free",
     "Plex"
    ],
-   "imdb": "tt1366365"
+   "imdb": "tt1366365",
+   "rating": 4.0
   },
   {
    "tmdb": "2034",
@@ -12008,7 +11907,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt0139654"
+   "imdb": "tt0139654",
+   "rating": 10.0
   },
   {
    "tmdb": "324670",
@@ -12021,48 +11921,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2106651"
-  },
-  {
-   "tmdb": "427451",
-   "title": "Banking on Bitcoin",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/qW3vsno24UBawZjnrKfQ1qHRPD6.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Kanopy",
-    "Hoopla",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt5033790"
-  },
-  {
-   "tmdb": "393345",
-   "title": "Cult of Chucky",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/r5JUiMYfatwYeDkxkLWYUx5GIjY.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt3280262"
-  },
-  {
-   "tmdb": "449574",
-   "title": "Godzilla: Planet of the Monsters",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/hAuZ7g6TqDLv5fOqXIPgYRguOkm.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5979874"
+   "imdb": "tt2106651",
+   "rating": 6.0
   },
   {
    "tmdb": "941",
@@ -12072,7 +11932,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/6gt44oqb4nE8vflPElffeGwsHVl.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0093409"
+   "imdb": "tt0093409",
+   "rating": 8.0
   },
   {
    "tmdb": "75638",
@@ -12097,7 +11958,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt1748179"
+   "imdb": "tt1748179",
+   "rating": 6.0
   },
   {
    "tmdb": "189",
@@ -12122,7 +11984,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0458481"
+   "imdb": "tt0458481",
+   "rating": 7.0
   },
   {
    "tmdb": "391710",
@@ -12135,7 +11998,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5566790"
+   "imdb": "tt5566790",
+   "rating": 6.0
   },
   {
    "tmdb": "254",
@@ -12148,7 +12012,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0360717"
+   "imdb": "tt0360717",
+   "rating": 6.0
   },
   {
    "tmdb": "88794",
@@ -12158,7 +12023,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/gltciP2dIaEQmm4JeYfB088k40n.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1616195"
+   "imdb": "tt1616195",
+   "rating": 7.0
   },
   {
    "tmdb": "456193",
@@ -12171,7 +12037,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6878486"
+   "imdb": "tt6878486",
+   "rating": 10.0
   },
   {
    "tmdb": "426285",
