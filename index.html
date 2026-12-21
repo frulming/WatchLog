@@ -1853,8 +1853,18 @@
   .ra-top button { font: inherit; background: rgba(255,255,255,.1); color: #fff; border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
   .ra-bar { height: 6px; background: #2a2a2e; border-radius: 3px; margin: 10px 0 20px; overflow: hidden; } .ra-bar i { display: block; height: 100%; width: 0; background: #378ADD; transition: width .25s; }
   .ra-card { flex: 1; display: flex; gap: 26px; align-items: center; min-height: 0; }
-  .ra-post { flex: none; width: min(240px, 38vw); aspect-ratio: 2 / 3; border-radius: 8px; background: #222 center / cover; box-shadow: 0 14px 40px rgba(0,0,0,.6);
-    display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; font-size: 14px; color: #ccc; box-sizing: border-box; }
+  .ra-flip { flex: none; position: relative; width: min(240px, 38vw); aspect-ratio: 2 / 3; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit;
+    perspective: 900px; }
+  .ra-flip:focus-visible { outline: 2px solid #378ADD; outline-offset: 4px; border-radius: 8px; }
+  .ra-face { position: absolute; inset: 0; border-radius: 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .45s cubic-bezier(.3,.8,.3,1); box-sizing: border-box; }
+  .ra-post { background: #222 center / cover; box-shadow: 0 14px 40px rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; font-size: 14px; color: #ccc; }
+  .ra-post::after { content: "ⓘ"; position: absolute; right: 8px; bottom: 8px; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font: 15px/24px Georgia, serif; text-align: center; opacity: .75; }
+  .ra-info { transform: rotateY(180deg); background: #1c1c20; border: 1px solid #333; padding: 14px; text-align: left; overflow-y: auto; font-size: 12.5px; line-height: 1.5; color: #ccc; }
+  .ra-flip.on .ra-post { transform: rotateY(-180deg); } .ra-flip.on .ra-info { transform: rotateY(0); }
+  .ra-info b { display: block; color: #fff; font-size: 14px; margin-bottom: 2px; } .ra-info .ri-tag { font-style: italic; color: #aaa; margin-bottom: 6px; }
+  .ra-info .ri-l { color: #888; text-transform: uppercase; font-size: 10px; letter-spacing: .07em; margin-top: 8px; }
+  .ra-info .ri-tr { display: inline-block; margin-top: 10px; border: 1px solid #555; border-radius: 6px; padding: 4px 10px; color: #fff; font-size: 12px; }
+  .ra-info .ri-tr:hover { border-color: #aaa; }
   .ra-t { font-size: clamp(20px, 3vw, 28px); font-weight: 700; line-height: 1.15; } .ra-m { font-size: 13px; color: #aaa; margin: 6px 0 18px; }
   .ra-stars { display: flex; gap: 4px; } .ra-stars button { font-size: 40px; line-height: 1; background: none; border: 0; padding: 0 2px; cursor: pointer; color: #3a3a40; position: relative; }
   .ra-stars button.on { color: #EF9F27; }
@@ -1871,7 +1881,7 @@
   .ra-q { border-radius: 20px; padding: 3px 10px; background: #222; } .ra-q.on { background: #1f2a1f; color: #8fe08f; }
   .ra-save { font: inherit; font-weight: 600; font-size: 13px; background: #fff; color: #000; border: 0; border-radius: 8px; padding: 7px 14px; cursor: pointer; } .ra-save:disabled { opacity: .45; cursor: default; }
   .ra-msg { width: 100%; color: #e0b050; } .ra-msg:empty { display: none; }
-  @media (max-width: 640px) { .ra-card { flex-direction: column; gap: 14px; text-align: center; } .ra-post { width: min(200px, 52vw); } .ra-stars, .ra-acts, .ra-next { justify-content: center; } .ra-keys { display: none; } .ra-stars button { font-size: 44px; } }
+  @media (max-width: 640px) { .ra-card { flex-direction: column; gap: 14px; text-align: center; } .ra-flip { width: min(200px, 52vw); } .ra-stars, .ra-acts, .ra-next { justify-content: center; } .ra-keys { display: none; } .ra-stars button { font-size: 44px; } }
 
   /* Rental case details (Settings → Rental case details): the details panel as a 90s video store rental case */
   body.rental-case #detail { --surface-0: #1f1f1f; --surface-1: #141414; --border: #333; --text-primary: #eee; --text-secondary: #aaa;
@@ -2361,10 +2371,10 @@
 <dialog id="rateall" aria-label="Rate them all"><div class="ra-wrap">
   <div class="ra-top"><button type="button" class="ra-x" aria-label="Close">✕ Close</button><b style="color:#fff">Rate them all</b><span class="ra-count"></span></div>
   <div class="ra-bar"><i></i></div>
-  <div class="ra-card"><div class="ra-post"></div><div style="min-width:0">
+  <div class="ra-card"><button type="button" class="ra-flip" aria-pressed="false" title="Click (or press I) for the plot and cast"><span class="ra-face ra-post"></span><span class="ra-face ra-info"></span></button><div style="min-width:0">
     <div class="ra-t"></div><div class="ra-m"></div>
     <div class="ra-stars" role="group" aria-label="Your rating"><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div>
-    <div class="ra-keys">Keys: 1–5 stars · Shift for ½ (or the left half of a star) · S skip · D don't remember · W didn't watch it · ← back</div>
+    <div class="ra-keys">Keys: 1–5 stars · Shift for ½ (or the left half of a star) · I info · S skip · D don't remember · W didn't watch it · ← back</div>
     <div class="ra-acts"><button type="button" class="ra-skip">⏭ Skip for now</button><button type="button" class="ra-nr">🤷 Don't remember</button><button type="button" class="ra-gone" title="Someone else watched it: take it off Seen it">🙅 Didn't watch it</button><button type="button" class="ra-back">← Back</button></div>
     <div class="ra-next"></div></div></div>
   <div class="ra-done" hidden><b>That's all of them 🎉</b><span class="tiny">Anything still waiting saves when you close this.</span></div>
@@ -5828,6 +5838,7 @@ function raShow() {
   const card = raDlg.querySelector(".ra-card"), done = raDlg.querySelector(".ra-done");
   card.hidden = !x; done.hidden = !!x;
   if (!x) { raFoot(); return; }
+  raFlip(false); raInfo(x);
   const post = raDlg.querySelector(".ra-post");
   post.style.backgroundImage = posterOk(x.poster) ? `url("${String(x.poster).replace(/"/g, "%22")}")` : "none";
   post.textContent = posterOk(x.poster) ? "" : x.title;
@@ -5838,6 +5849,22 @@ function raShow() {
   const nx = ra.list[ra.i + 1]; if (nx && posterOk(nx.poster)) new Image().src = nx.poster;
   raFoot();
 }
+// Flip the poster for the plot, director, cast, runtime and a trailer (from data the site already has).
+function raFlip(on) { const f = raDlg.querySelector(".ra-flip"); f.classList.toggle("on", on); f.setAttribute("aria-pressed", String(on)); }
+function raInfo(x) {
+  const el = raDlg.querySelector(".ra-info"), d = detailOf(x);
+  if (seenDState !== "done") { el.innerHTML = `<b>${esc(x.title)}</b><span class="tiny">Loading…</span>`; loadSeenDetails().then(() => { if (ra.list[ra.i] === x) raInfo(x); }); return; }
+  const mins = +d.runtime || +d.ep_runtime || 0, len = mins ? `${mins >= 60 ? Math.floor(mins / 60) + "h " : ""}${mins % 60 ? mins % 60 + "m" : ""}${!+d.runtime && d.ep_runtime ? " an episode" : ""}` : "";
+  const facts = [[x.type === "TV" ? "Created by" : "Director", (d.crew || []).slice(0, 2).join(", ")], ["Starring", (d.cast || []).slice(0, 4).join(", ")],
+    ["Runtime", len], ["Genre", (d.genres || d.g || []).slice(0, 3).join(", ")], ["Seasons", x.type === "TV" && d.seasons ? String(d.seasons) : ""], ["Country", d.country || ""]].filter(f => f[1]);
+  el.innerHTML = `<b>${esc(x.title)}${x.year ? ` <span style="color:#999;font-weight:400">(${esc(String(x.year).slice(0, 4))})</span>` : ""}</b>
+    ${d.tagline ? `<div class="ri-tag">${esc(d.tagline)}</div>` : ""}${d.plot && d.plot.length > 2 ? `<div>${esc(d.plot)}</div>` : `<div class="tiny">No plot on file for this one.</div>`}
+    ${facts.map(([k, v]) => `<div class="ri-l">${esc(k)}</div><div>${esc(v)}</div>`).join("")}
+    ${d.trailer ? `<span class="ri-tr" role="button" tabindex="0" data-ratr>▶ Trailer</span>` : ""}`;
+  const tr = el.querySelector("[data-ratr]");
+  if (tr) tr.onclick = e => { e.stopPropagation(); if (!playTrailer(d.trailer, x.title)) window.open(d.trailer, "_blank", "noopener"); };
+}
+raDlg.querySelector(".ra-flip").onclick = () => raFlip(!raDlg.querySelector(".ra-flip").classList.contains("on"));
 function raStars(v) { raDlg.querySelectorAll(".ra-stars button").forEach((b, k) => { const n = k + 1; b.className = v >= n * 2 ? "on" : v === n * 2 - 1 ? "half" : ""; }); }
 function raAct(how) {
   const x = ra.list[ra.i]; if (!x) return;
@@ -5856,6 +5883,7 @@ function openRateAll() {
   if (!getToken()) { openDlg(addForm); return; }
   const queued = new Set(raQueue().map(e => e.id + "|" + e.t));
   ra.list = unratedRows().filter(x => !queued.has(String(x.tmdb) + "|" + x.type)); ra.i = 0; ra.hist = [];
+  loadSeenDetails();
   raDlg.querySelector(".ra-msg").innerHTML = "";
   raDlg.showModal(); raShow();
 }
@@ -5874,6 +5902,8 @@ raDlg.querySelectorAll(".ra-stars button").forEach((b, k) => {
 raDlg.querySelector(".ra-stars").onmouseleave = () => raStars(0);
 document.addEventListener("keydown", e => {   // on the document: clicking Save (it turns disabled) can drop focus out of the dialog
   if (!raDlg.open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ([...document.querySelectorAll("dialog[open]")].some(d => d !== raDlg)) return;     // a trailer or details window is on top
+  if (e.key === "i" || e.key === "I") { e.preventDefault(); raFlip(!raDlg.querySelector(".ra-flip").classList.contains("on")); return; }
   const d = e.code && /^Digit[1-5]$/.test(e.code) ? +e.code.slice(5) : /^[1-5]$/.test(e.key) ? +e.key : 0;
   if (d) { e.preventDefault(); raAct(d * 2 - (e.shiftKey ? 1 : 0)); }
   else if (e.key === "s" || e.key === "S" || e.key === "ArrowRight") { e.preventDefault(); raAct("skip"); }
