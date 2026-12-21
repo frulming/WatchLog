@@ -2429,6 +2429,54 @@
 "Thomas Harris"
 ]
 },
+"tt0103584": {
+"awards": "1 win total",
+"backdrop": "https://image.tmdb.org/t/p/w780/8GlKBQJTFZp9mpLXJrmNCtdTyxx.jpg",
+"cast": [
+"Cedric Smith",
+"Norm Spencer",
+"Catherine Disher",
+"Lenore Zann",
+"Cal Dodd",
+"Alyson Court",
+"George Buza",
+"Alison Sealy-Smith"
+],
+"country": "United States",
+"crew": [
+"Eric Lewald"
+],
+"ep_runtime": 20,
+"episodes": {
+"1": 13,
+"2": 13,
+"3": 19,
+"4": 17,
+"5": 14
+},
+"fetched": "2026-12-20",
+"g": [
+"Kids",
+"Sci-Fi & Fantasy",
+"Animation",
+"Action & Adventure"
+],
+"keywords": [
+"mutant",
+"superhero",
+"based on comic",
+"super power",
+"superhero team",
+"genetic mutation"
+],
+"lang": "en",
+"plot": "The X-Men are an elite team of mutants, genetically gifted human beings with superpowers, sworn to fight for mutant rights against hostile Government agencies, whilst at the same time protecting mankind from mutant supremacist Magneto who seeks to destroy the human race in return for the atrocities committed against mutant kind.",
+"rated": "TV-Y7",
+"seasons": 5,
+"tmdb": "tv/4574",
+"trailer": "https://www.youtube.com/watch?v=gh0KJImjkqc",
+"v": 4
+},
 "tt0104254": {
 "awards": "3 wins & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/yEWh2uS2hYEMxfMKasrf0ysw874.jpg",

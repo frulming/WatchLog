@@ -12841,55 +12841,6 @@
    "rating": 6.0
   },
   {
-   "tmdb": "496283",
-   "title": "BuyBust",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/vvArzms4uGDAlqo6JfeAe0b4ro4.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5938084"
-  },
-  {
-   "tmdb": "537996",
-   "title": "The Ballad of Buster Scruggs",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/voxl654m7p36y8FLu8oQD7dfwwK.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6412452"
-  },
-  {
-   "tmdb": "421928",
-   "title": "Luck-Key",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/z0bMdh1pnVHwUV4Tq0R3KPTp9xA.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt6175078"
-  },
-  {
-   "tmdb": "492719",
-   "title": "Godzilla: City on the Edge of Battle",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/2ly3TlqtlKzuhCmMuvAlXZA46e9.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8015080"
-  },
-  {
    "tmdb": "310131",
    "title": "The Witch",
    "type": "Movie",
@@ -12900,7 +12851,8 @@
    "s": [
     "Hulu"
    ],
-   "imdb": "tt4263482"
+   "imdb": "tt4263482",
+   "rating": 9.0
   },
   {
    "tmdb": "2155",
@@ -12915,20 +12867,8 @@
     "Paramount+",
     "Tubi"
    ],
-   "imdb": "tt0184858"
-  },
-  {
-   "tmdb": "407436",
-   "title": "Mowgli: Legend of the Jungle",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/clRnzMsFoMIdC7I5JsG6dnnHH8l.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt2388771"
+   "imdb": "tt0184858",
+   "rating": 5.0
   },
   {
    "tmdb": "284054",
@@ -12941,28 +12881,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt1825683"
-  },
-  {
-   "tmdb": "448916",
-   "title": "2036 Origin Unknown",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/v3StJTYXbU3OZ26Vh1PbczqfyCD.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt4575328"
+   "imdb": "tt1825683",
+   "rating": 7.0
   },
   {
    "tmdb": "474354",
@@ -12975,7 +12895,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7280898"
+   "imdb": "tt7280898",
+   "rating": 6.0
   },
   {
    "tmdb": "405774",
@@ -12988,7 +12909,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2737304"
+   "imdb": "tt2737304",
+   "rating": 6.0
   },
   {
    "tmdb": "2503",
@@ -13002,65 +12924,8 @@
     "Netflix",
     "Starz"
    ],
-   "imdb": "tt0440963"
-  },
-  {
-   "tmdb": "1812539",
-   "title": "Tih Minh: Episode 9 - The Saving Branch",
-   "type": "Movie",
-   "year": "1919",
-   "poster": "https://image.tmdb.org/t/p/w342/o04UsCfa3lZKcQ1I9FC9Uo5V0dr.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19"
-  },
-  {
-   "tmdb": "738047",
-   "title": "Episode 11",
-   "type": "Movie",
-   "year": "2020",
-   "poster": "https://image.tmdb.org/t/p/w342/bBrf4ukOsKew6FgvuiNbOjnlVNW.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt10436180"
-  },
-  {
-   "tmdb": "1621237",
-   "title": "EPISODE 12",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/8lRInr8GlPhxGht5l1JTXN5tMxX.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Fawesome",
-    "Fandango at Home Free",
-    "FOUND TV",
-    "Tubi"
-   ],
-   "imdb": "tt39389942"
-  },
-  {
-   "tmdb": "1812559",
-   "title": "Tih Minh: Episode 10 - Wednesday 13th",
-   "type": "Movie",
-   "year": "1919",
-   "poster": "https://image.tmdb.org/t/p/w342/zxpO2SKUJoexRMyTsiXuPy8Refr.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19"
-  },
-  {
-   "tmdb": "901563",
-   "title": "Close",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/dlMNnWs7Mz8Nk5AC447Ew1tD5pn.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "JustWatch TV Plus",
-    "JustWatch TV Free"
-   ],
-   "imdb": "tt9660502"
+   "imdb": "tt0440963",
+   "rating": 7.0
   },
   {
    "tmdb": "1827856",
@@ -13070,77 +12935,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/qVnZgaRKzbnaaYH9Rnj41GhphB5.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt4856322"
-  },
-  {
-   "tmdb": "937746",
-   "title": "Io Capitano",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/kGlZFwUQI5gAUdySNFfqGIkAF9n.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Philo",
-    "Fandor",
-    "Cohen Media",
-    "Cineverse",
-    "Kanopy"
-   ],
-   "imdb": "tt14225838"
-  },
-  {
-   "tmdb": "508933",
-   "title": "Ricky Gervais: Humanity",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/mTGuQL74RnxHvTUmBTIAR4h2xmL.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt7830574"
-  },
-  {
-   "tmdb": "542694",
-   "title": "Bert Kreischer: Secret Time",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/copmXyrJzSCyODgcchPgGAjssk7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8786466"
-  },
-  {
-   "tmdb": "517596",
-   "title": "Adam Sandler: 100% Fresh",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/ykIpbOWvqx3Jz6oMFss5ldIVkfU.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt9036126"
-  },
-  {
-   "tmdb": "536115",
-   "title": "Godzilla: The Planet Eater",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/fOA44BITFth0u4hMSOUgpK0kM6t.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt8478602"
+   "imdb": "tt4856322",
+   "rating": 6.0
   },
   {
    "tmdb": "9759",
@@ -13150,7 +12946,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/bNewNDngsYMCmzYJJjKY0SNy65q.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0337921"
+   "imdb": "tt0337921",
+   "rating": 7.0
   },
   {
    "tmdb": "818",
@@ -13160,32 +12957,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/n8V61f1v7idya4WJzGEJNoIp9iL.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0295178"
-  },
-  {
-   "tmdb": "4347",
-   "title": "Atonement",
-   "type": "Movie",
-   "year": "2007",
-   "poster": "https://image.tmdb.org/t/p/w342/hMRIyBjPzxaSXWM06se3OcNjIQa.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt0783233"
-  },
-  {
-   "tmdb": "528222",
-   "title": "LEGO Marvel Super Heroes: Black Panther - Trouble in Wakanda",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/auiRFbbnMhnclaIMNGcQg0Uba8Y.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Peacock",
-    "Pluto TV",
-    "Tubi"
-   ],
-   "imdb": "tt8205250"
+   "imdb": "tt0295178",
+   "rating": 7.0
   },
   {
    "tmdb": "85",
@@ -13201,7 +12974,8 @@
     "Paramount+",
     "YouTube TV"
    ],
-   "imdb": "tt0082971"
+   "imdb": "tt0082971",
+   "rating": 9.0
   },
   {
    "tmdb": "89",
@@ -13217,23 +12991,8 @@
     "Paramount+",
     "YouTube TV"
    ],
-   "imdb": "tt0097576"
-  },
-  {
-   "tmdb": "468219",
-   "title": "Dead in a Week (Or Your Money Back)",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/f4ANVEuEaGy2oP5M0Y2P1dwxUNn.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Hoopla",
-    "The Roku Channel",
-    "Plex",
-    "Cineverse"
-   ],
-   "imdb": "tt3525168"
+   "imdb": "tt0097576",
+   "rating": 9.0
   },
   {
    "tmdb": "1735",
@@ -13243,7 +13002,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/A3acM1lX5PNWQa6r5qeMAJOxbnT.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0859163"
+   "imdb": "tt0859163",
+   "rating": 5.0
   },
   {
    "tmdb": "399361",
@@ -13256,7 +13016,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1488606"
+   "imdb": "tt1488606",
+   "rating": 7.0
   },
   {
    "tmdb": "10803",
@@ -13272,7 +13033,8 @@
     "Philo",
     "Tubi"
    ],
-   "imdb": "tt0074812"
+   "imdb": "tt0074812",
+   "rating": 9.0
   },
   {
    "tmdb": "22894",
@@ -13285,7 +13047,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt1038686"
+   "imdb": "tt1038686",
+   "rating": 6.0
   },
   {
    "tmdb": "9794",
