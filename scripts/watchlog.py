@@ -352,7 +352,7 @@ def kind_of(issue):
     for prefix, kind in (("edit movie:", "edit-movie"), ("delete movie:", "delete-movie"),
                          ("edit tv:", "edit-tv"), ("delete tv:", "delete-tv"),
                          ("add to watch:", "add-towatch"), ("edit to watch:", "edit-towatch"),
-                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("save top:", "save-top"), ("rate seen:", "rate-seen"), ("rate entry:", "rate-entry"), ("import history:", "import-history"), ("update settings:", "settings"),
+                         ("delete to watch:", "delete-towatch"), ("bulk to watch:", "bulk-towatch"), ("bulk suggestions:", "bulk-suggestions"), ("save top:", "save-top"), ("rate seen batch:", "rate-seen-batch"), ("rate seen:", "rate-seen"), ("rate entry:", "rate-entry"), ("import history:", "import-history"), ("update settings:", "settings"),
                          ("dismiss suggestion:", "dismiss-suggestion"), ("unhide suggestion:", "unhide-suggestion"), ("save push:", "save-push"), ("save list:", "save-list"),
                          ("delete list:", "delete-list"), ("save likes:", "save-likes"),
                          ("import letterboxd:", "import-letterboxd")):
@@ -1524,6 +1524,60 @@ def rate_seen(form):
     return f"✅ Rated **{title}** {rating / 2:g}★ (seen before)." if rating else f"✅ Cleared the rating on **{title}**."
 
 
+def rate_seen_batch(form):
+    """Rate them all: many Seen it titles in one save. "Ratings" is a JSON list of
+    {"id": TMDB ID, "t": "Movie"/"TV", "r": 0.5-10} or {"id", "t", "nr": 1} (don't remember: off Unrated, no rating)
+    or {"id", "t", "x": 1} (didn't watch it: off Seen it). One issue instead of one per title, so a long rating
+    session doesn't run into GitHub's limit on how fast issues can be made."""
+    try:
+        items = json.loads(form.get("Ratings", "") or "[]")
+    except ValueError:
+        raise Problem("The batch of ratings couldn't be read. Open Rate them all again and press Save.")
+    if not isinstance(items, list) or not items:
+        raise Problem("This batch has no ratings in it.")
+    hidden, settings = load_hidden(), None
+    rated = nr = gone = missing = 0
+    for it in items[:1000]:
+        if not isinstance(it, dict):
+            continue
+        tid = str(it.get("id", "")).strip()
+        typ = "TV" if norm(str(it.get("t", ""))) in ("tv", "tv show", "series") else "Movie"
+        hit = next((e for e in hidden["seen"] if str(e.get("tmdb")) == tid and (not e.get("type") or e.get("type") == typ)), None)
+        if not hit:
+            missing += 1
+            continue
+        if it.get("x"):                                     # didn't watch it: off Seen it (can be suggested again)
+            hidden["seen"] = [e for e in hidden["seen"] if e is not hit]
+            if settings is None:
+                settings = load_settings()
+            settings["seen"] = [x for x in map(str, settings.get("seen", [])) if x != tid]
+            gone += 1
+            continue
+        if it.get("nr"):                                    # don't remember: stays on Seen it, leaves Unrated
+            hit.pop("rating", None)
+            hit["nr"] = 1
+            nr += 1
+            continue
+        try:
+            r = round(float(it.get("r")) * 2) / 2
+        except (TypeError, ValueError):
+            missing += 1
+            continue
+        if not 0 < r <= 10:
+            missing += 1
+            continue
+        hit["rating"] = r
+        hit.pop("nr", None)
+        rated += 1
+    if not (rated or nr or gone):
+        raise Problem("None of the titles in this batch are on your Seen it list anymore. Refresh the dashboard.")
+    save_hidden(hidden)
+    if settings is not None:
+        save_settings(settings)
+    parts = [f"rated {rated}"] + ([f"{nr} marked don't remember"] if nr else []) + ([f"{gone} taken off Seen it"] if gone else [])
+    return f"✅ Rate them all: {', '.join(parts)}." + (f" {missing} skipped (no longer on Seen it)." if missing else "")
+
+
 def unhide_suggestion(form):
     """Undo "Seen it" / "Not interested": the title can be suggested again."""
     tid = (form.get("TMDB ID", "") or "").strip()
@@ -2052,7 +2106,7 @@ def from_issue():
     handler = {"add-movie": add_movie, "add-tv": add_tv, "finish-tv": finish_tv, "finish-movie": finish_movie,
                "edit-movie": edit_movie, "delete-movie": delete_movie,
                "edit-tv": edit_tv, "delete-tv": delete_tv,
-               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions, "save-top": save_top, "rate-seen": rate_seen, "rate-entry": rate_entry, "import-history": import_history,
+               "add-towatch": add_towatch, "edit-towatch": edit_towatch, "delete-towatch": delete_towatch, "bulk-towatch": bulk_towatch, "bulk-suggestions": bulk_suggestions, "save-top": save_top, "rate-seen": rate_seen, "rate-seen-batch": rate_seen_batch, "rate-entry": rate_entry, "import-history": import_history,
                "settings": update_settings, "dismiss-suggestion": dismiss_suggestion, "unhide-suggestion": unhide_suggestion, "save-push": save_push,
                "save-list": save_list, "delete-list": delete_list, "save-likes": save_likes,
                "import-letterboxd": import_letterboxd}.get(kind)
