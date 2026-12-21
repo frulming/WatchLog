@@ -11149,7 +11149,8 @@
     "VIX",
     "Tubi"
    ],
-   "imdb": "tt0448011"
+   "imdb": "tt0448011",
+   "rating": 5.0
   },
   {
    "tmdb": "251516",
@@ -11162,7 +11163,8 @@
    "s": [
     "Kanopy"
    ],
-   "imdb": "tt3472226"
+   "imdb": "tt3472226",
+   "rating": 10.0
   },
   {
    "tmdb": "4995",
@@ -11172,7 +11174,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/wnE24UPCPQsQnbBOu4zVE2qaDNm.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0118749"
+   "imdb": "tt0118749",
+   "rating": 8.0
   },
   {
    "tmdb": "9502",
@@ -11185,28 +11188,8 @@
    "s": [
     "Peacock"
    ],
-   "imdb": "tt0441773"
-  },
-  {
-   "tmdb": "170657",
-   "title": "Journey to the West: Conquering the Demons",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/qhsCEEjT8yOSdFh6pcGHmUGAQiO.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "JustWatch TV Plus",
-    "Magnolia Selects",
-    "Warriors and Gangsters",
-    "JustWatch TV Free",
-    "Kanopy",
-    "Philo",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Tubi"
-   ],
-   "imdb": "tt2017561"
+   "imdb": "tt0441773",
+   "rating": 10.0
   },
   {
    "tmdb": "4858",
@@ -11219,7 +11202,8 @@
    "s": [
     "Howdy"
    ],
-   "imdb": "tt0427392"
+   "imdb": "tt0427392",
+   "rating": 6.0
   },
   {
    "tmdb": "20766",
@@ -11237,7 +11221,8 @@
     "The CW",
     "Fandango at Home Free"
    ],
-   "imdb": "tt0898367"
+   "imdb": "tt0898367",
+   "rating": 9.0
   },
   {
    "tmdb": "7551",
@@ -11247,7 +11232,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/wJAz3m9kTbdTWfQ2ZJEFojWKeoj.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0453467"
+   "imdb": "tt0453467",
+   "rating": 8.0
   },
   {
    "tmdb": "41479",
@@ -11267,7 +11253,8 @@
     "Xumo Play",
     "Tubi"
    ],
-   "imdb": "tt1285309"
+   "imdb": "tt1285309",
+   "rating": 9.0
   },
   {
    "tmdb": "127380",
@@ -11280,17 +11267,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt2277860"
-  },
-  {
-   "tmdb": "449997",
-   "title": "Netflix Live",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/4Ghn0LSESaPZUFIhgQKrCMfluwm.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt6724372"
+   "imdb": "tt2277860",
+   "rating": 8.0
   },
   {
    "tmdb": "87825",
@@ -11300,7 +11278,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/zLZQVmxOj5kICbS5Pq7rB1cbPvP.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt2083383"
+   "imdb": "tt2083383",
+   "rating": 8.0
   },
   {
    "tmdb": "267935",
@@ -11313,7 +11292,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt3691740"
+   "imdb": "tt3691740",
+   "rating": 6.0
   },
   {
    "tmdb": "607207",
@@ -11322,7 +11302,8 @@
    "year": "",
    "poster": "https://image.tmdb.org/t/p/w342/6UDh1zMeVtBZmhQvgq6j9fNXHIr.jpg",
    "date": "2026-12-14",
-   "s_d": "2026-12-19"
+   "s_d": "2026-12-19",
+   "rating": 8.0
   },
   {
    "tmdb": "8961",
@@ -11336,31 +11317,8 @@
     "YouTube TV",
     "The Roku Channel"
    ],
-   "imdb": "tt0172156"
-  },
-  {
-   "tmdb": "391719",
-   "title": "The Secret Rules of Modern Living: Algorithms",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/17AEcWyF7zhVtmVOSoMhxIaNchC.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt5818010"
-  },
-  {
-   "tmdb": "412117",
-   "title": "The Secret Life of Pets 2",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/s9xg4V5EDKiphgIksVJ9gewBM11.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Paramount+",
-    "Tubi"
-   ],
-   "imdb": "tt5113040"
+   "imdb": "tt0172156",
+   "rating": 7.0
   },
   {
    "tmdb": "140300",
@@ -11373,7 +11331,8 @@
    "s": [
     "Peacock"
    ],
-   "imdb": "tt2267968"
+   "imdb": "tt2267968",
+   "rating": 6.0
   },
   {
    "tmdb": "10865",
@@ -11386,7 +11345,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0230011"
+   "imdb": "tt0230011",
+   "rating": 9.0
   },
   {
    "tmdb": "402582",
@@ -11399,27 +11359,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5809020"
-  },
-  {
-   "tmdb": "1255",
-   "title": "The Host",
-   "type": "Movie",
-   "year": "2006",
-   "poster": "https://image.tmdb.org/t/p/w342/dEDLY3KeghKFzks5nTDWdigVikr.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "JustWatch TV Plus",
-    "Peacock",
-    "Magnolia Selects",
-    "Monsters and Nightmares",
-    "Warriors and Gangsters",
-    "JustWatch TV Free",
-    "Kanopy",
-    "Hoopla"
-   ],
-   "imdb": "tt0468492"
+   "imdb": "tt5809020",
+   "rating": 7.0
   },
   {
    "tmdb": "389627",
@@ -11441,29 +11382,6 @@
    "imdb": "tt5574372"
   },
   {
-   "tmdb": "23759",
-   "title": "Centurion",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/9ZdfrcP2QCqoRSk7JF06tDWtrhP.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "JustWatch TV Plus",
-    "Magnolia Selects",
-    "Warriors and Gangsters",
-    "JustWatch TV Free",
-    "Kanopy",
-    "Hoopla",
-    "Philo",
-    "The Roku Channel",
-    "Fandango at Home Free"
-   ],
-   "imdb": "tt1020558"
-  },
-  {
    "tmdb": "9798",
    "title": "Enemy of the State",
    "type": "Movie",
@@ -11471,7 +11389,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/xWGLT3AHPcqCrj1G11pwEO5nyNv.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0120660"
+   "imdb": "tt0120660",
+   "rating": 7.0
   },
   {
    "tmdb": "1124",
@@ -11485,7 +11404,8 @@
     "Netflix",
     "Hulu"
    ],
-   "imdb": "tt0482571"
+   "imdb": "tt0482571",
+   "rating": 9.0
   },
   {
    "tmdb": "411405",
@@ -11498,7 +11418,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5717492"
+   "imdb": "tt5717492",
+   "rating": 7.0
   },
   {
    "tmdb": "240916",

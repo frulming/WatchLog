@@ -7693,6 +7693,55 @@
 "Paul Soter"
 ]
 },
+"tt11612120": {
+"awards": "1 win & 4 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/mceCXNTny6a5F3rQgShLoyARw4l.jpg",
+"cast": [
+"Song Kang",
+"Lee Jin-uk",
+"Lee Si-young",
+"Go Min-si",
+"Go Youn-jung",
+"Lee Do-hyun",
+"Park Gyu-young",
+"Jung Jin-young"
+],
+"country": "South Korea",
+"ep_runtime": 47,
+"episodes": {
+"1": 10,
+"2": 8,
+"3": 8
+},
+"fetched": "2026-12-20",
+"g": [
+"Sci-Fi & Fantasy",
+"Action & Adventure"
+],
+"keywords": [
+"monster",
+"mutant",
+"trauma",
+"dystopia",
+"gore",
+"survival",
+"apocalypse",
+"epidemic",
+"survival horror",
+"supernatural phenomena",
+"isolationism",
+"anxious"
+],
+"lang": "ko",
+"original": "스위트홈",
+"plot": "As humans turn into savage monsters and the world plunges into terror, a handful of survivors fight for their lives — and to hold on to their humanity.",
+"rated": "TV-MA",
+"seasons": 3,
+"tagline": "Will you stay a monster or will you stay a human?",
+"tmdb": "tv/96648",
+"trailer": "https://www.youtube.com/watch?v=7rI56NmD33Y",
+"v": 4
+},
 "tt1161418": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/ypEJQtPUsqb4oD4Z3qpbDfwekup.jpg",
