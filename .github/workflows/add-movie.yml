@@ -43,6 +43,7 @@ jobs:
         startsWith(github.event.issue.title, 'Bulk suggestions:') ||
         startsWith(github.event.issue.title, 'Save top:') ||
         startsWith(github.event.issue.title, 'Rate seen:') ||
+        startsWith(github.event.issue.title, 'Rate seen batch:') ||
         startsWith(github.event.issue.title, 'Rate entry:') ||
         startsWith(github.event.issue.title, 'Import history:') ||
         startsWith(github.event.issue.title, 'Update settings:') ||
@@ -88,11 +89,11 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # streaming info for To Watch (JustWatch data via TMDB)
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}   # phone notifications (optional)
           WATCHLOG_TZ: ${{ vars.WATCHLOG_TZ || 'America/Chicago' }}   # "today" for blank dates
-          TITLES: "^(Add movie|Add TV|Finish TV|Finish movie|Edit movie|Delete movie|Edit TV|Delete TV|Add to watch|Edit to watch|Delete to watch|Bulk to watch|Bulk suggestions|Save top|Rate seen|Rate entry|Import history|Update settings|Dismiss suggestion|Unhide suggestion|Save push|Save list|Delete list|Save likes|Import Letterboxd):"
+          TITLES: "^(Add movie|Add TV|Finish TV|Finish movie|Edit movie|Delete movie|Edit TV|Delete TV|Add to watch|Edit to watch|Delete to watch|Bulk to watch|Bulk suggestions|Save top|Rate seen|Rate seen batch|Rate entry|Import history|Update settings|Dismiss suggestion|Unhide suggestion|Save push|Save list|Delete list|Save likes|Import Letterboxd):"
         run: |
           B="$RUNNER_TEMP/batch"; mkdir -p "$B"; : > "$B/list.tsv"
           # Changes that need no plot/cast/theater lookups afterwards
-          NOLOOKUP=" rate-seen rate-entry settings dismiss-suggestion unhide-suggestion save-push save-list delete-list save-likes save-top delete-movie delete-tv delete-towatch import-history "
+          NOLOOKUP=" rate-seen rate-seen-batch rate-entry settings dismiss-suggestion unhide-suggestion save-push save-list delete-list save-likes save-top delete-movie delete-tv delete-towatch import-history "
           queue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --author "$OWNER" --limit 200 --json number,title,comments \
             | jq -r --argjson me "$ISSUE" --arg re "$TITLES" '[.[] | select(.number != $me and (.comments | length) == 0) | select(.title | test($re))]
                 | sort_by(.number) | .[:150] | .[].number') || queue=""
@@ -198,7 +199,7 @@ jobs:
         run: |
           next=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --author "$OWNER" --limit 200 --json number,title,comments \
             | jq -r --argjson me "$ISSUE" '[.[] | select(.number != $me and (.comments | length) == 0)
-                | select(.title | test("^(Add movie|Add TV|Finish TV|Finish movie|Edit movie|Delete movie|Edit TV|Delete TV|Add to watch|Edit to watch|Delete to watch|Bulk to watch|Bulk suggestions|Save top|Rate seen|Rate entry|Import history|Update settings|Dismiss suggestion|Unhide suggestion|Save push|Save list|Delete list|Save likes|Import Letterboxd):"))]
+                | select(.title | test("^(Add movie|Add TV|Finish TV|Finish movie|Edit movie|Delete movie|Edit TV|Delete TV|Add to watch|Edit to watch|Delete to watch|Bulk to watch|Bulk suggestions|Save top|Rate seen|Rate seen batch|Rate entry|Import history|Update settings|Dismiss suggestion|Unhide suggestion|Save push|Save list|Delete list|Save likes|Import Letterboxd):"))]
                 | sort_by(.number) | .[0].number // empty')
           [ -z "$next" ] && { echo "Nothing waiting."; exit 0; }
           echo "#$next is still waiting; starting it."
