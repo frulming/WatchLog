@@ -13497,16 +13497,6 @@
    "rating": 6.0
   },
   {
-   "tmdb": "760269",
-   "title": "The Bleeder",
-   "type": "Movie",
-   "year": "2007",
-   "poster": "",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt0996358"
-  },
-  {
    "tmdb": "607",
    "title": "Men in Black",
    "type": "Movie",
@@ -13519,7 +13509,8 @@
     "YouTube TV",
     "Tubi"
    ],
-   "imdb": "tt0119654"
+   "imdb": "tt0119654",
+   "rating": 9.0
   },
   {
    "tmdb": "608",
@@ -13534,7 +13525,8 @@
     "YouTube TV",
     "Tubi"
    ],
-   "imdb": "tt0120912"
+   "imdb": "tt0120912",
+   "rating": 9.0
   },
   {
    "tmdb": "9619",
@@ -13547,20 +13539,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt0118928"
-  },
-  {
-   "tmdb": "22819",
-   "title": "American Son",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/c88DNGNybhcCkCnM3uM7ycphRCY.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Hoopla"
-   ],
-   "imdb": "tt1037004"
+   "imdb": "tt0118928",
+   "rating": 7.0
   },
   {
    "tmdb": "10663",
@@ -13576,7 +13556,8 @@
     "YouTube TV",
     "FXNow"
    ],
-   "imdb": "tt0120484"
+   "imdb": "tt0120484",
+   "rating": 9.0
   },
   {
    "tmdb": "10661",
@@ -13590,7 +13571,8 @@
     "Sony Pictures Core",
     "YouTube Free"
    ],
-   "imdb": "tt0960144"
+   "imdb": "tt0960144",
+   "rating": 6.0
   },
   {
    "tmdb": "855",
@@ -13605,7 +13587,8 @@
     "Hoopla",
     "Xumo Play"
    ],
-   "imdb": "tt0265086"
+   "imdb": "tt0265086",
+   "rating": 10.0
   },
   {
    "tmdb": "404368",
@@ -13632,7 +13615,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0128442"
+   "imdb": "tt0128442",
+   "rating": 10.0
   },
   {
    "tmdb": "500682",
@@ -13645,7 +13629,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1860242"
+   "imdb": "tt1860242",
+   "rating": 7.0
   },
   {
    "tmdb": "27573",
