@@ -125,6 +125,36 @@
 }
 ]
 },
+"120794": {
+"fetched": "2026-12-21",
+"name": "Batman Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/cij4dd21v2Rk2YtUQbV5kW69WB2.jpg",
+"title": "Batman",
+"tmdb": "268",
+"year": "1989"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/jKBjeXM7iBBV9UkUcOXx3m7FSHY.jpg",
+"title": "Batman Returns",
+"tmdb": "364",
+"year": "1992"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/i0fJS8M5UKoETjjJ0zwUiKaR8tr.jpg",
+"title": "Batman Forever",
+"tmdb": "414",
+"year": "1995"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/i7hEUpDuMN2LOrCEifFyGSHZQSY.jpg",
+"title": "Batman & Robin",
+"tmdb": "415",
+"year": "1997"
+}
+]
+},
 "12263": {
 "fetched": "2026-12-07",
 "name": "The Exorcist Collection",
@@ -236,6 +266,66 @@
 "title": "Ready or Not: Here I Come",
 "tmdb": "1266127",
 "year": "2026"
+}
+]
+},
+"131989": {
+"fetched": "2026-12-21",
+"name": "Recep Ivedik Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/heKqSDyQuVzPrQIuvY5mqC3oc6M.jpg",
+"title": "Recep Ivedik",
+"tmdb": "31060",
+"year": "2008"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/wuokr2itBRbbaLT0bjTykC252KJ.jpg",
+"title": "Recep Ivedik 2",
+"tmdb": "31061",
+"year": "2009"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/2tT4gR2KesVdY6KaFDZ0BUOBsEi.jpg",
+"title": "Recep Ivedik 3",
+"tmdb": "32926",
+"year": "2010"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/qQna16mActTddarn63rfIy5ld61.jpg",
+"title": "Recep Ivedik 4",
+"tmdb": "257343",
+"year": "2014"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/jPIYxH4A0JV5vUVggBGE1lIlUaQ.jpg",
+"title": "Recep Ivedik 5",
+"tmdb": "438703",
+"year": "2017"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/8WSQTBAs6sVBhAP2VsphYsrTY9E.jpg",
+"title": "Recep Ivedik 6",
+"tmdb": "625489",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/cTTo0PlRBzupo3zj8EoJXzYnj1i.jpg",
+"title": "Recep Ivedik 7",
+"tmdb": "952062",
+"year": "2022"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/ceBi43r8lBssQ59hFqWxzN1tJ0s.jpg",
+"title": "Recep Ivedik 8 - Part 1: On Tab",
+"tmdb": "1584720",
+"year": "2026"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/hviAvNTKn8T9EiL7UfHmWRHICHj.jpg",
+"title": "Recep Ivedik 8 - Part 2: The Mole",
+"tmdb": "1875708",
+"year": ""
 }
 ]
 },
@@ -911,6 +1001,24 @@
 }
 ]
 },
+"307637": {
+"fetched": "2026-12-21",
+"name": "Jingle All the Way Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/vhdLrQ3P2JxlxsTREUsr2nbtnjS.jpg",
+"title": "Jingle All the Way",
+"tmdb": "9279",
+"year": "1996"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/x8JinWPxZIZY9HzJvvsC5puYsNu.jpg",
+"title": "Jingle All the Way 2",
+"tmdb": "289728",
+"year": "2014"
+}
+]
+},
 "33059": {
 "fetched": "2026-12-07",
 "name": "Wild Things Collection",
@@ -1177,6 +1285,36 @@
 "poster": "https://image.tmdb.org/t/p/w342/VVU42nqsEmUtFpH1d9MHj5BIpF.jpg",
 "title": "Super Troopers 3",
 "tmdb": "675871",
+"year": "2026"
+}
+]
+},
+"495527": {
+"fetched": "2026-12-21",
+"name": "Jumanji Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/bdHG5Mo83VPobeZZdlSz0Y7HQHB.jpg",
+"title": "Jumanji",
+"tmdb": "8844",
+"year": "1995"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/pSgXKPU5h6U89ipF7HBYajvYt7j.jpg",
+"title": "Jumanji: Welcome to the Jungle",
+"tmdb": "353486",
+"year": "2017"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/2RyMYPKmlUcT4BkVmPIOUV4X2iC.jpg",
+"title": "Jumanji: The Next Level",
+"tmdb": "512200",
+"year": "2019"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+"title": "Jumanji: Open World",
+"tmdb": "1260649",
 "year": "2026"
 }
 ]
@@ -1691,6 +1829,30 @@
 }
 ]
 },
+"85943": {
+"fetched": "2026-12-21",
+"name": "Night at the Museum Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/pDsAAYf6Zn0yiAGJ6lYGs6hoZ4E.jpg",
+"title": "Night at the Museum",
+"tmdb": "1593",
+"year": "2006"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/l9yAQn6TyrA3gv5xZZkiMMoZsiw.jpg",
+"title": "Night at the Museum: Battle of the Smithsonian",
+"tmdb": "18360",
+"year": "2009"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/xwgy305K6qDs3D20xUO4OZu1HPY.jpg",
+"title": "Night at the Museum: Secret of the Tomb",
+"tmdb": "181533",
+"year": "2014"
+}
+]
+},
 "86105": {
 "fetched": "2026-12-07",
 "name": "American Psycho Collection",
@@ -1853,6 +2015,36 @@
 }
 ]
 },
+"96850": {
+"fetched": "2026-12-21",
+"name": "Neon Genesis Evangelion Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/lXBjqzo6c4NyLuJtqOiH39kswji.jpg",
+"title": "Neon Genesis Evangelion: Death and Rebirth",
+"tmdb": "21832",
+"year": "1997"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/j6G24dqI4WgUtChhWjfnI4lnmiK.jpg",
+"title": "Neon Genesis Evangelion: The End of Evangelion",
+"tmdb": "18491",
+"year": "1997"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/rJjYlOpKuVYHLU53PkraTmYFS57.jpg",
+"title": "Revival of Evangelion",
+"tmdb": "54270",
+"year": "1998"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/AehyZFGm68ep76b81IbLJ1EJ5ot.jpg",
+"title": "EVANGELION: DEATH (TRUE)²",
+"tmdb": "857862",
+"year": "1998"
+}
+]
+},
 "9743": {
 "fetched": "2026-12-07",
 "name": "The Hannibal Lecter Collection",
@@ -1874,6 +2066,24 @@
 "title": "Red Dragon",
 "tmdb": "9533",
 "year": "2002"
+}
+]
+},
+"9744": {
+"fetched": "2026-12-21",
+"name": "Fantastic Four Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/4YMcYEFS8sFuW3soP1HVmgR3cSm.jpg",
+"title": "Fantastic Four",
+"tmdb": "9738",
+"year": "2005"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/9wRfzTcMyyzkQxVDqBHv8RwuZOv.jpg",
+"title": "Fantastic Four: Rise of the Silver Surfer",
+"tmdb": "1979",
+"year": "2007"
 }
 ]
 },
