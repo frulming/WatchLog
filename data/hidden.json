@@ -8911,7 +8911,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt0884328"
+   "imdb": "tt0884328",
+   "rating": 10.0
   },
   {
    "tmdb": "77866",
@@ -8925,30 +8926,8 @@
     "Netflix",
     "Starz"
    ],
-   "imdb": "tt1524137"
-  },
-  {
-   "tmdb": "87499",
-   "title": "The East",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/qTJPT1jFz94vSkmiHMUxQTfQsL7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Cinemax"
-   ],
-   "imdb": "tt1869716"
-  },
-  {
-   "tmdb": "1439735",
-   "title": "Horsin' Around",
-   "type": "Movie",
-   "year": "",
-   "poster": "https://image.tmdb.org/t/p/w342/efhUSkEvCLyEgph9X0CSJXZbq0c.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt6170752"
+   "imdb": "tt1524137",
+   "rating": 7.0
   },
   {
    "tmdb": "59440",
@@ -8964,7 +8943,8 @@
     "Kanopy",
     "Fawesome"
    ],
-   "imdb": "tt1291584"
+   "imdb": "tt1291584",
+   "rating": 8.0
   },
   {
    "tmdb": "40805",
@@ -8979,35 +8959,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt0990407"
-  },
-  {
-   "tmdb": "269100",
-   "title": "Video Games: The Movie",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/l5lIK1sM5UeCE2IozXdgv1oOSlA.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt3214002"
-  },
-  {
-   "tmdb": "18391",
-   "title": "Easy Money",
-   "type": "Movie",
-   "year": "1983",
-   "poster": "https://image.tmdb.org/t/p/w342/nREZhCfkUgl6XqMZAvd6DCbVj2c.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "History Vault",
-    "Hoopla",
-    "The Roku Channel",
-    "Xumo Play",
-    "Tubi"
-   ],
-   "imdb": "tt0085470"
+   "imdb": "tt0990407",
+   "rating": 6.0
   },
   {
    "tmdb": "43347",
@@ -9017,7 +8970,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/wZLM2uKJRYNchLmiCIjosX0rXy8.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0758752"
+   "imdb": "tt0758752",
+   "rating": 9.0
   },
   {
    "tmdb": "157834",
@@ -9035,7 +8989,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt2333804"
+   "imdb": "tt2333804",
+   "rating": 7.0
   },
   {
    "tmdb": "17654",
@@ -9048,7 +9003,8 @@
    "s": [
     "Sony Pictures Core"
    ],
-   "imdb": "tt1136608"
+   "imdb": "tt1136608",
+   "rating": 8.0
   },
   {
    "tmdb": "58595",
@@ -9058,24 +9014,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/8HUa5kRubYbnAD5UVpnhTGGgMTW.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt1735898"
-  },
-  {
-   "tmdb": "75311",
-   "title": "The People vs. George Lucas",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/4vv7roShhYsFSp8xoCtzJYk8zD0.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Lionsgate+",
-    "Fawesome",
-    "The Roku Channel",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt1325014"
+   "imdb": "tt1735898",
+   "rating": 5.0
   },
   {
    "tmdb": "9016",
@@ -9088,30 +9028,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0133240"
-  },
-  {
-   "tmdb": "246743",
-   "title": "Whitey: United States of America v. James J. Bulger",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/aNfl6Oh6yO46mOVo0NdQZpEg3Ic.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Dox",
-    "Magnolia Selects",
-    "Warriors and Gangsters",
-    "Kanopy",
-    "Hoopla",
-    "Philo",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Xumo Play",
-    "Tubi"
-   ],
-   "imdb": "tt3326366"
+   "imdb": "tt0133240",
+   "rating": 6.0
   },
   {
    "tmdb": "73567",
@@ -9126,7 +9044,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt1726669"
+   "imdb": "tt1726669",
+   "rating": 4.0
   },
   {
    "tmdb": "68734",
@@ -9140,7 +9059,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt1024648"
+   "imdb": "tt1024648",
+   "rating": 8.0
   },
   {
    "tmdb": "125490",
