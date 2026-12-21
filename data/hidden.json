@@ -19650,19 +19650,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "1098110",
-   "title": "Blood & Gold",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/oLRQP5cEjiT1DxeIHUYEV96Ijum.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt18073328"
-  },
-  {
    "tmdb": "146216",
    "title": "RED 2",
    "type": "Movie",
@@ -19674,7 +19661,8 @@
     "YouTube TV",
     "Lionsgate+"
    ],
-   "imdb": "tt1821694"
+   "imdb": "tt1821694",
+   "rating": 8.0
   },
   {
    "tmdb": "661231",
@@ -19687,20 +19675,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1879016"
-  },
-  {
-   "tmdb": "704239",
-   "title": "The Union",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/d9CTnTHip1RbVi2OQbA2LJJQAGI.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12610390"
+   "imdb": "tt1879016",
+   "rating": 8.0
   },
   {
    "tmdb": "38050",
@@ -19713,17 +19689,8 @@
    "s": [
     "Cinemax"
    ],
-   "imdb": "tt1385826"
-  },
-  {
-   "tmdb": "949423",
-   "title": "Pearl",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/z5uIG81pXyHKg7cUFIu84Wjn4NS.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "imdb": "tt18925334"
+   "imdb": "tt1385826",
+   "rating": 7.0
   },
   {
    "tmdb": "339403",
@@ -19737,7 +19704,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt3890160"
+   "imdb": "tt3890160",
+   "rating": 9.0
   },
   {
    "tmdb": "399170",
@@ -19751,23 +19719,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt5439796"
-  },
-  {
-   "tmdb": "845781",
-   "title": "Red One",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/cdqLnri3NEGcmfnqwk2TSIYtddg.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Amazon Prime Video",
-    "TNT",
-    "TBS",
-    "tru TV"
-   ],
-   "imdb": "tt14948432"
+   "imdb": "tt5439796",
+   "rating": 9.0
   },
   {
    "tmdb": "207703",
@@ -19781,7 +19734,8 @@
     "Hulu",
     "Fandango at Home Free"
    ],
-   "imdb": "tt2802144"
+   "imdb": "tt2802144",
+   "rating": 9.0
   },
   {
    "tmdb": "507086",
@@ -19795,7 +19749,8 @@
     "Netflix",
     "YouTube TV"
    ],
-   "imdb": "tt8041270"
+   "imdb": "tt8041270",
+   "rating": 6.0
   },
   {
    "tmdb": "188927",
@@ -19809,7 +19764,8 @@
     "Paramount+",
     "Kanopy"
    ],
-   "imdb": "tt2660888"
+   "imdb": "tt2660888",
+   "rating": 6.0
   },
   {
    "tmdb": "458156",
@@ -19825,7 +19781,8 @@
     "YouTube TV",
     "Lionsgate+"
    ],
-   "imdb": "tt6146586"
+   "imdb": "tt6146586",
+   "rating": 7.0
   },
   {
    "tmdb": "4638",
@@ -19838,20 +19795,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0425112"
-  },
-  {
-   "tmdb": "929477",
-   "title": "Heart Shot",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/ubaCN0FjWhxiu1uHhI9oXSgalVK.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt17162546"
+   "imdb": "tt0425112",
+   "rating": 10.0
   },
   {
    "tmdb": "429471",
@@ -19861,7 +19806,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/u2ccL7X3osXwn3txIuXENRHmYQ5.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-17",
-   "imdb": "tt5968394"
+   "imdb": "tt5968394",
+   "rating": 6.0
   },
   {
    "tmdb": "343668",
@@ -19875,7 +19821,8 @@
     "Hulu",
     "Cinemax"
    ],
-   "imdb": "tt4649466"
+   "imdb": "tt4649466",
+   "rating": 7.0
   },
   {
    "tmdb": "50839",
@@ -19892,7 +19839,8 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt1615147"
+   "imdb": "tt1615147",
+   "rating": 9.0
   },
   {
    "tmdb": "9397",
@@ -19906,7 +19854,8 @@
     "Hoopla",
     "YouTube Free"
    ],
-   "imdb": "tt0251075"
+   "imdb": "tt0251075",
+   "rating": 9.0
   },
   {
    "tmdb": "19908",
@@ -19919,7 +19868,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt1156398"
+   "imdb": "tt1156398",
+   "rating": 9.0
   },
   {
    "tmdb": "747",
@@ -19932,7 +19882,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0365748"
+   "imdb": "tt0365748",
+   "rating": 10.0
   },
   {
    "tmdb": "520758",
@@ -19945,20 +19896,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8337264"
-  },
-  {
-   "tmdb": "1139817",
-   "title": "Officer Black Belt",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/pWOiCearczq7zmWo4ASbUIF6HYS.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt28494829"
+   "imdb": "tt8337264",
+   "rating": 6.0
   },
   {
    "tmdb": "9737",
@@ -19972,7 +19911,8 @@
     "YouTube TV",
     "The Roku Channel"
    ],
-   "imdb": "tt0112442"
+   "imdb": "tt0112442",
+   "rating": 7.0
   },
   {
    "tmdb": "10023",
@@ -19985,7 +19925,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0092925"
+   "imdb": "tt0092925",
+   "rating": 7.0
   },
   {
    "tmdb": "397243",
@@ -20006,24 +19947,8 @@
     "The Roku Channel",
     "Plex"
    ],
-   "imdb": "tt3289956"
-  },
-  {
-   "tmdb": "1276610",
-   "title": "Locked in My House",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/7Sg6tiDTibo08F0fcwj6csn9OzE.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Amazon Prime Video",
-    "Fawesome",
-    "Fandango at Home Free",
-    "Amazon Prime Video Free",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt30833197"
+   "imdb": "tt3289956",
+   "rating": 6.0
   },
   {
    "tmdb": "429473",
@@ -20036,7 +19961,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5315210"
+   "imdb": "tt5315210",
+   "rating": 3.0
   },
   {
    "tmdb": "646097",
@@ -20049,7 +19975,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11301886"
+   "imdb": "tt11301886",
+   "rating": 5.0
   },
   {
    "tmdb": "602147",
@@ -20066,7 +19993,8 @@
     "Fawesome",
     "Tubi"
    ],
-   "imdb": "tt7923220"
+   "imdb": "tt7923220",
+   "rating": 5.0
   },
   {
    "tmdb": "273248",
@@ -20079,7 +20007,8 @@
    "s": [
     "MovieSphere+"
    ],
-   "imdb": "tt3460252"
+   "imdb": "tt3460252",
+   "rating": 10.0
   },
   {
    "tmdb": "302946",
@@ -20095,7 +20024,8 @@
     "TBS",
     "tru TV"
    ],
-   "imdb": "tt2140479"
+   "imdb": "tt2140479",
+   "rating": 10.0
   },
   {
    "tmdb": "539",
@@ -20108,7 +20038,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0054215"
+   "imdb": "tt0054215",
+   "rating": 10.0
   },
   {
    "tmdb": "107846",
@@ -20124,20 +20055,8 @@
     "Lionsgate+",
     "Starz"
    ],
-   "imdb": "tt1211956"
-  },
-  {
-   "tmdb": "570480",
-   "title": "Trouble",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/yfTXk9T3iNxuOcnA72AirzueLxL.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6772524"
+   "imdb": "tt1211956",
+   "rating": 6.0
   },
   {
    "tmdb": "625568",
@@ -20155,7 +20074,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt10059518"
+   "imdb": "tt10059518",
+   "rating": 5.0
   },
   {
    "tmdb": "835113",
@@ -20168,17 +20088,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7737800"
-  },
-  {
-   "tmdb": "1375161",
-   "title": "Don't Move",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/uh0ZSdM8iOQgHwnUlhhanP8Dkl6.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "imdb": "tt29630464"
+   "imdb": "tt7737800",
+   "rating": 6.0
   },
   {
    "tmdb": "527774",
@@ -20191,7 +20102,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt5109280"
+   "imdb": "tt5109280",
+   "rating": 6.0
   },
   {
    "tmdb": "1053348",
@@ -20204,7 +20116,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt15245240"
+   "imdb": "tt15245240",
+   "nr": 1
   },
   {
    "tmdb": "12150",
@@ -20214,7 +20127,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/vJ88WmJ12eAK9CRb3cggn9CJthH.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-17",
-   "imdb": "tt0098273"
+   "imdb": "tt0098273",
+   "nr": 1
   },
   {
    "tmdb": "313297",
@@ -20228,20 +20142,8 @@
     "HBO Max",
     "Tubi"
    ],
-   "imdb": "tt4302938"
-  },
-  {
-   "tmdb": "826510",
-   "title": "Harold and the Purple Crayon",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/qtW6bWUEqfPLaD6KnetIlSG4adf.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "s": [
-    "Hulu"
-   ],
-   "imdb": "tt1609486"
+   "imdb": "tt4302938",
+   "rating": 10.0
   },
   {
    "tmdb": "804406",
@@ -20254,7 +20156,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt15507512"
+   "imdb": "tt15507512",
+   "rating": 6.0
   },
   {
    "tmdb": "1154762",
@@ -20267,27 +20170,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt28491891"
-  },
-  {
-   "tmdb": "9013",
-   "title": "Midnight Run",
-   "type": "Movie",
-   "year": "1988",
-   "poster": "https://image.tmdb.org/t/p/w342/yx0touyDQ9enWDsFgS4MbBwCSNd.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "imdb": "tt0095631"
-  },
-  {
-   "tmdb": "512",
-   "title": "Scoop",
-   "type": "Movie",
-   "year": "2006",
-   "poster": "https://image.tmdb.org/t/p/w342/1nF290EoEn2rs4W9VVercKa4S5o.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-17",
-   "imdb": "tt0457513"
+   "imdb": "tt28491891",
+   "rating": 7.0
   },
   {
    "tmdb": "353491",
@@ -20301,7 +20185,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt1648190"
+   "imdb": "tt1648190",
+   "rating": 6.0
   },
   {
    "tmdb": "138832",
@@ -20315,7 +20200,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt1723121"
+   "imdb": "tt1723121",
+   "rating": 9.0
   },
   {
    "tmdb": "1005331",
@@ -20328,7 +20214,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt21382296"
+   "imdb": "tt21382296",
+   "rating": 6.0
   },
   {
    "tmdb": "205775",
