@@ -9468,24 +9468,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt0272152"
-  },
-  {
-   "tmdb": "25757",
-   "title": "Comic Book: The Movie",
-   "type": "Movie",
-   "year": "2004",
-   "poster": "https://image.tmdb.org/t/p/w342/v0uYgoh74LYr6QMz23vurLD7bMP.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Kanopy",
-    "Hoopla",
-    "Fawesome",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt0361462"
+   "imdb": "tt0272152",
+   "rating": 6.0
   },
   {
    "tmdb": "11652",
@@ -9501,7 +9485,8 @@
     "YouTube TV",
     "Starz"
    ],
-   "imdb": "tt0445990"
+   "imdb": "tt0445990",
+   "rating": 7.0
   },
   {
    "tmdb": "176",
@@ -9515,7 +9500,8 @@
     "MovieSphere+",
     "Howdy"
    ],
-   "imdb": "tt0387564"
+   "imdb": "tt0387564",
+   "rating": 7.0
   },
   {
    "tmdb": "215",
@@ -9529,7 +9515,8 @@
     "MovieSphere+",
     "Howdy"
    ],
-   "imdb": "tt0432348"
+   "imdb": "tt0432348",
+   "rating": 6.0
   },
   {
    "tmdb": "60309",
@@ -9547,24 +9534,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0968264"
-  },
-  {
-   "tmdb": "254904",
-   "title": "The November Man",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/4ejNFbCgLMDAuy7jFQmc7cr6UAW.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix",
-    "Amazon Prime Video",
-    "fuboTV",
-    "Paramount+",
-    "Kanopy"
-   ],
-   "imdb": "tt2402157"
+   "imdb": "tt0968264",
+   "rating": 6.0
   },
   {
    "tmdb": "13020",
@@ -9588,98 +9559,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt1016268"
-  },
-  {
-   "tmdb": "93685",
-   "title": "Swingers",
-   "type": "Movie",
-   "year": "2002",
-   "poster": "https://image.tmdb.org/t/p/w342/cEIVkvx6mGSjnkOxlXh6eHd1Y4K.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Fawesome",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt0284534"
-  },
-  {
-   "tmdb": "253306",
-   "title": "Housebound",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/jPKEeHmUuoDnIaRs6VUqSr4qRGR.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Fandor",
-    "Screambox",
-    "Midnight Pulp",
-    "Bloodstream",
-    "Cineverse",
-    "ARROW",
-    "Kanopy",
-    "Hoopla",
-    "Fawesome",
-    "Pluto TV",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt3504048"
-  },
-  {
-   "tmdb": "17165",
-   "title": "Bleach the Movie: Fade to Black",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/IfR2DrWLb26AAdQFwGkhvPTflX.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Hoopla",
-    "Pluto TV",
-    "Amasian TV"
-   ],
-   "imdb": "tt1339302"
-  },
-  {
-   "tmdb": "212168",
-   "title": "Ghost in the Shell: Arise - Border 2: Ghost Whispers",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/eC8babU050Nwnss5CnAJyymGkB.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Crunchyroll"
-   ],
-   "imdb": "tt3017864"
-  },
-  {
-   "tmdb": "798983",
-   "title": "Extreme Marksmen",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/clK6v8nl1x5fgLlKHU22VrEw21Y.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "History Vault"
-   ],
-   "imdb": "tt1229747"
-  },
-  {
-   "tmdb": "47774",
-   "title": "DJ Q.bert's Wave Twisters",
-   "type": "Movie",
-   "year": "2001",
-   "poster": "https://image.tmdb.org/t/p/w342/9iLjS8o9O0stRIHwfYlqONVwMnv.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt0291559"
+   "imdb": "tt1016268",
+   "rating": 10.0
   },
   {
    "tmdb": "214",
@@ -9693,7 +9574,8 @@
     "MovieSphere+",
     "Howdy"
    ],
-   "imdb": "tt0489270"
+   "imdb": "tt0489270",
+   "rating": 6.0
   },
   {
    "tmdb": "663",
@@ -9707,7 +9589,8 @@
     "MovieSphere+",
     "Howdy"
    ],
-   "imdb": "tt0890870"
+   "imdb": "tt0890870",
+   "rating": 5.0
   },
   {
    "tmdb": "101",
@@ -9722,7 +9605,8 @@
     "Sony Pictures Core",
     "Tubi"
    ],
-   "imdb": "tt0110413"
+   "imdb": "tt0110413",
+   "rating": 7.0
   },
   {
    "tmdb": "192133",
@@ -9741,34 +9625,8 @@
     "Xumo Play",
     "Tubi"
    ],
-   "imdb": "tt2402085"
-  },
-  {
-   "tmdb": "250665",
-   "title": "No No: A Dockumentary",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/1ML2eqNfpLF5I0YqSkgVgFGohua.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "Tubi"
-   ],
-   "imdb": "tt3399112"
-  },
-  {
-   "tmdb": "325365",
-   "title": "Dawg Fight",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/thgvd0tjDLJvTVx4BaZjfQAC7yK.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt1421361"
+   "imdb": "tt2402085",
+   "rating": 8.0
   },
   {
    "tmdb": "55931",
@@ -9781,20 +9639,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt0328832"
-  },
-  {
-   "tmdb": "293262",
-   "title": "I Am Ali",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/tWUhh4v5NEMQwsXMtxlCUFtMfre.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Starz"
-   ],
-   "imdb": "tt4008652"
+   "imdb": "tt0328832",
+   "rating": 7.0
   },
   {
    "tmdb": "157354",
@@ -9808,7 +9654,8 @@
     "Starz",
     "MovieSphere+"
    ],
-   "imdb": "tt2334649"
+   "imdb": "tt2334649",
+   "rating": 7.0
   },
   {
    "tmdb": "281298",
