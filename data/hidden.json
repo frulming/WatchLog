@@ -10762,7 +10762,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt2049543"
+   "imdb": "tt2049543",
+   "rating": 6.0
   },
   {
    "tmdb": "251519",
@@ -12176,7 +12177,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6769508"
+   "imdb": "tt6769508",
+   "rating": 6.0
   },
   {
    "tmdb": "293951",
@@ -12601,20 +12603,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/54roTwbX9fltg85zjsmrooXAs12.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0105695"
-  },
-  {
-   "tmdb": "109410",
-   "title": "42",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/iZ7jVGQWj3eBUdqwAPUlKk0BaS2.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "YouTube Free"
-   ],
-   "imdb": "tt0453562"
+   "imdb": "tt0105695",
+   "rating": 8.0
   },
   {
    "tmdb": "152601",
@@ -12624,7 +12614,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1798709"
+   "imdb": "tt1798709",
+   "rating": 7.0
   },
   {
    "tmdb": "59861",
@@ -12634,7 +12625,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/8GDM7RqM6J1vNUdlU94rmtlNa3e.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1583420"
+   "imdb": "tt1583420",
+   "rating": 9.0
   },
   {
    "tmdb": "8814",
@@ -12647,20 +12639,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0419706"
-  },
-  {
-   "tmdb": "523777",
-   "title": "Next Gen",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/hUDDo5MPWM6rc6COQYhaoRNqvhE.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt7133686"
+   "imdb": "tt0419706",
+   "rating": 5.0
   },
   {
    "tmdb": "497916",
@@ -12683,20 +12663,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/IwrDPrB4d2DMcpnGkvan46yINL.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0118689"
-  },
-  {
-   "tmdb": "13053",
-   "title": "Bolt",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/v5aC4nrzXFGJDWY4JO1eengXzqk.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Disney+"
-   ],
-   "imdb": "tt0397892"
+   "imdb": "tt0118689",
+   "rating": 9.0
   },
   {
    "tmdb": "58233",
@@ -12706,7 +12674,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/zDbrU0eSnRGh5gHc1iqTACTNNyT.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1634122"
+   "imdb": "tt1634122",
+   "rating": 9.0
   },
   {
    "tmdb": "97367",
@@ -12719,7 +12688,8 @@
    "s": [
     "Fawesome"
    ],
-   "imdb": "tt1817273"
+   "imdb": "tt1817273",
+   "rating": 7.0
   },
   {
    "tmdb": "478100",
@@ -12745,20 +12715,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5057140"
-  },
-  {
-   "tmdb": "1425045",
-   "title": "Brick",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/vTX9CxFNEQOlfXsgqec7xmc5UtD.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt31806049"
+   "imdb": "tt5057140",
+   "rating": 6.0
   },
   {
    "tmdb": "78",
@@ -12768,33 +12726,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/63N9uy8nd9j7Eog2axPQ8lbr3Wj.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0083658"
-  },
-  {
-   "tmdb": "508018",
-   "title": "The Warning",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/zHyLc0TpcufC3ELL4yFlKHS3fAN.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt3711510"
-  },
-  {
-   "tmdb": "513223",
-   "title": "Perdida",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/uzMBxfaRllUwPazFo0wjqlireCm.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt7841496"
+   "imdb": "tt0083658",
+   "rating": 10.0
   },
   {
    "tmdb": "8452",
@@ -12807,7 +12740,8 @@
    "s": [
     "Sony Pictures Core"
    ],
-   "imdb": "tt0216216"
+   "imdb": "tt0216216",
+   "rating": 6.0
   },
   {
    "tmdb": "396535",
@@ -12821,7 +12755,8 @@
     "Peacock",
     "Hoopla"
    ],
-   "imdb": "tt5700672"
+   "imdb": "tt5700672",
+   "rating": 10.0
   },
   {
    "tmdb": "449992",
@@ -12834,7 +12769,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6116856"
+   "imdb": "tt6116856",
+   "rating": 6.0
   },
   {
    "tmdb": "13416",
@@ -12848,20 +12784,8 @@
     "Netflix",
     "Starz"
    ],
-   "imdb": "tt0390022"
-  },
-  {
-   "tmdb": "1669915",
-   "title": "Angel and the Badman",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/mJe53zlhGBdcjtN1GqncNZ5Unm0.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Angel Studios"
-   ],
-   "imdb": "tt39850240"
+   "imdb": "tt0390022",
+   "rating": 7.0
   },
   {
    "tmdb": "26390",
@@ -12880,7 +12804,8 @@
     "The Roku Channel",
     "Plex"
    ],
-   "imdb": "tt1210042"
+   "imdb": "tt1210042",
+   "rating": 6.0
   },
   {
    "tmdb": "454227",
@@ -12893,7 +12818,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6679794"
+   "imdb": "tt6679794",
+   "rating": 6.0
   },
   {
    "tmdb": "228968",
@@ -12911,20 +12837,8 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt2917388"
-  },
-  {
-   "tmdb": "557606",
-   "title": "John Leguizamo's Latin History for Morons",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/7WWAkHziga2jjHdAunP5eUpjqBR.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt9777830"
+   "imdb": "tt2917388",
+   "rating": 6.0
   },
   {
    "tmdb": "496283",
