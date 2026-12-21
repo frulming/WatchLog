@@ -10730,7 +10730,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/ufCkeypovY01Dm123I2aPvGUA5H.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0478134"
+   "imdb": "tt0478134",
+   "rating": 6.0
   },
   {
    "tmdb": "257346",
@@ -12041,16 +12042,6 @@
    "rating": 10.0
   },
   {
-   "tmdb": "426285",
-   "title": "Fullmetal Alchemist",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/kWJtS0XFHxH2ADkWX8P7WISDnX3.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt5607028"
-  },
-  {
    "tmdb": "272",
    "title": "Batman Begins",
    "type": "Movie",
@@ -12062,7 +12053,8 @@
     "HBO Max",
     "YouTube TV"
    ],
-   "imdb": "tt0372784"
+   "imdb": "tt0372784",
+   "rating": 10.0
   },
   {
    "tmdb": "2157",
@@ -12077,7 +12069,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0120738"
+   "imdb": "tt0120738",
+   "rating": 5.0
   },
   {
    "tmdb": "401371",
@@ -12090,7 +12083,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1464763"
+   "imdb": "tt1464763",
+   "rating": 6.0
   },
   {
    "tmdb": "12573",
@@ -12100,7 +12094,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/5gGxDS8WmrebPlMHexVS8EVehiP.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1019452"
+   "imdb": "tt1019452",
+   "rating": 7.0
   },
   {
    "tmdb": "46529",
@@ -12113,7 +12108,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt1464540"
+   "imdb": "tt1464540",
+   "rating": 5.0
   },
   {
    "tmdb": "334524",
@@ -12127,7 +12123,8 @@
     "Netflix",
     "The Roku Channel"
    ],
-   "imdb": "tt1800302"
+   "imdb": "tt1800302",
+   "rating": 7.0
   },
   {
    "tmdb": "162903",
@@ -12137,7 +12134,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/pUrL2eacUjAxkOS403DaOyXpgAG.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1837703"
+   "imdb": "tt1837703",
+   "rating": 7.0
   },
   {
    "tmdb": "414906",
@@ -12150,7 +12148,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt1877830"
+   "imdb": "tt1877830",
+   "rating": 10.0
   },
   {
    "tmdb": "8090",
@@ -12163,7 +12162,8 @@
    "s": [
     "Howdy"
    ],
-   "imdb": "tt0880578"
+   "imdb": "tt0880578",
+   "rating": 6.0
   },
   {
    "tmdb": "435841",
@@ -12189,20 +12189,6 @@
    "imdb": "tt3234906"
   },
   {
-   "tmdb": "228967",
-   "title": "The Interview",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/tIDC4xT65l7a8qbgg8GvwD5g8c5.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Sony Pictures Core",
-    "Tubi"
-   ],
-   "imdb": "tt2788710"
-  },
-  {
    "tmdb": "476926",
    "title": "The Titan",
    "type": "Movie",
@@ -12213,7 +12199,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt4986098"
+   "imdb": "tt4986098",
+   "rating": 4.0
   },
   {
    "tmdb": "5491",
@@ -12228,7 +12215,8 @@
     "The Roku Channel",
     "Tubi"
    ],
-   "imdb": "tt0185183"
+   "imdb": "tt0185183",
+   "rating": 1.0
   },
   {
    "tmdb": "290751",
@@ -12241,7 +12229,8 @@
    "s": [
     "Lionsgate+"
    ],
-   "imdb": "tt1741273"
+   "imdb": "tt1741273",
+   "rating": 6.0
   },
   {
    "tmdb": "7520",
@@ -12255,27 +12244,8 @@
     "HBO Max",
     "Cinemax"
    ],
-   "imdb": "tt0094889"
-  },
-  {
-   "tmdb": "517829",
-   "title": "Pickpockets",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/7JYpjCTvWRRcBF5pRO5ZQONsGgg.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt7527694"
-  },
-  {
-   "tmdb": "397442",
-   "title": "Win It All",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/aEc69JY0azD9PwYtwS2RFwoyFOT.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt3155328"
+   "imdb": "tt0094889",
+   "rating": 8.0
   },
   {
    "tmdb": "516341",
@@ -12288,7 +12258,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8259682"
+   "imdb": "tt8259682",
+   "rating": 8.0
   },
   {
    "tmdb": "384521",
@@ -12301,7 +12272,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2548396"
+   "imdb": "tt2548396",
+   "rating": 7.0
   },
   {
    "tmdb": "396806",
@@ -12314,7 +12286,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5397194"
+   "imdb": "tt5397194",
+   "rating": 6.0
   },
   {
    "tmdb": "11253",
@@ -12324,23 +12297,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/zO0Wdrxnhx3KoJEvychSmnY3urC.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0411477"
-  },
-  {
-   "tmdb": "316715",
-   "title": "The Eichmann Show",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/6cu8bEgtpX6ITxmI4JmiiCjU4OG.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Lionsgate+",
-    "Hoopla",
-    "YouTube Free",
-    "Tubi"
-   ],
-   "imdb": "tt4163668"
+   "imdb": "tt0411477",
+   "rating": 9.0
   },
   {
    "tmdb": "296",
@@ -12354,17 +12312,8 @@
     "YouTube TV",
     "Tubi"
    ],
-   "imdb": "tt0181852"
-  },
-  {
-   "tmdb": "521647",
-   "title": "Darc",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/bBxHNF0risAugpPJeAgLkiUW0P1.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt4594836"
+   "imdb": "tt0181852",
+   "rating": 5.0
   },
   {
    "tmdb": "372782",
