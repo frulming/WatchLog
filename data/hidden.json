@@ -9035,7 +9035,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt2099556"
+   "imdb": "tt2099556",
+   "rating": 7.0
   },
   {
    "tmdb": "58244",
@@ -9399,73 +9400,6 @@
    "rating": 6.0
   },
   {
-   "tmdb": "9477",
-   "title": "King Arthur",
-   "type": "Movie",
-   "year": "2004",
-   "poster": "https://image.tmdb.org/t/p/w342/iKLZEAnjzr51Ij7TJtNejc5CN3i.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video"
-   ],
-   "imdb": "tt0349683"
-  },
-  {
-   "tmdb": "192577",
-   "title": "Space Pirate Captain Harlock",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/mlHoTQLYsuzJJArO2fHS5rqnLqe.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt2668134"
-  },
-  {
-   "tmdb": "209269",
-   "title": "Felony",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/b36OAp2q5m0oZ4oUcwg2B0cTHrV.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "fuboTV",
-    "Hoopla",
-    "Fawesome",
-    "Pluto TV",
-    "YouTube Free",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt2402603"
-  },
-  {
-   "tmdb": "295209",
-   "title": "Forgotten Four: The Integration of Pro Football",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/eAPZXmMMp8QTYvchsN3VO46fVWj.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "imdb": "tt4068480"
-  },
-  {
-   "tmdb": "326665",
-   "title": "Aziz Ansari: Live at Madison Square Garden",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/jmZKABNheJNx6etJlGTPAvmJce9.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt4530184"
-  },
-  {
    "tmdb": "9991",
    "title": "Mean Machine",
    "type": "Movie",
@@ -9476,7 +9410,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt0291341"
+   "imdb": "tt0291341",
+   "rating": 8.0
   },
   {
    "tmdb": "6623",
@@ -9490,27 +9425,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0119874"
-  },
-  {
-   "tmdb": "6521",
-   "title": "The Contender",
-   "type": "Movie",
-   "year": "2000",
-   "poster": "https://image.tmdb.org/t/p/w342/duRe0F2GYHIDvqe2bqIAMP4gWeP.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Kanopy",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt0208874"
+   "imdb": "tt0119874",
+   "rating": 9.0
   },
   {
    "tmdb": "8665",
