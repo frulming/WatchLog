@@ -17421,19 +17421,6 @@
    "rating": 8.0
   },
   {
-   "tmdb": "552688",
-   "title": "The Mother",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/vnRthEZz16Q9VWcP5homkHxyHoy.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6968614"
-  },
-  {
    "tmdb": "10027",
    "title": "Unleashed",
    "type": "Movie",
@@ -17441,7 +17428,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/gghvmS3UxtOw1UHIgYjpeZNxHil.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0342258"
+   "imdb": "tt0342258",
+   "rating": 6.0
   },
   {
    "tmdb": "169917",
@@ -17451,7 +17439,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/euPgyPsiNFp6gOBB7nUFxvN5ZaY.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0365907"
+   "imdb": "tt0365907",
+   "rating": 6.0
   },
   {
    "tmdb": "277",
@@ -17467,7 +17456,8 @@
     "Sony Pictures Core",
     "Tubi"
    ],
-   "imdb": "tt0320691"
+   "imdb": "tt0320691",
+   "rating": 9.0
   },
   {
    "tmdb": "20829",
@@ -17481,7 +17471,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt1201167"
+   "imdb": "tt1201167",
+   "rating": 6.0
   },
   {
    "tmdb": "697843",
@@ -17494,7 +17485,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt12263384"
+   "imdb": "tt12263384",
+   "rating": 8.0
   },
   {
    "tmdb": "10536",
@@ -17507,17 +17499,8 @@
    "s": [
     "Hoopla"
    ],
-   "imdb": "tt0064505"
-  },
-  {
-   "tmdb": "7305",
-   "title": "Alive",
-   "type": "Movie",
-   "year": "1993",
-   "poster": "https://image.tmdb.org/t/p/w342/uQACcCZqd7WCTRin9xRIW5gr1bd.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "imdb": "tt0106246"
+   "imdb": "tt0064505",
+   "rating": 7.0
   },
   {
    "tmdb": "100241",
@@ -17535,7 +17518,8 @@
     "Fawesome",
     "The Roku Channel"
    ],
-   "imdb": "tt1418377"
+   "imdb": "tt1418377",
+   "rating": 6.0
   },
   {
    "tmdb": "572802",
@@ -17549,7 +17533,8 @@
     "HBO Max",
     "YouTube TV"
    ],
-   "imdb": "tt9663764"
+   "imdb": "tt9663764",
+   "rating": 5.0
   },
   {
    "tmdb": "290595",
@@ -17562,7 +17547,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2381991"
+   "imdb": "tt2381991",
+   "rating": 5.0
   },
   {
    "tmdb": "1139984",
@@ -17575,7 +17561,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11987416"
+   "imdb": "tt11987416",
+   "rating": 6.0
   },
   {
    "tmdb": "2616",
@@ -17590,7 +17577,8 @@
     "AMC+",
     "YouTube TV"
    ],
-   "imdb": "tt0098554"
+   "imdb": "tt0098554",
+   "rating": 9.0
   },
   {
    "tmdb": "700391",
@@ -17603,7 +17591,8 @@
    "s": [
     "Hulu"
    ],
-   "imdb": "tt12261776"
+   "imdb": "tt12261776",
+   "rating": 6.0
   },
   {
    "tmdb": "503736",
@@ -17616,33 +17605,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0993840"
-  },
-  {
-   "tmdb": "736769",
-   "title": "They Cloned Tyrone",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/hnzXoDaK346U4ByfvQenu2DZnTg.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt9873892"
-  },
-  {
-   "tmdb": "457332",
-   "title": "Hidden Strike",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/zsbolOkw8RhTU4DKOrpf4M7KCmi.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6879446"
+   "imdb": "tt0993840",
+   "rating": 6.0
   },
   {
    "tmdb": "76640",
@@ -17660,7 +17624,8 @@
     "Hoopla",
     "Fawesome"
    ],
-   "imdb": "tt1549920"
+   "imdb": "tt1549920",
+   "rating": 6.0
   },
   {
    "tmdb": "724495",
@@ -17676,7 +17641,8 @@
     "YouTube TV",
     "FXNow"
    ],
-   "imdb": "tt8093700"
+   "imdb": "tt8093700",
+   "rating": 7.0
   },
   {
    "tmdb": "584",
@@ -17690,7 +17656,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt0322259"
+   "imdb": "tt0322259",
+   "rating": 6.0
   },
   {
    "tmdb": "9615",
@@ -17704,7 +17671,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt0463985"
+   "imdb": "tt0463985",
+   "rating": 6.0
   },
   {
    "tmdb": "384018",
@@ -17719,7 +17687,8 @@
     "YouTube TV",
     "USA Network"
    ],
-   "imdb": "tt6806448"
+   "imdb": "tt6806448",
+   "rating": 5.0
   },
   {
    "tmdb": "51497",
@@ -17734,7 +17703,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt1596343"
+   "imdb": "tt1596343",
+   "rating": 6.0
   },
   {
    "tmdb": "49527",
@@ -17751,7 +17721,8 @@
     "The CW",
     "Tubi"
    ],
-   "imdb": "tt1568338"
+   "imdb": "tt1568338",
+   "rating": 6.0
   },
   {
    "tmdb": "87101",
@@ -17766,7 +17737,8 @@
     "Starz",
     "Hoopla"
    ],
-   "imdb": "tt1340138"
+   "imdb": "tt1340138",
+   "rating": 7.0
   },
   {
    "tmdb": "168672",
@@ -17776,7 +17748,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/z6O1KDhfWDTm5ZBr6Ovr0eg8LqO.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt1800241"
+   "imdb": "tt1800241",
+   "rating": 6.0
   },
   {
    "tmdb": "392982",
@@ -17795,7 +17768,8 @@
     "YouTube Free",
     "Plex"
    ],
-   "imdb": "tt5301662"
+   "imdb": "tt5301662",
+   "rating": 8.0
   },
   {
    "tmdb": "201088",
@@ -17808,7 +17782,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt2717822"
+   "imdb": "tt2717822",
+   "rating": 8.0
   },
   {
    "tmdb": "395834",
@@ -17821,7 +17796,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5362988"
+   "imdb": "tt5362988",
+   "rating": 9.0
   },
   {
    "tmdb": "422803",
@@ -17834,7 +17810,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6193408"
+   "imdb": "tt6193408",
+   "rating": 6.0
   },
   {
    "tmdb": "402",
@@ -17848,7 +17825,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0103772"
+   "imdb": "tt0103772",
+   "rating": 8.0
   },
   {
    "tmdb": "1948",
@@ -17867,7 +17845,8 @@
     "The CW",
     "Plex"
    ],
-   "imdb": "tt0479884"
+   "imdb": "tt0479884",
+   "rating": 9.0
   },
   {
    "tmdb": "16995",
@@ -17877,7 +17856,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/mWsfeSFUM3NxWa62UrA9IIn240B.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0473705"
+   "imdb": "tt0473705",
+   "rating": 9.0
   },
   {
    "tmdb": "201085",
@@ -17890,7 +17870,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2554274"
+   "imdb": "tt2554274",
+   "rating": 6.0
   },
   {
    "tmdb": "15092",
@@ -17908,21 +17889,8 @@
     "The CW",
     "Plex"
    ],
-   "imdb": "tt1121931"
-  },
-  {
-   "tmdb": "804413",
-   "title": "The Munsters",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/kJaEVFhDouD72GKANMkYqzQky9n.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Philo",
-    "Shudder"
-   ],
-   "imdb": "tt14813212"
+   "imdb": "tt1121931",
+   "rating": 9.0
   },
   {
    "tmdb": "923939",
@@ -17935,7 +17903,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt16968450"
+   "imdb": "tt16968450",
+   "rating": 9.0
   },
   {
    "tmdb": "1172676",
@@ -17948,7 +17917,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt28912885"
+   "imdb": "tt28912885",
+   "rating": 9.0
   },
   {
    "tmdb": "1172674",
@@ -17961,34 +17931,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt28912858"
-  },
-  {
-   "tmdb": "22586",
-   "title": "The Swan Princess",
-   "type": "Movie",
-   "year": "1994",
-   "poster": "https://image.tmdb.org/t/p/w342/f5YvIPrkJ9HCsNbgzWJJyxXVNhj.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Hulu",
-    "YouTube Free"
-   ],
-   "imdb": "tt0111333"
-  },
-  {
-   "tmdb": "866463",
-   "title": "Reptile",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/soIgqZBoTiTgMqUW0JtxsPWAilQ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13274016"
+   "imdb": "tt28912858",
+   "rating": 9.0
   },
   {
    "tmdb": "336890",
@@ -18011,7 +17955,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt2417712"
+   "imdb": "tt2417712",
+   "rating": 9.0
   },
   {
    "tmdb": "487558",
@@ -18024,7 +17969,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt7349662"
+   "imdb": "tt7349662",
+   "rating": 10.0
   },
   {
    "tmdb": "10483",
@@ -18038,7 +17984,8 @@
     "Starz",
     "YouTube Free"
    ],
-   "imdb": "tt0452608"
+   "imdb": "tt0452608",
+   "rating": 6.0
   },
   {
    "tmdb": "45317",
@@ -18054,7 +18001,8 @@
     "Hoopla",
     "Pluto TV"
    ],
-   "imdb": "tt0964517"
+   "imdb": "tt0964517",
+   "rating": 7.0
   },
   {
    "tmdb": "541671",
@@ -18068,7 +18016,8 @@
     "HBO Max",
     "Starz"
    ],
-   "imdb": "tt7181546"
+   "imdb": "tt7181546",
+   "rating": 6.0
   },
   {
    "tmdb": "267860",
@@ -18087,7 +18036,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt3300542"
+   "imdb": "tt3300542",
+   "rating": 6.0
   },
   {
    "tmdb": "9602",
@@ -18100,7 +18050,8 @@
    "s": [
     "YouTube TV"
    ],
-   "imdb": "tt0094898"
+   "imdb": "tt0094898",
+   "rating": 10.0
   },
   {
    "tmdb": "6471",
