@@ -9370,7 +9370,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0306047"
+   "imdb": "tt0306047",
+   "rating": 6.0
   },
   {
    "tmdb": "76338",
@@ -9868,7 +9869,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1365050"
+   "imdb": "tt1365050",
+   "rating": 6.0
   },
   {
    "tmdb": "7220",
@@ -9878,36 +9880,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/7rmA1HwYp2GKM85BL0cVwCaosGr.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0330793"
-  },
-  {
-   "tmdb": "269650",
-   "title": "Appleseed Alpha",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/yISvzOlV0x1D667oRcUBxxDR0LZ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Sony Pictures Core",
-    "The Roku Channel",
-    "YouTube Free",
-    "Tubi"
-   ],
-   "imdb": "tt3638012"
-  },
-  {
-   "tmdb": "9389",
-   "title": "Renaissance",
-   "type": "Movie",
-   "year": "2006",
-   "poster": "https://image.tmdb.org/t/p/w342/fTdbmjAegzFQOCPTAckPcmTpJvp.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Hoopla"
-   ],
-   "imdb": "tt0386741"
+   "imdb": "tt0330793",
+   "rating": 6.0
   },
   {
    "tmdb": "261818",
@@ -9918,61 +9892,6 @@
    "date": "2026-12-14",
    "s_d": "2026-12-19",
    "imdb": "tt1714843"
-  },
-  {
-   "tmdb": "330127",
-   "title": "Back in Time",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/yx564Sa6KUgzKmgcv4wUCefzEzI.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "Hoopla",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt3118874"
-  },
-  {
-   "tmdb": "219572",
-   "title": "Police Story: Lockdown",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/iYukEgKMbbWr05s4nIvGqYGt84z.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Philo",
-    "YouTube TV",
-    "Fandor",
-    "Hi-YAH",
-    "ViX Premium",
-    "Midnight Pulp",
-    "Cineverse",
-    "Kanopy",
-    "Fawesome",
-    "YOW.tv",
-    "The Roku Channel",
-    "Pluto TV",
-    "VIX",
-    "YouTube Free",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Xumo Play",
-    "Tubi",
-    "Amasian TV",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt2599716"
   },
   {
    "tmdb": "13195",
@@ -9997,7 +9916,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt0780516"
+   "imdb": "tt0780516",
+   "rating": 8.0
   },
   {
    "tmdb": "2269",
@@ -10020,7 +9940,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt1300854"
+   "imdb": "tt1300854",
+   "rating": 6.0
   },
   {
    "tmdb": "158739",
@@ -10037,7 +9958,8 @@
     "Kanopy",
     "Tubi"
    ],
-   "imdb": "tt2027064"
+   "imdb": "tt2027064",
+   "rating": 6.0
   },
   {
    "tmdb": "49524",
@@ -10050,33 +9972,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt0790736"
-  },
-  {
-   "tmdb": "843241",
-   "title": "The Seven Deadly Sins: Cursed by Light",
-   "type": "Movie",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/k0ThmZQl5nHe4JefC2bXjqtgYp0.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt13884144"
-  },
-  {
-   "tmdb": "278866",
-   "title": "The Search for the Ocean's Super Predator",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/rgM86G72SWKOxpt09VOhJlw1nkc.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video"
-   ],
-   "imdb": "tt3302910"
+   "imdb": "tt0790736",
+   "rating": 6.0
   },
   {
    "tmdb": "158999",
@@ -10101,7 +9998,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt2545118"
+   "imdb": "tt2545118",
+   "rating": 8.0
   },
   {
    "tmdb": "324849",
@@ -10114,30 +10012,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt4116284"
-  },
-  {
-   "tmdb": "364067",
-   "title": "A Very Murray Christmas",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/2ir2DjNNXmMePsyc4inFa8oI23r.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt4537842"
-  },
-  {
-   "tmdb": "2791",
-   "title": "The Chronicles of Riddick: Dark Fury",
-   "type": "Movie",
-   "year": "2004",
-   "poster": "https://image.tmdb.org/t/p/w342/rfNOl21lDRyqTeORYp4PiBlsW1t.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt0407658"
+   "imdb": "tt4116284",
+   "rating": 8.0
   },
   {
    "tmdb": "117251",
@@ -10152,7 +10028,8 @@
     "YouTube TV",
     "Starz"
    ],
-   "imdb": "tt2334879"
+   "imdb": "tt2334879",
+   "rating": 4.0
   },
   {
    "tmdb": "13640",
@@ -10165,7 +10042,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt0934706"
+   "imdb": "tt0934706",
+   "rating": 7.0
   },
   {
    "tmdb": "56590",
@@ -10178,7 +10056,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt1699114"
+   "imdb": "tt1699114",
+   "rating": 8.0
   },
   {
    "tmdb": "99861",
@@ -10193,27 +10072,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt2395427"
-  },
-  {
-   "tmdb": "328595",
-   "title": "Parallels",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/fqUallsX9KSSey1tw7AbujlOmOa.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt3479316"
-  },
-  {
-   "tmdb": "182131",
-   "title": "Little Witch Academia",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/xVVNRF8bX48vrWAVUoCzDBBbhuY.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt2704454"
+   "imdb": "tt2395427",
+   "rating": 7.0
   },
   {
    "tmdb": "7191",
@@ -10227,17 +10087,8 @@
     "MGM+",
     "Hoopla"
    ],
-   "imdb": "tt1060277"
-  },
-  {
-   "tmdb": "289339",
-   "title": "Chelsea Peretti: One of the Greats",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/ijpc2gcdK5xrBX8uMYefh2S5378.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt3804556"
+   "imdb": "tt1060277",
+   "rating": 7.0
   },
   {
    "tmdb": "41154",
