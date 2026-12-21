@@ -3726,7 +3726,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt18382028"
+   "imdb": "tt18382028",
+   "rating": 6.0
   },
   {
    "tmdb": "155292",
@@ -10773,7 +10774,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt3139072"
+   "imdb": "tt3139072",
+   "rating": 6.0
   },
   {
    "tmdb": "10982",
@@ -10783,7 +10785,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/tjuMvHg7NJmE9hqKD3p86kW2Jvk.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0443536"
+   "imdb": "tt0443536",
+   "rating": 9.0
   },
   {
    "tmdb": "334531",
@@ -10799,7 +10802,8 @@
     "The CW",
     "The Roku Channel"
    ],
-   "imdb": "tt3719896"
+   "imdb": "tt3719896",
+   "rating": 7.0
   },
   {
    "tmdb": "270946",
@@ -10812,7 +10816,8 @@
    "s": [
     "Peacock"
    ],
-   "imdb": "tt1911658"
+   "imdb": "tt1911658",
+   "rating": 7.0
   },
   {
    "tmdb": "300673",
@@ -10825,42 +10830,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt2025690"
-  },
-  {
-   "tmdb": "114961",
-   "title": "I, Anna",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/mfuLNBhJmbDxFe0hsnLOLCorTha.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "OVID",
-    "Kanopy",
-    "Hoopla",
-    "Pluto TV",
-    "Cineverse"
-   ],
-   "imdb": "tt1587411"
-  },
-  {
-   "tmdb": "254302",
-   "title": "High-Rise",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/tNBHTOdIoeT5PMnt4TJpTm1nohG.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "JustWatch TV Plus",
-    "Magnolia Selects",
-    "Monsters and Nightmares",
-    "Warriors and Gangsters",
-    "Kanopy",
-    "Hoopla"
-   ],
-   "imdb": "tt0462335"
+   "imdb": "tt2025690",
+   "rating": 7.0
   },
   {
    "tmdb": "363618",
