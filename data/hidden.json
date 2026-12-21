@@ -14664,7 +14664,8 @@
     "Starz",
     "Darkroom"
    ],
-   "imdb": "tt5270948"
+   "imdb": "tt5270948",
+   "rating": 6.0
   },
   {
    "tmdb": "11499",
@@ -14674,26 +14675,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/nLrRrHZQ40tWqLTY3kxgS4x7GUw.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt0870111"
-  },
-  {
-   "tmdb": "38842",
-   "title": "Middle Men",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/l56cv8FczzEk4pe3W8BHiRNCC05.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Hoopla",
-    "Fawesome",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt1251757"
+   "imdb": "tt0870111",
+   "rating": 8.0
   },
   {
    "tmdb": "37165",
@@ -14707,7 +14690,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0120382"
+   "imdb": "tt0120382",
+   "rating": 8.0
   },
   {
    "tmdb": "957",
@@ -14727,7 +14711,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt0094012"
+   "imdb": "tt0094012",
+   "rating": 10.0
   },
   {
    "tmdb": "203",
@@ -14741,7 +14726,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt0070379"
+   "imdb": "tt0070379",
+   "rating": 7.0
   },
   {
    "tmdb": "457243",
@@ -14751,7 +14737,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/nGfKFEnKqSVaM0I2xxUnDeLx7t4.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt4712076"
+   "imdb": "tt4712076",
+   "rating": 7.0
   },
   {
    "tmdb": "2270",
@@ -14767,7 +14754,8 @@
     "Kanopy",
     "The Roku Channel"
    ],
-   "imdb": "tt0486655"
+   "imdb": "tt0486655",
+   "rating": 7.0
   },
   {
    "tmdb": "314365",
@@ -14788,7 +14776,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt1895587"
+   "imdb": "tt1895587",
+   "rating": 7.0
   },
   {
    "tmdb": "37233",
@@ -14804,31 +14793,8 @@
     "MGM+",
     "Kanopy"
    ],
-   "imdb": "tt0106918"
-  },
-  {
-   "tmdb": "567738",
-   "title": "American Hangman",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/xKoXpgqEk8RSezV05oRDCZP9fhT.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Kanopy",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Xumo Play",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt8975028"
+   "imdb": "tt0106918",
+   "rating": 9.0
   },
   {
    "tmdb": "2022",
@@ -14843,7 +14809,8 @@
     "Fandango at Home Free",
     "Tubi"
    ],
-   "imdb": "tt0280590"
+   "imdb": "tt0280590",
+   "rating": 8.0
   },
   {
    "tmdb": "163",
@@ -14858,7 +14825,8 @@
     "YouTube TV",
     "Starz"
    ],
-   "imdb": "tt0349903"
+   "imdb": "tt0349903",
+   "rating": 6.0
   },
   {
    "tmdb": "605116",
@@ -14871,7 +14839,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7550000"
+   "imdb": "tt7550000",
+   "rating": 6.0
   },
   {
    "tmdb": "9476",
@@ -14885,7 +14854,8 @@
     "Netflix",
     "YouTube TV"
    ],
-   "imdb": "tt0183790"
+   "imdb": "tt0183790",
+   "rating": 8.0
   },
   {
    "tmdb": "11088",
@@ -14898,7 +14868,8 @@
    "s": [
     "Sony Pictures Core"
    ],
-   "imdb": "tt0252503"
+   "imdb": "tt0252503",
+   "rating": 6.0
   },
   {
    "tmdb": "499932",
@@ -14911,7 +14882,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7395114"
+   "imdb": "tt7395114",
+   "rating": 9.0
   },
   {
    "tmdb": "452507",
@@ -14924,7 +14896,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6214928"
+   "imdb": "tt6214928",
+   "rating": 6.0
   },
   {
    "tmdb": "23168",
@@ -14941,20 +14914,8 @@
     "TBS",
     "tru TV"
    ],
-   "imdb": "tt0840361"
-  },
-  {
-   "tmdb": "1596275",
-   "title": "Drive - The Pretenders",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/s9syckECnUYhKePQ1A0DC0mFVZ9.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video"
-   ],
-   "imdb": "tt37180686"
+   "imdb": "tt0840361",
+   "rating": 9.0
   },
   {
    "tmdb": "329",
@@ -14968,7 +14929,8 @@
     "Peacock",
     "YouTube TV"
    ],
-   "imdb": "tt0107290"
+   "imdb": "tt0107290",
+   "rating": 10.0
   },
   {
    "tmdb": "39254",
@@ -14981,7 +14943,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt0433035"
+   "imdb": "tt0433035",
+   "rating": 6.0
   },
   {
    "tmdb": "497582",
@@ -14994,7 +14957,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7846844"
+   "imdb": "tt7846844",
+   "rating": 6.0
   },
   {
    "tmdb": "531876",
@@ -15008,7 +14972,8 @@
     "Amazon Prime Video",
     "YouTube TV"
    ],
-   "imdb": "tt3833480"
+   "imdb": "tt3833480",
+   "nr": 1
   },
   {
    "tmdb": "559969",
@@ -15021,7 +14986,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9243946"
+   "imdb": "tt9243946",
+   "rating": 7.0
   },
   {
    "tmdb": "617505",
@@ -15034,7 +15000,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt10682266"
+   "imdb": "tt10682266",
+   "rating": 4.0
   },
   {
    "tmdb": "146223",
@@ -15044,7 +15011,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/keW2sLB9yJbdkRy9yHQjqUjmzbB.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt2218003"
+   "imdb": "tt2218003",
+   "rating": 6.0
   },
   {
    "tmdb": "149509",
@@ -15070,21 +15038,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt1528071"
-  },
-  {
-   "tmdb": "489243",
-   "title": "The Hummingbird Project",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/cx7CuTtcJvjZAP6ZFWoxylCXKFP.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Amazon Prime Video",
-    "Fandango at Home Free"
-   ],
-   "imdb": "tt6866224"
+   "imdb": "tt1528071",
+   "rating": 7.0
   },
   {
    "tmdb": "575265",
@@ -15101,7 +15056,8 @@
     "Paramount+",
     "Philo"
    ],
-   "imdb": "tt9603208"
+   "imdb": "tt9603208",
+   "rating": 6.0
   },
   {
    "tmdb": "302401",
@@ -15122,46 +15078,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt3774114"
-  },
-  {
-   "tmdb": "425972",
-   "title": "Cargo",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/cdPSUck4tBRvRu6DFk6XciDrssn.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt3860916"
-  },
-  {
-   "tmdb": "435577",
-   "title": "The 12th Man",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/dxZ8iGf5jQoLcNqBJL6uzNTivp.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "s": [
-    "Philo",
-    "AMC+",
-    "Sundance Now",
-    "Kanopy"
-   ],
-   "imdb": "tt3300980"
-  },
-  {
-   "tmdb": "19255",
-   "title": "Away We Go",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/zWxjopWXpnC1vSbnO7mw2URna22.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-20",
-   "imdb": "tt1176740"
+   "imdb": "tt3774114",
+   "rating": 6.0
   },
   {
    "tmdb": "484468",
@@ -15174,7 +15092,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt7458762"
+   "imdb": "tt7458762",
+   "rating": 7.0
   },
   {
    "tmdb": "458594",
@@ -15184,7 +15103,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/jrzxS0vcbzIIay1sdYm0rgI2QfJ.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-20",
-   "imdb": "tt6850820"
+   "imdb": "tt6850820",
+   "rating": 6.0
   },
   {
    "tmdb": "359412",
@@ -15204,7 +15124,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt3963816"
+   "imdb": "tt3963816",
+   "rating": 5.0
   },
   {
    "tmdb": "618219",
@@ -15217,7 +15138,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9252468"
+   "imdb": "tt9252468",
+   "nr": 1
   },
   {
    "tmdb": "619264",
@@ -15230,7 +15152,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8228288"
+   "imdb": "tt8228288",
+   "rating": 7.0
   },
   {
    "tmdb": "539885",
@@ -15248,7 +15171,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt8784956"
+   "imdb": "tt8784956",
+   "rating": 6.0
   },
   {
    "tmdb": "449924",
