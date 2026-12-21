@@ -13069,7 +13069,8 @@
     "Plex",
     "Xumo Play"
    ],
-   "imdb": "tt0424993"
+   "imdb": "tt0424993",
+   "rating": 6.0
   },
   {
    "tmdb": "245916",
@@ -13079,7 +13080,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/8gaNZiKZHvKCqMDByY00dUIV0YC.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1216491"
+   "imdb": "tt1216491",
+   "rating": 7.0
   },
   {
    "tmdb": "2164",
@@ -13101,7 +13103,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt0111282"
+   "imdb": "tt0111282",
+   "rating": 8.0
   },
   {
    "tmdb": "9470",
@@ -13114,7 +13117,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt0373074"
+   "imdb": "tt0373074",
+   "rating": 10.0
   },
   {
    "tmdb": "188166",
@@ -13135,7 +13139,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt2359024"
+   "imdb": "tt2359024",
+   "rating": 7.0
   },
   {
    "tmdb": "22832",
@@ -13145,7 +13150,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/ipJ4mgqse6uoTRsDyU3TXmva1rt.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt1186367"
+   "imdb": "tt1186367",
+   "rating": 6.0
   },
   {
    "tmdb": "16991",
@@ -13158,17 +13164,8 @@
    "s": [
     "Howdy"
    ],
-   "imdb": "tt1197628"
-  },
-  {
-   "tmdb": "20943",
-   "title": "The Ugly Truth",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/2rq96Ihbqb1eU3TEBVtgFlqbeX7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt1142988"
+   "imdb": "tt1197628",
+   "rating": 6.0
   },
   {
    "tmdb": "49529",
@@ -13181,7 +13178,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0401729"
+   "imdb": "tt0401729",
+   "rating": 6.0
   },
   {
    "tmdb": "491766",
@@ -13201,7 +13199,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt6854248"
+   "imdb": "tt6854248",
+   "rating": 8.0
   },
   {
    "tmdb": "491584",
@@ -13227,38 +13226,8 @@
     "Tubi",
     "Amasian TV"
    ],
-   "imdb": "tt7282468"
-  },
-  {
-   "tmdb": "481203",
-   "title": "All the Devil's Men",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/vXrGFSIKNfKtTV3vqEtKg4kceE5.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Lionsgate+",
-    "Fawesome",
-    "Philo",
-    "Fandango at Home Free",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt6012244"
-  },
-  {
-   "tmdb": "1038263",
-   "title": "Maria",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/3oQRG0bwPUqE4N4n8z2kAzr7e40.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt22893404"
+   "imdb": "tt7282468",
+   "rating": 10.0
   },
   {
    "tmdb": "1734",
@@ -13268,7 +13237,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/kdJsW7hcy1lrj7tdMPycTAQPAiR.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0209163"
+   "imdb": "tt0209163",
+   "rating": 9.0
   },
   {
    "tmdb": "812583",
@@ -13281,30 +13251,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14364480"
-  },
-  {
-   "tmdb": "287",
-   "title": "Bull Durham",
-   "type": "Movie",
-   "year": "1988",
-   "poster": "https://image.tmdb.org/t/p/w342/q3T9bO6p74NcTxWOhdUA6fASQ5T.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "fuboTV",
-    "MGM+",
-    "Philo",
-    "YouTube TV",
-    "Kanopy",
-    "Hoopla",
-    "YouTube Free",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt0094812"
+   "imdb": "tt14364480",
+   "rating": 6.0
   },
   {
    "tmdb": "283995",
@@ -13317,7 +13265,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt3896198"
+   "imdb": "tt3896198",
+   "rating": 7.0
   },
   {
    "tmdb": "1710",
@@ -13333,7 +13282,8 @@
     "YouTube Free",
     "Plex"
    ],
-   "imdb": "tt0112722"
+   "imdb": "tt0112722",
+   "rating": 6.0
   },
   {
    "tmdb": "513576",
