@@ -9383,7 +9383,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt1981115"
+   "imdb": "tt1981115",
+   "rating": 6.0
   },
   {
    "tmdb": "10138",
@@ -9693,71 +9694,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt2468774"
-  },
-  {
-   "tmdb": "26125",
-   "title": "The Defender",
-   "type": "Movie",
-   "year": "2004",
-   "poster": "https://image.tmdb.org/t/p/w342/8DL4r94XsOTpO9UyVWXQ7LFWc8.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Philo",
-    "Starz",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "Fandango at Home Free",
-    "Pluto TV",
-    "YouTube Free",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt0402127"
-  },
-  {
-   "tmdb": "846433",
-   "title": "The Enforcer",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/pXC8JJbfnRWtbD8i2yKFqqWEO4X.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video"
-   ],
-   "imdb": "tt14857730"
-  },
-  {
-   "tmdb": "256273",
-   "title": "The Fluffy Movie",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/nD2B6gdFhmDdLeS2KjoM3vyJMBy.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Shout! Factory TV",
-    "The CW",
-    "Pluto TV",
-    "YouTube Free",
-    "Plex"
-   ],
-   "imdb": "tt3532608"
-  },
-  {
-   "tmdb": "331205",
-   "title": "Marvel & ESPN Films Present: 1 of 1 - Genesis",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt4340322"
+   "imdb": "tt2468774",
+   "rating": 6.0
   },
   {
    "tmdb": "124623",
@@ -9773,7 +9711,8 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt2113683"
+   "imdb": "tt2113683",
+   "rating": 8.0
   },
   {
    "tmdb": "1669",
@@ -9788,20 +9727,8 @@
     "Hoopla",
     "Pluto TV"
    ],
-   "imdb": "tt0099810"
-  },
-  {
-   "tmdb": "276678",
-   "title": "Agent F.O.X.",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/rPcFxJJiByJugHjmTe0ViGpgPSe.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Starz"
-   ],
-   "imdb": "tt3897080"
+   "imdb": "tt0099810",
+   "rating": 7.0
   },
   {
    "tmdb": "37137",
@@ -9815,7 +9742,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt0102510"
+   "imdb": "tt0102510",
+   "rating": 8.0
   },
   {
    "tmdb": "36593",
@@ -9830,7 +9758,8 @@
     "Paramount+",
     "Hoopla"
    ],
-   "imdb": "tt0110622"
+   "imdb": "tt0110622",
+   "rating": 8.0
   },
   {
    "tmdb": "250700",
@@ -9843,7 +9772,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt3445270"
+   "imdb": "tt3445270",
+   "rating": 8.0
   },
   {
    "tmdb": "361743",
@@ -9858,7 +9788,8 @@
     "Paramount+",
     "YouTube TV"
    ],
-   "imdb": "tt1745960"
+   "imdb": "tt1745960",
+   "rating": 8.0
   },
   {
    "tmdb": "853",
@@ -9872,7 +9803,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt0215750"
+   "imdb": "tt0215750",
+   "rating": 8.0
   },
   {
    "tmdb": "299536",
@@ -9887,33 +9819,8 @@
     "fuboTV",
     "FXNow"
    ],
-   "imdb": "tt4154756"
-  },
-  {
-   "tmdb": "138103",
-   "title": "The Expendables 3",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/utS5euWHlEdKBNnEFwjpZ2oGuhF.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "MovieSphere+"
-   ],
-   "imdb": "tt2333784"
-  },
-  {
-   "tmdb": "318225",
-   "title": "Tig",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/40KabvxAhRc0ZAIWTduRYvgl0iH.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt3986532"
+   "imdb": "tt4154756",
+   "rating": 9.0
   },
   {
    "tmdb": "237756",
@@ -9933,7 +9840,8 @@
     "Plex",
     "Tubi"
    ],
-   "imdb": "tt2393845"
+   "imdb": "tt2393845",
+   "rating": 6.0
   },
   {
    "tmdb": "253292",
@@ -9946,30 +9854,8 @@
    "s": [
     "Fandango at Home Free"
    ],
-   "imdb": "tt3518988"
-  },
-  {
-   "tmdb": "893712",
-   "title": "Sword Art Online the Movie – Progressive – Scherzo of Deep Night",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/a8B3bagkYRULdmnhgKMcxXaVcFm.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Crunchyroll"
-   ],
-   "imdb": "tt15830702"
-  },
-  {
-   "tmdb": "304023",
-   "title": "Expelled from Paradise",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/5TJ8ilNGZe6OyVaj4VMmT3lp2x4.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt2859246"
+   "imdb": "tt3518988",
+   "rating": 6.0
   },
   {
    "tmdb": "283587",
