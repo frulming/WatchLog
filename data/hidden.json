@@ -11441,20 +11441,8 @@
     "Amazon Prime Video Free",
     "Amazon MX Player"
    ],
-   "imdb": "tt2304953"
-  },
-  {
-   "tmdb": "400617",
-   "title": "Phantom Thread",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/hgoWjp9Sh0MI97eAMZCnIoVfgvq.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt5776858"
+   "imdb": "tt2304953",
+   "rating": 7.0
   },
   {
    "tmdb": "11558",
@@ -11464,7 +11452,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/gY1a4k9dalGx83D7TJ2C76xBprS.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0075223"
+   "imdb": "tt0075223",
+   "rating": 9.0
   },
   {
    "tmdb": "307081",
@@ -11480,23 +11469,8 @@
     "Starz",
     "Fawesome"
    ],
-   "imdb": "tt1798684"
-  },
-  {
-   "tmdb": "333663",
-   "title": "War on Everyone",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/iJAe5fBN90JbFj7AhZpyorY2W7i.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "MovieSphere+",
-    "Fawesome",
-    "Fandango at Home Free",
-    "Plex"
-   ],
-   "imdb": "tt3708886"
+   "imdb": "tt1798684",
+   "rating": 8.0
   },
   {
    "tmdb": "223702",
@@ -11510,7 +11484,8 @@
     "Netflix",
     "Peacock"
    ],
-   "imdb": "tt1700841"
+   "imdb": "tt1700841",
+   "rating": 6.0
   },
   {
    "tmdb": "152792",
@@ -11529,7 +11504,8 @@
     "Xumo Play",
     "Tubi"
    ],
-   "imdb": "tt0804463"
+   "imdb": "tt0804463",
+   "rating": 7.0
   },
   {
    "tmdb": "457962",
@@ -11542,26 +11518,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1386691"
-  },
-  {
-   "tmdb": "94380",
-   "title": "Bad Ass",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/d3b6f3OBRKTN6sOULUCQGNlIfBp.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "The CW",
-    "Hoopla",
-    "Fawesome",
-    "The Roku Channel",
-    "Pluto TV",
-    "Tubi"
-   ],
-   "imdb": "tt1928330"
+   "imdb": "tt1386691",
+   "rating": 8.0
   },
   {
    "tmdb": "11983",
@@ -11574,7 +11532,8 @@
    "s": [
     "Howdy"
    ],
-   "imdb": "tt0228750"
+   "imdb": "tt0228750",
+   "rating": 6.0
   },
   {
    "tmdb": "376134",
@@ -11587,7 +11546,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5155780"
+   "imdb": "tt5155780",
+   "rating": 6.0
   },
   {
    "tmdb": "10336",
@@ -11597,58 +11557,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/3svvunKXkhRvEKByGDua1Qu0otq.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-19",
-   "imdb": "tt0120177"
-  },
-  {
-   "tmdb": "85444",
-   "title": "Wrinkles",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/9aamZ9pJpWnPjYvQz68dsX15YwZ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "OVID",
-    "Kanopy"
-   ],
-   "imdb": "tt1407052"
-  },
-  {
-   "tmdb": "20720",
-   "title": "Gabriel Iglesias: Hot and Fluffy",
-   "type": "Movie",
-   "year": "2007",
-   "poster": "https://image.tmdb.org/t/p/w342/hYYiubXgtEmWvsaKVp3ssAzUr9l.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "fuboTV",
-    "Kanopy",
-    "Hoopla",
-    "Fandango at Home Free",
-    "YouTube Free",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt1082588"
-  },
-  {
-   "tmdb": "27169",
-   "title": "Gabriel Iglesias: I'm Not Fat... I'm Fluffy",
-   "type": "Movie",
-   "year": "2009",
-   "poster": "https://image.tmdb.org/t/p/w342/MUi4MsIJpoR0ruWqGtw1HTBSAo.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Hoopla",
-    "Fandango at Home Free",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt1554966"
+   "imdb": "tt0120177",
+   "rating": 6.0
   },
   {
    "tmdb": "49948",
@@ -11661,20 +11571,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0120910"
-  },
-  {
-   "tmdb": "432615",
-   "title": "Chasing Coral",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/AvRHRqI4ahmEwscylU10iaNo5RY.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6333054"
+   "imdb": "tt0120910",
+   "rating": 10.0
   },
   {
    "tmdb": "301355",
@@ -11687,34 +11585,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1712192"
-  },
-  {
-   "tmdb": "243568",
-   "title": "Lizzie Borden Took an Ax",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/4uFVWUQsKPVSA11QXh4X8pSSKGC.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video"
-   ],
-   "imdb": "tt3118958"
-  },
-  {
-   "tmdb": "56415",
-   "title": "A Gang Story",
-   "type": "Movie",
-   "year": "2011",
-   "poster": "https://image.tmdb.org/t/p/w342/nN3osmlYWNZZtg8vtXrt8c5t8ET.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Lionsgate+",
-    "Tubi"
-   ],
-   "imdb": "tt1741542"
+   "imdb": "tt1712192",
+   "rating": 6.0
   },
   {
    "tmdb": "406990",
@@ -11727,7 +11599,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1536537"
+   "imdb": "tt1536537",
+   "rating": 6.0
   },
   {
    "tmdb": "351460",
@@ -11740,31 +11613,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1241317"
-  },
-  {
-   "tmdb": "256490",
-   "title": "Titanic's Final Mystery",
-   "type": "Movie",
-   "year": "2012",
-   "poster": "https://image.tmdb.org/t/p/w342/txvOiD0NSPzdMwipS8ZoE822mCA.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "fuboTV",
-    "Paramount+"
-   ],
-   "imdb": "tt2133359"
-  },
-  {
-   "tmdb": "1450320",
-   "title": "The Complete History of the Philadelphia Eagles",
-   "type": "Movie",
-   "year": "",
-   "poster": "",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "imdb": "tt0443735"
+   "imdb": "tt1241317",
+   "rating": 5.0
   },
   {
    "tmdb": "83542",
@@ -11778,20 +11628,8 @@
     "YouTube TV",
     "Fandango at Home Free"
    ],
-   "imdb": "tt1371111"
-  },
-  {
-   "tmdb": "1315772",
-   "title": "Minions & Monsters",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/4LwvU9SZc8QQzW1X1FAPhNbXnEU.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Peacock"
-   ],
-   "imdb": "tt32890033"
+   "imdb": "tt1371111",
+   "rating": 5.0
   },
   {
    "tmdb": "330459",
@@ -11805,27 +11643,8 @@
     "Disney+",
     "YouTube TV"
    ],
-   "imdb": "tt3748528"
-  },
-  {
-   "tmdb": "383200",
-   "title": "Bitcoin Heist",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/graz8HWThxaS88OkU5VEooR1FB7.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Hi-YAH",
-    "Cineverse",
-    "Hoopla",
-    "Fawesome",
-    "Pluto TV",
-    "AsianCrush",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt4911780"
+   "imdb": "tt3748528",
+   "rating": 7.0
   },
   {
    "tmdb": "864",
@@ -11838,34 +11657,8 @@
    "s": [
     "Disney+"
    ],
-   "imdb": "tt0106611"
-  },
-  {
-   "tmdb": "42807",
-   "title": "The Newton Boys",
-   "type": "Movie",
-   "year": "1998",
-   "poster": "https://image.tmdb.org/t/p/w342/v3VuDClmFZNjfI6YLTkeinae9HK.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video"
-   ],
-   "imdb": "tt0120769"
-  },
-  {
-   "tmdb": "368304",
-   "title": "LEGO Marvel Super Heroes: Avengers Reassembled!",
-   "type": "Movie",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/2PMcA3X5rhBuQbiavLQLDqkXYfi.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Peacock",
-    "Tubi"
-   ],
-   "imdb": "tt5371572"
+   "imdb": "tt0106611",
+   "rating": 8.0
   },
   {
    "tmdb": "573531",
