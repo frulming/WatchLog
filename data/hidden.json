@@ -3714,21 +3714,6 @@
    "imdb": "tt15101670"
   },
   {
-   "tmdb": "127529",
-   "title": "Bloodhounds",
-   "type": "TV",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/uSQzD7TXsL96J5ggDrJFdUs8uXU.jpg",
-   "date": "2026-12-14",
-   "of": 2,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-18",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt26315487"
-  },
-  {
    "tmdb": "158876",
    "title": "Copycat Killer",
    "type": "TV",
@@ -7779,19 +7764,6 @@
    "rating": 6.0
   },
   {
-   "tmdb": "169934",
-   "title": "Iron Man: Rise of Technovore",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/eHDez1uN5X2ZAq4niX7HvhyZIIO.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "The Roku Channel"
-   ],
-   "imdb": "tt2654124"
-  },
-  {
    "tmdb": "9562",
    "title": "Timeline",
    "type": "Movie",
@@ -8031,22 +8003,6 @@
    ],
    "imdb": "tt0116000",
    "rating": 6.0
-  },
-  {
-   "tmdb": "202960",
-   "title": "uwantme2killhim?",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/3auviYvP6IpcD1oqqDHfqaHfGP4.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Hoopla",
-    "Fawesome",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt0485061"
   },
   {
    "tmdb": "11185",
@@ -8889,7 +8845,8 @@
     "Netflix",
     "Starz"
    ],
-   "imdb": "tt0372183"
+   "imdb": "tt0372183",
+   "rating": 7.0
   },
   {
    "tmdb": "5876",
@@ -9125,7 +9082,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt0186566"
+   "imdb": "tt0186566",
+   "rating": 8.0
   },
   {
    "tmdb": "76341",
@@ -9139,7 +9097,8 @@
     "ViX Premium",
     "VIX"
    ],
-   "imdb": "tt1392190"
+   "imdb": "tt1392190",
+   "rating": 9.0
   },
   {
    "tmdb": "8883",
@@ -9152,7 +9111,8 @@
    "s": [
     "Kanopy"
    ],
-   "imdb": "tt0920458"
+   "imdb": "tt0920458",
+   "rating": 8.0
   },
   {
    "tmdb": "101299",
@@ -9176,7 +9136,8 @@
     "Amazon Prime Video",
     "Starz"
    ],
-   "imdb": "tt0133952"
+   "imdb": "tt0133952",
+   "rating": 6.0
   },
   {
    "tmdb": "13595",
@@ -9186,7 +9147,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/4xPG8pPMyeoec48gKWbbC85EC8j.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-18",
-   "imdb": "tt0109068"
+   "imdb": "tt0109068",
+   "rating": 10.0
   },
   {
    "tmdb": "4515",
@@ -9206,24 +9168,8 @@
     "YouTube Free",
     "Tubi"
    ],
-   "imdb": "tt0891527"
-  },
-  {
-   "tmdb": "250114",
-   "title": "Nick Offerman: American Ham",
-   "type": "Movie",
-   "year": "2014",
-   "poster": "https://image.tmdb.org/t/p/w342/2Z8lC8DUEZQrmEASJNADX7sj8a6.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-18",
-   "s": [
-    "Amazon Prime Video",
-    "Kanopy",
-    "Hoopla",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt3441700"
+   "imdb": "tt0891527",
+   "rating": 7.0
   },
   {
    "tmdb": "49797",
@@ -9237,7 +9183,8 @@
     "aha",
     "Philo"
    ],
-   "imdb": "tt1588170"
+   "imdb": "tt1588170",
+   "rating": 6.0
   },
   {
    "tmdb": "14462",
@@ -9253,7 +9200,8 @@
     "Starz",
     "Kanopy"
    ],
-   "imdb": "tt0368008"
+   "imdb": "tt0368008",
+   "rating": 5.0
   },
   {
    "tmdb": "9479",
