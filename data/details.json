@@ -7184,6 +7184,49 @@
 "Alex Garland"
 ]
 },
+"tt10625492": {
+"backdrop": "https://image.tmdb.org/t/p/w780/ogUGWvP2mcvEWeb5J8PTnlNukXG.jpg",
+"cast": [
+"Sylvia Hoeks",
+"Stuart Martin",
+"Pilou Asbæk",
+"Peter Stormare",
+"Kristofer Hivju",
+"Paterson Joseph",
+"Rahul Kohli",
+"Jamie Clayton"
+],
+"country": "France",
+"crew": [
+"Jay Oliva",
+"Eric Carrasco",
+"Zack Snyder"
+],
+"ep_runtime": 42,
+"episodes": {
+"1": 8
+},
+"fetched": "2026-12-20",
+"g": [
+"Animation",
+"Sci-Fi & Fantasy",
+"Action & Adventure"
+],
+"keywords": [
+"vikings (norsemen)",
+"adult animation",
+"norse mythology",
+"anime inspired"
+],
+"lang": "en",
+"plot": "Zack Snyder unleashes a bold and bloody vision of Norse mythology in this adult animated series about a warrior with an ax to grind against the gods.",
+"rated": "TV-MA",
+"seasons": 1,
+"tagline": "We fear no Gods!",
+"tmdb": "tv/97333",
+"trailer": "https://www.youtube.com/watch?v=xyFKgPpdYdc",
+"v": 4
+},
 "tt10627720": {
 "awards": "21 wins & 26 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/k1pJslKr4aDayw9kWwWnlC3MIP3.jpg",

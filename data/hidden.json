@@ -10593,7 +10593,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt0340163"
+   "imdb": "tt0340163",
+   "rating": 6.0
   },
   {
    "tmdb": "244114",
@@ -10621,28 +10622,8 @@
     "Criterion Channel",
     "Shout! Factory TV"
    ],
-   "imdb": "tt0338564"
-  },
-  {
-   "tmdb": "48492",
-   "title": "Detective Dee and the Mystery of the Phantom Flame",
-   "type": "Movie",
-   "year": "2010",
-   "poster": "https://image.tmdb.org/t/p/w342/qWOBV05kNeLyaiA31DFkZlMpta5.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-19",
-   "s": [
-    "Amazon Prime Video",
-    "Hi-YAH",
-    "Shout! Factory TV",
-    "The Roku Channel",
-    "Pluto TV",
-    "Plex",
-    "Amazon Prime Video Free",
-    "Tubi",
-    "Amazon MX Player"
-   ],
-   "imdb": "tt1123373"
+   "imdb": "tt0338564",
+   "rating": 8.0
   },
   {
    "tmdb": "235704",
