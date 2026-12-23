@@ -2572,6 +2572,37 @@ def movie_dates(out, d):
 RELEASE_PATCH_PER_RUN = 500
 
 
+PROVIDERS_JSON = "data/providers.json"
+PROVIDERS_EVERY_DAYS = 30
+
+
+def provider_logos():
+    """data/providers.json: each streaming service's logo (TMDB's list for the US), for the little logo badge on posters.
+    Two small requests, once a month. Only the logo paths are stored; the images load from TMDB's image server."""
+    try:
+        with open(PROVIDERS_JSON, encoding="utf-8") as f:
+            old = json.load(f)
+        if (datetime.date.today() - datetime.date.fromisoformat(old.get("fetched", "2000-01-01"))).days < PROVIDERS_EVERY_DAYS:
+            print("Service logos: fresh, skipped")
+            return
+    except (OSError, ValueError):
+        old = {}
+    logos = {}
+    for kind in ("movie", "tv"):
+        r = tmdb(f"/watch/providers/{kind}", watch_region="US", language="en-US") or {}
+        for p in r.get("results", []) or []:
+            name, path = (p.get("provider_name") or "").strip(), p.get("logo_path") or ""
+            if name and path:
+                logos.setdefault(name, path)
+                logos.setdefault(canon_service(name), path)
+    if not logos:
+        print("Service logos: TMDB returned none; kept the old list", file=sys.stderr)
+        return
+    with open(PROVIDERS_JSON, "w", encoding="utf-8") as f:
+        json.dump({"fetched": datetime.date.today().isoformat(), "logos": dict(sorted(logos.items()))}, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"Service logos: {len(logos)} saved")
+
+
 def patch_release():
     """Movies' release dates (and US theater date) for details saved before they were kept: a few hundred a day,
     your logged movies first."""
@@ -4469,6 +4500,7 @@ if __name__ == "__main__":
         where_to_watch()
         coming_crew()
         patch_release()
+        provider_logos()
     elif "--details-extra" in sys.argv:
         details_extra()
     elif "--leaving" in sys.argv:
