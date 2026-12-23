@@ -1847,14 +1847,27 @@
   body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
   /* Service logo badge (bottom-left of posters): where it streams (To Watch, Discover, Leaving…) or where you watched it (Movies / TV) */
   .svc-b { position: absolute; left: 6px; bottom: 6px; z-index: 2; display: flex; gap: 3px; align-items: center; pointer-events: none; }
-  .svc-b img, .svc-b .sb-l { width: 24px; height: 24px; border-radius: 6px; display: block; object-fit: cover; box-shadow: 0 0 0 1.5px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.5); background: #222; }
-  .svc-b .sb-l { display: flex; align-items: center; justify-content: center; color: #fff; font: 700 12px/1 var(--font-sans, system-ui); }
-  .svc-b b { height: 24px; padding: 0 5px; border-radius: 6px; background: rgba(0,0,0,.78); color: #fff; font: 600 10.5px/24px var(--font-sans, system-ui); }
+  .svc-b img, .svc-b .sb-l { width: 18px; height: 18px; border-radius: 4px; display: block; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5); background: #222; }
+  .svc-b .sb-l { display: flex; align-items: center; justify-content: center; color: #fff; font: 700 9.5px/1 var(--font-sans, system-ui); }
+  .svc-b .sb-more { pointer-events: auto; cursor: pointer; height: 18px; padding: 0 4px; border-radius: 4px; background: rgba(0,0,0,.8); color: #fff; font: 600 9.5px/18px var(--font-sans, system-ui); }
+  .svc-b .sb-more:hover, .svc-b .sb-more.on { background: #fff; color: #000; }
+  .svc-b .sb-ic { pointer-events: auto; cursor: pointer; display: block; border-radius: 4px; } .svc-b .sb-ic:hover img, .svc-b .sb-ic.on img, .svc-b .sb-ic:hover .sb-l, .svc-b .sb-ic.on .sb-l { box-shadow: 0 0 0 2px #fff; }
+  .sb-pop a { display: flex; align-items: center; gap: 7px; padding: 3px 0; color: inherit; text-decoration: none; } .sb-pop a:hover span { text-decoration: underline; }
+  .sb-pop a::after { content: "↗"; margin-left: auto; padding-left: 8px; color: #888; } .sb-pop a.jfp::after { content: "▶"; }
+  .sb-pop a.mine { color: #fff; font-weight: 600; }
+  .qa-wrap:has(.svc-b) .qa { padding-bottom: 28px; }
+  .sb-pop { position: fixed; z-index: 1200; min-width: 160px; max-width: 240px; background: #1c1c20; color: #ddd; border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.5;
+    box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+  .sb-pop div { display: flex; align-items: center; gap: 7px; padding: 2px 0; } .sb-pop div.mine { color: #fff; font-weight: 600; }
+  .sb-pop img, .sb-pop .sb-l { width: 16px; height: 16px; border-radius: 3px; flex: none; object-fit: cover; }
+  .sb-pop .sb-l { display: inline-flex; align-items: center; justify-content: center; color: #fff; font: 700 9px/1 var(--font-sans, system-ui); }
+  .sb-pop small { display: block; color: #888; margin-top: 4px; font-size: 10.5px; }
   .svc-b.other { opacity: .6; }
   body.vhs-covers .svc-b { left: calc(9% + 5px); }
-  body.pz-S .svc-b img, body.pz-S .svc-b .sb-l { width: 18px; height: 18px; border-radius: 4px; } body.pz-S .svc-b b { height: 18px; line-height: 18px; font-size: 9px; } body.pz-S .svc-b { left: 4px; bottom: 4px; }
-  body.pz-L .svc-b img, body.pz-L .svc-b .sb-l { width: 30px; height: 30px; border-radius: 7px; }
-  .inf-prod { position: relative; } .inf-prod .svc-b { left: 6px; bottom: auto; top: calc(74px * 1.5 - 26px); }
+  body.pz-S .svc-b img, body.pz-S .svc-b .sb-l { width: 14px; height: 14px; border-radius: 3px; } body.pz-S .svc-b .sb-more { height: 14px; line-height: 14px; font-size: 8.5px; padding: 0 3px; } body.pz-S .svc-b { left: 4px; bottom: 4px; }
+  body.pz-S .qa-wrap:has(.svc-b) .qa { padding-bottom: 22px; }
+  body.pz-L .svc-b img, body.pz-L .svc-b .sb-l { width: 22px; height: 22px; border-radius: 5px; } body.pz-L .svc-b .sb-more { height: 22px; line-height: 22px; font-size: 11px; }
+  .inf-prod { position: relative; } .inf-prod .svc-b { left: 6px; bottom: auto; top: calc(74px * 1.5 - 20px); }
 
   /* Walkable video store (Overview → Walk the store): a little top-down pixel store built from your library */
   #vstore { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #120c08; color: #fff; overflow: hidden; }
@@ -3966,7 +3979,7 @@ function startDuel(kind, y) {
   let pend = null, timer = null;
   document.addEventListener("click", e => {
     const el = e.target.closest && e.target.closest(POSTER);
-    if (!el || el._dtPass || e.target.closest(".qa, .pm-dots, .dz-trl, [data-ics]") || el.closest(".selecting, .picking, .top-list")) return;
+    if (!el || el._dtPass || e.target.closest(".qa, .pm-dots, .dz-trl, [data-ics], .sb-more, .sb-ic") || el.closest(".selecting, .picking, .top-list")) return;
     e.stopPropagation(); e.preventDefault();
     if (pend === el) {                                       // second tap: like / unlike
       clearTimeout(timer); pend = null;
@@ -4200,14 +4213,15 @@ function loadProvLogos() {
   fetchText("data/providers.json").then(t => { try { provLogos = (JSON.parse(t || "{}") || {}).logos || {}; } catch { provLogos = {}; } provState = "done"; addSvcBadges(true); })
     .catch(() => { provLogos = {}; provState = "done"; });
 }
-function svcBadgeHTML(names, other) {
+function svcBadgeHTML(names, other, tap) {
   if (!names.length) return "";
   const n = names[0];
   if (n === "Theater") return `<span class="svc-b" title="In theaters"><span class="sb-l" style="background:#C62F2A">🎟</span></span>`;
   const path = provLogos && (provLogos[n] || provLogos[canonService(n)]);
   const icon = path ? `<img src="https://image.tmdb.org/t/p/w92${esc(path)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
     : `<span class="sb-l" style="background:hsl(${hueOf(n)} 45% 36%)">${esc(n.replace(/^the\s+/i, "")[0] || "?")}</span>`;
-  return `<span class="svc-b${other ? " other" : ""}" title="${esc(names.join(", "))}">${icon}${names.length > 1 ? `<b>+${names.length - 1}</b>` : ""}</span>`;
+  const ic = tap ? `<span class="sb-ic" role="button" tabindex="0" aria-label="Where to watch: ${esc(names.join(", "))}" data-sbmore="${esc(JSON.stringify(names))}">${icon}</span>` : icon;
+  return `<span class="svc-b${other ? " other" : ""}" title="${esc(names.join(", "))}">${ic}${names.length > 1 ? `<span class="sb-more" role="button" tabindex="0" aria-label="All ${names.length} services" data-sbmore="${esc(JSON.stringify(names))}">+${names.length - 1}</span>` : ""}</span>`;
 }
 function svcNamesFor(i, logged) {
   if (logged) { const o = onOf(i); return o ? { names: [o], other: false } : { names: [], other: false }; }
@@ -4215,6 +4229,41 @@ function svcNamesFor(i, logged) {
   const on = all.filter(x => mine.has(x.toLowerCase()));
   return on.length ? { names: on, other: false } : { names: all.slice(0, 1), other: true };
 }
+// "+N" opens a small list of every service (it sits on the poster, so it must not also open the details or a quick action)
+function sbIcon(n) {
+  const path = provLogos && (provLogos[n] || provLogos[canonService(n)]);
+  return path ? `<img src="https://image.tmdb.org/t/p/w92${esc(path)}" alt="" referrerpolicy="no-referrer">` : `<span class="sb-l" style="background:hsl(${hueOf(n)} 45% 36%)">${esc(n.replace(/^the\s+/i, "")[0] || "?")}</span>`;
+}
+function sbClose() { document.querySelector(".sb-pop")?.remove(); document.querySelectorAll(".sb-more.on, .sb-ic.on").forEach(b => b.classList.remove("on")); }
+function sbOpen(b) {
+  const was = b.classList.contains("on"); sbClose(); if (was) return;
+  let names = []; try { names = JSON.parse(b.dataset.sbmore || "[]"); } catch {}
+  const i = (() => { const pb = b.closest("[data-dk]"); return pb ? itemFrom(pb.dataset.dk, pb.dataset.dr) : null; })();
+  const mine = myServices(), all = i ? [...new Set([...(i.streaming || []), ...(i.service ? [i.service] : [])].map(canonService).filter(Boolean))] : names;
+  const list = [...all.filter(x => mine.has(x.toLowerCase())), ...all.filter(x => !mine.has(x.toLowerCase()))];
+  const pop = document.createElement("div"); pop.className = "sb-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Where it streams");
+  const tid = i && /^\d+$/.test(String(i.tmdb || "")) ? String(i.tmdb) : "";
+  const link = i && (i.link || (tid ? `https://www.themoviedb.org/${isTVItem(i) ? "tv" : "movie"}/${tid}/watch?locale=US` : ""));
+  const row = n => { const m = mine.has(n.toLowerCase()) ? " mine" : "";
+    if (n === JF && i && i.jf) return `<a class="jfp${m}" href="#" data-jf="${esc(i.jf)}" title="Play in Jellyfin (home Wi-Fi only)">${sbIcon(n)}<span>${esc(n)}</span></a>`;
+    return link ? `<a class="${m.trim()}" href="${esc(link)}" target="_blank" rel="noopener" title="Watch on ${esc(n)} (via JustWatch)">${sbIcon(n)}<span>${esc(n)}</span></a>` : `<div class="${m.trim()}">${sbIcon(n)}<span>${esc(n)}</span></div>`; };
+  pop.innerHTML = list.map(row).join("") + `<small>${link || (i && i.jf) ? "Tap one to watch it there" : mine.size ? "Your services first" : ""}</small>`;
+  pop.dataset.t = Date.now(); document.body.append(pop); b.classList.add("on");
+  const r = b.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+  pop.style.left = Math.max(8, Math.min(innerWidth - pr.width - 8, r.left)) + "px";
+  pop.style.top = (r.top - pr.height - 6 > 8 ? r.top - pr.height - 6 : r.bottom + 6) + "px";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".sb-more, .sb-ic");
+  if (b) { e.preventDefault(); e.stopPropagation(); sbOpen(b); return; }
+  if (!e.target.closest(".sb-pop")) sbClose();
+}, true);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.querySelector(".sb-pop")) { e.stopPropagation(); sbClose(); return; }
+  const b = (e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest(".sb-more, .sb-ic");
+  if (b) { e.preventDefault(); e.stopPropagation(); sbOpen(b); }
+}, true);
+addEventListener("scroll", () => { const p = document.querySelector(".sb-pop"); if (p && Date.now() - (+p.dataset.t || 0) > 400) sbClose(); }, { passive: true });   // page scroll closes it (not the scroll that brought it into view)
 const SVC_TILES = "#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg, #tw-inf .inf-prod";
 function addSvcBadges(redo) {
   if (provState !== "done") { loadProvLogos(); if (provState !== "done") return; }
@@ -4224,7 +4273,7 @@ function addSvcBadges(redo) {
     const i = itemFrom(pb.dataset.dk, pb.dataset.dr); if (!i) return;
     const { names, other } = svcNamesFor(i, !!t.closest("#list-grid"));
     pb.querySelector(".svc-b")?.remove();
-    const html = svcBadgeHTML(names, other); if (!html) return;
+    const html = svcBadgeHTML(names, other, !t.closest("#list-grid")); if (!html) return;
     t.matches(".inf-prod") ? pb.querySelector("img, .ph")?.insertAdjacentHTML("afterend", html) : pb.insertAdjacentHTML("beforeend", html);
   });
 }
@@ -6814,7 +6863,6 @@ function renderNew() {
       <button class="pbtn" type="button" ${openAttrs(x)} tabindex="-1" aria-hidden="true">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(x)}>${esc(x.title)}</button>
         <small>${[x.year, x.type === "Movie" && x.runtime ? fmtRuntime(x) : "", x.votes && Number.isFinite(x.tmdbRating) ? `★ ${x.tmdbRating.toFixed(1)}` : ""].filter(Boolean).map(esc).join(" · ")}</small></div>
-      <div>${x.streaming.map(sv => svcBadge(x, sv, mine.size ? " mine" : "")).join("")}</div>
       <div class="sg-b nw">New on ${x.newOn.map(esc).join(", ")}${x.newOn.includes(JF) && x.week ? ` · added ${fmtDate(x.week)}` : ""}</div>
       ${slug ? `<div class="sg-a"><button class="btn ghost" type="button" data-aradd="${esc(x.key)}">+ To Watch</button>
         ${x.tmdb ? `<span class="sg-links"><button class="link" type="button" data-arseen="${esc(x.key)}" title="Hide it without marking it Not interested">Seen it</button>
@@ -6964,7 +7012,6 @@ function renderSuggestions() {
       <button class="pbtn" type="button" ${openAttrs(x)} tabindex="-1" aria-hidden="true">${posterOk(x.poster) ? `<img src="${esc(x.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}</button>
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(x)}>${esc(x.title)}</button>
         <small>${esc(x.year)}${x.runtime && x.type === "Movie" ? ` · ${fmtRuntime(x)}` : ""}</small></div>
-      <div>${x.streaming.map(sv => svcBadge(x, sv, mine.size ? " mine" : "")).join("")}</div>
       ${x.because.length ? `<div class="sg-b">Because you liked ${x.because.map(esc).join(", ")}</div>` : ""}
       ${slug ? `<div class="sg-a"><button class="btn ghost" type="button" data-sgadd="${esc(x.tmdb)}">+ To Watch</button>
         <span class="sg-links"><button class="link" type="button" data-sgseen="${esc(x.tmdb)}" title="Hide it without marking it Not interested">Seen it</button>
@@ -7296,7 +7343,7 @@ function renderToWatch() {
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
         <small>${[i.year, i.type === "TV" ? "TV" : "", i.type === "Movie" && i.runtime ? fmtRuntime(i) : "", twSeenLabel(i)].filter(Boolean).map(esc).join(" · ")}</small>${endHTML(i) ? `<small>${endHTML(i)}</small>` : ""}
         ${why ? `<small class="tw-why">${esc(why)}</small>` : ""}</div>
-      ${shown.length || theaterOf(i) || leavingFor(i) ? `<div class="tw-badges">${theaterBadge(i)}${leavingBadge(i)}${shown.map(badge).join("")}${i.streaming.length > 3 ? `<small class="tiny">+${i.streaming.length - 3}</small>` : ""}</div>` : ""}
+      ${theaterOf(i) || leavingFor(i) || fresh.length ? `<div class="tw-badges">${theaterBadge(i)}${leavingBadge(i)}${fresh.map(sv => `<span class="svc mine">NEW on ${esc(sv)}</span>`).join("")}</div>` : ""}
       ${editable && !sel ? `<div class="tw-tacts">
         <button class="star${i.next ? " on" : ""}" type="button" data-star="${i.row}" aria-pressed="${i.next}" title="${i.next ? "Remove from Next up" : "Mark as Next up"}" aria-label="${i.next ? "Remove" : "Mark"} ${esc(i.title)} ${i.next ? "from" : "as"} Next up">${i.next ? "★" : "☆"}</button>
         <button class="btn ghost" type="button" data-watched="${i.row}" title="Log it in your watch log and take it off this list">Watched</button>
