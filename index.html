@@ -1845,6 +1845,17 @@
   body.vhs-covers :is(.vt-out, .qa-on) .vt-reel { animation: vtspin 1.4s linear infinite; }
   @keyframes vtspin { to { transform: rotate(360deg); } }
   body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
+  /* Service logo badge (bottom-left of posters): where it streams (To Watch, Discover, Leaving…) or where you watched it (Movies / TV) */
+  .svc-b { position: absolute; left: 6px; bottom: 6px; z-index: 2; display: flex; gap: 3px; align-items: center; pointer-events: none; }
+  .svc-b img, .svc-b .sb-l { width: 24px; height: 24px; border-radius: 6px; display: block; object-fit: cover; box-shadow: 0 0 0 1.5px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.5); background: #222; }
+  .svc-b .sb-l { display: flex; align-items: center; justify-content: center; color: #fff; font: 700 12px/1 var(--font-sans, system-ui); }
+  .svc-b b { height: 24px; padding: 0 5px; border-radius: 6px; background: rgba(0,0,0,.78); color: #fff; font: 600 10.5px/24px var(--font-sans, system-ui); }
+  .svc-b.other { opacity: .6; }
+  body.vhs-covers .svc-b { left: calc(9% + 5px); }
+  body.pz-S .svc-b img, body.pz-S .svc-b .sb-l { width: 18px; height: 18px; border-radius: 4px; } body.pz-S .svc-b b { height: 18px; line-height: 18px; font-size: 9px; } body.pz-S .svc-b { left: 4px; bottom: 4px; }
+  body.pz-L .svc-b img, body.pz-L .svc-b .sb-l { width: 30px; height: 30px; border-radius: 7px; }
+  .inf-prod { position: relative; } .inf-prod .svc-b { left: 6px; bottom: auto; top: calc(74px * 1.5 - 26px); }
+
   /* Walkable video store (Overview → Walk the store): a little top-down pixel store built from your library */
   #vstore { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #120c08; color: #fff; overflow: hidden; }
   #vstore::backdrop { background: #000; }
@@ -4182,7 +4193,43 @@ document.addEventListener("pointerover", e => {
   if (t !== vtCur) vtOut(t);
 });
 document.addEventListener("pointerleave", () => vtOut(null));
+// ---------- Service logo badge on posters (logos: data/providers.json, TMDB's list, refreshed monthly) ----------
+let provLogos = null, provState = "";
+function loadProvLogos() {
+  if (provState) return; provState = "loading";
+  fetchText("data/providers.json").then(t => { try { provLogos = (JSON.parse(t || "{}") || {}).logos || {}; } catch { provLogos = {}; } provState = "done"; addSvcBadges(true); })
+    .catch(() => { provLogos = {}; provState = "done"; });
+}
+function svcBadgeHTML(names, other) {
+  if (!names.length) return "";
+  const n = names[0];
+  if (n === "Theater") return `<span class="svc-b" title="In theaters"><span class="sb-l" style="background:#C62F2A">🎟</span></span>`;
+  const path = provLogos && (provLogos[n] || provLogos[canonService(n)]);
+  const icon = path ? `<img src="https://image.tmdb.org/t/p/w92${esc(path)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+    : `<span class="sb-l" style="background:hsl(${hueOf(n)} 45% 36%)">${esc(n.replace(/^the\s+/i, "")[0] || "?")}</span>`;
+  return `<span class="svc-b${other ? " other" : ""}" title="${esc(names.join(", "))}">${icon}${names.length > 1 ? `<b>+${names.length - 1}</b>` : ""}</span>`;
+}
+function svcNamesFor(i, logged) {
+  if (logged) { const o = onOf(i); return o ? { names: [o], other: false } : { names: [], other: false }; }
+  const all = [...new Set([...(i.streaming || []), ...(i.service ? [i.service] : [])].map(canonService).filter(Boolean))], mine = myServices();
+  const on = all.filter(x => mine.has(x.toLowerCase()));
+  return on.length ? { names: on, other: false } : { names: all.slice(0, 1), other: true };
+}
+const SVC_TILES = "#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg, #tw-inf .inf-prod";
+function addSvcBadges(redo) {
+  if (provState !== "done") { loadProvLogos(); if (provState !== "done") return; }
+  document.querySelectorAll(SVC_TILES).forEach(t => {
+    const pb = t.matches(".inf-prod") ? t : t.querySelector(".pbtn[data-dk]");
+    if (!pb || (!redo && pb.querySelector(".svc-b"))) return;
+    const i = itemFrom(pb.dataset.dk, pb.dataset.dr); if (!i) return;
+    const { names, other } = svcNamesFor(i, !!t.closest("#list-grid"));
+    pb.querySelector(".svc-b")?.remove();
+    const html = svcBadgeHTML(names, other); if (!html) return;
+    t.matches(".inf-prod") ? pb.querySelector("img, .ph")?.insertAdjacentHTML("afterend", html) : pb.insertAdjacentHTML("beforeend", html);
+  });
+}
 function addPosterMenus() {
+  addSvcBadges();
   document.querySelectorAll("#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg").forEach(t => {
     const pb0 = t.querySelector(".pbtn[data-dk]");
     if (pb0 && !pb0.title) pb0.title = (pb0.getAttribute("aria-label") || "").replace(/^Details for /, "");
