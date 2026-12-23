@@ -1845,6 +1845,82 @@
   body.vhs-covers :is(.vt-out, .qa-on) .vt-reel { animation: vtspin 1.4s linear infinite; }
   @keyframes vtspin { to { transform: rotate(360deg); } }
   body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
+  /* CRT TV mode (Settings → CRT TV mode): scanlines, a curved dark rim, a faint color fringe, and the power-on line at load */
+  body.crt::before { content: ""; position: fixed; inset: 0; z-index: 2147482500; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+  body.crt::after { content: ""; position: fixed; inset: 0; z-index: 2147482501; pointer-events: none; border-radius: 34px / 46px;
+    box-shadow: inset 0 0 0 10px #050505, inset 0 0 90px 24px rgba(0,0,0,.75), inset 0 0 0 12px rgba(255,255,255,.04); }
+  body.crt :is(main, header) { text-shadow: -.6px 0 rgba(255,40,40,.28), .6px 0 rgba(40,190,255,.28); }
+  body.crt main img { filter: saturate(1.08) contrast(1.04); }
+  .crt-on { position: fixed; inset: 0; z-index: 2147482600; pointer-events: none; background: #000; display: flex; align-items: center; justify-content: center; animation: crt-bg 1.1s ease-out forwards; }
+  .crt-on i { display: block; width: 0; height: 2px; background: #fff; box-shadow: 0 0 18px 4px rgba(255,255,255,.8); animation: crt-line 1.1s ease-out forwards; }
+  @keyframes crt-bg { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes crt-line { 0% { width: 0; height: 2px; } 35% { width: 100%; height: 2px; } 70% { width: 100%; height: 100%; opacity: .85; } 100% { width: 100%; height: 100%; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .crt-on { display: none; } }
+
+  /* Time machine (Movies / TV): rewind the list to how it was on a date */
+  .tm-btn.on { background: var(--series-1); color: var(--accent-ink, #fff); border-color: transparent; }
+  .tmbar { margin: 10px 0 4px; padding: 10px 12px; border-radius: 10px; background: #111317; color: #fff; }
+  .tm-top { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 12px; color: #bbb; }
+  .tm-top b { font-size: 20px; color: #fff; margin-right: 4px; font-variant-numeric: tabular-nums; }
+  .tm-date { margin-left: auto; font: 700 13px ui-monospace, Menlo, monospace; color: #3BE07A; text-shadow: 0 0 6px rgba(59,224,122,.6); }
+  .tmbar input[type=range] { width: 100%; margin: 8px 0 2px; accent-color: #3BE07A; }
+  .tm-ends { display: flex; justify-content: space-between; font: 11px ui-monospace, Menlo, monospace; color: #3BE07A; opacity: .85; }
+  .tm-ends button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+  body.tm-rewound #list-grid, body.tm-rewound #list-body { filter: sepia(.25) saturate(.85); }
+
+  /* Infomercial (To Watch): your oldest unwatched titles, sold late-night style */
+  .inf-card { position: relative; margin: 12px 0; border-radius: 12px; padding: 16px 18px; color: #fff; text-align: center; overflow: hidden;
+    background: linear-gradient(#1a3aa0, #0a1a60); box-shadow: inset 0 0 0 3px #FAC775, inset 0 0 0 5px #C62F2A; }
+  .inf-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 3px); }
+  .inf-h { font: 900 clamp(17px, 2.4vw, 24px)/1.08 Impact, "Arial Black", sans-serif; color: #FAC775; text-shadow: 2px 2px 0 #C62F2A; letter-spacing: .02em; text-transform: uppercase; }
+  .inf-prods { display: flex; gap: 14px; justify-content: center; margin: 12px 0 8px; flex-wrap: wrap; }
+  .inf-prod { width: 74px; text-align: center; font-size: 11px; line-height: 1.25; color: #fff; background: none; border: 0; padding: 0; cursor: pointer; }
+  .inf-prod img, .inf-prod .ph { display: block; width: 74px; aspect-ratio: 2 / 3; object-fit: cover; border: 3px solid #fff; border-radius: 3px; margin-bottom: 4px; background: #234; transition: transform .2s; }
+  .inf-prod:hover img { transform: rotate(-3deg) scale(1.05); }
+  .inf-prod em { display: block; font-style: normal; color: #FAC775; font-weight: 700; }
+  .inf-burst { position: absolute; right: 12px; top: 10px; width: 78px; height: 78px; background: #E24B4A; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center;
+    font: 900 11px/1 Impact, sans-serif; transform: rotate(12deg); animation: inf-wob 2s ease-in-out infinite;
+    clip-path: polygon(50% 0,61% 20%,83% 10%,80% 33%,100% 40%,84% 55%,96% 77%,72% 76%,65% 100%,50% 82%,35% 100%,28% 76%,4% 77%,16% 55%,0 40%,20% 33%,17% 10%,39% 20%); }
+  @keyframes inf-wob { 50% { transform: rotate(4deg) scale(1.08); } }
+  .inf-call { font: 900 15px Impact, sans-serif; background: #FAC775; color: #C62F2A; border: 0; padding: 6px 16px; cursor: pointer; letter-spacing: .04em; animation: inf-bl .6s steps(2) infinite; }
+  @keyframes inf-bl { 50% { opacity: .55; } }
+  .inf-fine { display: block; font-size: 10px; opacity: .65; margin-top: 6px; }
+  .inf-x { position: absolute; left: 10px; top: 8px; background: none; border: 0; color: #fff; opacity: .7; font-size: 16px; cursor: pointer; }
+  @media (max-width: 640px) { .inf-burst { width: 58px; height: 58px; font-size: 9px; right: 6px; top: 6px; } }
+  @media (prefers-reduced-motion: reduce) { .inf-burst, .inf-call { animation: none; } }
+
+  /* Your year as a trailer (Overview) */
+  .ytr-card { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .ytr-card .btn { margin-left: auto; }
+  #ytrailer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; overflow: hidden; }
+  #ytrailer::backdrop { background: #000; }
+  .yt-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .yt-stage::before, .yt-stage::after { content: ""; position: absolute; left: 0; right: 0; height: 9vh; background: #000; z-index: 3; }
+  .yt-stage::before { top: 0; } .yt-stage::after { bottom: 0; }
+  .yt-grain { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .09; background: repeating-radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 1px 3px); background-size: 9px 7px; animation: yt-gr .25s steps(3) infinite; }
+  @keyframes yt-gr { to { background-position: 17px 11px; } }
+  .yt-sc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 8vw; opacity: 0; }
+  .yt-sc.on { animation: yt-in var(--dur, 3s) ease-in-out forwards; }
+  @keyframes yt-in { 0% { opacity: 0; transform: scale(1.06); } 15%, 82% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.99); } }
+  .yt-sc.hold.on { animation-name: yt-hold; } @keyframes yt-hold { 0% { opacity: 0; transform: scale(1.06); } 15%, 100% { opacity: 1; transform: none; } }
+  .yt-big { font: 700 clamp(22px, 4.2vw, 52px)/1.2 Georgia, "Times New Roman", serif; letter-spacing: .14em; text-transform: uppercase; }
+  .yt-big em { font-style: normal; color: #FAC775; }
+  .yt-small { margin-top: 14px; font: 600 clamp(11px, 1.3vw, 15px)/1.4 var(--font-sans, system-ui); letter-spacing: .3em; text-transform: uppercase; opacity: .75; }
+  .yt-fly { position: absolute; width: clamp(80px, 11vw, 150px); aspect-ratio: 2 / 3; border-radius: 4px; background: #222 center / cover; box-shadow: 0 10px 30px rgba(0,0,0,.7); opacity: 0; }
+  .yt-sc.on .yt-fly { animation: yt-fly 2.2s var(--d) cubic-bezier(.3,.6,.4,1) forwards; }
+  @keyframes yt-fly { 0% { opacity: 0; transform: translateX(-60vw) rotate(-10deg); } 25%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateX(60vw) rotate(10deg); } }
+  .yt-quote { display: flex; align-items: center; gap: 28px; text-align: left; }
+  .yt-quote .yt-p { flex: none; width: clamp(110px, 16vw, 200px); aspect-ratio: 2 / 3; border-radius: 4px; background: #222 center / cover; box-shadow: 0 14px 40px rgba(0,0,0,.7); }
+  .yt-stars { color: #FAC775; font-size: clamp(26px, 4vw, 48px); letter-spacing: .08em; }
+  .yt-by { font: italic 400 clamp(14px, 1.8vw, 22px)/1.4 Georgia, serif; margin-top: 8px; opacity: .9; }
+  .yt-fin { font: 800 clamp(30px, 6vw, 76px)/1 var(--font-sans, system-ui); letter-spacing: .06em; }
+  .yt-acts { position: absolute; z-index: 4; bottom: calc(9vh + 14px); left: 0; right: 0; display: flex; justify-content: center; gap: 10px; opacity: 0; transition: opacity .4s; }
+  #ytrailer.done .yt-acts { opacity: 1; }
+  .yt-acts button, .yt-x { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+  .yt-x { position: absolute; z-index: 4; top: calc(9vh + 12px); right: 16px; padding: 6px 12px; }
+  @media (prefers-reduced-motion: reduce) { .yt-grain { animation: none; } }
+
   /* Rate them all (Unrated): full screen, one poster at a time, batched saves */
   #rateall { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0e0e10; color: #fff; }
   #rateall::backdrop { background: #000; }
@@ -2133,6 +2209,7 @@
   <section class="card favs" id="favs" hidden></section>
   <section class="ov-tiles" id="ov-tiles" hidden></section>
   <section class="card tbox" id="tickets" hidden></section>
+  <section class="card ytr-card" id="ytr-card" hidden></section>
   <div id="ov-hold" hidden></div>
   <section class="card summary" id="summary">
     <div class="kpis" id="kpis"></div>
@@ -2232,6 +2309,7 @@
     <div class="card-head"><div><h2 id="tw-title">To Watch</h2><p class="note" id="tw-note"></p></div>
       <div class="tw-acts" style="gap:8px"><button class="btn pick-btn" type="button" id="pick-btn" title="Pick something at random from your list">🎲 Pick for me</button>
       <button class="btn ghost" type="button" id="my-services-btn" hidden>My services</button></div></div>
+    <div id="tw-inf" hidden></div>
     <div class="tw-row">
       <div class="tabs mini" role="tablist" aria-label="Show">
         <button class="tab" role="tab" data-twtype="all">All</button>
@@ -2306,8 +2384,10 @@
     <div class="chips" id="chips" hidden></div>
     <div class="newseasons" id="new-seasons" hidden></div>
     <div class="watching watching-inline" id="watching-movies" hidden></div>
+    <div class="tmbar" id="tmbar" hidden></div>
     <div class="list-tools"><input id="search" type="search" placeholder="Search…" aria-label="Search">
       <button class="chip off f-btn" type="button" id="f-btn" aria-controls="f-panel" aria-expanded="false">Filters</button>
+      <button class="chip off tm-btn" type="button" id="tm-btn" aria-controls="tmbar" aria-expanded="false" title="Time machine: rewind the year" hidden>⏪</button>
       <select id="m-sort" class="m-only" aria-label="Sort"></select>
       <div class="tw-more-dd lv-dd" id="lv-dd" hidden><button class="chip off" type="button" id="lv-btn" aria-haspopup="menu" aria-expanded="false" title="List, posters or calendar; poster size">▦ ▾</button>
         <div class="tw-more-menu lv-menu" id="lv-menu" hidden><p class="tiny">Show as</p><div id="lv-slot"></div><p class="tiny lv-pz-l">Poster size</p><div id="pz-slot"></div></div></div></div>
@@ -2363,11 +2443,14 @@
     <button class="set-row" type="button" id="notif-link" hidden><span class="ic" aria-hidden="true">🔔</span><span class="st">Notifications</span><span class="chev" aria-hidden="true">›</span></button>
     <label class="set-row set-static" for="set-vhs"><span class="ic" aria-hidden="true">📼</span><span class="st">VHS covers<small>Poster walls look like VHS boxes</small></span><input type="checkbox" id="set-vhs"></label>
     <label class="set-row set-static" for="set-rental"><span class="ic" aria-hidden="true">📼</span><span class="st">Rental case details<small>The details panel looks like a 90s video store rental case</small></span><input type="checkbox" id="set-rental"></label>
+    <label class="set-row set-static" for="set-crt"><span class="ic" aria-hidden="true">📺</span><span class="st">CRT TV mode<small>The whole site on an old curved TV: scanlines, glow and a power-on flash</small></span><input type="checkbox" id="set-crt"></label>
     <label class="set-row set-static" for="set-drive"><span class="ic" aria-hidden="true">🚗</span><span class="st">Drive-in trailers<small>Coming soon trailers play on a drive-in screen under the stars</small></span><input type="checkbox" id="set-drive"></label>
     <label class="set-row set-static" for="set-seasonal"><span class="ic" aria-hidden="true">❄️</span><span class="st">Seasonal touches<small>Snow in December, pumpkins in October, a warmer look after bedtime</small></span><input type="checkbox" id="set-seasonal"></label>
     <button class="set-row" type="button" id="install-link" hidden><span class="ic" aria-hidden="true">📲</span><span class="st">Install app</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="set-token" hidden><span class="ic" aria-hidden="true">🔑</span><span class="st">GitHub access<small id="set-token-sub"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
 </dialog>
+<dialog id="ytrailer" aria-label="Your year as a movie trailer"><div class="yt-stage"></div><button type="button" class="yt-x">✕ Close</button>
+  <div class="yt-acts"><button type="button" data-ytagain>↻ Play again</button></div></dialog>
 <dialog id="rateall" aria-label="Rate them all"><div class="ra-wrap">
   <div class="ra-top"><button type="button" class="ra-x" aria-label="Close">✕ Close</button><b style="color:#fff">Rate them all</b><span class="ra-count"></span></div>
   <div class="ra-bar"><i></i></div>
@@ -3163,6 +3246,7 @@ function render() {
   document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
   $("#summary").hidden = true;          // the header has these numbers; Continue watching has what you're watching
   $("#ov-tiles").hidden = state.view !== "overview";
+  $("#ytr-card").hidden = true;            // renderYtCard shows it on Overview
   renderNewYear();
   renderHero();
   if (typeof renderHsBulk === "function") renderHsBulk();
@@ -3197,6 +3281,7 @@ function render() {
   if (state.view === "movies" || state.view === "tv") { renderUnrated(); renderHidSecs(); }
   $("#tickets").hidden = state.view !== "overview";
   if (state.view === "overview") { renderTicketBox(); }
+  renderYtCard();
   if (state.view === "overview") { renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); renderOvTiles(); }
   if (state.view === "overview" && ovOpen === "charts") {        // Breakdown charts: only built while that tile is open
     const panels = $("#panels");
@@ -3211,8 +3296,10 @@ function render() {
       }
     }
   }
+  renderTmBar(isList ? (view.listItems ? view.listItems() : all) : []);
   if (isList) {
-    const listAll = view.listItems ? view.listItems() : all;
+    const listAll0 = view.listItems ? view.listItems() : all;
+    const listAll = tmCut && (state.view === "movies" || state.view === "tv") ? listAll0.filter(i => i.date && i.date <= tmCut) : listAll0;   // time machine
     renderList(view, listAll, listAll.filter(matches(scope)));
   }
 }
@@ -5914,6 +6001,137 @@ document.addEventListener("keydown", e => {   // on the document: clicking Save 
 // Anything left from last time (closed the tab mid-save, or GitHub said no): send it once the page is up.
 setTimeout(() => { if (raQueue().length && getToken()) raFlush("load"); }, 8000);
 
+// ---------- CRT TV mode (Settings): a body class, plus the power-on line each time the page loads ----------
+const crtOn = () => { try { return localStorage.getItem("watchlog-crt") === "1"; } catch { return false; } };
+function crtPowerOn() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const el = document.createElement("div"); el.className = "crt-on"; el.innerHTML = "<i></i>";
+  document.body.append(el); setTimeout(() => el.remove(), 1200);
+}
+document.body.classList.toggle("crt", crtOn()); $("#set-crt").checked = crtOn();
+if (crtOn()) crtPowerOn();
+$("#set-crt").onchange = e => { try { localStorage.setItem("watchlog-crt", e.target.checked ? "1" : "0"); } catch {} document.body.classList.toggle("crt", e.target.checked); if (e.target.checked) crtPowerOn(); };
+
+// ---------- Time machine (Movies / TV): drag back through the year; the list shows only what you'd logged by then ----------
+let tmCut = null, tmShown = false, tmKey = "";
+const tmDay = 86400000, tmFmt = d => `${MONTHS[d.getMonth()].toUpperCase()} ${d.getDate()}`;
+function tmRange(items) {
+  const ds = items.map(i => i.date).filter(d => d instanceof Date && !isNaN(d));
+  if (!ds.length) return null;
+  const today = new Date(); today.setHours(23, 59, 59, 999);
+  const y = Number(state.year), lo = Number.isFinite(y) ? new Date(y, 0, 1) : new Date(Math.min(...ds));
+  const end = Math.max(today.getTime(), Math.max(...ds));                 // today, or the latest log if it's later
+  const hi = Number.isFinite(y) ? new Date(Math.min(new Date(y, 11, 31, 23, 59, 59).getTime(), end)) : new Date(end);
+  return hi > lo ? { lo, hi, days: Math.round((hi - lo) / tmDay) } : null;
+}
+function renderTmBar(items) {
+  const bar = $("#tmbar"), btn = $("#tm-btn"), onList = state.view === "movies" || state.view === "tv";
+  btn.hidden = !onList;
+  const key = state.view + "|" + state.year;
+  if (key !== tmKey) { tmKey = key; tmCut = null; }               // a new tab or year starts at today
+  bar.hidden = !(onList && tmShown);
+  btn.classList.toggle("on", tmShown); btn.setAttribute("aria-expanded", String(tmShown));
+  document.body.classList.toggle("tm-rewound", !!(onList && tmCut));
+  if (bar.hidden) return;
+  const r = tmRange(items);
+  if (!r) { bar.innerHTML = `<span class="tiny">Nothing with a date to rewind through yet.</span>`; return; }
+  const cut = tmCut || r.hi, upto = items.filter(i => i.date && i.date <= cut);
+  const mv = upto.filter(i => i.kind !== "season").length, ss = upto.filter(i => i.kind === "season").length;
+  const hrs = Math.round(upto.reduce((t, i) => t + (+titleMins(i) || 0), 0) / 60);
+  const val = Math.round((cut - r.lo) / tmDay);
+  bar.innerHTML = `<div class="tm-top">${state.view === "tv" ? `<span><b>${fmt(ss)}</b>seasons</span>` : `<span><b>${fmt(mv)}</b>movies</span>`}<span><b>${fmt(hrs)}</b>hours</span>
+      <span class="tm-date">${tmCut ? "◀◀ " : "▶ "}${tmFmt(cut)}${tmCut ? "" : " · NOW"}</span></div>
+    <input type="range" min="0" max="${r.days}" value="${Math.min(val, r.days)}" aria-label="Rewind to a date">
+    <div class="tm-ends"><button type="button" data-tmend="lo">◀◀ ${tmFmt(r.lo)}</button><button type="button" data-tmend="hi">NOW ▶</button></div>`;
+  const inp = bar.querySelector("input");
+  let t = null;
+  inp.oninput = () => {
+    const v = +inp.value, d = new Date(r.lo.getTime() + v * tmDay); d.setHours(23, 59, 59, 999);
+    bar.querySelector(".tm-date").textContent = (v >= r.days ? "▶ " : "◀◀ ") + tmFmt(v >= r.days ? r.hi : d) + (v >= r.days ? " · NOW" : "");
+    clearTimeout(t); t = setTimeout(() => { tmCut = v >= r.days ? null : d; render(); }, 60);      // redraw once dragging settles
+  };
+  bar.querySelectorAll("[data-tmend]").forEach(b => b.onclick = () => { tmCut = b.dataset.tmend === "lo" ? new Date(r.lo.getTime() + tmDay - 1) : null; render(); });
+}
+$("#tm-btn").onclick = () => { tmShown = !tmShown; if (!tmShown) tmCut = null; render(); };
+
+// ---------- Infomercial (To Watch): your 3 oldest unwatched titles; ✕ hides it for a week ----------
+const INF_KEY = "watchlog-inf-hide";
+function renderInfomercial(rows) {
+  const el = $("#tw-inf");
+  let hideTill = 0; try { hideTill = +localStorage.getItem(INF_KEY) || 0; } catch {}
+  const old = towatch.filter(i => i.added && !i.next).sort((a, b) => a.added - b.added).slice(0, 3);
+  el.hidden = old.length < 2 || Date.now() < hideTill || !!$("#tw-search").value.trim();
+  if (el.hidden) return;
+  const since = old[0].added, mo = Math.max(1, Math.round((Date.now() - since) / (30.4 * 86400000)));
+  el.innerHTML = `<div class="inf-card"><button type="button" class="inf-x" aria-label="Hide for a week" title="Hide for a week">✕</button>
+    <div class="inf-burst">BUT<br>WAIT!</div>
+    <div class="inf-h">Tired of scrolling<br>for something to watch?</div>
+    <div class="inf-prods">${old.map(i => `<button type="button" class="inf-prod" ${openAttrs(i)}>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="ph"></span>`}${esc(i.title)}<em>waiting ${esc(ageText(i.added))}</em></button>`).join("")}</div>
+    <div style="font-size:12px">Your ${old.length} oldest unwatched titles${mo > 1 ? `, one waiting <b>${mo} months</b>` : ""}!</div>
+    <div style="margin-top:10px"><button type="button" class="inf-call">CALL NOW · PRESS PLAY</button></div>
+    <span class="inf-fine">Operators are standing by. Runtime not included. Snacks sold separately.</span></div>`;
+  el.querySelector(".inf-x").onclick = () => { try { localStorage.setItem(INF_KEY, String(Date.now() + 7 * 86400000)); } catch {} el.hidden = true; };
+  el.querySelector(".inf-call").onclick = () => { const pick = old[Math.floor(Math.random() * old.length)]; openDetail(pick); };
+}
+function ageText(d) {
+  const days = Math.round((Date.now() - d) / 86400000);
+  return days < 14 ? `${days} day${days === 1 ? "" : "s"}` : days < 60 ? `${Math.round(days / 7)} weeks` : days < 730 ? `${Math.round(days / 30.4)} months` : `${Math.round(days / 365)} years`;
+}
+
+// ---------- Your year as a trailer (Overview) ----------
+const ytDlg = $("#ytrailer"); let ytTimers = [];
+function ytScenes(y) {
+  const yr = Number(y) || new Date().getFullYear();
+  const ms = movies.filter(m => m.countYear === yr && m.state !== "Watching"), ss = seasons.filter(s => s.countYear === yr && s.state === "Finished");
+  const all = [...ms, ...ss];
+  if (all.length < 3) return null;
+  const hrs = Math.round(all.reduce((t, i) => t + (+titleMins(i) || 0), 0) / 60);
+  const by = (arr, f) => { const c = new Map(); arr.forEach(i => { const k = f(i); if (k) c.set(k, (c.get(k) || 0) + 1); }); return [...c].sort((a, b) => b[1] - a[1])[0]; };
+  const svc = by(all, i => i.on && !/theat|cinema/i.test(i.on) ? i.on : ""), th = all.filter(i => /theat|cinema/i.test(i.on || "")).length;
+  const genre = by(all, i => (detailOf(i).genres || i.genres || [])[0]);
+  const top = all.filter(i => Number.isFinite(i.rating) && posterOk(i.poster)).sort((a, b) => b.rating - a.rating || (b.date || 0) - (a.date || 0))
+    .filter((i, k, a) => a.findIndex(j => likeKey(j) === likeKey(i)) === k).slice(0, 3);
+  const posters = [...new Set(all.map(i => i.poster).filter(posterOk))].sort(() => Math.random() - .5).slice(0, 14);
+  const S = [];
+  S.push({ dur: 2.8, html: `<div class="yt-big">In a year…</div>` });
+  S.push({ dur: 3.4, html: `<div class="yt-big">Where one man watched<br><em>${fmt(ms.length)} movie${ms.length === 1 ? "" : "s"}</em></div>` });
+  if (ss.length) S.push({ dur: 3.4, html: `${posters.map((p, k) => `<span class="yt-fly" style="--d:${(k * .16).toFixed(2)}s;top:${12 + (k * 37) % 62}%;background-image:url('${esc(p).replace(/'/g, "%27")}')"></span>`).join("")}
+      <div class="yt-big" style="position:relative;z-index:1;text-shadow:0 2px 20px #000">And <em>${fmt(ss.length)} season${ss.length === 1 ? "" : "s"}</em> of TV</div>` });
+  S.push({ dur: 3.2, html: `<div class="yt-big"><em>${fmt(hrs)}</em> hours</div><div class="yt-small">${svc ? `most of them on ${esc(svc[0])}` : "of pure screen time"}</div>` });
+  if (genre) S.push({ dur: 3, html: `<div class="yt-small">The genre of the year</div><div class="yt-big" style="margin-top:10px"><em>${esc(genre[0])}</em></div><div class="yt-small">${fmt(genre[1])} times</div>` });
+  if (th) S.push({ dur: 3, html: `<div class="yt-big">🎟 <em>${fmt(th)}</em> trip${th === 1 ? "" : "s"}<br>to the theater</div>` });
+  top.forEach(i => S.push({ dur: 3.4, html: `<div class="yt-quote"><span class="yt-p" style="background-image:url('${esc(i.poster).replace(/'/g, "%27")}')"></span>
+      <div><div class="yt-stars">${esc(starsText(i.rating))}</div><div class="yt-by">“${esc(starsWord(i.rating))}”<br>— you, on <b>${esc(i.title)}</b></div></div></div>` }));
+  S.push({ dur: 4, hold: true, html: `<div class="yt-small">Watchlog presents</div><div class="yt-fin" style="margin-top:12px">${yr}</div><div class="yt-small">Now showing</div>` });
+  return S;
+}
+const starsWord = r => r >= 10 ? "A masterpiece." : r >= 9 ? "Unforgettable." : r >= 8 ? "A triumph." : r >= 7 ? "Thoroughly entertaining." : r >= 6 ? "Worth the watch." : "Something else.";
+function playYearTrailer(y) {
+  const S = ytScenes(y); if (!S) return;
+  ytTimers.forEach(clearTimeout); ytTimers = [];
+  const st = ytDlg.querySelector(".yt-stage");
+  st.innerHTML = `<div class="yt-grain"></div>` + S.map(s => `<div class="yt-sc${s.hold ? " hold" : ""}" style="--dur:${s.dur}s">${s.html}</div>`).join("");
+  ytDlg.classList.remove("done");
+  if (!ytDlg.open) ytDlg.showModal();
+  const els = [...st.querySelectorAll(".yt-sc")];
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { els[els.length - 1].style.opacity = 1; ytDlg.classList.add("done"); return; }
+  let t = 300;
+  els.forEach((el, k) => { ytTimers.push(setTimeout(() => el.classList.add("on"), t)); t += S[k].dur * 1000 - (S[k].hold ? 0 : 250); });
+  ytTimers.push(setTimeout(() => ytDlg.classList.add("done"), t - S[S.length - 1].dur * 1000 + 1500));
+}
+ytDlg.querySelector(".yt-x").onclick = () => ytDlg.close();
+ytDlg.querySelector("[data-ytagain]").onclick = () => playYearTrailer(ytDlg.dataset.y);
+ytDlg.addEventListener("close", () => { ytTimers.forEach(clearTimeout); ytTimers = []; ytDlg.querySelector(".yt-stage").innerHTML = ""; });
+function renderYtCard() {
+  const el = $("#ytr-card"), yr = Number(state.year) || new Date().getFullYear();
+  const n = movies.filter(m => m.countYear === yr && m.state !== "Watching").length + seasons.filter(s => s.countYear === yr && s.state === "Finished").length;
+  el.hidden = state.view !== "overview" || n < 3;
+  if (el.hidden) return;
+  el.innerHTML = `<div style="font-size:28px" aria-hidden="true">🎬</div><div><h2>Your ${yr} as a movie trailer</h2><p class="note">About 25 seconds: your numbers, your top ratings, a big finish</p></div>
+    <button class="btn" type="button" id="ytr-play">▶ Play the trailer</button>`;
+  $("#ytr-play").onclick = () => { ytDlg.dataset.y = yr; playYearTrailer(yr); };
+}
+
 // ---------- Seasons seen (Seen it TV shows) ----------
 // hidden.json keeps which seasons you saw ("seasons") and how many the show has ("of", from TMDB).
 const ssRange = ss => { const a = [...ss].sort((x, y) => x - y), out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(i === j ? `${a[i]}` : `${a[i]}–${a[j]}`); i = j; } return out.join(", "); };
@@ -6702,7 +6920,7 @@ function renderBedBar() {
 }
 setInterval(() => { if (state.view === "towatch" && !document.hidden) renderToWatch(); }, 5 * 60000);
 function renderToWatch() {
-  renderHiddenButtons(); renderStale();
+  renderHiddenButtons(); renderStale(); renderInfomercial();
   const q = $("#tw-search").value.trim().toLowerCase(), mine = myServices(), hasMine = mine.size > 0;
   const ofType = towatch.filter(i => tw.type === "all" || i.type === tw.type);
   const info = new Map(ofType.map(i => [i, twInfo(i, mine)]));
