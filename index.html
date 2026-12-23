@@ -1943,6 +1943,7 @@
   body.pz-S .qa-wrap:has(.svc-b) .qa { padding-bottom: 22px; }
   body.pz-L .svc-b img, body.pz-L .svc-b .sb-l { width: 22px; height: 22px; border-radius: 5px; } body.pz-L .svc-b .sb-more { height: 22px; line-height: 22px; font-size: 11px; }
   .inf-prod { position: relative; } .inf-prod .svc-b { left: 6px; bottom: auto; top: calc(74px * 1.5 - 20px); }
+  .inf-prod .svc-b img, .inf-prod .svc-b .sb-l { width: 18px; height: 18px; aspect-ratio: auto; border: 0; border-radius: 4px; margin: 0; }
 
   /* Walkable video store (Overview → Walk the store): a little top-down pixel store built from your library */
   #vstore { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #120c08; color: #fff; overflow: hidden; }
@@ -2462,8 +2463,8 @@
       <div class="tw-acts" style="gap:8px"><button class="btn ghost" type="button" id="feed-btn" title="Swipe through trailers from this list">📱 Trailer feed</button><button class="btn pick-btn" type="button" id="pick-btn" title="Pick something at random from your list">🎲 Pick for me</button>
       <button class="btn ghost" type="button" id="my-services-btn" hidden>My services</button></div></div>
     <div id="tw-fits" hidden></div>
-    <div id="tw-wx" hidden></div>
     <div id="tw-inf" hidden></div>
+    <div id="tw-wx" hidden></div>
     <div class="tw-row">
       <div class="tabs mini" role="tablist" aria-label="Show">
         <button class="tab" role="tab" data-twtype="all">All</button>
