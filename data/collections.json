@@ -941,6 +941,24 @@
 }
 ]
 },
+"280588": {
+"fetched": "2026-12-23",
+"name": "Horrible Bosses Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/uQkUwgyFHAm0jGQERPG6Z9o9Zbj.jpg",
+"title": "Horrible Bosses",
+"tmdb": "51540",
+"year": "2011"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/boBOkwIqgrs8noxBUSDkkicKa4K.jpg",
+"title": "Horrible Bosses 2",
+"tmdb": "227159",
+"year": "2014"
+}
+]
+},
 "284433": {
 "fetched": "2026-12-07",
 "name": "Guardians of the Galaxy Collection",
@@ -1286,6 +1304,30 @@
 "title": "Super Troopers 3",
 "tmdb": "675871",
 "year": "2026"
+}
+]
+},
+"46512": {
+"fetched": "2026-12-23",
+"name": "Missing in Action Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/nBrDcnNQca88ed1gRwZ1Q5cjNxE.jpg",
+"title": "Missing in Action",
+"tmdb": "15379",
+"year": "1984"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/vOgiL2KQYyTHJ225lT5QB5B9kO0.jpg",
+"title": "Missing in Action 2: The Beginning",
+"tmdb": "12764",
+"year": "1985"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/y8Gp0TAQr8Z2Cy4ROSYzvOiMEMf.jpg",
+"title": "Braddock: Missing in Action III",
+"tmdb": "27352",
+"year": "1988"
 }
 ]
 },
@@ -1988,6 +2030,24 @@
 "title": "Rebel Moon - Part Two: The Scargiver",
 "tmdb": "934632",
 "year": "2024"
+}
+]
+},
+"947848": {
+"fetched": "2026-12-23",
+"name": "Accident Man Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/bHFKej3Dbr8kGRSRHpkoFHq9TJQ.jpg",
+"title": "Accident Man",
+"tmdb": "455236",
+"year": "2018"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/8XF5EIDUOZv1p9orukdyERvv2Qn.jpg",
+"title": "Accident Man: Hitman's Holiday",
+"tmdb": "879444",
+"year": "2022"
 }
 ]
 },

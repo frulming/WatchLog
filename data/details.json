@@ -1765,6 +1765,74 @@
 "Jeffrey Boam"
 ]
 },
+"tt0087727": {
+"awards": "2 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/8GVHeU77wFodIkwetIufkTVPgOF.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 2550000,
+"o": 1,
+"r": "1984-11-16",
+"u": 22812411,
+"w": 22812411
+},
+"cast": [
+"Chuck Norris",
+"M. Emmet Walsh",
+"David Tress",
+"Lenore Kasdorf",
+"James Hong",
+"Pierrino Mascarino",
+"Erich Anderson",
+"Joseph Carberry"
+],
+"collection": {
+"id": 46512,
+"name": "Missing in Action Collection"
+},
+"country": "United States",
+"crew": [
+"Joseph Zito"
+],
+"fetched": "2026-12-23",
+"g": [
+"Action",
+"Adventure",
+"Thriller",
+"War"
+],
+"keywords": [
+"vietnam war",
+"vietnam veteran",
+"martial arts",
+"patriotism",
+"prisoner of war",
+"rescue mission",
+"one man army",
+"special forces",
+"jungle warfare",
+"military operation",
+"high‑risk operation",
+"corrupt officials"
+],
+"lang": "en",
+"mc": "43",
+"plot": "American servicemen are still being held captive in Vietnam and it's up to one man to bring them home in this blistering, fast-paced action/adventure starring martial arts superstar Chuck Norris. Following a daring escape from a Vietnamese POW camp, Special Forces Colonel James Braddock (Norris) is on a mission to locate and save remaining MIAs.",
+"rated": "R",
+"rel_v": 1,
+"released": "1984-11-16",
+"rt": "19%",
+"runtime": 101,
+"tagline": "The war's not over until the last man comes home.",
+"tmdb": "movie/15379",
+"trailer": "https://www.youtube.com/watch?v=hWiQlmsd5fQ",
+"v": 4,
+"writers": [
+"Lance Hool",
+"James Bruner",
+"John Crowther"
+]
+},
 "tt0088846": {
 "awards": "Nominated for 2 Oscars. 11 wins & 10 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/9IYyCLf5NNAQFK9pNtqzEU9HWzM.jpg",
@@ -3625,6 +3693,66 @@
 "v": 4,
 "writers": [
 "Andrew Kevin Walker"
+]
+},
+"tt0114594": {
+"awards": "4 wins & 4 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/nVTPAbTaExg00eoTHJnDJPkZKZT.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 700000,
+"o": 1,
+"r": "1994-09-10",
+"u": 382928,
+"w": 382928
+},
+"cast": [
+"Kevin Spacey",
+"Frank Whaley",
+"Michelle Forbes",
+"Benicio del Toro",
+"T.E. Russell",
+"Roy Dotrice",
+"Matthew Flint",
+"Patrick Fischler"
+],
+"country": "United States",
+"crew": [
+"George Huang"
+],
+"fetched": "2026-12-23",
+"g": [
+"Crime",
+"Comedy"
+],
+"keywords": [
+"career",
+"kidnapping",
+"manipulation",
+"dark comedy",
+"satire",
+"punishment",
+"revenge",
+"hollywood",
+"los angeles, california",
+"humiliation",
+"disgruntled worker",
+"verbal abuse"
+],
+"lang": "en",
+"mc": "66",
+"plot": "Guy is a young film executive who's willing to do whatever it takes to make it in Hollywood. He begins working for famed producer Buddy Ackerman, a domineering, manipulative, coldhearted boss. When Guy also finds out that his cynical girlfriend, Dawn, has been using sex as a career move, he reaches his limit. Guy decides to exact revenge on Buddy by kidnapping him and subjecting him to cruel and unusual punishment.",
+"rated": "R",
+"rel_v": 1,
+"released": "1994-09-10",
+"rt": "76%",
+"runtime": 93,
+"tagline": "In Hollywood his dreams could come true. But first he has to make coffee.",
+"tmdb": "movie/20306",
+"trailer": "https://www.youtube.com/watch?v=UH9OLQh46FY",
+"v": 4,
+"writers": [
+"George Huang"
 ]
 },
 "tt0114746": {
@@ -6887,6 +7015,106 @@
 "tmdb": "tv/16399",
 "v": 4
 },
+"tt0320808": {
+"awards": "8 wins & 8 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/yvi2WGSFbFK0PKL8WsXpTSgryc8.jpg",
+"cast": [
+"Debi Derryberry",
+"Jeffrey Garcia",
+"Rob Paulsen",
+"Carolyn Lawrence",
+"Frank Welker",
+"Mark DeCarlo",
+"Crystal Scales",
+"Megan Cavanagh"
+],
+"country": "United States",
+"crew": [
+"John A. Davis",
+"Steve Oedekerk"
+],
+"ep_runtime": 12,
+"episodes": {
+"1": 32,
+"2": 21,
+"3": 23
+},
+"fetched": "2026-12-23",
+"g": [
+"Animation",
+"Comedy",
+"Sci-Fi & Fantasy",
+"Action & Adventure",
+"Kids"
+],
+"keywords": [
+"3d animation"
+],
+"lang": "en",
+"plot": "Jimmy Neutron is the smartest kid in town. As a genius, Jimmy thinks most things can be solved with the invention of a new gizmo. But Jimmy usually takes the easy way out, and his backfiring gadgets result in comedic adventures.",
+"rated": "TV-G",
+"seasons": 3,
+"tmdb": "tv/2129",
+"trailer": "https://www.youtube.com/watch?v=zm9hb03dvaw",
+"v": 4
+},
+"tt0327785": {
+"awards": "1 win & 3 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/zGLQmrmIB56kMZPnzqReIOBay1B.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 30000000,
+"o": 1,
+"r": "2024-09-12",
+"u": 5404378,
+"w": 5928351
+},
+"cast": [
+"Dave Bautista",
+"Sofia Boutella",
+"Terry Crews",
+"Pom Klementieff",
+"Daniel Bernhardt",
+"Scott Adkins",
+"Andrew Galloway",
+"Marko Zaror"
+],
+"country": "United States",
+"crew": [
+"J.J. Perry"
+],
+"fetched": "2026-12-23",
+"g": [
+"Action",
+"Comedy",
+"Thriller"
+],
+"keywords": [
+"based on novel or book",
+"hitman",
+"terminal illness",
+"action comedy",
+"comedy thriller"
+],
+"lang": "en",
+"mc": "36",
+"plot": "When top hitman Joe Flood is diagnosed with a terminal illness, he decides to take matters into his own hands – by taking a hit out on himself. But when the very hitmen he hired also target his ex-girlfriend, he must fend off an army of assassin colleagues and win back the love of his life before it's too late.",
+"rated": "R",
+"rel_v": 1,
+"released": "2024-09-12",
+"rt": "46%",
+"runtime": 106,
+"tagline": "Winning is all in the execution.",
+"tmdb": "movie/507241",
+"trailer": "https://www.youtube.com/watch?v=reQVL41DRmM",
+"us_rel": "2024-09-13",
+"v": 4,
+"writers": [
+"Jay Bonansinga",
+"James Coyne",
+"Rand Ravich"
+]
+},
 "tt0331953": {
 "backdrop": "https://image.tmdb.org/t/p/w780/6Mh45I2bE4uEjy19Jk45THEmLd0.jpg",
 "bo": {
@@ -7219,6 +7447,58 @@
 "tmdb": "tv/11982",
 "trailer": "https://www.youtube.com/watch?v=DVEqnUiNuvY",
 "v": 4
+},
+"tt0367478": {
+"backdrop": "https://image.tmdb.org/t/p/w780/213nKjNi12fszecTBVaNZvlBKXC.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 14000000,
+"o": 1,
+"r": "2004-12-28",
+"w": 521918
+},
+"cast": [
+"Jean-Claude Van Damme",
+"Simon Yam",
+"Valerie Tian",
+"Philip Tan",
+"Tony Schiena",
+"Claude Hernandez",
+"Lisa King",
+"Anthony Fridjhon"
+],
+"country": "United States",
+"crew": [
+"Philippe Martinez"
+],
+"fetched": "2026-12-23",
+"g": [
+"Action",
+"Adventure",
+"Thriller"
+],
+"keywords": [
+"gangster",
+"triade",
+"revenge",
+"mobster"
+],
+"lang": "en",
+"plot": "Ben Archer, an ex-mob enforcer, seeks revenge against a ruthless Chinese kingpin responsible for his wife's brutal murder. When Archer joins forces with his old underworld friends, an all-out war is waged against the Chinese Triad.",
+"rated": "R",
+"rel_v": 1,
+"released": "2004-12-28",
+"runtime": 91,
+"tagline": "Revenge was all he had left.",
+"tmdb": "movie/14172",
+"trailer": "https://www.youtube.com/watch?v=ALrqbe2j00s",
+"v": 4,
+"writers": [
+"Mick Davis",
+"Laurent Fellous",
+"Kristina Hamilton-Grobler",
+"Philippe Martinez"
+]
 },
 "tt0373474": {
 "awards": "1 win & 5 nominations total",
@@ -8140,6 +8420,48 @@
 "trailer": "https://www.youtube.com/watch?v=T4NrZnJNJRo",
 "v": 4
 },
+"tt0830298": {
+"backdrop": "https://image.tmdb.org/t/p/w780/q0bLjLCBZGhnMcRprx2gWRGdlrp.jpg",
+"cast": [
+"Hiro Kanagawa",
+"Lara Gilchrist",
+"Christopher Jacot",
+"Brian Dobson",
+"Sam Vincent",
+"Paul Dobson",
+"Sunita Prasad",
+"Michael Dobson"
+],
+"country": "France",
+"crew": [
+"Craig Kyle",
+"Christopher L. Yost"
+],
+"ep_runtime": 20,
+"episodes": {
+"1": 26
+},
+"fetched": "2026-12-23",
+"g": [
+"Animation",
+"Action & Adventure",
+"Sci-Fi & Fantasy",
+"Family"
+],
+"keywords": [
+"superhero",
+"based on comic",
+"family",
+"super power",
+"superhero team"
+],
+"lang": "en",
+"plot": "Mr. Fantastic, the Invisible Woman, the Human Torch, and the Thing battle some of their greatest foes, including Doctor Doom, Ronan the Accuser, the Multiple Man, and Mole Man.",
+"rated": "TV-Y7",
+"seasons": 1,
+"tmdb": "tv/132",
+"v": 4
+},
 "tt0830515": {
 "awards": "Nominated for 2 BAFTA Awards. 4 wins & 32 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/uGs5Z7dMguf7kxWubGFcp9EhKcy.jpg",
@@ -8553,6 +8875,52 @@
 "Szeto Kam-yuen",
 "Nicholl Tang Nik-Kei"
 ]
+},
+"tt10050772": {
+"awards": "Won 3 Primetime Emmys. 9 wins & 6 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/3yA0Zw7jeftK4F51PbnZyJOoNs2.jpg",
+"cast": [
+"Tim Robinson",
+"Sam Richardson",
+"Patti Harrison",
+"Conner O'Malley",
+"Tim Heidecker",
+"Brandon Wardell",
+"Will Forte",
+"Artie O'Daly"
+],
+"country": "United States",
+"crew": [
+"Zach Kanin",
+"Tim Robinson"
+],
+"ep_runtime": 16,
+"episodes": {
+"1": 6,
+"2": 6,
+"3": 6
+},
+"fetched": "2026-12-23",
+"g": [
+"Comedy"
+],
+"keywords": [
+"surreal",
+"sketch comedy",
+"playful",
+"offbeat",
+"bold",
+"farcical",
+"sarcastic",
+"alt comedy"
+],
+"lang": "en",
+"plot": "There is no such thing as an ordinary interaction in this offbeat sketch comedy series that features a deep roster of guest stars.",
+"rated": "TV-MA",
+"seasons": 3,
+"tmdb": "tv/88728",
+"trailer": "https://www.youtube.com/watch?v=vrZkGgoVSFk",
+"v": 4
 },
 "tt10098498": {
 "backdrop": "https://image.tmdb.org/t/p/w780/ythTNCIk4jUegUol8nfiXtkDJrG.jpg",
@@ -10688,6 +11056,57 @@
 "Chris Appelhans"
 ]
 },
+"tt14270702": {
+"backdrop": "https://image.tmdb.org/t/p/w780/hjyqNFHx5wIO8dqaRi0v2ix1wiR.jpg",
+"bo": {
+"at": "2026-12-23",
+"o": 1,
+"r": "2023-06-22"
+},
+"cast": [
+"Nikolaj Coster-Waldau",
+"Maika Monroe",
+"Karl Glusman",
+"January Jones",
+"Jamie Foxx",
+"Paul Johansson",
+"David Thornton",
+"Ethan Suplee"
+],
+"country": "Mexico",
+"crew": [
+"Nick Cassavetes"
+],
+"fetched": "2026-12-23",
+"g": [
+"Thriller",
+"Action",
+"Crime",
+"Horror"
+],
+"keywords": [
+"based on novel or book",
+"cult",
+"satanist"
+],
+"lang": "en",
+"mc": "31",
+"plot": "Vice detective Bob Hightower finds his ex-wife murdered and daughter kidnapped by a cult. Frustrated by the botched official investigations, he quits the force and infiltrates the cult to hunt down the leader with the help of the cult’s only female victim escapee, Case Hardin.",
+"rated": "NR",
+"rel_v": 1,
+"released": "2023-06-22",
+"rt": "24%",
+"runtime": 155,
+"tagline": "Say your prayers.",
+"tmdb": "movie/808396",
+"trailer": "https://www.youtube.com/watch?v=7VBB5ZcfI28",
+"us_rel": "2023-06-23",
+"v": 4,
+"writers": [
+"Boston Teran",
+"Nick Cassavetes"
+]
+},
 "tt14298658": {
 "awards": "6 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/gzVkLZOM0er10OwEUJyhl9G7oE7.jpg",
@@ -10914,6 +11333,68 @@
 "trailer": "https://www.youtube.com/watch?v=irPcCNXji90",
 "v": 4
 },
+"tt1483013": {
+"awards": "1 win & 30 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/2kVt8oj1cSz4GAP0Hi8SESOiH0T.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 120000000,
+"o": 1,
+"r": "2013-04-10",
+"u": 89107235,
+"w": 286168572
+},
+"cast": [
+"Tom Cruise",
+"Morgan Freeman",
+"Olga Kurylenko",
+"Andrea Riseborough",
+"Nikolaj Coster-Waldau",
+"Melissa Leo",
+"Zoë Bell",
+"Abigail Lowe"
+],
+"country": "United States",
+"crew": [
+"Joseph Kosinski"
+],
+"fetched": "2026-12-23",
+"g": [
+"Action",
+"Science Fiction",
+"Adventure",
+"Mystery"
+],
+"keywords": [
+"spacecraft",
+"dystopia",
+"post-apocalyptic future",
+"based on comic",
+"space",
+"drone",
+"surveillance",
+"human vs alien",
+"wonder",
+"2070s"
+],
+"lang": "en",
+"mc": "54",
+"plot": "Jack Harper is one of the last few drone repairmen stationed on Earth. Part of a massive operation to extract vital resources after decades of war with a terrifying threat known as the Scavs, Jack’s mission is nearly complete. His existence is brought crashing down when he rescues a beautiful  stranger from a downed spacecraft. Her arrival triggers a chain of events that  forces him to question everything he knows and puts the fate of humanity in his hands.",
+"rated": "PG-13",
+"rel_v": 1,
+"released": "2013-04-10",
+"rt": "53%",
+"runtime": 124,
+"tagline": "Earth is a memory worth fighting for.",
+"tmdb": "movie/75612",
+"trailer": "https://www.youtube.com/watch?v=tx6_JMDFfWI",
+"us_rel": "2013-04-19",
+"v": 4,
+"writers": [
+"Karl Gajdusek",
+"Michael Arndt"
+]
+},
 "tt14883538": {
 "awards": "Nominated for 1 Oscar. 12 wins & 52 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/7qSUxLjtgU97nSGNzvw8rdNJ0FT.jpg",
@@ -10976,6 +11457,65 @@
 "writers": [
 "Félix de Givry",
 "Ugo Bienvenu"
+]
+},
+"tt1499658": {
+"awards": "3 wins & 14 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/9fkYHcOtaz4cKmlDWw7tqUr5TUt.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 35000000,
+"o": 1,
+"r": "2011-07-08",
+"u": 117538559,
+"w": 209838559
+},
+"cast": [
+"Jason Bateman",
+"Charlie Day",
+"Jason Sudeikis",
+"Kevin Spacey",
+"Jennifer Aniston",
+"Colin Farrell",
+"Jamie Foxx",
+"Donald Sutherland"
+],
+"collection": {
+"id": 280588,
+"name": "Horrible Bosses Collection"
+},
+"country": "United States",
+"crew": [
+"Seth Gordon"
+],
+"fetched": "2026-12-23",
+"g": [
+"Comedy",
+"Crime"
+],
+"keywords": [
+"bad boss",
+"employee",
+"death of father",
+"stakeout",
+"duringcreditsstinger"
+],
+"lang": "en",
+"mc": "57",
+"plot": "For Nick, Kurt and Dale, the only thing that would make the daily grind more tolerable would be to grind their intolerable bosses into dust. Quitting is not an option, so, with the benefit of a few-too-many drinks and some dubious advice from a hustling ex-con, the three friends devise a convoluted and seemingly foolproof plan to rid themselves of their respective employers... permanently.",
+"rated": "R",
+"rel_v": 1,
+"released": "2011-07-08",
+"rt": "68%",
+"runtime": 98,
+"tagline": "Ever wish your boss was dead?",
+"tmdb": "movie/51540",
+"trailer": "https://www.youtube.com/watch?v=VpUeQV8sdOc",
+"v": 4,
+"writers": [
+"John Francis Daley",
+"Jonathan Goldstein",
+"Michael Markowitz"
 ]
 },
 "tt14998742": {
@@ -11345,6 +11885,60 @@
 "tmdb": "tv/37437",
 "trailer": "https://www.youtube.com/watch?v=SlRLkyERJDo",
 "v": 4
+},
+"tt1535616": {
+"awards": "1 win & 5 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/sFtBsQVPZdR13MQh36Npfx9m9Lw.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 3000000,
+"o": 1,
+"r": "2012-01-13",
+"w": 156362
+},
+"cast": [
+"Lauren German",
+"Michael Biehn",
+"Milo Ventimiglia",
+"Courtney B. Vance",
+"Ashton Holmes",
+"Rosanna Arquette",
+"Iván González",
+"Michael Eklund"
+],
+"country": "Canada",
+"crew": [
+"Xavier Gens"
+],
+"fetched": "2026-12-23",
+"g": [
+"Horror",
+"Science Fiction",
+"Thriller"
+],
+"keywords": [
+"basement",
+"septic tank",
+"town in panic",
+"welding",
+"gunshot"
+],
+"lang": "en",
+"mc": "28",
+"plot": "Survivors of a nuclear attack are grouped together for days in the basement of their apartment building, where fear and dwindling supplies wear away at their dynamic.",
+"rated": "R",
+"rel_v": 1,
+"released": "2012-01-13",
+"rt": "26%",
+"runtime": 122,
+"tagline": "The lucky ones died in the blast",
+"tmdb": "movie/38541",
+"trailer": "https://www.youtube.com/watch?v=YlMT5Js8Fa0",
+"v": 4,
+"writers": [
+"Eron Sheean",
+"Karl Mueller"
+]
 },
 "tt15483602": {
 "awards": "1 nomination total",
@@ -12350,6 +12944,63 @@
 "Rich Moore"
 ]
 },
+"tt18108824": {
+"awards": "1 win & 3 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/ctepmnTOnVKRLQXX4VdD2AsJFnv.jpg",
+"bo": {
+"at": "2026-12-23",
+"o": 1,
+"r": "2025-03-28",
+"u": 3941217,
+"w": 4139459
+},
+"cast": [
+"Naomi Watts",
+"Bill Murray",
+"Ann Dowd",
+"Constance Wu",
+"Sarah Pidgeon",
+"Carla Gugino",
+"Noma Dumezweni",
+"Felix Solis"
+],
+"country": "United States",
+"crew": [
+"David Siegel",
+"Scott McGehee"
+],
+"fetched": "2026-12-23",
+"g": [
+"Comedy",
+"Drama"
+],
+"keywords": [
+"new york city",
+"suicide",
+"based on novel or book",
+"mentor",
+"writer",
+"dog",
+"death of friend",
+"informative"
+],
+"lang": "en",
+"mc": "70",
+"plot": "New York City writer Iris finds her comfortable, solitary life thrown into disarray after her closest friend and mentor bequeaths her a Great Dane named Apollo. The huge dog immediately creates practical problems for Iris, from furniture destruction to eviction notices, as well as more existential ones. Yet as Iris finds herself unexpectedly bonding with Apollo, she begins to come to terms with her past, and her own creative inner life.",
+"rated": "R",
+"rel_v": 1,
+"released": "2025-03-28",
+"rt": "84%",
+"runtime": 119,
+"tmdb": "movie/1186563",
+"trailer": "https://www.youtube.com/watch?v=K2Df2g0Gl6o",
+"v": 4,
+"writers": [
+"Scott McGehee",
+"Sigrid Nunez",
+"David Siegel"
+]
+},
 "tt18224594": {
 "backdrop": "https://image.tmdb.org/t/p/w780/rACaCUxa8WAxkqdpZl0vGqBmIJg.jpg",
 "cast": [
@@ -12752,6 +13403,68 @@
 "v": 4,
 "writers": [
 "Pete McCormack"
+]
+},
+"tt1964418": {
+"awards": "2 wins & 19 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/udYOmbW1JEZjVd726PWHlmptxPi.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 190000000,
+"o": 1,
+"r": "2015-05-19",
+"u": 93436322,
+"w": 209200000
+},
+"cast": [
+"Britt Robertson",
+"George Clooney",
+"Raffey Cassidy",
+"Hugh Laurie",
+"Tim McGraw",
+"Chris Bauer",
+"Shiloh Nelson",
+"Kathryn Hahn"
+],
+"country": "United States",
+"crew": [
+"Brad Bird"
+],
+"fetched": "2026-12-23",
+"g": [
+"Adventure",
+"Family",
+"Mystery",
+"Science Fiction"
+],
+"keywords": [
+"inventor",
+"apocalypse",
+"destiny",
+"dreamer",
+"quest",
+"futuristic car",
+"futuristic city",
+"uplifting",
+"superversive"
+],
+"lang": "en",
+"mc": "60",
+"plot": "Bound by a shared destiny, a bright, optimistic teen bursting with scientific curiosity and a former boy-genius inventor jaded by disillusionment embark on a danger-filled mission to unearth the secrets of an enigmatic place somewhere in time and space that exists in their collective memory as \"Tomorrowland.\"",
+"rated": "PG",
+"rel_v": 1,
+"released": "2015-05-19",
+"rt": "49%",
+"runtime": 130,
+"tagline": "Imagine a place where nothing is impossible.",
+"tmdb": "movie/158852",
+"trailer": "https://www.youtube.com/watch?v=4kAHjjNL7ms",
+"us_rel": "2015-05-22",
+"v": 4,
+"writers": [
+"Damon Lindelof",
+"Brad Bird",
+"Jeff Jensen"
 ]
 },
 "tt1981128": {
@@ -17194,6 +17907,48 @@
 "trailer": "https://www.youtube.com/watch?v=wdTLoQkKsNo",
 "v": 4
 },
+"tt33204697": {
+"awards": "Nominated for 1 Primetime Emmy. 2 wins & 8 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/ay8uvMrQNQcChIDMyfw60eAziQv.jpg",
+"cast": [
+"Aleks Le",
+"Fred Tatasciore",
+"Keanu Reeves",
+"Parry Shen",
+"Ping Wu",
+"Lydia Look",
+"Nelson Lee",
+"Feodor Chin"
+],
+"country": "United States",
+"crew": [
+"Tim Miller"
+],
+"ep_runtime": 12,
+"episodes": {
+"1": 15,
+"2": 0
+},
+"fetched": "2026-12-23",
+"g": [
+"Animation",
+"Sci-Fi & Fantasy",
+"Action & Adventure"
+],
+"keywords": [
+"anthology",
+"based on video game",
+"adult animation"
+],
+"lang": "en",
+"plot": "Adult animated series of original short stories which are set within the worlds of beloved video games. Each episode serves as a gateway to a new adventure, unlocking exciting worlds from beloved gaming classics and highly anticipated new titles.",
+"rated": "TV-14",
+"seasons": 2,
+"tagline": "A revolutionary gaming anthology series.",
+"tmdb": "tv/261579",
+"trailer": "https://www.youtube.com/watch?v=SvY9Uq7I30Y",
+"v": 4
+},
 "tt33244668": {
 "awards": "1 win total",
 "backdrop": "https://image.tmdb.org/t/p/w780/swxhEJsAWms6X1fDZ4HdbvYBSf9.jpg",
@@ -17966,6 +18721,51 @@
 "writers": [
 "Shay Hatten",
 "Zach Cregger"
+]
+},
+"tt3561236": {
+"awards": "8 wins & 3 nominations",
+"backdrop": "https://image.tmdb.org/t/p/w780/xVV8JrQKuHVjBS4CfwIMNktf70G.jpg",
+"bo": {
+"at": "2026-12-23",
+"o": 1,
+"r": "2015-07-09"
+},
+"cast": [
+"Louise Brealey",
+"Lee Ross",
+"Sheila Reid",
+"Pippa Nixon",
+"Claire Greasley",
+"Andrew Leung",
+"Billy Postlethwaite",
+"Hannah Chalmers"
+],
+"country": "United Kingdom",
+"crew": [
+"Neil Mcenery-West"
+],
+"fetched": "2026-12-23",
+"g": [
+"Thriller",
+"Horror",
+"Science Fiction"
+],
+"lang": "en",
+"plot": "Neighbors in a block wake one morning to find they have been sealed inside their apartments. Can they work together to find out why? Or will they destroy each other in their fight to escape?",
+"rated": "TV-14",
+"rel_v": 1,
+"released": "2015-07-09",
+"rt": "92%",
+"runtime": 77,
+"tagline": "No water. No power. No explanation. No escape.",
+"tmdb": "movie/347548",
+"trailer": "https://www.youtube.com/watch?v=fh0mV9CKDIY",
+"us_rel": "2015-08-01",
+"v": 4,
+"writers": [
+"David Lemon",
+"Neil Mcenery-West"
 ]
 },
 "tt35856037": {
@@ -19440,7 +20240,7 @@
 "tt39385923": {
 "backdrop": "https://image.tmdb.org/t/p/w780/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
 "bo": {
-"at": "2026-12-22",
+"at": "2026-12-23",
 "r": "2026-12-15"
 },
 "cast": [
@@ -19543,7 +20343,7 @@
 "tt39396318": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
 "bo": {
-"at": "2026-12-22",
+"at": "2026-12-23",
 "r": "2026-12-10"
 },
 "cast": [
@@ -20083,6 +20883,50 @@
 "seasons": 9,
 "tmdb": "tv/64198",
 "trailer": "https://www.youtube.com/watch?v=Tt5pa5Fu7tg",
+"v": 4
+},
+"tt4477976": {
+"awards": "5 wins & 22 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/gwy5pUl8EH1vROVWfEo1TAmqHNK.jpg",
+"cast": [
+"Ben Feldman",
+"Lauren Ash",
+"Colton Dunn",
+"Nico Santos",
+"Nichole Sakura",
+"Mark McKinney",
+"America Ferrera",
+"Kaliko Kauahi"
+],
+"country": "United States",
+"crew": [
+"Justin Spitzer"
+],
+"ep_runtime": 21,
+"episodes": {
+"1": 11,
+"2": 22,
+"3": 22,
+"4": 22,
+"5": 21,
+"6": 15
+},
+"fetched": "2026-12-23",
+"g": [
+"Comedy"
+],
+"keywords": [
+"department store",
+"sitcom",
+"workplace comedy"
+],
+"lang": "en",
+"plot": "A hilarious workplace comedy about a unique family of employees at a super-sized mega store. From the bright-eyed newbies and the seen-it-all veterans to the clueless summer hires and the in-it-for-life managers, together they hilariously tackle the day-to-day grind of rabid bargain hunters, riot-causing sales and nap-worthy training sessions.",
+"rated": "TV-14",
+"seasons": 6,
+"tagline": "They're getting their shift together.",
+"tmdb": "tv/62649",
+"trailer": "https://www.youtube.com/watch?v=NgZXnTZbF3g",
 "v": 4
 },
 "tt44822485": {
@@ -22476,6 +23320,56 @@
 "Paul Soter"
 ]
 },
+"tt8910922": {
+"awards": "2 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/1cVt0Tm7erwYT5lyae9vUkPr4XY.jpg",
+"cast": [
+"Thomas Middleditch",
+"Sean Giambrone",
+"Mary Mack",
+"Sagan McMahan",
+"Dan Stevens",
+"Tiffany Haddish",
+"Justin Roiland",
+"Kari Wahlgren"
+],
+"country": "United States",
+"crew": [
+"Mike McMahan",
+"Justin Roiland"
+],
+"ep_runtime": 27,
+"episodes": {
+"1": 8,
+"2": 8,
+"3": 11,
+"4": 11,
+"5": 11,
+"6": 10
+},
+"fetched": "2026-12-23",
+"g": [
+"Comedy",
+"Animation",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"alien",
+"adult humor",
+"adult animation",
+"eccentric family",
+"queer",
+"clinical"
+],
+"lang": "en",
+"plot": "A family of aliens from a much better world must take refuge in middle America after the destruction of their planet. Their mission: protect the Pupa, a living super computer that will one day evolve into its true form, consume them and terraform the Earth.",
+"rated": "TV-MA",
+"seasons": 6,
+"tagline": "Buckle up for another crazy ride.",
+"tmdb": "tv/97645",
+"trailer": "https://www.youtube.com/watch?v=sMDb4ewturw",
+"v": 4
+},
 "tt9077540": {
 "awards": "3 wins & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/wt60Q4doM2vrubiCsutwaeWncLL.jpg",
@@ -22693,6 +23587,60 @@
 "v": 4,
 "writers": [
 "Michael Waldron"
+]
+},
+"tt9669176": {
+"backdrop": "https://image.tmdb.org/t/p/w780/aVqKpp6ulwldIZSu160i9MTuocQ.jpg",
+"bo": {
+"at": "2026-12-23",
+"o": 1,
+"r": "2022-10-14",
+"w": 41000000
+},
+"cast": [
+"Scott Adkins",
+"Ray Stevenson",
+"Perry Benson",
+"Sarah Chang",
+"Andy Long Nguyen",
+"Beau Fowler",
+"George Fouracres",
+"Peter Lee Thomas"
+],
+"collection": {
+"id": 947848,
+"name": "Accident Man Collection"
+},
+"country": "United Kingdom",
+"crew": [
+"Harry Kirby",
+"George Kirby"
+],
+"fetched": "2026-12-23",
+"g": [
+"Action",
+"Comedy",
+"Crime"
+],
+"keywords": [
+"martial arts",
+"based on comic",
+"sequel"
+],
+"lang": "en",
+"plot": "The Accident Man is back, and this time he must best the top assassins in the world to protect the ungrateful son of a mafia boss, save the life of his only friend and rekindle his relationship with his maniacal father figure.",
+"rated": "R",
+"rel_v": 1,
+"released": "2022-10-14",
+"rt": "81%",
+"runtime": 96,
+"tagline": "A vacation to die for.",
+"tmdb": "movie/879444",
+"trailer": "https://www.youtube.com/watch?v=eN7eA3_Hn_g",
+"v": 4,
+"writers": [
+"Scott Adkins",
+"Stu Small"
 ]
 }
 }
