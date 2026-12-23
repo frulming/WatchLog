@@ -1846,6 +1846,15 @@
   body.vhs-covers :is(.vt-out, .qa-on) .vt-reel { animation: vtspin 1.4s linear infinite; }
   @keyframes vtspin { to { transform: rotate(360deg); } }
   body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
+  /* Hover previews: rest on a poster and its trailer plays muted inside the frame (computer only) */
+  .hp { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #000; opacity: 0; transition: opacity .45s; pointer-events: none; border-radius: inherit; }
+  .hp.on { opacity: 1; }
+  .hp iframe { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 16 / 9; width: auto; transform: translateX(-50%) scale(1.02); border: 0; pointer-events: none; }
+  .hp::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #E24B4A; }
+  .hp.on::after { animation: hp-bar 30s linear forwards; } @keyframes hp-bar { to { width: 100%; } }
+  body.vhs-covers .hp-m { left: calc(9% + 5px); }
+  .hp-m { position: absolute; left: 6px; top: 6px; z-index: 2; font-size: 11px; line-height: 1; padding: 3px 5px; border-radius: 8px; background: rgba(0,0,0,.6); color: #fff; }
+
   /* Trailer feed (To Watch → 📱 Trailer feed) */
   #tfeed { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; overflow: hidden; }
   #tfeed::backdrop { background: #000; }
@@ -2591,6 +2600,7 @@
     <label class="set-row set-static" for="set-crt"><span class="ic" aria-hidden="true">📺</span><span class="st">CRT TV mode<small>The whole site on an old curved TV: scanlines, glow and a power-on flash</small></span><input type="checkbox" id="set-crt"></label>
     <label class="set-row set-static" for="set-wxfx"><span class="ic" aria-hidden="true">🌧</span><span class="st">Weather on the page<small>Rain or snow falls over the site when it's raining or snowing in Chicago</small></span><input type="checkbox" id="set-wxfx"></label>
     <label class="set-row set-static" for="set-pet"><span class="ic" aria-hidden="true">🍿</span><span class="st">Popcorn pet<small>The little bucket in the corner that fills up when you log things</small></span><input type="checkbox" id="set-pet"></label>
+    <label class="set-row set-static" for="set-hp"><span class="ic" aria-hidden="true">🎞</span><span class="st">Hover previews<small>Rest on a poster for a second and its trailer plays muted inside it (computer only)</small></span><input type="checkbox" id="set-hp"></label>
     <label class="set-row set-static" for="set-drive"><span class="ic" aria-hidden="true">🚗</span><span class="st">Drive-in trailers<small>Coming soon trailers play on a drive-in screen under the stars</small></span><input type="checkbox" id="set-drive"></label>
     <label class="set-row set-static" for="set-seasonal"><span class="ic" aria-hidden="true">❄️</span><span class="st">Seasonal touches<small>Snow in December, pumpkins in October, a warmer look after bedtime</small></span><input type="checkbox" id="set-seasonal"></label>
     <button class="set-row" type="button" id="install-link" hidden><span class="ic" aria-hidden="true">📲</span><span class="st">Install app</span><span class="chev" aria-hidden="true">›</span></button>
@@ -6709,6 +6719,37 @@ $("#set-pet").checked = petOn();
 $("#set-pet").onchange = e => { try { localStorage.setItem("watchlog-pet", e.target.checked ? "1" : "0"); } catch {} renderPet(); };
 
 $("#feed-btn").onclick = openFeed;
+// ---------- Hover previews (To Watch, Discover, New this week, Leaving soon walls; computer only) ----------
+const hpOn = () => { try { return localStorage.getItem("watchlog-hp") !== "0"; } catch { return true; } };
+const HP_TILES = "#tw-grid .ltile, #sg-grid .sg, #nw-grid .sg, #go-body .ltile";
+let hpTile = null, hpT = null;
+function hpStop() {
+  clearTimeout(hpT); hpT = null;
+  if (hpTile) { hpTile.querySelectorAll(".hp, .hp-m").forEach(x => x.remove()); hpTile = null; }
+}
+function hpStart(t) {
+  const pb = t.querySelector(".pbtn[data-dk]"); if (!pb) return;
+  const i = itemFrom(pb.dataset.dk, pb.dataset.dr), id = i && ytIdOf(detailOf(i).trailer); if (!id) return;
+  hpTile = t;
+  const box = document.createElement("span"); box.className = "hp"; box.setAttribute("aria-hidden", "true");
+  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&loop=1&playlist=${id}" allow="autoplay; encrypted-media" tabindex="-1" title=""></iframe>`;
+  const m = document.createElement("span"); m.className = "hp-m"; m.textContent = "🔇"; m.setAttribute("aria-hidden", "true");
+  pb.append(box, m);
+  setTimeout(() => { if (hpTile === t) box.classList.add("on"); }, 700);          // fade in once it has started (hides the loading flash)
+}
+document.addEventListener("mouseover", e => {
+  if (!hpOn() || !matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const t = e.target.closest && e.target.closest(HP_TILES);
+  if (t === hpTile || (t && hpT && t._hpWait)) return;
+  hpStop(); document.querySelectorAll("._hpw").forEach(x => { x._hpWait = false; x.classList.remove("_hpw"); });
+  if (!t || t.closest(".selecting, .picking") || document.querySelector("dialog[open]")) return;
+  t._hpWait = true; t.classList.add("_hpw");
+  hpT = setTimeout(() => { t._hpWait = false; t.classList.remove("_hpw"); hpT = null; if (t.matches(":hover")) hpStart(t); }, 1000);
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) hpStop(); });
+document.addEventListener("click", e => { if (hpTile && e.target.closest && e.target.closest(HP_TILES) === hpTile) hpStop(); }, true);   // opening the details stops it
+$("#set-hp").checked = hpOn();
+$("#set-hp").onchange = e => { try { localStorage.setItem("watchlog-hp", e.target.checked ? "1" : "0"); } catch {} if (!e.target.checked) hpStop(); };
 // ---------- Seasons seen (Seen it TV shows) ----------
 // hidden.json keeps which seasons you saw ("seasons") and how many the show has ("of", from TMDB).
 const ssRange = ss => { const a = [...ss].sort((x, y) => x - y), out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(i === j ? `${a[i]}` : `${a[i]}–${a[j]}`); i = j; } return out.join(", "); };
