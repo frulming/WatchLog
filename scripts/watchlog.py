@@ -801,7 +801,26 @@ def tmdb_details(kind, tid):
         "link": region.get("link", ""),
         "runtime": str(d.get("runtime") or (d.get("episode_run_time") or [None])[0]
                        or (d.get("last_episode_to_air") or {}).get("runtime") or ""),
+        "genres": [g.get("name") for g in d.get("genres") or [] if g.get("name")],
     }
+
+
+GENRES_JSON = os.path.join(DATA, "genres.json")
+
+
+def save_genres(found):
+    """data/genres.json: genres for Discover and New this week titles ("movie:123": ["Drama", …]), which their CSVs don't
+    carry. The dashboard's weather picks use them. Only titles still in either list are kept."""
+    try:
+        with open(GENRES_JSON, encoding="utf-8") as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        old = {}
+    old.update({k: v for k, v in found.items() if v})
+    live = {f"{'tv' if r[1] == 'TV' else 'movie'}:{r[4]}" for r in read_csv(SUGGEST_CSV, SUGGEST_HEADER)} \
+        | {f"{'tv' if r[1] == 'TV' else 'movie'}:{r[4]}" for r in read_csv(ARRIVALS_CSV, ARRIVALS_HEADER)}
+    with open(GENRES_JSON, "w", encoding="utf-8") as f:
+        json.dump({k: v for k, v in sorted(old.items()) if k in live}, f, ensure_ascii=False, separators=(",", ":"))
 
 
 def refresh_row(r):
@@ -1364,7 +1383,7 @@ def suggest(force=False):
                 meta[tid] = (kind, c.get("id"), title, date[:4])
             time.sleep(0.05)
 
-    out, quota = [], {"movie": SUGGEST_COUNT, "tv": SUGGEST_TV_COUNT}
+    out, quota, gen = [], {"movie": SUGGEST_COUNT, "tv": SUGGEST_TV_COUNT}, {}
     have = {"movie": 0, "tv": 0}
     for tid in sorted(scores, key=lambda t: (-scores[t], meta[t][2]))[:120]:
         kind, cid, title, year = meta[tid]
@@ -1382,10 +1401,12 @@ def suggest(force=False):
         out.append([info["title"] or title, "TV" if kind == "tv" else "Movie", info["year"] or year, info["imdb"], str(cid),
                     info["poster"], "; ".join(services), info["link"], info["runtime"],
                     "; ".join(because[tid][:3]), f"{scores[tid]:.2f}", today().isoformat()])
+        gen[f"{kind}:{cid}"] = info.get("genres") or []
         have[kind] += 1
         if have["movie"] >= quota["movie"] and have["tv"] >= quota["tv"]:
             break
     write_csv(SUGGEST_CSV, SUGGEST_HEADER, out)
+    save_genres(gen)
     text = (f"### Suggestions: {have['movie']} movies and {have['tv']} TV shows on your services, "
             f"from {len(mseeds)} favourite movies and {len(tseeds)} shows\n"
             + "\n".join(f"- {r[0]} ({r[2]}) on {r[6].replace('; ', ', ')}, because you liked {r[9].replace('; ', ', ')}" for r in out))
@@ -3112,7 +3133,7 @@ def new_arrivals(force=False):
             continue
         picks.append((c.get("popularity") or 0, tid, svcs))
     picks.sort(reverse=True)
-    rows = []
+    rows, gen = [], {}
     for pop, tid, svcs in picks[:ARRIVAL_MAX]:
         kind, cid = tid.split(":")
         c = cands[tid]
@@ -3126,9 +3147,11 @@ def new_arrivals(force=False):
                      info.get("poster") or (f"https://image.tmdb.org/t/p/w342{c['poster_path']}" if c.get("poster_path") else ""),
                      "; ".join(on), "; ".join(sorted(set(svcs))), info.get("link", ""), info.get("runtime", ""),
                      f"{c.get('vote_average') or 0:.1f}", str(c.get("vote_count") or 0), f"{pop:.1f}", week, ""])
+        gen[tid] = info.get("genres") or []
     # Jellyfin arrivals (from the Mac's weekly upload) are kept; streaming ones are replaced each week.
     rows += [r for r in old if r[7] == "Jellyfin"]
     write_csv(ARRIVALS_CSV, ARRIVALS_HEADER, rows)
+    save_genres(gen)
     print(f"New this week: {len(rows)} titles on your services.")
 
 
