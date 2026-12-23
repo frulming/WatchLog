@@ -417,6 +417,7 @@
   #tw-grid .tw-grp:not(:first-child) { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 12px; }
   .tw-grp-btn { border: 0; background: none; color: var(--text-primary); font: inherit; font-size: 15px; cursor: pointer; padding: 0; display: inline-flex; gap: 6px; align-items: baseline; }
   .tw-grp-btn small { color: var(--text-secondary); font-size: 12px; } .tw-grp-btn .chev { color: var(--text-secondary); font-size: 12px; }
+  .tw-grp-btn .tw-grp-sub { margin-left: 6px; font-size: 11.5px; opacity: .85; } .tw-grp-btn .tw-grp-sub::before { content: "· "; }
   #changes, #settings { max-width: 560px; width: calc(100% - 24px); padding: 18px 22px 20px; }
   .set-sec { margin-top: 16px; } .set-sec h4 { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); }
   .set-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 4px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; }
@@ -7448,14 +7449,17 @@ document.querySelectorAll("[data-twb]").forEach(btn => btn.onclick = async () =>
 
 const TW_GRP = "watchlog-tw-groups";
 const twGrpShut = () => { try { return JSON.parse(localStorage.getItem(TW_GRP) || "{}") || {}; } catch { return {}; } };
+const TW_SEC_NAMES = { mine: ["📺", "On your services"], theater: ["🎟", "In or coming to theaters"], other: ["🚫", "Not on your services"] };
+const twIsShut = k => { const o = twGrpShut(); return k in o ? !!o[k] : k === "other"; };
 function twGrpRow(h, table, cols) {
-  const inner = `<button class="tw-grp-btn" type="button" data-twgrp="${h.hdr}" aria-expanded="${!h.shut}"><b>${h.hdr === "TV" ? "TV shows" : "Movies"}</b> <small>${fmt(h.n)}</small> <span class="chev" aria-hidden="true">${h.shut ? "▸" : "▾"}</span></button>`;
+  const [ic, name] = TW_SEC_NAMES[h.hdr] || ["", h.hdr], label = h.hdr === "other" && !h.mine ? "Not streaming yet" : name;
+  const inner = `<button class="tw-grp-btn" type="button" data-twgrp="${h.hdr}" aria-expanded="${!h.shut}"><span class="chev" aria-hidden="true">${h.shut ? "▸" : "▾"}</span><span aria-hidden="true">${ic}</span><b>${esc(label)}</b> <small>${fmt(h.n)}</small>${h.sub ? `<small class="tw-grp-sub">${esc(h.sub)}</small>` : ""}</button>`;
   return table ? `<tr class="tw-grp"><td colspan="${cols}">${inner}</td></tr>` : `<div class="tw-grp">${inner}</div>`;
 }
 function wireTwGrp(el) {
   el.querySelectorAll("[data-twgrp]").forEach(b => b.onclick = e => {
     e.stopPropagation();
-    const o = twGrpShut(); o[b.dataset.twgrp] = !o[b.dataset.twgrp];
+    const o = twGrpShut(); o[b.dataset.twgrp] = !twIsShut(b.dataset.twgrp);
     try { localStorage.setItem(TW_GRP, JSON.stringify(o)); } catch {}
     renderToWatch();
   });
@@ -7507,11 +7511,17 @@ function renderToWatch() {
     .filter(i => passFilters("towatch", i))
     .filter(i => !twGone.has(twKey(i)))
     .sort(twCompare(info));
-  // On "All": Movies first, then TV shows, each under a header you can fold (remembered on this device).
-  const grouping = tw.type === "all" && twSort.key !== "type" && rows.some(i => i.type === "Movie") && rows.some(i => i.type === "TV");
-  if (grouping) rows = [...rows.filter(i => i.type === "Movie"), ...rows.filter(i => i.type === "TV")];
-  const shut = twGrpShut(), visible = grouping ? rows.filter(i => !shut[i.type]) : rows;
-  const seq = !grouping ? rows : ["Movie", "TV"].flatMap(ty => [{ hdr: ty, n: rows.filter(i => i.type === ty).length, shut: !!shut[ty] }, ...visible.filter(i => i.type === ty)]);
+  // Sections: On your services · In or coming to theaters · Not on your services. Each folds (remembered on this device);
+  // the last one starts folded. Next up titles lead their section; otherwise the chosen sort holds.
+  const secOf = i => info.get(i).onMine.length ? "mine" : ["now", "soon"].includes((theaterOf(i) || {}).status) ? "theater" : "other";
+  const SECS = ["mine", "theater", "other"];
+  const grouping = twSort.key !== "type" && new Set(rows.map(secOf)).size > 1;
+  if (grouping) rows = SECS.flatMap(k => rows.filter(i => secOf(i) === k).sort((a, b) => b.next - a.next));
+  const visible = grouping ? rows.filter(i => !twIsShut(secOf(i))) : rows;
+  const otherSplit = list => { const el = list.filter(i => i.streaming.length).length, rb = list.filter(i => !i.streaming.length && (theaterOf(i) || {}).status === "digital").length, ns = list.length - el - rb;
+    return [el && `streaming elsewhere ${fmt(el)}`, rb && `rent or buy ${fmt(rb)}`, ns && `not streaming ${fmt(ns)}`].filter(Boolean).join(" · "); };
+  const seq = !grouping ? rows : SECS.flatMap(k => { const all = rows.filter(i => secOf(i) === k); if (!all.length) return [];
+    return [{ hdr: k, n: all.length, shut: twIsShut(k), sub: k === "other" ? otherSplit(all) : "", mine: hasMine }, ...visible.filter(i => secOf(i) === k)]; });
   twShown = visible;
   renderBedBar(); renderRepCard(); renderTwXChips();
   renderFilterUI("towatch", "towatch", ofType, rows.length);
@@ -7543,7 +7553,7 @@ function renderToWatch() {
     <tbody>${seq.map(i => {
       if (i.hdr) return twGrpRow(i, true, sel ? 7 : 6);
       const { onMine, fresh } = info.get(i);
-      const dim = hasMine && i.streaming.length && !onMine.length && !i.next;
+      const dim = hasMine && i.streaming.length && !onMine.length && !i.next && !grouping;
       const badge = s => {
         const cls = !hasMine ? "" : onMine.includes(s) ? " mine" : " other";
         const isNew = fresh.includes(s) ? `<span class="new" title="Newly available">NEW</span>` : "";
@@ -7594,8 +7604,8 @@ function renderToWatch() {
     if (i.hdr) return twGrpRow(i, false);
     const { onMine, fresh } = info.get(i);
     // Faded when it isn't on any of your services (Jellyfin counts), with the reason underneath.
-    const dim = hasMine && !onMine.length, th = dim ? theaterOf(i) : null;
-    const why = !dim ? "" : th && th.status === "now" ? "In theaters" : th && th.status === "soon" ? "Coming to theaters"
+    const off = hasMine && !onMine.length, dim = off && !grouping, th = off ? theaterOf(i) : null;   // with sections, the header says it: no dimming
+    const why = !off ? "" : grouping && th && ["now", "soon"].includes(th.status) ? "" : th && th.status === "now" ? "In theaters" : th && th.status === "soon" ? "Coming to theaters"
       : th && th.status === "digital" ? "Rent or buy" : i.streaming.length ? "Not on your services" : "Not streaming";
     const shown = [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a)).slice(0, 3);
     const badge = sv => svcBadge(i, sv, !hasMine ? "" : onMine.includes(sv) ? " mine" : " other", fresh.includes(sv) ? `<span class="new" title="Newly available">NEW</span>` : "");
