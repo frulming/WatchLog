@@ -4481,7 +4481,7 @@ async function openChangePoster(i) {
   $("#cp-sub").textContent = list.length ? `${plural(list.length, "poster")} from TMDB. Your pick is used everywhere on the site.` : "";
   if (!list.length) {
     const ref = tmdbRef(i);
-    $("#cp-body").innerHTML = `<p class="tiny">No poster choices for this one yet. ${ref ? "Get them now (takes a minute or two), or they'll come with the next Refresh streaming info." : "It needs a TMDB match first (add an IMDb link to it)."}</p>
+    $("#cp-body").innerHTML = `<p class="tiny">No poster choices for this one yet. ${ref ? "Get them now (takes a minute or two), or they'll come with the next Refresh streaming info." : (/^tt\d+$/.test(i.imdb || "") ? "TMDB couldn't match its IMDb link. Find it on themoviedb.org, then paste its TMDB link (like themoviedb.org/movie/123) in the IMDb link box under Edit, and come back here." : "It needs a TMDB match first: add an IMDb link to it under Edit.")}</p>
       ${ref ? `<div class="actions" style="justify-content:flex-start"><button class="btn ghost" type="button" id="cp-fetch">Get poster choices</button></div>` : ""}`;
     const f = $("#cp-fetch");
     if (f) f.onclick = async () => {
@@ -9449,7 +9449,7 @@ function setMode(item, from) {
   $("#delete-btn").hidden = !item; $("#delete-confirm").hidden = true;
   $("#forget-link").hidden = !!item;
   $("#add-submit").textContent = item ? "Save changes" : "Save";
-  $("#m-imdb-hint").textContent = item ? "fix the release year or clear this to search again" : "optional";
+  $("#m-imdb-hint").textContent = item ? "fix the release year, clear it to search again, or paste a TMDB link if there's no poster" : "optional";
 }
 // Seen it before? Say when, and mark it as a rewatch (unless you've picked a status yourself).
 let statusTouched = false;
@@ -9530,7 +9530,7 @@ addForm.onsubmit = async e => {
       if (date > today) return err(msg, "Date watched can't be in the future.");
     }
     if (year && !/^\d{4}$/.test(year)) return err(msg, "Release year should be 4 digits, or blank.");
-    if (imdb && !/tt\d{5,}/.test(imdb)) return err(msg, "That IMDb link should contain an ID like tt0111161.");
+    if (imdb && !/tt\d{5,}/.test(imdb) && !(editing && /themoviedb\.org\/(movie|tv)\/\d+/i.test(imdb))) return err(msg, editing ? "Paste an IMDb link (with an ID like tt0111161), or a TMDB link if TMDB can't match the IMDb one." : "That IMDb link should contain an ID like tt0111161.");
     title = `${editing ? "Edit" : "Add"} movie: ${name}`; label = editing ? null : "add-movie"; what = name;
     fields = [["Movie Name", name], ["Rating", started ? "" : rating], ["Date Watched", started ? "" : date], ["Year", year],
               ["Country of Origin", clean($("#m-country").value)], ["Watch Status", $("#m-status").value], ["IMDb Link", imdb],
@@ -9561,7 +9561,7 @@ addForm.onsubmit = async e => {
       if (finish < start) return err(msg, "Finish date is before the start date.");
       if (badRating(rating, progress === "Finished")) return err(msg, progress === "Finished" ? "Add a rating from 0 to 10." : "Rating should be a number from 0 to 10, or blank.");
     }
-    if (imdb && !/tt\d{5,}/.test(imdb)) return err(msg, "That IMDb link should contain an ID like tt0111161.");
+    if (imdb && !/tt\d{5,}/.test(imdb) && !(editing && /themoviedb\.org\/(movie|tv)\/\d+/i.test(imdb))) return err(msg, editing ? "Paste an IMDb link (with an ID like tt0111161), or a TMDB link if TMDB can't match the IMDb one." : "That IMDb link should contain an ID like tt0111161.");
     title = `${editing ? "Edit" : "Add"} TV: ${show} S${+season}`; label = editing ? null : "add-tv"; what = `${show} season ${+season}`;
     fields = [["Show", show], ["Season", String(+season)], ["Progress", progress], ["Start Date", start],
               ["Finish Date", progress === "Watching" ? "" : finish], ["Rating", progress === "Watching" ? "" : rating],
