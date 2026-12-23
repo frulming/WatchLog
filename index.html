@@ -1845,6 +1845,71 @@
   body.vhs-covers :is(.vt-out, .qa-on) .vt-reel { animation: vtspin 1.4s linear infinite; }
   @keyframes vtspin { to { transform: rotate(360deg); } }
   body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
+  /* Trailer feed (To Watch → 📱 Trailer feed) */
+  #tfeed { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; overflow: hidden; }
+  #tfeed::backdrop { background: #000; }
+  .fd-card { position: absolute; top: 0; bottom: 0; left: 50%; width: min(100vw, calc(100dvh * 9 / 16)); transform: translateX(-50%); overflow: hidden; background: #000; }
+  .fd-card.in-up { animation: fd-up .38s cubic-bezier(.3,.8,.3,1); } .fd-card.in-down { animation: fd-down .38s cubic-bezier(.3,.8,.3,1); }
+  @keyframes fd-up { from { transform: translate(-50%, 40%); opacity: .3; } } @keyframes fd-down { from { transform: translate(-50%, -40%); opacity: .3; } }
+  .fd-bg { position: absolute; inset: -30px; background: #111 center / cover; filter: blur(24px) brightness(.5); }
+  .fd-vid { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); aspect-ratio: 16 / 9; }
+  .fd-vid iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .fd-touch { position: absolute; inset: 0; z-index: 1; }
+  .fd-info-box { position: absolute; left: 14px; right: 70px; bottom: 26px; z-index: 2; text-shadow: 0 1px 4px #000; }
+  .fd-t { font-size: 20px; font-weight: 700; line-height: 1.15; } .fd-m { font-size: 13px; opacity: .85; margin-top: 4px; }
+  .fd-side { position: absolute; right: 10px; bottom: 26px; z-index: 2; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .fd-side button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 20px; cursor: pointer; }
+  .fd-side button.on { color: #FAC775; } .fd-side small { display: block; font-size: 10px; text-align: center; margin-top: 2px; opacity: .8; }
+  .fd-top { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 3; display: flex; justify-content: space-between; align-items: center; }
+  .fd-top button { font: inherit; font-size: 14px; color: #fff; background: rgba(0,0,0,.45); border: 0; border-radius: 16px; padding: 6px 12px; cursor: pointer; }
+  .fd-n { font-size: 12px; opacity: .7; }
+  .fd-nav { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 10px; }
+  .fd-nav button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 16px; cursor: pointer; }
+  @media (hover: none) { .fd-nav { display: none; } }
+
+  /* Fits tonight + Weather picks (To Watch) */
+  .ft-card, .wx-card { margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-0, #1a1a1d); border: 1px solid var(--border, #333); }
+  .ft-h, .wx-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); }
+  .ft-h b, .wx-h b { color: var(--text-primary); font-size: 15px; }
+  .ft-bed { margin-left: auto; font-size: 12px; }
+  .ft-row { display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; padding: 10px 2px 2px; scrollbar-width: thin; }
+  .ft-t { flex: none; width: 84px; padding: 0; border: 0; background: none; color: var(--text-primary); text-align: left; cursor: pointer; font: inherit; }
+  .ft-t img, .ft-t .ph { display: block; width: 84px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; background: #222; transition: transform .15s; }
+  .ft-t .ph { display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; padding: 4px; box-sizing: border-box; }
+  .ft-t:hover img { transform: translateY(-3px); }
+  .ft-n { display: block; font-size: 11.5px; line-height: 1.25; margin-top: 4px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .ft-t small { display: block; font-size: 10.5px; color: #3fae5a; margin-top: 2px; }
+  .wx-sub { margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
+  .wx-sub + .ft-row { padding-top: 6px; }
+  .ft-p { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; display: block; width: 100%; }
+  .ft-p img, .ft-p .ph { display: block; width: 84px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; background: #222; }
+  .wx-add { margin-top: 4px; width: 100%; font: inherit; font-size: 11px; padding: 3px 0; border-radius: 6px; border: 1px solid var(--border, #444); background: none; color: var(--text-primary); cursor: pointer; }
+  .wx-add:hover { border-color: var(--series-1); }
+  .wx-ic { font-size: 22px; align-self: center; } .wx-l { color: var(--text-primary); font-weight: 600; }
+  .wx-card.wx-rain { background: linear-gradient(135deg, rgba(55,138,221,.16), transparent 60%), var(--surface-0, #1a1a1d); }
+  .wx-card.wx-snow { background: linear-gradient(135deg, rgba(200,220,255,.18), transparent 60%), var(--surface-0, #1a1a1d); }
+  .wx-card.wx-clear { background: linear-gradient(135deg, rgba(239,159,39,.14), transparent 60%), var(--surface-0, #1a1a1d); }
+  .wx-fx { position: fixed; inset: 0; z-index: 2147482400; pointer-events: none; overflow: hidden; }
+  .wx-fx i { position: absolute; top: -20px; width: 1px; height: 16px; background: linear-gradient(transparent, rgba(180,200,255,.55)); animation: wxr linear infinite; }
+  .wx-fx.snow i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.75); animation-name: wxs; }
+  @keyframes wxr { to { transform: translateY(110vh); } } @keyframes wxs { to { transform: translate(40px, 110vh); } }
+
+  /* Popcorn pet (bottom-left corner) */
+  .pet { position: fixed; left: 14px; bottom: 14px; z-index: 880; width: 46px; height: 58px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .pet[hidden] { display: none; }
+  .pt-cup { position: absolute; left: 4px; bottom: 0; width: 38px; height: 40px; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); background: repeating-linear-gradient(90deg, #E24B4A 0 7px, #fff 7px 14px); }
+  .pt-corn { position: absolute; left: 1px; right: 1px; bottom: 36px; height: 26px; }
+  .pt-corn i { position: absolute; width: 11px; height: 10px; border-radius: 50%; background: #FFF3D6; box-shadow: inset -2px -2px 0 #F5D58A; }
+  .pt-face { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: 16px; line-height: 1; filter: drop-shadow(0 1px 0 #fff); }
+  .pt-bub { position: absolute; left: 52px; bottom: 26px; width: max-content; max-width: 200px; background: #fff; color: #111; border-radius: 10px; padding: 7px 10px; font-size: 12px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+  .pt-bub::after { content: ""; position: absolute; left: -6px; bottom: 10px; border: 6px solid transparent; border-right-color: #fff; border-left: 0; }
+  .pet[data-lv="0"] { filter: saturate(.4) brightness(.85); } .pet[data-lv="0"] .pt-corn { opacity: .6; }
+  .pet.hop { animation: pt-hop .6s cubic-bezier(.3,1.6,.5,1); } @keyframes pt-hop { 40% { transform: translateY(-14px) rotate(-6deg); } }
+  .pet[data-lv="4"] .pt-corn i { animation: pt-pop 1.2s ease-in-out infinite alternate; } @keyframes pt-pop { to { transform: translateY(-3px); } }
+  @media (max-width: 760px) { .pet { bottom: calc(76px + env(safe-area-inset-bottom)); left: 8px; transform: scale(.85); transform-origin: bottom left; } }
+  @media (prefers-reduced-motion: reduce) { .pet.hop, .pet .pt-corn i { animation: none; } }
+  body.bit8 .pet { display: none; }
+
   /* Service logo badge (bottom-left of posters): where it streams (To Watch, Discover, Leaving…) or where you watched it (Movies / TV) */
   .svc-b { position: absolute; left: 6px; bottom: 6px; z-index: 2; display: flex; gap: 3px; align-items: center; pointer-events: none; }
   .svc-b img, .svc-b .sb-l { width: 18px; height: 18px; border-radius: 4px; display: block; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5); background: #222; }
@@ -2384,8 +2449,10 @@
 
   <section class="card" id="towatch" hidden>
     <div class="card-head"><div><h2 id="tw-title">To Watch</h2><p class="note" id="tw-note"></p></div>
-      <div class="tw-acts" style="gap:8px"><button class="btn pick-btn" type="button" id="pick-btn" title="Pick something at random from your list">🎲 Pick for me</button>
+      <div class="tw-acts" style="gap:8px"><button class="btn ghost" type="button" id="feed-btn" title="Swipe through trailers from this list">📱 Trailer feed</button><button class="btn pick-btn" type="button" id="pick-btn" title="Pick something at random from your list">🎲 Pick for me</button>
       <button class="btn ghost" type="button" id="my-services-btn" hidden>My services</button></div></div>
+    <div id="tw-fits" hidden></div>
+    <div id="tw-wx" hidden></div>
     <div id="tw-inf" hidden></div>
     <div class="tw-row">
       <div class="tabs mini" role="tablist" aria-label="Show">
@@ -2521,11 +2588,18 @@
     <label class="set-row set-static" for="set-vhs"><span class="ic" aria-hidden="true">📼</span><span class="st">VHS covers<small>Poster walls look like VHS boxes</small></span><input type="checkbox" id="set-vhs"></label>
     <label class="set-row set-static" for="set-rental"><span class="ic" aria-hidden="true">📼</span><span class="st">Rental case details<small>The details panel looks like a 90s video store rental case</small></span><input type="checkbox" id="set-rental"></label>
     <label class="set-row set-static" for="set-crt"><span class="ic" aria-hidden="true">📺</span><span class="st">CRT TV mode<small>The whole site on an old curved TV: scanlines, glow and a power-on flash</small></span><input type="checkbox" id="set-crt"></label>
+    <label class="set-row set-static" for="set-wxfx"><span class="ic" aria-hidden="true">🌧</span><span class="st">Weather on the page<small>Rain or snow falls over the site when it's raining or snowing in Chicago</small></span><input type="checkbox" id="set-wxfx"></label>
+    <label class="set-row set-static" for="set-pet"><span class="ic" aria-hidden="true">🍿</span><span class="st">Popcorn pet<small>The little bucket in the corner that fills up when you log things</small></span><input type="checkbox" id="set-pet"></label>
     <label class="set-row set-static" for="set-drive"><span class="ic" aria-hidden="true">🚗</span><span class="st">Drive-in trailers<small>Coming soon trailers play on a drive-in screen under the stars</small></span><input type="checkbox" id="set-drive"></label>
     <label class="set-row set-static" for="set-seasonal"><span class="ic" aria-hidden="true">❄️</span><span class="st">Seasonal touches<small>Snow in December, pumpkins in October, a warmer look after bedtime</small></span><input type="checkbox" id="set-seasonal"></label>
     <button class="set-row" type="button" id="install-link" hidden><span class="ic" aria-hidden="true">📲</span><span class="st">Install app</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="set-token" hidden><span class="ic" aria-hidden="true">🔑</span><span class="st">GitHub access<small id="set-token-sub"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
 </dialog>
+<dialog id="tfeed" aria-label="Trailer feed"><div class="fd-card"><div class="fd-bg"></div><div class="fd-vid"></div><div class="fd-touch"></div>
+  <div class="fd-info-box"><div class="fd-t"></div><div class="fd-m"></div></div>
+  <div class="fd-side"><div><button type="button" class="fd-star" aria-label="Next up">☆</button><small>Next up</small></div><div><button type="button" class="fd-log" aria-label="Log it">✓</button><small>Log</small></div><div><button type="button" class="fd-info" aria-label="Details">ⓘ</button><small>Details</small></div></div></div>
+  <div class="fd-top"><button type="button" class="fd-x">✕ Close</button><span class="fd-n"></span><button type="button" class="fd-mute" aria-label="Sound on or off">🔇</button></div>
+  <div class="fd-nav"><button type="button" class="fd-up" aria-label="Previous">▲</button><button type="button" class="fd-down" aria-label="Next">▼</button></div></dialog>
 <dialog id="vstore" aria-label="Walk the video store"><div class="vs-top"><button type="button" class="vs-x">✕ Leave the store</button><span>WATCHLOG VIDEO</span><span></span></div>
   <div class="vs-wrap"><div class="vs-map"></div></div>
   <div class="vs-hint">Arrow keys or WASD to walk · walk up to a shelf or the counter</div>
@@ -3311,6 +3385,7 @@ $("#stuck-search").onclick = () => { window.scrollTo({ top: 0, behavior: "smooth
 
 // ---------- Rendering ----------
 function render() {
+  try { renderPet(); } catch {}
   if (state.view !== "movies" && state.view !== "tv") { $("#libbar").hidden = true; libOpen = ""; }
   try { renderMosaic(); } catch {}
   const scope = curScope(), view = VIEWS[scope], all = view.items(), items = all.filter(matches(scope));
@@ -6242,7 +6317,7 @@ function ytScenes(y) {
   const hrs = Math.round(all.reduce((t, i) => t + (+titleMins(i) || 0), 0) / 60);
   const by = (arr, f) => { const c = new Map(); arr.forEach(i => { const k = f(i); if (k) c.set(k, (c.get(k) || 0) + 1); }); return [...c].sort((a, b) => b[1] - a[1])[0]; };
   const svc = by(all, i => i.on && !/theat|cinema/i.test(i.on) ? i.on : ""), th = all.filter(i => /theat|cinema/i.test(i.on || "")).length;
-  const genre = by(all, i => (detailOf(i).genres || i.genres || [])[0]);
+  const genre = by(all, i => { const d = detailOf(i); return (d.genres || d.g || i.genres || [])[0]; });
   const top = all.filter(i => Number.isFinite(i.rating) && posterOk(i.poster)).sort((a, b) => b.rating - a.rating || (b.date || 0) - (a.date || 0))
     .filter((i, k, a) => a.findIndex(j => likeKey(j) === likeKey(i)) === k).slice(0, 3);
   const posters = [...new Set(all.map(i => i.poster).filter(posterOk))].sort(() => Math.random() - .5).slice(0, 14);
@@ -6294,7 +6369,7 @@ function vsData() {
   const seenK = new Set(), titles = [];
   for (const i of [...movies, ...seasons]) { const k = likeKey(i); if (!seenK.has(k)) { seenK.add(k); titles.push(i); } }
   const by = new Map();
-  titles.forEach(i => { const g = (detailOf(i).genres || i.genres || [])[0]; if (!g) return; if (!by.has(g)) by.set(g, []); by.get(g).push(i); });
+  titles.forEach(i => { const dd = detailOf(i), g = (dd.genres || dd.g || i.genres || [])[0]; if (!g) return; if (!by.has(g)) by.set(g, []); by.get(g).push(i); });
   const genres = [...by].sort((a, b) => b[1].length - a[1].length).slice(0, 6)
     .map(([g, list]) => ({ g, list: list.sort((a, b) => (Number.isFinite(b.rating) ? b.rating : -1) - (Number.isFinite(a.rating) ? a.rating : -1) || (b.date || 0) - (a.date || 0)) }));
   const recent = [...movies, ...seasons].filter(i => i.date && posterOk(i.poster)).sort((a, b) => b.date - a.date).slice(0, 8);
@@ -6446,6 +6521,193 @@ function renderVsCard() {
   $("#vs-open").onclick = openStore;
 }
 
+// ---------- Trailer feed (To Watch): your list as a vertical, swipe-up feed of trailers ----------
+const fdDlg = $("#tfeed"); let fd = { list: [], i: 0 };
+const ytIdOf = url => { const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ""; };
+let twRowsNow = [];
+function fdShow(dir) {
+  const x = fd.list[fd.i]; if (!x) return;
+  const id = ytIdOf(detailOf(x).trailer), card = fdDlg.querySelector(".fd-card");
+  card.classList.remove("in-up", "in-down"); void card.offsetWidth; if (dir) card.classList.add(dir > 0 ? "in-up" : "in-down");
+  const muted = fd.muted !== false;
+  card.querySelector(".fd-vid").innerHTML = id ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0&modestbranding=1&controls=0&loop=1&playlist=${id}" allow="autoplay; encrypted-media" title="Trailer: ${esc(x.title)}"></iframe>` : "";
+  card.querySelector(".fd-bg").style.backgroundImage = posterOk(x.poster) ? `url("${String(x.poster).replace(/"/g, "%22")}")` : "none";
+  const mine = myServices(), svcs = (x.streaming || []).filter(s => mine.has(s.toLowerCase()));
+  card.querySelector(".fd-t").textContent = x.title;
+  card.querySelector(".fd-m").textContent = [x.year, x.type === "TV" ? "TV" : x.runtime ? fmtRuntime(x) : "", (svcs.length ? svcs : x.streaming || []).slice(0, 2).join(", ")].filter(Boolean).join(" · ");
+  const st = fdDlg.querySelector(".fd-star"); st.textContent = x.next ? "★" : "☆"; st.classList.toggle("on", !!x.next);
+  fdDlg.querySelector(".fd-mute").textContent = muted ? "🔇" : "🔊";
+  fdDlg.querySelector(".fd-n").textContent = `${fd.i + 1} / ${fd.list.length}`;
+}
+function fdGo(d) { if (fd.list.length < 2) return; fd.i = (fd.i + d + fd.list.length) % fd.list.length; fdShow(d); }
+function openFeed() {
+  fd.list = (twRowsNow.length ? twRowsNow : towatch).filter(i => !i.hdr && ytIdOf(detailOf(i).trailer)); fd.i = 0;
+  if (!fd.list.length) { alertBox("None of the titles in this view have a trailer on file yet."); return; }
+  fdDlg.showModal(); fdShow(0);
+}
+fdDlg.querySelector(".fd-x").onclick = () => fdDlg.close();
+fdDlg.addEventListener("close", () => { fdDlg.querySelector(".fd-vid").innerHTML = ""; });
+fdDlg.querySelector(".fd-up").onclick = () => fdGo(-1);
+fdDlg.querySelector(".fd-down").onclick = () => fdGo(1);
+fdDlg.querySelector(".fd-mute").onclick = () => { fd.muted = fd.muted === false; fdShow(0); };
+fdDlg.querySelector(".fd-star").onclick = e => { const x = fd.list[fd.i]; if (x) toggleNext(x, e.currentTarget); };
+fdDlg.querySelector(".fd-log").onclick = () => { const x = fd.list[fd.i]; if (!x) return; fdDlg.close(); openWatched(x); };
+fdDlg.querySelector(".fd-info").onclick = () => { const x = fd.list[fd.i]; if (!x) return; fdDlg.close(); openDetail(x); };
+document.addEventListener("keydown", e => {
+  if (!fdDlg.open || [...document.querySelectorAll("dialog[open]")].some(d => d !== fdDlg)) return;
+  if (e.key === "ArrowDown" || e.key === "j" || e.key === " ") { e.preventDefault(); fdGo(1); }
+  else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); fdGo(-1); }
+  else if (e.key === "m" || e.key === "M") fdDlg.querySelector(".fd-mute").click();
+});
+(() => {       // swipe up / down (the video itself can't take touches: a clear layer sits on top of it)
+  let y0 = null;
+  fdDlg.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
+  fdDlg.addEventListener("touchend", e => { if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; if (Math.abs(dy) > 50) fdGo(dy < 0 ? 1 : -1); });
+  fdDlg.addEventListener("wheel", e => { if (Math.abs(e.deltaY) < 30 || fd.wheelT > Date.now()) return; fd.wheelT = Date.now() + 600; fdGo(e.deltaY > 0 ? 1 : -1); }, { passive: true });
+  let lastTap = 0;
+  fdDlg.querySelector(".fd-touch").addEventListener("click", () => { const now = Date.now(); if (now - lastTap < 300) { fdDlg.querySelector(".fd-star").click(); lastTap = 0; } else lastTap = now; });
+})();
+
+// ---------- Fits tonight (To Watch, evenings): what finishes before your bedtime ----------
+const bedtimeGet = () => { try { return localStorage.getItem("watchlog-bedtime") || "00:00"; } catch { return "00:00"; } };
+function minsLeftTonight() {
+  const now = new Date(), [h, m] = bedtimeGet().split(":").map(Number), bed = new Date(now);
+  bed.setHours(h, m, 0, 0); if (bed <= now) bed.setDate(bed.getDate() + 1);
+  return { left: Math.round((bed - now) / 60000), bed };
+}
+function renderFitsTonight(rows) {
+  const el = $("#tw-fits"), hr = new Date().getHours(), { left, bed } = minsLeftTonight();
+  el.hidden = !(hr >= 17 || hr < 3) || left < 25 || left > 7 * 60 || !!$("#tw-search").value.trim();
+  if (el.hidden) return;
+  const epMins = i => +detailOf(i).ep_runtime || +i.runtime || 0;
+  const mv = rows.filter(i => !i.hdr && i.type === "Movie" && +i.runtime && +i.runtime <= left).sort((a, b) => (b.next - a.next) || (b.runtime - a.runtime));
+  const tv = rows.filter(i => !i.hdr && i.type === "TV" && epMins(i) && epMins(i) <= left).sort((a, b) => (b.next - a.next) || epMins(b) - epMins(a));
+  if (!mv.length && !tv.length) { el.hidden = true; return; }
+  const done = m => new Date(Date.now() + m * 60000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const hm = m => `${m >= 60 ? Math.floor(m / 60) + "h " : ""}${m % 60}m`, bedT = bed.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const pick = [...mv.slice(0, 6), ...tv.slice(0, 4)];
+  el.innerHTML = `<div class="ft-card"><div class="ft-h"><b>⏰ ${hm(left)} until ${bedT}</b><span>${fmt(mv.length)} movie${mv.length === 1 ? "" : "s"} and ${fmt(tv.length)} show${tv.length === 1 ? "" : "s"} fit tonight</span>
+      <button type="button" class="link ft-bed" title="Change your bedtime">Bedtime ${bedT}</button></div>
+    <div class="ft-row">${pick.map(i => { const m = i.type === "TV" ? epMins(i) : +i.runtime;
+      return `<button type="button" class="ft-t" ${openAttrs(i)}>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="ph">${esc(i.title)}</span>`}
+        <span class="ft-n">${esc(i.title)}</span><small>${i.type === "TV" ? `1 ep · ${hm(m)}` : `${hm(m)} · done ${done(m)}`}</small></button>`; }).join("")}</div></div>`;
+  el.querySelector(".ft-bed").onclick = () => { const v = prompt("What time is bedtime? (like 23:30 or 00:00)", bedtimeGet()); if (v && /^\d{1,2}:\d{2}$/.test(v.trim())) { try { localStorage.setItem("watchlog-bedtime", v.trim().padStart(5, "0")); } catch {} renderToWatch(); } };
+}
+
+// ---------- Weather picks (To Watch): Chicago's weather from Open-Meteo (free, no key), cached 30 minutes ----------
+const WX_KEY = "watchlog-wx", WX_LAT = 41.88, WX_LON = -87.63, WX_PLACE = "Chicago";
+let wxNow = null, wxState = "";
+function wxKind(c) { return [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(c) ? "rain" : [71, 73, 75, 77, 85, 86].includes(c) ? "snow" : [45, 48].includes(c) ? "fog" : c <= 1 ? "clear" : "cloudy"; }
+async function wxLoad() {
+  if (wxState) return; wxState = "loading";
+  loadXGenres().then(() => { if (wxNow && state.view === "towatch") renderWxPicks(twRowsNow); });
+  try { const c = JSON.parse(localStorage.getItem(WX_KEY) || "null"); if (c && Date.now() - c.t < 30 * 60000) { wxNow = c.w; wxState = "done"; return wxAfter(); } } catch {}
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${WX_LAT}&longitude=${WX_LON}&current=temperature_2m,weather_code,is_day&temperature_unit=fahrenheit`);
+    const j = await r.json(), cur = j.current || {};
+    wxNow = { temp: Math.round(cur.temperature_2m), code: cur.weather_code, day: !!cur.is_day };
+    try { localStorage.setItem(WX_KEY, JSON.stringify({ t: Date.now(), w: wxNow })); } catch {}
+  } catch { wxNow = null; }
+  wxState = "done"; wxAfter();
+}
+let xGenres = null;
+function loadXGenres() {
+  if (xGenres) return Promise.resolve();
+  return fetchText("data/genres.json").then(t => { try { xGenres = JSON.parse(t || "{}") || {}; } catch { xGenres = {}; } }).catch(() => { xGenres = {}; });
+}
+function wxGenresOf(i) {
+  const d = detailOf(i), own = d.genres || d.g || i.genres;
+  if (own && own.length) return own;
+  const k = `${isTVItem(i) ? "tv" : "movie"}:${i.tmdb}`;
+  if (xGenres && xGenres[k]) return xGenres[k];
+  if (i.because && i.because.length) {                 // Discover: borrow from the titles it was suggested because of
+    const seeds = i.because.map(t => [...movies, ...seasons].find(m => normTitle(m.title) === normTitle(t))).filter(Boolean);
+    return [...new Set(seeds.flatMap(m => { const dd = detailOf(m); return dd.genres || dd.g || m.genres || []; }))];
+  }
+  return [];
+}
+function wxAfter() { applyWxFx(); if (state.view === "towatch") renderWxPicks(twRowsNow); }
+function renderWxPicks(rows) {
+  const el = $("#tw-wx");
+  if (!wxNow) { el.hidden = true; if (!wxState) wxLoad(); return; }
+  const k = wxKind(wxNow.code), hot = wxNow.temp >= 80 && !["rain", "snow"].includes(k), night = !wxNow.day;
+  const g = i => wxGenresOf(i).join(" ");
+  const COZY = /Drama|Mystery|Romance|Animation|Family|Crime|Fantasy|History/, LIGHT = /Comedy|Action|Adventure|Music|Animation/;
+  let line, fit;
+  if (k === "snow") { line = "Snowed in? Settle into a long one"; fit = i => COZY.test(g(i)) || +i.runtime >= 120; }
+  else if (k === "rain") { line = `Cozy picks for a rainy ${night ? "night" : "day"}`; fit = i => COZY.test(g(i)); }
+  else if (hot) { line = "Too hot to think: light and short"; fit = i => LIGHT.test(g(i)) && (!+i.runtime || +i.runtime <= 110); }
+  else if (k === "fog") { line = "Foggy out: something mysterious"; fit = i => /Mystery|Thriller|Horror|Crime/.test(g(i)); }
+  else { line = night ? "Clear night: crowd-pleasers" : "Nice out: save these for tonight"; fit = i => { const d = detailOf(i); return i.next || parseFloat(d.rt) >= 85 || +d.mc >= 75 || +i.tmdbRating >= 7.5 || (i.kind === "suggest" && i.because.length >= 2); }; }
+  const pick = rows.filter(i => !i.hdr && fit(i)).sort((a, b) => (b.next - a.next) || Math.random() - .5).slice(0, 8);
+  // Something new: Discover picks and New this week arrivals on your services that fit the weather (whether or not they're on To Watch)
+  const mine = myServices(), onMine = i => (i.streaming || []).some(sv => mine.has(String(sv).toLowerCase())) || (i.newOn || []).some(sv => mine.has(String(sv).toLowerCase()));
+  const seenK = new Set(pick.map(i => normTitle(i.title)));
+  const fresh = [...visibleSuggestions(), ...visibleArrivals()].filter(i => (!mine.size || onMine(i)) && fit(i) && !seenK.has(normTitle(i.title)) && (seenK.add(normTitle(i.title)), true))
+    .sort(() => Math.random() - .5).slice(0, 8);
+  el.hidden = pick.length + fresh.length < 2 || !!$("#tw-search").value.trim();
+  if (el.hidden) return;
+  const ic = { rain: "🌧", snow: "❄️", fog: "🌫", clear: night ? "🌙" : "☀️", cloudy: "☁️" }[k];
+  el.innerHTML = `<div class="wx-card wx-${k}"><div class="wx-h"><span class="wx-ic">${ic}</span><b>${wxNow.temp}°</b><span>${esc(WX_PLACE)}</span><span class="wx-l">${esc(line)}</span></div>
+    ${pick.length ? `<div class="wx-sub">From your To Watch</div><div class="ft-row">${pick.map(i => `<button type="button" class="ft-t" ${openAttrs(i)}>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="ph">${esc(i.title)}</span>`}<span class="ft-n">${esc(i.title)}</span></button>`).join("")}</div>` : ""}
+    ${fresh.length ? `<div class="wx-sub">Something new on your services</div><div class="ft-row">${fresh.map(i => `<div class="ft-t wx-new"><button type="button" class="ft-p" ${openAttrs(i)}>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="ph">${esc(i.title)}</span>`}<span class="ft-n">${esc(i.title)}</span></button>
+        ${slug ? `<button type="button" class="wx-add" ${i.kind === "suggest" ? `data-wxsg="${esc(i.tmdb)}"` : `data-wxar="${esc(i.key)}"`}>＋ To Watch</button>` : ""}</div>`).join("")}</div>` : ""}</div>`;
+  el.querySelectorAll("[data-wxsg]").forEach(b => b.onclick = () => actOnSuggestion(b.dataset.wxsg, "add", b));
+  el.querySelectorAll("[data-wxar]").forEach(b => b.onclick = () => actOnArrival(b.dataset.wxar, "add", b));
+}
+const wxFxOn = () => { try { return localStorage.getItem("watchlog-wxfx") === "1"; } catch { return false; } };
+function applyWxFx() {
+  document.querySelector(".wx-fx")?.remove();
+  if (!wxFxOn() || !wxNow || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const k = wxKind(wxNow.code); if (k !== "rain" && k !== "snow") return;
+  const fx = document.createElement("div"); fx.className = `wx-fx ${k}`; fx.setAttribute("aria-hidden", "true");
+  fx.innerHTML = Array.from({ length: k === "snow" ? 45 : 70 }, () => `<i style="left:${(Math.random() * 100).toFixed(1)}%;animation-duration:${(k === "snow" ? 6 + Math.random() * 6 : .7 + Math.random() * .6).toFixed(2)}s;animation-delay:-${(Math.random() * 8).toFixed(2)}s"></i>`).join("");
+  document.body.append(fx);
+}
+$("#set-wxfx").checked = wxFxOn();
+$("#set-wxfx").onchange = e => { try { localStorage.setItem("watchlog-wxfx", e.target.checked ? "1" : "0"); } catch {} if (e.target.checked && !wxNow) wxLoad(); else applyWxFx(); };
+if (wxFxOn()) setTimeout(wxLoad, 3000);
+
+// ---------- Popcorn pet: fills up as you log, gets stale when you don't ----------
+const petOn = () => { try { return localStorage.getItem("watchlog-pet") !== "0"; } catch { return true; } };
+const PET_MOODS = [["😢", "stale", "It's been over a week… I'm all stale."], ["😐", "peckish", "It's been a few days… I'm getting a little stale."],
+  ["🙂", "content", "Fresh popcorn. Thanks!"], ["😄", "happy", "What a week! I'm popping!"], ["🤩", "overflowing", "That one was special. I'm overflowing!"]];
+function petLevel() {
+  const logs = [...movies, ...seasons].map(i => i.date).filter(d => d instanceof Date && !isNaN(d));
+  const last = logs.length ? Math.max(...logs) : 0, days = (Date.now() - last) / 86400000, week = logs.filter(d => Date.now() - d < 7 * 86400000).length;
+  let boost = 0; try { boost = +localStorage.getItem("watchlog-pet-boost") || 0; } catch {}
+  if (Date.now() < boost) return 4;
+  return days > 7 ? 0 : days > 3 ? 1 : week >= 3 ? 3 : 2;
+}
+function renderPet(bounce) {
+  let el = $("#pet");
+  if (!petOn() || !movies.length && !seasons.length) { if (el) el.hidden = true; return; }
+  if (!el) {
+    el = document.createElement("button"); el.type = "button"; el.id = "pet"; el.className = "pet"; el.setAttribute("aria-label", "Popcorn pet");
+    el.innerHTML = `<span class="pt-corn"></span><span class="pt-cup"></span><span class="pt-face"></span><span class="pt-bub" hidden></span>`;
+    document.body.append(el);
+    el.onclick = () => petSay();
+  }
+  el.hidden = false;
+  const lv = petLevel(), [face, mood] = PET_MOODS[lv];
+  el.dataset.lv = lv; el.querySelector(".pt-face").textContent = face; el.title = `Popcorn pet · ${mood}`;
+  const corn = el.querySelector(".pt-corn"), n = 3 + lv * 3;
+  if (corn.childElementCount !== n) corn.innerHTML = Array.from({ length: n }, (_, k) => `<i style="left:${(k * 37) % 70}%;bottom:${(k * 23) % (6 + lv * 7)}px"></i>`).join("");
+  if (bounce) { el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); petSay(); }
+}
+function petSay() {
+  const el = $("#pet"); if (!el) return;
+  const b = el.querySelector(".pt-bub"); b.textContent = PET_MOODS[+el.dataset.lv || 0][2]; b.hidden = false;
+  clearTimeout(petSay.t); petSay.t = setTimeout(() => { b.hidden = true; }, 3500);
+}
+function petCheer(stub) {          // a log just went in: big cheer for a theater trip or 5 stars
+  if (stub && (stub.theater || +stub.rating >= 10)) { try { localStorage.setItem("watchlog-pet-boost", String(Date.now() + 86400000)); } catch {} }
+  setTimeout(() => renderPet(true), 600);
+}
+$("#set-pet").checked = petOn();
+$("#set-pet").onchange = e => { try { localStorage.setItem("watchlog-pet", e.target.checked ? "1" : "0"); } catch {} renderPet(); };
+
+$("#feed-btn").onclick = openFeed;
 // ---------- Seasons seen (Seen it TV shows) ----------
 // hidden.json keeps which seasons you saw ("seasons") and how many the show has ("of", from TMDB).
 const ssRange = ss => { const a = [...ss].sort((x, y) => x - y), out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(i === j ? `${a[i]}` : `${a[i]}–${a[j]}`); i = j; } return out.join(", "); };
@@ -7324,6 +7586,7 @@ function renderToWatch() {
   $("#pz-tw").hidden = !wall;
   $("#towatch").classList.toggle("posters", wall); $("#towatch").classList.toggle("cal", cal); g.hidden = !wall; $("#tw-cal").hidden = !cal;
   document.querySelectorAll("[data-twlook]").forEach(b => b.setAttribute("aria-selected", String(look === b.dataset.twlook)));
+  twRowsNow = rows.filter(i => !i.hdr); renderFitsTonight(twRowsNow); renderWxPicks(twRowsNow);
   if (cal) { renderTwCal(rows, q); return; }
   if (aisle) { renderTwAisle(rows, info); return; }
   if (!wall) return;
@@ -8812,7 +9075,7 @@ async function submitIssue(title, label, fields, describe, opts = {}) {
     || (/^Finish (movie|TV): /.test(title) && /^(Stopped|Dropped)$/.test(field("Outcome") || ""));
   const stub = !bye && !opts.undo && ticketFor(title, field);   // a log (with a date): ticket stub instead of the GIF
   const celebrate = !stub && (bye || /^Add (movie|TV|to watch): /.test(title));   // not for finishing normally, or edits
-  if (stub) { const rw = /^Rewatch$/i.test(field("Watch Status") || ""); if (rw) rewindFx(); stub.theater ? showTicket(stub) : showVcr(stub, rw); }
+  if (stub) { const rw = /^Rewatch$/i.test(field("Watch Status") || ""); if (rw) rewindFx(); stub.theater ? showTicket(stub) : showVcr(stub, rw); petCheer(stub); }
   else if (celebrate && !opts.undo) justAdded(bye);              // right away, while it saves
   let issue;
   try {
