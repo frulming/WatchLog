@@ -17855,6 +17855,75 @@
 "Michael McGrale"
 ]
 },
+"tt32820897": {
+"awards": "12 wins & 10 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/1RgPyOhN4DRs225BGTlHJqCudII.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 20000000,
+"o": 1,
+"r": "2025-07-18",
+"u": 136950340,
+"w": 793594078
+},
+"cast": [
+"Natsuki Hanae",
+"Takahiro Sakurai",
+"Akira Ishida",
+"Hiro Shimono",
+"Yoshimasa Hosoya",
+"Saori Hayami",
+"Mamoru Miyano",
+"Reina Ueda"
+],
+"collection": {
+"id": 925155,
+"name": "Demon Slayer: Kimetsu no Yaiba Collection"
+},
+"country": "Japan",
+"crew": [
+"Haruo Sotozaki"
+],
+"fetched": "2026-12-23",
+"g": [
+"Animation",
+"Action",
+"Fantasy",
+"Drama",
+"Horror"
+],
+"keywords": [
+"friendship",
+"supernatural",
+"sequel",
+"based on manga",
+"battle",
+"demon",
+"shounen",
+"anime",
+"brother sister relationship",
+"taisho period",
+"trilogy"
+],
+"lang": "ja",
+"mc": "67",
+"original": "劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来",
+"plot": "The Demon Slayer Corps are drawn into the Infinity Castle, where Tanjiro, Nezuko, and the Hashira face terrifying Upper Rank demons in a desperate fight as the final battle against Muzan Kibutsuji begins.",
+"rated": "R",
+"rel_v": 1,
+"released": "2025-07-18",
+"rt": "98%",
+"runtime": 156,
+"tagline": "It's time to have some fun.",
+"tmdb": "movie/1311031",
+"trailer": "https://www.youtube.com/watch?v=EpAlHmuA2YM",
+"us_rel": "2025-09-12",
+"v": 4,
+"writers": [
+"Hikaru Kondou",
+"Koyoharu Gotouge"
+]
+},
 "tt33021990": {
 "backdrop": "https://image.tmdb.org/t/p/w780/kEhka30yogwEZcQCq0atXHzgVLe.jpg",
 "cast": [

@@ -1991,6 +1991,36 @@
 }
 ]
 },
+"925155": {
+"fetched": "2026-12-23",
+"name": "Demon Slayer: Kimetsu no Yaiba Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/h8Rb9gBr48ODIwYUttZNYeMWeUU.jpg",
+"title": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
+"tmdb": "635302",
+"year": "2020"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg",
+"title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+"tmdb": "1311031",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/8uYxx23KyDnbDkA3eQSNECVeOiS.jpg",
+"title": "Demon Slayer: Kimetsu no Yaiba - Infinity Castle 2",
+"tmdb": "1311034",
+"year": ""
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3EaopzAsyFKG83oneIzTYKlggPe.jpg",
+"title": "Demon Slayer: Kimetsu no Yaiba - Infinity Castle 3",
+"tmdb": "1311035",
+"year": ""
+}
+]
+},
 "931431": {
 "fetched": "2026-12-07",
 "name": "Mortal Kombat (Reboot) Collection",
