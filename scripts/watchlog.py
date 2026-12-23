@@ -155,10 +155,21 @@ def parse_status(raw):
     return s
 
 
+TMDB_LINK_RE = re.compile(r"themoviedb\.org/(movie|tv)/(\d+)|^\s*tmdb[:\s]*(movie|tv)[/:](\d+)\s*$", re.I)
+
+
+def parse_tmdb_link(raw):
+    """'https://www.themoviedb.org/movie/1235336-…' (or 'tmdb:movie:1235336') → 'movie/1235336', else ""."""
+    m = TMDB_LINK_RE.search(raw or "")
+    return f"{(m.group(1) or m.group(3)).lower()}/{m.group(2) or m.group(4)}" if m else ""
+
+
 def parse_imdb(raw):
     raw = (raw or "").strip()
     if not raw:
         return ""
+    if parse_tmdb_link(raw):
+        raise Problem("A TMDB link works here only when the entry already has an IMDb link: edit the entry and paste it there.")
     m = re.search(r"tt\d{5,}", raw)
     if not m:
         raise Problem(f"That IMDb link doesn't look right (got '{raw}'). It should contain an ID like tt0111161.")
@@ -612,6 +623,17 @@ def edit_movie(form):
     status = parse_status(form.get("Watch Status", ""))
     watched = parse_date(form.get("Date Watched", ""), "Date Watched")   # blank stays blank (undated 2026 movies)
     country = form.get("Country of Origin", "")
+    tlink = parse_tmdb_link(form.get("IMDb Link", ""))
+    if tlink:                                             # TMDB link: keep the IMDb ID, point it at that TMDB entry
+        if not re.fullmatch(r"tt\d+", old[6] or ""):
+            raise Problem("This entry has no IMDb link yet, so a TMDB link has nothing to attach to. Paste the IMDb link first.")
+        link_tmdb(old[6], tlink)
+        poster = tmdb_poster(old[6]) or old[7] or "-"
+        rows[i] = [name, year if year is not None else old[1], decade_of(year if year is not None else int(old[1])), rating, country or old[4], status, old[6], poster,
+                   watched.isoformat() if watched else ""] + list(old[9:14]) + list(old[14:16]) + [my_note(form, old[M_NOTE]), my_on(form, old[M_ON])]
+        write_csv(MOVIES_CSV, MOVIE_HEADER, rows)
+        return (f"✅ Linked **{name}** to TMDB ({tlink}). " + ("Its poster is in. " if poster.startswith("http") else "TMDB has no poster for it yet. ")
+                + "Details and poster choices come with the next Refresh streaming info.")
     imdb_id = parse_imdb(form.get("IMDb Link", ""))
 
     imdb, poster, match = old[6], old[7], None
@@ -676,6 +698,12 @@ def edit_tv(form):
             raise Problem(f"Finish Date ({finish}) is before Start Date ({start}).")
         rating = parse_rating(form.get("Rating", ""), required=(state == "Finished"))
     country = form.get("Country of Origin", "")
+    tlink = parse_tmdb_link(form.get("IMDb Link", ""))
+    if tlink:                                             # TMDB link: keep the IMDb ID, point it at that TMDB entry (poster fills on refresh)
+        if not re.fullmatch(r"tt\d+", old[9] or ""):
+            raise Problem("This entry has no IMDb link yet, so a TMDB link has nothing to attach to. Paste the IMDb link first.")
+        link_tmdb(old[9], tlink)
+        form = {**form, "IMDb Link": old[9]}
     imdb_id = parse_imdb(form.get("IMDb Link", ""))
     if state == "Watching" and any(j != i and same_show(r[0], show) and r[1] == str(season) and r[4] == "Watching" for j, r in enumerate(rows)):
         raise Problem(f"You're already watching {show} season {season} in another entry.")
@@ -724,6 +752,15 @@ def tmdb(path, **params):
         headers["Authorization"] = f"Bearer {TMDB_KEY}"
     else:                                               # v3 "API key"
         params["api_key"] = TMDB_KEY
+    m = re.fullmatch(r"/find/(tt\d+)", path)
+    if m and params.get("external_source") == "imdb_id":
+        ref = tmdb_links().get(m.group(1))
+        if ref:                                           # you linked this IMDb ID to a TMDB entry by hand: answer with that entry
+            kind, tid = ref.split("/")
+            obj = tmdb(f"/{kind}/{tid}") or {}
+            if obj.get("id"):
+                obj.setdefault("media_type", kind)
+                return {"movie_results": [obj] if kind == "movie" else [], "tv_results": [obj] if kind == "tv" else []}
     url = f"https://api.themoviedb.org/3{path}?" + urllib.parse.urlencode(params)
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=15) as r:
@@ -731,6 +768,35 @@ def tmdb(path, **params):
     except Exception as e:
         print(f"TMDB request failed ({path}): {e}", file=sys.stderr)
         return None
+
+
+_TMDB_LINKS = None
+
+
+def tmdb_links():
+    """IMDb ID → "movie/123" for titles TMDB doesn't connect to their IMDb ID (set by pasting a TMDB link in Edit)."""
+    global _TMDB_LINKS
+    if _TMDB_LINKS is None:
+        try:
+            _TMDB_LINKS = dict(load_settings().get("tmdb_links") or {})
+        except Exception:
+            _TMDB_LINKS = {}
+    return _TMDB_LINKS
+
+
+def link_tmdb(imdb_id, ref, details_key=None):
+    """Remember that imdb_id is TMDB's `ref`, and queue its details for the next refresh (a stub with the TMDB ref,
+    so Change poster can already ask for poster choices)."""
+    global _TMDB_LINKS
+    settings = load_settings()
+    settings.setdefault("tmdb_links", {})[imdb_id] = ref
+    save_settings(settings)
+    _TMDB_LINKS = dict(settings["tmdb_links"])
+    k = details_key or imdb_id
+    store = load_json(DETAILS_JSON) or {}
+    store[k] = {"tmdb": ref}
+    with open(DETAILS_JSON, "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, separators=(",", ":"))
 
 
 def tmdb_find(title, typ, year=None, imdb_id="", tmdb_id=""):
