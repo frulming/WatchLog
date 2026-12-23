@@ -1846,6 +1846,35 @@
   body.vhs-covers :is(.vt-out, .qa-on) .vt-reel { animation: vtspin 1.4s linear infinite; }
   @keyframes vtspin { to { transform: rotate(360deg); } }
   body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
+  /* Backlog boss fight */
+  #bossfight { width: min(680px, 96vw); max-width: none; padding: 0; border: 4px solid #000; border-radius: 0; background: #000; color: #fff; box-shadow: 0 0 0 4px #fff, 0 20px 60px rgba(0,0,0,.7); }
+  #bossfight::backdrop { background: rgba(0,0,0,.8); }
+  .bf-arena { position: relative; height: min(440px, 70vh); overflow: hidden; font-family: ui-monospace, Menlo, monospace;
+    background: linear-gradient(#1a1030, #2a1a40 62%, #3a2410 62%, #2a1a0a); image-rendering: pixelated; }
+  .bf-arena.angry { background: linear-gradient(#3a0a14, #5a1020 62%, #3a2410 62%, #2a1a0a); }
+  .bf-arena.power .bf-boss { filter: drop-shadow(0 0 12px #b06aff); }
+  .bf-hud { position: absolute; left: 14px; right: 14px; top: 12px; z-index: 2; }
+  .bf-top { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .1em; color: #FAC775; }
+  .bf-hp { height: 14px; background: #3a0a0a; border: 2px solid #000; box-shadow: 0 0 0 2px #fff; margin-top: 6px; position: relative; }
+  .bf-hp b { position: absolute; left: 0; top: 0; bottom: 0; background: #fff; }
+  .bf-hp i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#ff5a4a, #c0201a); }
+  .bf-arena.angry .bf-hp i { background: linear-gradient(#ffb020, #d06000); }
+  .bf-boss { position: absolute; left: 50%; top: 20%; width: min(240px, 44vw); transform: translateX(-50%); shape-rendering: crispEdges; animation: bf-idle 1.6s steps(2) infinite; }
+  .bf-arena.angry .bf-boss { animation-duration: .7s; } .bf-arena.dead .bf-boss { animation: bf-die 1.2s forwards; }
+  @keyframes bf-idle { 50% { transform: translate(-50%, -4px); } }
+  @keyframes bf-die { to { transform: translate(-50%, 40px) scale(.6); opacity: 0; filter: brightness(4); } }
+  .bf-boss.hit { animation: bf-hit .5s steps(2); }
+  @keyframes bf-hit { 0%, 50% { filter: brightness(3); transform: translate(calc(-50% - 8px), 0); } 25%, 75% { transform: translate(calc(-50% + 8px), 0); } 100% { filter: none; } }
+  .bf-dmg { position: absolute; left: 50%; top: 26%; font-size: 30px; font-weight: 800; color: #FAC775; text-shadow: 3px 3px 0 #000; opacity: 0; pointer-events: none; }
+  .bf-dmg.go { animation: bf-dm 1.3s ease-out; } @keyframes bf-dm { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -70px); } }
+  .bf-me { position: absolute; left: 12%; bottom: 18%; width: 28px; height: 38px; background: #378ADD; border-radius: 6px 6px 2px 2px; }
+  .bf-me::before { content: ""; position: absolute; left: 5px; top: -18px; width: 18px; height: 18px; background: #f0c090; border-radius: 3px; }
+  .bf-box { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; background: #000; border: 3px solid #fff; padding: 10px 12px; min-height: 40px; font-size: 13px; line-height: 1.45; }
+  .bf-stats { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: #aaa; margin-top: 6px; }
+  .bf-x { position: absolute; right: 12px; top: 52px; z-index: 3; font: 12px ui-monospace, monospace; background: #000; color: #fff; border: 2px solid #fff; padding: 3px 8px; cursor: pointer; }
+  .bf-arena.dead::after { content: "VICTORY!"; position: absolute; left: 0; right: 0; top: 40%; text-align: center; font: 800 44px ui-monospace, monospace; color: #FAC775; text-shadow: 4px 4px 0 #000; }
+  @media (prefers-reduced-motion: reduce) { .bf-boss, .bf-boss.hit { animation: none; } }
+
   /* Hover previews: rest on a poster and its trailer plays muted inside the frame (computer only) */
   .hp { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #000; opacity: 0; transition: opacity .45s; pointer-events: none; border-radius: inherit; }
   .hp.on { opacity: 1; }
@@ -1904,21 +1933,6 @@
   .wx-fx.snow i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.75); animation-name: wxs; }
   @keyframes wxr { to { transform: translateY(110vh); } } @keyframes wxs { to { transform: translate(40px, 110vh); } }
 
-  /* Popcorn pet (bottom-left corner) */
-  .pet { position: fixed; left: 14px; bottom: 14px; z-index: 880; width: 46px; height: 58px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .pet[hidden] { display: none; }
-  .pt-cup { position: absolute; left: 4px; bottom: 0; width: 38px; height: 40px; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); background: repeating-linear-gradient(90deg, #E24B4A 0 7px, #fff 7px 14px); }
-  .pt-corn { position: absolute; left: 1px; right: 1px; bottom: 36px; height: 26px; }
-  .pt-corn i { position: absolute; width: 11px; height: 10px; border-radius: 50%; background: #FFF3D6; box-shadow: inset -2px -2px 0 #F5D58A; }
-  .pt-face { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: 16px; line-height: 1; filter: drop-shadow(0 1px 0 #fff); }
-  .pt-bub { position: absolute; left: 52px; bottom: 26px; width: max-content; max-width: 200px; background: #fff; color: #111; border-radius: 10px; padding: 7px 10px; font-size: 12px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
-  .pt-bub::after { content: ""; position: absolute; left: -6px; bottom: 10px; border: 6px solid transparent; border-right-color: #fff; border-left: 0; }
-  .pet[data-lv="0"] { filter: saturate(.4) brightness(.85); } .pet[data-lv="0"] .pt-corn { opacity: .6; }
-  .pet.hop { animation: pt-hop .6s cubic-bezier(.3,1.6,.5,1); } @keyframes pt-hop { 40% { transform: translateY(-14px) rotate(-6deg); } }
-  .pet[data-lv="4"] .pt-corn i { animation: pt-pop 1.2s ease-in-out infinite alternate; } @keyframes pt-pop { to { transform: translateY(-3px); } }
-  @media (max-width: 760px) { .pet { bottom: calc(76px + env(safe-area-inset-bottom)); left: 8px; transform: scale(.85); transform-origin: bottom left; } }
-  @media (prefers-reduced-motion: reduce) { .pet.hop, .pet .pt-corn i { animation: none; } }
-  body.bit8 .pet { display: none; }
 
   /* Service logo badge (bottom-left of posters): where it streams (To Watch, Discover, Leaving…) or where you watched it (Movies / TV) */
   .svc-b { position: absolute; left: 6px; bottom: 6px; z-index: 2; display: flex; gap: 3px; align-items: center; pointer-events: none; }
@@ -2071,6 +2085,7 @@
   #ytrailer.done .yt-acts { opacity: 1; }
   .yt-acts button, .yt-x { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
   .yt-x { position: absolute; z-index: 4; top: calc(9vh + 12px); right: 16px; padding: 6px 12px; }
+  .yt-voice { position: absolute; z-index: 4; top: calc(9vh + 12px); left: 16px; font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .yt-grain { animation: none; } }
 
   /* Rate them all (Unrated): full screen, one poster at a time, batched saves */
@@ -2460,7 +2475,7 @@
 
   <section class="card" id="towatch" hidden>
     <div class="card-head"><div><h2 id="tw-title">To Watch</h2><p class="note" id="tw-note"></p></div>
-      <div class="tw-acts" style="gap:8px"><button class="btn ghost" type="button" id="feed-btn" title="Swipe through trailers from this list">📱 Trailer feed</button><button class="btn pick-btn" type="button" id="pick-btn" title="Pick something at random from your list">🎲 Pick for me</button>
+      <div class="tw-acts" style="gap:8px"><button class="btn ghost" type="button" id="boss-btn" title="Your To Watch list as a boss to defeat">⚔ Boss</button><button class="btn ghost" type="button" id="feed-btn" title="Swipe through trailers from this list">📱 Trailer feed</button><button class="btn pick-btn" type="button" id="pick-btn" title="Pick something at random from your list">🎲 Pick for me</button>
       <button class="btn ghost" type="button" id="my-services-btn" hidden>My services</button></div></div>
     <div id="tw-fits" hidden></div>
     <div id="tw-inf" hidden></div>
@@ -2600,7 +2615,6 @@
     <label class="set-row set-static" for="set-rental"><span class="ic" aria-hidden="true">📼</span><span class="st">Rental case details<small>The details panel looks like a 90s video store rental case</small></span><input type="checkbox" id="set-rental"></label>
     <label class="set-row set-static" for="set-crt"><span class="ic" aria-hidden="true">📺</span><span class="st">CRT TV mode<small>The whole site on an old curved TV: scanlines, glow and a power-on flash</small></span><input type="checkbox" id="set-crt"></label>
     <label class="set-row set-static" for="set-wxfx"><span class="ic" aria-hidden="true">🌧</span><span class="st">Weather on the page<small>Rain or snow falls over the site when it's raining or snowing in Chicago</small></span><input type="checkbox" id="set-wxfx"></label>
-    <label class="set-row set-static" for="set-pet"><span class="ic" aria-hidden="true">🍿</span><span class="st">Popcorn pet<small>The little bucket in the corner that fills up when you log things</small></span><input type="checkbox" id="set-pet"></label>
     <label class="set-row set-static" for="set-hp"><span class="ic" aria-hidden="true">🎞</span><span class="st">Hover previews<small>Rest on a poster for a second and its trailer plays muted inside it (computer only)</small></span><input type="checkbox" id="set-hp"></label>
     <label class="set-row set-static" for="set-drive"><span class="ic" aria-hidden="true">🚗</span><span class="st">Drive-in trailers<small>Coming soon trailers play on a drive-in screen under the stars</small></span><input type="checkbox" id="set-drive"></label>
     <label class="set-row set-static" for="set-seasonal"><span class="ic" aria-hidden="true">❄️</span><span class="st">Seasonal touches<small>Snow in December, pumpkins in October, a warmer look after bedtime</small></span><input type="checkbox" id="set-seasonal"></label>
@@ -2617,7 +2631,13 @@
   <div class="vs-hint">Arrow keys or WASD to walk · walk up to a shelf or the counter</div>
   <div class="vs-pad" aria-label="Walk"><span></span><button type="button" data-dir="up" aria-label="Up">▲</button><span></span><button type="button" data-dir="left" aria-label="Left">◀</button><button type="button" class="a" aria-label="Use">A</button><button type="button" data-dir="right" aria-label="Right">▶</button><span></span><button type="button" data-dir="down" aria-label="Down">▼</button><span></span></div>
   <div class="vs-shelf" hidden></div></dialog>
-<dialog id="ytrailer" aria-label="Your year as a movie trailer"><div class="yt-stage"></div><button type="button" class="yt-x">✕ Close</button>
+<dialog id="bossfight" aria-label="Backlog boss fight"><div class="bf-arena">
+  <div class="bf-hud"><div class="bf-top"><span class="bf-name">THE BACKLOG</span><span class="bf-hpt"></span></div><div class="bf-hp"><b></b><i></i></div></div>
+  <button type="button" class="bf-x">✕ RUN</button>
+  <svg class="bf-boss" viewBox="0 0 30 26" aria-hidden="true"><rect x="6" y="4" width="18" height="16" fill="#5a2a8a"/><rect x="4" y="8" width="22" height="10" fill="#5a2a8a"/><rect x="8" y="2" width="4" height="4" fill="#7a3aaa"/><rect x="18" y="2" width="4" height="4" fill="#7a3aaa"/><rect x="9" y="9" width="4" height="4" fill="#fff"/><rect x="17" y="9" width="4" height="4" fill="#fff"/><rect x="10" y="10" width="2" height="2" fill="#E24B4A"/><rect x="18" y="10" width="2" height="2" fill="#E24B4A"/><rect x="10" y="15" width="10" height="2" fill="#1a0a2a"/><rect x="11" y="17" width="2" height="2" fill="#fff"/><rect x="17" y="17" width="2" height="2" fill="#fff"/><rect x="2" y="12" width="4" height="3" fill="#3a1a5a"/><rect x="24" y="12" width="4" height="3" fill="#3a1a5a"/><rect x="8" y="20" width="4" height="4" fill="#3a1a5a"/><rect x="18" y="20" width="4" height="4" fill="#3a1a5a"/><rect x="11" y="5" width="8" height="2" fill="#FAC775"/></svg>
+  <div class="bf-dmg"></div><div class="bf-me"></div>
+  <div class="bf-box"><div class="bf-log"></div><div class="bf-stats"></div></div></div></dialog>
+<dialog id="ytrailer" aria-label="Your year as a movie trailer"><div class="yt-stage"></div><button type="button" class="yt-x">✕ Close</button><button type="button" class="yt-voice" aria-pressed="false">🔇 Voice off</button>
   <div class="yt-acts"><button type="button" data-ytagain>↻ Play again</button></div></dialog>
 <dialog id="rateall" aria-label="Rate them all"><div class="ra-wrap">
   <div class="ra-top"><button type="button" class="ra-x" aria-label="Close">✕ Close</button><b style="color:#fff">Rate them all</b><span class="ra-count"></span></div>
@@ -3397,7 +3417,6 @@ $("#stuck-search").onclick = () => { window.scrollTo({ top: 0, behavior: "smooth
 
 // ---------- Rendering ----------
 function render() {
-  try { renderPet(); } catch {}
   if (state.view !== "movies" && state.view !== "tv") { $("#libbar").hidden = true; libOpen = ""; }
   try { renderMosaic(); } catch {}
   const scope = curScope(), view = VIEWS[scope], all = view.items(), items = all.filter(matches(scope));
@@ -6334,20 +6353,34 @@ function ytScenes(y) {
     .filter((i, k, a) => a.findIndex(j => likeKey(j) === likeKey(i)) === k).slice(0, 3);
   const posters = [...new Set(all.map(i => i.poster).filter(posterOk))].sort(() => Math.random() - .5).slice(0, 14);
   const S = [];
-  S.push({ dur: 2.8, html: `<div class="yt-big">In a year…</div>` });
-  S.push({ dur: 3.4, html: `<div class="yt-big">Where one man watched<br><em>${fmt(ms.length)} movie${ms.length === 1 ? "" : "s"}</em></div>` });
-  if (ss.length) S.push({ dur: 3.4, html: `${posters.map((p, k) => `<span class="yt-fly" style="--d:${(k * .16).toFixed(2)}s;top:${12 + (k * 37) % 62}%;background-image:url('${esc(p).replace(/'/g, "%27")}')"></span>`).join("")}
+  S.push({ dur: 2.8, say: "In a year…", html: `<div class="yt-big">In a year…</div>` });
+  S.push({ dur: 3.4, say: `where one man… watched ${ms.length} movie${ms.length === 1 ? "" : "s"}…`, html: `<div class="yt-big">Where one man watched<br><em>${fmt(ms.length)} movie${ms.length === 1 ? "" : "s"}</em></div>` });
+  if (ss.length) S.push({ dur: 3.4, say: `and ${ss.length} season${ss.length === 1 ? "" : "s"} of television…`, html: `${posters.map((p, k) => `<span class="yt-fly" style="--d:${(k * .16).toFixed(2)}s;top:${12 + (k * 37) % 62}%;background-image:url('${esc(p).replace(/'/g, "%27")}')"></span>`).join("")}
       <div class="yt-big" style="position:relative;z-index:1;text-shadow:0 2px 20px #000">And <em>${fmt(ss.length)} season${ss.length === 1 ? "" : "s"}</em> of TV</div>` });
-  S.push({ dur: 3.2, html: `<div class="yt-big"><em>${fmt(hrs)}</em> hours</div><div class="yt-small">${svc ? `most of them on ${esc(svc[0])}` : "of pure screen time"}</div>` });
-  if (genre) S.push({ dur: 3, html: `<div class="yt-small">The genre of the year</div><div class="yt-big" style="margin-top:10px"><em>${esc(genre[0])}</em></div><div class="yt-small">${fmt(genre[1])} times</div>` });
-  if (th) S.push({ dur: 3, html: `<div class="yt-big">🎟 <em>${fmt(th)}</em> trip${th === 1 ? "" : "s"}<br>to the theater</div>` });
-  top.forEach(i => S.push({ dur: 3.4, html: `<div class="yt-quote"><span class="yt-p" style="background-image:url('${esc(i.poster).replace(/'/g, "%27")}')"></span>
+  S.push({ dur: 3.2, say: `${hrs} hours… ${svc ? `most of them on ${svc[0]}.` : "of pure screen time."}`, html: `<div class="yt-big"><em>${fmt(hrs)}</em> hours</div><div class="yt-small">${svc ? `most of them on ${esc(svc[0])}` : "of pure screen time"}</div>` });
+  if (genre) S.push({ dur: 3, say: `The genre of the year… ${genre[0]}.`, html: `<div class="yt-small">The genre of the year</div><div class="yt-big" style="margin-top:10px"><em>${esc(genre[0])}</em></div><div class="yt-small">${fmt(genre[1])} times</div>` });
+  if (th) S.push({ dur: 3, say: `${th} trip${th === 1 ? "" : "s"} to the theater.`, html: `<div class="yt-big">🎟 <em>${fmt(th)}</em> trip${th === 1 ? "" : "s"}<br>to the theater</div>` });
+  top.forEach(i => S.push({ dur: 3.4, say: `${starsWord(i.rating)} says you, on ${i.title}.`, html: `<div class="yt-quote"><span class="yt-p" style="background-image:url('${esc(i.poster).replace(/'/g, "%27")}')"></span>
       <div><div class="yt-stars">${esc(starsText(i.rating))}</div><div class="yt-by">“${esc(starsWord(i.rating))}”<br>— you, on <b>${esc(i.title)}</b></div></div></div>` }));
-  S.push({ dur: 4, hold: true, html: `<div class="yt-small">Watchlog presents</div><div class="yt-fin" style="margin-top:12px">${yr}</div><div class="yt-small">Now showing</div>` });
+  S.push({ dur: 4, hold: true, say: `WatchLog presents… ${yr}. Now showing.`, html: `<div class="yt-small">Watchlog presents</div><div class="yt-fin" style="margin-top:12px">${yr}</div><div class="yt-small">Now showing</div>` });
   return S;
 }
 const starsWord = r => r >= 10 ? "A masterpiece." : r >= 9 ? "Unforgettable." : r >= 8 ? "A triumph." : r >= 7 ? "Thoroughly entertaining." : r >= 6 ? "Worth the watch." : "Something else.";
+// Narration: the trailer's cards read in a deep, slow "trailer voice" (the device's own speech voices; muted by default)
+const ytVoiceOn = () => { try { return localStorage.getItem("watchlog-ytvoice") === "1"; } catch { return false; } };
+function ytVoice() {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [], en = vs.filter(v => /^en(-|_|$)/i.test(v.lang));
+  return en.find(v => /daniel|alex|aaron|fred|arthur|google uk english male|male/i.test(v.name)) || en.find(v => /en-us/i.test(v.lang)) || en[0] || null;
+}
+function ytSay(text) {
+  if (!ytVoiceOn() || !window.speechSynthesis || !text) return;
+  const u = new SpeechSynthesisUtterance(text), v = ytVoice(); if (v) u.voice = v;
+  u.rate = .8; u.pitch = .5; u.volume = 1; speechSynthesis.speak(u);
+}
+function ytVoiceBtn() { const b = ytDlg.querySelector(".yt-voice"); b.hidden = !window.speechSynthesis; b.textContent = ytVoiceOn() ? "🔊 Voice on" : "🔇 Voice off"; b.setAttribute("aria-pressed", String(ytVoiceOn())); }
 function playYearTrailer(y) {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  ytVoiceBtn();
   const S = ytScenes(y); if (!S) return;
   ytTimers.forEach(clearTimeout); ytTimers = [];
   const st = ytDlg.querySelector(".yt-stage");
@@ -6357,12 +6390,16 @@ function playYearTrailer(y) {
   const els = [...st.querySelectorAll(".yt-sc")];
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { els[els.length - 1].style.opacity = 1; ytDlg.classList.add("done"); return; }
   let t = 300;
-  els.forEach((el, k) => { ytTimers.push(setTimeout(() => el.classList.add("on"), t)); t += S[k].dur * 1000 - (S[k].hold ? 0 : 250); });
+  const slow = ytVoiceOn() && window.speechSynthesis ? 1.35 : 1;          // a little more time per card when it's being read out
+  els.forEach((el, k) => { if (slow > 1) { S[k].dur *= slow; el.style.setProperty("--dur", S[k].dur + "s"); }
+    ytTimers.push(setTimeout(() => { el.classList.add("on"); ytSay(S[k].say); }, t)); t += S[k].dur * 1000 - (S[k].hold ? 0 : 250); });
   ytTimers.push(setTimeout(() => ytDlg.classList.add("done"), t - S[S.length - 1].dur * 1000 + 1500));
 }
 ytDlg.querySelector(".yt-x").onclick = () => ytDlg.close();
 ytDlg.querySelector("[data-ytagain]").onclick = () => playYearTrailer(ytDlg.dataset.y);
-ytDlg.addEventListener("close", () => { ytTimers.forEach(clearTimeout); ytTimers = []; ytDlg.querySelector(".yt-stage").innerHTML = ""; });
+ytDlg.addEventListener("close", () => { ytTimers.forEach(clearTimeout); ytTimers = []; ytDlg.querySelector(".yt-stage").innerHTML = ""; if (window.speechSynthesis) speechSynthesis.cancel(); });
+ytDlg.querySelector(".yt-voice").onclick = () => { const on = !ytVoiceOn(); try { localStorage.setItem("watchlog-ytvoice", on ? "1" : "0"); } catch {} ytVoiceBtn(); if (on) playYearTrailer(ytDlg.dataset.y); else if (window.speechSynthesis) speechSynthesis.cancel(); };
+if (window.speechSynthesis) speechSynthesis.getVoices();       // some browsers load the voice list lazily
 function renderYtCard() {
   const el = $("#ytr-card"), yr = Number(state.year) || new Date().getFullYear();
   const n = movies.filter(m => m.countYear === yr && m.state !== "Watching").length + seasons.filter(s => s.countYear === yr && s.state === "Finished").length;
@@ -6680,44 +6717,6 @@ $("#set-wxfx").checked = wxFxOn();
 $("#set-wxfx").onchange = e => { try { localStorage.setItem("watchlog-wxfx", e.target.checked ? "1" : "0"); } catch {} if (e.target.checked && !wxNow) wxLoad(); else applyWxFx(); };
 if (wxFxOn()) setTimeout(wxLoad, 3000);
 
-// ---------- Popcorn pet: fills up as you log, gets stale when you don't ----------
-const petOn = () => { try { return localStorage.getItem("watchlog-pet") !== "0"; } catch { return true; } };
-const PET_MOODS = [["😢", "stale", "It's been over a week… I'm all stale."], ["😐", "peckish", "It's been a few days… I'm getting a little stale."],
-  ["🙂", "content", "Fresh popcorn. Thanks!"], ["😄", "happy", "What a week! I'm popping!"], ["🤩", "overflowing", "That one was special. I'm overflowing!"]];
-function petLevel() {
-  const logs = [...movies, ...seasons].map(i => i.date).filter(d => d instanceof Date && !isNaN(d));
-  const last = logs.length ? Math.max(...logs) : 0, days = (Date.now() - last) / 86400000, week = logs.filter(d => Date.now() - d < 7 * 86400000).length;
-  let boost = 0; try { boost = +localStorage.getItem("watchlog-pet-boost") || 0; } catch {}
-  if (Date.now() < boost) return 4;
-  return days > 7 ? 0 : days > 3 ? 1 : week >= 3 ? 3 : 2;
-}
-function renderPet(bounce) {
-  let el = $("#pet");
-  if (!petOn() || !movies.length && !seasons.length) { if (el) el.hidden = true; return; }
-  if (!el) {
-    el = document.createElement("button"); el.type = "button"; el.id = "pet"; el.className = "pet"; el.setAttribute("aria-label", "Popcorn pet");
-    el.innerHTML = `<span class="pt-corn"></span><span class="pt-cup"></span><span class="pt-face"></span><span class="pt-bub" hidden></span>`;
-    document.body.append(el);
-    el.onclick = () => petSay();
-  }
-  el.hidden = false;
-  const lv = petLevel(), [face, mood] = PET_MOODS[lv];
-  el.dataset.lv = lv; el.querySelector(".pt-face").textContent = face; el.title = `Popcorn pet · ${mood}`;
-  const corn = el.querySelector(".pt-corn"), n = 3 + lv * 3;
-  if (corn.childElementCount !== n) corn.innerHTML = Array.from({ length: n }, (_, k) => `<i style="left:${(k * 37) % 70}%;bottom:${(k * 23) % (6 + lv * 7)}px"></i>`).join("");
-  if (bounce) { el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); petSay(); }
-}
-function petSay() {
-  const el = $("#pet"); if (!el) return;
-  const b = el.querySelector(".pt-bub"); b.textContent = PET_MOODS[+el.dataset.lv || 0][2]; b.hidden = false;
-  clearTimeout(petSay.t); petSay.t = setTimeout(() => { b.hidden = true; }, 3500);
-}
-function petCheer(stub) {          // a log just went in: big cheer for a theater trip or 5 stars
-  if (stub && (stub.theater || +stub.rating >= 10)) { try { localStorage.setItem("watchlog-pet-boost", String(Date.now() + 86400000)); } catch {} }
-  setTimeout(() => renderPet(true), 600);
-}
-$("#set-pet").checked = petOn();
-$("#set-pet").onchange = e => { try { localStorage.setItem("watchlog-pet", e.target.checked ? "1" : "0"); } catch {} renderPet(); };
 
 $("#feed-btn").onclick = openFeed;
 // ---------- Hover previews (To Watch, Discover, New this week, Leaving soon walls; computer only) ----------
@@ -6751,6 +6750,67 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) hpSto
 document.addEventListener("click", e => { if (hpTile && e.target.closest && e.target.closest(HP_TILES) === hpTile) hpStop(); }, true);   // opening the details stops it
 $("#set-hp").checked = hpOn();
 $("#set-hp").onchange = e => { try { localStorage.setItem("watchlog-hp", e.target.checked ? "1" : "0"); } catch {} if (!e.target.checked) hpStop(); };
+// ---------- Backlog boss fight (To Watch → ⚔ Boss): your list as a pixel boss, HP = what's left to watch ----------
+const bossDlg = $("#bossfight"), BOSS_KEY = "watchlog-boss";
+function bossMins(i) {
+  const d = detailOf(i);
+  if (i.type !== "TV") return +i.runtime || +d.runtime || 100;
+  const ep = +d.ep_runtime || +i.runtime || 45, eps = d.episodes && typeof d.episodes === "object" ? d.episodes : null;
+  const done = new Set([...(i.seenSeasons || []), ...(i.skipSeasons || [])]);
+  if (eps) { const left = Object.entries(eps).filter(([s]) => !done.has(+s)).reduce((t, [, n]) => t + (+n || 0), 0); if (left) return left * ep; }
+  return ep * 8 * Math.max(1, (+d.seasons || 1) - done.size);                 // a typical season, if TMDB didn't list episodes
+}
+const bossHM = m => { m = Math.max(0, Math.round(m)); return `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ""}`; };
+function bossState() {
+  const hp = towatch.reduce((t, i) => t + bossMins(i), 0), titles = new Map(towatch.map(i => [twKey(i), { t: i.title, m: bossMins(i) }]));
+  let prev = null; try { prev = JSON.parse(localStorage.getItem(BOSS_KEY) || "null"); } catch {}
+  const max = Math.max(hp, prev && prev.max || 0);
+  return { hp, max, n: towatch.length, titles, prev };
+}
+function bossSave(st) { try { localStorage.setItem(BOSS_KEY, JSON.stringify({ hp: st.hp, max: st.hp > 0 ? st.max : 0, keys: [...st.titles.keys()].slice(0, 2000) })); } catch {} }
+function openBoss() {
+  const st = bossState(), ar = bossDlg.querySelector(".bf-arena");
+  const prevKeys = new Set(st.prev ? st.prev.keys || [] : []), first = !st.prev;
+  // What changed since last time: titles that left the list hit the boss (logged it or took it off), new ones healed it
+  const gone = first ? [] : [...prevKeys].filter(k => !st.titles.has(k)), added = first ? [] : [...st.titles.keys()].filter(k => !prevKeys.has(k));
+  const goneNames = gone.map(k => { const n = k.split("|")[0], m = [...movies, ...seasons].find(x => normTitle(x.title) === n); return m ? m.title : null; }).filter(Boolean);
+  const startHp = first ? st.hp : Math.max(st.hp, +st.prev.hp || st.hp);
+  const pct = h => Math.max(0, Math.min(100, h / (st.max || 1) * 100));
+  const phase = st.hp <= 0 ? "dead" : st.hp / st.max < .5 ? "angry" : st.prev && st.hp > st.prev.hp ? "power" : "calm";
+  ar.className = `bf-arena ${phase}`;
+  bossDlg.querySelector(".bf-name").textContent = `THE BACKLOG · LV ${st.n}`;
+  const bar = bossDlg.querySelector(".bf-hp i"), ghost = bossDlg.querySelector(".bf-hp b"), hpt = bossDlg.querySelector(".bf-hpt");
+  bar.style.transition = ghost.style.transition = "none"; bar.style.width = ghost.style.width = pct(startHp) + "%"; hpt.textContent = `${bossHM(startHp)} / ${bossHM(st.max)}`;
+  const log = bossDlg.querySelector(".bf-log"), lines = [];
+  if (first) lines.push(`A wild BACKLOG appears! ${plural(st.n, "title")}, ${bossHM(st.hp)} to watch.`);
+  else {
+    if (goneNames.length) lines.push(goneNames.length === 1 ? `You watched ${goneNames[0]}! It's super effective!` : `You watched ${goneNames.length} titles! A critical hit!`);
+    else if (gone.length) lines.push(`${plural(gone.length, "title")} left the list. The BACKLOG staggers!`);
+    if (added.length) lines.push(`The BACKLOG ate ${plural(added.length, "new title")} and grew stronger!`);
+    if (!gone.length && !added.length) lines.push(`The BACKLOG glares at you. ${bossHM(st.hp)} to go.`);
+  }
+  if (phase === "angry" && st.hp > 0) lines.push("It's getting desperate! Below half HP!");
+  if (phase === "dead") lines.push("THE BACKLOG has been defeated! 🏆");
+  log.textContent = lines[0] || "";
+  bossDlg.showModal();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    bar.style.transition = "width .7s ease-out"; ghost.style.transition = "width 1.3s .5s ease-out";
+    bar.style.width = ghost.style.width = pct(st.hp) + "%";
+    const dmg = startHp - st.hp;
+    if (dmg > 0) {
+      const b = ar.querySelector(".bf-boss"), d = ar.querySelector(".bf-dmg");
+      b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit");
+      d.textContent = `-${bossHM(dmg)}`; d.classList.remove("go"); void d.offsetWidth; d.classList.add("go");
+    }
+    let n = startHp; const steps = 24, inc = (st.hp - startHp) / steps; let k = 0;
+    const iv = setInterval(() => { n += inc; hpt.textContent = `${bossHM(++k >= steps ? st.hp : n)} / ${bossHM(st.max)}`; if (k >= steps) clearInterval(iv); }, 30);
+    lines.slice(1).forEach((l, j) => setTimeout(() => { if (bossDlg.open) log.textContent = l; }, 1800 * (j + 1)));
+  }));
+  bossDlg.querySelector(".bf-stats").innerHTML = `<span>${plural(st.n, "title")}</span><span>${bossHM(st.hp)} left</span><span>biggest: ${esc((towatch.slice().sort((a, b) => bossMins(b) - bossMins(a))[0] || {}).title || "—")}</span>`;
+  bossSave(st);
+}
+bossDlg.querySelector(".bf-x").onclick = () => bossDlg.close();
+$("#boss-btn").onclick = openBoss;
 // ---------- Seasons seen (Seen it TV shows) ----------
 // hidden.json keeps which seasons you saw ("seasons") and how many the show has ("of", from TMDB).
 const ssRange = ss => { const a = [...ss].sort((x, y) => x - y), out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(i === j ? `${a[i]}` : `${a[i]}–${a[j]}`); i = j; } return out.join(", "); };
@@ -9127,7 +9187,7 @@ async function submitIssue(title, label, fields, describe, opts = {}) {
     || (/^Finish (movie|TV): /.test(title) && /^(Stopped|Dropped)$/.test(field("Outcome") || ""));
   const stub = !bye && !opts.undo && ticketFor(title, field);   // a log (with a date): ticket stub instead of the GIF
   const celebrate = !stub && (bye || /^Add (movie|TV|to watch): /.test(title));   // not for finishing normally, or edits
-  if (stub) { const rw = /^Rewatch$/i.test(field("Watch Status") || ""); if (rw) rewindFx(); stub.theater ? showTicket(stub) : showVcr(stub, rw); petCheer(stub); }
+  if (stub) { const rw = /^Rewatch$/i.test(field("Watch Status") || ""); if (rw) rewindFx(); stub.theater ? showTicket(stub) : showVcr(stub, rw); }
   else if (celebrate && !opts.undo) justAdded(bye);              // right away, while it saves
   let issue;
   try {
