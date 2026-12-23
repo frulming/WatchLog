@@ -1845,6 +1845,58 @@
   body.vhs-covers :is(.vt-out, .qa-on) .vt-reel { animation: vtspin 1.4s linear infinite; }
   @keyframes vtspin { to { transform: rotate(360deg); } }
   body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
+  /* Walkable video store (Overview → Walk the store): a little top-down pixel store built from your library */
+  #vstore { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #120c08; color: #fff; overflow: hidden; }
+  #vstore::backdrop { background: #000; }
+  .vs-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
+    font: 12px ui-monospace, Menlo, monospace; color: #FAC775; }
+  .vs-top button { font: inherit; color: #fff; background: rgba(255,255,255,.1); border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  .vs-wrap { position: absolute; inset: 44px 0 0; display: flex; align-items: center; justify-content: center; }
+  .vs-map { position: relative; width: 640px; height: 420px; flex: none; transform-origin: center; image-rendering: pixelated;
+    background: repeating-conic-gradient(#4a3426 0 25%, #42301f 0 50%) 0 0 / 32px 32px; box-shadow: 0 0 0 8px #2a1a10, 0 0 0 12px #000, 0 20px 60px rgba(0,0,0,.7); }
+  .vs-wall { position: absolute; left: 0; right: 0; top: 0; height: 54px; background: linear-gradient(#5a1e1e, #3a1414); border-bottom: 6px solid #2a1a10; }
+  .vs-logo { position: absolute; left: 14px; top: 10px; font: 700 13px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; color: #FAC775; text-shadow: 2px 2px 0 #000; }
+  .vs-logo small { display: block; font-size: 9px; letter-spacing: .2em; color: #ffd9b0; margin-top: 4px; }
+  .vs-new { position: absolute; right: 12px; top: 8px; display: flex; gap: 5px; align-items: flex-end; }
+  .vs-new::before { content: "NEW ARRIVALS"; position: absolute; right: 0; top: -1px; transform: translateY(-100%); }
+  .vs-new i { width: 18px; height: 27px; background: #333 center / cover; box-shadow: 2px 2px 0 rgba(0,0,0,.6); }
+  .vs-aisle { position: absolute; height: 30px; background: #6b4a2a; box-shadow: 0 5px 0 #2a1a0e, inset 0 -4px 0 #553820; display: flex; gap: 3px; align-items: flex-end; padding: 0 6px 6px; box-sizing: border-box; overflow: hidden; }
+  .vs-aisle i { flex: none; width: 7px; height: 16px; box-shadow: 1px 0 0 rgba(0,0,0,.35); }
+  .vs-sign { position: absolute; transform: translateY(-100%); margin-top: -4px; background: #C62F2A; color: #fff; padding: 3px 6px; font: 700 10px/1 ui-monospace, Menlo, monospace;
+    letter-spacing: .06em; box-shadow: 2px 2px 0 #000; white-space: nowrap; }
+  .vs-aisle.near { box-shadow: 0 5px 0 #2a1a0e, inset 0 -4px 0 #553820, 0 0 0 3px #FAC775; }
+  .vs-counter { position: absolute; right: 26px; bottom: 30px; width: 120px; height: 40px; background: #222; box-shadow: 0 5px 0 #000, inset 0 4px 0 #3a3a3a; }
+  .vs-counter::after { content: "$"; position: absolute; right: 10px; top: 8px; width: 24px; height: 18px; background: #1d3a1d; color: #3BE07A; font: 700 11px/18px ui-monospace, monospace; text-align: center; }
+  .vs-counter.near { box-shadow: 0 5px 0 #000, inset 0 4px 0 #3a3a3a, 0 0 0 3px #FAC775; }
+  .vs-door { position: absolute; left: 290px; bottom: 0; width: 60px; height: 8px; background: #7ab0d8; box-shadow: 0 0 12px rgba(122,176,216,.7); }
+  .vs-ppl { position: absolute; width: 14px; height: 16px; border-radius: 4px 4px 1px 1px; }
+  .vs-ppl::before { content: ""; position: absolute; left: 2px; top: -10px; width: 10px; height: 10px; border-radius: 2px; background: #f0c090; box-shadow: inset 0 3px 0 var(--hair, #3a2210); }
+  .vs-clerk { right: 72px; bottom: 76px; background: #378ADD; --hair: #222; }
+  .vs-me { background: #E24B4A; z-index: 2; transition: none; }
+  .vs-me.walk { animation: vs-bob .24s steps(2) infinite; }
+  @keyframes vs-bob { 50% { transform: translateY(-2px); } }
+  .vs-bub { position: absolute; z-index: 3; max-width: 230px; background: #fff; color: #111; padding: 7px 9px; border-radius: 4px; font: 11px/1.35 ui-monospace, Menlo, monospace;
+    box-shadow: 3px 3px 0 #000; pointer-events: none; }
+  .vs-bub::after { content: ""; position: absolute; bottom: -6px; left: 14px; border: 6px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  .vs-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; font: 12px ui-monospace, Menlo, monospace; color: #FAC775; background: rgba(0,0,0,.7);
+    padding: 6px 12px; border-radius: 6px; max-width: 92vw; text-align: center; box-sizing: border-box; }
+  .vs-pad { position: absolute; right: 16px; bottom: 16px; z-index: 6; display: none; grid-template: repeat(3, 44px) / repeat(3, 44px); gap: 4px; }
+  .vs-pad button { font-size: 18px; border: 0; border-radius: 8px; background: rgba(255,255,255,.14); color: #fff; touch-action: none; }
+  .vs-pad .a { background: #C62F2A; font: 700 13px ui-monospace, monospace; }
+  @media (hover: none), (max-width: 760px) { .vs-pad { display: grid; } .vs-hint { bottom: 170px; } }
+  .vs-shelf { position: absolute; inset: 44px 0 0; z-index: 7; background: rgba(10,6,4,.92); display: flex; flex-direction: column; padding: 14px 18px 18px; box-sizing: border-box; }
+  .vs-shelf[hidden] { display: none; }
+  .vs-sh-h { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .vs-sh-h b { background: #C62F2A; padding: 5px 10px; font: 700 14px ui-monospace, Menlo, monospace; letter-spacing: .08em; box-shadow: 3px 3px 0 #000; }
+  .vs-sh-h span { font-size: 12px; color: #ccc; } .vs-sh-h button { margin-left: auto; font: inherit; color: #fff; background: rgba(255,255,255,.12); border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .vs-sh-g { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); grid-auto-rows: max-content; gap: 22px 12px; align-content: start; padding: 8px 4px 16px; }
+  .vs-tape { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #222; border-radius: 2px; cursor: pointer;
+    box-shadow: 0 6px 10px rgba(0,0,0,.6), 0 14px 0 -4px #6b4a2a; transition: transform .15s; }
+  .vs-tape:hover, .vs-tape:focus-visible { transform: translateY(-6px); }
+  .vs-tape img { width: 100%; aspect-ratio: 2 / 3; height: auto; object-fit: cover; display: block; border-radius: 2px; }
+  .vs-tape .ph { display: flex; align-items: center; justify-content: center; aspect-ratio: 2 / 3; padding: 6px; font-size: 11px; color: #ddd; text-align: center; }
+  .vs-tape .st { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 4px; background: rgba(0,0,0,.72); color: #FAC775; font-size: 10px; text-align: left; }
+
   /* CRT TV mode (Settings → CRT TV mode): scanlines, a curved dark rim, a faint color fringe, and the power-on line at load */
   body.crt::before { content: ""; position: fixed; inset: 0; z-index: 2147482500; pointer-events: none;
     background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
@@ -2210,6 +2262,7 @@
   <section class="ov-tiles" id="ov-tiles" hidden></section>
   <section class="card tbox" id="tickets" hidden></section>
   <section class="card ytr-card" id="ytr-card" hidden></section>
+  <section class="card ytr-card" id="vs-card" hidden></section>
   <div id="ov-hold" hidden></div>
   <section class="card summary" id="summary">
     <div class="kpis" id="kpis"></div>
@@ -2449,6 +2502,11 @@
     <button class="set-row" type="button" id="install-link" hidden><span class="ic" aria-hidden="true">📲</span><span class="st">Install app</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="set-token" hidden><span class="ic" aria-hidden="true">🔑</span><span class="st">GitHub access<small id="set-token-sub"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
 </dialog>
+<dialog id="vstore" aria-label="Walk the video store"><div class="vs-top"><button type="button" class="vs-x">✕ Leave the store</button><span>WATCHLOG VIDEO</span><span></span></div>
+  <div class="vs-wrap"><div class="vs-map"></div></div>
+  <div class="vs-hint">Arrow keys or WASD to walk · walk up to a shelf or the counter</div>
+  <div class="vs-pad" aria-label="Walk"><span></span><button type="button" data-dir="up" aria-label="Up">▲</button><span></span><button type="button" data-dir="left" aria-label="Left">◀</button><button type="button" class="a" aria-label="Use">A</button><button type="button" data-dir="right" aria-label="Right">▶</button><span></span><button type="button" data-dir="down" aria-label="Down">▼</button><span></span></div>
+  <div class="vs-shelf" hidden></div></dialog>
 <dialog id="ytrailer" aria-label="Your year as a movie trailer"><div class="yt-stage"></div><button type="button" class="yt-x">✕ Close</button>
   <div class="yt-acts"><button type="button" data-ytagain>↻ Play again</button></div></dialog>
 <dialog id="rateall" aria-label="Rate them all"><div class="ra-wrap">
@@ -3246,7 +3304,7 @@ function render() {
   document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
   $("#summary").hidden = true;          // the header has these numbers; Continue watching has what you're watching
   $("#ov-tiles").hidden = state.view !== "overview";
-  $("#ytr-card").hidden = true;            // renderYtCard shows it on Overview
+  $("#ytr-card").hidden = true; $("#vs-card").hidden = true;            // shown again on Overview
   renderNewYear();
   renderHero();
   if (typeof renderHsBulk === "function") renderHsBulk();
@@ -3281,7 +3339,7 @@ function render() {
   if (state.view === "movies" || state.view === "tv") { renderUnrated(); renderHidSecs(); }
   $("#tickets").hidden = state.view !== "overview";
   if (state.view === "overview") { renderTicketBox(); }
-  renderYtCard();
+  renderYtCard(); renderVsCard();
   if (state.view === "overview") { renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); renderOvTiles(); }
   if (state.view === "overview" && ovOpen === "charts") {        // Breakdown charts: only built while that tile is open
     const panels = $("#panels");
@@ -6130,6 +6188,166 @@ function renderYtCard() {
   el.innerHTML = `<div style="font-size:28px" aria-hidden="true">🎬</div><div><h2>Your ${yr} as a movie trailer</h2><p class="note">About 25 seconds: your numbers, your top ratings, a big finish</p></div>
     <button class="btn" type="button" id="ytr-play">▶ Play the trailer</button>`;
   $("#ytr-play").onclick = () => { ytDlg.dataset.y = yr; playYearTrailer(yr); };
+}
+
+// ---------- Walkable video store (Overview): aisles are your top genres, the clerk knows your stats ----------
+const vsDlg = $("#vstore");
+const VS_W = 640, VS_H = 420, VS_SPEED = 2.4;
+let vs = null;                                         // built each time the store opens
+function vsData() {
+  const seenK = new Set(), titles = [];
+  for (const i of [...movies, ...seasons]) { const k = likeKey(i); if (!seenK.has(k)) { seenK.add(k); titles.push(i); } }
+  const by = new Map();
+  titles.forEach(i => { const g = (detailOf(i).genres || i.genres || [])[0]; if (!g) return; if (!by.has(g)) by.set(g, []); by.get(g).push(i); });
+  const genres = [...by].sort((a, b) => b[1].length - a[1].length).slice(0, 6)
+    .map(([g, list]) => ({ g, list: list.sort((a, b) => (Number.isFinite(b.rating) ? b.rating : -1) - (Number.isFinite(a.rating) ? a.rating : -1) || (b.date || 0) - (a.date || 0)) }));
+  const recent = [...movies, ...seasons].filter(i => i.date && posterOk(i.poster)).sort((a, b) => b.date - a.date).slice(0, 8);
+  return { titles, genres, recent };
+}
+function vsLines(d) {
+  const yr = new Date().getFullYear(), ys = [...movies.filter(m => m.countYear === yr && m.state !== "Watching"), ...seasons.filter(s => s.countYear === yr && s.state === "Finished")];
+  const hrs = Math.round(ys.reduce((t, i) => t + (+titleMins(i) || 0), 0) / 60);
+  const cnt = (arr, f) => { const c = new Map(); arr.forEach(i => { const k = f(i); if (k) c.set(k, (c.get(k) || 0) + 1); }); return [...c].sort((a, b) => b[1] - a[1])[0]; };
+  const svc = cnt(ys, i => i.on && !/theat|cinema/i.test(i.on) ? i.on : ""), th = ys.filter(i => /theat|cinema/i.test(i.on || "")).length;
+  const best = ys.filter(i => Number.isFinite(i.rating)).sort((a, b) => b.rating - a.rating)[0];
+  const old = towatch.filter(i => i.added).sort((a, b) => a.added - b.added)[0];
+  const L = [`Welcome back! You've rented ${fmt(ys.length)} this year. That's ${fmt(hrs)} hours on the couch.`];
+  if (d.genres[0]) L.push(`${d.genres[0].g} is your aisle. ${fmt(d.genres[0].list.length)} of them on the shelf.`);
+  if (svc) L.push(`Most of your rentals came from ${svc[0]}. ${fmt(svc[1])} so far this year.`);
+  if (th) L.push(`You went to the theater ${th} time${th === 1 ? "" : "s"} this year. We won't tell.`);
+  if (best) L.push(`Staff pick? You gave ${best.title} ${starsText(best.rating)}.`);
+  if (old) L.push(`${old.title} has been on your To Watch list since ${fmtDate(old.added, true)}. Just saying.`);
+  L.push("Be kind, rewind!");
+  return L;
+}
+function vsBuild() {
+  const d = vsData();
+  const slots = [[40, 120], [350, 120], [40, 210], [350, 210], [40, 300], [350, 300]];
+  const aisles = d.genres.map((g, k) => ({ ...g, x: slots[k][0], y: slots[k][1], w: 250, h: 30 }));
+  const counter = { x: VS_W - 26 - 120, y: VS_H - 30 - 40, w: 120, h: 40 };
+  const solids = [{ x: 0, y: 0, w: VS_W, h: 60 }, ...aisles, counter];
+  const map = vsDlg.querySelector(".vs-map");
+  map.innerHTML = `<div class="vs-wall"><div class="vs-logo">WATCHLOG VIDEO<small>${fmt(d.titles.length)} TITLES · OPEN LATE</small></div>
+      <div class="vs-new" style="font:700 9px ui-monospace,monospace;color:#FAC775">${d.recent.map(i => `<i style="background-image:url('${esc(i.poster).replace(/'/g, "%27")}')" title="${esc(i.title)}"></i>`).join("")}</div></div>
+    ${aisles.map((a, k) => `<div class="vs-aisle" data-ai="${k}" style="left:${a.x}px;top:${a.y}px;width:${a.w}px">${a.list.slice(0, 30).map(i => {
+      const c = posterOk(i.poster) ? pcKnown(i.poster) : ""; return `<i style="background:${c ? `rgb(${c})` : `hsl(${hueOf(i.title)} 40% 38%)`}"></i>`; }).join("")}</div>
+      <div class="vs-sign" style="left:${a.x}px;top:${a.y}px">${esc(a.g.toUpperCase())} · ${a.list.length}</div>`).join("")}
+    <div class="vs-counter"></div><div class="vs-ppl vs-clerk"></div><div class="vs-door"></div>
+    <div class="vs-ppl vs-me"></div>`;
+  if (!aisles.length) map.insertAdjacentHTML("beforeend", `<div class="vs-bub" style="left:200px;top:180px">The shelves are empty! Log a few things and come back.</div>`);
+  vsDlg.querySelector(".vs-hint").textContent = matchMedia("(hover: none)").matches ? "Tap a shelf or the counter, or walk with the pad" : "Arrow keys or WASD to walk · walk up to a shelf or the counter";
+  vs = { d, aisles, counter, solids, x: VS_W / 2 - 7, y: VS_H - 40, keys: new Set(), raf: 0, near: null, lines: vsLines(d), line: 0, target: null };
+  vsFit(); vsDraw();
+}
+function vsFit() {
+  const wrap = vsDlg.querySelector(".vs-wrap"), map = vsDlg.querySelector(".vs-map");
+  const s = Math.min((wrap.clientWidth - 24) / VS_W, (wrap.clientHeight - 24) / VS_H, 2);
+  map.style.transform = `scale(${Math.max(.4, s)})`;
+}
+const vsHit = (x, y, r, pad = 0) => x + 14 > r.x - pad && x < r.x + r.w + pad && y + 16 > r.y - pad && y < r.y + r.h + pad;
+function vsDraw() {
+  const me = vsDlg.querySelector(".vs-me"); me.style.left = vs.x + "px"; me.style.top = vs.y + "px";
+  let near = null;
+  vs.aisles.forEach((a, k) => { const n = vsHit(vs.x, vs.y, a, 14); vsDlg.querySelector(`.vs-aisle[data-ai="${k}"]`).classList.toggle("near", n); if (n) near = { kind: "aisle", k }; });
+  const nc = vsHit(vs.x, vs.y, vs.counter, 16); vsDlg.querySelector(".vs-counter").classList.toggle("near", nc); if (nc) near = { kind: "clerk" };
+  const was = vs.near && JSON.stringify(vs.near); vs.near = near;
+  if (was !== (near && JSON.stringify(near))) {
+    const h = vsDlg.querySelector(".vs-hint");
+    const touch = matchMedia("(hover: none)").matches;
+    h.textContent = !near ? (touch ? "Tap a shelf or the counter, or walk with the pad" : "Arrow keys or WASD to walk · walk up to a shelf or the counter")
+      : near.kind === "clerk" ? `${touch ? "A" : "Enter"}: talk to the clerk` : `${touch ? "A" : "Enter"}: browse ${vs.aisles[near.k].g}`;
+    if (!near || near.kind !== "clerk") vsDlg.querySelector(".vs-map .vs-bub.talk")?.remove();
+  }
+}
+function vsStep() {
+  if (!vsDlg.open) return;
+  let dx = 0, dy = 0; const k = vs.keys;
+  if (k.has("left")) dx -= 1; if (k.has("right")) dx += 1; if (k.has("up")) dy -= 1; if (k.has("down")) dy += 1;
+  if (vs.target && vs.target0 && vs.near && vs.near.kind === vs.target0.kind && vs.near.k === vs.target0.k) {   // reached what was tapped
+    const t = vs.target0; vs.target = vs.target0 = null; vs.path = []; vsUse(t);
+  }
+  if (vs.target && ++vs.tSteps > 900) { vs.target = vs.target0 = null; vs.path = []; }          // give up on a spot it can't reach
+  if (!dx && !dy && vs.target) {                       // tap-to-walk: head for the spot, stop when close or blocked
+    const tx = vs.target.x - vs.x, ty = vs.target.y - vs.y, dist = Math.hypot(tx, ty);
+    if (dist < 3) {
+      if (vs.path && vs.path.length) vs.target = vs.path.shift();       // next leg of the route
+      else { vs.target = null; if (vs.target0) { const t = vs.target0; vs.target0 = null; vsUse(t); } }
+    } else { dx = tx / dist; dy = ty / dist; }
+  }
+  const moving = !!(dx || dy);
+  if (moving) {
+    const n = Math.hypot(dx, dy) || 1, sx = dx / n * VS_SPEED, sy = dy / n * VS_SPEED;
+    const nx = Math.max(4, Math.min(VS_W - 18, vs.x + sx)), ny = Math.max(4, Math.min(VS_H - 20, vs.y + sy));
+    let moved = false;
+    if (!vs.solids.some(r => vsHit(nx, vs.y, r))) { vs.x = nx; moved = true; }
+    if (!vs.solids.some(r => vsHit(vs.x, ny, r))) { vs.y = ny; moved = true; }
+    if (!moved && vs.target) { vs.target = null; if (vs.target0) { const t = vs.target0; vs.target0 = null; vsUse(t); } }
+    vsDraw();
+  }
+  vsDlg.querySelector(".vs-me").classList.toggle("walk", moving);
+  vs.raf = requestAnimationFrame(vsStep);
+}
+function vsUse(t) {
+  const n = t || vs.near; if (!n) return;
+  if (n.kind === "clerk") {
+    const map = vsDlg.querySelector(".vs-map"); map.querySelector(".vs-bub.talk")?.remove();
+    map.insertAdjacentHTML("beforeend", `<div class="vs-bub talk" style="right:24px;bottom:104px">${esc(vs.lines[vs.line % vs.lines.length])}</div>`);
+    vs.line++;
+  } else vsShelf(n.k);
+}
+function vsShelf(k) {
+  const a = vs.aisles[k], sh = vsDlg.querySelector(".vs-shelf");
+  sh.innerHTML = `<div class="vs-sh-h"><b>${esc(a.g.toUpperCase())}</b><span>${a.list.length} title${a.list.length === 1 ? "" : "s"} · best rated first</span><button type="button" data-vsback>← Back to the store</button></div>
+    <div class="vs-sh-g">${a.list.map(i => `<button type="button" class="vs-tape" ${openAttrs(i)} title="${esc(i.title)}">${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer">` : `<span class="ph">${esc(i.title)}</span>`}${Number.isFinite(i.rating) ? `<span class="st">${esc(starsText(i.rating))}</span>` : ""}</button>`).join("")}</div>`;
+  sh.hidden = false; vs.keys.clear();
+  sh.querySelector("[data-vsback]").onclick = vsCloseShelf; sh.querySelector("[data-vsback]").focus();
+}
+function vsCloseShelf() { const sh = vsDlg.querySelector(".vs-shelf"); sh.hidden = true; sh.innerHTML = ""; vsDlg.querySelector(".vs-map").focus?.(); }
+function openStore() {
+  vsDlg.showModal(); vsDlg.querySelector(".vs-shelf").hidden = true;
+  vsBuild();
+  cancelAnimationFrame(vs.raf); vs.raf = requestAnimationFrame(vsStep);
+}
+const VS_KEYS = { ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right", ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down" };
+document.addEventListener("keydown", e => {
+  if (!vsDlg.open || !vs || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ([...document.querySelectorAll("dialog[open]")].some(x => x !== vsDlg)) return;          // details open on top
+  const shelf = !vsDlg.querySelector(".vs-shelf").hidden;
+  if (e.key === "Escape" && shelf) { e.preventDefault(); vsCloseShelf(); return; }
+  if (shelf) return;
+  if (VS_KEYS[e.key]) { e.preventDefault(); vs.keys.add(VS_KEYS[e.key]); vs.target = vs.target0 = null; vs.path = []; }
+  else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vsUse(); }
+});
+document.addEventListener("keyup", e => { if (vs && VS_KEYS[e.key]) vs.keys.delete(VS_KEYS[e.key]); });
+vsDlg.querySelector(".vs-map").addEventListener("click", e => {       // tap or click: walk there; tapping a shelf or the counter walks up and opens it
+  const map = vsDlg.querySelector(".vs-map"), r = map.getBoundingClientRect(), s = r.width / VS_W;
+  let x = (e.clientX - r.left) / s - 7, y = (e.clientY - r.top) / s - 8;
+  const ai = e.target.closest(".vs-aisle, .vs-sign"), ct = e.target.closest(".vs-counter, .vs-clerk");
+  if (ai) { const k = ai.classList.contains("vs-sign") ? [...map.querySelectorAll(".vs-sign")].indexOf(ai) : +ai.dataset.ai, a = vs.aisles[k];
+    x = Math.max(a.x, Math.min(a.x + a.w - 14, x)); y = a.y + a.h + 6; vs.target0 = { kind: "aisle", k }; }
+  else if (ct) { x = vs.counter.x - 4; y = vs.counter.y + 10; vs.target0 = { kind: "clerk" }; }
+  else vs.target0 = null;
+  const end = { x: Math.max(4, Math.min(VS_W - 18, x)), y: Math.max(62, Math.min(VS_H - 20, y)) }, mid = VS_W / 2 - 7;
+  // route: out to the center aisle, along it to the right row, then across (the shelves sit either side of it)
+  const legs = Math.abs(end.y - vs.y) < 6 ? [end] : [{ x: mid, y: vs.y }, { x: mid, y: end.y }, end];
+  vs.target = legs.shift(); vs.path = legs; vs.tSteps = 0;
+});
+vsDlg.querySelectorAll(".vs-pad [data-dir]").forEach(b => {
+  const d = b.dataset.dir, on = e => { e.preventDefault(); vs && vs.keys.add(d); if (vs) vs.target = null; }, off = () => vs && vs.keys.delete(d);
+  b.addEventListener("pointerdown", on); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, off));
+});
+vsDlg.querySelector(".vs-pad .a").onclick = () => vsUse();
+vsDlg.querySelector(".vs-x").onclick = () => vsDlg.close();
+vsDlg.addEventListener("close", () => { if (vs) cancelAnimationFrame(vs.raf); vs = null; });
+addEventListener("resize", () => { if (vsDlg.open && vs) vsFit(); });
+vsDlg.addEventListener("cancel", e => { if (!vsDlg.querySelector(".vs-shelf").hidden) { e.preventDefault(); vsCloseShelf(); } });
+function renderVsCard() {
+  const el = $("#vs-card"), n = movies.length + seasons.length;
+  el.hidden = state.view !== "overview" || n < 3;
+  if (el.hidden || el.innerHTML) return;
+  el.innerHTML = `<div style="font-size:28px" aria-hidden="true">🏪</div><div><h2>Walk the video store</h2><p class="note">Your library as a little store: an aisle for each top genre, new arrivals on the wall, and a clerk who knows your stats</p></div>
+    <button class="btn" type="button" id="vs-open">Walk in →</button>`;
+  $("#vs-open").onclick = openStore;
 }
 
 // ---------- Seasons seen (Seen it TV shows) ----------
