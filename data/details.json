@@ -21661,8 +21661,49 @@
 "v": 4
 },
 "tt53366682": {
+"backdrop": "https://image.tmdb.org/t/p/w780/hAbNBOPFQN6eIw4HVIWNdWVU0wC.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 55821,
+"r": "2026-12-05"
+},
+"cast": [
+"Gianni Matragrano",
+"Abigail Turner",
+"Lou Lambert",
+"Amber Ba'th",
+"Aaron Sullivan",
+"Daria Cook",
+"Austin McConnell",
+"Megan Brooks"
+],
+"country": "United States",
+"crew": [
+"Austin McConnell"
+],
 "fetched": "2026-12-23",
-"v": 4
+"g": [
+"Comedy",
+"Animation",
+"Adventure",
+"Drama",
+"Crime"
+],
+"keywords": [
+"superhero",
+"superzeroes"
+],
+"lang": "en",
+"plot": "A Wacky Noir Detective Hero Cartoon! Detective David Merryweather must protect Skyline City from a cat-astrophic crime wave featuring a slew of wacky villains, all while investigating the disappearance of one of the town’s most promising musicians. Based on the public domain hero David Merryweather and his alter ego, THE CAT-MAN.",
+"rel_v": 1,
+"released": "2026-12-05",
+"runtime": 48,
+"tmdb": "movie/1862293",
+"trailer": "https://www.youtube.com/watch?v=s0dgkoMJGIc",
+"v": 4,
+"writers": [
+"Austin McConnell"
+]
 },
 "tt5463162": {
 "awards": "6 wins & 53 nominations total",
