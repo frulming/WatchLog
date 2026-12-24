@@ -18978,6 +18978,71 @@
 "trailer": "https://www.youtube.com/watch?v=7EGDq4IN-IA",
 "v": 4
 },
+"tt36408401": {
+"awards": "2 wins & 5 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 200000000,
+"o": 1,
+"r": "2026-11-24",
+"u": 7040977
+},
+"cast": [
+"Brad Pitt",
+"Elizabeth Debicki",
+"Scott Caan",
+"Yahya Abdul-Mateen II",
+"Carla Gugino",
+"Peter Weller",
+"Matt Groove",
+"JB Tadena"
+],
+"collection": {
+"id": 1458846,
+"name": "Once Upon a Time in... Hollywood Collection"
+},
+"country": "United States",
+"crew": [
+"David Fincher"
+],
+"fetched": "2026-12-23",
+"g": [
+"Thriller",
+"Comedy",
+"Drama"
+],
+"keywords": [
+"1970s",
+"dark comedy",
+"sequel",
+"film noir",
+"hollywood",
+"los angeles, california",
+"period drama",
+"dramedy",
+"fixer",
+"irreverent",
+"offbeat",
+"witty"
+],
+"lang": "en",
+"mc": "68",
+"plot": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
+"rated": "R",
+"rel_v": 1,
+"released": "2026-11-24",
+"rt": "77%",
+"runtime": 141,
+"tagline": "Penniless, pitiless... principled.",
+"tmdb": "movie/1457866",
+"trailer": "https://www.youtube.com/watch?v=fJH-wfSXnWg",
+"us_rel": "2026-11-25",
+"v": 4,
+"writers": [
+"Quentin Tarantino"
+]
+},
 "tt36463894": {
 "awards": "Nominated for 1 Primetime Emmy. 3 wins & 11 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/3AGZKVr2DPT9H53gYtkSEC1tK1E.jpg",
