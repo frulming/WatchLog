@@ -12317,7 +12317,7 @@
 "tt16360004": {
 "backdrop": "https://image.tmdb.org/t/p/w780/7tT2w75p69nll5PvALpWFCYx5dU.jpg",
 "bo": {
-"at": "2026-12-17",
+"at": "2026-12-24",
 "b": 125000000,
 "o": 1,
 "r": "2027-06-16"
@@ -14394,7 +14394,7 @@
 "tt22408968": {
 "backdrop": "https://image.tmdb.org/t/p/w780/9XZh1a1XbZYP6mHnIooYgzHFbtC.jpg",
 "bo": {
-"at": "2026-12-17",
+"at": "2026-12-24",
 "o": 1,
 "r": "2027-10-13"
 },
@@ -15135,7 +15135,7 @@
 "tt27706987": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bi09GxFu3SezbZI35IRi9XOuxaK.jpg",
 "bo": {
-"at": "2026-12-17",
+"at": "2026-12-24",
 "o": 1,
 "r": "2027-01-13"
 },
@@ -15390,7 +15390,7 @@
 "tt28069611": {
 "backdrop": "https://image.tmdb.org/t/p/w780/oVjiUAsIQ4WZ9W6p7ElnXneoho3.jpg",
 "bo": {
-"at": "2026-12-17",
+"at": "2026-12-24",
 "b": 226500000,
 "o": 1,
 "r": "2027-05-26"
@@ -18725,7 +18725,7 @@
 "tt35514120": {
 "backdrop": "https://image.tmdb.org/t/p/w780/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
 "bo": {
-"at": "2026-12-17",
+"at": "2026-12-24",
 "b": 25000000,
 "o": 1,
 "r": "2026-12-24"
@@ -19548,7 +19548,7 @@
 "tt37833661": {
 "backdrop": "https://image.tmdb.org/t/p/w780/lX2TpAZxdIus6cnMCDBOrs96NBY.jpg",
 "bo": {
-"at": "2026-12-17",
+"at": "2026-12-24",
 "b": 330000000,
 "o": 1,
 "r": "2027-07-07"
@@ -20420,7 +20420,7 @@
 "tt39385923": {
 "backdrop": "https://image.tmdb.org/t/p/w780/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
 "bo": {
-"at": "2026-12-23",
+"at": "2026-12-24",
 "r": "2026-12-15"
 },
 "cast": [
@@ -20523,7 +20523,7 @@
 "tt39396318": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
 "bo": {
-"at": "2026-12-23",
+"at": "2026-12-24",
 "r": "2026-12-10"
 },
 "cast": [
@@ -21016,6 +21016,42 @@
 "writers": [
 "John Patton Ford"
 ]
+},
+"tt43699178": {
+"backdrop": "https://image.tmdb.org/t/p/w780/6jRWDRwDlmcwEmMVN10nY6tt2mP.jpg",
+"cast": [
+"Shuri",
+"Gordon Maeda",
+"Rihito Itagaki",
+"Kyoko Saito",
+"Kaoru Okunuki",
+"Sayaka Akimoto",
+"Masaki Kaji",
+"Shion Machida"
+],
+"country": "Japan",
+"ep_runtime": 45,
+"episodes": {
+"1": 9
+},
+"fetched": "2026-12-24",
+"g": [
+"Crime",
+"Drama"
+],
+"keywords": [
+"international crime",
+"border control",
+"customs officer"
+],
+"lang": "ja",
+"original": "大空港～GATE24～",
+"plot": "Brilliant at reading objects but hopeless with people, a quirky new customs officer joins a ragtag border unit protecting Japan's peace and security.",
+"rated": "TV-PG",
+"seasons": 1,
+"tmdb": "tv/323579",
+"trailer": "https://www.youtube.com/watch?v=GPTxmEf81Xs",
+"v": 4
 },
 "tt4458594": {
 "awards": "4 nominations total",
@@ -21774,7 +21810,7 @@
 "tt53366682": {
 "backdrop": "https://image.tmdb.org/t/p/w780/hAbNBOPFQN6eIw4HVIWNdWVU0wC.jpg",
 "bo": {
-"at": "2026-12-23",
+"at": "2026-12-24",
 "b": 55821,
 "r": "2026-12-05"
 },
