@@ -14506,6 +14506,52 @@
 "Chris McKenna"
 ]
 },
+"tt23053766": {
+"backdrop": "https://image.tmdb.org/t/p/w780/3fM1ybpCaJb9u3blvXita3SF3Cu.jpg",
+"bo": {
+"at": "2026-12-23",
+"b": 51809,
+"o": 1,
+"r": "2026-09-12"
+},
+"cast": [
+"Sam Metcalfe",
+"Austin McConnell",
+"Cat Protano",
+"Michael Drew",
+"Tim Simmons",
+"Alex Mitts",
+"Brian Stivale",
+"Roger Addis"
+],
+"country": "United States",
+"crew": [
+"Austin McConnell"
+],
+"fetched": "2026-12-23",
+"g": [
+"Animation",
+"Action",
+"Science Fiction"
+],
+"keywords": [
+"superhero",
+"superzeroes"
+],
+"lang": "en",
+"plot": "The story of a weak and timid office clerk named Jim Randall, and his journey to become ATLAS - The Man of Might! A story about building yourself into the hero the world needs. Also, leopard-print underwear.",
+"rated": "NR",
+"rel_v": 1,
+"released": "2026-09-12",
+"runtime": 91,
+"tagline": "From Super Zero to Super Hero",
+"tmdb": "movie/1759127",
+"trailer": "https://www.youtube.com/watch?v=qjNh74D0YCI",
+"v": 4,
+"writers": [
+"Austin McConnell"
+]
+},
 "tt23112594": {
 "backdrop": "https://image.tmdb.org/t/p/w780/uoXXbN2PrOxH6UKyP7kYwmGpAAP.jpg",
 "cast": [
