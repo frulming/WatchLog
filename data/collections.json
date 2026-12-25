@@ -377,6 +377,24 @@
 }
 ]
 },
+"14095": {
+"fetched": "2026-12-24",
+"name": "Barefoot Gen (Animated) Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/kVqQToQ47e27b9uoryttWgTPiik.jpg",
+"title": "Barefoot Gen",
+"tmdb": "14087",
+"year": "1983"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/4h2T2RMPMXonujoGJxp9D1gULVs.jpg",
+"title": "Barefoot Gen 2",
+"tmdb": "14088",
+"year": "1986"
+}
+]
+},
 "1432360": {
 "fetched": "2026-12-14",
 "name": "Braveheart Collection",

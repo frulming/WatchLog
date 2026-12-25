@@ -1820,6 +1820,71 @@
 "Henry Rosenbaum"
 ]
 },
+"tt0085218": {
+"awards": "1 win total",
+"backdrop": "https://image.tmdb.org/t/p/w780/iql29GYQmrAxcsOLOO8a9vJJg5K.jpg",
+"bo": {
+"at": "2026-12-24",
+"o": 1,
+"r": "1983-07-21"
+},
+"cast": [
+"Issei Miyazaki",
+"Masaki Kouda",
+"Seiko Nakano",
+"Takao Inoue",
+"Yoshie Shimamura",
+"Takeshi Aono",
+"Katsuji Mori",
+"Taeko Nakanishi"
+],
+"collection": {
+"id": 14095,
+"name": "Barefoot Gen (Animated) Collection"
+},
+"country": "Japan",
+"crew": [
+"Mori Masaki"
+],
+"fetched": "2026-12-24",
+"g": [
+"Adventure",
+"Animation",
+"Drama",
+"History",
+"Horror",
+"War"
+],
+"keywords": [
+"bomb",
+"world war ii",
+"hiroshima, japan",
+"based on comic",
+"based on manga",
+"bombing",
+"nuclear",
+"adult animation",
+"radiation sickness",
+"nuclear warfare",
+"anime",
+"children in wartime"
+],
+"lang": "ja",
+"original": "はだしのゲン",
+"plot": "A story about the effect of the atomic bombing of Hiroshima on a boy's life and the lives of the Japanese people.",
+"rated": "TV-PG",
+"rel_v": 1,
+"released": "1983-07-21",
+"rt": "71%",
+"runtime": 83,
+"tagline": "The bombing of Hiroshima as seen through the eyes of a young boy.",
+"tmdb": "movie/14087",
+"trailer": "https://www.youtube.com/watch?v=KjLYP_X80GA",
+"v": 4,
+"writers": [
+"Keiji Nakazawa"
+]
+},
 "tt0085407": {
 "awards": "7 wins & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/icvgQHxrKEDx92VQ5WHiEmEAUKH.jpg",
@@ -2011,6 +2076,66 @@
 "Tom Stoppard",
 "Charles McKeown",
 "Terry Gilliam"
+]
+},
+"tt0090315": {
+"awards": "1 nomination total",
+"backdrop": "https://image.tmdb.org/t/p/w780/lnOGnHqDlZMRGQTEukwWBu5s7fd.jpg",
+"bo": {
+"at": "2026-12-24",
+"o": 1,
+"r": "1986-10-24",
+"u": 5274,
+"w": 5274
+},
+"cast": [
+"John Mills",
+"Peggy Ashcroft",
+"Robin Houston",
+"James Russell",
+"David Dundas",
+"Matt Irving",
+"Bernard Montgomery",
+"Harry S. Truman"
+],
+"country": "United Kingdom",
+"crew": [
+"Jimmy T. Murakami"
+],
+"fetched": "2026-12-24",
+"g": [
+"Animation",
+"War",
+"Drama"
+],
+"keywords": [
+"husband wife relationship",
+"countryside",
+"nuclear war",
+"england",
+"world war ii",
+"based on comic",
+"based on graphic novel",
+"nuclear fallout",
+"adult animation",
+"isolated house",
+"radiation sickness",
+"bomb shelter"
+],
+"lang": "en",
+"plot": "With the help of government-issued pamphlets, an elderly British couple build a shelter and prepare for an impending nuclear attack, unaware that times and the nature of war have changed from their romantic memories of World War II.",
+"rated": "16+",
+"rel_v": 1,
+"released": "1986-10-24",
+"rt": "86%",
+"runtime": 84,
+"tagline": "...it's no fairy tale.",
+"tmdb": "movie/10857",
+"trailer": "https://www.youtube.com/watch?v=9pJKdTqYijY",
+"us_rel": "1988-03-11",
+"v": 4,
+"writers": [
+"Raymond Briggs"
 ]
 },
 "tt0091211": {
