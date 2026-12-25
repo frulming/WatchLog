@@ -307,7 +307,6 @@
   .dt-rate .dr-clear { font-size: 12px; background: none; border: 0; color: var(--text-secondary); cursor: pointer; padding: 0 2px; text-decoration: underline; }
   .ov-tiles { margin: 0 0 14px; }
   #favs.favs-empty { padding-top: 12px; padding-bottom: 12px; } #favs.favs-empty .card-head { margin: 0; }
-  #favs .fav-row { max-width: 560px; }
   .ov-tiles[hidden], #ov-hold[hidden] { display: none; }
   .ov-g { margin: 14px 2px 8px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
   .ov-g:first-child { margin-top: 0; }
@@ -767,10 +766,6 @@
   .svc-more { border: 0; background: none; padding: 2px 4px; font: inherit; font-size: 12px; color: var(--series-1); cursor: pointer; vertical-align: middle; }
   .svc-more:hover { text-decoration: underline; }
   .svc-rest { display: contents; } .svc-rest[hidden] { display: none; }
-  #favs:not(.favs-empty) { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  #favs:not(.favs-empty) .card-head { margin: 0; padding: 0; border: 0; flex-direction: column; align-items: flex-start; gap: 6px; }
-  #favs .fav-row { grid-template-columns: repeat(4, 84px); max-width: none; gap: 12px; }
-  #favs .fav-slot .pick-t { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #favs.favs-empty { padding: 0; border-style: dashed; background: transparent; }
   .fav-prompt { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 14px; font-size: 13.5px; color: var(--text-secondary); }
   .fav-prompt b { color: var(--text-primary); font-weight: 600; }
@@ -1045,13 +1040,8 @@
   .field:has(.starpick) { position: relative; min-width: 0; }
   .rating-num { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .lnote { color: var(--text-secondary); font-style: italic; }
-  /* Favorites & likes */
+  /* Likes */
   #favs { margin-bottom: 16px; }
-  .fav-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 640px; }
-  .fav-slot { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .fav-slot .pbtn { width: 100%; }
-  .fav-slot img, .fav-slot .wph { width: 100%; aspect-ratio: 2 / 3; height: auto; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
-  .fav-slot.empty { aspect-ratio: 2 / 3; border: 2px dashed var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 22px; }
   .dt-likes { display: flex; align-items: center; gap: 6px; flex: none; }
   .likebtn { border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
   .likebtn.on { border-color: #e0245e; }
@@ -1097,7 +1087,6 @@
   .lbx-btns { display: flex; gap: 8px; flex-wrap: wrap; }
   .lbx-sum { margin: 10px 0; padding-left: 18px; font-size: 14px; }
   #lbx-files { margin-top: 6px; font: inherit; font-size: 13px; color: var(--text-secondary); }
-  @media (max-width: 760px) { .fav-row { gap: 8px; } }
   .svc.theater { background: #7a1c1c; color: #fff; border-color: #a33; text-decoration: none; }
   .svc.theater.soon { background: transparent; color: var(--text-primary); border: 1px dashed #c44; }
   .svc.theater.digital { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
@@ -1361,25 +1350,6 @@
   .dt { display: grid; grid-template-columns: 200px 1fr; gap: 22px; padding: 22px; }
   .dt-poster img, .dt-poster .thumb { width: 200px; height: 300px; border-radius: 10px; object-fit: cover; box-shadow: 0 6px 18px rgba(0,0,0,.3); display: block; transition: box-shadow .4s; }
   #detail { transition: background-color .4s; }
-  .ticket { position: fixed; left: 50%; bottom: 28px; z-index: 1000; display: flex; width: min(340px, calc(100vw - 32px)); border-radius: 10px; overflow: hidden; cursor: pointer;
-    background: #FAEEDA; color: #412402; font-family: var(--font-mono, ui-monospace, Menlo, monospace); box-shadow: 0 14px 40px rgba(0,0,0,.45);
-    transform: translateX(-50%); animation: tk-in .5s cubic-bezier(.2,.9,.3,1.2) both, tk-out .35s ease-in 8.15s forwards; }
-  .tk-main { flex: 1; min-width: 0; padding: 12px 14px; border-right: 2px dashed #BA7517; animation: tk-print .9s steps(10) both; }
-  .tk-top { font-size: 10.5px; letter-spacing: .12em; }
-  .tk-name { font-family: var(--font-sans, system-ui); font-weight: 700; font-size: 16px; margin: 5px 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tk-l { font-size: 12px; } .tk-stars { font-size: 15px; margin-top: 4px; color: #854F0B; letter-spacing: 1px; }
-  .tk-stub { width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #FAC775;
-    animation: tk-tear .7s ease-in 7s forwards; transform-origin: left center; }
-  .tk-n { writing-mode: vertical-rl; letter-spacing: .15em; font-size: 12px; font-weight: 700; }
-  .ticket.theater { background: #FCEBEB; color: #501313; } .ticket.theater .tk-main { border-right-color: #A32D2D; }
-  .ticket.theater .tk-stub { background: #F7C1C1; } .ticket.theater .tk-stars { color: #A32D2D; }
-  .tk-hole { width: 16px; height: 16px; border-radius: 50%; background: #FCEBEB; box-shadow: inset 0 0 0 2px #A32D2D; }
-  @keyframes tk-in { from { transform: translate(-50%, 140%); } to { transform: translate(-50%, 0); } }
-  @keyframes tk-out { to { transform: translate(-50%, 30px); opacity: 0; } }
-  @keyframes tk-print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes tk-tear { to { transform: translate(10px, 18px) rotate(14deg); opacity: 0; } }
-  @media (max-width: 760px) { .ticket { bottom: calc(76px + env(safe-area-inset-bottom)); } }
-  @media (prefers-reduced-motion: reduce) { .ticket, .tk-main, .tk-stub { animation: none; } }
   #detail.tinted { background-image: radial-gradient(120% 55% at 10% 0%, rgba(var(--tint), .34), rgba(var(--tint), .08) 55%, transparent 80%); }
   #detail.tinted .dt-poster img { box-shadow: 0 8px 34px rgba(var(--tint), .55), 0 2px 8px rgba(0,0,0,.4); }
   #detail.tinted .dt-acts .btn:not(.ghost) { background: rgb(var(--tint)); border-color: rgb(var(--tint)); color: #fff; }
@@ -1680,48 +1650,8 @@
   .wr-foot { font-size: 13px !important; opacity: .6 !important; }
   .wr-x { position: absolute; top: 4px; right: 6px; z-index: 4; color: #fff; }
   .wr-nav { position: absolute; top: 40px; bottom: 0; z-index: 2; background: none; border: 0; cursor: pointer; } .wr-nav.prev { left: 0; width: 30%; } .wr-nav.next { right: 0; width: 70%; }
-  .tbox-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-  /* Ticket chest (Overview): click the pixel chest, it opens, stubs fly out, then the tickets appear */
-  .tchest { position: relative; width: 180px; height: 215px; flex: none; cursor: pointer; border: 0; background: none; padding: 0; border-radius: 12px; }
-  .tchest:focus-visible { outline: 2px solid var(--series-1); outline-offset: 4px; }
-  .tc-box { position: absolute; left: 25px; bottom: 8px; width: 130px; }
-  .tc-box svg { display: block; width: 130px; height: auto; shape-rendering: crispEdges; }
-  .tc-lid { position: absolute; left: 0; bottom: 59px; width: 130px; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
-  .tchest:hover .tc-lid { transform: translateY(-3px) rotate(-2deg); }
-  .tchest.open .tc-lid { transform: perspective(300px) rotateX(-110deg) translateY(-6px); }
-  .tc-beams { position: absolute; left: 50%; bottom: 66px; width: 210px; height: 180px; margin-left: -105px; opacity: 0; pointer-events: none; transition: opacity .3s .25s;
-    background: conic-gradient(from 180deg at 50% 100%, transparent 0 120deg, rgba(255,220,120,.55) 135deg, transparent 145deg, rgba(255,220,120,.45) 165deg, transparent 175deg,
-      rgba(255,220,120,.55) 190deg, transparent 200deg, rgba(255,220,120,.45) 215deg, transparent 225deg, transparent 360deg);
-    -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); }
-  .tchest.open .tc-beams { opacity: 1; animation: tc-pulse 1.2s .5s infinite alternate; }
-  @keyframes tc-pulse { to { opacity: .6; } }
-  .tc-tk { position: absolute; left: 70px; bottom: 66px; width: 42px; height: 21px; background: #FAEEDA; border-right: 6px solid #FAC775; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,.3); opacity: 0; }
-  .tc-tk.r { background: #FCEBEB; border-right-color: #F7C1C1; }
-  .tchest.open .tc-tk { animation: tc-fly .9s var(--d) cubic-bezier(.2,.8,.3,1) forwards; }
-  @keyframes tc-fly { 0% { opacity: 0; transform: translate(0, 20px); } 30% { opacity: 1; } 100% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
-  .tc-sp { position: absolute; width: 4px; height: 4px; background: #FFE08A; opacity: 0; }
-  .tchest.open .tc-sp { animation: tc-spk .8s var(--d) steps(4) forwards; }
-  @keyframes tc-spk { 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
-  @media (prefers-reduced-motion: reduce) { .tc-lid, .tchest.open .tc-tk, .tchest.open .tc-sp, .tchest.open .tc-beams { transition: none; animation: none; } }
-
-  .tbox-stack { position: relative; width: 250px; height: 110px; flex: none; }
-  .tbox-s { position: absolute; left: 0; top: 14px; width: 230px; } .tbox-s.s0 { transform: rotate(-7deg); left: 0; } .tbox-s.s1 { transform: rotate(3deg); left: 10px; top: 6px; } .tbox-s.s2 { transform: rotate(-1deg); left: 20px; top: 10px; }
-  .mstub { display: flex; width: 100%; border: 0; padding: 0; border-radius: 7px; overflow: hidden; background: #FAEEDA; color: #412402; font-family: var(--font-mono, ui-monospace, Menlo, monospace); text-align: left; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
-  .mstub.theater { background: #FCEBEB; color: #501313; }
-  .ms-main { flex: 1; min-width: 0; padding: 8px 10px; border-right: 2px dashed #BA7517; display: flex; flex-direction: column; gap: 2px; font-size: 10.5px; }
-  .mstub.theater .ms-main { border-right-color: #A32D2D; }
-  .ms-main b { font-family: var(--font-sans, system-ui); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ms-top { letter-spacing: .12em; font-size: 9.5px; opacity: .8; } .ms-st { color: #854F0B; } .mstub.theater .ms-st { color: #A32D2D; }
-  .ms-n { width: 40px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-size: 11px; font-weight: 700; background: #FAC775; letter-spacing: .1em; }
-  .mstub.theater .ms-n { background: #F7C1C1; }
-  .mstub:hover { transform: translateY(-2px) rotate(-.5deg); }
   .notint-dlg { width: min(980px, calc(100vw - 24px)); max-height: 88dvh; }
   .notint-dlg #notint { padding: 0 18px 18px; }
-  #ticketbox { width: min(980px, calc(100vw - 24px)); max-height: 88dvh; }
-  #tb-body { overflow-y: auto; max-height: calc(88dvh - 70px); padding: 0 18px 18px; }
-  .tb-m { font-size: 14px; margin: 16px 0 8px; } .tb-m small { font-weight: 400; color: var(--text-secondary); }
-  .tb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-  .tb-grid .mstub:nth-child(3n) { transform: rotate(-.6deg); } .tb-grid .mstub:nth-child(3n+1) { transform: rotate(.5deg); }
   #theater-bg { position: fixed; inset: 0; z-index: 2147482000; background: #000; opacity: 0; transition: opacity 1s; pointer-events: none; overflow: hidden; }
   #theater-bg.on { opacity: 1; }
   .th-strip { position: absolute; top: 50%; left: 0; display: flex; gap: 18px; transform: translateY(-50%); opacity: .16; animation: thdrift 90s linear infinite; will-change: transform; }
@@ -1774,18 +1704,6 @@
   .bar.thr { background: #A32D2D; }
   .dt-on { color: var(--text-secondary); }
 
-  /* shelf */
-  #list-grid.shelf-mode { display: block; }
-  .shelf-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 3px; padding: 14px 12px 0; margin: 6px 0 0; border-radius: 8px 8px 0 0;
-    background: linear-gradient(#2a1d12, #3a2817); box-shadow: inset 0 10px 18px rgba(0,0,0,.45); border-bottom: 12px solid #5a3f24; }
-  .spine { position: relative; width: 30px; border: 0; padding: 6px 0; border-radius: 3px 3px 0 0; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    box-shadow: inset 2px 0 0 rgba(255,255,255,.18), inset -3px 0 0 rgba(0,0,0,.25); transition: transform .18s ease; overflow: visible; }
-  .spine .sp-t { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: calc(100% - 24px); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
-  .spine .sp-r { font-size: 9.5px; opacity: .85; }
-  .spine .sp-cover { position: absolute; left: 50%; bottom: calc(100% + 8px); width: 110px; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; transform: translateX(-50%) scale(.9); opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; box-shadow: 0 10px 24px rgba(0,0,0,.5); z-index: 5; }
-  .spine:hover, .spine:focus-visible { transform: translateY(-14px); z-index: 4; }
-  .spine:hover .sp-cover, .spine:focus-visible .sp-cover { opacity: 1; transform: translateX(-50%) scale(1); }
-  .shelf-mode .lg-month { margin-top: 18px; }
   /* person extras */
   .ps-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0; font-size: 13.5px; }
   .ps-tl { display: flex; overflow-x: auto; gap: 0; padding: 8px 2px 12px; margin: 6px 0 14px; position: relative; scrollbar-width: thin; }
@@ -2089,19 +2007,6 @@
   body.rental-case #detail .dt-sim h3 { color: #ccc; }
   @media (max-width: 760px) { body.rental-case #detail .dt { margin: 10px; } body.rental-case #detail .dt h2 { font-size: 23px; } }
 
-  /* Drive-in: Coming soon trailers play on an outdoor screen under the stars (Settings → Drive-in trailers) */
-  #theater-bg.drive { background: radial-gradient(ellipse at 50% 115%, #1c2746 0%, #0a0f1e 45%, #03050b 75%); }
-  .di-star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .75; animation: di-tw 1.8s ease-in-out infinite alternate; }
-  @keyframes di-tw { to { opacity: .15; } }
-  .di-post { position: absolute; bottom: 0; top: 62%; width: 12px; background: linear-gradient(90deg, #1a1a1a, #333, #1a1a1a); }
-  .di-cars { position: absolute; left: 0; right: 0; bottom: 0; height: 15vh; }
-  .di-car { position: absolute; bottom: -4px; background: #000; border-radius: 40% 46% 6px 6px / 70% 70% 6px 6px; }
-  .di-car::before { content: ""; position: absolute; left: 24%; top: -42%; width: 46%; height: 55%; background: #000; border-radius: 40% 45% 0 0 / 80% 80% 0 0; }
-  .di-car::after { content: ""; position: absolute; left: 30%; top: -30%; width: 34%; height: 30%; border-radius: 30% 35% 0 0; background: rgba(120,150,220,.12); }
-  body.theater dialog.trailer.drive { width: min(900px, 78vw, calc((70vh - 60px) * 16 / 9)); margin-top: 7vh; border: 8px solid #d8d2c4; border-radius: 2px;
-    box-shadow: 0 0 80px rgba(170,190,255,.35), 0 0 0 1px #000; }
-  body.theater dialog.trailer.drive .tr-bar { background: #d8d2c4; color: #222; } body.theater dialog.trailer.drive .tr-bar a, body.theater dialog.trailer.drive .tr-bar .x { color: #222; }
-  @media (max-width: 760px) { body.theater dialog.trailer.drive { width: 94vw; margin-top: 18vh; border-width: 5px; } .di-cars { height: 11vh; } }
 
   /* 8-bit mode (↑↑↓↓←→←→BA): pixel type, hard shadows, square corners, blocky posters. Reload or the code again to go back. */
   body.bit8 { --surface-0: #1d1a3a; --surface-1: #2a2556; --border: #000; --grid: #3a3470; --text-primary: #fff; --text-secondary: #b8b0ff; --series-1: #E24B4A; --series-1-hover: #ff6a5a; --accent-ink: #fff;
@@ -2119,7 +2024,7 @@
   @keyframes b8f { to { opacity: 0; } }
   @media (max-width: 760px) { .bit8-hud { bottom: calc(78px + env(safe-area-inset-bottom)); } }
 
-  /* VCR: logging something you watched at home pushes its tape into a VCR (theater logs keep the ticket stub) */
+  /* VCR: logging something you watched pushes its tape into a VCR */
   .vcr-pop { position: fixed; left: 50%; bottom: 26px; z-index: 1000; width: min(300px, calc(100vw - 32px)); transform: translateX(-50%); cursor: pointer;
     animation: tk-in .45s cubic-bezier(.2,.9,.3,1.2) both, vcr-out .35s ease-in 5.6s forwards; }
   @keyframes vcr-out { to { transform: translate(-50%, 30px); opacity: 0; } }
@@ -2312,7 +2217,6 @@
   <section class="card" id="jfq" hidden></section>
   <section class="card favs" id="favs" hidden></section>
   <section class="ov-tiles" id="ov-tiles" hidden></section>
-  <section class="card tbox" id="tickets" hidden></section>
   <section class="card ytr-card" id="vs-card" hidden></section>
   <div id="ov-hold" hidden></div>
   <section class="card summary" id="summary">
@@ -2482,10 +2386,8 @@
       </div>
     <div class="lv-park" hidden>
       <div class="tabs mini" role="tablist" aria-label="Show as" id="lv-toggle" hidden>
-        <button class="tab" role="tab" data-lv="list" aria-label="List" title="List">☰<span class="hide-sm"> List</span></button>
         <button class="tab" role="tab" data-lv="posters" aria-label="Posters" title="Posters">▦<span class="hide-sm"> Posters</span></button>
         <button class="tab" role="tab" data-lv="calendar" aria-label="Calendar" title="Calendar">▤<span class="hide-sm"> Calendar</span></button>
-        <button class="tab" role="tab" data-lv="shelf" aria-label="Shelf" title="DVD shelf">📚<span class="hide-sm"> Shelf</span></button>
       </div><div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-list"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div></div>
     <div class="chips" id="chips" hidden></div>
     <div class="newseasons" id="new-seasons" hidden></div>
@@ -2527,7 +2429,6 @@
   <section class="review" id="notint"></section></dialog>
 <dialog id="duel" class="duel" aria-labelledby="du-title"><div class="ch-head"><h2 id="du-title">Which did you like more?</h2><button class="x" type="button" data-duclose aria-label="Close">✕</button></div>
   <p class="tiny" id="du-sub"></p><div id="du-body"></div></dialog>
-<dialog id="ticketbox" aria-labelledby="tb-title"><div class="ch-head"><h2 id="tb-title">Ticket box</h2><button class="x" type="button" data-tbclose aria-label="Close">✕</button></div><div id="tb-body"></div></dialog>
 <dialog id="trailer" class="trailer" aria-label="Trailer">
   <div class="tr-bar"><a id="tr-yt" href="#" target="_blank" rel="noopener">Open on YouTube</a><button class="x" type="button" data-trclose aria-label="Close">×</button></div>
   <div class="tr-frame"><iframe id="tr-iframe" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -2550,7 +2451,6 @@
     <label class="set-row set-static" for="set-crt"><span class="ic" aria-hidden="true">📺</span><span class="st">CRT TV mode<small>The whole site on an old curved TV: scanlines, glow and a power-on flash</small></span><input type="checkbox" id="set-crt"></label>
     <label class="set-row set-static" for="set-wxfx"><span class="ic" aria-hidden="true">🌧</span><span class="st">Weather on the page<small>Rain or snow falls over the site when it's raining or snowing in Chicago</small></span><input type="checkbox" id="set-wxfx"></label>
     <label class="set-row set-static" for="set-hp"><span class="ic" aria-hidden="true">🎞</span><span class="st">Hover previews<small>Rest on a poster for a second and its trailer plays muted inside it (computer only)</small></span><input type="checkbox" id="set-hp"></label>
-    <label class="set-row set-static" for="set-drive"><span class="ic" aria-hidden="true">🚗</span><span class="st">Drive-in trailers<small>Coming soon trailers play on a drive-in screen under the stars</small></span><input type="checkbox" id="set-drive"></label>
     <label class="set-row set-static" for="set-seasonal"><span class="ic" aria-hidden="true">❄️</span><span class="st">Seasonal touches<small>Snow in December, pumpkins in October, a warmer look after bedtime</small></span><input type="checkbox" id="set-seasonal"></label>
     <button class="set-row" type="button" id="install-link" hidden><span class="ic" aria-hidden="true">📲</span><span class="st">Install app</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="set-row" type="button" id="set-token" hidden><span class="ic" aria-hidden="true">🔑</span><span class="st">GitHub access<small id="set-token-sub"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
@@ -3433,8 +3333,6 @@ function render() {
 
   if (state.view === "overview" && ovOpenFromUrl) { const k = ovOpenFromUrl; ovOpenFromUrl = ""; if (OV_TILES.some(t => t.k === k)) ovSetOpen(k, true); }
   if (state.view === "movies" || state.view === "tv") { renderUnrated(); renderHidSecs(); }
-  $("#tickets").hidden = state.view !== "overview";
-  if (state.view === "overview") { renderTicketBox(); }
   renderVsCard();
   if (state.view === "overview") { renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); renderOvTiles(); }
   if (state.view === "overview" && ovOpen === "charts") {        // Breakdown charts: only built while that tile is open
@@ -3879,49 +3777,6 @@ function renderHero() {
 // ---------- Your year, Wrapped ----------
 const wrapReady = (y, n) => n >= 5 && (y < new Date().getFullYear() || new Date().getMonth() >= 11);
 
-// ---------- Ticket box (Overview): a stub for everything logged this year ----------
-function stubHTML(i, n, big) {
-  const theater = /theat|cinema/i.test(i.on || ""), name = i.kind === "season" ? `${i.title} · S${i.season}` : i.title;
-  const day = i.date ? i.date.toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase() : "";
-  return `<button type="button" class="mstub${theater ? " theater" : ""}" ${openAttrs(i)} title="${esc(name)}"><span class="ms-main"><span class="ms-top">${theater ? "AT THE MOVIES" : "ADMIT ONE"}</span>
-    <b>${esc(name)}</b><span>${esc(day)}${i.on ? ` · ${esc(i.on.toUpperCase())}` : ""}</span>${Number.isFinite(i.rating) ? `<span class="ms-st">${esc(starsText(i.rating))}</span>` : ""}</span><span class="ms-n">#${n}</span></button>`;
-}
-function yearStubs(y) {
-  return [...movies, ...seasons].filter(i => i.date && i.countYear === y && i.state !== "Watching" && (i.kind !== "season" || i.state === "Finished"))
-    .sort((a, b) => a.date - b.date || a.title.localeCompare(b.title));
-}
-let tboxKey = "";
-function renderTicketBox() {
-  const el = $("#tickets"), y = state.year, list = yearStubs(y);
-  const key = y + "|" + list.length + "|" + (list.length ? isoOf(list[list.length - 1].date) : "");
-  if (key === tboxKey && el.innerHTML) return;
-  tboxKey = key;
-  if (!list.length) { el.hidden = true; return; }
-  const th = list.filter(i => /theat|cinema/i.test(i.on || "")).length;
-  const tks = [[-66, -92, -18, .35], [-8, -112, 6, .45, 1], [48, -96, 16, .55], [-38, -58, -8, .65], [28, -62, 10, .75, 1]]
-    .map(([x, yy, r, d, red]) => `<span class="tc-tk${red ? " r" : ""}" style="--x:${x}px;--y:${yy}px;--r:${r}deg;--d:${d}s"></span>`).join("");
-  el.innerHTML = `<div class="tbox-row"><button type="button" class="tchest" id="tbox-open" aria-label="Open the ticket chest: ${plural(list.length, "stub")} from ${y}" title="Open the chest">
-      <span class="tc-beams"></span>${tks}<span class="tc-sp" style="left:55px;bottom:86px;--d:.4s"></span><span class="tc-sp" style="left:120px;bottom:96px;--d:.5s"></span><span class="tc-sp" style="left:88px;bottom:116px;--d:.6s"></span>
-      <span class="tc-box"><svg viewBox="0 0 28 13" aria-hidden="true"><rect width="28" height="13" fill="#2a1608"/><rect x="1" y="1" width="26" height="11" fill="#8a4a1c"/><rect x="1" y="1" width="26" height="2" fill="#a85e26"/><rect x="1" y="5" width="26" height="1" fill="#6b3812"/><rect x="1" y="9" width="26" height="1" fill="#6b3812"/><rect x="3" width="2" height="13" fill="#3a3a44"/><rect x="23" width="2" height="13" fill="#3a3a44"/><rect x="12" width="4" height="5" fill="#e0a020"/><rect x="13" y="1" width="2" height="3" fill="#ffd25a"/><rect x="13" y="3" width="2" height="1" fill="#2a1608"/></svg>
-        <span class="tc-lid"><svg viewBox="0 0 28 10" aria-hidden="true"><rect y="2" width="28" height="8" fill="#2a1608"/><rect x="2" width="24" height="3" fill="#2a1608"/><rect x="1" y="3" width="26" height="6" fill="#8a4a1c"/><rect x="3" y="1" width="22" height="2" fill="#a85e26"/><rect x="1" y="6" width="26" height="1" fill="#6b3812"/><rect x="3" y="1" width="2" height="9" fill="#3a3a44"/><rect x="23" y="1" width="2" height="9" fill="#3a3a44"/><rect x="12" y="7" width="4" height="3" fill="#e0a020"/><rect x="13" y="8" width="2" height="1" fill="#ffd25a"/></svg></span></span></button>
-    <div><h2>Ticket chest</h2><p class="note">${plural(list.length, "stub")} from ${y}${th ? `, ${th} from the theater` : ""}</p><p class="tiny">Click the chest to open it</p></div></div>`;
-  $("#tbox-open").onclick = e => {
-    const c = e.currentTarget; if (c.classList.contains("open")) return;
-    if (reduceMotion()) { openTicketBox(y); return; }
-    c.classList.add("open"); setTimeout(() => openTicketBox(y), 1050);
-  };
-}
-function openTicketBox(y) {
-  const list = yearStubs(y), MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const byM = new Map();
-  list.forEach((i, k) => { const m = i.date.getMonth(); if (!byM.has(m)) byM.set(m, []); byM.get(m).push(stubHTML(i, k + 1)); });
-  $("#tb-title").textContent = `Ticket chest · ${y}`;
-  $("#tb-body").innerHTML = [...byM].reverse().map(([m, h]) => `<h3 class="tb-m">${MONTHS[m]} <small>· ${h.length}</small></h3><div class="tb-grid">${h.reverse().join("")}</div>`).join("");
-  $("#ticketbox").showModal(); $("#tb-body").scrollTop = 0;
-}
-$("#ticketbox").querySelector("[data-tbclose]").onclick = () => $("#ticketbox").close();
-$("#ticketbox").addEventListener("close", () => { const c = $("#tbox-open"); if (c) c.classList.remove("open"); });   // the chest closes with the window
-$("#ticketbox").addEventListener("click", e => { if (e.target === $("#ticketbox")) $("#ticketbox").close(); });
 
 // ---------- Seasonal touches ----------
 const seasonalOn = () => { try { return localStorage.getItem("watchlog-seasonal") !== "0"; } catch { return true; } };
@@ -3970,27 +3825,8 @@ function heartBurst(el, on) {
 
 
 
-// ---------- Shelf view: movies as DVD spines on a shelf, one shelf per month ----------
+// ---------- Colors from a title (stable hue) ----------
 const hueOf = t => { let h = 0; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
-function spineHTML(i) {
-  const c = posterOk(i.poster) ? pcKnown(i.poster) : "", mins = i.kind === "movie" ? (i.runtime || 100) : 110;
-  const h = Math.round(118 + Math.max(0, Math.min(1, (mins - 75) / 105)) * 52);
-  const bg = c ? `rgb(${c})` : `hsl(${hueOf(i.title)} 32% 30%)`;
-  const name = i.kind === "season" ? `${i.title} · S${i.season}` : i.title;
-  return `<button type="button" class="spine" ${openAttrs(i)} ${posterOk(i.poster) ? `data-pc-url="${esc(i.poster)}"` : ""} style="height:${h}px;background:${bg}" title="${esc(name)}${Number.isFinite(i.rating) ? " · " + esc(starsText(i.rating)) : ""}">
-    <span class="sp-t">${esc(name)}</span>${Number.isFinite(i.rating) ? `<span class="sp-r">${(i.rating / 2).toFixed(1).replace(/\.0$/, "")}★</span>` : ""}
-    ${posterOk(i.poster) ? `<img class="sp-cover" src="${esc(i.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</button>`;
-}
-function shelfRows(grid) {
-  // group consecutive spines under each month heading into a shelf with a board under it
-  const kids = [...grid.children]; let row = null;
-  for (const k of kids) {
-    if (k.classList.contains("spine")) { if (!row) { row = document.createElement("div"); row.className = "shelf-row"; k.before(row); } row.append(k); }
-    else row = null;
-  }
-  const urls = [...grid.querySelectorAll(".spine[data-pc-url]")].map(b => b.dataset.pcUrl);
-  pcFill(urls, (u, c) => { if (c) grid.querySelectorAll(`.spine[data-pc-url="${CSS.escape(u)}"]`).forEach(b => b.style.background = `rgb(${c})`); });
-}
 
 
 
@@ -5652,7 +5488,7 @@ function renderComing() {
       const b = ev.target.closest("[data-trl]"); if (!b) return; ev.preventDefault(); ev.stopPropagation();
       if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
       const t = b.closest(".dz-tile"), name = t ? t.querySelector(".dz-t").childNodes[0].textContent.trim() : "";
-      const url = `https://www.youtube.com/watch?v=${b.dataset.trl}`; if (!playTrailer(url, name, { drive: true })) window.open(url, "_blank", "noopener"); };
+      const url = `https://www.youtube.com/watch?v=${b.dataset.trl}`; if (!playTrailer(url, name)) window.open(url, "_blank", "noopener"); };
     el.addEventListener("click", play, true); el.addEventListener("keydown", e => { if (e.target.closest && e.target.closest("[data-trl], [data-ics]")) play(e); }, true);
   }
   wireDisco(el, items, renderComing);
@@ -8062,29 +7898,18 @@ async function toggleNext(i, btn) {
 const rentalOn = () => { try { return localStorage.getItem("watchlog-rental") === "1"; } catch { return false; } };
 document.body.classList.toggle("rental-case", rentalOn()); $("#set-rental").checked = rentalOn();
 $("#set-rental").onchange = e => { try { localStorage.setItem("watchlog-rental", e.target.checked ? "1" : "0"); } catch {} document.body.classList.toggle("rental-case", e.target.checked); };
-const driveOn = () => { try { return localStorage.getItem("watchlog-drive") !== "0"; } catch { return true; } };
-$("#set-drive").checked = driveOn();
-$("#set-drive").onchange = e => { try { localStorage.setItem("watchlog-drive", e.target.checked ? "1" : "0"); } catch {} };
-function theaterOn(drive) {
+function theaterOn() {
   if (reduceMotion() || $("#theater-bg")) return;
   const bg = document.createElement("div"); bg.id = "theater-bg"; bg.setAttribute("aria-hidden", "true");
-  $("#trailer").classList.toggle("drive", !!drive);
-  if (drive) {                                    // the drive-in: stars, the screen's two posts, a row of parked cars
-    bg.className = "drive";
-    const stars = Array.from({ length: 70 }, () => `<span class="di-star" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 58).toFixed(1)}%;animation-delay:${(Math.random() * 1.8).toFixed(2)}s"></span>`).join("");
-    const cars = [[2, 15, 11], [17, 19, 13], [36, 14, 10], [60, 18, 12], [79, 17, 11.5]].map(([l, w, h]) => `<span class="di-car" style="left:${l}%;width:${w}vw;height:${h}vh;max-height:120px"></span>`).join("");
-    bg.innerHTML = stars + `<span class="di-post" style="left:calc(50% - min(300px, 26vw))"></span><span class="di-post" style="left:calc(50% + min(288px, 25vw))"></span><div class="di-cars">${cars}</div>`;
-  } else {
-    const ps = [...new Set([...movies, ...seasons].map(i => i.poster).filter(posterOk))].slice(0, 16);
-    bg.innerHTML = `<div class="th-strip">${[...ps, ...ps].map(src => `<img src="${esc(src)}" alt="" decoding="async" referrerpolicy="no-referrer">`).join("")}</div>`;
-  }
+  const ps = [...new Set([...movies, ...seasons].map(i => i.poster).filter(posterOk))].slice(0, 16);
+  bg.innerHTML = `<div class="th-strip">${[...ps, ...ps].map(src => `<img src="${esc(src)}" alt="" decoding="async" referrerpolicy="no-referrer">`).join("")}</div>`;
   document.body.append(bg); document.body.classList.add("theater");
   requestAnimationFrame(() => bg.classList.add("on"));
   $("#trailer").addEventListener("close", theaterOff, { once: true });
 }
 function theaterOff() {
   const bg = $("#theater-bg"); document.body.classList.remove("theater"); if (!bg) return;
-  bg.classList.remove("on"); setTimeout(() => { bg.remove(); if (!$("#theater-bg")) $("#trailer").classList.remove("drive"); }, 900);
+  bg.classList.remove("on"); setTimeout(() => bg.remove(), 900);
 }
 function playTrailer(url, title, o = {}) {
   const m = String(url).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
@@ -8092,7 +7917,7 @@ function playTrailer(url, title, o = {}) {
   const d = $("#trailer"), f = $("#tr-iframe");
   f.src = `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
   f.title = `Trailer: ${title || ""}`; $("#tr-yt").href = url;
-  d.showModal(); theaterOn(!!o.drive && driveOn()); return true;
+  d.showModal(); theaterOn(); return true;
 }
 {
   const d = $("#trailer");
@@ -8426,17 +8251,17 @@ function renderList(view, all, items) {
   t.querySelectorAll("[data-who]").forEach(b => b.onclick = () => openPerson(b.dataset.who));
   t.querySelectorAll("[data-ctry]").forEach(b => b.onclick = () => openCountry(b.dataset.ctry));
   // Movies and TV can also be shown as a poster wall (same search, filters and sort as the list).
-  const scope = curScope(), canWall = scope === "movies" || scope === "tv", look = canWall ? listLook()[scope] : "";
-  const shelf = look === "shelf", wall = look === "posters" || shelf, lcal = look === "calendar";
+  // Movies and TV: Posters (the default) or Calendar; the list and shelf views were retired (All keeps the list).
+  const scope = curScope(), canWall = scope === "movies" || scope === "tv", look = canWall ? (listLook()[scope] === "calendar" ? "calendar" : "posters") : "";
+  const wall = look === "posters", lcal = look === "calendar";
   $("#lv-toggle").hidden = !canWall;
   $("#lv-dd").hidden = !canWall;
   if ($("#lv-toggle").parentElement.id !== "lv-slot") { $("#lv-slot").append($("#lv-toggle")); $("#pz-slot").append($("#pz-list")); }
-  $("#lv-btn").textContent = `${shelf ? "📚" : wall ? "▦" : lcal ? "▤" : "☰"} ▾`;
-  document.querySelector(".lv-pz-l").hidden = !wall || shelf;
-  document.querySelectorAll("#lv-toggle [data-lv]").forEach(b => b.setAttribute("aria-selected", String((shelf ? "shelf" : wall ? "posters" : lcal ? "calendar" : "list") === b.dataset.lv)));
-  $("#list-grid").classList.toggle("shelf-mode", shelf);
+  $("#lv-btn").textContent = `${wall ? "▦" : lcal ? "▤" : "☰"} ▾`;
+  document.querySelector(".lv-pz-l").hidden = !wall;
+  document.querySelectorAll("#lv-toggle [data-lv]").forEach(b => b.setAttribute("aria-selected", String((wall ? "posters" : lcal ? "calendar" : "list") === b.dataset.lv)));
   $("#listcard").classList.toggle("posters", wall);
-  $("#pz-list").hidden = !wall || shelf;
+  $("#pz-list").hidden = !wall;
   $("#listcard").classList.toggle("lcal", lcal);
   $("#list-cal").hidden = !lcal;
   if (lcal) renderListCal(rows, scope);
@@ -8464,7 +8289,6 @@ function renderList(view, all, items) {
       const rwN = i.kind === "movie" ? (seenN.get(normTitle(i.title) + "|" + (i.year || "")) || 1) - 1 : 0;
       const when = i.state === "Watching" ? "watching" : i.date ? fmtDate(i.date) : "";
       if (!isOpen(mOf(i))) return monthHead(i);       // folded month: just its heading
-      if (shelf) return monthHead(i) + spineHTML(i);
       return monthHead(i) + `<div class="ltile">
         <div class="lt-card"><button class="pbtn" type="button" ${openAttrs(i)}>${src ? `<img src="${esc(wallImg(src))}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wph',textContent:this.alt}))">` : `<span class="wph">${esc(i.title)}</span>`}${i.kind === "season" ? `<span class="pb-s" title="Season ${i.season}">S${i.season}</span>` : ""}${rwN > 0 ? `<span class="vhs-rw" title="Seen ${rwN + 1} times">Rewound ×${rwN}</span>` : ""}</button></div>
         ${i.state === "Watching" ? `<span class="lcheck watching" title="Watching now">▶</span>` : ""}
@@ -8472,7 +8296,6 @@ function renderList(view, all, items) {
           <small>${(() => { const st = starsHTML(i.rating), w = esc(when || (i.kind === "movie" ? i.year || "" : ""));
             return `<span class="lt-st" data-r="${Number.isFinite(i.rating) ? i.rating : ""}">${st}${st && w ? " · " : ""}</span>${i.date && i.state !== "Watching" ? `<span class="lt-wp">Watched </span>` : ""}${w}`; })()}</small></div></div>`;
     }).join("") : `<div class="sg-empty">${emptyListText()}</div>`;
-    if (shelf) shelfRows(grid);
   }
   t.querySelectorAll("[data-lfinish]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.lfinish]; openFinish(i.title, i.season, "Finished"); });
   t.querySelectorAll("[data-ldrop]").forEach(b => b.onclick = () => { const i = seasons[+b.dataset.ldrop]; openFinish(i.title, i.season, "Dropped"); });
@@ -8740,23 +8563,23 @@ async function submitIssue(title, label, fields, describe, opts = {}) {
   const field = k => ((fields || []).find(f => f[0] === k) || [])[1];
   const bye = /^Delete (movie|TV|to watch|list): /.test(title)
     || (/^Finish (movie|TV): /.test(title) && /^(Stopped|Dropped)$/.test(field("Outcome") || ""));
-  const stub = !bye && !opts.undo && ticketFor(title, field);   // a log (with a date): ticket stub instead of the GIF
+  const stub = !bye && !opts.undo && ticketFor(title, field);   // a log (with a date): the VCR instead of the GIF
   const celebrate = !stub && (bye || /^Add (movie|TV|to watch): /.test(title));   // not for finishing normally, or edits
-  if (stub) { const rw = /^Rewatch$/i.test(field("Watch Status") || ""); if (rw) rewindFx(); stub.theater ? showTicket(stub) : showVcr(stub, rw); }
+  if (stub) { const rw = /^Rewatch$/i.test(field("Watch Status") || ""); if (rw) rewindFx(); showVcr(stub, rw); }
   else if (celebrate && !opts.undo) justAdded(bye);              // right away, while it saves
   let issue;
   try {
     issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title, body: formBody(fields), ...(label ? { labels: [label] } : {}) }) });
   } catch (ex) {
     if (celebrate) hideJustAdded();                               // didn't save: get out of the way of the error
-    if (stub) hideTicket();
+    if (stub) hideVcr();
     throw ex;
   }
   follow(issue.number, describe);
 }
 
-// Ticket stub: logging a movie or a season (anything with a watched / finish date) prints a little ticket at the bottom:
-// title, date, "seat" (where you watched it), your stars, and its number for the year. Theater logs get a red, punched one.
+// Log details for the VCR: logging a movie or a season with a date shows its tape going into the VCR with the title,
+// date, where you watched it, your stars and its number for the year.
 function ticketFor(title, field) {
   const m = title.match(/^(Add|Finish) (movie|TV): /); if (!m) return null;
   const date = field("Date Watched") || field("Finish Date");
@@ -8768,21 +8591,7 @@ function ticketFor(title, field) {
   const n = [...movies, ...seasons].filter(x => +(x.countYear || (x.date && x.date.getFullYear()) || 0) === yr).length + 1;
   return { name, on, d: d && !isNaN(d) ? d : new Date(), rating: +field("Rating") || 0, n, theater: /theat|cinema/i.test(on) };
 }
-function showTicket(t) {
-  hideTicket();
-  const el = document.createElement("div"); el.className = `ticket${t.theater ? " theater" : ""}`; el.id = "ticket"; el.setAttribute("role", "status");
-  const day = t.d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }).replace(/,/g, "").toUpperCase();
-  const stars = t.rating ? starsText(t.rating) : "";
-  el.innerHTML = `<div class="tk-main"><div class="tk-top">${t.theater ? "AT THE MOVIES" : "ADMIT ONE · WATCHLOG"}</div>
-      <div class="tk-name">${esc(t.name)}</div><div class="tk-l">${esc(day)}</div>${t.on ? `<div class="tk-l">SEAT: ${esc(t.on.toUpperCase())}</div>` : ""}
-      ${stars ? `<div class="tk-stars">${esc(stars)}</div>` : ""}</div>
-    <div class="tk-stub">${t.theater ? `<span class="tk-hole"></span>` : ""}<span class="tk-n">#${t.n}</span></div>`;
-  el.onclick = hideTicket;
-  document.body.append(el);
-  showTicket.t = setTimeout(hideTicket, 8500);
-}
-function hideTicket() { clearTimeout(showTicket.t); const el = $("#ticket"); if (el) el.remove(); hideVcr(); }
-// VCR: a home log's tape drops into a VCR; the display goes LOAD → (◀◀ REW countdown for a rewatch) → ▶ PLAY.
+// VCR: a log's tape drops into a VCR; the display goes LOAD → (◀◀ REW countdown for a rewatch) → ▶ PLAY.
 function posterForName(name) {
   const n = normTitle(String(name).replace(/ · Season \d+$/, ""));
   const x = [...towatch, ...movies, ...seasons, ...moviesWatching].find(i => normTitle(i.title) === n && posterOk(i.poster));
@@ -9691,11 +9500,11 @@ function detailTint(poster) {
   });
 }
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const TILT = ".pbtn img, .pick-tile img, .cw-mini img, .fav-slot img";
+  const TILT = ".pbtn img, .pick-tile img, .cw-mini img";
   let cur = null;
   const reset = el => { el.classList.remove("tilt-on"); el.classList.add("tilt-off"); el.style.transform = ""; };
   document.addEventListener("pointermove", e => {
-    const el = e.target.closest && e.target.closest(".pbtn, .pick-tile, .cw-mini, .fav-slot");
+    const el = e.target.closest && e.target.closest(".pbtn, .pick-tile, .cw-mini");
     const img = el && el.querySelector("img");
     if (cur && cur !== img) { reset(cur); cur = null; }
     if (!img || !img.matches(TILT)) return;
@@ -9792,7 +9601,7 @@ function openDetail(i, fromStep) {
   if (editable && !logs.length && (niTm || listed) && !(niTm && (hiddenFind("seen", niTm, tv ? "TV" : "Movie") || hiddenFind("dismissed", niTm, tv ? "TV" : "Movie"))))
     acts.push(`<button class="btn ghost dni-btn" type="button" data-dnotint title="Not interested: it won't be suggested again${listed ? ", and it comes off To Watch" : ""}">🚫 Not interested</button>`);
 
-  const liked = isLiked(i), fav = isFav(i), sims = (d.similar || simOf(all)).slice(0, 10);
+  const liked = isLiked(i), sims = (d.similar || simOf(all)).slice(0, 10);
   const simSeen = c => seenCredit({ id: c.id, k: c.k, t: c.t, y: c.y });
   $("#detail-body").classList.toggle("has-bd", !!d.backdrop);
   $("#detail-body").style.setProperty("--bd", d.backdrop ? `url("${d.backdrop.replace(/"/g, "")}")` : "none");
@@ -9800,8 +9609,7 @@ function openDetail(i, fromStep) {
     <div class="dt-poster">${poster ? `<img src="${esc(poster)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'thumb'}))">` : `<span class="thumb"></span>`}</div>
     <div class="dt-body">
       <div class="dlg-head"><h2 id="dt-title" tabindex="-1">${esc(i.title)}${year ? ` <small>(${esc(year)})</small>` : ""}</h2>
-        <div class="dt-likes">${editable ? `<button class="likebtn${liked ? " on" : ""}" type="button" data-dlike aria-pressed="${liked}" title="${liked ? "Unlike" : "Like"}">${liked ? "❤️" : "♡"}<span class="hide-sm"> ${liked ? "Liked" : "Like"}</span></button>
-          <button class="likebtn fav${fav ? " on" : ""}" type="button" data-dfav aria-pressed="${fav}" title="${fav ? "Remove from your four favorites" : "Add to your four favorites"}">${fav ? "★" : "☆"}<span class="hide-sm"> Favorite</span></button>`
+        <div class="dt-likes">${editable ? `<button class="likebtn${liked ? " on" : ""}" type="button" data-dlike aria-pressed="${liked}" title="${liked ? "Unlike" : "Like"}">${liked ? "❤️" : "♡"}<span class="hide-sm"> ${liked ? "Liked" : "Like"}</span></button>`
           : liked ? `<span class="likebtn on" title="Liked">❤️</span>` : ""}
         ${detailCtx ? `<span class="dt-nav"><button type="button" class="ib" data-dstep="-1" aria-label="Previous title (↑)" title="Previous (↑)"${detailCtx.at ? "" : " disabled"}>↑</button><small>${detailCtx.at + 1}/${detailCtx.refs.length}</small><button type="button" class="ib" data-dstep="1" aria-label="Next title (↓)" title="Next (↓)"${detailCtx.at < detailCtx.refs.length - 1 ? "" : " disabled"}>↓</button></span>` : ""}
         <button class="x" type="button" data-close aria-label="Close">×</button></div></div>
@@ -9867,7 +9675,6 @@ function openDetail(i, fromStep) {
     try { await fn(i); openDetail(i); } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
   };
   box.querySelectorAll("[data-dlike]").forEach(b => b.onclick = () => likeAct(b, toggleLike));
-  box.querySelectorAll("[data-dfav]").forEach(b => b.onclick = () => likeAct(b, toggleFav));
   const simItem = c => { const local = itemForCredit({ k: c.k, id: c.id, t: c.t, y: c.y });
     return local || { kind: "listitem", type: c.k === "tv" ? "TV" : "Movie", title: c.t, year: c.y, tmdb: c.id, poster: c.p.replace("/w185/", "/w342/") }; };
   box.querySelectorAll("[data-dsim]").forEach(b => b.onclick = () => openDetail(simItem(sims[+b.dataset.dsim])));
@@ -10481,7 +10288,7 @@ function theaterLine0(i) {
   return `💳 Out to rent or buy since ${d(t.digital)}`;
 }
 
-// ---------- Likes ❤️ and Four Favorites ----------
+// ---------- Likes ❤️ ----------
 // data/likes.json, saved through "Save likes" issues (the whole set each time, with a timestamp "rev").
 // Until the site redeploys, the page shows your change from what it kept in this browser.
 let likesData = { liked: [], favorites: [], rev: 0 };
@@ -10501,7 +10308,6 @@ function mergeLikes(server) {
   return { liked: Array.isArray(base.liked) ? base.liked : [], favorites: Array.isArray(base.favorites) ? base.favorites.slice(0, 4) : [], rev: +base.rev || 0 };
 }
 const isLiked = i => likesData.liked.some(x => x.k === likeKey(i));
-const isFav = i => likesData.favorites.includes(likeKey(i));
 async function saveLikes(next, what) {
   const before = likesData, rev = Math.max(Date.now(), (before.rev || 0) + 1);
   likesData = { ...next, rev };
@@ -10520,12 +10326,6 @@ function toggleLike(i) {
   return saveLikes({ liked: on ? likesData.liked.filter(x => x.k !== k) : [...likesData.liked, likeEntry(i)],
     favorites: on ? likesData.favorites.filter(f => f !== k) : likesData.favorites }, `${i.title} (${on ? "unliked" : "liked"})`);
 }
-function toggleFav(i) {
-  const k = likeKey(i), on = isFav(i);
-  if (!on && likesData.favorites.length >= 4) throw new Error("You already have four favorites. Remove one on Overview first.");
-  return saveLikes({ liked: on || isLiked(i) ? likesData.liked : [...likesData.liked, likeEntry(i)],      // a favorite is liked too
-    favorites: on ? likesData.favorites.filter(f => f !== k) : [...likesData.favorites, k] }, `${i.title} (${on ? "removed from" : "added to"} favorites)`);
-}
 // The item a liked key points at: something in WatchLog if possible, otherwise what was saved with the like.
 function itemForKey(k) {
   const pools = [movies, moviesWatching, [...seasons].sort((a, b) => b.season - a.season), towatch, suggestions, arrivals];
@@ -10540,32 +10340,14 @@ function posterFor(i) {
   const { logs, listed, sugg } = related(i), hit = [...logs, listed, sugg].find(y => y && posterOk(y.poster));
   return hit ? hit.poster : "";
 }
-let likeRefs = [];
+// Overview: a slim row linking to everything you've liked (hidden until you like something).
 function renderFavs() {
-  const el = $("#favs");
-  el.hidden = state.view !== "overview";
+  const el = $("#favs"), n = likesData.liked.length;
+  el.hidden = state.view !== "overview" || !n;
   if (el.hidden) return;
-  const favs = likesData.favorites.map(itemForKey).filter(Boolean), n = likesData.liked.length;
-  likeRefs = favs;
-  el.innerHTML = !favs.length
-    ? `<div class="fav-prompt"><span>☆ Pick up to four favorites: open any title and tap <b>☆ Favorite</b></span>${n ? `<button class="link" type="button" id="liked-all">❤️ ${plural(n, "liked title")}</button>` : ""}</div>`
-    : `<div class="card-head"><div><h2>Favorites</h2></div>
-      ${n ? `<button class="link" type="button" id="liked-all">❤️ ${plural(n, "liked title")}</button>` : ""}</div>
-    ${!favs.length ? "" : `<div class="fav-row">${[0, 1, 2, 3].map(k => { const i = favs[k];
-      if (!i) return `<div class="fav-slot empty">${slug ? "☆" : ""}</div>`;
-      const p = posterFor(i);
-      return `<div class="fav-slot"><button class="pbtn" type="button" data-fav="${k}" aria-label="${esc(i.title)}">${p ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : `<span class="wph">${esc(i.title)}</span>`}</button>
-        ${slug ? `<button class="lrm" type="button" data-unfav="${k}" title="Remove from favorites" aria-label="Remove ${esc(i.title)} from favorites">×</button>` : ""}
-        <span class="pick-t">${esc(i.title)}</span></div>`; }).join("")}</div>`}`;
-  el.classList.toggle("favs-empty", !favs.length);
-  el.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => openDetail(likeRefs[+b.dataset.fav]));
-  el.querySelectorAll("[data-unfav]").forEach(b => b.onclick = async () => {
-    if (!getToken()) { openDlg(addForm); return; }
-    b.disabled = true;
-    try { await toggleFav(likeRefs[+b.dataset.unfav]); } catch (ex) { b.disabled = false; alertBox(esc(ex.message)); }
-  });
-  const la = $("#liked-all");
-  if (la) la.onclick = () => {
+  el.classList.add("favs-empty");
+  el.innerHTML = `<div class="fav-prompt"><span>❤️ Titles you've liked (double-tap a poster or ♡ Like in its details)</span><button class="link" type="button" id="liked-all">${plural(n, "liked title")}</button></div>`;
+  $("#liked-all").onclick = () => {
     const items = likesData.liked.map(x => itemForKey(x.k)).filter(Boolean);
     openHighlight({ title: "❤️ Liked", items, tab: items.some(x => !isTVItem(x)) ? "movies" : "tv" });
   };
