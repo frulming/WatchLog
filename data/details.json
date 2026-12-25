@@ -16291,6 +16291,73 @@
 "tmdb": "tv/57757",
 "v": 4
 },
+"tt29313285": {
+"awards": "Nominated for 1 Oscar. 12 wins & 48 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/2WCpiFmRqXyu5y7WoZjEa3CJbiI.jpg",
+"bo": {
+"at": "2026-12-24",
+"b": 11100000,
+"o": 1,
+"r": "2025-06-25",
+"u": 187561,
+"w": 1530750
+},
+"cast": [
+"Loïse Charpentier",
+"Victoria Grobois",
+"Yumi Fujimori",
+"Cathy Cerda",
+"Marc Arnaud",
+"Laëtitia Coryn",
+"Haylee Issembourg",
+"Isaac Schoumsky"
+],
+"country": "France",
+"crew": [
+"Maïlys Vallade",
+"Liane-cho Han"
+],
+"fetched": "2026-12-24",
+"g": [
+"Animation",
+"Drama",
+"Family"
+],
+"keywords": [
+"japan",
+"based on novel or book",
+"chocolate",
+"housekeeper",
+"nature",
+"curiosity",
+"chocolate bar",
+"post war japan",
+"belgian",
+"foreigners",
+"wonder",
+"audacious"
+],
+"lang": "fr",
+"mc": "82",
+"original": "Amélie et la métaphysique des tubes",
+"plot": "The world is a perplexing, peaceful mystery to Amélie until a miraculous encounter with chocolate ignites her wild sense of curiosity. As she develops a deep attachment to her family's housekeeper, Nishio-san, Amélie discovers the wonders of nature as well as the emotional truths hidden beneath the surface of her family's idyllic life as foreigners in post-war Japan.",
+"rated": "PG",
+"rel_v": 1,
+"released": "2025-06-25",
+"rt": "97%",
+"runtime": 77,
+"tagline": "When you're three years old, you see everything and understand nothing.",
+"tmdb": "movie/682012",
+"trailer": "https://www.youtube.com/watch?v=VRDBXP9QQwg",
+"us_rel": "2025-10-31",
+"v": 4,
+"writers": [
+"Aude Py",
+"Eddine Noel",
+"Liane-cho Han",
+"Maïlys Vallade"
+]
+},
 "tt29355505": {
 "awards": "4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/qjTqY5coNiz6sVtPng40IzltsoN.jpg",
