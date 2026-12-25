@@ -1846,6 +1846,14 @@
   body.vhs-covers :is(.vt-out, .qa-on) .vt-reel { animation: vtspin 1.4s linear infinite; }
   @keyframes vtspin { to { transform: rotate(360deg); } }
   body.vhs-covers.pz-S .vt-sp { font-size: 6px; }
+  .tw-genres { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: thin; }
+  .tw-genres .chip { flex: none; white-space: nowrap; } .tw-genres .chip small { opacity: .7; margin-left: 2px; }
+  .cp-url { margin-top: 12px; } .cp-url label { display: block; font-size: 13px; margin-bottom: 6px; }
+  .cp-or { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 12px; margin: 2px 0 10px; } .cp-or::before, .cp-or::after { content: ""; flex: 1; height: 1px; background: var(--border, #333); }
+  .cp-or[hidden] { display: none; }
+  .cp-url-row { display: flex; gap: 12px; align-items: flex-start; } .cp-url-row input { width: 100%; box-sizing: border-box; }
+  .cp-pv { flex: none; width: 60px; aspect-ratio: 2 / 3; border-radius: 4px; background: var(--surface-0, #222) center / cover no-repeat; border: 1px solid var(--border, #333); }
+  .cp-ok { color: #3fae5a; } .cp-bad { color: #e0805a; }
   /* Backlog boss fight */
   #bossfight { width: min(680px, 96vw); max-width: none; padding: 0; border: 4px solid #000; border-radius: 0; background: #000; color: #fff; box-shadow: 0 0 0 4px #fff, 0 20px 60px rgba(0,0,0,.7); }
   #bossfight::backdrop { background: rgba(0,0,0,.8); }
@@ -2506,6 +2514,7 @@
           <select id="tw-sort" aria-label="Sort"></select>
         </div></div>
     </div>
+    <div class="tw-genres" id="tw-genres" role="group" aria-label="Genres" hidden></div>
     <div class="tw-extra" id="tw-extra" hidden>
       <div class="tx-row"><span class="f-label">Length</span><div class="tabs mini" role="tablist" aria-label="Length">
         <button class="tab" role="tab" data-twlen="any">Any</button>
@@ -2735,6 +2744,10 @@
     <div class="dlg-head"><h2 id="cp-title">Change poster</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
     <p class="tiny" id="cp-sub"></p>
     <div id="cp-body"></div>
+    <div class="cp-url"><div class="cp-or" id="cp-or">or</div>
+      <label for="cp-url-in"><b>Paste an image link</b></label>
+      <div class="cp-url-row"><div style="flex:1;min-width:0"><input id="cp-url-in" type="url" inputmode="url" placeholder="https://…/poster.jpg" autocomplete="off" spellcheck="false">
+        <p class="tiny" id="cp-url-msg">Right-click any poster online → "Copy Image Address", then paste it here.</p></div><span class="cp-pv" id="cp-pv" aria-hidden="true"></span></div></div>
     <div class="actions"><button class="btn ghost" type="button" id="cp-reset">Reset to default</button><button class="btn primary" type="button" id="cp-use" disabled>Use this poster</button></div>
   </div>
 </dialog>
@@ -4464,12 +4477,14 @@ function applyPosterOverrides() {
   for (const i of all) {
     if (i._poster0 === undefined) i._poster0 = i.poster;
     const k = detailKey(i), o = k ? posterOverride(k) : "";
-    i.poster = o ? TMDB_POSTER + o : i._poster0;
+    i.poster = o ? (/^https:\/\//.test(o) ? o : TMDB_POSTER + o) : i._poster0;      // a TMDB poster path, or your own image link
   }
 }
 const tmdbRef = i => { const d = detailOf(i); if (d.tmdb && /^(movie|tv)\/\d+$/.test(d.tmdb)) return d.tmdb; return /^\d+$/.test(String(i.tmdb || "")) ? `${isTVItem(i) ? "tv" : "movie"}/${i.tmdb}` : ""; };
 async function openChangePoster(i) {
   cpItem = i; cpPick = null;
+  { const cur0 = posterOverride(detailKey(i)), mine = /^https:\/\//.test(cur0); $("#cp-url-in").value = mine ? cur0 : ""; $("#cp-pv").style.backgroundImage = mine ? `url("${cur0.replace(/"/g, "%22")}")` : "";
+    $("#cp-url-msg").className = "tiny"; $("#cp-url-msg").textContent = mine ? "This is your own image link. Paste another to change it, or Reset to default." : "Right-click any poster online → \"Copy Image Address\", then paste it here."; }
   const k = detailKey(i), dlg = $("#cposter");
   $("#cp-title").textContent = `Change poster · ${i.title}`;
   $("#cp-use").disabled = true;
@@ -4478,6 +4493,7 @@ async function openChangePoster(i) {
   dlg.showModal();
   if (!altPosters) { try { altPosters = JSON.parse(await fetchText("data/posters-alt.json") || "{}") || {}; } catch { altPosters = {}; } }
   const list = altPosters[k] || [], cur = posterOverride(k);
+  $("#cp-or").hidden = !list.length;
   $("#cp-sub").textContent = list.length ? `${plural(list.length, "poster")} from TMDB. Your pick is used everywhere on the site.` : "";
   if (!list.length) {
     const ref = tmdbRef(i);
@@ -4494,7 +4510,7 @@ async function openChangePoster(i) {
   }
   $("#cp-body").innerHTML = `<div class="cp-grid">${list.map((p, n) => `<button type="button" class="cp-opt${p === cur ? " on" : ""}" data-cpo="${n}" aria-label="Poster ${n + 1}"><img src="${TMDB_POSTER}${esc(p)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>`;
   $("#cp-body").querySelectorAll("[data-cpo]").forEach(b => b.onclick = () => {
-    cpPick = list[+b.dataset.cpo];
+    cpPick = list[+b.dataset.cpo]; $("#cp-url-in").value = ""; $("#cp-pv").style.backgroundImage = "";
     $("#cp-body").querySelectorAll(".cp-opt").forEach(x => x.classList.toggle("on", x === b));
     $("#cp-use").disabled = cpPick === cur;
   });
@@ -4506,6 +4522,24 @@ async function savePoster(i, path) {
   try { await submitIssue("Update settings: Poster", null, [["Poster Key", k], ["Poster Path", path]], path ? `new poster for ${i.title}` : `default poster for ${i.title}`); }
   catch (ex) { try { localStorage.setItem("watchlog-poster-pending", before); } catch {} applyPosterOverrides(); render(); alertBox(`Couldn't change the poster: ${esc(ex.message)}`); }
 }
+// Your own image link: checked by loading it, then saved like a TMDB pick (settings.posters)
+let cpUrlT = null;
+$("#cp-url-in").addEventListener("input", () => {
+  const v = $("#cp-url-in").value.trim(), msg = $("#cp-url-msg"), pv = $("#cp-pv");
+  clearTimeout(cpUrlT); pv.style.backgroundImage = "";
+  if (!v) { msg.className = "tiny"; msg.textContent = "Right-click any poster online → \"Copy Image Address\", then paste it here."; if (cpPick && /^https:/.test(cpPick)) { cpPick = null; $("#cp-use").disabled = true; } return; }
+  if (!/^https:\/\/[^\s"'<>]{4,600}$/.test(v)) { msg.className = "tiny cp-bad"; msg.textContent = "✗ Paste a full link starting with https://"; cpPick = null; $("#cp-use").disabled = true; return; }
+  msg.className = "tiny"; msg.textContent = "Checking…";
+  cpUrlT = setTimeout(() => {
+    const img = new Image(); img.referrerPolicy = "no-referrer";
+    img.onload = () => { if ($("#cp-url-in").value.trim() !== v) return;
+      pv.style.backgroundImage = `url("${v.replace(/"/g, "%22")}")`; msg.className = "tiny cp-ok";
+      msg.textContent = `✓ Image found · ${img.naturalWidth}×${img.naturalHeight}${img.naturalWidth > img.naturalHeight ? " (wide: cropped to fit, centered)" : ""}`;
+      cpPick = v; $("#cp-use").disabled = false; document.querySelectorAll("#cp-body .cp-opt.on").forEach(b => b.classList.remove("on")); };
+    img.onerror = () => { if ($("#cp-url-in").value.trim() !== v) return; msg.className = "tiny cp-bad"; msg.textContent = "✗ That link didn't load as a picture. Try \"Copy Image Address\" on the image itself."; cpPick = null; $("#cp-use").disabled = true; };
+    img.src = v;
+  }, 350);
+});
 $("#cp-use").onclick = () => { if (!cpItem || !cpPick) return; $("#cposter").close(); savePoster(cpItem, cpPick); };
 $("#cp-reset").onclick = () => { if (!cpItem) return; $("#cposter").close(); savePoster(cpItem, ""); };
 $("#cposter").addEventListener("click", e => { if (e.target === $("#cposter")) $("#cposter").close(); });
@@ -6811,6 +6845,36 @@ function openBoss() {
 }
 bossDlg.querySelector(".bf-x").onclick = () => bossDlg.close();
 $("#boss-btn").onclick = openBoss;
+// ---------- Genre chips (To Watch): filter by genre; several combine; Anime = animated + Japanese (or tagged anime) ----------
+const TW_G_KEY = "watchlog-tw-genres";
+let twGenreSel = new Set((() => { try { return JSON.parse(localStorage.getItem(TW_G_KEY) || "[]"); } catch { return []; } })());
+const TW_G_SPLIT = { "Action & Adventure": ["Action", "Adventure"], "Sci-Fi & Fantasy": ["Sci-Fi", "Fantasy"], "War & Politics": ["War", "Politics"], "Science Fiction": ["Sci-Fi"], "TV Movie": [] };
+const TW_G_ICON = { Anime: "🎌", Comedy: "😂", Action: "💥", Animation: "🎨", Drama: "🎭", Mystery: "🔍", Horror: "😱", Thriller: "🔪", Crime: "🕵", Adventure: "🗺", Fantasy: "🧙",
+  "Sci-Fi": "🚀", Documentary: "📽", Family: "👨‍👩‍👧", Romance: "💘", History: "📜", War: "🎖", Music: "🎵", Western: "🤠", Kids: "🧸", Reality: "📺", Politics: "🏛", Soap: "🧼", Talk: "🎙", News: "📰" };
+function twGenres(i) {
+  if (i._g) return i._g;
+  const d = detailOf(i), raw = d.g || d.genres || i.genres || [], out = new Set();
+  raw.forEach(g => (TW_G_SPLIT[g] || [g]).forEach(x => out.add(x)));
+  const kw = (d.keywords || []).join(" ").toLowerCase();
+  if (out.has("Animation") && (d.lang === "ja" || /\banime\b/.test(kw))) out.add("Anime");
+  return (i._g = [...out]);
+}
+function renderTwGenres(rows) {
+  const el = $("#tw-genres"), cnt = new Map();
+  rows.forEach(i => twGenres(i).forEach(g => cnt.set(g, (cnt.get(g) || 0) + 1)));
+  [...twGenreSel].forEach(g => { if (!cnt.has(g)) cnt.set(g, 0); });
+  const order = [...cnt].sort((a, b) => (b[0] === "Anime") - (a[0] === "Anime") || b[1] - a[1] || a[0].localeCompare(b[0]));
+  el.hidden = order.length < 2;
+  if (el.hidden) return;
+  el.innerHTML = `<button type="button" class="chip${twGenreSel.size ? " off" : ""}" data-twg="">All</button>` + order.map(([g, n]) =>
+    `<button type="button" class="chip${twGenreSel.has(g) ? "" : " off"}" data-twg="${esc(g)}" aria-pressed="${twGenreSel.has(g)}">${TW_G_ICON[g] ? TW_G_ICON[g] + " " : ""}${esc(g)} <small>${n}</small></button>`).join("");
+  el.querySelectorAll("[data-twg]").forEach(b => b.onclick = () => {
+    const g = b.dataset.twg;
+    if (!g) twGenreSel.clear(); else twGenreSel.has(g) ? twGenreSel.delete(g) : twGenreSel.add(g);
+    try { localStorage.setItem(TW_G_KEY, JSON.stringify([...twGenreSel])); } catch {}
+    renderToWatch();
+  });
+}
 // ---------- Seasons seen (Seen it TV shows) ----------
 // hidden.json keeps which seasons you saw ("seasons") and how many the show has ("of", from TMDB).
 const ssRange = ss => { const a = [...ss].sort((x, y) => x - y), out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(i === j ? `${a[i]}` : `${a[i]}–${a[j]}`); i = j; } return out.join(", "); };
@@ -7613,6 +7677,8 @@ function renderToWatch() {
     .filter(i => passFilters("towatch", i))
     .filter(i => !twGone.has(twKey(i)))
     .sort(twCompare(info));
+  renderTwGenres(rows);                                   // chips count what the other filters leave; then the genre filter
+  if (twGenreSel.size) rows = rows.filter(i => twGenres(i).some(g => twGenreSel.has(g)));
   // Sections: On your services · In or coming to theaters · Not on your services. Each folds (remembered on this device);
   // the last one starts folded. Next up titles lead their section; otherwise the chosen sort holds.
   const secOf = i => info.get(i).onMine.length ? "mine" : ["now", "soon"].includes((theaterOf(i) || {}).status) ? "theater" : "other";
