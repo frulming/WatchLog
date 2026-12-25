@@ -6841,6 +6841,69 @@
 "Tsang Kan-cheong"
 ]
 },
+"tt0291350": {
+"awards": "6 wins & 8 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/jZW391Kknf4YiIaZ1XHyVjnJaKe.jpg",
+"bo": {
+"at": "2026-12-24",
+"o": 1,
+"r": "2002-09-14",
+"u": 262891,
+"w": 37641
+},
+"cast": [
+"Miyoko Shoji",
+"Mami Koyama",
+"Fumiko Orikasa",
+"Shozo Iizuka",
+"Showko Tsuda",
+"Hirotaka Suzuoki",
+"Hisako Kyoda",
+"Kan Tokumaru"
+],
+"country": "Japan",
+"crew": [
+"Satoshi Kon"
+],
+"fetched": "2026-12-24",
+"g": [
+"Animation",
+"Drama",
+"Romance"
+],
+"keywords": [
+"japan",
+"china",
+"key",
+"surreal",
+"earthquake",
+"second sino-japanese war (1937-45)",
+"historical",
+"recluse",
+"adult animation",
+"movie star",
+"story within the story",
+"edo period"
+],
+"lang": "ja",
+"mc": "70",
+"original": "千年女優",
+"plot": "Documentary filmmaker Genya Tachibana has tracked down the legendary actress Chiyoko Fujiwara, who mysteriously vanished at the height of her career. When he presents her with a key she had lost and thought was gone forever, the filmmaker could not have imagined that it would not only unlock the long-held secrets of Chiyoko’s life... but also his own.",
+"rated": "PG",
+"rel_v": 1,
+"released": "2002-09-14",
+"rt": "93%",
+"runtime": 87,
+"tagline": "The magic of movies, the mystery of memory.",
+"tmdb": "movie/33320",
+"trailer": "https://www.youtube.com/watch?v=2u5Ee1_jUCY",
+"us_rel": "2003-09-12",
+"v": 4,
+"writers": [
+"Satoshi Kon",
+"Sadayuki Murai"
+]
+},
 "tt0305206": {
 "awards": "Nominated for 1 Oscar. 31 wins & 50 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/51Q6Wyadho2zmOe8yCOdAWDpdGm.jpg",
