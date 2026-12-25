@@ -947,6 +947,8 @@ def update_settings(form):
         posters = settings.get("posters") or {}
         if re.fullmatch(r"/[\w.-]+\.(jpg|jpeg|png|webp)", path):
             posters[k] = path
+        elif re.fullmatch(r"https://[^\s\"'<>]{4,600}", path):          # your own image link (for titles TMDB doesn't have)
+            posters[k] = path
         else:
             posters.pop(k, None)
         settings["posters"] = posters
@@ -1718,6 +1720,33 @@ def seen_streaming():
 
 
 SEEN_DETAILS_JSON = os.path.join(DATA, "details-seen.json")
+
+
+def similar_path(path):
+    """details-seen.json → details-seen-similar.json (same for details-extra.json)."""
+    return path[:-5] + "-similar.json"
+
+
+def dump_details(path, store, **fmt):
+    """Save a details file. For details-seen.json and details-extra.json, "More like this" lists (most of their size)
+    go to a sibling *-similar.json, so the page's poster info loads a fraction of the bytes; the details window
+    fetches the lists separately. Lists already saved are kept for titles still in the store."""
+    if path in (SEEN_DETAILS_JSON, EXTRA_JSON):
+        sims = {k: v for k, v in (load_json(similar_path(path)) or {}).items() if k in store}
+        for k, v in store.items():
+            if isinstance(v, dict) and "similar" in v:
+                sim = v.pop("similar")
+                if sim:
+                    sims[k] = sim
+                else:
+                    sims.pop(k, None)
+        with open(similar_path(path), "w", encoding="utf-8") as f:
+            json.dump(sims, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+            f.write("\n")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, sort_keys=True, **fmt)
+        f.write("\n")
+
 SEEN_DETAILS_PER_RUN = 400
 
 
@@ -1747,9 +1776,7 @@ def details_seen():
         store[k] = info
         time.sleep(0.03)
     store = {k: store[k] for k in sorted(store) if k in wanted}
-    with open(SEEN_DETAILS_JSON, "w", encoding="utf-8") as f:
-        json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-        f.write("\n")
+    dump_details(SEEN_DETAILS_JSON, store, separators=(",", ":"))
     print(f"Seen it details: {len(todo)} fetched, {len(store)} of {len(wanted)} kept.")
 
 
@@ -2626,9 +2653,7 @@ def patch_lang():
             time.sleep(0.03)
         left -= len(todo)
         if todo:
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(store, f, ensure_ascii=False, sort_keys=True, **fmt)
-                f.write("\n")
+            dump_details(path, store, **fmt)
             print(f"Language: {len(todo)} filled in {os.path.basename(path)}.")
         if left <= 0:
             break
@@ -2714,9 +2739,7 @@ def patch_release():
             time.sleep(0.03)
         left -= len(todo)
         if done:
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(store, f, ensure_ascii=False, sort_keys=True, **fmt)
-                f.write("\n")
+            dump_details(path, store, **fmt)
             print(f"Release dates: {done} filled in {os.path.basename(path)}.")
         if left <= 0:
             break
@@ -3092,9 +3115,7 @@ def details_extra():
         added += 1
         time.sleep(0.03)
     store = {k: store[k] for k in sorted(store) if k in wanted}
-    with open(EXTRA_JSON, "w", encoding="utf-8") as f:
-        json.dump(store, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-        f.write("\n")
+    dump_details(EXTRA_JSON, store, separators=(",", ":"))
     # Posters for the Watched on Jellyfin queue in a small file, so the page doesn't need all of the above for them.
     pp = {}
     for x in plays:
