@@ -3027,18 +3027,20 @@ const LEGACY_YEAR = 2026;      // movies logged before dates were tracked count 
 // (Wrapped, This or that, Couch mode, the year trailer, the video store, the trailer feed, the boss fight, Channel surf.)
 // It's a plain script, so once it loads its functions replace the stand-ins below.
 const EXTRAS_V = "1";
-let extrasP = null;
+let extrasP = null, extrasFails = 0;
 function needExtras() {
   return extrasP || (extrasP = new Promise((ok, no) => {
-    const sc = document.createElement("script"); sc.src = `extras.js?v=${EXTRAS_V}`;
-    sc.onload = ok; sc.onerror = () => { extrasP = null; sc.remove(); no(new Error("extras.js")); };
+    // After a failed try, ask for a fresh copy (a "not found" from just before an upload can be cached for minutes).
+    const sc = document.createElement("script"); sc.src = `extras.js?v=${EXTRAS_V}${extrasFails ? `&r=${Date.now()}` : ""}`;
+    sc.onload = ok; sc.onerror = () => { extrasP = null; extrasFails++; sc.remove(); no(new Error("extras.js")); };
     document.head.append(sc);
   }));
 }
 function lazyExtra(name) {
   const stand = function (...a) {
-    return needExtras().then(() => { const f = window[name]; if (f && f !== stand) return f(...a); },
-      () => alertBox("Couldn't load that feature. Check your connection and try again."));
+    const run = () => { const f = window[name]; if (f && f !== stand) return f(...a); };
+    return needExtras().then(run, () => needExtras().then(run))          // one quick retry with a fresh copy
+      .catch(() => alertBox("Couldn't load that feature. Check your connection and try again."));
   };
   return stand;
 }
