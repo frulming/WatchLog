@@ -2685,6 +2685,47 @@ RELEASE_PATCH_PER_RUN = 500
 
 
 PROVIDERS_JSON = "data/providers.json"
+EPISODES_JSON = os.path.join(DATA, "episodes.json")
+
+
+def episode_ratings():
+    """data/episodes.json: TMDB's rating, length and air date for each episode of the seasons you're Watching, so the
+    page can say how much is left and whether the rest gets better ("Worth finishing?"). One request per season,
+    refreshed weekly; seasons you're no longer watching drop out."""
+    if not TMDB_KEY:
+        return
+    det = load_json(DETAILS_JSON) or {}
+    old = load_json(EPISODES_JSON) or {}
+    week_ago = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
+    out = {}
+    for r in read_csv(TV_CSV, TV_HEADER):
+        if r[4] != "Watching" or not r[9]:
+            continue
+        key = f"{r[9]}:{r[1]}"
+        ref = str((det.get(r[9]) or {}).get("tmdb") or "")
+        if not ref.startswith("tv/") or not r[1].isdigit():
+            continue
+        if key in old and (old[key].get("d") or "") >= week_ago:
+            out[key] = old[key]
+            continue
+        try:
+            j = tmdb(f"/{ref}/season/{int(r[1])}") or {}
+            eps = [[round(float(e.get("vote_average") or 0), 1), int(e.get("runtime") or 0), e.get("air_date") or "", int(e.get("vote_count") or 0)]
+                   for e in j.get("episodes") or []]
+            if eps:
+                out[key] = {"d": datetime.date.today().isoformat(), "e": eps}
+            elif key in old:
+                out[key] = old[key]
+            time.sleep(0.03)
+        except Exception as ex:
+            print(f"Episode ratings: {r[0]} S{r[1]}: {ex}")
+            if key in old:
+                out[key] = old[key]
+    if out != old:
+        with open(EPISODES_JSON, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+            f.write("\n")
+    print(f"Episode ratings: {len(out)} season(s) you're watching")
 PROVIDERS_EVERY_DAYS = 30
 
 
@@ -4611,6 +4652,7 @@ if __name__ == "__main__":
         coming_crew()
         patch_release()
         provider_logos()
+        episode_ratings()
     elif "--details-extra" in sys.argv:
         details_extra()
     elif "--leaving" in sys.argv:
