@@ -998,6 +998,13 @@
   .cw-bd b { position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 1; color: #fff; font-size: 14px; text-shadow: 0 1px 3px #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cw-bd .cw-s { position: absolute; top: 8px; left: 8px; z-index: 1; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.6); border-radius: 5px; padding: 1px 6px; }
   .cw-meta { padding: 8px 10px 10px; font-size: 12px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px; }
+  .wf { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--text-secondary) 18%, transparent); }
+  .wf-h { font-weight: 600; color: var(--text-primary); font-size: 12px; }
+  .wf-bars { display: flex; align-items: flex-end; gap: 2px; height: 28px; }
+  .wf-b { flex: 1; max-width: 14px; min-width: 3px; border-radius: 2px 2px 0 0; background: #1D9E75; }
+  .wf-b.seen { background: color-mix(in srgb, var(--text-secondary) 40%, transparent); }
+  .wf-b.soon { background: none; outline: 1px dashed color-mix(in srgb, var(--text-secondary) 55%, transparent); outline-offset: -1px; }
+  .wf-v { font-size: 12px; } .wf-v.up { color: #3fae5a; } .wf-v.down { color: #d9822b; }
   .cw-bar { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--text-secondary) 22%, transparent); overflow: hidden; }
   .cw-bar span { display: block; height: 100%; background: var(--series-1); }
   .cw-acts { display: flex; gap: 6px; align-items: center; }
@@ -2064,6 +2071,44 @@
   body.vhs-covers.pz-S #list-grid .vhs-rw { display: none; }
   @media (prefers-reduced-motion: reduce) { .vcr-tape { animation: none; opacity: 0; } .rew-fx { display: none; } body.rewinding main { animation: none; } }
 
+  /* Departures board (Lists): split-flap rows of what's leaving your services */
+  .dp-board { background: #121212; border-radius: 10px; padding: 10px 12px; overflow-x: auto; }
+  .dp-row { display: grid; grid-template-columns: 82px minmax(160px, 1fr) 130px 96px; gap: 10px; align-items: center; padding: 6px 4px; border-top: 1px solid #262626; width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; color: #ddd; text-align: left; font: inherit; cursor: pointer; }
+  .dp-row:hover { background: #1c1c1c; } .dp-row.dp-h { cursor: default; border-top: 0; color: #8a8a8a; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; } .dp-row.dp-h:hover { background: none; }
+  .dp-flap { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: #f2c94c; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dp-flap span { display: inline-block; background: #1f1f1f; border-radius: 2px; padding: 1px 0; min-width: .72em; text-align: center; margin-right: 1px; box-shadow: inset 0 -1px 0 #000, inset 0 50% 0 rgba(255,255,255,.02); }
+  .dp-svc { font-size: 12.5px; color: #bbb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dp-st { font-size: 12px; font-weight: 600; } .dp-st.final { color: #ff6b5e; } .dp-st.board { color: #f2a93b; } .dp-st.ok { color: #7fbf7f; }
+  .dp-mine { font-size: 10px; color: #f2c94c; border: 1px solid #5a4a18; border-radius: 3px; padding: 0 4px; margin-left: 6px; vertical-align: 1px; font-family: inherit; letter-spacing: 0; }
+  .dp-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; }
+  @media (max-width: 640px) { .dp-row { grid-template-columns: 62px minmax(120px, 1fr) 80px; } .dp-row .dp-svc { display: none; } }
+  /* Rewatch pick (To Watch): one gentle suggestion a week */
+  #tw-rw { margin: 12px 0 0; }
+  .rw-card { display: flex; gap: 14px; align-items: center; border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: 12px; padding: 12px 14px; }
+  .rw-card .rw-p { flex: none; width: 54px; padding: 0; border: 0; background: none; cursor: pointer; } .rw-card .rw-p img { width: 54px; aspect-ratio: 2/3; object-fit: cover; border-radius: 4px; display: block; }
+  .rw-card h3 { margin: 0; font-size: 14.5px; } .rw-card p { margin: 2px 0 8px; font-size: 12.5px; color: var(--text-secondary); } .rw-card .rw-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  /* Tonight's TV guide (To Watch → Show as → Guide) */
+  #towatch.guide .list-scroll, #towatch.guide #tw-sort { display: none; }
+  .gd { margin-top: 14px; border: 1px solid var(--border, rgba(255,255,255,.12)); border-radius: 12px; overflow: hidden; background: #0f1a2b; color: #e8eef7; }
+  .gd-top { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px; background: #16294a; font-size: 13px; } .gd-top b { font-size: 15px; letter-spacing: .02em; }
+  .gd-scroll { overflow-x: auto; }
+  .gd-grid { position: relative; }
+  .gd-times, .gd-row { display: flex; } .gd-ch { position: sticky; left: 0; z-index: 2; flex: none; width: 108px; padding: 0 10px; display: flex; align-items: center; gap: 6px; background: #13213a; border-right: 1px solid #24385c; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gd-ch img { width: 22px; height: 22px; border-radius: 5px; flex: none; }
+  .gd-times .gd-ch { background: #16294a; } .gd-times { height: 28px; border-bottom: 1px solid #24385c; } .gd-tl { position: relative; flex: none; }
+  .gd-tl span { position: absolute; top: 6px; font-size: 11.5px; color: #9fb3d1; padding-left: 6px; border-left: 1px solid #2c4470; height: 22px; }
+  .gd-row { height: 52px; border-bottom: 1px solid #1d2f50; } .gd-lane { position: relative; flex: none; }
+  .gd-b { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; background: #1f3a66; border: 1px solid #2d4f86; color: #e8eef7; text-align: left; padding: 4px 8px; font: inherit; font-size: 12px; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+  .gd-b:hover { background: #2a4c84; } .gd-b b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gd-b small { color: #a9bddb; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gd-b.next { background: #4a3a12; border-color: #7a6020; } .gd-b.next:hover { background: #5d4917; }
+  .gd-now { position: absolute; top: 0; bottom: 0; width: 2px; background: #ff5a4f; z-index: 1; pointer-events: none; }
+  .gd-foot { padding: 8px 14px; font-size: 12px; color: #9fb3d1; }
+  /* This month vs last month (Overview) */
+  .mvm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .mvm-c { background: color-mix(in srgb, var(--text-secondary) 9%, transparent); border-radius: 8px; padding: 10px 12px; }
+  .mvm-c small { display: block; font-size: 12px; color: var(--text-secondary); } .mvm-c b { font-size: 20px; font-weight: 600; } .mvm-c i { font-style: normal; font-size: 12px; margin-left: 4px; }
+  .mvm-c i.up { color: #3fae5a; } .mvm-c i.down { color: #d9822b; } .mvm-c .mvm-was { font-size: 12px; color: var(--text-secondary); }
+  @media (max-width: 640px) { .mvm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* Video store aisle (To Watch): one shelf per service, with a hanging sign */
   #towatch.aisle .list-scroll, #towatch.aisle #tw-sort { display: none; }
   .aisle { margin-top: 14px; border-radius: 12px; padding: 8px 0 18px; background: linear-gradient(#2a2016, #140e09); }
@@ -2220,6 +2265,7 @@
   </div>
   <div class="ny-banner" id="ny-banner" hidden></div>
   <section class="card" id="jfq" hidden></section>
+  <section class="card mvm" id="mvm" hidden></section>
   <section class="card favs" id="favs" hidden></section>
   <section class="ov-tiles" id="ov-tiles" hidden></section>
   <section class="card ytr-card" id="vs-card" hidden></section>
@@ -2325,6 +2371,7 @@
     <div id="tw-fits" hidden></div>
     <div id="tw-inf" hidden></div>
     <div id="tw-wx" hidden></div>
+    <div id="tw-rw" hidden></div>
     <div class="tw-row">
       <div class="tabs mini" role="tablist" aria-label="Show">
         <button class="tab" role="tab" data-twtype="all">All</button>
@@ -2343,6 +2390,7 @@
             <button class="tab" role="tab" data-twlook="posters" aria-label="Posters" title="Posters">▦ Posters</button>
             <button class="tab" role="tab" data-twlook="calendar" aria-label="Calendar" title="Upcoming dates">📅 Calendar</button>
             <button class="tab" role="tab" data-twlook="aisle" aria-label="Aisle" title="Video store aisle: a shelf per service">🏪 Aisle</button>
+            <button class="tab" role="tab" data-twlook="guide" aria-label="Guide" title="Tonight's TV guide: a channel per service until bedtime">📺 Guide</button>
           </div>
           <div class="tm-lbl">Poster size</div>
           <div class="tabs mini pz-seg" role="radiogroup" aria-label="Poster size" id="pz-tw"><button class="tab" type="button" data-pz="S" title="Small posters">S</button><button class="tab" type="button" data-pz="M" title="Medium posters">M</button><button class="tab" type="button" data-pz="L" title="Large posters">L</button></div>
@@ -2375,6 +2423,7 @@
     <div id="tw-grid" class="lgrid-items" hidden></div>
     <div id="tw-cal" hidden></div>
     <div id="tw-aisle" hidden></div>
+    <div id="tw-guide" hidden></div>
     <div class="stale" id="stale" hidden></div>
     <div class="hid-btns" id="hid-btns" hidden></div>
     <p class="credit">Streaming availability (US) is provided by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>,
@@ -3312,6 +3361,7 @@ function render() {
   animateView();
   setTimeout(() => { addPosterMenus(); applyPosterSize(pzGet()); }, 0);
   renderFavs();
+  renderMvm();
   $("#review").hidden = state.view !== "overview";
   $("#vsimdb").hidden = state.view !== "overview";
   $("#diary").hidden = true;                 // the diary is now the Calendar view on Movies and TV
@@ -5547,9 +5597,10 @@ let dirSort = (() => { try { return localStorage.getItem("watchlog-dir-sort") ||
 
 // ---------- Rewatch picks ----------
 // Movies you rated 9+ (4.5★) that you haven't watched in 3+ years (or have no date for), streaming on your services now.
-function renderRewatch() {
-  const el = $("#rewatch"), mine = myServices(), cutoff = new Date(); cutoff.setFullYear(cutoff.getFullYear() - 3);
-  if (!el) return;                                   // lives on Lists; not on screen
+// Favorites (4.5★+) not seen in 3+ years, streaming on your services today, longest ago first: Lists → Rewatch and the
+// weekly Rewatch pick on To Watch.
+function rewatchRows() {
+  const mine = myServices(), cutoff = new Date(); cutoff.setFullYear(cutoff.getFullYear() - 3);
   const best = new Map();                  // one entry per movie: best rating, latest watch
   for (const m of movies) {
     if (!/^tt\d+$/.test(m.imdb || "") || !Number.isFinite(m.rating)) continue;
@@ -5565,6 +5616,12 @@ function renderRewatch() {
     .map(e => ({ ...e, on: (e.r.streaming || []).filter(sv => !mine.size || mine.has(sv.toLowerCase())) }))
     .filter(e => e.on.length)
     .sort((a, b) => (a.last || new Date(a.year, 0, 1)) - (b.last || new Date(b.year, 0, 1)) || b.rating - a.rating);
+  return list;
+}
+function renderRewatch() {
+  const el = $("#rewatch");
+  if (!el) return;                                   // lives on Lists; not on screen
+  const list = rewatchRows();
   el.hidden = !list.length;
   if (el.hidden) return;
   const head = secHead("rewatch", "Rewatch picks", `${plural(list.length, "favorite")} streaming on your services`);
@@ -6064,6 +6121,152 @@ function renderVsCard() {
 // ---------- Trailer feed (To Watch): your list as a vertical, swipe-up feed of trailers ----------
 const ytIdOf = url => { const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ""; };
 let twRowsNow = [];
+// ---------- Rewatch pick (To Watch): one favorite a week from Lists → Rewatch ----------
+// The pick changes each week; "Not now" skips that one for 4 weeks. Adding it puts it on To Watch like any title.
+const RW_SKIP = "watchlog-rwpick-skip";
+function renderRwPick() {
+  const el = $("#tw-rw");
+  if (!el) return;
+  let skip = {}; try { skip = JSON.parse(localStorage.getItem(RW_SKIP) || "{}") || {}; } catch {}
+  const now = Date.now(), list = rewatchRows().filter(e => !(skip[e.id] > now));
+  el.hidden = !list.length || !!$("#tw-search").value.trim();
+  if (el.hidden) return;
+  const wk = Math.floor((now / 864e5 + 4) / 7), e = list[wk % list.length], m = e.m;
+  const ago = e.last ? Math.max(1, Math.floor((now - e.last) / (365.25 * 864e5))) : 0;
+  el.innerHTML = `<div class="rw-card"><button type="button" class="rw-p" ${openAttrs(m)}>${posterOk(m.poster) ? `<img src="${esc(wallImg(m.poster))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</button>
+    <div><h3>Time for another look at ${esc(m.title)}?</h3>
+      <p>You gave it ${esc(starsText(e.rating))} · ${e.last ? `last seen ${plural(ago, "year")} ago` : "no watch date logged"} · on ${esc(e.on.slice(0, 2).join(" and "))}</p>
+      <div class="rw-acts">${slug ? `<button class="btn" type="button" id="rw-add">＋ To Watch</button>` : ""}<button class="btn ghost" type="button" id="rw-skip">Not now</button></div></div></div>`;
+  const add = $("#rw-add");
+  if (add) add.onclick = async () => { add.disabled = true; try { await addToWatchQuick(m, { undo: true }); add.textContent = "Added ✓"; } catch (ex) { add.disabled = false; alertBox(esc(ex.message)); } };
+  $("#rw-skip").onclick = () => { skip[e.id] = now + 28 * 864e5; Object.keys(skip).forEach(k => { if (skip[k] < now) delete skip[k]; });
+    try { localStorage.setItem(RW_SKIP, JSON.stringify(skip)); } catch {} renderRwPick(); };
+}
+
+// ---------- Tonight's TV guide (To Watch → Show as → Guide) ----------
+// A channel per service you have (then Jellyfin), each playing its To Watch titles back to back (Next up first) from
+// the current half hour until bedtime: movies take their runtime, shows one episode. Tap a block for its details.
+function renderTwGuide(rows, info) {
+  const el = $("#tw-guide"), PPM = 4;
+  const now = new Date(), start = new Date(now); start.setMinutes(now.getMinutes() < 30 ? 0 : 30, 0, 0);
+  let { bed } = minsLeftTonight(); let span = Math.round((bed - start) / 60000);
+  if (span < 120 || span > 8 * 60) span = 240;                          // daytime or bedtime very near: show four hours
+  span = Math.ceil(span / 30) * 30;
+  const ch = new Map();
+  rows.filter(i => !i.hdr).forEach(i => {
+    const { onMine } = info.get(i) || { onMine: [] }; if (!onMine.length) return;
+    const k = onMine[0]; if (!ch.has(k)) ch.set(k, []); ch.get(k).push(i);
+  });
+  const chans = [...ch].sort((a, b) => (a[0] === "Jellyfin") - (b[0] === "Jellyfin") || b[1].length - a[1].length).slice(0, 10);
+  if (!chans.length) { el.innerHTML = emptyState("📺", "Nothing on tonight", "None of these titles are on your services. Try fewer filters, or pick your services in Filters → My services.", []); return; }
+  const tf = d => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const W = span * PPM, logo = n => { const pth = provLogos && (provLogos[n] || provLogos[canonService(n)]); return pth ? `<img src="https://image.tmdb.org/t/p/w92${esc(pth)}" alt="">` : ""; };
+  const ticks = []; for (let t = 0; t < span; t += 30) ticks.push(`<span style="left:${t * PPM}px">${tf(new Date(+start + t * 60000))}</span>`);
+  const nowX = Math.max(0, (now - start) / 60000) * PPM;
+  const lanes = chans.map(([name, list]) => {
+    const q = [...list].sort((a, b) => (b.next - a.next));
+    let t = 0; const blocks = [];
+    for (const i of q) {
+      if (t >= span) break;
+      const len = i.type === "TV" ? (+detailOf(i).ep_runtime || +i.runtime || 30) : (+i.runtime || 100);
+      const end = Math.min(span, t + len), cut = t + len > span;
+      blocks.push(`<button type="button" class="gd-b${i.next ? " next" : ""}" style="left:${t * PPM + 2}px;width:${Math.max(28, (end - t) * PPM - 4)}px" ${openAttrs(i)} title="${esc(i.title)} · ${tf(new Date(+start + t * 60000))}">
+        <b>${esc(i.title)}</b><small>${esc([i.type === "TV" ? "1 episode" : "", fmtRuntimeMins(len), cut ? "continues ▸" : ""].filter(Boolean).join(" · "))}</small></button>`);
+      t += len;
+    }
+    return `<div class="gd-row"><div class="gd-ch" title="${esc(name)}">${logo(name)}<span>${esc(name.replace(/^Amazon\s+/i, "").replace(/\s+Free$/i, ""))}</span></div><div class="gd-lane" style="width:${W}px">${blocks.join("")}</div></div>`;
+  }).join("");
+  el.innerHTML = `<div class="gd"><div class="gd-top"><b>Tonight on your services</b><span>${esc(tf(start))} – ${esc(tf(new Date(+start + span * 60000)))}</span></div>
+    <div class="gd-scroll"><div class="gd-grid" style="width:${W + 108}px"><div class="gd-times"><div class="gd-ch">Time</div><div class="gd-tl" style="width:${W}px">${ticks.join("")}</div></div>
+    ${lanes}<div class="gd-now" style="left:${108 + nowX}px" title="Now"></div></div></div>
+    <div class="gd-foot">Next up titles (gold) go first. Uses the same filters and search as the list; ends at your bedtime (${esc(tf(bed))}).</div></div>`;
+}
+const fmtRuntimeMins = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ""}` : `${m}m`;
+
+// ---------- Departures board (Lists → Departures): what's leaving your services, as split-flap rows ----------
+let dpAll = false, dpShowN = 40;
+function renderDepartures() {
+  const el = $("#depart"); if (!el) return;
+  const today = parseISO(todayISO());
+  const all = leavingItems.filter(i => i.date && i.date >= today).sort((a, b) => a.date - b.date || (onToWatch(b) - onToWatch(a)) || (b.tmdbRating || 0) - (a.tmdbRating || 0));
+  const worth = all.filter(i => onToWatch(i) || (i.tmdbRating || 0) >= 70);
+  const list = dpAll ? all : worth;
+  el.hidden = false;
+  if (!all.length) { el.innerHTML = `<div class="sg-empty">Nothing on your services is leaving in the next few weeks.</div>`; return; }
+  const status = i => { const d = Math.round((i.date - today) / 864e5);
+    return d <= 0 ? ["final", "Last day"] : d <= 2 ? ["final", "Final call"] : d <= 7 ? ["board", "Boarding"] : ["ok", "On time"]; };
+  const md = d => d.toLocaleDateString("en-US", { month: "short", day: "2-digit" }).toUpperCase();
+  const shown = list.slice(0, dpShowN);
+  el.innerHTML = `<div class="dp-tools"><div class="tabs mini" role="tablist" aria-label="Show">
+      <button class="tab" role="tab" data-dpall="0" aria-selected="${!dpAll}">Worth catching<span class="tab-n">${worth.length}</span></button>
+      <button class="tab" role="tab" data-dpall="1" aria-selected="${dpAll}">Everything<span class="tab-n">${all.length}</span></button></div>
+      <span class="note">Worth catching: on your To Watch list or rated 7+ on TMDB. Tap a row for details.</span></div>
+    <div class="dp-board" role="table" aria-label="Leaving your services">
+      <div class="dp-row dp-h" role="row"><span>Leaves</span><span>Title</span><span class="dp-svc">Service</span><span>Status</span></div>
+      ${shown.map(i => { const [cls, txt] = status(i); return `<button type="button" class="dp-row" role="row" ${openAttrs(i)}>
+        <span class="dp-flap" data-flap="${esc(md(i.date))}">${esc(md(i.date))}</span>
+        <span class="dp-flap" data-flap="${esc(i.title)}">${esc(i.title)}</span>
+        <span class="dp-svc">${esc(i.service)}${onToWatch(i) ? `<span class="dp-mine">ON YOUR LIST</span>` : ""}</span>
+        <span class="dp-st ${cls}">${txt}</span></button>`; }).join("")}
+    </div>
+    ${list.length > shown.length ? `<p style="margin:10px 0 0"><button class="btn ghost" type="button" id="dp-more">Show ${Math.min(40, list.length - shown.length)} more</button></p>` : ""}`;
+  el.querySelectorAll("[data-dpall]").forEach(b => b.onclick = () => { dpAll = b.dataset.dpall === "1"; dpShowN = 40; renderDepartures(); });
+  const more = $("#dp-more"); if (more) more.onclick = () => { dpShowN += 40; renderDepartures(); };
+  flapIn(el);
+}
+// Split-flap effect: letters cycle, then settle left to right (first rows only; none with reduced motion).
+function flapIn(root) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const cells = [...root.querySelectorAll("[data-flap]")].slice(0, 24);
+  const start = performance.now();
+  const tick = t => {
+    let busy = false;
+    cells.forEach((c, n) => {
+      const txt = c.dataset.flap.toUpperCase().slice(0, 26), el = t - start - (n >> 1) * 40, settle = Math.floor(el / 28);
+      if (settle >= txt.length) { if (!c._done) { c._done = 1; c.textContent = c.dataset.flap; } return; }
+      busy = true;
+      c.innerHTML = [...txt].map((ch, k) => `<span>${esc(k < settle || ch === " " || el < 0 ? (el < 0 ? " " : ch) : CH[(Math.random() * CH.length) | 0])}</span>`).join("");
+    });
+    if (busy) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+// ---------- This month vs last month (Overview); this year vs last once there's a full last year to compare ----------
+function renderMvm() {
+  const el = $("#mvm"); if (!el) return;
+  el.hidden = state.view !== "overview";
+  if (el.hidden) return;
+  const logs = [...movies.filter(m => m.date && !m.rewatchOf), ...seasons.filter(x => x.state === "Finished" && x.date)];
+  const now = new Date(), cy = state.year && +state.year < now.getFullYear() ? +state.year : now.getFullYear();
+  const prevYear = logs.filter(i => i.date.getFullYear() === cy - 1);
+  let A, B, la, lb;
+  if (prevYear.length >= 20 && cy === now.getFullYear() ? true : false) {
+    A = logs.filter(i => i.date.getFullYear() === cy && i.date <= now); B = prevYear.filter(i => (i.date.getMonth() < now.getMonth()) || (i.date.getMonth() === now.getMonth() && i.date.getDate() <= now.getDate()));
+    la = `${cy} so far`; lb = `${cy - 1} by this date`;
+  } else {
+    const m = cy === now.getFullYear() ? now.getMonth() : 11, a0 = new Date(cy, m, 1), b0 = new Date(cy, m - 1, 1);
+    A = logs.filter(i => i.date >= a0 && i.date < new Date(cy, m + 1, 1)); B = logs.filter(i => i.date >= b0 && i.date < a0);
+    const mn = d => d.toLocaleDateString("en-US", { month: "long" });
+    la = `${mn(a0)}${cy === now.getFullYear() ? " so far" : ""}`; lb = mn(b0);
+  }
+  if (!A.length && !B.length) { el.hidden = true; return; }
+  const hrs = l => Math.round(l.reduce((s2, i) => s2 + (titleMins(i) || 0), 0) / 60);
+  const rated = l => l.filter(i => Number.isFinite(i.rating) && i.rating > 0), avg = l => { const r = rated(l); return r.length ? r.reduce((s2, i) => s2 + i.rating, 0) / r.length / 2 : 0; };
+  const topG = l => { const c = new Map(); l.forEach(i => genresOf(i).slice(0, 2).forEach(g => c.set(g, (c.get(g) || 0) + 1))); return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || "—"; };
+  const delta = (a, b, dec) => { const d = a - b; if (!b && !a) return ""; const v = dec ? Math.abs(d).toFixed(1) : Math.abs(Math.round(d));
+    return +v === 0 ? `<i>same</i>` : `<i class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : "−"}${v}</i>`; };
+  const ha = hrs(A), hb = hrs(B), aa = avg(A), ab = avg(B), ga = topG(A), gb = topG(B);
+  el.innerHTML = `<div class="card-head"><div><h2>${esc(la)} vs ${esc(lb)}</h2><p class="note">Movies and finished seasons${la.includes("so far") ? "; the comparison fills in as the month goes" : ""}.</p></div></div>
+    <div class="mvm-grid">
+      <div class="mvm-c"><small>Hours</small><b>${ha}</b>${delta(ha, hb)}<div class="mvm-was">${esc(lb)}: ${hb}</div></div>
+      <div class="mvm-c"><small>Titles</small><b>${A.length}</b>${delta(A.length, B.length)}<div class="mvm-was">${esc(lb)}: ${B.length}</div></div>
+      <div class="mvm-c"><small>Average stars</small><b>${aa ? aa.toFixed(1) : "—"}</b>${aa && ab ? delta(aa, ab, true) : ""}<div class="mvm-was">${esc(lb)}: ${ab ? ab.toFixed(1) : "—"}</div></div>
+      <div class="mvm-c"><small>Top genre</small><b style="font-size:16px">${esc(ga)}</b><div class="mvm-was">${ga === gb ? "same as" : "was"} ${esc(gb)}${ga === gb ? ` in ${esc(lb)}` : ""}</div></div>
+    </div>`;
+}
+
 // ---------- Fits tonight (To Watch, evenings): what finishes before your bedtime ----------
 const bedtimeGet = () => { try { return localStorage.getItem("watchlog-bedtime") || "00:00"; } catch { return "00:00"; } };
 function minsLeftTonight() {
@@ -7071,15 +7274,17 @@ function renderToWatch() {
   t.querySelectorAll("[data-star]").forEach(b => b.onclick = () => toggleNext(towatch[+b.dataset.star], b));
 
   // Posters view: same filters, search and sort as the list.
-  const look = ["posters", "calendar", "aisle"].includes(listLook().towatch) ? listLook().towatch : "list";
-  const wall = look === "posters", cal = look === "calendar", aisle = look === "aisle", g = $("#tw-grid");
+  const look = ["posters", "calendar", "aisle", "guide"].includes(listLook().towatch) ? listLook().towatch : "list";
+  const wall = look === "posters", cal = look === "calendar", aisle = look === "aisle", guide = look === "guide", g = $("#tw-grid");
   $("#towatch").classList.toggle("aisle", aisle); $("#tw-aisle").hidden = !aisle;
+  $("#towatch").classList.toggle("guide", guide); $("#tw-guide").hidden = !guide;
   $("#pz-tw").hidden = !wall;
   $("#towatch").classList.toggle("posters", wall); $("#towatch").classList.toggle("cal", cal); g.hidden = !wall; $("#tw-cal").hidden = !cal;
   document.querySelectorAll("[data-twlook]").forEach(b => b.setAttribute("aria-selected", String(look === b.dataset.twlook)));
-  twRowsNow = rows.filter(i => !i.hdr); renderFitsTonight(twRowsNow); renderWxPicks(twRowsNow);
+  twRowsNow = rows.filter(i => !i.hdr); renderFitsTonight(twRowsNow); renderWxPicks(twRowsNow); renderRwPick();
   if (cal) { renderTwCal(rows, q); return; }
   if (aisle) { renderTwAisle(rows, info); return; }
+  if (guide) { renderTwGuide(rows, info); return; }
   if (!wall) return;
   g.innerHTML = rows.length ? seq.map(i => {
     if (i.hdr) return twGrpRow(i, false);
@@ -8045,8 +8250,41 @@ function watchingRows(list) {
           <button class="edit-btn" type="button" data-row="${i.row}" aria-label="Edit ${esc(i.title)} season ${i.season}" title="Edit or delete">✎</button>`) : ""}
     </div>`).join("")}</div>`;
 }
+// "Worth finishing?" on Continue watching season cards: what's left (episodes, time, not out yet) and whether the rest
+// of the season rates better or worse than what you've seen, from TMDB episode ratings (data/episodes.json, updated
+// daily for seasons you're Watching).
+let epData = {}, epState = "";
+function loadEpisodes() {
+  if (epState) return; epState = "loading";
+  fetchText("data/episodes.json").then(t => { try { epData = JSON.parse(t || "{}") || {}; } catch { epData = {}; } })
+    .catch(() => {}).finally(() => { epState = "done"; if (stillOpen) renderWatchingMovies(); });
+}
+function worthHTML(i, p) {
+  const e = (epData[`${i.imdb}:${i.season}`] || {}).e; if (!e || !e.length) return "";
+  const today = todayISO(), seen = Math.min(e.length, p ? (p.last || p.played || 0) : 0);
+  const rest = e.slice(seen), aired = rest.filter(x => x[2] && x[2] <= today), unaired = rest.length - aired.length;
+  if (!rest.length) return "";
+  const rt = detailOf(i).ep_runtime || 0, mins = aired.reduce((a, x) => a + (x[1] || rt), 0);
+  const rated = x => x[0] > 0 && (x[3] || 0) >= 3, avg = l => { const r = l.filter(rated); return r.length ? r.reduce((a, x) => a + x[0], 0) / r.length : 0; };
+  const aSeen = avg(e.slice(0, seen)), aRest = avg(rest), vals = e.filter(rated).map(x => x[0]);
+  const lo = vals.length ? Math.min(...vals) : 0, hi = vals.length ? Math.max(...vals) : 10;
+  const bars = e.map((x, n) => { const h = rated(x) ? 30 + (hi > lo ? (x[0] - lo) / (hi - lo) : .5) * 70 : 12;
+    return `<span class="wf-b${n < seen ? " seen" : ""}${x[2] && x[2] > today ? " soon" : ""}" style="height:${h.toFixed(0)}%" title="E${n + 1}${rated(x) ? ` · ${x[0].toFixed(1)}` : ""}${x[2] ? ` · ${fmtDate(parseISO(x[2]))}` : ""}"></span>`; }).join("");
+  let verdict = "";
+  if (aSeen && aRest) { const d = aRest - aSeen;
+    verdict = d >= .2 ? `<span class="wf-v up">Gets better: the rest averages ${aRest.toFixed(1)} vs ${aSeen.toFixed(1)} so far</span>`
+      : d <= -.2 ? `<span class="wf-v down">Dips a little: the rest averages ${aRest.toFixed(1)} vs ${aSeen.toFixed(1)} so far</span>`
+      : `<span class="wf-v">Holds steady: about ${aRest.toFixed(1)} the rest of the way</span>`; }
+  else if (aRest) verdict = `<span class="wf-v">The season averages ${aRest.toFixed(1)} on TMDB</span>`;
+  const last = p && p.date ? parseISO(p.date) : i.start, stalled = last && (Date.now() - last) / 864e5 > 14;
+  // Without episode progress (only Jellyfin reports it) this is the whole season, not what's left.
+  const left = [aired.length ? `${plural(aired.length, "episode")}${p ? " left" : ""}` : "", mins ? `about ${titleMinsText(mins)}` : "", unaired ? `${unaired} not out yet` : ""].filter(Boolean).join(" · ");
+  return `<div class="wf"><span class="wf-h">${stalled ? "Worth finishing?" : p ? "Rest of the season" : "This season"}</span><span>${esc(left)}</span><div class="wf-bars" aria-hidden="true">${bars}</div>${verdict}</div>`;
+}
+const titleMinsText = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ""}` : `${m}m`;
 // Continue watching: wide backdrop cards with where you are (Jellyfin shows get episode progress from your Mac).
 function watchingCards(list) {
+  if (list.some(i => i.kind === "season")) loadEpisodes();
   const today = parseISO(todayISO());
   return `<div class="cw-grid">${list.map(i => {
     const d = detailOf(i), bd = d.backdrop || (posterOk(i.poster) ? i.poster : "");
@@ -8060,6 +8298,7 @@ function watchingCards(list) {
         ${i.kind === "season" ? `<span class="cw-s">S${i.season}</span>` : ""}<b>${esc(i.title)}</b></button>
       <div class="cw-meta"><span>${line.filter(Boolean).map(esc).join(" · ")}</span>
         ${p && p.of ? `<div class="cw-bar" title="${esc(`${p.played} of ${p.of} episodes`)}"><span style="width:${pct.toFixed(1)}%"></span></div>` : ""}
+        ${i.kind === "season" ? worthHTML(i, p) : ""}
         ${slug ? `<div class="cw-acts">${i.kind === "movie"
           ? `<button class="btn ghost" type="button" data-mfinish="${i.row}">Finish</button><button class="btn ghost" type="button" data-mstop="${i.row}">Stop</button>`
           : `<button class="btn ghost" type="button" data-finish="${esc(i.title)}" data-season="${i.season}">Finish</button><button class="btn ghost" type="button" data-drop="${esc(i.title)}" data-season="${i.season}">Drop</button>
@@ -8413,7 +8652,7 @@ async function loadDataNow() {
   if (text === lastText && (movies.length || seasons.length)) return lastText;
   // New data: the extra files loaded on demand (details for Franchise/Awards/Leaving titles, "More like this",
   // Jellyfin posters, Milestones) may be newer too, so fetch them again the next time they're needed.
-  if (lastText && !fromLate) { extraState = ""; seenDState = ""; whereState = ""; simState = ""; simMore = {}; ppState = ""; milesState = ""; altPosters = null; }
+  if (lastText && !fromLate) { epState = ""; extraState = ""; seenDState = ""; whereState = ""; simState = ""; simMore = {}; ppState = ""; milesState = ""; altPosters = null; }
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -9989,6 +10228,7 @@ const LS_TABS = [
   ["franch", "Franchises", "Franchises", () => renderFranchises(), "Film series show up here once you've logged a movie that's part of one."],
   ["directors", "Directors", "Directors", () => renderDirectors(), "This fills in once you've seen 2 or more films by the same director."],
   ["coming", "Coming soon", "Coming from people you like", () => renderComing(), "Nothing announced yet."],
+  ["depart", "Departures", "Departures", () => renderDepartures(), "Nothing on your services is leaving in the next few weeks."],
   ["rewatch", "Rewatch", "Rewatch picks", () => renderRewatch(), "No favorites (4.5★+) streaming on your services right now. This is checked daily."],
   ["svcrep", "Your services", "Your services", () => renderSvcReport(), "Pick your services in To Watch → My services."],
   ["miles", "Milestones", "Milestones", () => renderMilestones(), "The famous lists fill in with the next Refresh streaming info (they're updated monthly)."],
