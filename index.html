@@ -1837,34 +1837,6 @@
   .cp-url-row { display: flex; gap: 12px; align-items: flex-start; } .cp-url-row input { width: 100%; box-sizing: border-box; }
   .cp-pv { flex: none; width: 60px; aspect-ratio: 2 / 3; border-radius: 4px; background: var(--surface-0, #222) center / cover no-repeat; border: 1px solid var(--border, #333); }
   .cp-ok { color: #3fae5a; } .cp-bad { color: #e0805a; }
-  /* Backlog boss fight */
-  #bossfight { width: min(680px, 96vw); max-width: none; padding: 0; border: 4px solid #000; border-radius: 0; background: #000; color: #fff; box-shadow: 0 0 0 4px #fff, 0 20px 60px rgba(0,0,0,.7); }
-  #bossfight::backdrop { background: rgba(0,0,0,.8); }
-  .bf-arena { position: relative; height: min(440px, 70vh); overflow: hidden; font-family: ui-monospace, Menlo, monospace;
-    background: linear-gradient(#1a1030, #2a1a40 62%, #3a2410 62%, #2a1a0a); image-rendering: pixelated; }
-  .bf-arena.angry { background: linear-gradient(#3a0a14, #5a1020 62%, #3a2410 62%, #2a1a0a); }
-  .bf-arena.power .bf-boss { filter: drop-shadow(0 0 12px #b06aff); }
-  .bf-hud { position: absolute; left: 14px; right: 14px; top: 12px; z-index: 2; }
-  .bf-top { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .1em; color: #FAC775; }
-  .bf-hp { height: 14px; background: #3a0a0a; border: 2px solid #000; box-shadow: 0 0 0 2px #fff; margin-top: 6px; position: relative; }
-  .bf-hp b { position: absolute; left: 0; top: 0; bottom: 0; background: #fff; }
-  .bf-hp i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#ff5a4a, #c0201a); }
-  .bf-arena.angry .bf-hp i { background: linear-gradient(#ffb020, #d06000); }
-  .bf-boss { position: absolute; left: 50%; top: 20%; width: min(240px, 44vw); transform: translateX(-50%); shape-rendering: crispEdges; animation: bf-idle 1.6s steps(2) infinite; }
-  .bf-arena.angry .bf-boss { animation-duration: .7s; } .bf-arena.dead .bf-boss { animation: bf-die 1.2s forwards; }
-  @keyframes bf-idle { 50% { transform: translate(-50%, -4px); } }
-  @keyframes bf-die { to { transform: translate(-50%, 40px) scale(.6); opacity: 0; filter: brightness(4); } }
-  .bf-boss.hit { animation: bf-hit .5s steps(2); }
-  @keyframes bf-hit { 0%, 50% { filter: brightness(3); transform: translate(calc(-50% - 8px), 0); } 25%, 75% { transform: translate(calc(-50% + 8px), 0); } 100% { filter: none; } }
-  .bf-dmg { position: absolute; left: 50%; top: 26%; font-size: 30px; font-weight: 800; color: #FAC775; text-shadow: 3px 3px 0 #000; opacity: 0; pointer-events: none; }
-  .bf-dmg.go { animation: bf-dm 1.3s ease-out; } @keyframes bf-dm { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -70px); } }
-  .bf-me { position: absolute; left: 12%; bottom: 18%; width: 28px; height: 38px; background: #378ADD; border-radius: 6px 6px 2px 2px; }
-  .bf-me::before { content: ""; position: absolute; left: 5px; top: -18px; width: 18px; height: 18px; background: #f0c090; border-radius: 3px; }
-  .bf-box { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; background: #000; border: 3px solid #fff; padding: 10px 12px; min-height: 40px; font-size: 13px; line-height: 1.45; }
-  .bf-stats { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: #aaa; margin-top: 6px; }
-  .bf-x { position: absolute; right: 12px; top: 52px; z-index: 3; font: 12px ui-monospace, monospace; background: #000; color: #fff; border: 2px solid #fff; padding: 3px 8px; cursor: pointer; }
-  .bf-arena.dead::after { content: "VICTORY!"; position: absolute; left: 0; right: 0; top: 40%; text-align: center; font: 800 44px ui-monospace, monospace; color: #FAC775; text-shadow: 4px 4px 0 #000; }
-  @media (prefers-reduced-motion: reduce) { .bf-boss, .bf-boss.hit { animation: none; } }
 
   /* Hover previews: rest on a poster and its trailer plays muted inside the frame (computer only) */
   .hp { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #000; opacity: 0; transition: opacity .45s; pointer-events: none; border-radius: inherit; }
@@ -2049,37 +2021,9 @@
   @media (max-width: 640px) { .inf-burst { width: 58px; height: 58px; font-size: 9px; right: 6px; top: 6px; } }
   @media (prefers-reduced-motion: reduce) { .inf-burst, .inf-call { animation: none; } }
 
-  /* Your year as a trailer (Overview) */
+  /* Overview feature card (the video store) */
   .ytr-card { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   .ytr-card .btn { margin-left: auto; }
-  #ytrailer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; overflow: hidden; }
-  #ytrailer::backdrop { background: #000; }
-  .yt-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
-  .yt-stage::before, .yt-stage::after { content: ""; position: absolute; left: 0; right: 0; height: 9vh; background: #000; z-index: 3; }
-  .yt-stage::before { top: 0; } .yt-stage::after { bottom: 0; }
-  .yt-grain { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .09; background: repeating-radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 1px 3px); background-size: 9px 7px; animation: yt-gr .25s steps(3) infinite; }
-  @keyframes yt-gr { to { background-position: 17px 11px; } }
-  .yt-sc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 8vw; opacity: 0; }
-  .yt-sc.on { animation: yt-in var(--dur, 3s) ease-in-out forwards; }
-  @keyframes yt-in { 0% { opacity: 0; transform: scale(1.06); } 15%, 82% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.99); } }
-  .yt-sc.hold.on { animation-name: yt-hold; } @keyframes yt-hold { 0% { opacity: 0; transform: scale(1.06); } 15%, 100% { opacity: 1; transform: none; } }
-  .yt-big { font: 700 clamp(22px, 4.2vw, 52px)/1.2 Georgia, "Times New Roman", serif; letter-spacing: .14em; text-transform: uppercase; }
-  .yt-big em { font-style: normal; color: #FAC775; }
-  .yt-small { margin-top: 14px; font: 600 clamp(11px, 1.3vw, 15px)/1.4 var(--font-sans, system-ui); letter-spacing: .3em; text-transform: uppercase; opacity: .75; }
-  .yt-fly { position: absolute; width: clamp(80px, 11vw, 150px); aspect-ratio: 2 / 3; border-radius: 4px; background: #222 center / cover; box-shadow: 0 10px 30px rgba(0,0,0,.7); opacity: 0; }
-  .yt-sc.on .yt-fly { animation: yt-fly 2.2s var(--d) cubic-bezier(.3,.6,.4,1) forwards; }
-  @keyframes yt-fly { 0% { opacity: 0; transform: translateX(-60vw) rotate(-10deg); } 25%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateX(60vw) rotate(10deg); } }
-  .yt-quote { display: flex; align-items: center; gap: 28px; text-align: left; }
-  .yt-quote .yt-p { flex: none; width: clamp(110px, 16vw, 200px); aspect-ratio: 2 / 3; border-radius: 4px; background: #222 center / cover; box-shadow: 0 14px 40px rgba(0,0,0,.7); }
-  .yt-stars { color: #FAC775; font-size: clamp(26px, 4vw, 48px); letter-spacing: .08em; }
-  .yt-by { font: italic 400 clamp(14px, 1.8vw, 22px)/1.4 Georgia, serif; margin-top: 8px; opacity: .9; }
-  .yt-fin { font: 800 clamp(30px, 6vw, 76px)/1 var(--font-sans, system-ui); letter-spacing: .06em; }
-  .yt-acts { position: absolute; z-index: 4; bottom: calc(9vh + 14px); left: 0; right: 0; display: flex; justify-content: center; gap: 10px; opacity: 0; transition: opacity .4s; }
-  #ytrailer.done .yt-acts { opacity: 1; }
-  .yt-acts button, .yt-x { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
-  .yt-x { position: absolute; z-index: 4; top: calc(9vh + 12px); right: 16px; padding: 6px 12px; }
-  .yt-voice { position: absolute; z-index: 4; top: calc(9vh + 12px); left: 16px; font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
-  @media (prefers-reduced-motion: reduce) { .yt-grain { animation: none; } }
 
   /* Rate them all (Unrated): full screen, one poster at a time, batched saves */
   #rateall { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0e0e10; color: #fff; }
@@ -2369,7 +2313,6 @@
   <section class="card favs" id="favs" hidden></section>
   <section class="ov-tiles" id="ov-tiles" hidden></section>
   <section class="card tbox" id="tickets" hidden></section>
-  <section class="card ytr-card" id="ytr-card" hidden></section>
   <section class="card ytr-card" id="vs-card" hidden></section>
   <div id="ov-hold" hidden></div>
   <section class="card summary" id="summary">
@@ -2468,7 +2411,7 @@
 
   <section class="card" id="towatch" hidden>
     <div class="card-head"><div><h2 id="tw-title">To Watch</h2><p class="note" id="tw-note"></p></div>
-      <div class="tw-acts" style="gap:8px"><button class="btn ghost" type="button" id="boss-btn" title="Your To Watch list as a boss to defeat">⚔ Boss</button><button class="btn ghost" type="button" id="feed-btn" title="Swipe through trailers from this list">📱 Trailer feed</button><button class="btn pick-btn" type="button" id="pick-btn" title="Pick something at random from your list">🎲 Pick for me</button>
+      <div class="tw-acts" style="gap:8px"><button class="btn ghost" type="button" id="feed-btn" title="Swipe through trailers from this list">📱 Trailer feed</button><button class="btn pick-btn" type="button" id="pick-btn" title="Pick something at random from your list">🎲 Pick for me</button>
       <button class="btn ghost" type="button" id="my-services-btn" hidden>My services</button></div></div>
     <div id="tw-fits" hidden></div>
     <div id="tw-inf" hidden></div>
@@ -2622,14 +2565,6 @@
   <div class="vs-hint">Arrow keys or WASD to walk · walk up to a shelf or the counter</div>
   <div class="vs-pad" aria-label="Walk"><span></span><button type="button" data-dir="up" aria-label="Up">▲</button><span></span><button type="button" data-dir="left" aria-label="Left">◀</button><button type="button" class="a" aria-label="Use">A</button><button type="button" data-dir="right" aria-label="Right">▶</button><span></span><button type="button" data-dir="down" aria-label="Down">▼</button><span></span></div>
   <div class="vs-shelf" hidden></div></dialog>
-<dialog id="bossfight" aria-label="Backlog boss fight"><div class="bf-arena">
-  <div class="bf-hud"><div class="bf-top"><span class="bf-name">THE BACKLOG</span><span class="bf-hpt"></span></div><div class="bf-hp"><b></b><i></i></div></div>
-  <button type="button" class="bf-x">✕ RUN</button>
-  <svg class="bf-boss" viewBox="0 0 30 26" aria-hidden="true"><rect x="6" y="4" width="18" height="16" fill="#5a2a8a"/><rect x="4" y="8" width="22" height="10" fill="#5a2a8a"/><rect x="8" y="2" width="4" height="4" fill="#7a3aaa"/><rect x="18" y="2" width="4" height="4" fill="#7a3aaa"/><rect x="9" y="9" width="4" height="4" fill="#fff"/><rect x="17" y="9" width="4" height="4" fill="#fff"/><rect x="10" y="10" width="2" height="2" fill="#E24B4A"/><rect x="18" y="10" width="2" height="2" fill="#E24B4A"/><rect x="10" y="15" width="10" height="2" fill="#1a0a2a"/><rect x="11" y="17" width="2" height="2" fill="#fff"/><rect x="17" y="17" width="2" height="2" fill="#fff"/><rect x="2" y="12" width="4" height="3" fill="#3a1a5a"/><rect x="24" y="12" width="4" height="3" fill="#3a1a5a"/><rect x="8" y="20" width="4" height="4" fill="#3a1a5a"/><rect x="18" y="20" width="4" height="4" fill="#3a1a5a"/><rect x="11" y="5" width="8" height="2" fill="#FAC775"/></svg>
-  <div class="bf-dmg"></div><div class="bf-me"></div>
-  <div class="bf-box"><div class="bf-log"></div><div class="bf-stats"></div></div></div></dialog>
-<dialog id="ytrailer" aria-label="Your year as a movie trailer"><div class="yt-stage"></div><button type="button" class="yt-x">✕ Close</button><button type="button" class="yt-voice" aria-pressed="false">🔇 Voice off</button>
-  <div class="yt-acts"><button type="button" data-ytagain>↻ Play again</button></div></dialog>
 <dialog id="rateall" aria-label="Rate them all"><div class="ra-wrap">
   <div class="ra-top"><button type="button" class="ra-x" aria-label="Close">✕ Close</button><b style="color:#fff">Rate them all</b><span class="ra-count"></span></div>
   <div class="ra-bar"><i></i></div>
@@ -3004,9 +2939,9 @@ const REPO_OVERRIDE = "";      // e.g. "frulming/WatchLog" if the Add button can
 const LEGACY_YEAR = 2026;      // movies logged before dates were tracked count toward this year
 
 // ---------- Extras: rarely used features live in extras.js and load the first time you open one ----------
-// (Wrapped, This or that, the year trailer, the video store, the trailer feed, the boss fight, Channel surf.)
+// (Wrapped, This or that, the video store, the trailer feed, Channel surf.)
 // It's a plain script, so once it loads its functions replace the stand-ins below.
-const EXTRAS_V = "2";
+const EXTRAS_V = "3";
 let extrasP = null, extrasFails = 0;
 function needExtras() {
   return extrasP || (extrasP = new Promise((ok, no) => {
@@ -3025,8 +2960,8 @@ function lazyExtra(name) {
   return stand;
 }
 var openWrapped = lazyExtra("openWrapped"), startDuel = lazyExtra("startDuel"),
-  playYearTrailer = lazyExtra("playYearTrailer"), openStore = lazyExtra("openStore"), openFeed = lazyExtra("openFeed"),
-  openBoss = lazyExtra("openBoss"), openSurf = lazyExtra("openSurf");
+  openStore = lazyExtra("openStore"), openFeed = lazyExtra("openFeed"),
+  openSurf = lazyExtra("openSurf");
 // ---------- Small helpers ----------
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -3465,7 +3400,7 @@ function render() {
   document.querySelectorAll(".tab[data-scope]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.scope === state.chartScope)));
   $("#summary").hidden = true;          // the header has these numbers; Continue watching has what you're watching
   $("#ov-tiles").hidden = state.view !== "overview";
-  $("#ytr-card").hidden = true; $("#vs-card").hidden = true;            // shown again on Overview
+  $("#vs-card").hidden = true;            // shown again on Overview
   renderNewYear();
   renderHero();
   if (typeof renderHsBulk === "function") renderHsBulk();
@@ -3500,7 +3435,7 @@ function render() {
   if (state.view === "movies" || state.view === "tv") { renderUnrated(); renderHidSecs(); }
   $("#tickets").hidden = state.view !== "overview";
   if (state.view === "overview") { renderTicketBox(); }
-  renderYtCard(); renderVsCard();
+  renderVsCard();
   if (state.view === "overview") { renderReview(); renderVs(); renderTaste(); renderTop10(); renderHours(); renderAwards(); renderFixups(); renderUnrated(); renderHidSecs(); renderFriends(); renderWall(); renderOvTiles(); }
   if (state.view === "overview" && ovOpen === "charts") {        // Breakdown charts: only built while that tile is open
     const panels = $("#panels");
@@ -6269,15 +6204,6 @@ function ageText(d) {
   return days < 14 ? `${days} day${days === 1 ? "" : "s"}` : days < 60 ? `${Math.round(days / 7)} weeks` : days < 730 ? `${Math.round(days / 30.4)} months` : `${Math.round(days / 365)} years`;
 }
 
-function renderYtCard() {
-  const el = $("#ytr-card"), yr = Number(state.year) || new Date().getFullYear();
-  const n = movies.filter(m => m.countYear === yr && m.state !== "Watching").length + seasons.filter(s => s.countYear === yr && s.state === "Finished").length;
-  el.hidden = state.view !== "overview" || n < 3;
-  if (el.hidden) return;
-  el.innerHTML = `<div style="font-size:28px" aria-hidden="true">🎬</div><div><h2>Your ${yr} as a movie trailer</h2><p class="note">About 25 seconds: your numbers, your top ratings, a big finish</p></div>
-    <button class="btn" type="button" id="ytr-play">▶ Play the trailer</button>`;
-  $("#ytr-play").onclick = () => { $("#ytrailer").dataset.y = yr; playYearTrailer(yr); };
-}
 
 function renderVsCard() {
   const el = $("#vs-card"), n = movies.length + seasons.length;
@@ -6424,7 +6350,6 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) hpSto
 document.addEventListener("click", e => { if (hpTile && e.target.closest && e.target.closest(HP_TILES) === hpTile) hpStop(); }, true);   // opening the details stops it
 $("#set-hp").checked = hpOn();
 $("#set-hp").onchange = e => { try { localStorage.setItem("watchlog-hp", e.target.checked ? "1" : "0"); } catch {} if (!e.target.checked) hpStop(); };
-$("#boss-btn").onclick = () => openBoss();
 $("#cs-open").onclick = () => openSurf();
 // Warm the extras up once the browser is idle, well after load, so the first tap is instant.
 setTimeout(() => (window.requestIdleCallback || setTimeout)(() => needExtras().catch(() => {})), 15000);

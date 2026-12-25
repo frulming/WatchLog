@@ -108,69 +108,6 @@ function startDuel(kind, y) {
   };
   d.showModal(); run();
 }
-// ===== Year trailer (moved from index.html) =====
-// ---------- Your year as a trailer (Overview) ----------
-const ytDlg = $("#ytrailer"); let ytTimers = [];
-function ytScenes(y) {
-  const yr = Number(y) || new Date().getFullYear();
-  const ms = movies.filter(m => m.countYear === yr && m.state !== "Watching"), ss = seasons.filter(s => s.countYear === yr && s.state === "Finished");
-  const all = [...ms, ...ss];
-  if (all.length < 3) return null;
-  const hrs = Math.round(all.reduce((t, i) => t + (+titleMins(i) || 0), 0) / 60);
-  const by = (arr, f) => { const c = new Map(); arr.forEach(i => { const k = f(i); if (k) c.set(k, (c.get(k) || 0) + 1); }); return [...c].sort((a, b) => b[1] - a[1])[0]; };
-  const svc = by(all, i => i.on && !/theat|cinema/i.test(i.on) ? i.on : ""), th = all.filter(i => /theat|cinema/i.test(i.on || "")).length;
-  const genre = by(all, i => { const d = detailOf(i); return (d.genres || d.g || i.genres || [])[0]; });
-  const top = all.filter(i => Number.isFinite(i.rating) && posterOk(i.poster)).sort((a, b) => b.rating - a.rating || (b.date || 0) - (a.date || 0))
-    .filter((i, k, a) => a.findIndex(j => likeKey(j) === likeKey(i)) === k).slice(0, 3);
-  const posters = [...new Set(all.map(i => i.poster).filter(posterOk))].sort(() => Math.random() - .5).slice(0, 14);
-  const S = [];
-  S.push({ dur: 2.8, say: "In a year…", html: `<div class="yt-big">In a year…</div>` });
-  S.push({ dur: 3.4, say: `where one man… watched ${ms.length} movie${ms.length === 1 ? "" : "s"}…`, html: `<div class="yt-big">Where one man watched<br><em>${fmt(ms.length)} movie${ms.length === 1 ? "" : "s"}</em></div>` });
-  if (ss.length) S.push({ dur: 3.4, say: `and ${ss.length} season${ss.length === 1 ? "" : "s"} of television…`, html: `${posters.map((p, k) => `<span class="yt-fly" style="--d:${(k * .16).toFixed(2)}s;top:${12 + (k * 37) % 62}%;background-image:url('${esc(p).replace(/'/g, "%27")}')"></span>`).join("")}
-      <div class="yt-big" style="position:relative;z-index:1;text-shadow:0 2px 20px #000">And <em>${fmt(ss.length)} season${ss.length === 1 ? "" : "s"}</em> of TV</div>` });
-  S.push({ dur: 3.2, say: `${hrs} hours… ${svc ? `most of them on ${svc[0]}.` : "of pure screen time."}`, html: `<div class="yt-big"><em>${fmt(hrs)}</em> hours</div><div class="yt-small">${svc ? `most of them on ${esc(svc[0])}` : "of pure screen time"}</div>` });
-  if (genre) S.push({ dur: 3, say: `The genre of the year… ${genre[0]}.`, html: `<div class="yt-small">The genre of the year</div><div class="yt-big" style="margin-top:10px"><em>${esc(genre[0])}</em></div><div class="yt-small">${fmt(genre[1])} times</div>` });
-  if (th) S.push({ dur: 3, say: `${th} trip${th === 1 ? "" : "s"} to the theater.`, html: `<div class="yt-big">🎟 <em>${fmt(th)}</em> trip${th === 1 ? "" : "s"}<br>to the theater</div>` });
-  top.forEach(i => S.push({ dur: 3.4, say: `${starsWord(i.rating)} says you, on ${i.title}.`, html: `<div class="yt-quote"><span class="yt-p" style="background-image:url('${esc(i.poster).replace(/'/g, "%27")}')"></span>
-      <div><div class="yt-stars">${esc(starsText(i.rating))}</div><div class="yt-by">“${esc(starsWord(i.rating))}”<br>— you, on <b>${esc(i.title)}</b></div></div></div>` }));
-  S.push({ dur: 4, hold: true, say: `WatchLog presents… ${yr}. Now showing.`, html: `<div class="yt-small">Watchlog presents</div><div class="yt-fin" style="margin-top:12px">${yr}</div><div class="yt-small">Now showing</div>` });
-  return S;
-}
-const starsWord = r => r >= 10 ? "A masterpiece." : r >= 9 ? "Unforgettable." : r >= 8 ? "A triumph." : r >= 7 ? "Thoroughly entertaining." : r >= 6 ? "Worth the watch." : "Something else.";
-// Narration: the trailer's cards read in a deep, slow "trailer voice" (the device's own speech voices; muted by default)
-const ytVoiceOn = () => { try { return localStorage.getItem("watchlog-ytvoice") === "1"; } catch { return false; } };
-function ytVoice() {
-  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [], en = vs.filter(v => /^en(-|_|$)/i.test(v.lang));
-  return en.find(v => /daniel|alex|aaron|fred|arthur|google uk english male|male/i.test(v.name)) || en.find(v => /en-us/i.test(v.lang)) || en[0] || null;
-}
-function ytSay(text) {
-  if (!ytVoiceOn() || !window.speechSynthesis || !text) return;
-  const u = new SpeechSynthesisUtterance(text), v = ytVoice(); if (v) u.voice = v;
-  u.rate = .8; u.pitch = .5; u.volume = 1; speechSynthesis.speak(u);
-}
-function ytVoiceBtn() { const b = ytDlg.querySelector(".yt-voice"); b.hidden = !window.speechSynthesis; b.textContent = ytVoiceOn() ? "🔊 Voice on" : "🔇 Voice off"; b.setAttribute("aria-pressed", String(ytVoiceOn())); }
-function playYearTrailer(y) {
-  if (window.speechSynthesis) speechSynthesis.cancel();
-  ytVoiceBtn();
-  const S = ytScenes(y); if (!S) return;
-  ytTimers.forEach(clearTimeout); ytTimers = [];
-  const st = ytDlg.querySelector(".yt-stage");
-  st.innerHTML = `<div class="yt-grain"></div>` + S.map(s => `<div class="yt-sc${s.hold ? " hold" : ""}" style="--dur:${s.dur}s">${s.html}</div>`).join("");
-  ytDlg.classList.remove("done");
-  if (!ytDlg.open) ytDlg.showModal();
-  const els = [...st.querySelectorAll(".yt-sc")];
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { els[els.length - 1].style.opacity = 1; ytDlg.classList.add("done"); return; }
-  let t = 300;
-  const slow = ytVoiceOn() && window.speechSynthesis ? 1.35 : 1;          // a little more time per card when it's being read out
-  els.forEach((el, k) => { if (slow > 1) { S[k].dur *= slow; el.style.setProperty("--dur", S[k].dur + "s"); }
-    ytTimers.push(setTimeout(() => { el.classList.add("on"); ytSay(S[k].say); }, t)); t += S[k].dur * 1000 - (S[k].hold ? 0 : 250); });
-  ytTimers.push(setTimeout(() => ytDlg.classList.add("done"), t - S[S.length - 1].dur * 1000 + 1500));
-}
-ytDlg.querySelector(".yt-x").onclick = () => ytDlg.close();
-ytDlg.querySelector("[data-ytagain]").onclick = () => playYearTrailer(ytDlg.dataset.y);
-ytDlg.addEventListener("close", () => { ytTimers.forEach(clearTimeout); ytTimers = []; ytDlg.querySelector(".yt-stage").innerHTML = ""; if (window.speechSynthesis) speechSynthesis.cancel(); });
-ytDlg.querySelector(".yt-voice").onclick = () => { const on = !ytVoiceOn(); try { localStorage.setItem("watchlog-ytvoice", on ? "1" : "0"); } catch {} ytVoiceBtn(); if (on) playYearTrailer(ytDlg.dataset.y); else if (window.speechSynthesis) speechSynthesis.cancel(); };
-if (window.speechSynthesis) speechSynthesis.getVoices();       // some browsers load the voice list lazily
 // ===== Video store (moved from index.html) =====
 // ---------- Walkable video store (Overview): aisles are your top genres, the clerk knows your stats ----------
 const vsDlg = $("#vstore");
@@ -369,67 +306,6 @@ document.addEventListener("keydown", e => {
   fdDlg.querySelector(".fd-touch").addEventListener("click", () => { const now = Date.now(); if (now - lastTap < 300) { fdDlg.querySelector(".fd-star").click(); lastTap = 0; } else lastTap = now; });
 })();
 
-// ===== Backlog boss (moved from index.html) =====
-// ---------- Backlog boss fight (To Watch → ⚔ Boss): your list as a pixel boss, HP = what's left to watch ----------
-const bossDlg = $("#bossfight"), BOSS_KEY = "watchlog-boss";
-function bossMins(i) {
-  const d = detailOf(i);
-  if (i.type !== "TV") return +i.runtime || +d.runtime || 100;
-  const ep = +d.ep_runtime || +i.runtime || 45, eps = d.episodes && typeof d.episodes === "object" ? d.episodes : null;
-  const done = new Set([...(i.seenSeasons || []), ...(i.skipSeasons || [])]);
-  if (eps) { const left = Object.entries(eps).filter(([s]) => !done.has(+s)).reduce((t, [, n]) => t + (+n || 0), 0); if (left) return left * ep; }
-  return ep * 8 * Math.max(1, (+d.seasons || 1) - done.size);                 // a typical season, if TMDB didn't list episodes
-}
-const bossHM = m => { m = Math.max(0, Math.round(m)); return `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ""}`; };
-function bossState() {
-  const hp = towatch.reduce((t, i) => t + bossMins(i), 0), titles = new Map(towatch.map(i => [twKey(i), { t: i.title, m: bossMins(i) }]));
-  let prev = null; try { prev = JSON.parse(localStorage.getItem(BOSS_KEY) || "null"); } catch {}
-  const max = Math.max(hp, prev && prev.max || 0);
-  return { hp, max, n: towatch.length, titles, prev };
-}
-function bossSave(st) { try { localStorage.setItem(BOSS_KEY, JSON.stringify({ hp: st.hp, max: st.hp > 0 ? st.max : 0, keys: [...st.titles.keys()].slice(0, 2000) })); } catch {} }
-function openBoss() {
-  const st = bossState(), ar = bossDlg.querySelector(".bf-arena");
-  const prevKeys = new Set(st.prev ? st.prev.keys || [] : []), first = !st.prev;
-  // What changed since last time: titles that left the list hit the boss (logged it or took it off), new ones healed it
-  const gone = first ? [] : [...prevKeys].filter(k => !st.titles.has(k)), added = first ? [] : [...st.titles.keys()].filter(k => !prevKeys.has(k));
-  const goneNames = gone.map(k => { const n = k.split("|")[0], m = [...movies, ...seasons].find(x => normTitle(x.title) === n); return m ? m.title : null; }).filter(Boolean);
-  const startHp = first ? st.hp : Math.max(st.hp, +st.prev.hp || st.hp);
-  const pct = h => Math.max(0, Math.min(100, h / (st.max || 1) * 100));
-  const phase = st.hp <= 0 ? "dead" : st.hp / st.max < .5 ? "angry" : st.prev && st.hp > st.prev.hp ? "power" : "calm";
-  ar.className = `bf-arena ${phase}`;
-  bossDlg.querySelector(".bf-name").textContent = `THE BACKLOG · LV ${st.n}`;
-  const bar = bossDlg.querySelector(".bf-hp i"), ghost = bossDlg.querySelector(".bf-hp b"), hpt = bossDlg.querySelector(".bf-hpt");
-  bar.style.transition = ghost.style.transition = "none"; bar.style.width = ghost.style.width = pct(startHp) + "%"; hpt.textContent = `${bossHM(startHp)} / ${bossHM(st.max)}`;
-  const log = bossDlg.querySelector(".bf-log"), lines = [];
-  if (first) lines.push(`A wild BACKLOG appears! ${plural(st.n, "title")}, ${bossHM(st.hp)} to watch.`);
-  else {
-    if (goneNames.length) lines.push(goneNames.length === 1 ? `You watched ${goneNames[0]}! It's super effective!` : `You watched ${goneNames.length} titles! A critical hit!`);
-    else if (gone.length) lines.push(`${plural(gone.length, "title")} left the list. The BACKLOG staggers!`);
-    if (added.length) lines.push(`The BACKLOG ate ${plural(added.length, "new title")} and grew stronger!`);
-    if (!gone.length && !added.length) lines.push(`The BACKLOG glares at you. ${bossHM(st.hp)} to go.`);
-  }
-  if (phase === "angry" && st.hp > 0) lines.push("It's getting desperate! Below half HP!");
-  if (phase === "dead") lines.push("THE BACKLOG has been defeated! 🏆");
-  log.textContent = lines[0] || "";
-  bossDlg.showModal();
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    bar.style.transition = "width .7s ease-out"; ghost.style.transition = "width 1.3s .5s ease-out";
-    bar.style.width = ghost.style.width = pct(st.hp) + "%";
-    const dmg = startHp - st.hp;
-    if (dmg > 0) {
-      const b = ar.querySelector(".bf-boss"), d = ar.querySelector(".bf-dmg");
-      b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit");
-      d.textContent = `-${bossHM(dmg)}`; d.classList.remove("go"); void d.offsetWidth; d.classList.add("go");
-    }
-    let n = startHp; const steps = 24, inc = (st.hp - startHp) / steps; let k = 0;
-    const iv = setInterval(() => { n += inc; hpt.textContent = `${bossHM(++k >= steps ? st.hp : n)} / ${bossHM(st.max)}`; if (k >= steps) clearInterval(iv); }, 30);
-    lines.slice(1).forEach((l, j) => setTimeout(() => { if (bossDlg.open) log.textContent = l; }, 1800 * (j + 1)));
-  }));
-  bossDlg.querySelector(".bf-stats").innerHTML = `<span>${plural(st.n, "title")}</span><span>${bossHM(st.hp)} left</span><span>biggest: ${esc((towatch.slice().sort((a, b) => bossMins(b) - bossMins(a))[0] || {}).title || "—")}</span>`;
-  bossSave(st);
-}
-bossDlg.querySelector(".bf-x").onclick = () => bossDlg.close();
 // ===== Channel surf (moved from index.html) =====
 // Channel surf: every pick (under the current All / Movies / TV choice) full screen, one per "channel".
 const csDlg = $("#chsurf"); let cs = { list: [], i: 0 };
