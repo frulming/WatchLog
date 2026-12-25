@@ -1651,6 +1651,62 @@
 "Robert Daley"
 ]
 },
+"tt0083931": {
+"backdrop": "https://image.tmdb.org/t/p/w780/nV5bIMguQKNVmuO9NGvZcInjcul.jpg",
+"bo": {
+"at": "2026-12-24",
+"o": 1,
+"r": "1981-10-22"
+},
+"cast": [
+"György Cserhalmi",
+"Pap Vera",
+"Gyula Szabó",
+"Mari Szemes",
+"Ferenc Szalma",
+"Szabolcs Toth"
+],
+"country": "Hungary",
+"crew": [
+"Marcell Jankovics"
+],
+"fetched": "2026-12-24",
+"g": [
+"Adventure",
+"Animation",
+"Fantasy"
+],
+"keywords": [
+"princess",
+"sibling relationship",
+"fairy tale",
+"horse",
+"mythology",
+"castle",
+"surrealism",
+"rope",
+"dragon",
+"adult animation",
+"folklore",
+"superhuman strength"
+],
+"lang": "hu",
+"mc": "90",
+"original": "Fehérlófia",
+"plot": "A horse goddess gives birth to three powerful brothers who set out into the Underworld to save three princesses from three evil dragons and reclaim their ancestors' lost kingdom.",
+"rel_v": 1,
+"released": "1981-10-22",
+"rt": "100%",
+"runtime": 86,
+"tmdb": "movie/41077",
+"trailer": "https://www.youtube.com/watch?v=nl1MZ3x0sNE",
+"v": 4,
+"writers": [
+"Marcell Jankovics",
+"László György",
+"László Arany"
+]
+},
 "tt0084049": {
 "backdrop": "https://image.tmdb.org/t/p/w780/1SiIky42dl9yB5BW25ADbxQHt3i.jpg",
 "bo": {
@@ -23151,6 +23207,63 @@
 "Aaron Stewart-Ahn",
 "Panos Cosmatos",
 "Casper Kelly"
+]
+},
+"tt7014378": {
+"awards": "2 wins & 7 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/8Yqx44MZbBSQCW1OWFeuHwqQtWv.jpg",
+"bo": {
+"at": "2026-12-24",
+"b": 9850000,
+"o": 1,
+"r": "2021-09-22",
+"w": 1756552
+},
+"cast": [
+"Éric Herson-Macarel",
+"Damien Boisseau",
+"Elisabeth Ventura",
+"Lazare Herson-Macarel",
+"Kylian Rehlinger",
+"François Dunoyer",
+"Philippe Vincent",
+"Luc Bernard"
+],
+"country": "France",
+"crew": [
+"Patrick Imbert"
+],
+"fetched": "2026-12-24",
+"g": [
+"Animation",
+"Adventure",
+"Mystery"
+],
+"keywords": [
+"based on manga",
+"adult animation",
+"mount everest",
+"missing body",
+"alpine climbing",
+"investigative reporter",
+"sport"
+],
+"lang": "fr",
+"mc": "78",
+"original": "Le Sommet des dieux",
+"plot": "A photojournalist's obsessive quest for the truth about the first expedition to Mt. Everest leads him to search for an esteemed climber who went missing.",
+"rated": "PG",
+"rel_v": 1,
+"released": "2021-09-22",
+"rt": "100%",
+"runtime": 95,
+"tmdb": "movie/712454",
+"trailer": "https://www.youtube.com/watch?v=AwDVv6pDBx8",
+"us_rel": "2021-11-24",
+"v": 4,
+"writers": [
+"Patrick Imbert",
+"Magali Pouzol"
 ]
 },
 "tt7053188": {
