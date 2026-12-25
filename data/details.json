@@ -1118,6 +1118,67 @@
 "Raymond Chandler"
 ]
 },
+"tt0070544": {
+"awards": "1 win & 2 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/AwrqoanoZVYoc0MRyE0RiHEKm71.jpg",
+"bo": {
+"at": "2026-12-24",
+"o": 1,
+"r": "1973-12-01",
+"u": 193817
+},
+"cast": [
+"Gérard Hernandez",
+"Jean Valmont",
+"Jennifer Drake",
+"Yves Barsacq",
+"Jeanine Forney",
+"Éric Baugin",
+"Jean Topart",
+"William Coryn"
+],
+"country": "Czechoslovakia",
+"crew": [
+"René Laloux"
+],
+"fetched": "2026-12-24",
+"g": [
+"Animation",
+"Science Fiction"
+],
+"keywords": [
+"based on novel or book",
+"dystopia",
+"surreal",
+"space travel",
+"surrealism",
+"alien life-form",
+"alien planet",
+"adult animation",
+"shocking",
+"human subjugation",
+"european animation",
+"technological evolution"
+],
+"lang": "fr",
+"mc": "73",
+"original": "La Planète sauvage",
+"plot": "On the planet Ygam, the Draags, extremely technologically and spiritually advanced blue humanoids, consider the tiny Oms, human beings descendants of Terra's inhabitants, as ignorant animals. Those who live in slavery are treated as simple pets and used to entertain Draag children; those who live hidden in the hostile wilderness of the planet are periodically hunted and ruthlessly slaughtered as if they were vermin.",
+"rated": "PG",
+"rel_v": 1,
+"released": "1973-12-01",
+"rt": "91%",
+"runtime": 72,
+"tagline": "A sublime trip to a fine new world!",
+"tmdb": "movie/16306",
+"trailer": "https://www.youtube.com/watch?v=LE3AaxGKaEg",
+"v": 4,
+"writers": [
+"Stefan Wul",
+"Roland Topor",
+"René Laloux"
+]
+},
 "tt0071562": {
 "awards": "Won 6 Oscars. 17 wins & 21 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/pGzqRKrYeK4LogoysNro0vG8d8N.jpg",
