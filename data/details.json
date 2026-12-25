@@ -8660,6 +8660,46 @@
 "Max Borenstein"
 ]
 },
+"tt0847478": {
+"awards": "1 win",
+"backdrop": "https://image.tmdb.org/t/p/w780/l3E6Qmg8R0bj2zNBj2gWTPJTNai.jpg",
+"bo": {
+"at": "2026-12-24",
+"o": 1,
+"r": "1984-08-30"
+},
+"cast": [
+"Adrienne Csengery",
+"Gyula Szabó"
+],
+"country": "Hungary",
+"crew": [
+"József Gémes"
+],
+"fetched": "2026-12-24",
+"g": [
+"Animation",
+"History",
+"War"
+],
+"keywords": [
+"medieval",
+"medieval knight"
+],
+"lang": "hu",
+"original": "Daliás idők",
+"plot": "The tragic medieval tale of a man of inhuman strength, fierce temper and a desire for noble knighthood. While on the run as a murderer, he finds new life as a knight, only to face disillusionment, the horrors of war and ugly human vices.",
+"rel_v": 1,
+"released": "1984-08-30",
+"runtime": 83,
+"tmdb": "movie/244265",
+"trailer": "https://www.youtube.com/watch?v=d_Al2hDDoVQ",
+"v": 4,
+"writers": [
+"József Gémes",
+"János Arany"
+]
+},
 "tt0896798": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/z6ueaizIb3vH3l1l4xSr2bET2Am.jpg",
@@ -19164,6 +19204,63 @@
 "writers": [
 "Dan Trachtenberg",
 "Micho Rutare"
+]
+},
+"tt3666024": {
+"awards": "Nominated for 1 Oscar. 13 wins & 34 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/dotEMpAXmAp6lAYulMVK4lqKFiX.jpg",
+"bo": {
+"at": "2026-12-24",
+"o": 1,
+"r": "2016-03-27",
+"u": 921974,
+"w": 921974
+},
+"cast": [
+"Emmanuel Garijo",
+"Tom Hudson",
+"Baptiste Goy",
+"Axel Devillers",
+"Barbara Beretta"
+],
+"country": "Belgium",
+"crew": [
+"Michael Dudok de Wit"
+],
+"fetched": "2026-12-24",
+"g": [
+"Animation",
+"Drama",
+"Fantasy",
+"Family"
+],
+"keywords": [
+"coming of age",
+"survival",
+"loneliness",
+"crab",
+"raft",
+"sea turtle",
+"deserted island",
+"flood",
+"meditative",
+"calm"
+],
+"lang": "fr",
+"mc": "86",
+"original": "La Tortue rouge",
+"plot": "The dialogue-less film follows the major life stages of a castaway on a deserted tropical island populated by turtles, crabs and birds.",
+"rated": "PG",
+"rel_v": 1,
+"released": "2016-03-27",
+"rt": "93%",
+"runtime": 81,
+"tmdb": "movie/337703",
+"trailer": "https://www.youtube.com/watch?v=9Wf57f5F09c",
+"us_rel": "2017-01-20",
+"v": 4,
+"writers": [
+"Michael Dudok de Wit"
 ]
 },
 "tt36751759": {
