@@ -1797,6 +1797,11 @@
   .ft-t img, .ft-t .ph { display: block; width: 84px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; background: #222; transition: transform .15s; }
   .ft-t .ph { display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; padding: 4px; box-sizing: border-box; }
   .ft-t:hover img { transform: translateY(-3px); }
+  .ft-pw { position: relative; display: block; width: 84px; transition: transform .15s; }
+  .ft-t:hover .ft-pw { transform: translateY(-3px); } .ft-t:hover .ft-pw img { transform: none; }
+  .ft-pw .svc-b, body.vhs-covers .ft-pw .svc-b, body.pz-S .ft-pw .svc-b { left: 4px; bottom: 4px; }
+  .ft-pw .svc-b img, .ft-pw .svc-b .sb-l, body.pz-S .ft-pw .svc-b img, body.pz-L .ft-pw .svc-b img { width: 16px; height: 16px; border-radius: 4px; }
+  .ft-pw .svc-b .sb-more, body.pz-S .ft-pw .svc-b .sb-more, body.pz-L .ft-pw .svc-b .sb-more { height: 16px; line-height: 16px; font-size: 9px; padding: 0 3px; }
   .ft-n { display: block; font-size: 11.5px; line-height: 1.25; margin-top: 4px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .ft-t small { display: block; font-size: 10.5px; color: #3fae5a; margin-top: 2px; }
   .wx-sub { margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
@@ -4023,18 +4028,24 @@ document.addEventListener("keydown", e => {
   if (b) { e.preventDefault(); e.stopPropagation(); sbOpen(b); }
 }, true);
 addEventListener("scroll", () => { const p = document.querySelector(".sb-pop"); if (p && Date.now() - (+p.dataset.t || 0) > 400) sbClose(); }, { passive: true });   // page scroll closes it (not the scroll that brought it into view)
-const SVC_TILES = "#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg, #tw-inf .inf-prod";
+const SVC_TILES = "#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg, #tw-inf .inf-prod, #tw-fits .ft-t, #tw-wx .ft-t";
 function addSvcBadges(redo) {
   if (provState !== "done") { loadProvLogos(); if (provState !== "done") return; }
   document.querySelectorAll(SVC_TILES).forEach(t => {
     if (!redo && t._sb) return; t._sb = 1;
-    const pb = t.matches(".inf-prod") ? t : t.querySelector(".pbtn[data-dk]");
+    const ft = t.matches(".ft-t");                       // Fits tonight / Weather picks: small posters with the title under them
+    const pb = t.matches(".inf-prod") || (ft && t.dataset.dk) ? t : t.querySelector(ft ? "[data-dk]" : ".pbtn[data-dk]");
     if (!pb || (!redo && pb.querySelector(".svc-b"))) return;
     const i = itemFrom(pb.dataset.dk, pb.dataset.dr); if (!i) return;
     const { names, other } = svcNamesFor(i, !!t.closest("#list-grid"));
     pb.querySelector(".svc-b")?.remove();
     const html = svcBadgeHTML(names, other, !t.closest("#list-grid")); if (!html) return;
-    t.matches(".inf-prod") ? pb.querySelector("img, .ph")?.insertAdjacentHTML("afterend", html) : pb.insertAdjacentHTML("beforeend", html);
+    if (ft) {                                            // wrap the poster so the logo sits on it, not under the title
+      const im = pb.querySelector(":scope > img, :scope > .ph"); if (!im) return;
+      let w = im.parentElement.classList.contains("ft-pw") ? im.parentElement : null;
+      if (!w) { w = document.createElement("span"); w.className = "ft-pw"; im.before(w); w.append(im); }
+      w.insertAdjacentHTML("beforeend", html);
+    } else t.matches(".inf-prod") ? pb.querySelector("img, .ph")?.insertAdjacentHTML("afterend", html) : pb.insertAdjacentHTML("beforeend", html);
   });
 }
 function addPosterMenus() {
@@ -4095,11 +4106,11 @@ document.addEventListener("click", e => { if (!e.target.closest(".qa")) document
 // Re-add after any redraw of those grids (sorting, filters, Select mode…), not just a full render.
 let pmQueued = false;
 // Only new poster tiles need menus and badges: skip changes that add none (popovers, previews, timers…), once per frame.
-const PM_TILES = "#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg, .dz-tile, .ps-tile, #tw-inf .inf-prod, .ltile, .sg";
+const PM_TILES = "#list-grid .ltile, #tw-grid .ltile, #go-body .ltile, #sg-grid .sg, #nw-grid .sg, .dz-tile, .ps-tile, #tw-inf .inf-prod, .ltile, .sg, .ft-t";
 const pmObs = new MutationObserver(muts => {
   if (pmQueued) return;
   const hit = muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && !n.closest?.(".hp, .vt, .sb-pop, .qa, .svc-b, dialog#ticket, #vcr") &&
-    (n.matches(PM_TILES) || n.querySelector?.(".ltile, .sg, .dz-tile, .ps-tile, .inf-prod"))));
+    (n.matches(PM_TILES) || n.querySelector?.(".ltile, .sg, .dz-tile, .ps-tile, .inf-prod, .ft-t"))));
   if (!hit) return;
   pmQueued = true; requestAnimationFrame(() => { pmQueued = false; addPosterMenus(); });
 });
