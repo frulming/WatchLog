@@ -13328,6 +13328,68 @@
 "Mary Bronstein"
 ]
 },
+"tt1865505": {
+"awards": "Nominated for 1 Oscar. 12 wins & 26 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/mVLZvSe1Aa8CFKx0cInTamVZJrW.jpg",
+"bo": {
+"at": "2026-12-24",
+"o": 1,
+"r": "2014-06-23",
+"u": 857522,
+"w": 857522
+},
+"cast": [
+"David Rawle",
+"Brendan Gleeson",
+"Lisa Hannigan",
+"Fionnula Flanagan",
+"Lucy O'Connell",
+"Jon Kenny",
+"Pat Shortt",
+"Colm Ó'Snodaigh"
+],
+"country": "Ireland",
+"crew": [
+"Tomm Moore"
+],
+"fetched": "2026-12-24",
+"g": [
+"Family",
+"Animation",
+"Fantasy"
+],
+"keywords": [
+"fairy tale",
+"lighthouse",
+"folk music",
+"lighthouse keeper   ",
+"ireland",
+"swimming",
+"dog",
+"seal (animal)",
+"irishman",
+"folklore",
+"selkie",
+"irish music"
+],
+"lang": "en",
+"mc": "85",
+"plot": "The story of the last Seal Child’s journey home. After their mother’s disappearance, Ben and Saoirse are sent to live with Granny in the city. When they resolve to return to their home by the sea, their journey becomes a race against time as they are drawn into a world Ben knows only from his mother’s folktales. But this is no bedtime story; these fairy folk have been in our world far too long. It soon becomes clear to Ben that Saoirse is the key to their survival.",
+"rated": "PG",
+"rel_v": 1,
+"released": "2014-06-23",
+"rt": "99%",
+"runtime": 94,
+"tagline": "Let the song of the sea sway your heart...",
+"tmdb": "movie/110416",
+"trailer": "https://www.youtube.com/watch?v=VrhoOzW8oF8",
+"us_rel": "2014-12-19",
+"v": 4,
+"writers": [
+"Will Collins",
+"Tomm Moore"
+]
+},
 "tt1869347": {
 "awards": "1 win & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4ETwtKZnMSWZJ3SFLfBLkpUXpOv.jpg",
@@ -21796,6 +21858,66 @@
 "Michael Lesslie",
 "Paul Wernick",
 "Rhett Reese"
+]
+},
+"tt4772188": {
+"awards": "Won 1 Oscar. 63 wins & 79 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/pZfpUMEJzw9BZHtXuZzzOrRxtMa.jpg",
+"bo": {
+"at": "2026-12-24",
+"b": 3700000,
+"o": 1,
+"r": "2024-08-29",
+"u": 4844117,
+"w": 17660107
+},
+"cast": [
+"Gints Zilbalodis",
+"Thomas Oldman",
+"Alexander David Bobson"
+],
+"country": "Latvia",
+"crew": [
+"Gints Zilbalodis"
+],
+"fetched": "2026-12-24",
+"g": [
+"Adventure",
+"Animation",
+"Family",
+"Fantasy"
+],
+"keywords": [
+"ocean",
+"cat",
+"boat",
+"dystopia",
+"survival",
+"dog",
+"ruins",
+"flood",
+"aftercreditsstinger",
+"lemur",
+"kids",
+"somber"
+],
+"lang": "lv",
+"mc": "87",
+"original": "Straume",
+"plot": "A solitary cat, displaced by a great flood, finds refuge on a boat with various species and must navigate the challenges of adapting to a transformed world together.",
+"rated": "PG",
+"rel_v": 1,
+"released": "2024-08-29",
+"rt": "97%",
+"runtime": 85,
+"tagline": "Disaster tore their world apart. Friendship will bring them together.",
+"tmdb": "movie/823219",
+"trailer": "https://www.youtube.com/watch?v=shsVQvHUTxw",
+"us_rel": "2024-11-22",
+"v": 4,
+"writers": [
+"Matīss Kaža",
+"Gints Zilbalodis"
 ]
 },
 "tt49892305": {
