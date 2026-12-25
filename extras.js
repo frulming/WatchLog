@@ -108,49 +108,6 @@ function startDuel(kind, y) {
   };
   d.showModal(); run();
 }
-// ===== Couch mode (moved from index.html) =====
-// ---------- Couch mode: big, full-screen, arrow keys, for picking on the TV ----------
-function couchRows() {
-  const nu = towatch.filter(i => i.next), rest = towatch.filter(i => !i.next);
-  const rows = [["★ Next up", nu], ["To Watch", rest], ["Suggested", visibleSuggestions().slice(0, 40)], ["New this week", arrivals.slice(0, 40)]];
-  return rows.filter(([, l]) => l.length).map(([t, l]) => [t, l.slice(0, 60)]);
-}
-function openCouch() {
-  const d = $("#couch"), rows = couchRows();
-  if (!rows.length) { alertBox("Nothing to show yet: add some titles to To Watch."); return; }
-  let r = 0, c = 0;
-  $("#cm-rows").innerHTML = rows.map(([t, l], ri) => `<section class="cm-row"><h3>${esc(t)} <small>${l.length}</small></h3><div class="cm-strip">${l.map((i, ci) =>
-    `<button type="button" class="cm-t" data-r="${ri}" data-c="${ci}" tabindex="-1">${posterOk(i.poster) ? `<img src="${esc(wallImg(i.poster))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="wph">${esc(i.title)}</span>`}</button>`).join("")}</div></section>`).join("");
-  const item = () => rows[r][1][c];
-  const show = () => {
-    d.querySelectorAll(".cm-t.on").forEach(x => x.classList.remove("on"));
-    const t = d.querySelector(`.cm-t[data-r="${r}"][data-c="${c}"]`); if (t) { t.classList.add("on"); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion() ? "auto" : "smooth" }); }
-    const i = item(), dd = detailOf(i), svc = (i.streaming || []).filter(sv => myServices().has(String(sv).toLowerCase())).slice(0, 3);
-    $("#cm-hero").innerHTML = `${posterOk(i.poster) ? `<img class="cm-bg" src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : ""}
-      <div class="cm-info"><h2>${esc(i.title)}</h2><p class="cm-meta">${[i.year, i.type === "TV" ? "TV" : "", i.runtime ? fmtRuntime(i) : "", svc.join(" · ")].filter(Boolean).map(esc).join(" · ")}</p>
-      ${dd.plot ? `<p class="cm-plot">${esc(dd.plot)}</p>` : ""}
-      <div class="cm-acts">${dd.trailer ? `<button class="btn" type="button" data-cmtr>▶ Trailer</button>` : ""}<button class="btn ghost" type="button" data-cmdet>Details</button></div></div>`;
-    const tr = $("#cm-hero").querySelector("[data-cmtr]"); if (tr) tr.onclick = () => playTrailer(dd.trailer, i.title) || window.open(dd.trailer, "_blank", "noopener");
-    $("#cm-hero").querySelector("[data-cmdet]").onclick = () => { d.close(); openDetail(i); };
-  };
-  d.onkeydown = e => {
-    if (e.target.closest && e.target.closest("[data-cmtr], [data-cmdet]") && (e.key === "Enter" || e.key === " ")) return;
-    const k = e.key;
-    if (k === "ArrowRight") c = Math.min(rows[r][1].length - 1, c + 1);
-    else if (k === "ArrowLeft") c = Math.max(0, c - 1);
-    else if (k === "ArrowDown") { r = Math.min(rows.length - 1, r + 1); c = Math.min(c, rows[r][1].length - 1); }
-    else if (k === "ArrowUp") { r = Math.max(0, r - 1); c = Math.min(c, rows[r][1].length - 1); }
-    else if (k === "Enter") { const b = $("#cm-hero").querySelector("[data-cmtr]") || $("#cm-hero").querySelector("[data-cmdet]"); b.click(); e.preventDefault(); return; }
-    else if (k === "i") { $("#cm-hero").querySelector("[data-cmdet]").click(); return; }
-    else return;
-    e.preventDefault(); show();
-  };
-  d.querySelectorAll(".cm-t").forEach(t => t.onclick = () => { r = +t.dataset.r; c = +t.dataset.c; show(); });
-  d.querySelector("[data-cmclose]").onclick = () => d.close();
-  d.showModal(); show();
-  try { if (document.fullscreenEnabled && !document.fullscreenElement) d.requestFullscreen().catch(() => {}); } catch {}
-  d.addEventListener("close", () => { try { if (document.fullscreenElement) document.exitFullscreen(); } catch {} }, { once: true });
-}
 // ===== Year trailer (moved from index.html) =====
 // ---------- Your year as a trailer (Overview) ----------
 const ytDlg = $("#ytrailer"); let ytTimers = [];
