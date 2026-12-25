@@ -1415,6 +1415,69 @@
 "trailer": "https://www.youtube.com/watch?v=YbvNUH25JI4",
 "v": 4
 },
+"tt0078480": {
+"awards": "1 win & 4 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/fcp2yZ6ZzrV7RVVbU8BSKhOmpzN.jpg",
+"bo": {
+"at": "2026-12-24",
+"b": 1000000,
+"o": 1,
+"r": "1978-10-14",
+"w": 3713768
+},
+"cast": [
+"John Hurt",
+"Richard Briers",
+"Michael Graham Cox",
+"John Bennett",
+"Ralph Richardson",
+"Simon Cadell",
+"Terence Rigby",
+"Roy Kinnear"
+],
+"country": "United Kingdom",
+"crew": [
+"Martin Rosen"
+],
+"fetched": "2026-12-24",
+"g": [
+"Adventure",
+"Animation",
+"Drama"
+],
+"keywords": [
+"based on novel or book",
+"gore",
+"trap",
+"anthropomorphism",
+"seagull",
+"based on children's book",
+"rabbit",
+"runt",
+"river crossing",
+"adult animation",
+"journey",
+"myth"
+],
+"lang": "en",
+"mc": "64",
+"plot": "When the warren belonging to a community of rabbits is threatened, a brave group led by Fiver, Bigwig, Blackberry and Hazel leave their homeland in a search of a safe new haven.",
+"rated": "PG",
+"rel_v": 1,
+"released": "1978-10-14",
+"rt": "85%",
+"runtime": 92,
+"tagline": "All the world will be your enemy, Prince with a Thousand Enemies, and when they catch you, they will kill you... but first they must catch you.",
+"tmdb": "movie/11837",
+"trailer": "https://www.youtube.com/watch?v=T67u55jjMbY",
+"us_rel": "1978-10-31",
+"v": 4,
+"writers": [
+"Richard Adams",
+"Martin Rosen",
+"John Hubley"
+]
+},
 "tt0079367": {
 "awards": "1 win & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/64LLt5zPhoW7IXAQxRG7L1OnpOV.jpg",
