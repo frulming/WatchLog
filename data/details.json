@@ -19732,6 +19732,43 @@
 "trailer": "https://www.youtube.com/watch?v=7EGDq4IN-IA",
 "v": 4
 },
+"tt36260294": {
+"backdrop": "https://image.tmdb.org/t/p/w780/yhsmf7tjrKyBVciUZqVBHvnXGVO.jpg",
+"cast": [
+"Teruyuki Kagawa",
+"Anne Nakamura",
+"Pistol Takehara",
+"Ryuhei Matsuda",
+"Sena Nakajima",
+"Chika Uchida",
+"Kaito Miyachika",
+"Jiro"
+],
+"country": "Japan",
+"ep_runtime": 60,
+"episodes": {
+"1": 6
+},
+"fetched": "2026-12-26",
+"g": [
+"Mystery"
+],
+"keywords": [
+"anthology",
+"disaster",
+"conflict",
+"psychological thriller",
+"psychological",
+"suspense",
+"thriller"
+],
+"lang": "ja",
+"original": "災",
+"plot": "A mysterious man appears before six individuals, each struggling with their own issues, as an impending disaster disrupts their lives, unraveling suspense and psychological tension.",
+"seasons": 1,
+"tmdb": "tv/278715",
+"v": 4
+},
 "tt36408401": {
 "awards": "2 wins & 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
