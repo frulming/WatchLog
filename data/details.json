@@ -19594,6 +19594,50 @@
 "Bassam Tariq"
 ]
 },
+"tt36022742": {
+"awards": "1 win & 3 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/pxnJeLSBdUikUOrWdNgrK1HQy2u.jpg",
+"cast": [
+"Matthew Law",
+"Y'lan Noel",
+"Cleopatra Coleman",
+"Tre Hale",
+"Domenick Lombardozzi",
+"Ariana Guerra",
+"Jonnie Park",
+"Gabrielle Dennis"
+],
+"country": "United States",
+"crew": [
+"Courtney Kemp Agboh",
+"Tani Marole"
+],
+"ep_runtime": 58,
+"episodes": {
+"1": 8,
+"2": 8
+},
+"fetched": "2026-12-26",
+"g": [
+"Action & Adventure",
+"Drama",
+"Crime"
+],
+"keywords": [
+"detective",
+"obsession",
+"master thief",
+"heist",
+"lapd"
+],
+"lang": "en",
+"plot": "A relentless LAPD cop becomes obsessed with taking down the master thief behind a string of daring heists — and only one can come out on top.",
+"rated": "TV-MA",
+"seasons": 2,
+"tmdb": "tv/285807",
+"trailer": "https://www.youtube.com/watch?v=M9nc3simqAE",
+"v": 4
+},
 "tt36064406": {
 "backdrop": "https://image.tmdb.org/t/p/w780/mGFtH5pUXDd4hSXUfl8HnHlRWJV.jpg",
 "cast": [
@@ -24035,6 +24079,55 @@
 "Guy Busick",
 "R. Christopher Murphy"
 ]
+},
+"tt7909970": {
+"awards": "Nominated for 4 Primetime Emmys. 5 wins & 37 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/AhFEqj8PFvvNDQ3Ouv39kNfTraI.jpg",
+"cast": [
+"Kaitlyn Dever",
+"Toni Collette",
+"Merritt Wever",
+"Eric Lange",
+"Bill Fagerbakke",
+"Blake Ellis",
+"Dale Dickey",
+"Omar Maskati"
+],
+"country": "United States",
+"crew": [
+"Susannah Grant"
+],
+"ep_runtime": 45,
+"episodes": {
+"1": 8
+},
+"fetched": "2026-12-26",
+"g": [
+"Drama",
+"Crime"
+],
+"keywords": [
+"rape",
+"detective",
+"sexual abuse",
+"colorado",
+"investigation",
+"based on true story",
+"miniseries",
+"true crime",
+"female detective",
+"based on magazine, newspaper or article",
+"2010s",
+"bittersweet"
+],
+"lang": "en",
+"plot": "After a young woman is accused of lying about a rape, two female detectives investigate a spate of eerily similar attacks.",
+"rated": "TV-MA",
+"seasons": 1,
+"tagline": "Based on true events no one believed.",
+"tmdb": "tv/91275",
+"trailer": "https://www.youtube.com/watch?v=QTIkUzkbzQk",
+"v": 4
 },
 "tt8005374": {
 "backdrop": "https://image.tmdb.org/t/p/w780/uGL51pEZZPaxickbjWjsQaXDXWq.jpg",
