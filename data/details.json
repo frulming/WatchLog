@@ -21074,7 +21074,7 @@
 "tt39385923": {
 "backdrop": "https://image.tmdb.org/t/p/w780/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
 "bo": {
-"at": "2026-12-25",
+"at": "2026-12-26",
 "r": "2026-12-15"
 },
 "cast": [
@@ -21177,7 +21177,7 @@
 "tt39396318": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
 "bo": {
-"at": "2026-12-25",
+"at": "2026-12-26",
 "r": "2026-12-10"
 },
 "cast": [
@@ -22524,7 +22524,7 @@
 "tt53366682": {
 "backdrop": "https://image.tmdb.org/t/p/w780/hAbNBOPFQN6eIw4HVIWNdWVU0wC.jpg",
 "bo": {
-"at": "2026-12-25",
+"at": "2026-12-26",
 "b": 55821,
 "r": "2026-12-05"
 },
@@ -24673,6 +24673,63 @@
 "writers": [
 "Scott Adkins",
 "Stu Small"
+]
+},
+"tt9806192": {
+"awards": "Nominated for 1 Oscar. 32 wins & 57 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/rHJX9CMYk7FXxUV5la1dEFSPVCv.jpg",
+"bo": {
+"at": "2026-12-26",
+"o": 1,
+"r": "2019-11-06"
+},
+"cast": [
+"Hakim Faris",
+"Victoire du Bois",
+"Patrick d'Assumçao",
+"Alfonso Arfi",
+"Hichem Mesbah",
+"Myriam Loucif",
+"Bellamine Abdelmalek",
+"Maud Le Guénédal"
+],
+"country": "France",
+"crew": [
+"Jérémy Clapin"
+],
+"fetched": "2026-12-26",
+"g": [
+"Animation",
+"Drama",
+"Fantasy"
+],
+"keywords": [
+"based on novel or book",
+"cartoon",
+"surrealism",
+"flashback",
+"adult animation",
+"severed hand",
+"pizza delivery boy",
+"crawling hand",
+"librarian"
+],
+"lang": "fr",
+"mc": "81",
+"original": "J'ai perdu mon corps",
+"plot": "A story of Naoufel, a young man who is in love with Gabrielle. In another part of town, a severed hand escapes from a dissection lab, determined to find its body again.",
+"rated": "TV-MA",
+"rel_v": 1,
+"released": "2019-11-06",
+"rt": "97%",
+"runtime": 81,
+"tagline": "An extraordinary journey in self-discovery.",
+"tmdb": "movie/586940",
+"trailer": "https://www.youtube.com/watch?v=7EotTxCNtsA",
+"v": 4,
+"writers": [
+"Guillaume Laurant",
+"Jérémy Clapin"
 ]
 }
 }
