@@ -2315,6 +2315,58 @@
 "Nicholas Conde"
 ]
 },
+"tt0093186": {
+"awards": "1 win total",
+"backdrop": "https://image.tmdb.org/t/p/w780/fZLYwPvee0FzKuKEDmgCgfhXNhv.jpg",
+"bo": {
+"at": "2026-12-26",
+"o": 1,
+"r": "1987-11-06",
+"u": 7019441
+},
+"cast": [
+"Jon Cryer",
+"Keith Coogan",
+"Annabeth Gish",
+"Tim Quill",
+"Oliver Cotton",
+"John Spencer",
+"Gretchen Cryer",
+"Anne Pitoniak"
+],
+"country": "United States",
+"crew": [
+"Bob Giraldi"
+],
+"fetched": "2026-12-26",
+"g": [
+"Comedy",
+"Thriller",
+"Romance",
+"Drama"
+],
+"keywords": [
+"high school",
+"witness protection",
+"disguise",
+"delaware"
+],
+"lang": "en",
+"mc": "47",
+"plot": "A very successful stock broker is called to court to testify against a mob boss who was into some inside trading. Andrew Morenski must become Max Hauser and go back to high school for protection from the mob.",
+"rated": "PG-13",
+"rel_v": 1,
+"released": "1987-11-06",
+"rt": "38%",
+"runtime": 98,
+"tagline": "There's only one thing more frightening than murder.. High School",
+"tmdb": "movie/26156",
+"v": 4,
+"writers": [
+"Jeff Rothberg",
+"Joe Menosky"
+]
+},
 "tt0093822": {
 "awards": "4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/oSFshBf9Wrv5UcmZYAmy28BwSSh.jpg",
