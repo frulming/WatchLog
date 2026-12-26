@@ -15917,6 +15917,67 @@
 "Jonathan Goldstein"
 ]
 },
+"tt28066777": {
+"awards": "7 wins & 14 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/zLj0peaxy5y2SlC6wNIQ4V0pfqg.jpg",
+"bo": {
+"at": "2026-12-26",
+"o": 1,
+"r": "2024-02-01"
+},
+"cast": [
+"Jacob Tremblay",
+"Paul Walter Hauser",
+"Angela Bassett",
+"Colin Hanks",
+"Natasia Demetriou",
+"Golda Rosheuvel",
+"Nat Faxon",
+"Aparna Nancherla"
+],
+"country": "United States",
+"crew": [
+"Sean Charmatz"
+],
+"fetched": "2026-12-26",
+"g": [
+"Animation",
+"Family",
+"Comedy",
+"Fantasy",
+"Adventure"
+],
+"keywords": [
+"underdog",
+"cat",
+"fear",
+"based on children's book",
+"fear of the dark",
+"horror for children",
+"magical creature",
+"overcoming fears",
+"imaginative",
+"fears",
+"dark",
+"3d animation"
+],
+"lang": "en",
+"mc": "72",
+"plot": "A boy with an active imagination faces his fears on an unforgettable journey through the night with his new friend: a giant, smiling creature named Dark.",
+"rated": "TV-Y7",
+"rel_v": 1,
+"released": "2024-02-01",
+"rt": "91%",
+"runtime": 90,
+"tagline": "Hello Darkness, my new friend.",
+"tmdb": "movie/1139829",
+"trailer": "https://www.youtube.com/watch?v=cEU3tnJrouE",
+"v": 4,
+"writers": [
+"Charlie Kaufman",
+"Emma Yarlett"
+]
+},
 "tt28069611": {
 "backdrop": "https://image.tmdb.org/t/p/w780/oVjiUAsIQ4WZ9W6p7ElnXneoho3.jpg",
 "bo": {
@@ -22713,6 +22774,65 @@
 "seasons": 3,
 "tmdb": "tv/69886",
 "v": 4
+},
+"tt5710514": {
+"awards": "3 wins & 3 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/vY4xnvM0aQbqYlffajDcuczA3O5.jpg",
+"bo": {
+"at": "2026-12-26",
+"o": 1,
+"r": "2017-01-19"
+},
+"cast": [
+"Melanie Lynskey",
+"Elijah Wood",
+"David Yow",
+"Jane Levy",
+"Devon Graye",
+"Christine Woods",
+"Robert Longstreet",
+"Gary Anthony Williams"
+],
+"country": "United States",
+"crew": [
+"Macon Blair"
+],
+"fetched": "2026-12-26",
+"g": [
+"Thriller",
+"Drama",
+"Crime",
+"Comedy"
+],
+"keywords": [
+"snake",
+"police",
+"kidnapping",
+"dark comedy",
+"gore",
+"vomit",
+"thief",
+"vigilante",
+"dog",
+"laptop",
+"rowboat",
+"degenerate"
+],
+"lang": "en",
+"mc": "75",
+"plot": "When a depressed woman is burglarized, she finds a new sense of purpose by tracking down the thieves alongside her obnoxious neighbor. But they soon find themselves dangerously out of their depth against a pack of degenerate criminals.",
+"rated": "TV-MA",
+"rel_v": 1,
+"released": "2017-01-19",
+"rt": "89%",
+"runtime": 96,
+"tagline": "For Ruth, the last straw was a spoon.",
+"tmdb": "movie/425591",
+"trailer": "https://www.youtube.com/watch?v=a891D5_bGY4",
+"v": 4,
+"writers": [
+"Macon Blair"
+]
 },
 "tt5748448": {
 "awards": "1 nomination total",
