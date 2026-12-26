@@ -998,6 +998,7 @@
   .cw-bd b { position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 1; color: #fff; font-size: 14px; text-shadow: 0 1px 3px #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cw-bd .cw-s { position: absolute; top: 8px; left: 8px; z-index: 1; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.6); border-radius: 5px; padding: 1px 6px; }
   .cw-meta { padding: 8px 10px 10px; font-size: 12px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px; }
+  .tw-added { font-size: 11.5px; color: var(--text-secondary); }
   .wf { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--text-secondary) 18%, transparent); }
   .wf-h { font-weight: 600; color: var(--text-primary); font-size: 12px; }
   .wf-bars { display: flex; align-items: flex-end; gap: 2px; height: 28px; }
@@ -1216,7 +1217,7 @@
     .go-row.cal .go-main { flex-basis: calc(100% - 120px); } .go-row.cal .cal-events { margin-left: 116px; }
     #leaving .card-head { flex-direction: column; align-items: stretch; } #leaving .card-head .tw-acts { justify-content: flex-start; }
   }
-  #towatch.posters #tw-sort { display: block; flex: none; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
+  #towatch:not(.cal):not(.aisle):not(.guide) #tw-sort { display: block; flex: none; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
   #tw-grid .ltile.dimmed img, #tw-grid .ltile.dimmed .wph { opacity: .35; filter: grayscale(.6); transition: opacity .2s, filter .2s; }
   #tw-grid .ltile.dimmed:hover img, #tw-grid .ltile.dimmed:hover .wph, #tw-grid .ltile.dimmed:focus-within img { opacity: 1; filter: none; }
   #tw-grid .ltile.dimmed .sg-t > .tlink { color: var(--text-secondary); }
@@ -7051,7 +7052,8 @@ async function actOnSuggestion(tmdbId, action, btn) {
 // To Watch column sorting: click Title / Type / Streaming on / Length; again to reverse; a third time for the usual order.
 const twSort = { key: "", asc: true };
 const TW_SORTS = [["", "Usual order"], ["title:1", "Title: A–Z"], ["title:0", "Title: Z–A"], ["type:1", "Type: movies first"], ["type:0", "Type: TV first"],
-  ["stream:1", "Streaming: A–Z"], ["stream:0", "Streaming: Z–A"], ["length:1", "Length: shortest"], ["length:0", "Length: longest"]];
+  ["stream:1", "Streaming: A–Z"], ["stream:0", "Streaming: Z–A"], ["length:1", "Length: shortest"], ["length:0", "Length: longest"],
+  ["added:0", "Added: newest first"], ["added:1", "Added: oldest first"]];
 function twCompare(info) {
   const firstSvc = i => { const { onMine } = info.get(i); return [...i.streaming].sort((a, b) => onMine.includes(b) - onMine.includes(a))[0] || ""; };
   const byTitle = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
@@ -7065,6 +7067,7 @@ function twCompare(info) {
     if (twSort.key === "type") { va = a.type; vb = b.type; }
     if (twSort.key === "stream") { va = firstSvc(a) || null; vb = firstSvc(b) || null; }
     if (twSort.key === "length") { va = a.type === "Movie" && a.runtime ? a.runtime : null; vb = b.type === "Movie" && b.runtime ? b.runtime : null; }
+    if (twSort.key === "added") { va = a.added ? +a.added + (a.row || 0) : null; vb = b.added ? +b.added + (b.row || 0) : null; }   // same day: later rows were added later
     if (va === null || vb === null) return last(va, vb) || byTitle(a, b);
     const c = typeof va === "number" ? va - vb : va.localeCompare(vb, undefined, { sensitivity: "base" });
     return dir * c || byTitle(a, b);
@@ -7199,7 +7202,7 @@ function renderToWatch() {
   // the last one starts folded. Next up titles lead their section; otherwise the chosen sort holds.
   const secOf = i => info.get(i).onMine.length ? "mine" : ["now", "soon"].includes((theaterOf(i) || {}).status) ? "theater" : "other";
   const SECS = ["mine", "theater", "other"];
-  const grouping = twSort.key !== "type" && new Set(rows.map(secOf)).size > 1;
+  const grouping = twSort.key !== "type" && twSort.key !== "added" && new Set(rows.map(secOf)).size > 1;
   if (grouping) rows = SECS.flatMap(k => rows.filter(i => secOf(i) === k).sort((a, b) => b.next - a.next));
   const visible = grouping ? rows.filter(i => !twIsShut(secOf(i))) : rows;
   const otherSplit = list => { const el = list.filter(i => i.streaming.length).length, rb = list.filter(i => !i.streaming.length && (theaterOf(i) || {}).status === "digital").length, ns = list.length - el - rb;
@@ -7251,7 +7254,7 @@ function renderToWatch() {
         : ordered.map(badge).join("");
       return `<tr class="${dim && !sel ? "dimmed" : ""}${picked(i) ? " picked" : ""}" data-twrow="${i.row}">
       ${sel ? `<td class="sel-cell"><input type="checkbox" tabindex="-1" aria-label="Select ${esc(i.title)}"${picked(i) ? " checked" : ""}></td>` : ""}
-      <td>${titleCell(i)}${ordered.length || i.runtime || theaterOf(i) || leavingFor(i) ? `<div class="m-only m-badges">${theaterBadge(i)}${leavingBadge(i)}${svcHTML}${i.runtime ? `<small>${esc(fmtRuntime(i))}</small>` : ""}</div>` : ""}</td>
+      <td>${titleCell(i)}${twSort.key === "added" && i.added ? `<div class="tw-added">Added ${esc(fmtDate(i.added))}</div>` : ""}${ordered.length || i.runtime || theaterOf(i) || leavingFor(i) ? `<div class="m-only m-badges">${theaterBadge(i)}${leavingBadge(i)}${svcHTML}${i.runtime ? `<small>${esc(fmtRuntime(i))}</small>` : ""}</div>` : ""}</td>
       <td class="col-type"><span class="pill">${i.type === "TV" ? "TV" : "Movie"}</span></td>
       <td class="col-stream">${theaterBadge(i)}${leavingBadge(i)}${svcHTML}</td>
       <td class="col-notes rt">${fmtRuntime(i)}${endHTML(i) ? `<div>${endHTML(i)}</div>` : ""}${twSeenLabel(i) ? `<div class="tw-ssl">${esc(twSeenLabel(i))}</div>` : ""}</td>
@@ -7301,6 +7304,7 @@ function renderToWatch() {
       ${i.next ? `<span class="lcheck next" title="Next up">★</span>` : ""}
       <div class="sg-t"><button class="tlink" type="button" ${openAttrs(i)}>${esc(i.title)}</button>
         <small>${[i.year, i.type === "TV" ? "TV" : "", i.type === "Movie" && i.runtime ? fmtRuntime(i) : "", twSeenLabel(i)].filter(Boolean).map(esc).join(" · ")}</small>${endHTML(i) ? `<small>${endHTML(i)}</small>` : ""}
+        ${twSort.key === "added" && i.added ? `<small class="tw-added">Added ${esc(fmtDate(i.added))}</small>` : ""}
         ${why ? `<small class="tw-why">${esc(why)}</small>` : ""}</div>
       ${theaterOf(i) || leavingFor(i) || fresh.length ? `<div class="tw-badges">${theaterBadge(i)}${leavingBadge(i)}${fresh.map(sv => `<span class="svc mine">NEW on ${esc(sv)}</span>`).join("")}</div>` : ""}
       ${editable && !sel ? `<div class="tw-tacts">
@@ -7817,7 +7821,14 @@ function closeSvcMenu() { $("#tw-svc-menu").hidden = true; $("#tw-svc-btn").setA
 // Remembered per tab on this device.
 const FKEY = "watchlog-filters";
 const filt = (() => { try { return JSON.parse(localStorage.getItem(FKEY) || "{}") || {}; } catch { return {}; } })();
-const fOf = sc => { const f = filt[sc] || (filt[sc] = {}); f.genre = f.genre || []; f.decade = f.decade || []; f.rating = f.rating || ""; f.svc = f.svc || []; f.avail = f.avail || ""; f.lang = f.lang || []; f.country = f.country || []; f.nodoc = !!f.nodoc; return f; };
+const fOf = sc => { const f = filt[sc] || (filt[sc] = {}); f.genre = f.genre || []; f.decade = f.decade || []; f.rating = f.rating || ""; f.svc = f.svc || []; f.avail = f.avail || ""; f.lang = f.lang || []; f.country = f.country || []; f.nodoc = !!f.nodoc; f.added = f.added || ""; return f; };
+// To Watch → Filters → Added: when you put a title on the list.
+const ADDED_OPTS = [["week", "This week"], ["month", "Last 30 days"], ["older", "Over a month ago"]];
+function addedOk(v, i) {
+  if (!v) return true; if (!i.added) return v === "older";
+  const days = (parseISO(todayISO()) - i.added) / 864e5;
+  return v === "week" ? days < 7 : v === "month" ? days < 30 : days >= 30;
+}
 // To Watch availability picks in the Streaming menu: titles you can't watch on your services, or that stream nowhere.
 const AVAIL = { notmine: "Not on my services", none: "Not streaming anywhere" };
 const availOk = (f, i) => !f.avail || (f.avail === "none" ? !i.streaming.length : !i.streaming.some(sv => myServices().has(sv.toLowerCase())));
@@ -7859,10 +7870,11 @@ function passFilters(sc, i) {
   if (f.lang.length && !f.lang.includes(langOf(i))) return false;
   if (f.country.length && !f.country.includes(countryOf(i))) return false;
   if (f.nodoc && isDocOrShort(i)) return false;
+  if (sc === "towatch" && f.added && !addedOk(f.added, i)) return false;
   if (sc === "towatch" && i.streaming && !availOk(f, i)) return false;
   return true;
 }
-const filterCount = sc => { const f = fOf(sc); return f.genre.length + f.decade.length + (f.rating && sc !== "towatch" ? 1 : 0) + f.svc.length + (sc === "towatch" && f.avail ? 1 : 0) + f.lang.length + f.country.length + (f.nodoc ? 1 : 0); };
+const filterCount = sc => { const f = fOf(sc); return f.genre.length + f.decade.length + (f.rating && sc !== "towatch" ? 1 : 0) + f.svc.length + (sc === "towatch" && f.avail ? 1 : 0) + (sc === "towatch" && f.added ? 1 : 0) + f.lang.length + f.country.length + (f.nodoc ? 1 : 0); };
 // pool: the tab's items before filters (to offer only genres/decades that exist); shown: how many pass everything.
 function renderFilterUI(which, sc, pool, shown) {
   const f = fOf(sc), btn = $(which === "towatch" ? "#twf-btn" : "#f-btn"), panel = $(which === "towatch" ? "#twf-panel" : "#f-panel"),
@@ -7870,9 +7882,9 @@ function renderFilterUI(which, sc, pool, shown) {
   btn.className = `chip ${n ? "on" : "off"} f-btn`;
   btn.innerHTML = `<span aria-hidden="true">⚙</span> Filters${n ? ` · ${n}` : ""}`;
   btn.setAttribute("aria-expanded", String(fPanelOpen[which]));
-  const label = (k, v) => k === "rating" ? (RATING_OPTS.find(o => o[0] === v) || [, v])[1] : k === "decade" ? `${v}s` : k === "avail" ? AVAIL[v] : k === "lang" ? langName(v) : k === "nodoc" ? "No docs or shorts" : v;
+  const label = (k, v) => k === "rating" ? (RATING_OPTS.find(o => o[0] === v) || [, v])[1] : k === "decade" ? `${v}s` : k === "avail" ? AVAIL[v] : k === "lang" ? langName(v) : k === "nodoc" ? "No docs or shorts" : k === "added" ? `Added ${(ADDED_OPTS.find(o => o[0] === v) || [, v])[1].toLowerCase()}` : v;
   const active = [...f.genre.map(v => ["genre", v]), ...f.decade.map(v => ["decade", v]), ...(f.rating && sc !== "towatch" ? [["rating", f.rating]] : []), ...f.svc.map(v => ["svc", v]),
-    ...(sc === "towatch" && f.avail ? [["avail", f.avail]] : []), ...f.lang.map(v => ["lang", v]), ...f.country.map(v => ["country", v]), ...(f.nodoc ? [["nodoc", "1"]] : [])];
+    ...(sc === "towatch" && f.avail ? [["avail", f.avail]] : []), ...(sc === "towatch" && f.added ? [["added", f.added]] : []), ...f.lang.map(v => ["lang", v]), ...f.country.map(v => ["country", v]), ...(f.nodoc ? [["nodoc", "1"]] : [])];
   chips.hidden = !active.length;
   chips.innerHTML = active.map(([k, v]) => `<button class="chip on" type="button" data-fx="${k}|${esc(v)}" aria-label="Remove filter ${esc(label(k, v))}">${esc(label(k, v))} <span aria-hidden="true">×</span></button>`).join("")
     + (active.length ? `<button class="link" type="button" data-fclear>Clear all</button><span class="f-count"${fPanelOpen[which] ? " hidden" : ""}>${`${fmt(shown)} ${shown === 1 ? "match" : "matches"}`}</span>` : "");
@@ -7888,6 +7900,7 @@ function renderFilterUI(which, sc, pool, shown) {
       + group("Decade", decades.map(d => chip("decade", d, f.decade.includes(d), `${d}s`)).join(""))
       + (sc !== "towatch" ? group("My rating", RATING_OPTS.map(([v, t]) => chip("rating", v, f.rating === v, t)).join("")) : "")
       + (sc === "towatch" ? group("Streaming on", mine.map(s => chip("svc", s, f.svc.includes(s))).join("")) : "")
+      + (sc === "towatch" ? group("Added", ADDED_OPTS.map(([v, t]) => { const n = pool.filter(i => addedOk(v, i)).length; return n || f.added === v ? chip("added", v, f.added === v, `${t} ${n}`) : ""; }).join("")) : "")
       + group("Language", [...countBy(pool, i => langOf(i) || null)].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([c, k]) => chip("lang", c, f.lang.includes(c), `${langName(c)} ${k}`)).join(""))
       + group("Country", [...countBy(pool, i => countryOf(i) || null)].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([c, k]) => chip("country", c, f.country.includes(c), `${c} ${k}`)).join(""))
       + group("Show", chip("nodoc", "1", f.nodoc, "Hide docs and shorts"))
@@ -7900,15 +7913,16 @@ function renderFilterUI(which, sc, pool, shown) {
       const k = b.dataset.fk, v = b.dataset.fv;
       if (k === "rating") f.rating = f.rating === v ? "" : v;
       else if (k === "nodoc") f.nodoc = !f.nodoc;
+      else if (k === "added") f.added = f.added === v ? "" : v;
       else { const a = f[k], at = a.indexOf(v); at >= 0 ? a.splice(at, 1) : a.push(v); if (k === "svc") f.avail = ""; }
       rerender();
     });
     box.querySelectorAll("[data-fx]").forEach(b => b.onclick = () => {
       const [k, v] = b.dataset.fx.split("|");
-      if (k === "rating") f.rating = ""; else if (k === "avail") f.avail = ""; else if (k === "nodoc") f.nodoc = false; else f[k] = f[k].filter(x => x !== v);
+      if (k === "rating") f.rating = ""; else if (k === "avail") f.avail = ""; else if (k === "nodoc") f.nodoc = false; else if (k === "added") f.added = ""; else f[k] = f[k].filter(x => x !== v);
       rerender();
     });
-    box.querySelectorAll("[data-fclear]").forEach(b => b.onclick = () => { f.genre = []; f.decade = []; f.rating = ""; f.svc = []; f.avail = ""; f.lang = []; f.country = []; f.nodoc = false; rerender(); });
+    box.querySelectorAll("[data-fclear]").forEach(b => b.onclick = () => { f.genre = []; f.decade = []; f.rating = ""; f.svc = []; f.avail = ""; f.lang = []; f.country = []; f.nodoc = false; f.added = ""; rerender(); });
   });
 }
 
