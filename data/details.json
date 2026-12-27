@@ -19689,6 +19689,61 @@
 "Kevin Lefler"
 ]
 },
+"tt35111035": {
+"backdrop": "https://image.tmdb.org/t/p/w780/hD2SN5bbqxk0kcRmsATJkXObgnZ.jpg",
+"bo": {
+"at": "2026-12-27",
+"o": 1,
+"r": "2025-02-26"
+},
+"cast": [
+"Toma Ikuta",
+"Masahiro Higashide",
+"Miou Tanaka",
+"Ami Touma",
+"Taro Suruga",
+"Mai Kiryu",
+"Naoto Takenaka",
+"Takuma Otou"
+],
+"country": "Japan",
+"crew": [
+"Seiji Tanaka"
+],
+"fetched": "2026-12-27",
+"g": [
+"Action",
+"Crime",
+"Fantasy",
+"Thriller"
+],
+"keywords": [
+"hitman",
+"supernatural",
+"revenge",
+"organized crime",
+"based on manga",
+"demon",
+"criminal",
+"based on graphic novel",
+"suspense"
+],
+"lang": "ja",
+"original": "Demon City 鬼ゴロシ",
+"plot": "Framed for his family's murder and left for dead, an ex-hitman will stop at nothing to exact revenge on the masked \"demons\" who have taken over his city.",
+"rated": "TV-MA",
+"rel_v": 1,
+"released": "2025-02-26",
+"rt": "55%",
+"runtime": 106,
+"tagline": "Killing isn't enough when there's hell to pay.",
+"tmdb": "movie/1405338",
+"trailer": "https://www.youtube.com/watch?v=q-djvN7i5us",
+"v": 4,
+"writers": [
+"Seiji Tanaka"
+]
+},
 "tt35514120": {
 "backdrop": "https://image.tmdb.org/t/p/w780/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
 "bo": {
