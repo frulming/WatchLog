@@ -1775,6 +1775,50 @@
 "Robert Daley"
 ]
 },
+"tt0083236": {
+"backdrop": "https://image.tmdb.org/t/p/w780/rZDnovo4VLcOtQZidnM5jwD4vje.jpg",
+"bo": {
+"at": "2026-12-26",
+"o": 1,
+"r": "1981-10-01"
+},
+"cast": [
+"Gabe Kaplan",
+"Bernadette Peters",
+"Henry Gibson",
+"Al Waxman",
+"Dave Boxer",
+"Victor Désy",
+"Harry Hill",
+"Monique Bélisle"
+],
+"country": "Canada",
+"crew": [
+"Rex Bromfield",
+"Mark Warren",
+"Al Waxman"
+],
+"fetched": "2026-12-26",
+"g": [
+"Comedy"
+],
+"keywords": [
+"suicide attempt",
+"tuba"
+],
+"lang": "en",
+"plot": "A suicidal tuba player hires a hit-man to rub him out. The next day he falls in love.",
+"rated": "PG",
+"rel_v": 1,
+"released": "1981-10-01",
+"runtime": 93,
+"tagline": "A comedy too crazy to be called anything but...",
+"tmdb": "movie/374956",
+"v": 4,
+"writers": [
+"Henry Olek"
+]
+},
 "tt0083931": {
 "backdrop": "https://image.tmdb.org/t/p/w780/nV5bIMguQKNVmuO9NGvZcInjcul.jpg",
 "bo": {
