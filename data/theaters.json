@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "movies": {
   "tt0038650": {
    "digital": "",
@@ -336,6 +336,12 @@
    "status": "",
    "theatrical": "2026-01-30",
    "title": "Arco"
+  },
+  "tt15028452": {
+   "digital": "2022-08-16",
+   "status": "",
+   "theatrical": "",
+   "title": "Baby Assassins"
   },
   "tt16360004": {
    "digital": "",

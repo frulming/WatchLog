@@ -35,6 +35,30 @@
 }
 ]
 },
+"1077707": {
+"fetched": "2026-12-27",
+"name": "Baby Assassins Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/ksR5uq8sei7wf0n2yhG78Pgjfbc.jpg",
+"title": "Baby Assassins",
+"tmdb": "847143",
+"year": "2021"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/y7plbod3RgDntiJZ8Yesk4Wj6Na.jpg",
+"title": "Baby Assassins 2",
+"tmdb": "1077600",
+"year": "2023"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/k8hk9ndfEUoRtAJd5xHSi3xAChj.jpg",
+"title": "Baby Assassins 3",
+"tmdb": "1279752",
+"year": "2024"
+}
+]
+},
 "1084247": {
 "fetched": "2026-12-07",
 "name": "Zootopia Collection",

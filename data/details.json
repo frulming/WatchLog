@@ -12243,6 +12243,63 @@
 "Kurt Johnstad"
 ]
 },
+"tt15028452": {
+"awards": "1 win total",
+"backdrop": "https://image.tmdb.org/t/p/w780/zVkfZ8Wa7u9zKHsKujv95Kjlpez.jpg",
+"bo": {
+"at": "2026-12-27",
+"b": 110000,
+"o": 1,
+"r": "2021-07-30"
+},
+"cast": [
+"Akari Takaishi",
+"Saori Izawa",
+"Mone Akitani",
+"Yasukaze Motomiya",
+"Satoshi Uekiya",
+"Nagiko Tsuji",
+"Masanori Mimoto",
+"Yukina Fukushima"
+],
+"collection": {
+"id": 1077707,
+"name": "Baby Assassins Collection"
+},
+"country": "Japan",
+"crew": [
+"Yugo Sakamoto"
+],
+"fetched": "2026-12-27",
+"g": [
+"Action",
+"Drama",
+"Comedy",
+"Mystery",
+"Crime"
+],
+"keywords": [
+"japan",
+"assassin",
+"undercover agent",
+"fight",
+"gun"
+],
+"lang": "ja",
+"original": "ベイビーわるきゅーれ",
+"plot": "Two high school girls who are about to graduate also happen to be highly-skilled assassins. When the organization they work for orders them to share a room, their relationship quickly sours. But when they become targets of the yakuza, the girls realize they'll have to work together to survive.",
+"rel_v": 1,
+"released": "2021-07-30",
+"rt": "100%",
+"runtime": 95,
+"tagline": "They're too young for this s#!t.",
+"tmdb": "movie/847143",
+"trailer": "https://www.youtube.com/watch?v=M8OP0LM0lEg",
+"v": 4,
+"writers": [
+"Yugo Sakamoto"
+]
+},
 "tt15047880": {
 "awards": "3 wins & 7 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/1e0KDRYKRPHiVNj8yQKYuU2jVyQ.jpg",
@@ -21468,7 +21525,7 @@
 "tt39385923": {
 "backdrop": "https://image.tmdb.org/t/p/w780/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
 "bo": {
-"at": "2026-12-26",
+"at": "2026-12-27",
 "r": "2026-12-15"
 },
 "cast": [
@@ -21571,7 +21628,7 @@
 "tt39396318": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
 "bo": {
-"at": "2026-12-26",
+"at": "2026-12-27",
 "r": "2026-12-10"
 },
 "cast": [
@@ -22918,7 +22975,7 @@
 "tt53366682": {
 "backdrop": "https://image.tmdb.org/t/p/w780/hAbNBOPFQN6eIw4HVIWNdWVU0wC.jpg",
 "bo": {
-"at": "2026-12-26",
+"at": "2026-12-27",
 "b": 55821,
 "r": "2026-12-05"
 },
