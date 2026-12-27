@@ -2010,6 +2010,66 @@
 "Jeffrey Boam"
 ]
 },
+"tt0086312": {
+"awards": "Nominated for 5 Oscars. 2 wins & 21 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/1UHZ53y6dcfPElyuQ5UkqgAxwHi.jpg",
+"bo": {
+"at": "2026-12-26",
+"b": 10000000,
+"o": 1,
+"r": "1983-12-14",
+"u": 35615609,
+"w": 35616970
+},
+"cast": [
+"Meryl Streep",
+"Kurt Russell",
+"Cher",
+"Craig T. Nelson",
+"Fred Ward",
+"Diana Scarwid",
+"Ron Silver",
+"Charles Hallahan"
+],
+"country": "United States",
+"crew": [
+"Mike Nichols"
+],
+"fetched": "2026-12-26",
+"g": [
+"Drama"
+],
+"keywords": [
+"plutonium",
+"staged death",
+"radiation",
+"oklahoma",
+"nuclear radiation",
+"nuclear power plant",
+"idealism",
+"idealist",
+"labor organizer",
+"labor union",
+"workers union",
+"suspicious death"
+],
+"lang": "en",
+"mc": "65",
+"plot": "Like most of the people in her town, Karen Silkwood works at the local nuclear plant producing highly radioactive plutonium. Exposed one day to a lethal dose of radiation, Karen faces the blank walls of corporate indifference and denial. As her illness increases, her protest grows louder and she becomes an obvious danger to the powers that be.",
+"rated": "R",
+"rel_v": 1,
+"released": "1983-12-14",
+"rt": "78%",
+"runtime": 131,
+"tagline": "On November 13, 1974, Karen Silkwood, an employee of a nuclear facility, left to meet with a reporter from the New York Times. She never got there.",
+"tmdb": "movie/12502",
+"trailer": "https://www.youtube.com/watch?v=iNyrSR5JGh8",
+"v": 4,
+"writers": [
+"Alice Arlen",
+"Nora Ephron"
+]
+},
 "tt0087727": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/8GVHeU77wFodIkwetIufkTVPgOF.jpg",
@@ -3542,6 +3602,61 @@
 "writers": [
 "Caroline Thompson",
 "Tim Burton"
+]
+},
+"tt0107843": {
+"backdrop": "https://image.tmdb.org/t/p/w780/vmd31t5Jk3R0MNXnroPOuhxSTJN.jpg",
+"bo": {
+"at": "2026-12-26",
+"o": 1,
+"r": "1993-03-19",
+"u": 30038362,
+"w": 30038362
+},
+"cast": [
+"Bridget Fonda",
+"Gabriel Byrne",
+"Dermot Mulroney",
+"Miguel Ferrer",
+"Anne Bancroft",
+"Olivia D'Abo",
+"Richard Romanus",
+"Harvey Keitel"
+],
+"country": "United States",
+"crew": [
+"John Badham"
+],
+"fetched": "2026-12-26",
+"g": [
+"Action",
+"Thriller"
+],
+"keywords": [
+"death penalty",
+"assassin",
+"washington dc, usa",
+"new orleans, louisiana",
+"doomed man",
+"lethal injection",
+"secret agent",
+"remake"
+],
+"lang": "en",
+"mc": "53",
+"plot": "Hardened criminal Maggie Hayward's consistent violence, even in police custody, ends in the execution chamber. However, top-secret US government agent 'Bob' arranges a staged death, so Maggie can be elaborately trained as a phantom killer and subdued into obedience.",
+"rated": "R",
+"rel_v": 1,
+"released": "1993-03-19",
+"rt": "48%",
+"runtime": 108,
+"tagline": "The government gave her a choice. Death. Or life as an assassin. Now, there's no turning back.",
+"tmdb": "movie/10498",
+"trailer": "https://www.youtube.com/watch?v=GUXSN2ZOKw8",
+"v": 4,
+"writers": [
+"Robert Getchell",
+"Alexandra Seros"
 ]
 },
 "tt0109303": {
