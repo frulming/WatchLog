@@ -23358,6 +23358,60 @@
 "Jim Reardon"
 ]
 },
+"tt6218358": {
+"awards": "2 wins & 7 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/yVfhwgLBFDdI1LuaiFfA7y2FbVi.jpg",
+"bo": {
+"at": "2026-12-26",
+"o": 1,
+"r": "2018-06-22"
+},
+"cast": [
+"Jack Lowden",
+"Martin McCann",
+"Tony Curran",
+"Ian Pirie",
+"Kitty Lovett",
+"Cal MacAninch",
+"Cameron Jack",
+"Kate Bracken"
+],
+"country": "United Kingdom",
+"crew": [
+"Matt Palmer"
+],
+"fetched": "2026-12-26",
+"g": [
+"Thriller",
+"Drama"
+],
+"keywords": [
+"hotel",
+"friendship",
+"paranoia",
+"village",
+"drug use",
+"drinking",
+"hunting",
+"accident",
+"scottish highlands"
+],
+"lang": "en",
+"mc": "76",
+"plot": "Two lifelong friends head up to an isolated Scottish Highlands village for a weekend hunting trip that descends into a never-ending nightmare as they attempt to cover up a horrific hunting accident.",
+"rated": "TV-MA",
+"rel_v": 1,
+"released": "2018-06-22",
+"rt": "100%",
+"runtime": 101,
+"tagline": "You can't bury the truth",
+"tmdb": "movie/474051",
+"trailer": "https://www.youtube.com/watch?v=x6yaSYAk2KU",
+"v": 4,
+"writers": [
+"Matt Palmer"
+]
+},
 "tt6320628": {
 "awards": "11 wins & 26 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/34jW8LvjRplM8Pv06cBFDpLlenR.jpg",
