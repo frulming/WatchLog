@@ -23815,6 +23815,51 @@
 "Jim Reardon"
 ]
 },
+"tt6186696": {
+"awards": "1 nomination total",
+"backdrop": "https://image.tmdb.org/t/p/w780/xQZCErvAiznVtnFVHVhfYbwlCXU.jpg",
+"bo": {
+"at": "2026-12-28",
+"o": 1,
+"r": "2018-07-09"
+},
+"cast": [
+"Anna Mouglalis",
+"Niels Schneider",
+"Éric Godon",
+"André Wilms",
+"Michel Fau",
+"Constance Dollé",
+"Jean-Michel Balthazar",
+"Jean-Jacques Rausin"
+],
+"country": "United States",
+"crew": [
+"Franck Ribière"
+],
+"fetched": "2026-12-28",
+"g": [
+"Mystery",
+"Thriller"
+],
+"lang": "fr",
+"original": "La Femme la plus assassinée du monde",
+"plot": "Set against the backdrop of the infamous Theatre Grand Guignol the story revolves around iconic actress Paula Maxa - the most famous of the Grand Guignol's leading ladies and the titular Most Assassinated Woman, who was graphically slain on stage multiple times a day.",
+"rated": "TV-MA",
+"rel_v": 1,
+"released": "2018-07-09",
+"rt": "86%",
+"runtime": 102,
+"tmdb": "movie/478100",
+"trailer": "https://www.youtube.com/watch?v=xacSes-zouQ",
+"v": 4,
+"writers": [
+"Franck Ribière",
+"Vérane Frédiani",
+"James Charkow",
+"David Murdoch"
+]
+},
 "tt6218358": {
 "awards": "2 wins & 7 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/yVfhwgLBFDdI1LuaiFfA7y2FbVi.jpg",
