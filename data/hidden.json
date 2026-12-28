@@ -23232,26 +23232,6 @@
    "imdb": "tt2481498"
   },
   {
-   "tmdb": "97",
-   "title": "The Drew Carey Show",
-   "type": "TV",
-   "year": "1995",
-   "poster": "https://image.tmdb.org/t/p/w342/1E2uZPVGz69aikN6vIgygvYSwGt.jpg",
-   "date": "2026-12-08",
-   "of": 9,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-27",
-   "s": [
-    "Howdy",
-    "The Roku Channel",
-    "Pluto TV",
-    "Plex",
-    "Xumo Play",
-    "Tubi"
-   ],
-   "imdb": "tt0111945"
-  },
-  {
    "tmdb": "4607",
    "title": "Lost",
    "type": "TV",
@@ -23265,7 +23245,8 @@
     "Hulu",
     "fuboTV"
    ],
-   "imdb": "tt0411008"
+   "imdb": "tt0411008",
+   "rating": 6.0
   },
   {
    "tmdb": "19885",
@@ -23293,48 +23274,6 @@
     "KQED"
    ],
    "imdb": "tt1475582"
-  },
-  {
-   "tmdb": "1434",
-   "title": "Family Guy",
-   "type": "TV",
-   "year": "1999",
-   "poster": "https://image.tmdb.org/t/p/w342/3PFsEuAiyLkWsP4GG6dIV37Q6gu.jpg",
-   "date": "2026-12-08",
-   "of": 24,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-27",
-   "s": [
-    "Hulu",
-    "fuboTV",
-    "YouTube TV",
-    "FXNow",
-    "Adult Swim",
-    "FOX One",
-    "Amazon Prime Video"
-   ],
-   "imdb": "tt0182576"
-  },
-  {
-   "tmdb": "1433",
-   "title": "American Dad!",
-   "type": "TV",
-   "year": "2005",
-   "poster": "https://image.tmdb.org/t/p/w342/eb9sH2am9IUSQ8GhXTNAVoujk8W.jpg",
-   "date": "2026-12-08",
-   "of": 22,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-27",
-   "s": [
-    "Hulu",
-    "fuboTV",
-    "YouTube TV",
-    "Adult Swim",
-    "TBS",
-    "FOX One",
-    "Sling TV"
-   ],
-   "imdb": "tt0397306"
   },
   {
    "tmdb": "4556",
