@@ -1685,6 +1685,24 @@
 }
 ]
 },
+"633664": {
+"fetched": "2026-12-28",
+"name": "The Divine Move Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/nCVLj5INdZtNHzbJAblU1eg3CNA.jpg",
+"title": "The Divine Move",
+"tmdb": "281298",
+"year": "2014"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/3acCokHZRS4viJxAZL1SkGLZJf4.jpg",
+"title": "The Divine Move 2: The Wrathful",
+"tmdb": "580626",
+"year": "2019"
+}
+]
+},
 "645": {
 "fetched": "2026-12-07",
 "name": "James Bond Collection",
