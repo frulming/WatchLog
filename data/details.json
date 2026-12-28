@@ -19817,6 +19817,65 @@
 "Kevin Lefler"
 ]
 },
+"tt3508840": {
+"awards": "Nominated for 1 BAFTA Award. 38 wins & 77 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/18J7JnWOb9UqfQZHrTCLPz4CeyO.jpg",
+"bo": {
+"at": "2026-12-28",
+"b": 15000000,
+"o": 1,
+"r": "2015-08-27",
+"u": 632542,
+"w": 11991669
+},
+"cast": [
+"Shu Qi",
+"Chang Chen",
+"Zhou Yun",
+"Satoshi Tsumabuki",
+"Ni Dahong",
+"Yong Mei",
+"Lei Zhenyu",
+"Nikki Hsieh"
+],
+"country": "Hong Kong SAR China",
+"crew": [
+"Hou Hsiao-hsien"
+],
+"fetched": "2026-12-28",
+"g": [
+"Action",
+"Adventure",
+"History"
+],
+"keywords": [
+"martial arts",
+"assassin",
+"tang dynasty",
+"wuxia",
+"slow cinema",
+"7th century"
+],
+"lang": "zh",
+"mc": "82",
+"original": "刺客聶隱娘",
+"plot": "9th century China. Ten year old general’s daughter Nie Yinniang is abducted by a nun who initiates her into the martial arts, transforming her into an exceptional assassin charged with eliminating cruel and corrupt local governors. One day, having failed in a task, she is sent back by her mistress to the land of her birth, with orders to kill the man to whom she was promised – a cousin who now leads the largest military region in North China. After 13 years of exile, the young woman must confront her parents, her memories and her long-repressed feelings.",
+"rated": "NR",
+"rel_v": 1,
+"released": "2015-08-27",
+"rt": "80%",
+"runtime": 105,
+"tmdb": "movie/253450",
+"trailer": "https://www.youtube.com/watch?v=YSoXoOAY1zU",
+"us_rel": "2015-10-16",
+"v": 4,
+"writers": [
+"Chu Tien-wen",
+"Hou Hsiao-hsien",
+"Zhong A-Cheng",
+"Hsieh Hai-Meng"
+]
+},
 "tt35111035": {
 "backdrop": "https://image.tmdb.org/t/p/w780/hD2SN5bbqxk0kcRmsATJkXObgnZ.jpg",
 "bo": {
