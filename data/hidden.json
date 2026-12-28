@@ -21663,7 +21663,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt32376165"
+   "imdb": "tt32376165",
+   "rating": 6.0
   },
   {
    "tmdb": "58574",
@@ -21677,20 +21678,8 @@
     "HBO Max",
     "Cinemax"
    ],
-   "imdb": "tt1515091"
-  },
-  {
-   "tmdb": "1272166",
-   "title": "Ballad of a Small Player",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/yiXpXNiBWENaSJmdKfoT5DU0bL4.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt32063098"
+   "imdb": "tt1515091",
+   "rating": 7.0
   },
   {
    "tmdb": "429351",
@@ -21700,7 +21689,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/37Qwani2g0jVPU7N4OkkTZ7aERz.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-27",
-   "imdb": "tt1413492"
+   "imdb": "tt1413492",
+   "rating": 6.0
   },
   {
    "tmdb": "4133",
@@ -21713,7 +21703,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt0221027"
+   "imdb": "tt0221027",
+   "rating": 10.0
   },
   {
    "tmdb": "390054",
@@ -21726,20 +21717,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt2582576"
-  },
-  {
-   "tmdb": "1571470",
-   "title": "The Rats: A Witcher Tale",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/1T0kO1cgR430AC9I6jurMOezKwg.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt28283547"
+   "imdb": "tt2582576",
+   "rating": 6.0
   },
   {
    "tmdb": "816",
@@ -21753,7 +21732,8 @@
     "Apple TV+",
     "Pluto TV"
    ],
-   "imdb": "tt0118655"
+   "imdb": "tt0118655",
+   "rating": 9.0
   },
   {
    "tmdb": "13475",
@@ -21766,7 +21746,8 @@
    "s": [
     "Paramount+"
    ],
-   "imdb": "tt0796366"
+   "imdb": "tt0796366",
+   "rating": 8.0
   },
   {
    "tmdb": "54138",
@@ -21781,7 +21762,8 @@
     "Kanopy",
     "Pluto TV"
    ],
-   "imdb": "tt1408101"
+   "imdb": "tt1408101",
+   "rating": 9.0
   },
   {
    "tmdb": "1538",
@@ -21796,7 +21778,8 @@
     "Starz",
     "Kanopy"
    ],
-   "imdb": "tt0369339"
+   "imdb": "tt0369339",
+   "rating": 10.0
   },
   {
    "tmdb": "1184918",
@@ -21809,7 +21792,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt29623480"
+   "imdb": "tt29623480",
+   "rating": 9.0
   },
   {
    "tmdb": "137113",
@@ -21824,7 +21808,8 @@
     "Paramount+",
     "YouTube TV"
    ],
-   "imdb": "tt1631867"
+   "imdb": "tt1631867",
+   "rating": 9.0
   },
   {
    "tmdb": "1245993",
@@ -21850,7 +21835,8 @@
    "s": [
     "Sundance Now"
    ],
-   "imdb": "tt0208092"
+   "imdb": "tt0208092",
+   "rating": 10.0
   },
   {
    "tmdb": "335984",
@@ -21863,7 +21849,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt1856101"
+   "imdb": "tt1856101",
+   "rating": 10.0
   },
   {
    "tmdb": "546554",
@@ -21877,7 +21864,8 @@
     "fuboTV",
     "Lionsgate+"
    ],
-   "imdb": "tt8946378"
+   "imdb": "tt8946378",
+   "rating": 10.0
   },
   {
    "tmdb": "1949",
@@ -21891,7 +21879,8 @@
     "Paramount+",
     "Kanopy"
    ],
-   "imdb": "tt0443706"
+   "imdb": "tt0443706",
+   "rating": 10.0
   },
   {
    "tmdb": "398978",
@@ -21904,7 +21893,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1302006"
+   "imdb": "tt1302006",
+   "rating": 8.0
   },
   {
    "tmdb": "333339",
@@ -21917,7 +21907,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt1677720"
+   "imdb": "tt1677720",
+   "rating": 8.0
   },
   {
    "tmdb": "72213",
@@ -21931,7 +21922,8 @@
     "Amazon Prime Video",
     "YouTube Free"
    ],
-   "imdb": "tt1630036"
+   "imdb": "tt1630036",
+   "rating": 5.0
   },
   {
    "tmdb": "1088166",
@@ -21946,7 +21938,8 @@
     "Kanopy",
     "Hoopla"
    ],
-   "imdb": "tt11539996"
+   "imdb": "tt11539996",
+   "rating": 6.0
   },
   {
    "tmdb": "605886",
@@ -21959,7 +21952,8 @@
    "s": [
     "Hulu"
    ],
-   "imdb": "tt10275534"
+   "imdb": "tt10275534",
+   "rating": 6.0
   },
   {
    "tmdb": "399404",
@@ -21972,7 +21966,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt4555426"
+   "imdb": "tt4555426",
+   "rating": 7.0
   },
   {
    "tmdb": "331482",
@@ -22001,7 +21996,8 @@
     "Paramount+",
     "Kanopy"
    ],
-   "imdb": "tt0362227"
+   "imdb": "tt0362227",
+   "rating": 8.0
   },
   {
    "tmdb": "359724",
@@ -22017,56 +22013,8 @@
     "FXNow",
     "The Roku Channel"
    ],
-   "imdb": "tt1950186"
-  },
-  {
-   "tmdb": "1064869",
-   "title": "Panji Tengkorak",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/7Eq5mcSKVXBhclnaFNA4880mqOX.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt24670146"
-  },
-  {
-   "tmdb": "635731",
-   "title": "Pig",
-   "type": "Movie",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/1InMm4Mbjx8wCKvIy5gglo5i3HN.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "imdb": "tt11003218"
-  },
-  {
-   "tmdb": "1083433",
-   "title": "I Know What You Did Last Summer",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/8FP2ObEGIiQYQCf83gL4ZVzwZF8.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt4045450"
-  },
-  {
-   "tmdb": "934632",
-   "title": "Rebel Moon - Part Two: The Scargiver",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/95gnJZIk2rEkMO0Ch46x5CVjnms.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt23137904"
+   "imdb": "tt1950186",
+   "rating": 9.0
   },
   {
    "tmdb": "3049",
@@ -22079,7 +22027,8 @@
    "s": [
     "YouTube TV"
    ],
-   "imdb": "tt0109040"
+   "imdb": "tt0109040",
+   "rating": 9.0
   },
   {
    "tmdb": "9273",
@@ -22089,7 +22038,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/wcinCf1ov2D6M3P7BBZkzQFOiIb.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-27",
-   "imdb": "tt0112281"
+   "imdb": "tt0112281",
+   "rating": 9.0
   },
   {
    "tmdb": "1005985",
@@ -22116,7 +22066,8 @@
     "Sundance Now",
     "YouTube Free"
    ],
-   "imdb": "tt0475944"
+   "imdb": "tt0475944",
+   "rating": 5.0
   },
   {
    "tmdb": "668489",
@@ -22129,20 +22080,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14123284"
-  },
-  {
-   "tmdb": "465003",
-   "title": "The Red Sea Diving Resort",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/bTgd1QQFTKdxESevtffAvIvCnz2.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt4995776"
+   "imdb": "tt14123284",
+   "rating": 5.0
   },
   {
    "tmdb": "37724",
@@ -22159,17 +22098,8 @@
     "Peacock",
     "Philo"
    ],
-   "imdb": "tt1074638"
-  },
-  {
-   "tmdb": "718032",
-   "title": "Licorice Pizza",
-   "type": "Movie",
-   "year": "2021",
-   "poster": "https://image.tmdb.org/t/p/w342/ivXtvzfliGvoJ1DhSHIGyYBToWe.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "imdb": "tt11271038"
+   "imdb": "tt1074638",
+   "rating": 10.0
   },
   {
    "tmdb": "535292",
@@ -22182,7 +22112,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt8688634"
+   "imdb": "tt8688634",
+   "rating": 8.0
   },
   {
    "tmdb": "12162",
@@ -22196,7 +22127,8 @@
     "Amazon Prime Video",
     "Lionsgate+"
    ],
-   "imdb": "tt0887912"
+   "imdb": "tt0887912",
+   "rating": 10.0
   },
   {
    "tmdb": "490132",
@@ -22209,7 +22141,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt6966692"
+   "imdb": "tt6966692",
+   "rating": 8.0
   },
   {
    "tmdb": "1660968",
@@ -22219,20 +22152,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/gNKrgtuYPR3XeZtdzbDOaZXxGd8.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-27",
-   "imdb": "tt40224365"
-  },
-  {
-   "tmdb": "1336863",
-   "title": "Phil Wang: Wang in There, Baby!",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/u9TVKqN0qH4nTNTyUgc2MpgIGBe.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt33088662"
+   "imdb": "tt40224365",
+   "rating": 8.0
   },
   {
    "tmdb": "1638300",
@@ -22245,7 +22166,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt40603309"
+   "imdb": "tt40603309",
+   "rating": 9.0
   },
   {
    "tmdb": "18",
@@ -22260,7 +22182,8 @@
     "Sony Pictures Core",
     "Tubi"
    ],
-   "imdb": "tt0119116"
+   "imdb": "tt0119116",
+   "rating": 9.0
   },
   {
    "tmdb": "409421",
@@ -22299,7 +22222,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt11564570"
+   "imdb": "tt11564570",
+   "rating": 8.0
   },
   {
    "tmdb": "2787",
@@ -22351,7 +22275,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt39228706"
+   "imdb": "tt39228706",
+   "rating": 4.0
   },
   {
    "tmdb": "62728",
@@ -22367,35 +22292,8 @@
     "Sundance Now",
     "Kanopy"
    ],
-   "imdb": "tt1233192"
-  },
-  {
-   "tmdb": "13988",
-   "title": "The Art of War II: Betrayal",
-   "type": "Movie",
-   "year": "2008",
-   "poster": "https://image.tmdb.org/t/p/w342/gJmkrZSJmPckuB3uwhZTOqZIRDo.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Sony Pictures Core",
-    "YouTube Free",
-    "Tubi"
-   ],
-   "imdb": "tt1233571"
-  },
-  {
-   "tmdb": "1658982",
-   "title": "The Roast of Kevin Hart",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/wRPgZUWMZ8fFszfduEPdKa4Mmwm.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt40898187"
+   "imdb": "tt1233192",
+   "rating": 4.0
   },
   {
    "tmdb": "388",
@@ -22409,20 +22307,8 @@
     "Philo",
     "Starz"
    ],
-   "imdb": "tt0454848"
-  },
-  {
-   "tmdb": "1202033",
-   "title": "Enola Holmes 3",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/7kRYHH9H9PjBFwz1FprbHB2AAjI.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt32278481"
+   "imdb": "tt0454848",
+   "rating": 10.0
   },
   {
    "tmdb": "449443",
