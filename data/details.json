@@ -22869,6 +22869,63 @@
 "Mike Carey"
 ]
 },
+"tt4610378": {
+"awards": "7 wins & 10 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/pDtquB9mFRxdK7kJ9TgY48roquh.jpg",
+"bo": {
+"at": "2026-12-28",
+"o": 1,
+"r": "2018-03-08"
+},
+"cast": [
+"Barry Atsma",
+"Jacob Derwig",
+"Pierre Bokma",
+"Götz Schubert",
+"Fockeline Ouwerkerk",
+"Raymond Thiry",
+"Jaap Spijkers",
+"Tjebbo Gerritsma"
+],
+"country": "Netherlands",
+"crew": [
+"Joram Lürsen"
+],
+"fetched": "2026-12-28",
+"g": [
+"War",
+"Drama"
+],
+"keywords": [
+"sibling relationship",
+"resistance",
+"world war ii",
+"based on true story",
+"german occupation",
+"nazi occupation",
+"bank heist",
+"1940s",
+"bank fraud",
+"dutch resistance"
+],
+"lang": "nl",
+"original": "Bankier van het Verzet",
+"plot": "In the occupied Netherlands during World War II, banker Walraven van Hall is asked to use his financial contacts to help the Dutch resistance. With his brother Gijs, he comes up with a risky plan to take out huge loans and use the money to finance the Resistance.",
+"rated": "TV-MA",
+"rel_v": 1,
+"released": "2018-03-08",
+"runtime": 124,
+"tagline": "The greatest concealed act of resistance",
+"tmdb": "movie/497916",
+"trailer": "https://www.youtube.com/watch?v=i7bKkoT3p4I",
+"v": 4,
+"writers": [
+"Marieke van der Pol",
+"Matthijs Bockting",
+"Michael Leendertse",
+"Joost Reijmers"
+]
+},
 "tt4682266": {
 "awards": "4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/1MoeNacOltBWojkStjhT3svBTOK.jpg",
