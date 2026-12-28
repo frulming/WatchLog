@@ -108,67 +108,6 @@
 "Frances Goodrich"
 ]
 },
-"tt0039628": {
-"awards": "Won 3 Oscars. 10 wins & 1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/rSnMQ82mFlpBLRt2UvohO6sgemd.jpg",
-"bo": {
-"at": "2026-12-21",
-"b": 630000,
-"o": 1,
-"r": "1947-06-04",
-"w": 2700000
-},
-"cast": [
-"Maureen O'Hara",
-"John Payne",
-"Edmund Gwenn",
-"Gene Lockhart",
-"Natalie Wood",
-"Porter Hall",
-"William Frawley",
-"Jerome Cowan"
-],
-"country": "United States",
-"crew": [
-"George Seaton"
-],
-"fetched": "2026-12-21",
-"g": [
-"Comedy",
-"Drama",
-"Family"
-],
-"keywords": [
-"new york city",
-"court",
-"judge",
-"parent child relationship",
-"holiday",
-"department store",
-"santa claus",
-"thanksgiving",
-"psychologist",
-"lawyer",
-"little girl",
-"black and white"
-],
-"lang": "en",
-"mc": "88",
-"plot": "Kris Kringle, seemingly the embodiment of Santa Claus, is asked to portray the jolly old fellow at Macy's following his performance in the Thanksgiving Day parade. His portrayal is so complete that many begin to question if he truly is Santa Claus, while others question his sanity.",
-"rated": "NR",
-"rel_v": 1,
-"released": "1947-06-04",
-"rt": "96%",
-"runtime": 96,
-"tagline": "Capture the spirit of Christmas with this timeless classic!",
-"tmdb": "movie/11881",
-"trailer": "https://www.youtube.com/watch?v=kUwyGo6PQzY",
-"v": 4,
-"writers": [
-"George Seaton",
-"Valentine Davies"
-]
-},
 "tt0044320": {
 "backdrop": "https://image.tmdb.org/t/p/w780/6aTGJ1iXwNKwuZz007kAqNDiYM1.jpg",
 "bo": {
@@ -218,48 +157,58 @@
 "John Grant"
 ]
 },
-"tt0050032": {
-"awards": "Nominated for 2 Primetime Emmys. 5 wins & 4 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/x8W6sQ89q6WlbkGQDLZjkso8AjR.jpg",
+"tt0052520": {
+"awards": "Won 3 Primetime Emmys. 12 wins & 14 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/zAgcM7zwWAVOIT9dMMzQx7e4vdX.jpg",
 "cast": [
-"Jerry Mathers",
-"Barbara Billingsley",
-"Hugh Beaumont",
-"Tony Dow",
-"Ken Osmond",
-"Robert 'Rusty' Stevens",
-"Tiger Fafara",
-"Doris Packer"
+"Rod Serling",
+"Robert McCord",
+"Jay Overholts",
+"Vaughn Taylor",
+"Bernard Sell",
+"Jon Lormer",
+"Burgess Meredith",
+"Jack Klugman"
 ],
 "country": "United States",
 "crew": [
-"Bob Mosher"
+"Rod Serling"
 ],
-"ep_runtime": 25,
+"ep_runtime": 52,
 "episodes": {
-"1": 39,
-"2": 39,
-"3": 39,
-"4": 39,
-"5": 39,
-"6": 39
+"1": 36,
+"2": 29,
+"3": 37,
+"4": 18,
+"5": 36
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Comedy",
-"Family"
+"Sci-Fi & Fantasy",
+"Mystery",
+"Drama"
 ],
 "keywords": [
-"sitcom",
-"traditional family"
+"time travel",
+"computer",
+"anthology",
+"misfit",
+"space",
+"surrealism",
+"alien",
+"escape",
+"social commentary",
+"paranormal phenomena",
+"robot",
+"second chance"
 ],
 "lang": "en",
-"plot": "An inquisitive and often naïve boy, Theodore 'The Beaver' Cleaver, has adventures at home, in school, and around his suburban neighborhood. The show also starred Barbara Billingsley and Hugh Beaumont as Beaver's parents, June and Ward Cleaver, and Tony Dow as Beaver's brother Wally. The show has attained an iconic status in the US, with the Cleavers exemplifying the idealized suburban family of the mid-20th century.",
-"rated": "TV-G",
-"seasons": 6,
-"tagline": "Gee, Wally!",
-"tmdb": "tv/5133",
-"trailer": "https://www.youtube.com/watch?v=5XaB5y-R3EU",
+"plot": "An anthology series containing drama, psychological thriller, fantasy, science fiction, suspense, and/or horror, often concluding with a macabre or unexpected twist.",
+"rated": "TV-PG",
+"seasons": 5,
+"tagline": "You are about to enter another dimension.",
+"tmdb": "tv/6357",
+"trailer": "https://www.youtube.com/watch?v=G11AhAIf18A",
 "v": 4
 },
 "tt0055928": {
@@ -330,6 +279,52 @@
 "Richard Maibaum",
 "Ian Fleming"
 ]
+},
+"tt0056739": {
+"backdrop": "https://image.tmdb.org/t/p/w780/pAEOrnk8VLf4aDv2fFowdUPN4Ii.jpg",
+"cast": [
+"Mari Shimizu",
+"Kazue Tagami",
+"Youko Mizugaki",
+"Akihiko Mitsueda",
+"Seizo Kato",
+"Shingo Kanemoto",
+"Kiyoshi Komiyama",
+"Masaaki Yajima"
+],
+"country": "Japan",
+"crew": [
+"Osamu Tezuka"
+],
+"ep_runtime": 30,
+"episodes": {
+"1": 193
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Mystery",
+"Sci-Fi & Fantasy",
+"Kids"
+],
+"keywords": [
+"android",
+"mecha",
+"black and white",
+"based on manga",
+"robot",
+"anime",
+"osamu tezuka",
+"astro boy"
+],
+"lang": "ja",
+"original": "鉄腕アトム",
+"plot": "In the year 2000, Dr. Boyton creates a super-robot in his deceased son's image. He calls the robot Astro Boy. Astro Boy can swim oceans, leap over mountains, even fly into space on his own power. However, Astro Boy can't replace his son. Dr. Boyton becomes dissatisfied with the boy robot and disowns him.\n\nAstro Boy is befriended by Dr. Packadermus J. Elefun of the Institute of Science, who guides him through his adventures. Endowed with super strength, rocket-powered flight, a selfless heart and a kind demeanor, Astro Boy fights a never-ending crusade against the forces of evil!",
+"rated": "TV-Y7",
+"seasons": 1,
+"tmdb": "tv/10826",
+"trailer": "https://www.youtube.com/watch?v=d3UbaB7oPTw",
+"v": 4
 },
 "tt0057076": {
 "awards": "Won 1 BAFTA Award. 3 wins & 6 nominations total",
@@ -598,6 +593,56 @@
 "Kevin McClory"
 ]
 },
+"tt0060038": {
+"backdrop": "https://image.tmdb.org/t/p/w780/dIgS1BkwZ8hze6qhLuI8nPdLz3u.jpg",
+"cast": [
+"Susumu Kurobe",
+"Akiji Kobayashi",
+"Sandayuu Dokumamushi",
+"Hiroko Sakurai",
+"Masaya Nihei",
+"Akihide Tsuzawa",
+"Akihiko Hirata",
+"Koji Ishizaka"
+],
+"country": "Japan",
+"crew": [
+"Eiji Tsuburaya"
+],
+"ep_runtime": 25,
+"episodes": {
+"1": 39
+},
+"fetched": "2026-12-28",
+"g": [
+"Action & Adventure",
+"Sci-Fi & Fantasy",
+"Mystery"
+],
+"keywords": [
+"japan",
+"martial arts",
+"hero",
+"villain",
+"investigation",
+"friendship",
+"superhero",
+"extraterrestrial",
+"alien",
+"disaster",
+"giant monster",
+"alien invasion"
+],
+"lang": "ja",
+"original": "ウルトラマン",
+"plot": "Hayata is a member of the Science Patrol, an organization tasked with investigating bizarre anomalies. He is mortally wounded when accidently encountering an alien being from Land of Light, who grants Hayata new life as the two are merged into one. Now, whenever a threat arises that is too great for the Science Patrol to handle, Hayata activates the beta capsule and becomes the hero known as Ultraman.",
+"rated": "TV-14",
+"seasons": 1,
+"tagline": "Protector of the Universe.",
+"tmdb": "tv/3425",
+"trailer": "https://www.youtube.com/watch?v=OvoDn2eDBj4",
+"v": 4
+},
 "tt0062512": {
 "awards": "Nominated for 1 BAFTA Award. 2 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/cpZAXIYA0lkZMpAt7d1MmH8ojNV.jpg",
@@ -664,46 +709,6 @@
 "Roald Dahl",
 "Harold Jack Bloom"
 ]
-},
-"tt0062598": {
-"awards": "1 win & 1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/kXodjrgzRTtQo6CnAkHbhlzZlcj.jpg",
-"cast": [
-"Inger Nilsson",
-"Maria Persson",
-"Pär Sundberg",
-"Margot Trooger",
-"Gun Arvidsson",
-"Hans Clarin",
-"Gösta Prüzelius",
-"Paul Esser"
-],
-"country": "Sweden",
-"crew": [
-"Astrid Lindgren",
-"Olle Hellbom"
-],
-"ep_runtime": 25,
-"episodes": {
-"1": 13
-},
-"fetched": "2026-12-21",
-"g": [
-"Comedy",
-"Drama",
-"Family",
-"Kids"
-],
-"keywords": [
-"based on children's book"
-],
-"lang": "sv",
-"original": "Pippi Långstrump",
-"plot": "The adventures of Pippi Longstocking, an eccentric, super-strong, redheaded moppet and her best friends Tommy and Annika.",
-"rated": "TV-Y7",
-"seasons": 1,
-"tmdb": "tv/3714",
-"v": 4
 },
 "tt0063929": {
 "awards": "Won 3 BAFTA Awards. 4 wins & 7 nominations total",
@@ -914,84 +919,6 @@
 "Mario Puzo",
 "Francis Ford Coppola"
 ]
-},
-"tt0069602": {
-"awards": "Nominated for 5 BAFTA Awards. 1 win & 8 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/88jpREzaBTjadaJ71JbihhL9A1k.jpg",
-"cast": [
-"Peter Sallis",
-"Jane Freeman",
-"Kathy Staff",
-"Jean Fergusson",
-"Robert Fyfe",
-"Juliette Kaplan",
-"Sarah Thomas",
-"Mike Grady"
-],
-"country": "United Kingdom",
-"crew": [
-"Roy Clarke"
-],
-"ep_runtime": 30,
-"episodes": {
-"1": 7,
-"10": 6,
-"11": 7,
-"12": 10,
-"13": 6,
-"14": 10,
-"15": 9,
-"16": 8,
-"17": 10,
-"18": 10,
-"19": 10,
-"2": 7,
-"20": 10,
-"21": 10,
-"22": 10,
-"23": 10,
-"24": 10,
-"25": 10,
-"26": 10,
-"27": 9,
-"28": 10,
-"29": 11,
-"3": 7,
-"30": 10,
-"31": 6,
-"4": 8,
-"5": 7,
-"6": 7,
-"7": 6,
-"8": 6,
-"9": 12
-},
-"fetched": "2026-12-21",
-"g": [
-"Comedy"
-],
-"keywords": [
-"countryside",
-"husband wife relationship",
-"infidelity",
-"small town",
-"retirement",
-"northern england",
-"yorkshire",
-"slapstick comedy",
-"friends",
-"rural area",
-"unemployment",
-"british farce"
-],
-"lang": "en",
-"plot": "Unencumbered by wives, jobs or any other responsibilities, three senior citizens who've never really grown up explore their world in the Yorkshire Dales. They spend their days speculating about their fellow townsfolk and thinking up adventures not usually favored by the elderly.",
-"rated": "TV-PG",
-"seasons": 31,
-"tagline": "The BBC's longest running comedy series.",
-"tmdb": "tv/4250",
-"trailer": "https://www.youtube.com/watch?v=HKzaNBgigMc",
-"v": 4
 },
 "tt0070047": {
 "awards": "Won 2 Oscars. 18 wins & 21 nominations total",
@@ -1362,57 +1289,111 @@
 "Waldo Salt"
 ]
 },
-"tt0073972": {
-"awards": "Nominated for 4 Primetime Emmys. 6 wins & 18 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/jJVfPCkCbXrGOWtzfm1bhQg3HBq.jpg",
+"tt0075596": {
+"awards": "Won 1 Primetime Emmy. 6 wins & 16 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/4ubxzr6wNZElImE3EOUsjxvVjYw.jpg",
 "cast": [
-"Jaclyn Smith",
-"David Doyle",
-"John Forsythe",
-"Cheryl Ladd",
-"Kate Jackson",
-"Farrah Fawcett",
-"Shelley Hack",
-"Tanya Roberts"
+"John Ritter",
+"Joyce DeWitt",
+"Richard Kline",
+"Don Knotts",
+"Suzanne Somers",
+"Priscilla Barnes",
+"Audra Lindley",
+"Norman Fell"
 ],
 "country": "United States",
 "crew": [
-"Ivan Goff",
-"Ben Roberts"
+"Johnnie Mortimer",
+"Brian Cooke"
 ],
-"ep_runtime": 50,
+"ep_runtime": 25,
 "episodes": {
-"1": 22,
-"2": 26,
-"3": 24,
-"4": 26,
-"5": 17
+"1": 6,
+"2": 25,
+"3": 23,
+"4": 25,
+"5": 22,
+"6": 26,
+"7": 22,
+"8": 22
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Action & Adventure"
+"Comedy"
 ],
 "keywords": [
-"martial arts",
-"1970s",
-"undercover",
-"fight",
-"secret agent",
-"investigation",
-"fistfight",
-"friendship",
-"private investigator",
-"los angeles, california",
-"disguise",
-"private detective"
+"roommates",
+"remake",
+"sitcom",
+"witty"
 ],
 "lang": "en",
-"plot": "Beautiful, intelligent, and ultra-sophisticated, Charlie's Angels are everything a man could dream of... and way more than they could ever handle! Receiving their orders via speaker phone from their never seen boss, Charlie, the Angels employ their incomparable sleuthing and combat skills, as well as their lethal feminine charm, to crack even the most seemingly insurmountable of cases.",
+"plot": "When two single girls, Janet and Chrissy, need a roommate to share their Santa Monica apartment, they decide to offer a room to Jack, a man they find passed out in the bathtub after the going-away party for their last roommate. However, hijinks ensure when Jack must pretend to be gay in order to throw off the scent of the trio's conservative landlady.",
 "rated": "TV-PG",
-"seasons": 5,
-"tagline": "We're the one to turn to.",
-"tmdb": "tv/3382",
-"trailer": "https://www.youtube.com/watch?v=YbvNUH25JI4",
+"seasons": 8,
+"tagline": "Come and knock on our door",
+"tmdb": "tv/2686",
+"trailer": "https://www.youtube.com/watch?v=oNK79pbwOcs",
+"v": 4
+},
+"tt0077000": {
+"awards": "Won 4 Primetime Emmys. 51 wins & 82 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/sCTNR6iYgEAaYxjvibhzt8sc1nQ.jpg",
+"cast": [
+"Larry Hagman",
+"Ken Kercheval",
+"Patrick Duffy",
+"Steve Kanaly",
+"Linda Gray",
+"Barbara Bel Geddes",
+"Victoria Principal",
+"Charlene Tilton"
+],
+"country": "United States",
+"crew": [
+"David Jacobs"
+],
+"ep_runtime": 45,
+"episodes": {
+"1": 5,
+"10": 29,
+"11": 30,
+"12": 26,
+"13": 27,
+"14": 23,
+"2": 24,
+"3": 25,
+"4": 23,
+"5": 26,
+"6": 28,
+"7": 30,
+"8": 30,
+"9": 31
+},
+"fetched": "2026-12-28",
+"g": [
+"Soap",
+"Drama",
+"Family"
+],
+"keywords": [
+"southern usa",
+"texas",
+"ranch",
+"dallas, texas",
+"dysfunctional family",
+"sibling rivalry",
+"oil industry",
+"family saga"
+],
+"lang": "en",
+"plot": "The world's first mega-soap, and one of the most popular ever produced, Dallas had it all. Beautiful women, expensive cars, and men playing Monopoly with real buildings. Famous for one of the best cliffhangers in TV history, as the world asked \"Who shot J.R.?\" A slow-burner to begin with, Dallas hit its stride in the 2nd season, with long storylines and expert character development. Dallas ruled the airwaves in the 1980's.",
+"rated": "TV-PG",
+"seasons": 14,
+"tagline": "A family ruthless in its quest for power and passion.",
+"tmdb": "tv/40",
+"trailer": "https://www.youtube.com/watch?v=vuvmYYrfkIo",
 "v": 4
 },
 "tt0078480": {
@@ -2304,58 +2285,6 @@
 "writers": [
 "Raymond Briggs"
 ]
-},
-"tt0091211": {
-"backdrop": "https://image.tmdb.org/t/p/w780/hGRQM3wpjo3zrXN04wBEhWRK3ep.jpg",
-"cast": [
-"Akira Kamiya",
-"Takeshi Aono",
-"Koji Totani",
-"Kaneto Shiozawa",
-"Yusaku Yara",
-"Banjo Ginga",
-"Takaya Hashi",
-"Yuriko Yamamoto"
-],
-"country": "Japan",
-"ep_runtime": 24,
-"episodes": {
-"1": 22,
-"2": 35,
-"3": 25,
-"4": 27,
-"5": 13,
-"6": 30
-},
-"fetched": "2026-12-21",
-"g": [
-"Action & Adventure",
-"Animation",
-"Sci-Fi & Fantasy",
-"Drama"
-],
-"keywords": [
-"martial arts",
-"melancholy",
-"post-apocalyptic future",
-"dystopia",
-"based on manga",
-"fighting",
-"macabre",
-"shounen",
-"anime",
-"intense",
-"assertive",
-"compassionate"
-],
-"lang": "ja",
-"original": "北斗の拳",
-"plot": "It's the year 199x, and Earth burns with the fires of a nuclear holocaust. On the charred remains of the planet's surface, humans struggle desperately to survive a fearful world. The young wanderer Kenshiro rises to stand against the violent reality. Upon his chest are seven scars in the shape of the North Star!",
-"rated": "TV-MA",
-"seasons": 6,
-"tmdb": "tv/56387",
-"trailer": "https://www.youtube.com/watch?v=2si7rRX8SYY",
-"v": 4
 },
 "tt0092632": {
 "awards": "1 nomination total",
@@ -4019,6 +3948,57 @@
 "tmdb": "tv/610",
 "v": 4
 },
+"tt0112159": {
+"awards": "1 nomination total",
+"backdrop": "https://image.tmdb.org/t/p/w780/awR8ZpAmieF0Pnc1AXxcCbEUjug.jpg",
+"cast": [
+"Megumi Ogata",
+"Kotono Mitsuishi",
+"Megumi Hayashibara",
+"Yuko Miyamura",
+"Yuriko Yamaguchi",
+"Fumihiko Tachiki",
+"Motomu Kiyokawa",
+"Miki Nagasawa"
+],
+"country": "Japan",
+"crew": [
+"Hideaki Anno"
+],
+"ep_runtime": 25,
+"episodes": {
+"1": 26
+},
+"fetched": "2026-12-28",
+"g": [
+"Sci-Fi & Fantasy",
+"Animation",
+"Drama"
+],
+"keywords": [
+"angel",
+"depression",
+"symbolism",
+"affectation",
+"loss",
+"love",
+"mecha",
+"giant robot",
+"piloted robot",
+"cyberpunk",
+"self love",
+"self-loathing"
+],
+"lang": "ja",
+"original": "新世紀エヴァンゲリオン",
+"plot": "At the turn of the century, the Angels returned to Earth, seeking to wipe out humanity in an apocalyptic fury. Devastated, mankind's last remnants moved underground to wait for the day when the Angels would come back to finish the job. Fifteen years later, that day has come... but this time, humanity is ready to fight back with terrifying bio-mechanical weapons known as the Evangelions. Watch as Shinji, Rei, Asuka and the rest of the mysterious shadow agency Nerv battle to save earth from total annihilation.",
+"rated": "TV-MA",
+"seasons": 1,
+"tagline": "Mankind's greatest fear is mankind itself.",
+"tmdb": "tv/890",
+"trailer": "https://www.youtube.com/watch?v=Ni8kEQi1BwA",
+"v": 4
+},
 "tt0112573": {
 "awards": "Won 5 Oscars. 34 wins & 34 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/8lBcqakI3F19NWkXdqE0M8W76b9.jpg",
@@ -4333,41 +4313,6 @@
 "Janet Peoples"
 ]
 },
-"tt0115234": {
-"backdrop": "https://image.tmdb.org/t/p/w780/yWfhEudBmFX4vN3HrOF5RtKaDU5.jpg",
-"cast": [
-"Shizue Oda",
-"Ryou Naitou",
-"Tatsuya Nakazaki",
-"Hana Kino",
-"Harumi Ikoma"
-],
-"country": "Japan",
-"crew": [
-"Miho Obana"
-],
-"ep_runtime": 25,
-"episodes": {
-"1": 102
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Comedy",
-"Drama"
-],
-"keywords": [
-"shoujo",
-"anime"
-],
-"lang": "ja",
-"original": "こどものおもちゃ",
-"plot": "Sana Kurata has a charmed life. Not only is her mother is a famous, award-winning writer, but she's the star of the hit TV comedy \"Child's Toy\" while still in the fifth grade. But Sana's biggest concern is Akito Hayama, a pint-sized hellion who's organized the boys in their grade-school class into a mass of unending noise and violence. With the help of Rei, her manager, chauffeur and \"pimp,\" Sana is determined to win back control of the classroom from her new arch-enemy. But as her crusade continues, Sana moves further into Akito's life, and finds that he might not be entirely bad...or entirely safe.",
-"rated": "TV-PG",
-"seasons": 1,
-"tmdb": "tv/25722",
-"v": 4
-},
 "tt0115963": {
 "awards": "1 win & 7 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4QG8uxp2ycntjMT0f5f94SpH7J8.jpg",
@@ -4566,72 +4511,6 @@
 "Dean Devlin"
 ]
 },
-"tt0116705": {
-"awards": "2 wins & 4 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/rnn6sGMGPpM8VfVmCMFxsjKvz7q.jpg",
-"bo": {
-"at": "2026-12-21",
-"b": 60000000,
-"o": 1,
-"r": "1996-11-21",
-"u": 60592389,
-"w": 129832389
-},
-"cast": [
-"Arnold Schwarzenegger",
-"Sinbad",
-"Phil Hartman",
-"Jake Lloyd",
-"Rita Wilson",
-"Robert Conrad",
-"Martin Mull",
-"Jim Belushi"
-],
-"collection": {
-"id": 307637,
-"name": "Jingle All the Way Collection"
-},
-"country": "United States",
-"crew": [
-"Brian Levant"
-],
-"fetched": "2026-12-21",
-"g": [
-"Family",
-"Adventure",
-"Comedy"
-],
-"keywords": [
-"husband wife relationship",
-"holiday",
-"minnesota",
-"christmas party",
-"santa claus",
-"shopping mall",
-"puppet",
-"aftercreditsstinger",
-"christmas",
-"satirical",
-"father son relationship",
-"farce"
-],
-"lang": "en",
-"mc": "34",
-"plot": "Howard Langston, a salesman for a mattress company, is constantly kept busy at his job, disappointing his son. After he misses his son's karate exposition, Howard vows to make it up to him by buying an action figure of his son's favorite television hero for Christmas. Unfortunately for Howard, it is Christmas Eve, and every store is sold out of Turbo Man. Now, Howard must travel all over town and compete with everybody else to find a Turbo Man action figure.",
-"rated": "PG",
-"rel_v": 1,
-"released": "1996-11-21",
-"rt": "20%",
-"runtime": 89,
-"tagline": "Two dads, one toy, no prisoners.",
-"tmdb": "movie/9279",
-"trailer": "https://www.youtube.com/watch?v=04CWFXHYMGk",
-"us_rel": "1996-11-22",
-"v": 4,
-"writers": [
-"Randy Kornfield"
-]
-},
 "tt0117381": {
 "awards": "Nominated for 1 Oscar. 10 wins & 12 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/dZM71rHXh3Oo3WZlw8YpMMsoVB5.jpg",
@@ -4756,69 +4635,59 @@
 "Christopher Guest"
 ]
 },
-"tt0118688": {
-"awards": "11 wins & 22 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/3eKBHl5pYrXDd26Mc8zYxG8CHex.jpg",
-"bo": {
-"at": "2026-12-21",
-"b": 125000000,
-"o": 1,
-"r": "1997-06-20",
-"u": 107353792,
-"w": 238207122
-},
+"tt0118421": {
+"awards": "Nominated for 2 Primetime Emmys. 16 wins & 56 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/6g75a6wnJWrljoLJBjaNWcsK7Lq.jpg",
 "cast": [
-"George Clooney",
-"Chris O'Donnell",
-"Arnold Schwarzenegger",
-"Uma Thurman",
-"Alicia Silverstone",
-"Michael Gough",
-"Pat Hingle",
-"John Glover"
+"Lee Tergesen",
+"Harold Perrineau",
+"Dean Winters",
+"Eamonn Walker",
+"Ernie Hudson",
+"Terry Kinney",
+"Rita Moreno",
+"J.K. Simmons"
 ],
-"collection": {
-"id": 120794,
-"name": "Batman Collection"
-},
 "country": "United States",
 "crew": [
-"Joel Schumacher"
+"Tom Fontana"
 ],
-"fetched": "2026-12-21",
+"ep_runtime": 60,
+"episodes": {
+"1": 8,
+"2": 8,
+"3": 8,
+"4": 16,
+"5": 8,
+"6": 8
+},
+"fetched": "2026-12-28",
 "g": [
-"Action",
-"Science Fiction",
-"Adventure"
+"Crime",
+"Drama"
 ],
 "keywords": [
-"dual identity",
-"double life",
-"crime fighter",
-"superhero",
-"ice age",
-"based on comic",
-"credit card",
-"super power",
-"super villain",
-"good versus evil",
-"ice"
+"prison",
+"experiment",
+"dystopia",
+"revenge",
+"betrayal",
+"racism",
+"drugs",
+"inmate",
+"catholicism",
+"aryan",
+"prison life",
+"abuse of power"
 ],
 "lang": "en",
-"mc": "29",
-"plot": "Batman and his sidekick Robin attempt to the foil the sinister schemes of a deranged set of new villains, most notably the melancholy Mr. Freeze, who wants to make Gotham City into an arctic region, and the sultry Poison Ivy, a botanical femme fatale. As the Dynamic Duo contend with these bad guys, a third hero, Batgirl, joins the ranks of the city's crime-fighters.",
-"rated": "PG-13",
-"rel_v": 1,
-"released": "1997-06-20",
-"rt": "12%",
-"runtime": 125,
-"tagline": "Strength now. Courage always. Family, above all. Batman and Robin!",
-"tmdb": "movie/415",
-"trailer": "https://www.youtube.com/watch?v=Zc7sjDHW2KY",
-"v": 4,
-"writers": [
-"Akiva Goldsman"
-]
+"plot": "The daily lives of prisoners in Emerald City, an experimental unit of the Oswald Maximum Security Prison where ingroups - Muslims, Latinos, Italians, Aryans - stick close to their mutual friends and terrorize their mutual enemies.",
+"rated": "TV-MA",
+"seasons": 6,
+"tagline": "Life's not a word. It's a sentence.",
+"tmdb": "tv/3322",
+"trailer": "https://www.youtube.com/watch?v=fxGJyYb9_po",
+"v": 4
 },
 "tt0119081": {
 "awards": "1 win & 2 nominations total",
@@ -5235,73 +5104,6 @@
 "Robert Roy Pool"
 ]
 },
-"tt0120667": {
-"awards": "4 wins & 13 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/qq9ELjoyllBUMkGisZvcj0fCd43.jpg",
-"bo": {
-"at": "2026-12-21",
-"b": 100000000,
-"o": 1,
-"r": "2005-06-29",
-"u": 154696080,
-"w": 333535934
-},
-"cast": [
-"Ioan Gruffudd",
-"Jessica Alba",
-"Chris Evans",
-"Michael Chiklis",
-"Julian McMahon",
-"Hamish Linklater",
-"Kerry Washington",
-"Laurie Holden"
-],
-"collection": {
-"id": 9744,
-"name": "Fantastic Four Collection"
-},
-"country": "Germany",
-"crew": [
-"Tim Story"
-],
-"fetched": "2026-12-21",
-"g": [
-"Action",
-"Fantasy",
-"Science Fiction"
-],
-"keywords": [
-"mask",
-"friendship",
-"marriage proposal",
-"fire",
-"sibling relationship",
-"flying",
-"radiation",
-"missile",
-"superhero",
-"dna",
-"transformation",
-"based on comic"
-],
-"lang": "en",
-"mc": "40",
-"plot": "During a space voyage, four scientists are altered by cosmic rays: Reed Richards gains the ability to stretch his body; Sue Storm can become invisible; Johnny Storm controls fire; and Ben Grimm is turned into a super-strong … thing. Together, these \"Fantastic Four\" must now thwart the evil plans of Dr. Doom and save the world from certain destruction.",
-"rated": "PG-13",
-"rel_v": 1,
-"released": "2005-06-29",
-"rt": "28%",
-"runtime": 125,
-"tagline": "4 times the action. 4 times the adventure. 4 times the fantastic.",
-"tmdb": "movie/9738",
-"trailer": "https://www.youtube.com/watch?v=QIx2jkXYu34",
-"us_rel": "2005-07-08",
-"v": 4,
-"writers": [
-"Mark Frost",
-"Michael France"
-]
-},
 "tt0120791": {
 "awards": "1 win & 6 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2W2k9vb7tyFVmQ1yEb0P2vCBSeE.jpg",
@@ -5553,71 +5355,87 @@
 "David Cronenberg"
 ]
 },
-"tt0124932": {
-"awards": "Won 1 Primetime Emmy. 49 wins & 89 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/qi4Wdw3Bw0WZaJHjvx0N53jTPsL.jpg",
+"tt0122834": {
+"backdrop": "https://image.tmdb.org/t/p/w780/wZrUquHF7N20jzORTIpWwOm6B9z.jpg",
 "cast": [
-"Elizabeth Vargas",
-"Deborah Roberts",
-"John Quiñones",
-"Diane Sawyer",
-"Cynthia McFadden",
-"Lisa McRee",
-"Martin Bashir",
-"David Muir"
+"Kappei Yamaguchi",
+"Ai Orikasa",
+"Jurota Kosugi",
+"Satomi Korogi",
+"Kenyu Horiuchi",
+"Maria Kawamura",
+"Yuko Mizutani",
+"Kenichi Ogata"
 ],
-"country": "United States",
+"country": "Japan",
 "crew": [
-"Roone Arledge"
+"Mineo Fuji"
 ],
-"ep_runtime": 80,
+"ep_runtime": 25,
 "episodes": {
-"1": 13,
-"2": 20,
-"22": 13,
-"25": 3,
-"26": 5,
-"28": 1,
-"29": 56,
-"30": 59,
-"31": 55,
-"32": 31,
-"33": 0,
-"34": 62,
-"35": 40,
-"36": 58,
-"37": 1,
-"38": 3,
-"39": 3,
-"40": 13,
-"41": 49,
-"42": 44,
-"43": 36,
-"44": 35,
-"45": 26,
-"46": 33,
-"47": 33,
-"48": 35,
-"49": 33,
-"50": 11,
-"8": 1
+"1": 54
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"News",
-"Documentary"
+"Animation",
+"Comedy",
+"Action & Adventure",
+"Kids"
 ],
 "keywords": [
-"news magazine",
-"crime documentary",
-"crime"
+"anime"
 ],
-"lang": "en",
-"plot": "20/20 is an American television newsmagazine that has been broadcast on ABC since June 6, 1978. Created by ABC News executive Roone Arledge, the show was designed similarly to CBS's 60 Minutes but focuses more on human interest stories than international and political subjects. The program's name derives from the \"20/20\" measurement of visual acuity.\n\nThe hour-long program has been a staple on Friday evenings for much of the time since it moved to that timeslot from Thursdays in September 1987, though special editions of the program occasionally air on other nights.",
+"lang": "ja",
+"original": "キャッ党 忍伝 てやんでえ",
+"plot": "The setting is a Japanese looking village named \"Little Tokyo\"  where the Pizza Cats run a pizza fast food business. Little Tokyo is  populated by all kinds of animals. The official governor of the town is  the Emperor, but since he has gone bananas a council takes care of the  well-being of the village. One of the members of this council is called  Seymour \"Big\" Cheese, who secretly wishes to take over control of the  village. The pizza take away restaurant is merely a cover for their true  job... Whenever evil is afoot, the Pizza Cats are launched towards the  danger from the gun-lookalike clock tower that emerges from the top of  their restaurant.",
+"rated": "TV-Y7",
+"seasons": 1,
+"tmdb": "tv/10797",
+"v": 4
+},
+"tt0131160": {
+"backdrop": "https://image.tmdb.org/t/p/w780/8npPz9oiCoff01DrphmFoIRI46y.jpg",
+"cast": [
+"Keiko Toda",
+"Toshiko Fujita",
+"Chika Sakamoto",
+"Yoshito Yasuhara",
+"Tamio Ohki",
+"Hiromi Tsuru"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 36,
+"2": 37
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Action & Adventure",
+"Comedy",
+"Drama",
+"Mystery",
+"Crime"
+],
+"keywords": [
+"sibling relationship",
+"thief",
+"romance",
+"fugitive",
+"based on manga",
+"art thief",
+"shounen",
+"anime",
+"sister sister relationship",
+"three sisters"
+],
+"lang": "ja",
+"original": "キャッツ♥アイ",
+"plot": "Cat's Eye is the most notorious group of art thieves in Japan. No one knows their identities, but for most of Tokyo, the mystery only heightens their allure.",
 "rated": "TV-14",
-"seasons": 29,
-"tmdb": "tv/2035",
-"trailer": "https://www.youtube.com/watch?v=l2fGjZSUtaU",
+"seasons": 2,
+"tmdb": "tv/34114",
 "v": 4
 },
 "tt0133751": {
@@ -5681,6 +5499,54 @@
 "David Wechter",
 "Bruce Kimmel"
 ]
+},
+"tt0134247": {
+"awards": "Won 1 Primetime Emmy. 7 wins & 33 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/brYNyCDlPoSskLhupEYMYulyyOB.jpg",
+"cast": [
+"Keri Russell",
+"Scott Speedman",
+"Tangi Miller",
+"Scott Foley",
+"Amanda Foreman",
+"Greg Grunberg",
+"Amy Jo Johnson",
+"Ian Gomez"
+],
+"country": "United States",
+"crew": [
+"J.J. Abrams",
+"Matt Reeves"
+],
+"ep_runtime": 43,
+"episodes": {
+"1": 22,
+"2": 23,
+"3": 17,
+"4": 22
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama",
+"Soap"
+],
+"keywords": [
+"love triangle",
+"new york city",
+"college",
+"romance",
+"university",
+"young adult",
+"casual"
+],
+"lang": "en",
+"plot": "Felicity Porter, a sensitive and intelligent girl from the San Francisco Bay Area, decides to give up a slot at Stanford University's pre-med program to follow her long time crush to college in New York City. Things get even more complicated when she meets her dorm's resident advisor and they fall in love.",
+"rated": "TV-14",
+"seasons": 4,
+"tagline": "She's about to make the best mistake of her life.",
+"tmdb": "tv/2822",
+"trailer": "https://www.youtube.com/watch?v=WxrHlPOn6RM",
+"v": 4
 },
 "tt0144084": {
 "awards": "7 wins & 11 nominations total",
@@ -5937,54 +5803,6 @@
 "Norio Osada"
 ]
 },
-"tt0159172": {
-"backdrop": "https://image.tmdb.org/t/p/w780/484TQnWzNSm2iGj6XMY66VBDr6g.jpg",
-"cast": [
-"Toru Furuya",
-"Shuichi Ikeda",
-"Hirotaka Suzuoki",
-"Fuyumi Shiraishi",
-"Kiyonobu Suzuki",
-"Toshio Furukawa",
-"Rumiko Ukai",
-"Yo Inoue"
-],
-"country": "Japan",
-"crew": [
-"Yoshiyuki Tomino"
-],
-"ep_runtime": 25,
-"episodes": {
-"1": 43
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Action & Adventure",
-"Drama",
-"Sci-Fi & Fantasy"
-],
-"keywords": [
-"space colony",
-"psychic power",
-"space",
-"mecha",
-"giant robot",
-"robot",
-"anime",
-"real robot",
-"gundam"
-],
-"lang": "ja",
-"original": "機動戦士ガンダム",
-"plot": "What would you do if you suddenly found yourself in the middle of a war? Teenager Amuro Ray sees his life shattered when war comes to his home. During the chaos, Amuro finds himself inside the mobile suit Gundam, the Earth Federation's new secret weapon, and he somehow gets it to work. Amuro and the other refugees flee their homeland on the warship White Base. This group of children and inexperienced soldiers will change the outcome of the war.",
-"rated": "TV-14",
-"seasons": 1,
-"tagline": "Will you be able to survive?",
-"tmdb": "tv/21731",
-"trailer": "https://www.youtube.com/watch?v=JCajy6B0aJw",
-"v": 4
-},
 "tt0160009": {
 "awards": "2 wins & 9 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/dE6xTBdthy3d9GYIIbbndFr4AOD.jpg",
@@ -6174,75 +5992,39 @@
 "Tom Clancy"
 ]
 },
-"tt0169858": {
-"awards": "2 wins total",
-"backdrop": "https://image.tmdb.org/t/p/w780/AfyuI3glMCBDFmNPj9PY6DwbgGp.jpg",
-"bo": {
-"at": "2026-12-21",
-"b": 7500000,
-"o": 1,
-"r": "1997-07-19",
-"u": 2452886,
-"w": 26000000
-},
+"tt0168391": {
+"backdrop": "https://image.tmdb.org/t/p/w780/hrrfBmMgIwq8bj1OKXrC7ekPedJ.jpg",
 "cast": [
-"Megumi Ogata",
-"Megumi Hayashibara",
-"Kotono Mitsuishi",
-"Yuko Miyamura",
-"Fumihiko Tachiki",
-"Miki Nagasawa",
-"Takehito Koyasu",
-"Hiro Yuuki"
+"Masako Nozawa",
+"Kazuyo Aoki",
+"Keiko Han",
+"Ichiro Nagai",
+"Ikuo Nishikawa",
+"Sumiko Shirakawa",
+"Kazuhiko Inoue",
+"Kaoru Kurosu"
 ],
-"collection": {
-"id": 96850,
-"name": "Neon Genesis Evangelion Collection"
-},
 "country": "Japan",
-"crew": [
-"Kazuya Tsurumaki",
-"Hideaki Anno"
-],
-"fetched": "2026-12-21",
+"ep_runtime": 24,
+"episodes": {
+"1": 49
+},
+"fetched": "2026-12-28",
 "g": [
 "Animation",
-"Science Fiction",
-"Drama",
-"Fantasy",
-"Action",
-"Horror"
+"Action & Adventure",
+"Drama"
 ],
 "keywords": [
-"philosophy",
-"insanity",
-"post-apocalyptic future",
-"futuristic",
-"end of the world",
-"mecha",
-"avant-garde",
-"meaningless existence",
-"rebirth",
-"anime",
-"psychological terror",
-"anxious"
+"world masterpiece theater"
 ],
 "lang": "ja",
-"original": "新世紀エヴァンゲリオン劇場版 Air／まごころを、君に",
-"plot": "SEELE orders an all-out attack on NERV, aiming to destroy the Evas before Gendo can advance his own plans for the Human Instrumentality Project. Shinji is pushed to the limits of his sanity as he is forced to decide the fate of humanity.",
-"rated": "TV-MA",
-"rel_v": 1,
-"released": "1997-07-19",
-"rt": "92%",
-"runtime": 87,
-"tagline": "The fate of destruction is also the joy of rebirth.",
-"tmdb": "movie/18491",
-"trailer": "https://www.youtube.com/watch?v=J8t48KMGCo4",
-"us_rel": "2024-03-17",
-"v": 4,
-"writers": [
-"Hideaki Anno"
-]
+"original": "トム・ソーヤーの冒険",
+"plot": "Tom Sawyer is a young boy growing up along the Mississippi River in the mid 1800s. Along with his best friend Huckleberry Finn, he spends his days ditching school, fishing, climbing trees and having adventures.",
+"rated": "NR",
+"seasons": 1,
+"tmdb": "tv/43513",
+"v": 4
 },
 "tt0175142": {
 "awards": "7 wins & 7 nominations total",
@@ -6481,56 +6263,6 @@
 "Scott Rosenberg"
 ]
 },
-"tt0187636": {
-"awards": "Nominated for 1 Primetime Emmy. 12 wins & 29 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/uo4wPlubpUwjlLm39PF8BxXCqLm.jpg",
-"cast": [
-"Ben Browder",
-"Claudia Black",
-"Anthony Simcoe",
-"Lani John Tupu",
-"Jonathan Hardy",
-"Gigi Edgley",
-"Wayne Pygram",
-"Virginia Hey"
-],
-"country": "Australia",
-"crew": [
-"Rockne S. O'Bannon"
-],
-"ep_runtime": 60,
-"episodes": {
-"1": 22,
-"2": 22,
-"3": 22,
-"4": 22
-},
-"fetched": "2026-12-21",
-"g": [
-"Sci-Fi & Fantasy",
-"Action & Adventure",
-"Drama"
-],
-"keywords": [
-"spacecraft",
-"wormhole",
-"space travel",
-"space",
-"alien",
-"farscape",
-"alien race",
-"distant  planet",
-"distant galaxy"
-],
-"lang": "en",
-"plot": "A freak accident during an experimental space mission catapults Astronaut John Crichton across a thousand galaxies to an alien battlefield.",
-"rated": "TV-14",
-"seasons": 4,
-"tagline": "My name is John Crichton, an astronaut.  I'm just looking for a way home.",
-"tmdb": "tv/4271",
-"trailer": "https://www.youtube.com/watch?v=IvGmRULJ4R8",
-"v": 4
-},
 "tt0209958": {
 "awards": "Nominated for 1 Oscar. 9 wins & 29 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/iFJ7GEIjIysbEJ36TohH28x6Nyu.jpg",
@@ -6653,106 +6385,58 @@
 "Eugene Levy"
 ]
 },
-"tt0235917": {
-"awards": "11 wins & 46 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/4EvgShbukpyeLBu0BKYNCyQi27y.jpg",
+"tt0221735": {
+"backdrop": "https://image.tmdb.org/t/p/w780/w6a3S1E5p3UfFcP3jkieXlAY5mz.jpg",
 "cast": [
-"Caitlin Sanchez",
-"Kathleen Herles",
-"Marc Weiner",
-"Ashley Flemming",
-"Jose Zelaya",
-"Jacob Medrano",
-"Alexandria Suarez",
-"Fatima Ptacek"
+"Sakura Tange",
+"Junko Iwao",
+"Motoko Kumai",
+"Aya Hisakawa",
+"Emi Shinohara",
+"Hideyuki Tanaka",
+"Masaya Onosaka",
+"Megumi Ogata"
 ],
-"country": "United States",
+"country": "Japan",
 "crew": [
-"Valerie Walsh",
-"Eric Weiner",
-"Chris Gifford"
+"Mokona Apapa",
+"Clamp",
+"Satsuki Igarashi"
 ],
-"ep_runtime": 30,
+"ep_runtime": 25,
 "episodes": {
-"1": 25,
-"2": 26,
-"3": 21,
-"4": 27,
-"5": 22,
-"6": 18,
-"7": 19,
-"8": 20
+"1": 35,
+"2": 11,
+"3": 24,
+"4": 22
 },
-"fetched": "2026-12-21",
-"g": [
-"Action & Adventure",
-"Animation",
-"Family",
-"Kids"
-],
-"keywords": [
-"anthropomorphism",
-"little girl",
-"educational",
-"explorer",
-"quest",
-"mystical land"
-],
-"lang": "en",
-"plot": "A young girl named Dora goes on adventures with her red boot-wearing monkey named Boots.",
-"rated": "TV-Y",
-"seasons": 8,
-"tmdb": "tv/79",
-"v": 4
-},
-"tt0235918": {
-"awards": "Won 1 Primetime Emmy. 16 wins & 48 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/pDT10nmEBz9RYCV0chJLniLfT5D.jpg",
-"cast": [
-"Tara Strong",
-"Susanne Blakeslee",
-"Daran Norris",
-"Carlos Alazraqui",
-"Jim Ward",
-"Gary LeRoi Gray",
-"Grey DeLisle",
-"Maddie Taylor"
-],
-"country": "Canada",
-"crew": [
-"Butch Hartman"
-],
-"ep_runtime": 12,
-"episodes": {
-"1": 12,
-"10": 37,
-"2": 29,
-"3": 29,
-"4": 21,
-"5": 34,
-"6": 18,
-"7": 27,
-"8": 18,
-"9": 43
-},
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
 "Animation",
-"Comedy",
 "Sci-Fi & Fantasy",
-"Kids"
+"Action & Adventure"
 ],
 "keywords": [
 "magic",
-"fairy",
-"wish"
+"friendship",
+"elementary school",
+"based on comic",
+"romance",
+"coming of age",
+"school",
+"based on manga",
+"school life",
+"shoujo",
+"card",
+"anime"
 ],
-"lang": "en",
-"plot": "The zany, fast-paced adventures of a 10-year-old boy and his fairy godparents, who inadvertently create havoc as they grant wishes for their pint-sized charge.",
-"rated": "TV-Y7",
-"seasons": 10,
-"tmdb": "tv/4630",
-"trailer": "https://www.youtube.com/watch?v=no8vgXg_rlw",
+"lang": "ja",
+"original": "カードキャプターさくら",
+"plot": "Sakura Kinomoto, an elementary school student who discovers that she possesses magical powers after accidentally freeing a set of magical cards from the book they had been sealed in for years. She is then tasked with retrieving those cards in order to avoid an unknown catastrophe from befalling the world.",
+"rated": "TV-Y7-FV",
+"seasons": 4,
+"tmdb": "tv/35790",
+"trailer": "https://www.youtube.com/watch?v=luM4oGFSpT8",
 "v": 4
 },
 "tt0247745": {
@@ -7131,46 +6815,43 @@
 "Robert Mark Kamen"
 ]
 },
-"tt0280277": {
-"backdrop": "https://image.tmdb.org/t/p/w780/b5c4ZWXOTcXD8RV7OoZb8HjIJ1i.jpg",
+"tt0274839": {
+"awards": "1 win total",
+"backdrop": "https://image.tmdb.org/t/p/w780/fcKuYJGQdI8E0Pec4PJUGILKXWe.jpg",
 "cast": [
-"Rowan Atkinson",
-"Sally Grace",
-"Matilda Ziegler",
-"Jon Glover",
-"Michael Roberts",
-"Gary Martin",
-"Enn Reitel",
-"Sonja Ball"
+"Felix Wong Yat-wah",
+"Barbara Yung",
+"Michael Miu Kiu-wai",
+"Sharon Yeung",
+"Danny Lau Dan",
+"Yeung Chak-lam",
+"Kenneth Tsang",
+"Chun Wong"
 ],
-"country": "United Kingdom",
+"country": "Hong Kong SAR China",
 "crew": [
-"Richard Curtis",
-"Rowan Atkinson"
+"Johnnie To"
 ],
-"ep_runtime": 11,
+"ep_runtime": 42,
 "episodes": {
-"1": 18,
-"2": 16,
-"3": 18,
-"4": 52,
-"5": 26,
-"6": 26,
-"7": 26
+"1": 19,
+"2": 20,
+"3": 20
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Kids",
-"Animation",
-"Comedy",
-"Family"
+"Drama",
+"Action & Adventure"
 ],
-"lang": "en",
-"plot": "The animated daily trials and tribulations of clueless yet clever loner Mr Bean (aided by his best friend Teddy of course!) as he stumbles from one mishap to the next, always finding complex solutions to the simplest of problems.",
-"rated": "TV-Y",
-"seasons": 7,
-"tmdb": "tv/2530",
-"trailer": "https://www.youtube.com/watch?v=RYBfHE5xfvU",
+"keywords": [
+"martial arts",
+"wuxia"
+],
+"lang": "cn",
+"original": "射鵰英雄傳",
+"plot": "The Legend of the Condor Heroes is a Hong Kong television series adapted from Louis Cha's novel of the same title. It was first broadcast on TVB Jade in Hong Kong in 1983. The 59 episodes long series is divided into three parts. This 1983 version is considered by many to be a classic television adaptation of the novel and features the breakthrough role of Barbara Yung, who played Huang Rong.",
+"seasons": 3,
+"tmdb": "tv/104",
 "v": 4
 },
 "tt0280665": {
@@ -7296,6 +6977,50 @@
 "Julian Fellowes"
 ]
 },
+"tt0285368": {
+"backdrop": "https://image.tmdb.org/t/p/w780/eAQKaLrdlfGk6yiILuCWIGUTaL0.jpg",
+"cast": [
+"Tomoko Kawakami",
+"Kotono Mitsuishi",
+"Kumi Sakuma",
+"Kurumi Mamiya",
+"Makoto Tsumura",
+"Takako Honda",
+"Ryusei Nakao",
+"Takehiro Murozono"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 19
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Comedy",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"japan",
+"elementary school",
+"paranormal",
+"based on children's book",
+"ghost",
+"talking cat",
+"youkai",
+"anime",
+"child protagonist",
+"horror"
+],
+"lang": "ja",
+"original": "学校の怪談",
+"plot": "When nearby construction disturbs a spiritual resting place, its disgruntled denizens do what any supernatural beings would do after a rude awakening: they terrorize the local school. And that means it’s up to a scruffy band of young ghostbusters to expel their satanic schoolmates before everyone gets sent to permanent detention! So join Satsuki, her crybaby brother, the resident class stud, the school nerd and \"physical researcher,\" a born-again beauty, and a resentful, demon-possessed cat in the funniest, scariest school you’ve ever enrolled in.",
+"rated": "TV-MA",
+"seasons": 1,
+"tmdb": "tv/35466",
+"trailer": "https://www.youtube.com/watch?v=c8JRb3-W8uQ",
+"v": 4
+},
 "tt0286112": {
 "awards": "12 wins & 20 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/lMRX4cLx4hxYth3iQ96c0E1RHGB.jpg",
@@ -7420,6 +7145,50 @@
 "Sadayuki Murai"
 ]
 },
+"tt0295080": {
+"backdrop": "https://image.tmdb.org/t/p/w780/rRoqRhFoUGUoCXSdxDjplML2SSK.jpg",
+"cast": [
+"Makoto Tsumura",
+"Masako Nozawa",
+"Fumiko Orikasa",
+"Yuka Imai",
+"Mayumi Yamaguchi",
+"Aoi Tada",
+"Tomoko Kaneda",
+"Yoko Asada"
+],
+"country": "Japan",
+"crew": [
+"Akiyoshi Hongo"
+],
+"ep_runtime": 25,
+"episodes": {
+"1": 51
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Action & Adventure",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"based on toy",
+"creature",
+"parallel world",
+"anime",
+"proxy battle",
+"eldritch",
+"adventure"
+],
+"lang": "ja",
+"original": "デジモンテイマーズ",
+"plot": "Takato, Ruki, and Lee are children who have, by fate, received real Digimon, unlike the imaginary ones in the card game they play. Each of the children, or Digimon Tamers, have their different views on how Digimon should be treated. But when other Digimon begin to appear around Japan, they must put aside their differences to fend off the digital intruders.",
+"rated": "TV-Y7",
+"seasons": 1,
+"tmdb": "tv/9302",
+"trailer": "https://www.youtube.com/watch?v=S2gE1OCpqgE",
+"v": 4
+},
 "tt0305206": {
 "awards": "Nominated for 1 Oscar. 31 wins & 50 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/51Q6Wyadho2zmOe8yCOdAWDpdGm.jpg",
@@ -7483,6 +7252,52 @@
 "Harvey Pekar",
 "Joyce Brabner"
 ]
+},
+"tt0309226": {
+"backdrop": "https://image.tmdb.org/t/p/w780/iwnopbQ7ryRignptbjGFWVvzBYk.jpg",
+"cast": [
+"Michiko Neya",
+"Hideki Tasaka",
+"Yuu Asakawa",
+"Tomokazu Seki",
+"Megumi Toyoguchi",
+"Hisako Kyoda",
+"Hiroyuki Yoshino",
+"Yumi Kakazu"
+],
+"country": "Japan",
+"crew": [
+"Takeshi Mori"
+],
+"ep_runtime": 25,
+"episodes": {
+"1": 13,
+"2": 13
+},
+"fetched": "2026-12-28",
+"g": [
+"Action & Adventure",
+"Animation",
+"Comedy"
+],
+"keywords": [
+"space war",
+"space",
+"mecha",
+"ecchi",
+"anime",
+"spaceship",
+"comedy"
+],
+"lang": "ja",
+"original": "ヴァンドレッド",
+"plot": "Hibiki Tokai, a male third-class laborer from Taraak, ends up stuck on a battleship after a botched attempt at stealing a robot. When female pirates capture the Taraakian Vanguard, things don't look like they could get any worse.",
+"rated": "TV-14",
+"seasons": 2,
+"tagline": "If the enemy doesn't kill them, their hormones will!",
+"tmdb": "tv/8863",
+"trailer": "https://www.youtube.com/watch?v=kN9TD_Txy2k",
+"v": 4
 },
 "tt0316654": {
 "awards": "Won 1 Oscar. 25 wins & 60 nominations total",
@@ -7550,48 +7365,46 @@
 "Alvin Sargent"
 ]
 },
-"tt0318252": {
-"awards": "1 win & 1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/gTUHsbKX20VAx9YJKEMWBD7prrH.jpg",
+"tt0316975": {
+"backdrop": "https://image.tmdb.org/t/p/w780/nPM1BXYKyVwxBvdBGDAfBsF1ygf.jpg",
 "cast": [
-"Forest Whitaker",
-"June B. Wilde",
-"Eriq La Salle",
-"Marisol Nichols",
-"Usher",
-"Claudette Mink",
-"Christopher McDonald",
-"Cloris Leachman"
+"Junko Takeuchi",
+"Hiroshi Kamiya",
+"Sawa Ishige",
+"Michael Shitanda",
+"Kenichi Suzumura",
+"Kumiko Watanabe",
+"Kazuko Sugiyama",
+"Masami Kikuchi"
 ],
-"country": "United States",
+"country": "Japan",
 "crew": [
-"Rod Serling"
+"Akiyoshi Hongo"
 ],
-"ep_runtime": 21,
+"ep_runtime": 23,
 "episodes": {
-"1": 43
+"1": 50
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Sci-Fi & Fantasy",
-"Mystery",
-"Drama"
+"Animation",
+"Action & Adventure",
+"Sci-Fi & Fantasy"
 ],
 "keywords": [
-"anthology",
-"surrealism",
-"paranormal phenomena",
-"psychotronic",
-"horror anthology",
-"supernatural power",
-"horror"
+"train",
+"creature",
+"parallel world",
+"anime",
+"isekai"
 ],
-"lang": "en",
-"plot": "A 2002 revival of Rod Serling's 1950/60s television series, The Twilight Zone, with actor Forest Whitaker assuming Serling's role as narrator and on-screen host.",
-"rated": "TV-14",
+"lang": "ja",
+"original": "デジモンフロンティア",
+"plot": "Five children receive strange messages on their cell phones that lead them to a train that takes them to the Digital World, a strange world filled with bizarre creatures called Digimon. These children have been sent there to stop an evil Digimon named Cherubimon from completely annihilating the planet of all its inhabitants. In order to accomplish this, the five children must locate their \"spirits\", which will evolve them into the Legendary Warrior Digimon. Unfortunately for them Cherubimon has ordered his servants to stop the kids from finishing the mission; eventually the children will have to fight Cherubimon's forces in order to save the planet.",
+"rated": "TV-Y7",
 "seasons": 1,
-"tagline": "Check your reality at the door.",
-"tmdb": "tv/16399",
+"tmdb": "tv/8991",
+"trailer": "https://www.youtube.com/watch?v=3V8BXsR9T4c",
 "v": 4
 },
 "tt0320808": {
@@ -7693,6 +7506,52 @@
 "James Coyne",
 "Rand Ravich"
 ]
+},
+"tt0328733": {
+"backdrop": "https://image.tmdb.org/t/p/w780/9feA6Kd1G456nq2XrDqpDQpFlcG.jpg",
+"cast": [
+"Motoko Kumai",
+"Kiyu Morita",
+"Daisuke Namikawa",
+"Urara Takano",
+"Chikao Ohtsuka",
+"Hiroshi Kamiya",
+"Kazuyuki Ishikawa",
+"Kaori Saiki"
+],
+"country": "Japan",
+"ep_runtime": 23,
+"episodes": {
+"1": 51,
+"2": 51,
+"3": 52
+},
+"fetched": "2026-12-28",
+"g": [
+"Kids",
+"Action & Adventure",
+"Animation",
+"Sci-Fi & Fantasy",
+"Comedy"
+],
+"keywords": [
+"competition",
+"based on toy",
+"tournament",
+"shounen",
+"anime",
+"proxy battle",
+"beyblade",
+"spinning-tops"
+],
+"lang": "ja",
+"original": "爆転シュートベイブレード",
+"plot": "Thirteen-year-old Takao Kinomiya (Tyson Granger), along with his fellow teammates, Kai Hiwatari, Max Mizuhura (Max Tate), and Rei Kon (Ray Kon), strive to become the greatest Beybladers in the world. With the technical help of the team's resident genius, Kyoujyu (Kenny), and with the powerful strength of their BitBeasts, the Bladebreakers armed with their Beys attempt to reach their goal.",
+"rated": "TV-Y7",
+"seasons": 3,
+"tmdb": "tv/54728",
+"trailer": "https://www.youtube.com/watch?v=PvylPqGGXcA",
+"v": 4
 },
 "tt0331953": {
 "backdrop": "https://image.tmdb.org/t/p/w780/6Mh45I2bE4uEjy19Jk45THEmLd0.jpg",
@@ -7981,50 +7840,91 @@
 "Quentin Tarantino"
 ]
 },
-"tt0367367": {
-"awards": "3 wins & 6 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/TA1KW3JyEENbKabqlAx76Xe47h.jpg",
+"tt0366005": {
+"awards": "2 wins & 5 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/lnHFty7PsAnizaNjb509Kps6qeP.jpg",
 "cast": [
-"Kay Hawtrey",
-"Julie Lemieux",
-"Katie Griffin",
-"Joan Cusack",
-"Rebecca Peters",
-"Tyler Stevenson",
-"Billy Rosemberg",
-"Gavin MacIver-Wright"
+"David Kaufman",
+"Grey DeLisle",
+"Rickey D'Shon Collins",
+"Colleen O'Shaughnessey",
+"Rob Paulsen",
+"Kath Soucie",
+"Ron Perlman",
+"Maria Canals-Barrera"
 ],
-"country": "Canada",
+"country": "United States",
 "crew": [
-"Rosemary Wells"
+"Butch Hartman"
 ],
-"ep_runtime": 30,
+"ep_runtime": 22,
 "episodes": {
-"1": 39,
-"2": 39,
-"3": 42,
-"4": 39,
-"5": 87,
-"6": 50,
-"7": 50
+"1": 20,
+"2": 17,
+"3": 12
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Kids",
 "Animation",
-"Comedy"
+"Comedy",
+"Sci-Fi & Fantasy",
+"Action & Adventure"
 ],
 "keywords": [
-"based on children's book",
-"educational",
-"cartoon rabbit"
+"supernatural",
+"high school",
+"super power",
+"ghost",
+"teen superhero"
 ],
 "lang": "en",
-"plot": "Meet two funny bunny siblings, the energetic and mischievous Max, and the patient, smart and goal-oriented Ruby. The show models empowering messages by showing Max and Ruby playing together and resolving their differences respectfully and supportively.",
-"rated": "TV-Y",
-"seasons": 7,
-"tmdb": "tv/11982",
-"trailer": "https://www.youtube.com/watch?v=DVEqnUiNuvY",
+"plot": "Danny Fenton was once your typical kid until he accidentally blew up his parents' laboratory and became ghost-hunting superhero Danny Phantom. Now half-ghost, Danny's picked up paranormal powers, but only his sister, Jazz, and best friends, Samantha and Tucker, know his secret. Danny's busy fighting ghosts, saving Casper High and hiding his new identity all while trying to graduate.",
+"rated": "TV-Y7-FV",
+"seasons": 3,
+"tmdb": "tv/2309",
+"trailer": "https://www.youtube.com/watch?v=2djx83-4XNQ",
+"v": 4
+},
+"tt0366848": {
+"backdrop": "https://image.tmdb.org/t/p/w780/gI1szNP0CgP1T6ocY4X6tV6YPa4.jpg",
+"cast": [
+"Kikuko Inoue",
+"Soichiro Hoshi",
+"Ayako Kawasumi",
+"Mitsuo Iwata",
+"Sayaka Ohara",
+"Yumi Takada",
+"Satomi Korogi",
+"Tomoko Kaneda"
+],
+"country": "Japan",
+"ep_runtime": 22,
+"episodes": {
+"1": 12
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Comedy",
+"Drama"
+],
+"keywords": [
+"love triangle",
+"high school",
+"alien",
+"teacher student relationship",
+"high school teacher",
+"anime",
+"japanese high school",
+"nagano, japan"
+],
+"lang": "ja",
+"original": "おねがい☆ティーチャー",
+"plot": "Kusanagi Kei, a high-school student living with his aunt and uncle, has an encounter with a female alien. This alien is revealed to be a new teacher at his school. Later, he is forced to marry this alien to preserve her secrets. From there, various romantically-inclined problems crop up repeatedly.",
+"rated": "TV-MA",
+"seasons": 1,
+"tmdb": "tv/19780",
+"trailer": "https://www.youtube.com/watch?v=edAOr7fhjAI",
 "v": 4
 },
 "tt0367478": {
@@ -8078,54 +7978,6 @@
 "Kristina Hamilton-Grobler",
 "Philippe Martinez"
 ]
-},
-"tt0373474": {
-"awards": "1 win & 5 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/q3d36UDKGDoq4m2SR9uQwOMpVYs.jpg",
-"cast": [
-"Caterina Scorsone",
-"Vivica A. Fox",
-"Mark Consuelos",
-"Dean McDermott",
-"Gloria Reuben",
-"Justina Machado",
-"Aaron Ashmore",
-"Martin Roach"
-],
-"country": "United States",
-"crew": [
-"Glenn Davis",
-"William Laurin"
-],
-"ep_runtime": 45,
-"episodes": {
-"1": 18,
-"2": 18,
-"3": 19
-},
-"fetched": "2026-12-21",
-"g": [
-"Action & Adventure",
-"Drama",
-"Mystery",
-"Crime"
-],
-"keywords": [
-"washington dc, usa",
-"fbi",
-"psychic power",
-"vision",
-"missing person",
-"criminal consultant"
-],
-"lang": "en",
-"plot": "Jess Mastriani was a normal person who only wanted to take over her parents' restaurant in Indiana. But that changed when she was hit by lightning. After that she began seeing visions of missing people. Jess decides to use her newfound ability to be a consultant to the FBI, helping locate missing individuals. Eventually, she is hired by the bureau full-time and trained to become an agent, but her by-the-book nature sometimes clashes with the personality of her partner. Jess and her colleagues work out of the FBI's Washington, D.C., office.",
-"rated": "TV-14",
-"seasons": 3,
-"tagline": "Common sense. Sixth sense. Together they're the FBI's newest team",
-"tmdb": "tv/45388",
-"trailer": "https://www.youtube.com/watch?v=Ek3gvaXB8hU",
-"v": 4
 },
 "tt0381061": {
 "awards": "Won 1 BAFTA Award. 28 wins & 44 nominations total",
@@ -8371,6 +8223,54 @@
 "Jason Smilovic"
 ]
 },
+"tt0426711": {
+"awards": "1 win total",
+"backdrop": "https://image.tmdb.org/t/p/w780/bu0qFo9cD6AQ69KtTZoCypPKTny.jpg",
+"cast": [
+"Tomoko Kawakami",
+"Susumu Chiba",
+"Sanae Kobayashi",
+"Yumi Kakazu",
+"Makoto Tsumura",
+"Kentaro Ito",
+"Yuu Asakawa",
+"Mayumi Asano"
+],
+"country": "Japan",
+"ep_runtime": 23,
+"episodes": {
+"1": 30,
+"2": 30,
+"3": 15
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"competition",
+"friendship",
+"rivalry",
+"board game",
+"coming of age",
+"based on manga",
+"go",
+"personal growth",
+"yurei",
+"shounen",
+"anime",
+"student mentor relationship"
+],
+"lang": "ja",
+"original": "ヒカルの碁",
+"plot": "Hikaru Shindo is like any sixth-grader in Japan: a pretty normal kid with a two-tone head of hair and a penchant for antics. His life completely changes when he finds an old bloodstained go board in his grandfather's attic. The ghost of an ancient go master named Fujiwara-no-Sai was trapped in the board and soon becomes a part of Hikaru's consciousness. Together Hikaru and Sai make an unstoppable go-playing team!",
+"rated": "TV-G",
+"seasons": 3,
+"tmdb": "tv/30982",
+"trailer": "https://www.youtube.com/watch?v=UwBTjSMCUYo",
+"v": 4
+},
 "tt0427340": {
 "awards": "6 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/5MUMB3aPEPEQPCIAaygXFUTWE9Y.jpg",
@@ -8558,285 +8458,95 @@
 "Kevin Munroe"
 ]
 },
-"tt0475900": {
-"awards": "Won 2 Primetime Emmys. 4 wins & 16 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/fjeZd3szLaqfSLrYcEobubhNVTz.jpg",
+"tt0456785": {
+"awards": "2 wins total",
+"backdrop": "https://image.tmdb.org/t/p/w780/b6lZg69n0pejkK6LTGIcCqEGFns.jpg",
 "cast": [
-"Anthony Bourdain",
-"Bill Murray",
-"Michael Ruhlman",
-"Zach Zamboni",
-"Zamir Gotta",
-"Gastón Acurio",
-"Martin Picard",
-"Miguel Cotto"
+"Zhou Jie",
+"Wen Haibo",
+"Liu Fang",
+"Zhao Minfen",
+"Wang Yan",
+"Zhao Wei",
+"Ruby Lin",
+"Alec Su You-peng"
 ],
-"country": "United States",
+"country": "Taiwan",
+"crew": [
+"Chiung Yao"
+],
 "ep_runtime": 45,
 "episodes": {
-"1": 9,
-"2": 13,
-"3": 15,
-"4": 20,
-"5": 20,
-"6": 26,
-"7": 16,
-"8": 18
+"1": 24,
+"2": 48,
+"3": 40
 },
-"fetched": "2026-12-21",
-"g": [
-"Documentary",
-"Talk",
-"Reality"
-],
-"keywords": [
-"culinary arts",
-"travel show",
-"food culture"
-],
-"lang": "en",
-"plot": "Anthony Bourdain uncovers the best cuisine across the world. At each location, Tony dives headfirst into life's colorful and rich pageant, bringing his intellectual curiosity, empathy, wit and boundless appetite.",
-"rated": "TV-PG",
-"seasons": 8,
-"tmdb": "tv/4533",
-"trailer": "https://www.youtube.com/watch?v=Ag6NEedrHDM",
-"v": 4
-},
-"tt0477347": {
-"awards": "2 wins & 8 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/1ZVlzOBYCggLzvVYHK7Im6LohjC.jpg",
-"bo": {
-"at": "2026-12-21",
-"b": 110000000,
-"o": 1,
-"r": "2006-12-20",
-"u": 250863268,
-"w": 574480841
-},
-"cast": [
-"Ben Stiller",
-"Carla Gugino",
-"Dick Van Dyke",
-"Mickey Rooney",
-"Bill Cobbs",
-"Jake Cherry",
-"Ricky Gervais",
-"Robin Williams"
-],
-"collection": {
-"id": 85943,
-"name": "Night at the Museum Collection"
-},
-"country": "United States",
-"crew": [
-"Shawn Levy"
-],
-"fetched": "2026-12-21",
-"g": [
-"Fantasy",
-"Family",
-"Comedy"
-],
-"keywords": [
-"night shift",
-"skeleton",
-"chaos",
-"maya civilization",
-"museum",
-"genghis khan",
-"natural history",
-"dinosaur",
-"based on children's book",
-"magical object",
-"security guard",
-"aftercreditsstinger"
-],
-"lang": "en",
-"mc": "48",
-"plot": "Chaos reigns at the natural history museum when night watchman Larry Daley accidentally stirs up an ancient curse, awakening Attila the Hun, an army of gladiators, a Tyrannosaurus rex and other exhibits.",
-"rated": "PG",
-"rel_v": 1,
-"released": "2006-12-20",
-"rt": "42%",
-"runtime": 108,
-"tagline": "Where history comes to life.",
-"tmdb": "movie/1593",
-"trailer": "https://www.youtube.com/watch?v=Ltba1_-tRT4",
-"us_rel": "2006-12-21",
-"v": 4,
-"writers": [
-"Thomas Lennon",
-"Robert Ben Garant",
-"Milan Trenc"
-]
-},
-"tt0773264": {
-"awards": "20 wins & 17 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/4bzSEBjVb3QwPaJ39Rp2gmH9Bug.jpg",
-"cast": [
-"LaVan Davis",
-"Cassi Davis",
-"Allen Payne",
-"Doc Shaw",
-"Lance Gross",
-"Keshia Knight Pulliam",
-"China Anne McClain",
-"Demetria McKinney"
-],
-"country": "United States",
-"crew": [
-"Tyler Perry"
-],
-"ep_runtime": 25,
-"episodes": {
-"1": 55,
-"10": 22,
-"11": 22,
-"12": 22,
-"13": 19,
-"15": 20,
-"2": 25,
-"3": 25,
-"4": 25,
-"5": 26,
-"6": 46,
-"7": 82,
-"8": 25,
-"9": 22
-},
-"fetched": "2026-12-21",
-"g": [
-"Comedy"
-],
-"keywords": [
-"dysfunctional family",
-"generation gap",
-"sitcom",
-"atlanta, georgia",
-"multigenerational",
-"black family"
-],
-"lang": "en",
-"plot": "A multigenerational, working-class family experience life's struggles with faith, love and, most importantly, humor. Curtis, aka 'Pops', the uncle and head of the household, has house and home turned upside down when an unexpected event forces his nephew, CJ, and CJ’s kids to move in, putting three generations under one roof. This chaotic living situation takes its toll on cranky Pops, who is reluctant to have his routine disturbed. In addition to CJ’s family, Pops and Ella’s son, Calvin, a wise-cracking, broke college student, hangs out at home, making it impossible for any peace and quiet. It soon becomes evident just how wide the gap is, as the family tries to find a way to coexist through all of life’s hilarious ups and downs.",
-"rated": "TV-PG",
-"seasons": 14,
-"tmdb": "tv/3690",
-"v": 4
-},
-"tt0780504": {
-"awards": "Nominated for 1 Oscar. 79 wins & 180 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/hoyAALgfmjMEK7O1wZ4r8wT91RP.jpg",
-"bo": {
-"at": "2026-12-21",
-"b": 15000000,
-"o": 1,
-"r": "2011-09-15",
-"u": 35061555,
-"w": 79713640
-},
-"cast": [
-"Ryan Gosling",
-"Carey Mulligan",
-"Bryan Cranston",
-"Albert Brooks",
-"Oscar Isaac",
-"Christina Hendricks",
-"Ron Perlman",
-"Kaden Leos"
-],
-"country": "United States",
-"crew": [
-"Nicolas Winding Refn"
-],
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
 "Drama",
-"Thriller",
-"Crime"
+"Comedy"
 ],
 "keywords": [
-"robbery",
-"car mechanic",
-"stuntman",
-"beaten to death",
-"revenge",
-"organized crime",
-"neighbor",
-"police chase",
-"los angeles, california",
-"brutality",
-"jacket",
-"scorpion"
+"friendship",
+"romance",
+"18th century",
+"power of love",
+"qing dynasty"
 ],
-"lang": "en",
-"mc": "79",
-"plot": "A skilled Hollywood stuntman moonlights as a getaway driver for criminals while maintaining an icy exterior. He gradually warms up to his neighbor Irene and her young son, Benicio. When Irene's husband is released from prison, he enlists the stuntman's help in a million-dollar heist that goes horribly wrong, putting their lives in danger.",
-"rated": "R",
-"rel_v": 1,
-"released": "2011-09-15",
-"rt": "93%",
-"runtime": 100,
-"tagline": "There are no clean getaways.",
-"tmdb": "movie/64690",
-"trailer": "https://www.youtube.com/watch?v=inTc4Q_gEWQ",
-"us_rel": "2011-09-16",
-"v": 4,
-"writers": [
-"Hossein Amini",
-"James Sallis"
-]
+"lang": "zh",
+"original": "还珠格格",
+"plot": "Centers around the legend of Princess Huanzhu during the reign of the Qianlong Emperor of the Qing Dynasty.",
+"rated": "NR",
+"seasons": 3,
+"tmdb": "tv/4285",
+"trailer": "https://www.youtube.com/watch?v=nvhe8a2dEh8",
+"v": 4
 },
-"tt0805418": {
-"awards": "6 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/uuNDwpF7TdprXomi5h2psszOABx.jpg",
+"tt0493334": {
+"backdrop": "https://image.tmdb.org/t/p/w780/1cKV1MXj1D9NJBXS1zlmkEYqGgY.jpg",
 "cast": [
-"John Torode",
-"Gregg Wallace",
-"India Fisher",
-"Anna Haugh",
-"Grace Dent",
-"Jimi Famurewa",
-"William Sitwell",
-"Jay Rayner"
+"KENN",
+"Masami Suzuki",
+"Kappei Yamaguchi",
+"Sanae Kobayashi",
+"Taiki Matsuno",
+"Takeshi Maeda",
+"Irie Kanako",
+"Koji Yusa"
 ],
-"country": "United Kingdom",
-"ep_runtime": 59,
+"country": "Japan",
+"crew": [
+"Kazuki Takahashi"
+],
+"ep_runtime": 21,
 "episodes": {
-"1": 30,
-"10": 24,
-"11": 24,
-"12": 25,
-"13": 25,
-"14": 25,
-"15": 24,
-"16": 24,
-"17": 18,
-"18": 21,
-"19": 24,
-"2": 40,
-"20": 24,
-"21": 24,
-"22": 21,
-"3": 40,
-"4": 32,
-"5": 32,
-"6": 23,
-"7": 15,
-"8": 15,
-"9": 23
+"1": 180
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Reality"
+"Animation",
+"Comedy",
+"Action & Adventure",
+"Sci-Fi & Fantasy",
+"Family"
 ],
 "keywords": [
-"game show"
+"monster",
+"card game",
+"high school",
+"sequel",
+"evil spirit",
+"card",
+"shounen",
+"anime"
 ],
-"lang": "en",
-"plot": "Into the kitchen and under the spotlight. Amateur cooks duel it out for the right to be called the MasterChef UK Champion. Initially named Masterchef Goes Large, the series changed its name to Masterchef in 2008.",
-"seasons": 22,
-"tmdb": "tv/25992",
-"trailer": "https://www.youtube.com/watch?v=9QyYu-vcFPA",
+"lang": "ja",
+"original": "遊戯王デュエルモンスターズＧＸ",
+"plot": "Ten years after the Ceremonial Battle, a teenage boy named Judai Yuuki (Jaden Yuki) heads off in order to join the Duel Academia (Duel Academy) located on a remote island off the coast of Japan. There he meets his fellow students and gains a few friends, along with a few enemies. Judai is put into the lowest rank of Osiris Red (Slifer Red), but he continues to test his skills against the students and faculty to prove his worth as a Duelist and earn the respect of everyone around him.",
+"rated": "TV-PG",
+"seasons": 1,
+"tmdb": "tv/12536",
+"trailer": "https://www.youtube.com/watch?v=bDfgAKPrfq8",
 "v": 4
 },
 "tt0811080": {
@@ -8904,99 +8614,47 @@
 "Lana Wachowski"
 ]
 },
-"tt0816407": {
-"awards": "2 wins total",
-"backdrop": "https://image.tmdb.org/t/p/w780/gDlx60iOCQjTLH53ybjAPOUyVIp.jpg",
+"tt0816397": {
+"backdrop": "https://image.tmdb.org/t/p/w780/77TdSJAkYelWhEeBEZ8pR3Ns6To.jpg",
 "cast": [
-"Tomokazu Sugita",
-"Aya Hirano",
-"Minori Chihara",
-"Yuko Goto",
-"Daisuke Ono",
-"Sayaka Aoki",
-"Minoru Shiraishi",
-"Megumi Matsumoto"
+"Maaya Sakamoto",
+"Mamoru Miyano",
+"Ayaka Saito",
+"Kenichi Suzumura",
+"Masaya Matsukaze",
+"Daisuke Kirii",
+"Keisuke Oda",
+"Yuko Sanpei"
 ],
 "country": "Japan",
-"crew": [
-"Nagaru Tanigawa"
-],
 "ep_runtime": 23,
-"episodes": {
-"1": 28
-},
-"fetched": "2026-12-21",
-"g": [
-"Comedy",
-"Animation",
-"Sci-Fi & Fantasy"
-],
-"keywords": [
-"time travel",
-"supernatural",
-"high school",
-"god",
-"slice of life",
-"alien",
-"time loop",
-"blunt",
-"taunting",
-"anime",
-"unassuming",
-"japanese high school"
-],
-"lang": "ja",
-"original": "涼宮ハルヒの憂鬱",
-"plot": "I thought that when I entered high school, my days of believing in aliens, time travelers and ESPers were going to be over. That is, until she introduced herself. Claiming to be interested in only aliens, time travelers, and ESPers, Haruhi Suzumiya was the strangest girl I've met in a long time... Before I knew what's going on, I've been dragged into her weird club, and it looks like I'm not the only one who has been drafted into this \"SOS Brigade\" of hers, because there are three other students who don't seem to be so ordinary themselves.",
-"rated": "TV-14",
-"seasons": 1,
-"tagline": "Aliens, ESPers, and all of the supernatural!",
-"tmdb": "tv/42511",
-"trailer": "https://www.youtube.com/watch?v=27vifa8-Z0w",
-"v": 4
-},
-"tt0824043": {
-"backdrop": "https://image.tmdb.org/t/p/w780/nxwzitC0DINKE1qgs7iTLMgLqmA.jpg",
-"cast": [
-"Mai Nakahara",
-"Saeko Chiba",
-"Ai Shimizu",
-"Toshihiko Seki",
-"Naomi Shindo",
-"Kiyomi Asai",
-"Akira Ishida",
-"Junko Iwao"
-],
-"country": "Japan",
-"ep_runtime": 24,
 "episodes": {
 "1": 26
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
 "Animation",
-"Action & Adventure",
-"Drama",
-"Sci-Fi & Fantasy"
+"Comedy",
+"Drama"
 ],
 "keywords": [
-"magic",
-"romance",
-"mecha",
-"school",
-"female protagonist",
-"battle",
-"super power",
+"high school",
+"romcom",
+"debt",
+"cross dressing",
+"based on manga",
+"shoujo",
 "anime",
-"yuri"
+"bishounen",
+"adoring"
 ],
 "lang": "ja",
-"original": "舞-HiME",
-"plot": "Schoolgirls discover that they have been given the ability to materialize weapons and control robotic beasts called \"Children\" to stop an evil organization from their plans of domination.",
+"original": "桜蘭高校ホスト部",
+"plot": "New student Haruhi stumbles on the Ouran High School Host Club, an all-male group that makes money by entertaining the girls of the school.",
 "rated": "TV-14",
 "seasons": 1,
-"tmdb": "tv/12599",
-"trailer": "https://www.youtube.com/watch?v=T4NrZnJNJRo",
+"tmdb": "tv/1043",
+"trailer": "https://www.youtube.com/watch?v=NcC5VCE2Its",
 "v": 4
 },
 "tt0830298": {
@@ -9373,6 +9031,57 @@
 "Greg Johnson"
 ]
 },
+"tt0914387": {
+"awards": "Won 4 Primetime Emmys. 17 wins & 82 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/lAsz5DYQpXcOONSVuZdZIrtZoIv.jpg",
+"cast": [
+"Glenn Close",
+"Rose Byrne",
+"Tate Donovan",
+"Zachary Booth",
+"Ted Danson",
+"Anastasia Griffith",
+"Michael Nouri",
+"Noah Bean"
+],
+"country": "United States",
+"crew": [
+"Allen Coulter",
+"Todd A. Kessler",
+"Glenn Kessler"
+],
+"ep_runtime": 50,
+"episodes": {
+"1": 13,
+"2": 13,
+"3": 13,
+"4": 10,
+"5": 10
+},
+"fetched": "2026-12-28",
+"g": [
+"Mystery",
+"Drama",
+"Crime"
+],
+"keywords": [
+"murder",
+"lawyer",
+"trial",
+"female protagonist",
+"psychological thriller",
+"woman lawyer",
+"ruthless",
+"legal drama"
+],
+"lang": "en",
+"plot": "Damages is an American legal thriller television series created by the writing and production trio of Daniel Zelman and brothers Glenn and Todd A. Kessler. The plot revolves around the brilliant, ruthless lawyer Patty Hewes and her protégée, recent law school graduate Ellen Parsons. Each season features a major case that Hewes and her firm take on, while also examining a chapter of the complicated relationship between Ellen and Patty. The first two seasons center around the law firm Hewes & Associates. Later seasons center more on Patty and Ellen's relationship as Ellen begins to distance herself from Hewes & Associates and begins an independent career.",
+"rated": "TV-MA",
+"seasons": 5,
+"tmdb": "tv/4920",
+"trailer": "https://www.youtube.com/watch?v=a_oo8PDJzyE",
+"v": 4
+},
 "tt0942385": {
 "awards": "Nominated for 1 Oscar. 10 wins & 47 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4pLi4QMm0MZ9TSoF3l8qQmY9HNO.jpg",
@@ -9437,6 +9146,51 @@
 "Justin Theroux",
 "Etan Cohen"
 ]
+},
+"tt0965547": {
+"backdrop": "https://image.tmdb.org/t/p/w780/eklM8HZeGKB5KMKRqkuff0yW0Oq.jpg",
+"cast": [
+"Takeshi Kusao",
+"Hikaru Midorikawa",
+"Kiyoyuki Yanada",
+"Yoku Shioya",
+"Ryotaro Okiayu",
+"Akiko Hiramatsu",
+"Eriko Hara",
+"Hideyuki Tanaka"
+],
+"country": "Japan",
+"ep_runtime": 23,
+"episodes": {
+"1": 101
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Comedy"
+],
+"keywords": [
+"male friendship",
+"sports",
+"high school",
+"basketball",
+"high school sports",
+"slice of life",
+"based on manga",
+"sport competition",
+"basketball team",
+"basketball player",
+"school life",
+"shounen"
+],
+"lang": "ja",
+"original": "スラムダンク",
+"plot": "Sakuragi Hanamichi is a junior high punk used to getting into fights and being rejected by girls but upon entering high school he meets the girl of his dreams, Haruko Akagi. He will do anything in order to win her heart including joining the school basketball team that is aiming to conquer the nation lead by Haruko's brother. The problem is that Sakuragi has never played basketball before and a freshman sensation is stealing the spotlight and Haruko's affection from him.",
+"rated": "TV-PG",
+"seasons": 1,
+"tmdb": "tv/42573",
+"trailer": "https://www.youtube.com/watch?v=e4iH5zTkQjY",
+"v": 4
 },
 "tt0992911": {
 "awards": "3 wins & 2 nominations total",
@@ -9539,52 +9293,6 @@
 "seasons": 3,
 "tmdb": "tv/88728",
 "trailer": "https://www.youtube.com/watch?v=vrZkGgoVSFk",
-"v": 4
-},
-"tt10098498": {
-"backdrop": "https://image.tmdb.org/t/p/w780/ythTNCIk4jUegUol8nfiXtkDJrG.jpg",
-"cast": [
-"William Shatner",
-"Michio Kaku",
-"Tok Thompson",
-"Lynn Picknett",
-"Iwan Morus",
-"Elon Musk",
-"Jim Jones",
-"Grand Duchess Anastasia"
-],
-"country": "United States",
-"ep_runtime": 43,
-"episodes": {
-"1": 16,
-"2": 18,
-"3": 7,
-"4": 22,
-"5": 10,
-"6": 10,
-"7": 18,
-"8": 18
-},
-"fetched": "2026-12-21",
-"g": [
-"Documentary"
-],
-"keywords": [
-"unsolved mystery",
-"unexplained",
-"mysterious past",
-"unsolved",
-"mysterious messages",
-"mysterious events",
-"mysterious object",
-"unexplainable events",
-"mysteries"
-],
-"lang": "en",
-"plot": "Explore the world’s most fascinating, strange and inexplicable mysteries. Each episode features compelling contributions from scientists, historians, witnesses and experiencers—each seeking to shed light on how the seemingly impossible actually can happen.",
-"rated": "TV-14",
-"seasons": 8,
-"tmdb": "tv/91371",
 "v": 4
 },
 "tt10374610": {
@@ -9948,6 +9656,59 @@
 "Brent Dillon"
 ]
 },
+"tt1084587": {
+"backdrop": "https://image.tmdb.org/t/p/w780/eILO7jc5ytuyUE6MUENaghjDV6U.jpg",
+"cast": [
+"Steve Wilkos"
+],
+"country": "United States",
+"crew": [
+"Steve Wilkos",
+"Rachelle Wilkos"
+],
+"ep_runtime": 44,
+"episodes": {
+"1": 191,
+"10": 160,
+"11": 147,
+"12": 72,
+"13": 122,
+"14": 125,
+"15": 129,
+"16": 131,
+"17": 19,
+"18": 51,
+"19": 35,
+"2": 46,
+"20": 13,
+"3": 14,
+"4": 14,
+"5": 7,
+"6": 161,
+"8": 45,
+"9": 4
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama",
+"Reality",
+"Talk"
+],
+"keywords": [
+"child abuse",
+"adultery",
+"spin off",
+"tabloid",
+"lie detection",
+"live studio audience"
+],
+"lang": "en",
+"plot": "Former Chicago cop and security guard of The Jerry Springer Show gets his own series adapted from the popular 'Steve to the Rescue' segments he did while filling in for Springer. Steve says he hopes his show will provide him with a platform to stand up for everyday people and help viewers in need. Common topics include trying to confirm — often using results of lie-detector tests — whether guests abused or molested children. Steve also helps guests determine paternity and if guests are cheating on their partners.",
+"rated": "TV-14",
+"seasons": 19,
+"tmdb": "tv/12939",
+"v": 4
+},
 "tt10872600": {
 "awards": "Nominated for 1 Oscar. 35 wins & 72 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/iQFcwSGbZXMkeyKrxbPnwnRo5fl.jpg",
@@ -10015,6 +9776,158 @@
 "Erik Sommers"
 ]
 },
+"tt10885406": {
+"awards": "3 wins & 11 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/2ta3O7D1Nh42nTZof9qxJCVAvwk.jpg",
+"cast": [
+"Yuka Iguchi",
+"Show Hayami",
+"Mutsumi Tamura",
+"Megumi Nakajima",
+"Takehito Koyasu",
+"Tsuyoshi Koyama",
+"Fumiko Orikasa",
+"Sho Karino"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 36,
+"2": 24
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Drama",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"magic",
+"work",
+"reincarnation",
+"slice of life",
+"religion",
+"based on manga",
+"medieval",
+"anime",
+"josei",
+"isekai",
+"based on light novel"
+],
+"lang": "ja",
+"original": "本好きの下剋上 司書になるためには手段を選んでいられません",
+"plot": "When a sickly young girl suddenly becomes obsessed with inventing new things, her family and friends are all puzzled. \"What has gotten into Myne?\" they wondered, never dreaming that the answer is not a \"What\" but a \"Who\": Urano Motosu, a book-loving apprentice librarian who died in an earthquake in Tokyo who somehow found herself in Myne's body! And since Myne's world is still in a medieval stage, where books can only be owned by the elite, the new Myne intends to do everything she can to bring her beloved books to the masses in the time she has left.",
+"rated": "TV-PG",
+"seasons": 2,
+"tmdb": "tv/91768",
+"trailer": "https://www.youtube.com/watch?v=Wo28IopG2WE",
+"v": 4
+},
+"tt11034066": {
+"awards": "1 win & 4 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/d8bAI2EDM7L2q94wDZfjb82KRoh.jpg",
+"cast": [
+"Ayumu Murase",
+"Ryohei Kimura",
+"Ayaka Asai",
+"Daisuke Ono",
+"Saori Hayami",
+"Takuya Sato",
+"Takaya Kuroda",
+"Mitsuki Saiga"
+],
+"country": "Japan",
+"crew": [
+"Nishi Osamu"
+],
+"ep_runtime": 25,
+"episodes": {
+"1": 23,
+"2": 21,
+"3": 21,
+"4": 24
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Comedy",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"magic",
+"adoption",
+"ambition",
+"supernatural",
+"hell",
+"high school",
+"based on comic",
+"cross dressing",
+"demon",
+"school life",
+"shounen",
+"anime"
+],
+"lang": "ja",
+"original": "魔入りました！入間くん",
+"plot": "Fourteen-year-old Iruma Suzuki has just been abandoned and sold to a demon by his irresponsible parents! Surprisingly, the next thing he knows he's living with the demon who has adopted him as his new grandson and has been transferred into a school in the Netherworld where his new demon grandfather works as the principal. Thus begins the cowardly Iruma-kun's extraordinary school life among the otherworldly as he faces his true self, takes on challenges, and rises to become someone great.",
+"rated": "TV-14",
+"seasons": 4,
+"tmdb": "tv/91801",
+"trailer": "https://www.youtube.com/watch?v=kkeuJt0DE7g",
+"v": 4
+},
+"tt11126994": {
+"awards": "Won 8 Primetime Emmys. 41 wins & 13 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/5cvnxEHT3e39DvT6ARw4GNCFrB0.jpg",
+"cast": [
+"Hailee Steinfeld",
+"Ella Purnell",
+"Kevin Alejandro",
+"Toks Olagundoye",
+"Harry Lloyd",
+"Katie Leung",
+"Jason Spisak",
+"JB Blanc"
+],
+"country": "France",
+"crew": [
+"Christian Linke",
+"Alex Yee"
+],
+"ep_runtime": 51,
+"episodes": {
+"1": 9,
+"2": 9
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Action & Adventure",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"magic",
+"war of independence",
+"steampunk",
+"class differences",
+"battle",
+"based on video game",
+"death in family",
+"adult animation",
+"dark fantasy",
+"warrior",
+"broken family",
+"lesbian"
+],
+"lang": "en",
+"plot": "Amid the stark discord of twin cities Piltover and Zaun, two sisters fight on rival sides of a war between magic technologies and clashing convictions.",
+"rated": "TV-14",
+"seasons": 2,
+"tagline": "The hunt is on.",
+"tmdb": "tv/94605",
+"trailer": "https://www.youtube.com/watch?v=W4gLFBNGgiY",
+"v": 4
+},
 "tt11128440": {
 "backdrop": "https://image.tmdb.org/t/p/w780/1IGi6NEwuJAHU29RQfF2WrpxWZL.jpg",
 "bo": {
@@ -10071,6 +9984,51 @@
 "Kevin Smith"
 ]
 },
+"tt1118526": {
+"awards": "1 win total",
+"backdrop": "https://image.tmdb.org/t/p/w780/HKU58bRKEkQ4sIyr3Af1RUuq4z.jpg",
+"cast": [
+"Masaharu Fukuyama",
+"Kazuki Kitamura",
+"Ikkei Watanabe",
+"Ko Shibasaki",
+"Yuriko Yoshitaka",
+"Yu Sawabe",
+"Miki Maya",
+"Hiroshi Shinagawa"
+],
+"country": "Japan",
+"crew": [
+"Takashi Narita",
+"Hiroshi Nishitani",
+"Mizuki Nishisaka"
+],
+"ep_runtime": 60,
+"episodes": {
+"1": 10,
+"2": 11
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama",
+"Mystery",
+"Crime"
+],
+"keywords": [
+"detective",
+"based on novel or book",
+"genius",
+"physicist",
+"murder mystery",
+"college professor"
+],
+"lang": "ja",
+"original": "ガリレオ",
+"plot": "Narrates the events and cases encountered by Kaoru Utsumi, a rookie detective, and Manabu Yukawa, a university associate professor, while the two pair up to solve many mysterious cases.",
+"seasons": 2,
+"tmdb": "tv/6964",
+"v": 4
+},
 "tt1121948": {
 "awards": "15 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/tCQfubckzzcuCbsGugkpLhfjS5z.jpg",
@@ -10123,38 +10081,56 @@
 "Matthew Stuecken"
 ]
 },
-"tt11243606": {
-"awards": "3 wins & 7 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/iPzuUglKoIdWzETeRl6XEUeYdwr.jpg",
+"tt11273352": {
+"awards": "57 wins & 50 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/u1CqlLecfpcuOaugKi3ol9gDQHJ.jpg",
 "cast": [
-"Ilse Salas",
-"Mariana Treviño",
-"Erick Elías",
-"David Chocarro",
-"Sylvia Sáenz",
-"Héctor Suárez Gomís",
-"Sofía Lama",
-"Humberto Zurita"
+"Zhang Ruoyun",
+"Li Qin",
+"Chen Daoming",
+"Wu Gang",
+"Xin Zhilei",
+"Liu Duanduan",
+"Song Yi",
+"Li Xiaoran"
 ],
-"country": "United States",
+"country": "China",
 "crew": [
-"Ricardo Alvarez Canales"
+"Mao Ni"
 ],
-"ep_runtime": 40,
+"ep_runtime": 45,
 "episodes": {
-"1": 57,
-"2": 35
+"1": 46,
+"2": 36,
+"3": 1
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
 "Drama",
-"Comedy"
+"Comedy",
+"Sci-Fi & Fantasy",
+"War & Politics"
 ],
-"lang": "es",
-"plot": "Two couples who struggle to be near each other decide to give another chance for each other, 100 days for them to fall back in love.",
-"rated": "TV-14",
-"seasons": 2,
-"tmdb": "tv/102966",
+"keywords": [
+"martial arts",
+"time travel",
+"reincarnation",
+"politics",
+"murder",
+"romance",
+"royalty",
+"family relationships",
+"photographic memory",
+"wuxia",
+"hidden identity",
+"power struggle"
+],
+"lang": "zh",
+"original": "庆余年",
+"plot": "Zhang Qing, a present-day college student in culture and history major wants to study in professor Ye's postgraduate class, so he decides to write a historical fiction to elaborate his perspective of analyzing ancient literature history with modern concept. In the fiction, Zhang himself acts as a young man Fan Xian with mysterious life who lives in a remote seaside town of Kingdom Qing in his childhood, under the help of a mysterious mentor and a blindfolded watchman. Fan goes to the capital when he grows up, where he experiences plenty of ordeal and temper. Fan persists in adhering the rule of justice and goodness and lives his own glorious life.",
+"seasons": 3,
+"tmdb": "tv/95842",
+"trailer": "https://www.youtube.com/watch?v=d9GI8CgjFw8",
 "v": 4
 },
 "tt1135525": {
@@ -10207,6 +10183,44 @@
 "Erik Stolhanske",
 "Paul Soter"
 ]
+},
+"tt1138300": {
+"backdrop": "https://image.tmdb.org/t/p/w780/szVERsTFAv2GzmonVNIuJTVA0DO.jpg",
+"cast": [
+"Soichiro Hoshi",
+"Taiki Matsuno",
+"Hirofumi Nojima",
+"Kazuya Nakai",
+"Yui Aragaki",
+"Yukana",
+"Rie Kugimiya",
+"Chie Koujiro"
+],
+"country": "Japan",
+"ep_runtime": 22,
+"episodes": {
+"1": 48
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Action & Adventure",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"creature",
+"parallel world",
+"anime",
+"proxy battle",
+"punching"
+],
+"lang": "ja",
+"original": "デジモンセイバーズ",
+"plot": "Masaru, is a second year Junior High student, and is undefeated in  battle, He meets the Digital Monster Agumon, who has escaped from DATS,  a secret government organization. Despite terrible first impressions,  the two become best friends by talking with their \"fists\". With others,  Masaru and Agumon work to investigate various incidents involving the  Digital World and Digital Monsters, to try and get to the bottom of  things.",
+"rated": "TV-Y7",
+"seasons": 1,
+"tmdb": "tv/39980",
+"v": 4
 },
 "tt11612120": {
 "awards": "1 win & 4 nominations total",
@@ -10353,6 +10367,45 @@
 "tagline": "Time to turn this company around.",
 "tmdb": "tv/124641",
 "trailer": "https://www.youtube.com/watch?v=lj3v1auJ0co",
+"v": 4
+},
+"tt1171785": {
+"backdrop": "https://image.tmdb.org/t/p/w780/eJCp4VKGP4bMpUqV9z2wsGUbusf.jpg",
+"cast": [
+"Nobutoshi Canna",
+"Maya Okamoto",
+"Mayumi Tanaka",
+"Houko Kuwashima",
+"Yuri Amano",
+"Satsuki Yukino",
+"Yumi Touma"
+],
+"country": "Japan",
+"crew": [
+"Etsushi Ogawa"
+],
+"ep_runtime": 25,
+"episodes": {
+"1": 52
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Kids",
+"Comedy"
+],
+"keywords": [
+"cooking",
+"food",
+"based on manga",
+"shounen",
+"anime"
+],
+"lang": "ja",
+"original": "中華一番!",
+"plot": "After the death of his mother, a young boy travels to China and become a master chef, in his attempt to become head chef of his late mother's restaurant",
+"seasons": 1,
+"tmdb": "tv/25080",
 "v": 4
 },
 "tt1185834": {
@@ -10709,53 +10762,6 @@
 "Edgar Wright"
 ]
 },
-"tt1214085": {
-"backdrop": "https://image.tmdb.org/t/p/w780/yOkNYWCOWLh3HFtUlo3QT1g5pHG.jpg",
-"cast": [
-"Chiaki Omigawa",
-"Koki Uchiyama",
-"Yumiko Kobayashi",
-"Kaori Nazuka",
-"Mamoru Miyano",
-"Maaya Sakamoto",
-"Akeno Watanabe",
-"Rikiya Koyama"
-],
-"country": "Japan",
-"ep_runtime": 25,
-"episodes": {
-"1": 51
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Action & Adventure",
-"Comedy",
-"Sci-Fi & Fantasy"
-],
-"keywords": [
-"witch",
-"supernatural",
-"school",
-"grim reaper",
-"based on manga",
-"demon",
-"shounen",
-"anime",
-"cat girl",
-"alternate ending",
-"fantasy"
-],
-"lang": "ja",
-"original": "ソウルイーター",
-"plot": "Set in the Shinigami technical school for weapon meisters, the series revolves around 3 groups of each a weapon meister and a human weapon. Trying to make the latter a \"Death Scythe\" which is the highest title for a weapon and thus fit for use by the Shinigami, they must collect the souls of 99 evil humans and 1 witch. Maka & Soul Eater, Black Star & Tsubaki, and Death the Kid with Patty and Liz Thompson are the characters Soul Eater revolves around. Besides taking the time to gather souls, these students of Shibusen defend Death City from some of the most powerful of creatures while still attending school and trying to become stronger.",
-"rated": "TV-14",
-"seasons": 1,
-"tagline": "A sound soul dwells within a sound mind and a sound body.",
-"tmdb": "tv/37305",
-"trailer": "https://www.youtube.com/watch?v=iv9Ev11O1cU",
-"v": 4
-},
 "tt1216475": {
 "awards": "1 win & 19 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/robYRZk9LxJTwD7GlZCginji5k.jpg",
@@ -10996,6 +11002,61 @@
 "trailer": "https://www.youtube.com/watch?v=yT1ng2tiwLA",
 "v": 4
 },
+"tt12327578": {
+"awards": "Nominated for 2 Primetime Emmys. 14 wins & 48 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/fZJs6xgU9dqIg9phIXjZAZOInzy.jpg",
+"cast": [
+"Anson Mount",
+"Ethan Peck",
+"Celia Rose Gooding",
+"Jess Bush",
+"Christina Chong",
+"Melissa Navia",
+"Babs Olusanmokun",
+"Rebecca Romijn"
+],
+"country": "United States",
+"crew": [
+"Jenny Lumet",
+"Alex Kurtzman",
+"Akiva Goldsman"
+],
+"ep_runtime": 62,
+"episodes": {
+"1": 10,
+"2": 10,
+"3": 10,
+"4": 10,
+"5": 6
+},
+"fetched": "2026-12-28",
+"g": [
+"Sci-Fi & Fantasy",
+"Drama"
+],
+"keywords": [
+"exploration",
+"prequel",
+"space",
+"alien",
+"cynical",
+"space adventure",
+"ship's crew",
+"domineering",
+"explore",
+"authoritarian",
+"cliché",
+"cruel"
+],
+"lang": "en",
+"plot": "Follow Captain Christopher Pike, Science Officer Spock and Number One in the years before Captain Kirk boarded the U.S.S. Enterprise, as they explore new worlds around the galaxy.",
+"rated": "TV-PG",
+"seasons": 5,
+"tagline": "Boldly go one step closer to where it all began.",
+"tmdb": "tv/103516",
+"trailer": "https://www.youtube.com/watch?v=2KJz0JRcNE8",
+"v": 4
+},
 "tt12343534": {
 "awards": "33 wins & 43 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/gmECX1DvFgdUPjtio2zaL8BPYPu.jpg",
@@ -11042,61 +11103,6 @@
 "tagline": "A boy fights... for \"the right death.\"",
 "tmdb": "tv/95479",
 "trailer": "https://www.youtube.com/watch?v=VpO6APNqY1c",
-"v": 4
-},
-"tt1252370": {
-"awards": "11 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/pMCckm5nwNFDXkQDdWukxEqyMSp.jpg",
-"cast": [
-"Kandi Burruss",
-"Cynthia Bailey",
-"Porsha Williams",
-"Kenya Moore",
-"NeNe Leakes",
-"Phaedra Parks",
-"Shereé Whitfield",
-"Marlo Hampton"
-],
-"country": "United States",
-"crew": [
-"Scott Dunlop"
-],
-"ep_runtime": 43,
-"episodes": {
-"1": 9,
-"10": 22,
-"11": 23,
-"12": 26,
-"13": 21,
-"14": 20,
-"15": 18,
-"16": 20,
-"17": 20,
-"2": 16,
-"3": 18,
-"4": 23,
-"5": 24,
-"6": 27,
-"7": 25,
-"8": 21,
-"9": 25
-},
-"fetched": "2026-12-21",
-"g": [
-"Reality"
-],
-"keywords": [
-"atlanta",
-"housewife",
-"real housewives"
-],
-"lang": "en",
-"plot": "Bravo's cameras turn to the Southern states as the network presents this inside look at the Real Housewives of Atlanta. These women handle the personal dramas that affect their affluent lifestyles with a signature Southern brand of “style” and “grace.”",
-"rated": "TV-14",
-"seasons": 17,
-"tagline": "Roar.",
-"tmdb": "tv/17380",
-"trailer": "https://www.youtube.com/watch?v=cyNByUn-hkI",
 "v": 4
 },
 "tt12593682": {
@@ -11162,6 +11168,154 @@
 "Zak Olkewicz"
 ]
 },
+"tt12637874": {
+"awards": "Won 3 Primetime Emmys. 19 wins & 90 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/coaPCIqQBPUZsOnJcWZxhaORcDT.jpg",
+"cast": [
+"Ella Purnell",
+"Aaron Moten",
+"Moisés Arias",
+"Walton Goggins",
+"Frances Turner",
+"Kyle MacLachlan",
+"Dave Register",
+"Leslie Uggams"
+],
+"country": "United States",
+"crew": [
+"Graham Wagner",
+"Geneva Robertson-Dworet"
+],
+"ep_runtime": 57,
+"episodes": {
+"1": 8,
+"2": 8,
+"3": 0
+},
+"fetched": "2026-12-28",
+"g": [
+"Action & Adventure",
+"Sci-Fi & Fantasy",
+"Drama"
+],
+"keywords": [
+"capitalism",
+"nuclear war",
+"mutant",
+"vault",
+"bunker",
+"post-apocalyptic future",
+"drug use",
+"alternate history",
+"los angeles, california",
+"robot",
+"destruction",
+"based on video game"
+],
+"lang": "en",
+"plot": "The story of haves and have-nots in a world in which there's almost nothing left to have. 200 years after the apocalypse, the gentle denizens of luxury fallout shelters are forced to return to the irradiated hellscape their ancestors left behind — and are shocked to discover an incredibly complex, gleefully weird, and highly violent universe waiting for them.",
+"rated": "TV-MA",
+"seasons": 3,
+"tagline": "Let the end times roll.",
+"tmdb": "tv/106379",
+"trailer": "https://www.youtube.com/watch?v=0kQ8i2FpRDk",
+"v": 4
+},
+"tt12642654": {
+"backdrop": "https://image.tmdb.org/t/p/w780/jbLMslpwVWaGYgBcE4Cu51L7HPB.jpg",
+"cast": [
+"Azusa Tadokoro",
+"Hiroki Yasumoto",
+"Makoto Koichi",
+"Marika Kouno",
+"Makoto Furukawa",
+"Kikuko Inoue",
+"Yuuki Kuwahara",
+"Motomu Kiyokawa"
+],
+"country": "Japan",
+"crew": [
+"Roy"
+],
+"ep_runtime": 24,
+"episodes": {
+"1": 12,
+"2": 12
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Action & Adventure",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"slime",
+"reincarnation",
+"god",
+"slice of life",
+"giant monster",
+"fantasy world",
+"living alone",
+"anime",
+"isekai",
+"pet monster",
+"iyashikei",
+"based on light novel"
+],
+"lang": "ja",
+"original": "神達に拾われた男",
+"plot": "Only 39 years into a life full of bad luck, Ryoma Takebayashi passes away in his sleep! Taking pity on him, three divine beings show compassion by reincarnating him as a young boy to a magical, new world. Now he spends his time researching and caring for slimes in the forest. But after healing an injured traveler, Ryoma decides to set out with his new friends on a journey to use his power to help others. A whole new world awaits him, where his skills as a magic user and slime tamer continue to elicit surprise and admiration.",
+"rated": "TV-14",
+"seasons": 2,
+"tmdb": "tv/102086",
+"trailer": "https://www.youtube.com/watch?v=7iH70p8k-jI",
+"v": 4
+},
+"tt1307824": {
+"awards": "Nominated for 1 Primetime Emmy. 1 win & 15 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/A4eWZ3lbbouRScudg7bwZBSFOk6.jpg",
+"cast": [
+"Elizabeth Mitchell",
+"Morena Baccarin",
+"Morris Chestnut",
+"Joel Gretsch",
+"Laura Vandervoort",
+"Logan Huffman",
+"Scott Wolf",
+"Christopher Shyer"
+],
+"country": "Canada",
+"crew": [
+"Scott Peters",
+"Kenneth Johnson"
+],
+"ep_runtime": 44,
+"episodes": {
+"1": 12,
+"2": 10
+},
+"fetched": "2026-12-28",
+"g": [
+"Sci-Fi & Fantasy",
+"Drama"
+],
+"keywords": [
+"remake",
+"extraterrestrial",
+"alien",
+"alien invasion",
+"grand",
+"amused"
+],
+"lang": "en",
+"plot": "A re-imagining of the 1980s miniseries about the world's first encounter with an alien race in which the aliens call themselves The Visitors, and have a seemingly friendly agenda that may or may not be a cover for something more malevolent.",
+"rated": "TV-14",
+"seasons": 2,
+"tagline": "We are of peace. Always.",
+"tmdb": "tv/21494",
+"trailer": "https://www.youtube.com/watch?v=eFCaTbj4_2c",
+"v": 4
+},
 "tt1312221": {
 "awards": "Won 3 Oscars. 93 wins & 285 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/hpXBJxLD2SEf8l2CspmSeiHrBKX.jpg",
@@ -11223,6 +11377,99 @@
 "Guillermo del Toro"
 ]
 },
+"tt1316554": {
+"backdrop": "https://image.tmdb.org/t/p/w780/wBJhKrPaGWyq9SwjeJf5z8jrolN.jpg",
+"cast": [
+"Daisuke Ono",
+"Maaya Sakamoto",
+"Yukari Tamura",
+"Jun Fukuyama",
+"Junichi Suwabe",
+"Yuki Kaji",
+"Koji Yusa",
+"Emiri Kato"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 24,
+"2": 12,
+"3": 10,
+"4": 11,
+"5": 13
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Comedy",
+"Drama",
+"Mystery",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"london, england",
+"circus",
+"detective",
+"butler",
+"kidnapping",
+"magic",
+"supernatural",
+"victorian england",
+"revenge",
+"dark comedy",
+"gore",
+"coming of age"
+],
+"lang": "ja",
+"original": "黒執事",
+"plot": "In Victorian London, 12-year-old business magnate Ciel Phantomhive thwarts dangers to the queen as he's watched over by his demon butler, Sebastian.",
+"rated": "TV-MA",
+"seasons": 5,
+"tmdb": "tv/50712",
+"trailer": "https://www.youtube.com/watch?v=EoipHZFNXv0",
+"v": 4
+},
+"tt13211062": {
+"backdrop": "https://image.tmdb.org/t/p/w780/clPZ1X2xBFe5oau6N8KEGPacflQ.jpg",
+"cast": [
+"Nobunaga Shimazaki",
+"Inori Minase",
+"Saori Onishi",
+"Ayane Sakura",
+"Yoshitsugu Matsuoka",
+"Takuma Terashima",
+"Kosuke Kobayashi",
+"Shota Hayama"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 12
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Comedy"
+],
+"keywords": [
+"love triangle",
+"high school",
+"harem",
+"romcom",
+"slice of life",
+"school",
+"anime",
+"based on light novel"
+],
+"lang": "ja",
+"original": "幼なじみが絶対に負けないラブコメ",
+"plot": "My childhood friend Shida Kuroha seems to have feelings for me. She lives next door, and is small and cute. With an outgoing character, she's the caring Onee-san type, this being one of her greatest strengths.\n\n...But, I already have my first love, the beautiful idol of our school, and the award-winning author, Kachi Shirokusa! Thinking about it rationally, I should have no chances with her, but, while walking home from school, she only talks to me, with a smile even! I might actually have a chance, don't you think?!\n\nOr so I thought, but then I heard that Shirokusa already has a boyfriend, and my life took a turn for the worse. I want to die. Why is it not me?! Even though she was my first love... As I was drowning in despair and depression, Kuroha whispered.\n\n—If it's that tough for you, then how about we get revenge? The best revenge ever, that is~",
+"rated": "TV-14",
+"seasons": 1,
+"tmdb": "tv/110975",
+"trailer": "https://www.youtube.com/watch?v=gsTERSk_BZo",
+"v": 4
+},
 "tt1341338": {
 "awards": "2 wins & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/drRxbu2OHG0DEENptZ8wI5f0uEU.jpg",
@@ -11283,43 +11530,6 @@
 "writers": [
 "Matthew Robinson"
 ]
-},
-"tt1347975": {
-"backdrop": "https://image.tmdb.org/t/p/w780/1nsuwlNHIWV8xKpGigOxKoG2Jp9.jpg",
-"cast": [
-"Miyu Irino",
-"Ayahi Takagaki",
-"Miyuki Sawashiro",
-"Aya Hisakawa",
-"Isshin Chiba",
-"Akeno Watanabe",
-"Tomoyuki Shimura",
-"Ami Koshimizu"
-],
-"country": "Japan",
-"crew": [
-"Gen Urobuchi"
-],
-"ep_runtime": 24,
-"episodes": {
-"1": 26
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Action & Adventure"
-],
-"keywords": [
-"anime",
-"suspense"
-],
-"lang": "ja",
-"original": "Phantom 〜Requiem for the Phantom〜",
-"plot": "Mafia is rife in America where assassinations are a regular occurrence on the streets. Inferno, a mysterious company, is behind most of these dealings through the use of their near-invincible human weapon, \"Phantom.\"\n\nOne day, a Japanese tourist accidentally witnesses Phantom's latest murder. Desperate to escape, the tourist hides in a secluded building. However, Phantom, revealed to be a young woman named Ein, and the leader of Inferno \"Scythe Master\" captures the tourist and brainwashes him.\n\nGiven the name \"Zwei,\" this once peaceful tourist is now a puppet of Inferno with no memories. Drawn into a world of lies, deceit, and violence, Zwei must fight to survive, hopefully to one day regain his memories and escape from this world where he is constantly on the brink of death.",
-"rated": "TV-MA",
-"seasons": 1,
-"tmdb": "tv/22254",
-"v": 4
 },
 "tt13640696": {
 "awards": "Nominated for 1 BAFTA Award. 4 nominations total",
@@ -11481,6 +11691,54 @@
 "Jonas Karlsson",
 "Ted Kupper"
 ]
+},
+"tt13918446": {
+"backdrop": "https://image.tmdb.org/t/p/w780/wqN3ZqCQfVYuLFowJ0vBFijcpQH.jpg",
+"cast": [
+"Dominic McLaughlin",
+"Arabella Stanton",
+"Alastair Stout",
+"Paapa Essiedu",
+"Nick Frost",
+"John Lithgow",
+"Janet McTeer",
+"Daniel Rigby"
+],
+"country": "United Kingdom",
+"crew": [
+"Francesca Gardiner"
+],
+"ep_runtime": 63,
+"episodes": {
+"1": 8
+},
+"fetched": "2026-12-28",
+"g": [
+"Sci-Fi & Fantasy",
+"Action & Adventure"
+],
+"keywords": [
+"scotland",
+"based on novel or book",
+"magic",
+"castle",
+"friendship",
+"coming of age",
+"school",
+"orphan",
+"based on children's book",
+"witchcraft",
+"group of friends",
+"wizard"
+],
+"lang": "en",
+"plot": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But with this new adventure comes great risk as Harry is forced to face a dangerous enemy from his past.",
+"rated": "TV-PG",
+"seasons": 1,
+"tagline": "The first year begins.",
+"tmdb": "tv/224377",
+"trailer": "https://www.youtube.com/watch?v=5wUzpKCAD6k",
+"v": 4
 },
 "tt1398941": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bRCP3D2QuR1UiFue6DCyznmRnyc.jpg",
@@ -11646,6 +11904,98 @@
 "Edgar Wright"
 ]
 },
+"tt14115938": {
+"awards": "3 wins & 8 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/htD5SJpPOvkmAowU80KrWnN59WO.jpg",
+"cast": [
+"Asami Seto",
+"Fairouz Ai",
+"Hisako Kanemoto",
+"Reina Kondo",
+"Rina Hidaka",
+"Seiichiro Yamashita",
+"Inori Minase",
+"Suzuko Mimori"
+],
+"country": "Japan",
+"crew": [
+"Daisuke Aizawa"
+],
+"ep_runtime": 24,
+"episodes": {
+"1": 20,
+"2": 12
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Comedy",
+"Sci-Fi & Fantasy",
+"Action & Adventure"
+],
+"keywords": [
+"magic",
+"secret organization",
+"reincarnation",
+"harem",
+"parody",
+"anime",
+"isekai",
+"based on light novel"
+],
+"lang": "ja",
+"original": "陰の実力者になりたくて！",
+"plot": "Shadowbrokers are those who go unnoticed, posing as unremarkable people, when in truth, they control everything from behind the scenes. Sid wants to be someone just like that more than anything, and something as insignificant as boring reality isn’t going to get in his way! He trains in secret every single night, preparing for his eventual rise to power—only to be denied his destiny by a run-of-the-mill (yet deadly) traffic accident. But when he wakes up in a another world and suddenly finds himself at the head of an actual secret organization doing battle with evil in the shadows, he’ll finally get a chance to act out all of his delusional fantasies!",
+"rated": "TV-MA",
+"seasons": 2,
+"tmdb": "tv/119495",
+"trailer": "https://www.youtube.com/watch?v=tnKGAfu4Uzo",
+"v": 4
+},
+"tt1416765": {
+"awards": "Nominated for 1 Primetime Emmy. 16 wins & 40 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/72zLfNDaL8JpfLDwmQ2b8DPbeHc.jpg",
+"cast": [
+"Peter Krause",
+"Lauren Graham",
+"Dax Shepard",
+"Erika Christensen",
+"Monica Potter",
+"Sam Jaeger",
+"Joy Bryant",
+"Mae Whitman"
+],
+"country": "United States",
+"crew": [
+"Jason Katims"
+],
+"ep_runtime": 44,
+"episodes": {
+"1": 13,
+"2": 22,
+"3": 18,
+"4": 15,
+"5": 22,
+"6": 13
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama"
+],
+"keywords": [
+"big family",
+"family drama",
+"thoughtful"
+],
+"lang": "en",
+"plot": "The trials and tribulations of the very large, colorful and imperfect Braverman family.",
+"rated": "TV-PG",
+"seasons": 6,
+"tagline": "Life divides. Family unites.",
+"tmdb": "tv/21762",
+"trailer": "https://www.youtube.com/watch?v=o_cblVvo5bg",
+"v": 4
+},
 "tt14205554": {
 "awards": "Won 2 Oscars. 112 wins & 52 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/w3Bi0wygeFQctn6AqFTwhGNXRwL.jpg",
@@ -11766,60 +12116,6 @@
 "Boston Teran",
 "Nick Cassavetes"
 ]
-},
-"tt14298658": {
-"awards": "6 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/gzVkLZOM0er10OwEUJyhl9G7oE7.jpg",
-"cast": [
-"Danny Pudi",
-"Kathreen Khavari",
-"Zeno Robinson",
-"Sydney Mikayla",
-"Zion Broadnax",
-"Jon Jon Briones",
-"Alan Tudyk",
-"Rory McCann"
-],
-"country": "Canada",
-"crew": [
-"Dale Malinowski",
-"Ant Ward",
-"Nicole Dubuc"
-],
-"ep_runtime": 22,
-"episodes": {
-"1": 22,
-"2": 9,
-"3": 7,
-"4": 2
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Kids",
-"Sci-Fi & Fantasy",
-"Comedy",
-"Drama"
-],
-"keywords": [
-"hero",
-"based on toy",
-"young boy",
-"robot",
-"transforming robot",
-"new generation",
-"3d animation",
-"enemies to friends",
-"alien robot"
-],
-"lang": "en",
-"plot": "The Malto Family’s world turns upside down when the Terrans, the first Earthborn Transformers robots, spark to life. The Terrans will forge an alliance between the human Malto family and the legendary Autobots, uniting them in a shared mission.",
-"rated": "TV-Y7",
-"seasons": 4,
-"tagline": "A new generation of heroes.",
-"tmdb": "tv/157747",
-"trailer": "https://www.youtube.com/watch?v=iJk9BqQ45FU",
-"v": 4
 },
 "tt14614892": {
 "awards": "2 nominations total",
@@ -12360,75 +12656,6 @@
 "David Koepp"
 ]
 },
-"tt1509677": {
-"awards": "3 nominations",
-"backdrop": "https://image.tmdb.org/t/p/w780/9CRHv34ZZ58o6KzwH9IGfEbUC4k.jpg",
-"cast": [
-"Alexander Armstrong",
-"Richard Osman",
-"Ria Lina",
-"Stephen Mangan",
-"Anita Rani",
-"Nish Kumar",
-"Lucy Porter",
-"Angela Scanlon"
-],
-"country": "United Kingdom",
-"ep_runtime": 43,
-"episodes": {
-"1": 30,
-"10": 69,
-"11": 55,
-"12": 55,
-"13": 51,
-"14": 55,
-"15": 55,
-"16": 55,
-"17": 55,
-"18": 55,
-"19": 55,
-"2": 30,
-"20": 55,
-"21": 55,
-"22": 55,
-"23": 55,
-"24": 55,
-"25": 55,
-"26": 55,
-"27": 55,
-"28": 55,
-"29": 54,
-"3": 50,
-"30": 55,
-"31": 48,
-"32": 49,
-"33": 48,
-"34": 46,
-"35": 47,
-"36": 25,
-"4": 60,
-"5": 60,
-"6": 70,
-"7": 70,
-"8": 65,
-"9": 55
-},
-"fetched": "2026-12-21",
-"g": [
-"Reality"
-],
-"keywords": [
-"competition",
-"game show",
-"jackpot"
-],
-"lang": "en",
-"plot": "Quiz in which contestants try to score as few points as possible by plumbing the depths of their general knowledge to come up with the answers no-one else can think of.",
-"rated": "TV-PG",
-"seasons": 36,
-"tmdb": "tv/30810",
-"v": 4
-},
 "tt15101670": {
 "backdrop": "https://image.tmdb.org/t/p/w780/rqe08XkUdAHxirI8HjyW5qocz0L.jpg",
 "cast": [
@@ -12602,52 +12829,6 @@
 "Don McKellar"
 ]
 },
-"tt1528567": {
-"awards": "1 win & 2 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/3dVdhMPbbH5TkQYjjzTM12hzccp.jpg",
-"cast": [
-"Soichiro Hoshi",
-"Saori Hayami",
-"Ayahi Takagaki",
-"Kaori Fukuhara",
-"Iori Nomizu",
-"Mina",
-"Tatsuhisa Suzuki",
-"Yoko Hikasa"
-],
-"country": "Japan",
-"crew": [
-"Suu Minazuki"
-],
-"ep_runtime": 25,
-"episodes": {
-"1": 13,
-"2": 12
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Comedy",
-"Drama"
-],
-"keywords": [
-"angel",
-"harem",
-"school",
-"based on manga",
-"parallel world",
-"ecchi",
-"anime"
-],
-"lang": "ja",
-"original": "そらのおとしもの",
-"plot": "Girl-crazy Tomoki’s quiet life gets turned upside down when beautiful, winged Ikaros falls from the sky – and starts calling him master! She seems a little bit lost on Earth, and her origins are shrouded in mystery. One thing’s for sure, though – she just might have the power to make Tomoki’s every dream come true!\n\nThe heavenly hijinks continue in Heaven’s Lost Property: Forte! Tomoki may long for peace and quiet, but with Ikaros and Nymph still adjusting to life on Earth, things aren’t likely to calm down anytime soon. Plus, there’s a new Angeloid on the scene – and she’s been sent to eliminate Tomoki!",
-"rated": "TV-MA",
-"seasons": 2,
-"tmdb": "tv/37437",
-"trailer": "https://www.youtube.com/watch?v=SlRLkyERJDo",
-"v": 4
-},
 "tt1535616": {
 "awards": "1 win & 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/sFtBsQVPZdR13MQh36Npfx9m9Lw.jpg",
@@ -12701,57 +12882,6 @@
 "Eron Sheean",
 "Karl Mueller"
 ]
-},
-"tt15483602": {
-"awards": "1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/tHw8g1EaikMei0he3UOvMH8Xbcl.jpg",
-"cast": [
-"Shin-ichiro Miki",
-"Ai Kakuma",
-"Ami Koshimizu",
-"Wataru Hatano",
-"Tetsu Inada",
-"Rumi Okubo",
-"Shinpachi Tsuji",
-"Yukiyo Fujii"
-],
-"country": "Japan",
-"crew": [
-"Yuu Tanaka"
-],
-"ep_runtime": 23,
-"episodes": {
-"1": 12,
-"2": 12
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Comedy",
-"Sci-Fi & Fantasy"
-],
-"keywords": [
-"sword",
-"magic",
-"slavery",
-"reincarnation",
-"combat",
-"dungeon",
-"evolution",
-"mentor protégé relationship",
-"adventurer",
-"anime",
-"isekai",
-"beastmen"
-],
-"lang": "ja",
-"original": "転生したら剣でした",
-"plot": "Reincarnated as a sentient weapon with memories of his past life, but not his name, a magical sword saves a young beastgirl from a life of slavery. Fran, the cat-eared girl, becomes his wielder, and wants only to grow stronger, while the sword wants to know why he is here. Together, the strange duo's journey has only just begun!",
-"rated": "TV-14",
-"seasons": 2,
-"tmdb": "tv/134667",
-"trailer": "https://www.youtube.com/watch?v=nY7vu0EKWZI",
-"v": 4
 },
 "tt15838850": {
 "awards": "10 wins & 9 nominations total",
@@ -13139,47 +13269,6 @@
 "David Callaham"
 ]
 },
-"tt16447750": {
-"backdrop": "https://image.tmdb.org/t/p/w780/lMIIAqdNUOiyIDlqs8p9H3SHj0G.jpg",
-"cast": [
-"Christopher Papakaliatis",
-"Klelia Andriolatou",
-"Orestis Chalkias",
-"Fanis Mouratidis",
-"Marissa Triantafyllidou",
-"Yannis Tsortekis",
-"Maria Kavoyianni",
-"Giorgos Benos"
-],
-"country": "Greece",
-"crew": [
-"Christopher Papakaliatis"
-],
-"ep_runtime": 96,
-"episodes": {
-"1": 9,
-"2": 6,
-"3": 4,
-"4": 6
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama",
-"Crime"
-],
-"keywords": [
-"music teacher",
-"greek"
-],
-"lang": "el",
-"original": "Maestro",
-"plot": "A musician goes to lead a festival on a scenic island, where he begins an unexpected romance and finds himself entwined in other people's problems.",
-"rated": "TV-MA",
-"seasons": 4,
-"tmdb": "tv/209504",
-"trailer": "https://www.youtube.com/watch?v=RcmHsuZ9v1Y",
-"v": 4
-},
 "tt1673430": {
 "backdrop": "https://image.tmdb.org/t/p/w780/xw8nAd3ZJEbfg5n2H55dAxKvzDA.jpg",
 "bo": {
@@ -13293,6 +13382,114 @@
 "Marc Guggenheim"
 ]
 },
+"tt1690397": {
+"backdrop": "https://image.tmdb.org/t/p/w780/l68oaI0Si0N8i0wFUm78tUSWVtq.jpg",
+"cast": [
+"Teruhiko Aoi",
+"Fuyumi Shiraishi",
+"Shūsei Nakamura",
+"Jūkei Fujioka",
+"Tamio Ohki",
+"Taichiro Hirokawa",
+"Keiko Ushizaki",
+"Kazuko Nishizawa"
+],
+"country": "Japan",
+"ep_runtime": 25,
+"episodes": {
+"1": 79,
+"2": 47
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Drama",
+"Action & Adventure"
+],
+"keywords": [
+"mentor",
+"boxer",
+"sports",
+"rivalry",
+"coming of age",
+"poverty",
+"based on manga",
+"shounen",
+"boxing",
+"anime",
+"furyo"
+],
+"lang": "ja",
+"original": "あしたのジョー",
+"plot": "A young drifter named Joe Yabuki wanders through the slums of Tokyo, but when the local ruffians try to give him a hard time he teaches them a rough lesson with his fists. The spectacle sparks a gleam in the eye of an old drunk who happens to be watching—Danpei Tange, a failed boxer and former coach who sees something special in the boy. He pleads with Joe to train with him off, but the cocky young fighter brushes him. Later, though, when Joe is arrested and put in a juvenile detention facility, he realizes that he’s going to need to hone his raw fighting skills if he wants to survive. Thus is born a partnership that might just take Joe all the way to the top…",
+"seasons": 2,
+"tagline": "Something will happen tomorrow.",
+"tmdb": "tv/25117",
+"trailer": "https://www.youtube.com/watch?v=LS1bGqRTY1k",
+"v": 4
+},
+"tt1693592": {
+"awards": "8 wins & 20 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/wR5x19DbeD2FiwU2fbYvXVtx1we.jpg",
+"cast": [
+"Brenda Blethyn",
+"Jon Morrison",
+"Riley Jones",
+"Kenny Doughty",
+"Ibinabo Jack",
+"David Leon",
+"Paul Kaye",
+"Kingsley Ben-Adir"
+],
+"country": "United Kingdom",
+"crew": [
+"Ann Cleeves"
+],
+"ep_runtime": 92,
+"episodes": {
+"1": 4,
+"10": 4,
+"11": 6,
+"12": 5,
+"13": 3,
+"14": 2,
+"2": 4,
+"3": 4,
+"4": 4,
+"5": 4,
+"6": 4,
+"7": 4,
+"8": 4,
+"9": 4
+},
+"fetched": "2026-12-28",
+"g": [
+"Crime",
+"Drama",
+"Mystery"
+],
+"keywords": [
+"england",
+"detective",
+"kidnapping",
+"northern england",
+"police",
+"murder",
+"criminal",
+"police detective",
+"criminal investigation",
+"forensic science",
+"female detective",
+"crime investigation"
+],
+"lang": "en",
+"plot": "A sharp detective with a messy life, DCI Vera Stanhope patrols her “patch” of northeast England, pursuing the truth in cases of murder, kidnapping, and blackmail. Vera is obsessive about her work and faces the world with caustic wit, guile and courage.",
+"rated": "TV-PG",
+"seasons": 14,
+"tmdb": "tv/39185",
+"trailer": "https://www.youtube.com/watch?v=EnABJKKKkwk",
+"v": 4
+},
 "tt16995302": {
 "awards": "1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/7SGz2lSS2JC2vIsoyfjX9ubYntD.jpg",
@@ -13350,113 +13547,52 @@
 "Allan Rice"
 ]
 },
-"tt17055444": {
-"backdrop": "https://image.tmdb.org/t/p/w780/mFAalGTR6PBJPPNbjVklMJ6OhSB.jpg",
-"bo": {
-"at": "2026-12-28",
-"b": 50000000,
-"o": 1,
-"r": "2026-11-25",
-"w": 11684740
-},
+"tt1745240": {
+"awards": "1 nomination total",
+"backdrop": "https://image.tmdb.org/t/p/w780/nh0BS0sLXozmkTpOe1Ve33MyxlK.jpg",
 "cast": [
-"Finn Wittrock",
-"Alexandra Daddario",
-"Alan Ruck",
-"Richard Kind",
-"David Costabile",
-"James Kelly",
-"Michael Milligan",
-"Daniel David Stewart"
+"Mamiko Noto",
+"Daisuke Namikawa",
+"Miyuki Sawashiro",
+"Yuko Sanpei",
+"Miho Miyagawa",
+"Masahiro Yamanaka",
+"Yuichi Nakamura",
+"Yuki Ono"
 ],
-"country": "United States",
-"crew": [
-"Mark Waters"
-],
-"fetched": "2026-12-21",
-"g": [
-"Drama",
-"History",
-"Romance"
-],
-"keywords": [
-"chocolate",
-"family business ",
-"based on true story",
-"biographical drama",
-"chocolatier",
-"hershey"
-],
-"lang": "en",
-"plot": "Based on the life of Milton Hershey, founder of the iconic Hershey chocolate company. Milton's grit and determination to conquer the world of candy-making propel him from bankruptcy to monumental success, and the love of his life, Kitty, helps him build a legacy sweeter than any candy bar. But when Kitty falls ill, Milton’s wild optimism teeters on the edge of destruction, and she sparks an even bolder dream: to leave their fortune in the hands of America’s children in need.",
-"rated": "PG",
-"rel_v": 1,
-"released": "2026-11-25",
-"rt": "22%",
-"runtime": 108,
-"tagline": "The true story of an American dreamer.",
-"tmdb": "movie/1461490",
-"trailer": "https://www.youtube.com/watch?v=NsHJw58wWRg",
-"v": 4,
-"writers": [
-"Sharon Paul",
-"Will Hardy",
-"Bubba Fulcher",
-"Timothy Michael Hayes"
-]
-},
-"tt1723816": {
-"awards": "Won 2 Primetime Emmys. 19 wins & 135 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/9O2k1lfAMes2UgrWzHVvpMJHjw.jpg",
-"cast": [
-"Lena Dunham",
-"Allison Williams",
-"Zosia Mamet",
-"Jemima Kirke",
-"Adam Driver",
-"Alex Karpovsky",
-"Andrew Rannells",
-"Ebon Moss-Bachrach"
-],
-"country": "United States",
-"crew": [
-"Lena Dunham"
-],
-"ep_runtime": 28,
+"country": "Japan",
+"ep_runtime": 64,
 "episodes": {
-"1": 10,
-"2": 10,
-"3": 12,
-"4": 10,
-"5": 10,
-"6": 10
+"1": 25,
+"2": 12,
+"3": 5
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Drama",
-"Comedy"
+"Animation",
+"Drama"
 ],
 "keywords": [
-"new york city",
-"adolescence",
-"roommates",
-"self-discovery",
-"female friendship",
 "friendship",
-"relationship",
-"young woman",
-"aspiring writer",
-"dramedy",
-"sexual relationship",
-"young adult"
+"high school",
+"romance",
+"slice of life",
+"coming of age",
+"school",
+"based on manga",
+"school life",
+"heart warming",
+"shoujo",
+"anime",
+"japanese high school"
 ],
-"lang": "en",
-"plot": "The assorted humiliations, disasters and rare triumphs of four very different twenty-something girls: Hannah, an aspiring writer; Marnie, an art gallery assistant and cousins Jessa and Shoshanna.",
-"rated": "TV-MA",
-"seasons": 6,
-"tagline": "Living the dream. One mistake at a time.",
-"tmdb": "tv/42282",
-"trailer": "https://www.youtube.com/watch?v=k4tY-2PTFPg",
+"lang": "ja",
+"original": "君に届け",
+"plot": "Nicknamed \"Sadako\" for her spooky appearance, high schooler Sawako begins to break out of her shell when she befriends popular boy Kazehaya.",
+"rated": "TV-PG",
+"seasons": 3,
+"tmdb": "tv/68854",
+"trailer": "https://www.youtube.com/watch?v=_gJR6gfRYEQ",
 "v": 4
 },
 "tt17490712": {
@@ -13705,6 +13841,58 @@
 "Jim Reardon",
 "Rich Moore"
 ]
+},
+"tt1799631": {
+"awards": "2 wins & 4 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/wJzHFl5mq6JFbD6equTleJuzlnk.jpg",
+"cast": [
+"Hiroshi Kamiya",
+"Jun Fukuyama",
+"Keiji Fujiwara",
+"Nobuhiko Okamoto",
+"Eri Kitamura",
+"Rina Sato",
+"Ayahi Takagaki",
+"Yuki Kaji"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 25,
+"2": 12,
+"3": 12,
+"4": 12,
+"5": 12
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Sci-Fi & Fantasy",
+"Mystery",
+"Action & Adventure"
+],
+"keywords": [
+"vatican (holy see)",
+"shapeshifting",
+"katana",
+"sword",
+"magic",
+"exorcism",
+"supernatural",
+"priest",
+"tragedy",
+"school",
+"religion",
+"sibling rivalry"
+],
+"lang": "ja",
+"original": "青の祓魔師",
+"plot": "Humans live in the world of Assiah, demons in Gehenna. The two dimensions are not meant to interfere with each other, but demons still possess creatures in Assiah in spite of this. The humans who can fight these demons are known as exorcists. Rin Okumura is a boy who bears the curse of being Satan's illegitimate son. His foster father sacrificed himself to save him from demons. To avenge his foster father's death as well as to prove himself, Rin decides to follow the path of an exorcist and defeat his own father, Satan. To hone his raw skills, Rin enters True Cross Academy to train with other exorcist candidates.",
+"rated": "TV-14",
+"seasons": 5,
+"tmdb": "tv/38464",
+"trailer": "https://www.youtube.com/watch?v=ayLq7BKjQZU",
+"v": 4
 },
 "tt18108824": {
 "awards": "1 win & 3 nominations total",
@@ -14175,6 +14363,58 @@
 "James Vanderbilt"
 ]
 },
+"tt1884856": {
+"awards": "5 wins & 9 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/mZmxNM7XMMT1QroznAQWmRf7duP.jpg",
+"cast": [
+"Boris Kutnevich",
+"Alina Kukushkina",
+"Varvara Sarantseva",
+"Yulia Zunikova",
+"Mark Kutnevich",
+"Kate Kutnevich",
+"Eduard Nazarov",
+"Vladimir Drozdov"
+],
+"country": "Russia",
+"crew": [
+"Oleg Kuzovkov"
+],
+"ep_runtime": 7,
+"episodes": {
+"1": 26,
+"2": 26,
+"3": 26,
+"4": 26,
+"5": 26,
+"6": 26,
+"7": 26,
+"8": 26
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Family",
+"Kids",
+"Comedy"
+],
+"keywords": [
+"bear",
+"cartoon bear",
+"playful",
+"3d animation",
+"маша",
+"whimsical"
+],
+"lang": "ru",
+"original": "Маша и Медведь",
+"plot": "Masha is an energetic three-year-old who can’t seem to keep herself out of trouble. Bear is a warm, fatherly figure that does his best to guide his friend and keep her from harm, often ending up the unintended victim of her misadventures.",
+"rated": "TV-Y",
+"seasons": 8,
+"tmdb": "tv/46080",
+"trailer": "https://www.youtube.com/watch?v=Z4MlrXWrMZ8",
+"v": 4
+},
 "tt1954299": {
 "awards": "3 wins & 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/nTNUQbEGqIIv8VTTpbrR63gr5zK.jpg",
@@ -14628,111 +14868,6 @@
 "Mark Waid"
 ]
 },
-"tt2076566": {
-"backdrop": "https://image.tmdb.org/t/p/w780/1dUQ99RH1uiKIUfLKtJ5uGnOxFu.jpg",
-"cast": [
-"Don Wildman",
-"Anna Cain Bianco",
-"Michelle Lulic",
-"Merritt Chase",
-"Frankie Petrosino",
-"Alan B. Carr",
-"Tony Spera",
-"Mark William"
-],
-"country": "United States",
-"crew": [
-"Stephanie Angelides",
-"Kurt Tondorf"
-],
-"ep_runtime": 60,
-"episodes": {
-"1": 12,
-"10": 13,
-"11": 13,
-"12": 14,
-"13": 13,
-"14": 22,
-"15": 17,
-"16": 13,
-"17": 13,
-"18": 16,
-"19": 9,
-"2": 12,
-"20": 15,
-"21": 13,
-"22": 13,
-"23": 13,
-"3": 12,
-"4": 13,
-"5": 12,
-"6": 13,
-"7": 13,
-"8": 13,
-"9": 13
-},
-"fetched": "2026-12-21",
-"g": [
-"Documentary"
-],
-"keywords": [
-"museum"
-],
-"lang": "en",
-"plot": "Don Wildman unearths relics from the world's greatest institutions to reveal secrets from the past. He examines each artifact to illuminate history's most incredible triumphs, sensational crimes and bizarre encounters.",
-"rated": "TV-PG",
-"seasons": 23,
-"tmdb": "tv/38122",
-"v": 4
-},
-"tt20827706": {
-"awards": "1 win & 4 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/vZCVWvGNWCcO0SKO2l1Je6kIXpv.jpg",
-"cast": [
-"Bianca Palheiras",
-"Barbara França",
-"Jakelyne Oliveira",
-"Mário Bregieira",
-"Maiara Walsh",
-"Martha Meola",
-"Petrônio Gontijo",
-"Anna Lima"
-],
-"country": "Brazil",
-"crew": [
-"Raphaela Castro"
-],
-"ep_runtime": 54,
-"episodes": {
-"1": 24,
-"10": 21,
-"11": 19,
-"12": 23,
-"13": 25,
-"2": 31,
-"3": 30,
-"4": 16,
-"5": 37,
-"6": 26,
-"7": 39,
-"8": 55,
-"9": 35
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama"
-],
-"keywords": [
-"telenovela",
-"soap"
-],
-"lang": "pt",
-"original": "Reis",
-"plot": "Kings will tell the story of the nation of Israel, from the moment when the last judge, the prophet Samuel, is used by God to guide His people, to the sad fall of Jerusalem, caused by the armies of Babylon.",
-"seasons": 13,
-"tmdb": "tv/51018",
-"v": 4
-},
 "tt20969586": {
 "awards": "4 wins & 30 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/rthMuZfFv4fqEU4JVbgSW9wQ8rs.jpg",
@@ -14796,41 +14931,55 @@
 "Joanna Calo"
 ]
 },
-"tt21345982": {
-"backdrop": "https://image.tmdb.org/t/p/w780/eFTcLT3SSAvQ6J6eFdvSirDqija.jpg",
+"tt21209876": {
+"awards": "13 wins & 27 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/xMNH87maNLt9n2bMDYeI6db5VFm.jpg",
 "cast": [
-"Chiaki Kobayashi",
-"Koki Uchiyama",
-"Yuuichirou Umehara",
-"Shoya Chiba",
-"Satomi Sato",
-"Kazuyuki Okitsu",
-"Taku Yashiro",
-"Kengo Takanashi"
+"Taito Ban",
+"Genta Nakamura",
+"Haruna Mikawa",
+"Reina Ueda",
+"Daisuke Hirakawa",
+"Hiroki Touchi",
+"Banjo Ginga",
+"Makoto Furukawa"
 ],
 "country": "Japan",
-"ep_runtime": 11,
+"crew": [
+"Chugong"
+],
+"ep_runtime": 24,
 "episodes": {
-"1": 24
+"1": 25
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
 "Animation",
-"Comedy"
+"Action & Adventure",
+"Sci-Fi & Fantasy"
 ],
 "keywords": [
-"slice of life",
-"based on manga",
+"magic",
+"survival",
+"combat",
+"super power",
+"hunting",
+"dungeon",
 "anime",
-"boys",
-"iyashikei"
+"level up",
+"based on webcomic or webtoon",
+"urban fantasy",
+"based on web novel",
+"based on manhwa"
 ],
 "lang": "ja",
-"original": "クールドジ男子",
-"plot": "Despite their distinctive personalities, Souma Shiki, Hayate Ichikura, Shun Futami, and Takayuki Mima all have one thing in common: though naturally clumsy, the four disguise their embarrassment from tiny slip-ups by maintaining a composed demeanor. However, it is actually the guys' airheaded natures that makes the girls' hearts throb. No matter what happens in their daily lives, the boys do their best not to lose their cool!",
-"rated": "TV-14",
+"original": "俺だけレベルアップな件",
+"plot": "They say whatever doesn’t kill you makes you stronger, but that’s not the case for the world’s weakest hunter Sung Jinwoo. After being brutally slaughtered by monsters in a high-ranking dungeon, Jinwoo came back with the System, a program only he could see, that’s leveling him up in every way. Now, he’s inspired to discover the secrets behind his powers and the dungeon that spawned them.",
+"rated": "TV-MA",
 "seasons": 1,
-"tmdb": "tv/198170",
+"tagline": "He used to be the weakest",
+"tmdb": "tv/127532",
+"trailer": "https://www.youtube.com/watch?v=HkIKAnwLZCw",
 "v": 4
 },
 "tt21364552": {
@@ -14943,41 +15092,50 @@
 "Jung Woo-sung"
 ]
 },
-"tt21994560": {
-"awards": "1 nomination",
-"backdrop": "https://image.tmdb.org/t/p/w780/hw3B0x3oNybeaJKZoJdlgELQFsW.jpg",
+"tt21975436": {
+"awards": "4 wins & 32 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/9DrORnlwnjt5SeJKcuE5sqOoIdV.jpg",
 "cast": [
-"Megan Montaner",
-"Eduard Alejandre",
-"Unax Ugalde",
-"Juanjo Puigcorbé",
-"Begoña Maestre",
-"Llorenç González",
-"Magdalena Tejado",
-"Mateo Medina"
+"Masaya Fukunishi",
+"Asami Seto",
+"Wataru Katoh",
+"Kengo Kawanishi",
+"Fairouz Ai",
+"Genta Nakamura",
+"Ryosuke Higa",
+"Yuuki Shin"
 ],
-"country": "Spain",
-"ep_runtime": 60,
+"country": "Japan",
+"ep_runtime": 24,
 "episodes": {
-"1": 10,
-"2": 10
+"1": 23
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Drama"
+"Animation",
+"Action & Adventure",
+"Sci-Fi & Fantasy"
 ],
 "keywords": [
-"love triangle",
-"arranged marriage",
-"period drama",
-"1960s"
+"gore",
+"giant monster",
+"based on manga",
+"kaiju",
+"military",
+"shounen",
+"anime",
+"urban fantasy",
+"amused",
+"enthusiastic",
+"sympathetic"
 ],
-"lang": "es",
-"original": "Entre tierras",
-"plot": "To protect her sister and save her family from ruin, a selfless woman navigates an arranged marriage with a wealthy man who hides dark secrets.",
+"lang": "ja",
+"original": "怪獣８号",
+"plot": "In a world plagued by creatures known as Kaiju, Kafka Hibino aspired to enlist in The Defense Force. He makes a promise to enlist with his childhood friend, Mina Ashiro. Soon, life takes them in separate ways. While employed cleaning up after Kaiju battles, Kafka meets Reno Ichikawa. Reno's determination to join The Defense Force reawakens Kafka's promise to join Mina and protect humanity.",
 "rated": "TV-MA",
-"seasons": 2,
-"tmdb": "tv/233592",
+"seasons": 1,
+"tmdb": "tv/207468",
+"trailer": "https://www.youtube.com/watch?v=FsAKMsUjaK0",
 "v": 4
 },
 "tt22010586": {
@@ -15165,6 +15323,54 @@
 "Chris McKenna"
 ]
 },
+"tt22091076": {
+"awards": "2 wins & 7 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/yVP12H81dwaay5B7GVqgO893q2c.jpg",
+"cast": [
+"Kaitlin Olson",
+"Daniel Sunjata",
+"Judy Reyes",
+"Javicia Leslie",
+"Deniz Akdeniz",
+"Amirah J",
+"Matthew Lamb",
+"Taran Killam"
+],
+"country": "France",
+"crew": [
+"Drew Goddard"
+],
+"ep_runtime": 43,
+"episodes": {
+"1": 13,
+"2": 18,
+"3": 9
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama",
+"Crime",
+"Mystery"
+],
+"keywords": [
+"intellectually gifted",
+"remake",
+"los angeles, california",
+"single mother",
+"murder investigation",
+"lapd",
+"criminal consultant",
+"playful"
+],
+"lang": "en",
+"plot": "Morgan is a single mom with an exceptional mind, whose unconventional knack for solving crimes leads to an unusual and unstoppable partnership with a by-the-book seasoned detective.",
+"rated": "TV-14",
+"seasons": 3,
+"tagline": "LA's best is back on the case.",
+"tmdb": "tv/226637",
+"trailer": "https://www.youtube.com/watch?v=B5Hn1higb_8",
+"v": 4
+},
 "tt22352854": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/peVe0NQNdZMXwtTohnv8iwJQb2d.jpg",
@@ -15262,74 +15468,6 @@
 "David Coggeshall"
 ]
 },
-"tt2283362": {
-"awards": "5 wins & 15 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/cpz070zEKbPGXzCWuQsNt42PqXY.jpg",
-"bo": {
-"at": "2026-12-21",
-"b": 90000000,
-"o": 1,
-"r": "2017-12-20",
-"u": 404540171,
-"w": 995339117
-},
-"cast": [
-"Dwayne Johnson",
-"Kevin Hart",
-"Jack Black",
-"Karen Gillan",
-"Rhys Darby",
-"Bobby Cannavale",
-"Nick Jonas",
-"Alex Wolff"
-],
-"collection": {
-"id": 495527,
-"name": "Jumanji Collection"
-},
-"country": "United States",
-"crew": [
-"Jake Kasdan"
-],
-"fetched": "2026-12-21",
-"g": [
-"Adventure",
-"Comedy",
-"Fantasy"
-],
-"keywords": [
-"based on novel or book",
-"video game",
-"fighter",
-"sequel",
-"detention",
-"explorer",
-"based on movie",
-"gaming",
-"quest",
-"cartographer",
-"action hero",
-"zoologist"
-],
-"lang": "en",
-"mc": "58",
-"plot": "Four teenagers in detention discover an old video game console with a game they’ve never heard of. When they decide to play, they are immediately sucked into the jungle world of Jumanji in the bodies of their avatars. They’ll have to complete the adventure of their lives filled with fun, thrills and danger or be stuck in the game forever!",
-"rated": "PG-13",
-"rel_v": 1,
-"released": "2017-12-20",
-"rt": "76%",
-"runtime": 119,
-"tagline": "The game has evolved.",
-"tmdb": "movie/353486",
-"trailer": "https://www.youtube.com/watch?v=10VphsyJhbU",
-"v": 4,
-"writers": [
-"Chris Van Allsburg",
-"Erik Sommers",
-"Scott Rosenberg",
-"Chris McKenna"
-]
-},
 "tt23053766": {
 "backdrop": "https://image.tmdb.org/t/p/w780/3fM1ybpCaJb9u3blvXita3SF3Cu.jpg",
 "bo": {
@@ -15420,6 +15558,99 @@
 "seasons": 1,
 "tmdb": "tv/213375",
 "trailer": "https://www.youtube.com/watch?v=sXKnmgmbkoE",
+"v": 4
+},
+"tt2339875": {
+"awards": "1 win & 4 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/clNR2BABiVEcaPRQbCT1y1bHz0R.jpg",
+"cast": [
+"Yuki Kaji",
+"Sachika Misawa",
+"Ayako Kawasumi",
+"Kenichi Suzumura",
+"Aki Toyosaki",
+"Shintaro Asanuma",
+"Sanae Kobayashi",
+"Rina Hidaka"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 24
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Action & Adventure",
+"Drama",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"competition",
+"technology",
+"anti hero",
+"future",
+"virtual reality",
+"virtual fight",
+"friendship",
+"bullying",
+"rivalry",
+"growing up",
+"romance",
+"school"
+],
+"lang": "ja",
+"original": "アクセル・ワールド",
+"plot": "A short, overweight student uses the Neuro Link, an evolution of the Nerve Gear, to escape himself from the reality. But his skills in the virtual world brings him to the attention of Kuroyukihime, a popular student who introduces him to the Brain Burst.",
+"rated": "TV-14",
+"seasons": 1,
+"tmdb": "tv/43167",
+"trailer": "https://www.youtube.com/watch?v=ynoIotD4a5k",
+"v": 4
+},
+"tt23664162": {
+"backdrop": "https://image.tmdb.org/t/p/w780/qlAayjAAB4VN9K7IatbHZ2jUFoW.jpg",
+"cast": [
+"Carla Sehn",
+"Kardo Razzazi",
+"Charlie Gustafsson",
+"Francisco Sobrado",
+"Maxida Märak",
+"Pia Johansson",
+"Cora Watson",
+"Cecilia Forss"
+],
+"country": "Norway",
+"crew": [
+"Viveca Sten"
+],
+"ep_runtime": 41,
+"episodes": {
+"1": 5,
+"2": 6
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama",
+"Crime",
+"Mystery"
+],
+"keywords": [
+"detective",
+"based on novel or book",
+"nordic noir",
+"suspicious",
+"suspense",
+"missing girl",
+"thriller"
+],
+"lang": "sv",
+"original": "Åremorden",
+"plot": "Two resourceful yet troubled detectives investigate a series of crimes in the snowy resort town of Åre.",
+"rated": "TV-MA",
+"seasons": 2,
+"tmdb": "tv/224021",
+"trailer": "https://www.youtube.com/watch?v=BY7ChjDm0GY",
 "v": 4
 },
 "tt24818230": {
@@ -15568,6 +15799,57 @@
 "Lee Hae-young"
 ]
 },
+"tt2575684": {
+"awards": "6 wins & 15 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/lyam6zw2aNwSM6h6sn0wTLgygj6.jpg",
+"cast": [
+"Nobunaga Shimazaki",
+"Marina Inoue",
+"Misuzu Togashi",
+"Ayana Taketatsu",
+"Iori Nomizu",
+"Asami Sanada",
+"Maaya Uchida",
+"Sarah Emi Bridcutt"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 12,
+"2": 10,
+"3": 12,
+"4": 12,
+"5": 12
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Sci-Fi & Fantasy",
+"Comedy",
+"Action & Adventure"
+],
+"keywords": [
+"harem",
+"romance",
+"mecha",
+"super power",
+"ecchi",
+"anime",
+"japanese high school",
+"fantasy",
+"based on light novel",
+"enthusiastic"
+],
+"lang": "ja",
+"original": "デート・ア・ライブ",
+"plot": "Thirty years ago a strange phenomenon called a \"spacequake\" devastated the center of Eurasia, claiming the lives of at least 150 million people. Since then, smaller spacequakes plague the world on an irregular basis. Shido Itsuka, a seemingly ordinary high schooler comes across a mysterious girl at the ground zero of a spacequake and learns she is one of the \"Spirits\" who are the real cause of the spacequakes that occur when they manifest themselves in the world. He is recruited to make use of his mysterious ability to seal the Spirits' powers thus stopping them from being a threat to mankind. However, there is a catch: to seal a Spirit's power, he must make her fall in love with him and kiss him.",
+"rated": "TV-14",
+"seasons": 5,
+"tagline": "Kiss the girls. Save the world.",
+"tmdb": "tv/46004",
+"trailer": "https://www.youtube.com/watch?v=iz_sAWpBNrI",
+"v": 4
+},
 "tt2576852": {
 "awards": "Nominated for 1 Oscar. 13 wins & 38 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/lMaWlYThCSnsmW3usxWTpSuyZp1.jpg",
@@ -15654,54 +15936,6 @@
 "writers": [
 "Matthew Thayer"
 ]
-},
-"tt2632044": {
-"awards": "1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/fyyJSBWbBZT1faAQ2djemYziJYk.jpg",
-"cast": [
-"Hisako Kanemoto",
-"Kaito Ishikawa",
-"Ai Kayano",
-"Hideaki Tezuka",
-"Kana Asumi",
-"Katsuyuki Konishi",
-"Sayaka Ohara",
-"Yuki Ono"
-],
-"country": "Japan",
-"crew": [
-"Kazuya Murata",
-"Gen Urobuchi"
-],
-"ep_runtime": 24,
-"episodes": {
-"1": 13
-},
-"fetched": "2026-12-21",
-"g": [
-"Action & Adventure",
-"Animation",
-"Sci-Fi & Fantasy"
-],
-"keywords": [
-"artificial intelligence (a.i.)",
-"civilization",
-"post-apocalyptic future",
-"space",
-"mecha",
-"anime",
-"unfinished",
-"adventure"
-],
-"lang": "ja",
-"original": "翠星のガルガンティア",
-"plot": "While fighting an intense inter-galactic war, a mecha pilot is accidentally warped into a space-time neither he nor his computer recognize. After waking up from a long-time hibernation, he finds himself trapped on a planet, with human residents talking in an unknown form of language, using inferior technologies, and - most shocking to him - naturally breathable air.",
-"rated": "TV-14",
-"seasons": 1,
-"tagline": "Gargantia on the Verdurous Planet!",
-"tmdb": "tv/55011",
-"trailer": "https://www.youtube.com/watch?v=opdLrNNunwo",
-"v": 4
 },
 "tt26443597": {
 "awards": "Nominated for 1 Oscar. 20 wins & 90 nominations total",
@@ -15836,57 +16070,55 @@
 "Daniel Chong"
 ]
 },
-"tt26450613": {
-"awards": "1 win & 2 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/lg134VJrvY3ZdOlP4lTu1onOhcf.jpg",
+"tt2654620": {
+"awards": "3 wins & 27 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/4YnAZ1KO9goeS4c06VO7HXiO3oO.jpg",
 "cast": [
-"Lee Dong-wook",
-"Kim Hye-jun",
-"Geum Hannah",
-"Min Kim",
-"Lee Tae-young",
-"Jo Han-sun",
-"Seo Hyun-woo",
-"Park Ji-bin"
+"Corey Stoll",
+"Kevin Durand",
+"Miguel Gómez",
+"David Bradley",
+"Jonathan Hyde",
+"Richard Sammel",
+"Max Charles",
+"Ruta Gedmintas"
 ],
-"country": "South Korea",
+"country": "Mexico",
 "crew": [
-"E.oni",
-"Lee Kwon"
+"Guillermo del Toro",
+"Carlton Cuse"
 ],
-"ep_runtime": 61,
+"ep_runtime": 44,
 "episodes": {
-"1": 8,
-"2": 8
+"1": 13,
+"2": 13,
+"3": 10,
+"4": 10
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
+"Sci-Fi & Fantasy",
 "Drama",
-"Action & Adventure",
 "Mystery"
 ],
 "keywords": [
+"new york city",
 "based on novel or book",
-"gun",
-"hidden camera",
-"shopping mall",
-"hacking",
-"orphan",
-"killer",
-"surrounded",
-"uncle niece relationship",
-"slingshot",
-"cybersecurity",
-"mysterious death"
+"vampire",
+"outbreak",
+"survival",
+"disease",
+"biting",
+"vampirism",
+"virus",
+"horror"
 ],
-"lang": "ko",
-"original": "킬러들의 쇼핑몰",
-"plot": "A niece who lost her parents and grew up in the hands of an uncle who runs a shopping mall faces a new truth after her uncle's sudden death.",
+"lang": "en",
+"plot": "A high concept thriller that tells the story of Dr. Ephraim Goodweather, the head of the Center for Disease Control Canary Team in New York City. He and his team are called upon to investigate a mysterious viral outbreak with hallmarks of an ancient and evil strain of vampirism. As the strain spreads, Eph, his team, and an assembly of everyday New Yorkers, wage war for the fate of humanity itself.",
 "rated": "TV-MA",
-"seasons": 2,
-"tagline": "His hidden past, her deadly inheritance.",
-"tmdb": "tv/215072",
-"trailer": "https://www.youtube.com/watch?v=69nzLpyMSHw",
+"seasons": 4,
+"tmdb": "tv/47640",
+"trailer": "https://www.youtube.com/watch?v=GGdlKM8tFaw",
 "v": 4
 },
 "tt27047903": {
@@ -16435,48 +16667,6 @@
 "Mayusuke Kurai"
 ]
 },
-"tt28288478": {
-"awards": "1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/5jjjX3oo5tY9woSGwRvFG8N8W1l.jpg",
-"cast": [
-"Melvin Boomer",
-"Franck Gastambide",
-"Edwige Ahonto",
-"Antoine Simony",
-"Yanisse Kebbab",
-"Bosh",
-"Camille de Sablet",
-"Taylor Lapilus"
-],
-"country": "France",
-"crew": [
-"Franck Gastambide",
-"Sylvain Caron"
-],
-"ep_runtime": 75,
-"episodes": {
-"1": 5,
-"2": 5
-},
-"fetched": "2026-12-21",
-"g": [
-"Action & Adventure",
-"Drama"
-],
-"keywords": [
-"action",
-"sport"
-],
-"lang": "fr",
-"original": "La Cage",
-"plot": "Dreaming of going pro, a young fighter struggles to be seen until an unexpected face-off lands him a shot at the big time — and a ruthless rivalry.",
-"rated": "TV-MA",
-"seasons": 2,
-"tagline": "Fight for your dreams.",
-"tmdb": "tv/230003",
-"trailer": "https://www.youtube.com/watch?v=aTFdp8j_W54",
-"v": 4
-},
 "tt28607951": {
 "awards": "Won 5 Oscars. 154 wins & 276 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/88nIQnyDyYfEpR7s9hwbfhJuxK9.jpg",
@@ -16666,46 +16856,6 @@
 "Tim Inman"
 ]
 },
-"tt2904656": {
-"awards": "1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/wfesjHF7JEsJ0dQVqPwydm3T2r.jpg",
-"cast": [
-"Ken Takeuchi",
-"Tomoaki Maeno",
-"Kenichi Suzumura",
-"Daisuke Namikawa",
-"Rina Sato",
-"Daisuke Ono",
-"Junichi Suwabe",
-"Kohsuke Toriumi"
-],
-"country": "Japan",
-"ep_runtime": 24,
-"episodes": {
-"1": 12
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Comedy"
-],
-"keywords": [
-"harem",
-"romance",
-"shoujo",
-"anime",
-"bishounen",
-"reverse harem",
-"based on light novel"
-],
-"lang": "ja",
-"original": "BROTHERS CONFLICT",
-"plot": "Imagine being the only child your whole life, and then suddenly finding yourself gaining 13 step-brothers!\n\nEma Hinata's lonely life takes a new and exciting turn when her single father Rintarou Hinata, a famous adventurer, falls in love and marries Miwa Asahina, an apparel maker. In order to give the newly-wed couple space, Ema starts living with her new step-brothers in a mansion called Sunrise Residence and for the first time, experiences being part of a lively and big family. She finally feels safe and content.\n\nEach brother has his own unique personality, and Ema soon realizes that it is not only family love that grows between them, but romance as well. Which brother will be the one to steal her heart in the end?",
-"rated": "TV-14",
-"seasons": 1,
-"tmdb": "tv/57757",
-"v": 4
-},
 "tt29313285": {
 "awards": "Nominated for 1 Oscar. 12 wins & 48 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2WCpiFmRqXyu5y7WoZjEa3CJbiI.jpg",
@@ -16841,6 +16991,44 @@
 "Kenna Harris"
 ]
 },
+"tt29476809": {
+"awards": "1 win & 1 nomination total",
+"backdrop": "https://image.tmdb.org/t/p/w780/k0zP7iV8qV3zmoaHsR4c0O0l0vk.jpg",
+"cast": [
+"Zhao Jinmai",
+"Zhang Linghe",
+"Chen Heyi",
+"Liu Xuwei",
+"Cheng Guo",
+"He Qiu",
+"Yi Daqian",
+"Yu Jinwei"
+],
+"country": "China",
+"crew": [
+"Mo Shubai"
+],
+"ep_runtime": 45,
+"episodes": {
+"1": 40
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama"
+],
+"keywords": [
+"romance",
+"assertive",
+"royal palace"
+],
+"lang": "zh",
+"original": "度华年",
+"plot": "After 20 years, a loveless political marriage between Princess Li Rong and Pei Wenxuan ends in deadly betrayal. When they wake up young and unmarried, the couple must work together to right wrongs and expose the conspiracy that once destroyed them.",
+"seasons": 1,
+"tmdb": "tv/254474",
+"trailer": "https://www.youtube.com/watch?v=n117A707uCI",
+"v": 4
+},
 "tt29927663": {
 "backdrop": "https://image.tmdb.org/t/p/w780/218MafWtM9XpPRuNdh0uhrNezi5.jpg",
 "bo": {
@@ -16961,6 +17149,49 @@
 "Paul Thomas Anderson",
 "Thomas Pynchon"
 ]
+},
+"tt30293074": {
+"backdrop": "https://image.tmdb.org/t/p/w780/svnZYhAboLrwHEtkKRm2mIdjocB.jpg",
+"cast": [
+"Kim Seon-ho",
+"Go Youn-jung",
+"Sota Fukushi",
+"Lee E-dam",
+"Choi Woo-sung",
+"Kim Won-hae",
+"Baek Joo-hee",
+"Kwak Min-kyu"
+],
+"country": "South Korea",
+"crew": [
+"Hong Jeong-eun",
+"Hong Mi-ran",
+"Yoo Young-eun"
+],
+"ep_runtime": 75,
+"episodes": {
+"1": 12
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama",
+"Comedy"
+],
+"keywords": [
+"romcom",
+"shocking",
+"whimsical",
+"cheerful"
+],
+"lang": "ko",
+"original": "이 사랑 통역 되나요?",
+"plot": "The emotions of a celebrity and her interpreter get lost in translation as they travel the world filming a TV show. Will love find its own language?",
+"rated": "TV-MA",
+"seasons": 1,
+"tagline": "The most difficult language, yours.",
+"tmdb": "tv/229891",
+"trailer": "https://www.youtube.com/watch?v=tNZG1aLBATY",
+"v": 4
 },
 "tt30472557": {
 "awards": "3 wins & 18 nominations total",
@@ -17624,92 +17855,6 @@
 "Alexander Dinelaris"
 ]
 },
-"tt31456372": {
-"awards": "3 wins & 3 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/voeuYrKelMCQBqR2xWxyHgB0fS5.jpg",
-"cast": [
-"Ashleigh Crystal Hairston",
-"Susanne Blakeslee",
-"Daran Norris",
-"Asante Jones",
-"Merk Nguyen",
-"Jentel Hawkins",
-"iris menas",
-"Carlos Alazraqui"
-],
-"country": "United States",
-"crew": [
-"Dan Abramovici",
-"Ashleigh Crystal Hairston",
-"Dave Stone"
-],
-"ep_runtime": 22,
-"episodes": {
-"1": 36
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Sci-Fi & Fantasy",
-"Kids"
-],
-"keywords": [
-"magic",
-"fairy",
-"spin off",
-"3d animation"
-],
-"lang": "en",
-"plot": "Ten-year-old Hazel Wells has just moved to the big city of Dimmadelphia because of her dad’s new job. On top of being in an unfamiliar environment, it’s the first time she’s been without her brother, Antony, who’s just left for college, leaving her lonely and unsure of herself. All that changes when the pink-and-green-haired neighbors next door reveal that they are no ordinary neighbors…they’re Cosmo and Wanda, fairy godparents! And they’re coming out of retirement to make all of Hazel’s wishes come true.",
-"rated": "TV-Y7",
-"seasons": 1,
-"tmdb": "tv/247246",
-"trailer": "https://www.youtube.com/watch?v=SGRFU5j2AaY",
-"v": 4
-},
-"tt31510539": {
-"awards": "4 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/6vc8vByREgrux3GhrQ0eYtJgXbc.jpg",
-"cast": [
-"Bae Doona",
-"Baek Yoon-sik",
-"Lomon",
-"Lee Soo-hyun",
-"Shin Sung-min",
-"Park Byung-eun",
-"Kang Ki-young",
-"Park Ho-san"
-],
-"country": "South Korea",
-"crew": [
-"Kim Jung-min"
-],
-"ep_runtime": 64,
-"episodes": {
-"1": 6,
-"2": 8
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama",
-"Crime",
-"Comedy",
-"Mystery"
-],
-"keywords": [
-"psychopath",
-"mind control",
-"married"
-],
-"lang": "ko",
-"original": "가족계획",
-"plot": "A group of people with supernatural powers form a surrogate family to protect themselves from a criminal syndicate.",
-"rated": "TV-MA",
-"seasons": 2,
-"tagline": "Let me show you what kind of family we are.",
-"tmdb": "tv/236356",
-"v": 4
-},
 "tt31728330": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/qnTdOizsXBzYu3uIbfhHSfE29TE.jpg",
@@ -17840,52 +17985,6 @@
 "Jalmari Helander"
 ]
 },
-"tt31887832": {
-"awards": "3 wins & 10 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/lO2CqipALTHkRblLIRDKgtMgwxX.jpg",
-"cast": [
-"Bai Jingting",
-"Zhang Ruonan",
-"Edward Chen",
-"Zhang Miaoyi",
-"Zhai Xiaowen",
-"Yuan Ye",
-"Chen Jianan",
-"Fu Miao"
-],
-"country": "China",
-"crew": [
-"Zhu Yi"
-],
-"ep_runtime": 45,
-"episodes": {
-"1": 32
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama"
-],
-"keywords": [
-"romance",
-"urban",
-"first love",
-"sleepwalking",
-"cohabitation",
-"female reporter",
-"web series",
-"based on web novel",
-"second chance romance",
-"crime against morality"
-],
-"lang": "zh",
-"original": "难哄",
-"plot": "Wen Yifan, by chance, ends up living with her high school classmate Sang Yan, whom she once rejected. They keep their distance until Wen Yifan learns from Sang Yan that she sleepwalks, intertwining their lives once more.",
-"seasons": 1,
-"tagline": "After all these years, I still only like you.",
-"tmdb": "tv/250060",
-"trailer": "https://www.youtube.com/watch?v=5CXtkD4ezXI",
-"v": 4
-},
 "tt32093575": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/xWBiXclrRmTggQHMRsIn84YHavs.jpg",
@@ -17952,70 +18051,6 @@
 "Keenen Ivory Wayans",
 "Rick Alvarez"
 ]
-},
-"tt3212600": {
-"awards": "10 wins & 11 nominations",
-"backdrop": "https://image.tmdb.org/t/p/w780/rTJs4h02VzsX8MiHIklyjMhjdsp.jpg",
-"cast": [
-"Saurabh Raj Jain",
-"Shaheer Sheikh",
-"Rohit Bharadwaj",
-"Pooja Sharma",
-"Saurav Gurjar",
-"Aham Sharma",
-"Arav Chowdhary",
-"Arpit Ranka"
-],
-"country": "India",
-"crew": [
-"Siddharth Kumar Tewary"
-],
-"ep_runtime": 20,
-"episodes": {
-"1": 7,
-"10": 15,
-"11": 20,
-"12": 5,
-"13": 5,
-"14": 3,
-"15": 13,
-"16": 14,
-"17": 13,
-"18": 6,
-"19": 8,
-"2": 20,
-"20": 14,
-"21": 4,
-"22": 5,
-"23": 7,
-"24": 4,
-"25": 7,
-"26": 7,
-"27": 19,
-"28": 3,
-"3": 13,
-"4": 18,
-"5": 8,
-"6": 5,
-"7": 10,
-"8": 7,
-"9": 7
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama",
-"Family"
-],
-"keywords": [
-"indian mythology"
-],
-"lang": "hi",
-"plot": "Mahabharat is a 2013 drama TV series on Star Plus based on Indian legendary epic of the same name. It has been produced by Swastik Pictures and features actors such as Saurabh Raj Jain as Lord Krishna, Shaheer Sheikh as Arjuna, Pooja Sharma as Draupadi, Aham Sharma as Karna and Arav Chowdhary as Bhishma Pitamah. The producers had creative associations with writer Salim Khan, author Devdutt Pattanaik, designer Bhanu Athaiya, music directors Ajay-Atul and Ismail Darbar, action director Ram Shetty and set designer Omang Kumar. The casting of the show is done by Sahil Ansari, Mahesh Chandra Bhatt, Arun Mitra. It started broadcasting on 16 September 2013.",
-"rated": "TV-14",
-"seasons": 28,
-"tmdb": "tv/60550",
-"trailer": "https://www.youtube.com/watch?v=3lxXHZeNrs4",
-"v": 4
 },
 "tt32129938": {
 "awards": "2 nominations total",
@@ -18281,6 +18316,52 @@
 "Michael Sarnoski"
 ]
 },
+"tt3228904": {
+"awards": "Nominated for 8 Primetime Emmys. 30 wins & 106 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/FNeJtRUd5XID186SHzjNNneP3f.jpg",
+"cast": [
+"Terrence Howard",
+"Taraji P. Henson",
+"Bryshere Y. Gray",
+"Trai Byers",
+"Ta'Rhonda Jones",
+"Gabourey Sidibe",
+"Serayah",
+"Jussie Smollett"
+],
+"country": "United States",
+"crew": [
+"Danny Strong",
+"Lee Daniels"
+],
+"ep_runtime": 43,
+"episodes": {
+"1": 12,
+"2": 18,
+"3": 18,
+"4": 18,
+"5": 18,
+"6": 18
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama",
+"Soap"
+],
+"keywords": [
+"hip-hop",
+"sibling rivalry",
+"music",
+"assertive"
+],
+"lang": "en",
+"plot": "A powerful family drama about the head of a music empire whose three sons and ex-wife all battle for his throne.",
+"rated": "TV-14",
+"seasons": 6,
+"tagline": "Their reign. Their rules.",
+"tmdb": "tv/61733",
+"v": 4
+},
 "tt32331377": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/zQm5ogvBCQJpktZZohRJZsWrC01.jpg",
@@ -18508,50 +18589,6 @@
 "writers": [
 "Tommy Wirkola"
 ]
-},
-"tt32378211": {
-"awards": "4 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/9nOTLXRPFcjI8fpCebRTfy6TPJZ.jpg",
-"cast": [
-"Sarah Drew",
-"Peter Mooney",
-"Sierra Marilyn Riley",
-"Kylee Evans",
-"Jean Yoon",
-"David Hewlett",
-"Lara Amersey",
-"Jake Epstein"
-],
-"country": "Canada",
-"crew": [
-"Ken Cuperus"
-],
-"ep_runtime": 42,
-"episodes": {
-"1": 6,
-"2": 6,
-"3": 6
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama",
-"Mystery"
-],
-"keywords": [
-"small town",
-"murder",
-"mysterious",
-"christmas",
-"cozy"
-],
-"lang": "en",
-"plot": "Emily Lane is a good-natured Christmas shop owner with a secret past. When local murders begin to pop up in Fletcher’s Grove, Emily can’t help but to use her unique talents from her past life to help solve murders that affect people in her new life. She crosses paths with Detective Sam Wilner who she starts to make a connection with, until he comes to learn there is more to Emily than meets the eye.",
-"rated": "TV-PG",
-"seasons": 3,
-"tagline": "Everyone has ghosts of Christmas past.",
-"tmdb": "tv/261317",
-"trailer": "https://www.youtube.com/watch?v=-ELUrS99atc",
-"v": 4
 },
 "tt32430579": {
 "awards": "1 win & 1 nomination total",
@@ -19051,58 +19088,6 @@
 "Koyoharu Gotouge"
 ]
 },
-"tt33021990": {
-"backdrop": "https://image.tmdb.org/t/p/w780/kEhka30yogwEZcQCq0atXHzgVLe.jpg",
-"cast": [
-"Yuki Ono",
-"Konomi Kohara",
-"Akio Otsuka",
-"Takanori Hoshino",
-"Nene Hieda",
-"Chitose Morinaga",
-"Ayami Tsukui",
-"Takaya Kuroda"
-],
-"country": "Japan",
-"crew": [
-"Benigashira",
-"Muramitsu"
-],
-"ep_runtime": 24,
-"episodes": {
-"1": 12
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Sci-Fi & Fantasy",
-"Action & Adventure",
-"Comedy"
-],
-"keywords": [
-"elves",
-"magic",
-"work",
-"politics",
-"supernatural",
-"based on manga",
-"economics",
-"shounen",
-"summons",
-"anime",
-"isekai",
-"salaryman"
-],
-"lang": "ja",
-"original": "サラリーマンが異世界に行ったら四天王になった話",
-"plot": "In an alternate fantasy world, the Demon King reigns with a formidable army led by his Four Heavenly Kings. One happens to be Uchimura Denosuke, a normal salaryman unexpectedly plucked from his mundane life by the Demon King himself. But even in this new realm, Uchimura is bestowed no particular powers. Can he survive treacherous missions with only the knowledge of an office worker?",
-"rated": "TV-14",
-"seasons": 1,
-"tagline": "This career change isekai tale is for all the working folks out there!",
-"tmdb": "tv/259559",
-"trailer": "https://www.youtube.com/watch?v=wdTLoQkKsNo",
-"v": 4
-},
 "tt33204697": {
 "awards": "Nominated for 1 Primetime Emmy. 2 wins & 8 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/ay8uvMrQNQcChIDMyfw60eAziQv.jpg",
@@ -19143,6 +19128,56 @@
 "tagline": "A revolutionary gaming anthology series.",
 "tmdb": "tv/261579",
 "trailer": "https://www.youtube.com/watch?v=SvY9Uq7I30Y",
+"v": 4
+},
+"tt3322312": {
+"awards": "Nominated for 5 Primetime Emmys. 10 wins & 43 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/pPALpad1Fh14g7ejyQjqKzlhrBw.jpg",
+"cast": [
+"Charlie Cox",
+"Deborah Ann Woll",
+"Elden Henson",
+"Vincent D'Onofrio",
+"Royce Johnson",
+"Geoffrey Cantor",
+"Jon Bernthal",
+"Jay Ali"
+],
+"country": "United States",
+"crew": [
+"Drew Goddard"
+],
+"ep_runtime": 54,
+"episodes": {
+"1": 13,
+"2": 13,
+"3": 13
+},
+"fetched": "2026-12-28",
+"g": [
+"Crime",
+"Drama",
+"Action & Adventure"
+],
+"keywords": [
+"new york city",
+"corruption",
+"secret identity",
+"secret organization",
+"vigilante",
+"superhero",
+"based on comic",
+"lawyer",
+"blind",
+"marvel cinematic universe (mcu)"
+],
+"lang": "en",
+"plot": "Lawyer-by-day Matt Murdock uses his heightened senses from being blinded as a young boy to fight crime at night on the streets of Hell’s Kitchen as Daredevil.",
+"rated": "TV-MA",
+"seasons": 3,
+"tagline": "Do not fear the dark. Become it.",
+"tmdb": "tv/61889",
+"trailer": "https://www.youtube.com/watch?v=jAy6NJ_D5vU",
 "v": 4
 },
 "tt33244668": {
@@ -19310,6 +19345,55 @@
 "Sean Clements"
 ]
 },
+"tt33546863": {
+"awards": "1 win & 3 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/cdD0InWMH4e6AxceQs93fQRYsfO.jpg",
+"cast": [
+"Ella Bright",
+"Belmont Cameli",
+"Mika Abdalla",
+"Stephen Kalyn",
+"Jalen Thomas Brooks",
+"Antonio Cipriano",
+"Josh Heuston",
+"Julia Sarah Stone"
+],
+"country": "United States",
+"crew": [
+"Louisa Levy"
+],
+"ep_runtime": 56,
+"episodes": {
+"1": 8,
+"2": 1
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama"
+],
+"keywords": [
+"based on novel or book",
+"self-discovery",
+"ice hockey",
+"love",
+"romance",
+"songwriter",
+"college athlete",
+"music",
+"fake dating",
+"hockey player",
+"romantic",
+"compassionate"
+],
+"lang": "en",
+"plot": "Hannah Wells tutors hockey captain Garrett Graham to win over her crush. Their deal becomes real connection as they face their pasts. Friends Logan, Dean, Tucker, and Allie navigate college life and love.",
+"rated": "TV-MA",
+"seasons": 2,
+"tagline": "Love was never part of the deal.",
+"tmdb": "tv/273240",
+"trailer": "https://www.youtube.com/watch?v=wAozjf2frxw",
+"v": 4
+},
 "tt33764258": {
 "awards": "4 wins total",
 "backdrop": "https://image.tmdb.org/t/p/w780/CB00q3rBf09v8OC0FVNPlBtwmN.jpg",
@@ -19438,56 +19522,6 @@
 "Guy Busick",
 "R. Christopher Murphy"
 ]
-},
-"tt33999377": {
-"awards": "4 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/ypIWlo7Q4hx4LI2ECWL9vxyRmBO.jpg",
-"cast": [
-"Haruka Shiraishi",
-"Tomokazu Sugita",
-"Ryotaro Okiayu",
-"Taito Ban",
-"Aoi Koga",
-"Sayumi Suzushiro",
-"Kengo Kawanishi",
-"Yuriko Yamaguchi"
-],
-"country": "Japan",
-"crew": [
-"Jun Mayuzuki"
-],
-"ep_runtime": 24,
-"episodes": {
-"1": 13
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Drama",
-"Sci-Fi & Fantasy"
-],
-"keywords": [
-"workplace",
-"romance",
-"slice of life",
-"urban",
-"based on manga",
-"real estate agent",
-"seinen",
-"anime",
-"workplace romance",
-"kowloon",
-"mystery",
-"past and present"
-],
-"lang": "ja",
-"original": "九龍ジェネリックロマンス",
-"plot": "Real estate agents Reiko Kujirai and Hajime Kudo work in the nostalgic Kowloon Walled City. As they spend more time together, Reiko’s feelings for Hajime grow. But when she finds a photo of him and his former fiancée, she’s shocked to see the woman looks exactly like her. Reiko then realizes a chilling truth: she has no memory of her past.",
-"seasons": 1,
-"tagline": "Do I not exist in this world?",
-"tmdb": "tv/274069",
-"trailer": "https://www.youtube.com/watch?v=9gIp6jBLHws",
-"v": 4
 },
 "tt3419894": {
 "awards": "1 win & 7 nominations total",
@@ -19770,55 +19804,6 @@
 "writers": [
 "Mike Flanagan",
 "Hossein Amini"
-]
-},
-"tt34915693": {
-"awards": "1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/blzqBnnWP8e5Z93t5tccXUrQoSW.jpg",
-"bo": {
-"at": "2026-12-21",
-"o": 1,
-"r": "2026-05-08",
-"u": 31000
-},
-"cast": [
-"Reed Birney",
-"Kieron Moore",
-"Turner Beckett"
-],
-"country": "United States",
-"crew": [
-"Elliot Tuttle"
-],
-"fetched": "2026-12-21",
-"g": [
-"Drama"
-],
-"keywords": [
-"fetish",
-"los angeles, california",
-"lgbt",
-"social media",
-"sex worker",
-"cam",
-"gay theme",
-"pathetic",
-"provocative",
-"demeaning"
-],
-"lang": "en",
-"mc": "83",
-"plot": "Drawn by the promise of easy money and anonymous sex, queer camboy Aaron Eagle is shocked to discover a personal connection with the mysterious stranger who has paid for his company.",
-"rated": "NR",
-"rel_v": 1,
-"released": "2026-05-08",
-"rt": "91%",
-"runtime": 85,
-"tmdb": "movie/1398655",
-"trailer": "https://www.youtube.com/watch?v=oZI8G4lfbgc",
-"v": 4,
-"writers": [
-"Elliot Tuttle"
 ]
 },
 "tt35051162": {
@@ -20137,59 +20122,6 @@
 "Neil Mcenery-West"
 ]
 },
-"tt35856037": {
-"backdrop": "https://image.tmdb.org/t/p/w780/45Mbs6dmn2W0hvuyxXPDkKREHpP.jpg",
-"bo": {
-"at": "2026-12-28",
-"b": 4000000,
-"o": 1,
-"r": "2026-09-25",
-"w": 3867688
-},
-"cast": [
-"Mahershala Ali",
-"John Cho",
-"Giancarlo Esposito",
-"Abubakr Ali",
-"Laith Nakli",
-"Adia",
-"Jahleel Kamara",
-"Tiffany Boone"
-],
-"country": "United States",
-"crew": [
-"Bassam Tariq"
-],
-"fetched": "2026-12-21",
-"g": [
-"Crime",
-"Thriller"
-],
-"keywords": [
-"muslim",
-"hitman",
-"houston, texas",
-"single father",
-"contract killer",
-"protective father",
-"introspective",
-"family and struggle"
-],
-"lang": "en",
-"plot": "Latif, a devoutly religious hitman, struggles to balance work, faith and fatherhood. When his wife dies, he embarks on a desperate journey across Houston to protect his children, confronting the forces closing in around him – and the beliefs threatening to unravel within.",
-"rated": "R",
-"rel_v": 1,
-"released": "2026-09-25",
-"rt": "95%",
-"runtime": 112,
-"tagline": "To be a parent is to be at war.",
-"tmdb": "movie/1437396",
-"trailer": "https://www.youtube.com/watch?v=uEcoV-ngH38",
-"v": 4,
-"writers": [
-"Bassam Tariq"
-]
-},
 "tt36022742": {
 "awards": "1 win & 3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/pxnJeLSBdUikUOrWdNgrK1HQy2u.jpg",
@@ -20232,48 +20164,6 @@
 "seasons": 2,
 "tmdb": "tv/285807",
 "trailer": "https://www.youtube.com/watch?v=M9nc3simqAE",
-"v": 4
-},
-"tt36064406": {
-"backdrop": "https://image.tmdb.org/t/p/w780/mGFtH5pUXDd4hSXUfl8HnHlRWJV.jpg",
-"cast": [
-"Malina Weissman",
-"Malachi Barton",
-"Jordan Leftwich",
-"Ora Duplass",
-"Louis Thresher",
-"Tiffani Thiessen",
-"Devon Sawa",
-"Swayam Bhatia"
-],
-"country": "United States",
-"crew": [
-"Tim Federle"
-],
-"ep_runtime": 32,
-"episodes": {
-"1": 10
-},
-"fetched": "2026-12-21",
-"g": [
-"Mystery",
-"Drama",
-"Sci-Fi & Fantasy"
-],
-"keywords": [
-"witch",
-"new orleans, louisiana",
-"supernatural",
-"dramedy",
-"teenager",
-"suspenseful"
-],
-"lang": "en",
-"plot": "A coven protects their magic school from a dark fate.",
-"rated": "TV-PG",
-"seasons": 1,
-"tmdb": "tv/298505",
-"trailer": "https://www.youtube.com/watch?v=7EGDq4IN-IA",
 "v": 4
 },
 "tt36260294": {
@@ -20752,6 +20642,52 @@
 "Paul Greengrass"
 ]
 },
+"tt36988358": {
+"awards": "5 wins & 15 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/6omimfVty4JD3LXzI5LHEGhXjwn.jpg",
+"cast": [
+"Kurumi Mamiya",
+"Reina Ueda",
+"Konomi Kohara",
+"Anna Nagase",
+"Ayumi Tsunematsu",
+"Hiyori Kono",
+"Natsumi Kawaida",
+"Niina Nakabayashi"
+],
+"country": "Japan",
+"ep_runtime": 22,
+"episodes": {
+"1": 6
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Drama",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"japan",
+"depression",
+"bullying",
+"elementary school",
+"alien",
+"family relationships",
+"school",
+"based on manga",
+"relationship",
+"shounen",
+"anime",
+"psychological"
+],
+"lang": "ja",
+"original": "タコピーの原罪",
+"plot": "A Happy alien, Takopi, lands on Earth with one mission: to spread happiness! When he meets Shizuka, a lonely fourth grader, he vows to bring back her smile using his magical Happy Gadgets. But as he uncovers the pain in her life, Takopi learns that true happiness may require more than gadgets.",
+"seasons": 1,
+"tmdb": "tv/284445",
+"trailer": "https://www.youtube.com/watch?v=j7dxZjwIhu0",
+"v": 4
+},
 "tt37287335": {
 "awards": "10 wins & 13 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
@@ -20813,6 +20749,65 @@
 "Curry Barker"
 ]
 },
+"tt37304295": {
+"awards": "1 win & 6 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/zKoBjLggS4v22a9ZiCvmLaZrht7.jpg",
+"bo": {
+"at": "2026-12-28",
+"b": 11700000,
+"o": 1,
+"r": "2026-06-19",
+"w": 10447302
+},
+"cast": [
+"Sandra Hüller",
+"Hanns Zischler",
+"August Diehl",
+"Anna Madeley",
+"Devid Striesow",
+"David Menkin",
+"Joachim Meyerhoff",
+"Enno Trebs"
+],
+"country": "Poland",
+"crew": [
+"Paweł Pawlikowski"
+],
+"fetched": "2026-12-28",
+"g": [
+"Drama",
+"History"
+],
+"keywords": [
+"based on novel or book",
+"germany",
+"road trip",
+"grief",
+"black and white",
+"writer",
+"docudrama",
+"east germany",
+"journey",
+"1940s",
+"west germany",
+"father daughter relationship"
+],
+"lang": "en",
+"mc": "90",
+"plot": "In 1949, German writer Thomas Mann and his daughter Erika embark on a road trip across a Germany in ruins, from US-dominated Frankfurt to Soviet-controlled Weimar.",
+"rel_v": 1,
+"released": "2026-06-19",
+"rt": "93%",
+"runtime": 82,
+"tmdb": "movie/1437696",
+"trailer": "https://www.youtube.com/watch?v=52zHLYf25M0",
+"us_rel": "2026-10-23",
+"v": 4,
+"writers": [
+"Paweł Pawlikowski",
+"Hendrik Handloegten"
+]
+},
 "tt37433759": {
 "backdrop": "https://image.tmdb.org/t/p/w780/mlOTB1YfrXxDBxlZLwJWF5CG1GM.jpg",
 "cast": [
@@ -20852,47 +20847,6 @@
 "seasons": 1,
 "tmdb": "tv/294607",
 "trailer": "https://www.youtube.com/watch?v=oMeVvhr7GZw",
-"v": 4
-},
-"tt37532722": {
-"awards": "6 wins total",
-"backdrop": "https://image.tmdb.org/t/p/w780/bj1TPffyPj6WtKSIrq8hYiZS3Qe.jpg",
-"cast": [
-"Saori Hayami",
-"Kakeru Hatano",
-"Shoya Chiba",
-"Tasuku Hatanaka",
-"Kohei Amasaki",
-"Ryuho Nagaoka"
-],
-"country": "Japan",
-"crew": [
-"Yuki Shiwasu"
-],
-"ep_runtime": 23,
-"episodes": {
-"1": 13
-},
-"fetched": "2026-12-21",
-"g": [
-"Animation",
-"Comedy"
-],
-"keywords": [
-"romance",
-"based on manga",
-"shoujo",
-"anime",
-"idol",
-"otaku culture",
-"romantic"
-],
-"lang": "ja",
-"original": "多聞くん今どっち！？",
-"plot": "Utage Kinoshita is a high school girl who works part-time as a housekeeper. She has devoted her life to her favorite idol, Tamon Fukuhara, from the group F/ACE. Then one day, Utage ends up being assigned to Tamon’s house! There she discovers that off-stage, he is nothing like his wild idol persona. A gloomy, introverted boy with no self-confidence, Utage still finds herself falling for him anyway.",
-"seasons": 1,
-"tmdb": "tv/276393",
-"trailer": "https://www.youtube.com/watch?v=qFmSz2ZVxCA",
 "v": 4
 },
 "tt37593192": {
@@ -21355,6 +21309,55 @@
 "trailer": "https://www.youtube.com/watch?v=cqlZSRvH7BU",
 "v": 4
 },
+"tt3874528": {
+"awards": "4 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/lpLZuBJuGDGSzLDVvIDKkdOpLuD.jpg",
+"cast": [
+"Yuichi Nakamura",
+"Saori Hayami",
+"Yoko Hikasa",
+"Yumi Uchiyama",
+"Takuma Terashima",
+"Satomi Sato",
+"Atsushi Tamaru",
+"Sora Amamiya"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 26,
+"2": 13,
+"3": 13
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Action & Adventure",
+"Sci-Fi & Fantasy"
+],
+"keywords": [
+"magic",
+"supernatural",
+"high school",
+"romance",
+"school",
+"brother sister ",
+"military",
+"school life",
+"anime",
+"brother sister relationship",
+"magic school",
+"fantasy"
+],
+"lang": "ja",
+"original": "魔法科高校の劣等生",
+"plot": "Siblings Tatsuya and Miyuki enroll at Magic High School, where Miyuki's honors status comes between her and her underachieving older brother.",
+"rated": "TV-14",
+"seasons": 3,
+"tmdb": "tv/60833",
+"trailer": "https://www.youtube.com/watch?v=r7VBrMxeV0A",
+"v": 4
+},
 "tt38807532": {
 "backdrop": "https://image.tmdb.org/t/p/w780/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
 "bo": {
@@ -21404,50 +21407,6 @@
 "v": 4,
 "writers": [
 "Jeremy Adams"
-]
-},
-"tt38884617": {
-"backdrop": "https://image.tmdb.org/t/p/w780/5XVXXqwh4hTQuumWzALn3R3Yf89.jpg",
-"bo": {
-"at": "2026-12-28",
-"o": 1,
-"r": "2026-12-16"
-},
-"cast": [
-"Taraji P. Henson",
-"Joey Bada$$",
-"Aunjanue Ellis-Taylor",
-"Russell Hornsby",
-"Tasha Smith",
-"DeVon Franklin",
-"Alexis Louder",
-"Semaj Prather"
-],
-"country": "United States",
-"crew": [
-"Tasha Smith"
-],
-"fetched": "2026-12-21",
-"g": [
-"Drama"
-],
-"keywords": [
-"chicago, illinois",
-"bakery",
-"christian faith"
-],
-"lang": "en",
-"plot": "A Chicago bakery owner is stunned by a miraculous discovery that challenges her to reclaim lost time, heal old wounds, and find purpose in the unexpected.",
-"rated": "PG-13",
-"rel_v": 1,
-"released": "2026-12-16",
-"runtime": 99,
-"tagline": "Based on the inspiring true story.",
-"tmdb": "movie/1559982",
-"trailer": "https://www.youtube.com/watch?v=tLdpJLVaVRQ",
-"v": 4,
-"writers": [
-"Randy Brown"
 ]
 },
 "tt3896198": {
@@ -21563,49 +21522,6 @@
 "Guillem Clua"
 ]
 },
-"tt3904068": {
-"awards": "1 win",
-"backdrop": "https://image.tmdb.org/t/p/w780/aZFIRQR0QxIjRMHy7lxSKiug9Z2.jpg",
-"cast": [
-"Carolina Miranda",
-"Oscar Priego",
-"Michel Duval",
-"Alberto Agnesi",
-"Blanca Soto",
-"Diego Soldano",
-"Rodrigo Guirao Díaz",
-"Ana Lucía Domínguez"
-],
-"country": "Mexico",
-"crew": [
-"Roberto Stopello"
-],
-"ep_runtime": 43,
-"episodes": {
-"1": 73,
-"2": 75,
-"3": 93,
-"4": 77,
-"5": 77
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama",
-"Crime",
-"Soap"
-],
-"keywords": [
-"telenovela",
-"serie mexicana"
-],
-"lang": "es",
-"original": "Señora Acero",
-"plot": "The adventures of Vicenta Acero, the feared coyote who now leads the dynasty of illicit dealings once under the control of her father.",
-"rated": "TV-MA",
-"seasons": 5,
-"tmdb": "tv/63764",
-"v": 4
-},
 "tt3911200": {
 "awards": "1 win & 1 nomination.",
 "backdrop": "https://image.tmdb.org/t/p/w780/zlfNpyumsbMhmQnq9GqSdFqHrzy.jpg",
@@ -21659,55 +21575,6 @@
 "Brandon Auman",
 "Joe Simon"
 ]
-},
-"tt3920596": {
-"awards": "Won 8 Primetime Emmys. 56 wins & 101 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/xJB31sauPSLfxmBU4WEDAf35s2M.jpg",
-"cast": [
-"Reese Witherspoon",
-"Nicole Kidman",
-"Shailene Woodley",
-"Laura Dern",
-"Zoë Kravitz",
-"Adam Scott",
-"James Tupper",
-"Jeffrey Nordling"
-],
-"country": "United States",
-"crew": [
-"David E. Kelley"
-],
-"ep_runtime": 50,
-"episodes": {
-"1": 7,
-"2": 7
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama"
-],
-"keywords": [
-"mother",
-"rape",
-"based on novel or book",
-"infidelity",
-"violent husband",
-"feminism",
-"therapist",
-"custody battle",
-"family secrets",
-"cover-up",
-"domestic abuse",
-"school"
-],
-"lang": "en",
-"plot": "The tale of three mothers of first graders whose apparently perfect lives unravel to the point of murder.",
-"rated": "TV-MA",
-"seasons": 2,
-"tagline": "A perfect life is a perfect lie.",
-"tmdb": "tv/66292",
-"trailer": "https://www.youtube.com/watch?v=8XgMvMpvCFI",
-"v": 4
 },
 "tt39228706": {
 "backdrop": "https://image.tmdb.org/t/p/w780/wG2VyZvBjXwuZUvqK00UcUNIpCG.jpg",
@@ -21765,41 +21632,6 @@
 "writers": [
 "Yohei Kameyama"
 ]
-},
-"tt39246124": {
-"backdrop": "https://image.tmdb.org/t/p/w780/7OJAu7ZdpZ6Lcfz6GM6UYjKcffX.jpg",
-"cast": [
-"Karent Hinestroza",
-"Paola González",
-"Paola Moreno",
-"Julián Díaz",
-"Indhira Serrano",
-"Valeria Caicedo",
-"Bárbara Perea",
-"Patricia Vásquez"
-],
-"country": "Colombia",
-"crew": [
-"Paula Moreno"
-],
-"ep_runtime": 45,
-"episodes": {
-"1": 64
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama"
-],
-"keywords": [
-"based on novel or book",
-"colombia"
-],
-"lang": "es",
-"original": "María la caprichosa",
-"plot": "This is the story of María, a leader whose face will become the icon of the social class struggle to grant legal status to domestic workers who, for years, worked without labor rights in her country.",
-"seasons": 1,
-"tmdb": "tv/310070",
-"v": 4
 },
 "tt39316472": {
 "backdrop": "https://image.tmdb.org/t/p/w780/dUbP1HNdI0aCq1zgRJw28PWSqmk.jpg",
@@ -21864,52 +21696,6 @@
 "Sean Cliver",
 "Dimitry Elyashkevich",
 "Dave England"
-]
-},
-"tt39385923": {
-"backdrop": "https://image.tmdb.org/t/p/w780/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
-"bo": {
-"at": "2026-12-28",
-"r": "2026-12-15"
-},
-"cast": [
-"Alessandro Gassmann",
-"Anna Ferzetti",
-"Giuseppe Gandini",
-"Francesco Brandi",
-"Flaminia Pricolo",
-"Giordano Capparucci",
-"Massimiliano Rodolfo",
-"Carlo di Bartolomeo"
-],
-"country": "Italy",
-"crew": [
-"Jacopo Bonvicini"
-],
-"fetched": "2026-12-21",
-"g": [
-"Comedy",
-"Drama"
-],
-"keywords": [
-"basketball",
-"special olympics",
-"foreign language adaptation",
-"based on movie",
-"special needs",
-"intellectual disability",
-"the champs"
-],
-"lang": "it",
-"original": "Campioni",
-"plot": "A stubborn and hotheaded minor league basketball coach is forced to train a Special Olympics team when he is sentenced to community service.",
-"rel_v": 1,
-"released": "2026-12-15",
-"tmdb": "movie/1620662",
-"v": 4,
-"writers": [
-"Sofia Assirelli",
-"Giulia Louise Steigerwalt"
 ]
 },
 "tt39387657": {
@@ -22502,52 +22288,55 @@
 "trailer": "https://www.youtube.com/watch?v=GPTxmEf81Xs",
 "v": 4
 },
-"tt4458594": {
-"awards": "4 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/5KrC0kondGLZ6cgZNrOazPYSXGb.jpg",
+"tt4384306": {
+"awards": "7 wins & 18 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/jErTDsVzUFwQm7Ox5Un9AsGxukV.jpg",
 "cast": [
-"Nolan North",
-"Kevin Michael Richardson",
-"Nat Faxon",
-"Sunil Malhotra",
-"Susan Silo",
-"Billy Ray Cyrus",
-"Angelina Wahler",
-"James Patrick Stuart"
+"Tomoyo Kurosawa",
+"Chika Anzai",
+"Ayaka Asai",
+"Moe Toyota",
+"Takahiro Sakurai",
+"Haruki Ishiya",
+"Minako Kotobuki",
+"Conomi Fujimura"
 ],
-"country": "Canada",
+"country": "Japan",
 "crew": [
-"Jeff Borkin",
-"Ellen Martin"
+"Ayano Takeda"
 ],
-"ep_runtime": 23,
+"ep_runtime": 24,
 "episodes": {
-"1": 20,
-"2": 20,
-"3": 20,
-"4": 20,
-"5": 19,
-"6": 23,
-"7": 30,
-"8": 13,
-"9": 14
+"1": 13,
+"2": 13,
+"3": 13
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Kids",
 "Animation",
-"Family",
-"Comedy"
+"Drama"
 ],
 "keywords": [
-"3d animation"
+"competition",
+"based on novel or book",
+"brass band",
+"friendship",
+"music competition",
+"rivalry",
+"slice of life",
+"coming of age",
+"school",
+"practice",
+"kyoto, japan",
+"personal growth"
 ],
-"lang": "en",
-"plot": "AJ is an 8-year-old techie who drives monster-truck Blaze, the top racer in Axle City. The two go on adventures that have them taking on problems involving science and math. Many predicaments they face are caused by Blaze's rival, Crusher, a tractor-trailer that will do anything to beat other vehicles to the finish line. The animated series is billed as the first TV show for preschoolers to comprehensively cover areas of science, technology, engineering and math. Each episode introduces different STEM concepts, including buoyancy and trajectory.",
-"rated": "TV-Y",
-"seasons": 9,
-"tmdb": "tv/64198",
-"trailer": "https://www.youtube.com/watch?v=Tt5pa5Fu7tg",
+"lang": "ja",
+"original": "響け！ユーフォニアム",
+"plot": "Spring in the first year of high school. Kumiko, a member of the brass band in junior high school, visits the high school brass band club with classmates Hazuki and Sapphire. There, she comes across Reina, her former classmate from junior high. Hazuki and Sapphire decide to join the club, but Kumiko can’t make up her mind. She recollects her experience with Reina at a competition in junior high school.",
+"rated": "TV-PG",
+"seasons": 3,
+"tmdb": "tv/62564",
+"trailer": "https://www.youtube.com/watch?v=KxowSlinlb0",
 "v": 4
 },
 "tt4477976": {
@@ -22692,55 +22481,6 @@
 "Jason Hall",
 "Alex Tse"
 ]
-},
-"tt4524056": {
-"awards": "8 wins & 28 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/iukGFUQQWUdgwTGGDLb1Pw3GoZP.jpg",
-"cast": [
-"Najwa Nimri",
-"Maggie Civantos",
-"Berta Vázquez",
-"Alba Flores",
-"María Isabel Díaz Lago",
-"Marta Aledo",
-"Laura Baena",
-"Inma Cuevas"
-],
-"country": "Spain",
-"crew": [
-"Álex Pina",
-"Daniel Écija",
-"Iván Escobar"
-],
-"ep_runtime": 50,
-"episodes": {
-"1": 11,
-"2": 13,
-"3": 8,
-"4": 8
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama",
-"Crime"
-],
-"keywords": [
-"prison",
-"corruption",
-"prisoner",
-"prison guard",
-"female prisoner",
-"female homosexuality",
-"women in prison"
-],
-"lang": "es",
-"original": "Vis a vis",
-"plot": "Set up to take the blame for corporate fraud, young Macarena Ferreiro is locked up in a high-security women's prison surrounded by tough, ruthless criminals in this tense, provocative Spanish thriller.",
-"rated": "TV-MA",
-"seasons": 4,
-"tmdb": "tv/62455",
-"trailer": "https://www.youtube.com/watch?v=ceNKwOvSVm8",
-"v": 4
 },
 "tt45368240": {
 "backdrop": "https://image.tmdb.org/t/p/w780/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
@@ -23261,52 +23001,6 @@
 "Gints Zilbalodis"
 ]
 },
-"tt49892305": {
-"backdrop": "https://image.tmdb.org/t/p/w780/6IY6Ok90VrBR4Xnr9DIeCeeCYP2.jpg",
-"bo": {
-"at": "2026-12-28",
-"o": 1,
-"r": "2026-12-11"
-},
-"cast": [
-"Şahan Gökbakar",
-"Nurullah Çelebi",
-"İrfan Kangı",
-"Kerem Poyraz Kayaalp",
-"Eray Türk",
-"Bülent Özgen",
-"Fatma Tezcan",
-"Sonat Tokuç"
-],
-"collection": {
-"id": 131989,
-"name": "Recep Ivedik Collection"
-},
-"country": "Turkey",
-"crew": [
-"Togan Gökbakar"
-],
-"fetched": "2026-12-21",
-"g": [
-"Comedy"
-],
-"keywords": [
-"absurd"
-],
-"lang": "tr",
-"original": "Recep İvedik 8 - Bölüm 1: Veresiye",
-"plot": "Nurullah’s coffeehouse is on the verge of closing under mounting unpaid tabs. When Recep learns that one of its biggest debtors, Hulusi, was fired and denied his retirement payment, he decides to step in. Taking Hulusi’s place, Recep becomes a security guard for the first time. His new job soon leads him into a string of funny, unexpected, and increasingly complicated adventures in every new role.",
-"rated": "R",
-"rel_v": 1,
-"released": "2026-12-11",
-"runtime": 88,
-"tmdb": "movie/1584720",
-"v": 4,
-"writers": [
-"Şahan Gökbakar",
-"Togan Gökbakar"
-]
-},
 "tt5114356": {
 "awards": "Nominated for 1 Primetime Emmy. 2 wins & 32 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/2t9ROV4QPkJF7iBAW8z0ReqDUoB.jpg",
@@ -23393,43 +23087,6 @@
 "James Acaster"
 ]
 },
-"tt5293462": {
-"awards": "15 wins & 1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/4NKo41HuTuP0QAypvu2kTJkZIE8.jpg",
-"cast": [
-"Liu Naiyi",
-"You Yongzhi",
-"Sun Feihu",
-"Lee Li-chun",
-"Fu Dalong",
-"Ning Jing",
-"Yang Zhigang",
-"Peng Bo"
-],
-"country": "China",
-"crew": [
-"Sun Haohui"
-],
-"ep_runtime": 45,
-"episodes": {
-"1": 51,
-"2": 51,
-"3": 40,
-"4": 78
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama",
-"War & Politics"
-],
-"lang": "zh",
-"original": "大秦帝国",
-"plot": "The rise of the Qin state in the Warring States period during the reign of Duke Xiao of Qin.",
-"rated": "TV-MA",
-"seasons": 4,
-"tmdb": "tv/32231",
-"v": 4
-},
 "tt53366682": {
 "backdrop": "https://image.tmdb.org/t/p/w780/hAbNBOPFQN6eIw4HVIWNdWVU0wC.jpg",
 "bo": {
@@ -23474,6 +23131,57 @@
 "writers": [
 "Austin McConnell"
 ]
+},
+"tt5419278": {
+"awards": "1 win & 5 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/22YtPgohea5ADkePsnISEU34U99.jpg",
+"cast": [
+"Tomokazu Seki",
+"Koichi Yamadera",
+"Akira Ishida",
+"Kappei Yamaguchi",
+"Megumi Hayashibara",
+"Yu Kobayashi",
+"Toshihiko Seki",
+"Shigeru Ushiyama"
+],
+"country": "Japan",
+"crew": [
+"Haruko Kumota"
+],
+"ep_runtime": 26,
+"episodes": {
+"1": 13,
+"2": 12
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Drama"
+],
+"keywords": [
+"japan",
+"training",
+"friendship",
+"rivalry",
+"coming of age",
+"bromance",
+"based on manga",
+"art",
+"historical",
+"rakugo",
+"anime",
+"performing arts"
+],
+"lang": "ja",
+"original": "昭和元禄落語心中",
+"plot": "When a certain man is released from prison, he knows exactly where he's heading first. After falling in love with a traditional comic storyteller's rendition of the story called \"Shinigami,\" he is determined to become his apprentice. The performer, Yakumo, has never taken an apprentice before, but to everyone's surprise, he accepts the eager ex-prisoner, nicknaming him \"Yotaro.\" As Yotaro happily begins his new life, he meets others in Yakumo's life, including Yakumo's ward Konatsu. Konatsu was the daughter of a famous storyteller, and Yakumo took her in after her father's tragic death. Konatsu loved her father's storytelling, and would love to become a performer in her own right—but that path is not available for women.",
+"rated": "TV-14",
+"seasons": 2,
+"tagline": "Flourishing Shōwa – Rakugo Double Suicide",
+"tmdb": "tv/66862",
+"trailer": "https://www.youtube.com/watch?v=t1HjJfGt_xk",
+"v": 4
 },
 "tt5463162": {
 "awards": "6 wins & 53 nominations total",
@@ -23541,6 +23249,58 @@
 "Ryan Reynolds"
 ]
 },
+"tt5537534": {
+"awards": "1 win & 4 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/kOQkt6e18Fe5h9qnkd3PmffX7og.jpg",
+"cast": [
+"Mamoru Miyano",
+"Yoshimasa Hosoya",
+"Aya Suzaki",
+"Daisuke Hirakawa",
+"Hiroyuki Kinoshita",
+"Hochu Otsuka",
+"Jun Fukuyama",
+"Kenichi Suzumura"
+],
+"country": "Japan",
+"crew": [
+"Gamon Sakurai",
+"Tsuina Miura"
+],
+"ep_runtime": 24,
+"episodes": {
+"1": 13,
+"2": 13
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Action & Adventure",
+"Mystery"
+],
+"keywords": [
+"immortality",
+"supernatural",
+"gore",
+"fugitive",
+"terrorism",
+"based on manga",
+"super power",
+"high school student",
+"seinen",
+"anime",
+"body horror",
+"horror"
+],
+"lang": "ja",
+"original": "亜人",
+"plot": "17 years ago, immortals first appeared on the battlefields of Africa. Later, rare, unknown new immortal lifeforms began appearing among humans, and they became known as \"Ajin\" (demi-humans). Just before summer vacation, a Japanese high school student is instantly killed in a traffic accident on his way home from school. However, he is revived, and a price is placed on his head. Thus begins a boy's life on the run from all of humankind.",
+"rated": "TV-MA",
+"seasons": 2,
+"tmdb": "tv/65292",
+"trailer": "https://www.youtube.com/watch?v=SGlh9H12QzA",
+"v": 4
+},
 "tt5574372": {
 "backdrop": "https://image.tmdb.org/t/p/w780/zjnptz75h96mrl66LeNBz1Hv3zr.jpg",
 "bo": {
@@ -23584,88 +23344,6 @@
 "writers": [
 "Andrew Kevin Walker"
 ]
-},
-"tt5574490": {
-"awards": "1 win & 4 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/eQJwfyMqSra10ck8HOoiCrbQR32.jpg",
-"cast": [
-"Shawn Hatosy",
-"Ben Robson",
-"Jake Weary",
-"Finn Cole",
-"Christina Ochoa",
-"Ellen Barkin",
-"Leila George",
-"Aamya Deva Keroles"
-],
-"country": "United States",
-"crew": [
-"Jonathan Lisco"
-],
-"ep_runtime": 50,
-"episodes": {
-"1": 10,
-"2": 13,
-"3": 13,
-"4": 13,
-"5": 13,
-"6": 13
-},
-"fetched": "2026-12-21",
-"g": [
-"Crime",
-"Drama"
-],
-"keywords": [
-"outlaw",
-"dysfunctional family",
-"crime family",
-"southern california",
-"female gangleader"
-],
-"lang": "en",
-"plot": "17-year-old Joshua \"J\" Cody moves in with his freewheeling relatives in their Southern California beach town after his mother dies of a heroin overdose. Headed by boot-tough matriarch Janine \"Smurf\" Cody and her right-hand Baz, who runs the business and calls the shots, the clan also consists of Pope, the oldest and most dangerous of the Cody boys; Craig, the tough and fearless middle son; and Deran, the troubled, suspicious \"baby\" of the family.",
-"rated": "TV-MA",
-"seasons": 6,
-"tagline": "Family ’til the end.",
-"tmdb": "tv/66025",
-"trailer": "https://www.youtube.com/watch?v=gTZwd0f92YE",
-"v": 4
-},
-"tt5607970": {
-"backdrop": "https://image.tmdb.org/t/p/w780/8vtsgp1BT5L4paj1aHMLOILIRmH.jpg",
-"cast": [
-"Terry Crews",
-"Luke Mockridge",
-"Park Kyeong-rim",
-"Seo Kyung-seok",
-"Markus Ertelt"
-],
-"country": "United States",
-"crew": [
-"Sylvester Stallone",
-"Dave Broome"
-],
-"ep_runtime": 50,
-"episodes": {
-"1": 10,
-"2": 10,
-"3": 9
-},
-"fetched": "2026-12-21",
-"g": [
-"Action & Adventure",
-"Reality"
-],
-"keywords": [
-"game show"
-],
-"lang": "en",
-"plot": "In this intense obstacle course series, elite athletes from the U.S. and other countries compete for cash prizes, individual glory and national pride.",
-"rated": "TV-Y7",
-"seasons": 3,
-"tmdb": "tv/69886",
-"v": 4
 },
 "tt5710514": {
 "awards": "3 wins & 3 nominations total",
@@ -23962,6 +23640,56 @@
 "David Murdoch"
 ]
 },
+"tt6212854": {
+"awards": "1 nomination total",
+"backdrop": "https://image.tmdb.org/t/p/w780/5n9Nq8b5WMX1bYfCT6wfDZ7Z9X.jpg",
+"cast": [
+"Lee Ha-na",
+"Son Eun-seo",
+"Kim Jung-ki",
+"Song Boo-gun",
+"Baek Sung-hyun",
+"Kim Jae-uck",
+"Lee Jin-uk",
+"Kim Woo-seok"
+],
+"country": "South Korea",
+"crew": [
+"Ma Jin-won"
+],
+"ep_runtime": 60,
+"episodes": {
+"1": 16,
+"2": 12,
+"3": 16,
+"4": 14
+},
+"fetched": "2026-12-28",
+"g": [
+"Crime",
+"Drama"
+],
+"keywords": [
+"detective",
+"obsession",
+"investigation",
+"call center",
+"murder",
+"death",
+"policewoman",
+"mad dog",
+"suspense",
+"special power"
+],
+"lang": "ko",
+"original": "보이스",
+"plot": "It's 3 minutes for hearers, but a life for the callers. A crime thriller chasing even the slightest sounds to rescue people's lives calling for urgent help.",
+"rated": "TV-14",
+"seasons": 4,
+"tmdb": "tv/69087",
+"trailer": "https://www.youtube.com/watch?v=hFQazVSTQF4",
+"v": 4
+},
 "tt6218358": {
 "awards": "2 wins & 7 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/yVfhwgLBFDdI1LuaiFfA7y2FbVi.jpg",
@@ -24148,42 +23876,54 @@
 "James Gunn"
 ]
 },
-"tt6340304": {
-"awards": "3 wins & 10 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/hsSw3DuG2ah2wgaZeDTwyv5FPh3.jpg",
+"tt6352180": {
+"awards": "3 wins & 14 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/u9wiLQNyI3FBjyNnXJka56ndG2F.jpg",
 "cast": [
-"Bárbara de Regil",
-"Luis Alberti",
-"Harold Azuara",
-"Antonio Gaona",
-"Ariana Ron Pedrique",
-"José María de Tavira",
-"Christian Vazquez",
-"Iván Arana"
+"Megumi Han",
+"Michiyo Murase",
+"Fumiko Orikasa",
+"Chinatsu Akasaki",
+"Yoko Hikasa",
+"Noriko Hidaka",
+"Arisa Shida",
+"Ryosuke Kanemoto"
 ],
-"country": "Mexico",
-"ep_runtime": 45,
+"country": "Japan",
+"ep_runtime": 24,
 "episodes": {
-"1": 60,
-"2": 67,
-"3": 70,
-"4": 40,
-"5": 40
+"1": 25
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Drama",
-"Crime"
+"Animation",
+"Sci-Fi & Fantasy",
+"Comedy",
+"Action & Adventure",
+"Kids"
 ],
 "keywords": [
-"telenovela"
+"witch",
+"magic",
+"fairy",
+"friendship",
+"friends",
+"school",
+"dragon",
+"wizard",
+"school life",
+"anime",
+"academia",
+"academy"
 ],
-"lang": "es",
-"original": "Rosario Tijeras",
-"plot": "Worlds collide when a vengeance-obsessed young woman from the other side of the tracks captures the attention of two well-off friends.",
-"rated": "16+",
-"seasons": 5,
-"tmdb": "tv/74428",
+"lang": "ja",
+"original": "リトルウィッチアカデミア",
+"plot": "When she was a little girl, Atsuko \"Akko\" Kagari saw a magic show performed by a witch named Shiny Chariot.  From that day on she wanted to be just like her.  Enrolling at Luna Nova Magical Academy and having no magical background, can she become a witch like her idol Shiny Chariot?",
+"rated": "TV-Y7",
+"seasons": 1,
+"tagline": "A believing heart is your magic.",
+"tmdb": "tv/69293",
+"trailer": "https://www.youtube.com/watch?v=rRBPLKO-jFA",
 "v": 4
 },
 "tt6450804": {
@@ -24753,54 +24493,6 @@
 "Magali Pouzol"
 ]
 },
-"tt7053188": {
-"awards": "7 wins & 2 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/1vwIV2zQ88Dx6PwY7ZFZyamhYhV.jpg",
-"cast": [
-"Jaina Lee Ortiz",
-"Jason George",
-"Barrett Doss",
-"Jay Hayden",
-"Danielle Savre",
-"Grey Damon",
-"Boris Kodjoe",
-"Stefania Spampinato"
-],
-"country": "United States",
-"crew": [
-"Stacy McKee"
-],
-"ep_runtime": 44,
-"episodes": {
-"1": 10,
-"2": 17,
-"3": 16,
-"4": 16,
-"5": 18,
-"6": 18,
-"7": 10
-},
-"fetched": "2026-12-21",
-"g": [
-"Drama",
-"Action & Adventure"
-],
-"keywords": [
-"fire brigade",
-"seattle, washington",
-"firefighting",
-"spin off",
-"firefighter"
-],
-"lang": "en",
-"plot": "A group of heroic firefighters at Seattle Fire Station 19—from captain to newest recruit—risk their lives and hearts both in the line of duty and off the clock. These brave men and women are like family, literally and figuratively, and together they put their own lives in jeopardy as first responders to save the lives of others.",
-"rated": "TV-14",
-"seasons": 7,
-"tagline": "Courage under fire.",
-"tmdb": "tv/76773",
-"trailer": "https://www.youtube.com/watch?v=T8rZHWgYpyA",
-"v": 4
-},
 "tt7131622": {
 "awards": "Won 2 Oscars. 148 wins & 378 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/kKTPv9LKKs5L3oO1y5FNObxAPWI.jpg",
@@ -24867,98 +24559,198 @@
 "Quentin Tarantino"
 ]
 },
-"tt7165904": {
-"awards": "1 win & 11 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/vVGmv5mle6lCrgnx8lNv5Q1vZPw.jpg",
+"tt7366338": {
+"awards": "Won 10 Primetime Emmys. 87 wins & 60 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/900tHlUYUkp7Ol04XFSoAaEIXcT.jpg",
 "cast": [
-"Chris Houghton",
-"Bob Joles",
-"Wendi McLendon-Covey",
-"Marieve Herington",
-"Artemis Pebdani",
-"Zeno Robinson",
-"Anna Akana",
-"Danny Trejo"
+"Jared Harris",
+"Stellan Skarsgård",
+"Emily Watson",
+"Paul Ritter",
+"Jessie Buckley",
+"Adam Nagaitis",
+"Sam Troughton",
+"Robert Emms"
 ],
-"country": "United States",
+"country": "United Kingdom",
 "crew": [
-"Shane Houghton",
-"Chris Houghton",
-"Monica Ray"
+"Craig Mazin"
 ],
-"ep_runtime": 11,
+"ep_runtime": 72,
 "episodes": {
-"1": 58,
-"2": 58,
-"3": 36,
-"4": 58,
-"5": 18
+"1": 5
 },
-"fetched": "2026-12-21",
-"g": [
-"Family",
-"Animation",
-"Comedy"
-],
-"keywords": [
-"fish out of water",
-"farmer family",
-"family life"
-],
-"lang": "en",
-"plot": "The offbeat adventures of 10-year-old Cricket Green, a mischievous and optimistic country boy who moves to the big city with his wildly out of place family – older sister Tilly, father Bill and Gramma Alice.",
-"rated": "TV-Y7",
-"seasons": 5,
-"tagline": "Bingo-bango.",
-"tmdb": "tv/80587",
-"trailer": "https://www.youtube.com/watch?v=pW-sPfNFEhg",
-"v": 4
-},
-"tt7414406": {
-"awards": "3 wins & 9 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/2sAQs9nIhLXcJU7rz8Vq19j8rO0.jpg",
-"cast": [
-"Michael Evans Behling",
-"Greta Onieogou",
-"Bre-Z",
-"Samantha Logan",
-"Daniel Ezra",
-"Monet Mazur",
-"Karimah Westbrook",
-"Cody Christian"
-],
-"country": "United States",
-"crew": [
-"April Blair"
-],
-"ep_runtime": 43,
-"episodes": {
-"1": 16,
-"2": 16,
-"3": 19,
-"4": 20,
-"5": 20,
-"6": 15,
-"7": 13,
-"8": 13
-},
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
 "Drama"
 ],
 "keywords": [
-"american football",
-"sports",
-"high school",
-"beverly hills",
-"lesbian"
+"based on true story",
+"disaster",
+"miniseries",
+"nuclear catastrophe",
+"1980s",
+"chernobyl, ukraine"
 ],
 "lang": "en",
-"plot": "When a rising high school football player from South Central L.A. is recruited to play for Beverly Hills High, the wins, losses and struggles of two families from vastly different worlds - Compton and Beverly Hills - begin to collide. Inspired by the life of pro football player Spencer Paysinger.",
-"rated": "TV-14",
-"seasons": 8,
-"tagline": "Their future is on the line.",
-"tmdb": "tv/82428",
+"plot": "The true story of one of the worst man-made catastrophes in history: the catastrophic nuclear accident at Chernobyl. A tale of the brave men and women who sacrificed to save Europe from unimaginable disaster.",
+"rated": "TV-MA",
+"seasons": 1,
+"tagline": "What is the cost of lies?",
+"tmdb": "tv/87108",
+"trailer": "https://www.youtube.com/watch?v=s9APLXM9Ei8",
+"v": 4
+},
+"tt7526136": {
+"awards": "1 nomination total",
+"backdrop": "https://image.tmdb.org/t/p/w780/yE766yhgg98tKwTKd8CyNvAtmn6.jpg",
+"bo": {
+"at": "2026-12-28",
+"b": 82000000,
+"o": 1,
+"r": "2026-09-23",
+"u": 67176594,
+"w": 192931039
+},
+"cast": [
+"Brad Pitt",
+"J.K. Simmons",
+"Anna Lambe",
+"Justin Melnick",
+"Shaun DeZern"
+],
+"country": "United States",
+"crew": [
+"David Ayer"
+],
+"fetched": "2026-12-28",
+"g": [
+"Adventure",
+"Thriller"
+],
+"keywords": [
+"alaska",
+"dog",
+"special forces",
+"military",
+"american wilderness",
+"man vs nature",
+"plane crash",
+"appreciative",
+"empathetic",
+"survival thriller",
+"extreme conditions"
+],
+"lang": "en",
+"mc": "66",
+"plot": "After a harrowing plane crash, Special Forces officer James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
+"rated": "PG-13",
+"rel_v": 1,
+"released": "2026-09-23",
+"rt": "84%",
+"runtime": 102,
+"tagline": "Survival depends on their bond.",
+"tmdb": "movie/1263337",
+"trailer": "https://www.youtube.com/watch?v=UkMuGKqAux4",
+"us_rel": "2026-09-25",
+"v": 4,
+"writers": [
+"Cameron Alexander"
+]
+},
+"tt7742120": {
+"awards": "6 wins & 18 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/cm3lmKnEAYLs2eJmn4AcFIu18X4.jpg",
+"cast": [
+"Yumiri Hanamori",
+"Nao Toyama",
+"Sayuri Hara",
+"Rie Takahashi",
+"Aki Toyosaki",
+"Akio Otsuka",
+"Shizuka Itoh",
+"Marina Inoue"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 12,
+"2": 13,
+"3": 12,
+"4": 0
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Comedy"
+],
+"keywords": [
+"camping",
+"cooking",
+"friendship",
+"slice of life",
+"travel",
+"food",
+"based on manga",
+"high school student",
+"journey",
+"school life",
+"calm",
+"anime"
+],
+"lang": "ja",
+"original": "ゆるキャン△",
+"plot": "Nadeshiko, a high school student who had moved from Shizuoka to Yamanashi, decides to see the famous, 1000 yen-bill-featured Mount Fuji. Even though she manages to bike all the way to Motosu, she's forced to turn back because of worsening weather. Unable to set her eyes on her goal, she faints partway to her destination. When she wakes up, it's night, in a place she's never been before, with no way of knowing how to get home. Nadeshiko is saved when she encounters Rin, a girl who is out camping by herself. This outdoorsy girls story begins with this first encounter between Nadeshiko and Rin.",
+"rated": "TV-PG",
+"seasons": 4,
+"tagline": "High School Girls Go Yurucamp in Nature!",
+"tmdb": "tv/76075",
+"trailer": "https://www.youtube.com/watch?v=ZlL01zXTq4c",
+"v": 4
+},
+"tt7784442": {
+"backdrop": "https://image.tmdb.org/t/p/w780/dSvRkislUYBu8jWpqRpUsfNFNcr.jpg",
+"cast": [
+"Yuko Sanpei",
+"Kenichi Suzumura",
+"Ayaka Fukuhara",
+"Mutsumi Tamura",
+"Takuya Sato",
+"Nobuo Tobita",
+"Katsuyuki Konishi",
+"Sayuri Hara"
+],
+"country": "Japan",
+"ep_runtime": 24,
+"episodes": {
+"1": 52,
+"2": 39
+},
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Comedy",
+"Drama"
+],
+"keywords": [
+"competition",
+"child prodigy",
+"sports",
+"remake",
+"coming of age",
+"tournament",
+"football (soccer)",
+"based on manga",
+"anime",
+"prodigy"
+],
+"lang": "ja",
+"original": "キャプテン翼",
+"plot": "The passionate story of an elementary school student whose thoughts and dreams revolve almost entirely around the love of soccer. 11-year-old Tsubasa Oozora started playing football at a very young age, and while it was mostly just a recreational sport for his friends, for him, it developed into something of an obsession.  In order to pursue his dream to the best of his elementary school abilities, Tsubasa moves with his mother to Nankatsu city, which is well-known for its excellent elementary school soccer teams. But although he was easily the best in his old town, Nankatsu has a lot more competition, and he will need all of his skill and talent in order to stand out from this new crowd.",
+"rated": "TV-G",
+"seasons": 2,
+"tmdb": "tv/77240",
+"trailer": "https://www.youtube.com/watch?v=E5FRxUIA8AA",
 "v": 4
 },
 "tt7798634": {
@@ -25027,6 +24819,52 @@
 "R. Christopher Murphy"
 ]
 },
+"tt7817930": {
+"awards": "9 wins & 6 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/rEfnO7F8GxNujYiVAKZtzdM909p.jpg",
+"cast": [
+"Zhou Xun",
+"Wallace Huo",
+"Ning Chang",
+"Dong Jie",
+"Xin Zhilei",
+"Tong Yao",
+"Li Chun",
+"Hu Ke"
+],
+"country": "China",
+"crew": [
+"Wang Jun"
+],
+"ep_runtime": 45,
+"episodes": {
+"1": 87
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama"
+],
+"keywords": [
+"regret",
+"emperor",
+"pregnancy",
+"palace",
+"royal family",
+"historical figure",
+"rise and fall",
+"concubine",
+"harem",
+"revenge",
+"romance",
+"royalty"
+],
+"lang": "zh",
+"original": "如懿传",
+"plot": "The road to becoming an empress is paved with treachery. Ruyi is a consort who quickly learns to navigate the treacherous politics of the the royal court and move up the ranks. After becoming Empress, Ruyi still must survive the many conspiracies against her. Her relationship with Emperor Qianlong becomes eroded even when Ruyi is able to overcome the challenges. Can Ruyi maintain her role as Empress under such difficult circumstances?",
+"seasons": 1,
+"tmdb": "tv/81769",
+"v": 4
+},
 "tt7909970": {
 "awards": "Nominated for 4 Primetime Emmys. 5 wins & 37 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/AhFEqj8PFvvNDQ3Ouv39kNfTraI.jpg",
@@ -25076,148 +24914,162 @@
 "trailer": "https://www.youtube.com/watch?v=QTIkUzkbzQk",
 "v": 4
 },
-"tt8005374": {
-"backdrop": "https://image.tmdb.org/t/p/w780/uGL51pEZZPaxickbjWjsQaXDXWq.jpg",
+"tt7975244": {
+"awards": "2 wins & 10 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/oLma4sWjqlXVr0E3jpaXQCytuG9.jpg",
+"bo": {
+"at": "2026-12-28",
+"b": 125000000,
+"o": 1,
+"r": "2019-12-04",
+"u": 320314960,
+"w": 801693929
+},
 "cast": [
-"Barack Obama",
-"Estelle Caswell",
-"Joe Biden",
-"Maria Bello",
-"JAŸ-Z",
-"Samira Wiley",
-"George H. W. Bush",
-"Donald Trump"
+"Dwayne Johnson",
+"Kevin Hart",
+"Jack Black",
+"Karen Gillan",
+"Awkwafina",
+"Nick Jonas",
+"Alex Wolff",
+"Morgan Turner"
 ],
+"collection": {
+"id": 495527,
+"name": "Jumanji Collection"
+},
 "country": "United States",
 "crew": [
-"Ezra Klein"
+"Jake Kasdan"
 ],
-"ep_runtime": 24,
-"episodes": {
-"1": 20,
-"2": 10,
-"3": 14
-},
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Documentary"
+"Adventure",
+"Comedy",
+"Fantasy"
 ],
 "keywords": [
-"experiment",
-"nature",
-"news",
-"investigate",
-"zeitgeist",
-"eua",
-"science"
+"based on novel or book",
+"video game",
+"magic",
+"animal attack",
+"sequel",
+"body swap",
+"adventurer",
+"superhuman strength",
+"duringcreditsstinger",
+"kids",
+"action hero",
+"trapped in a game"
 ],
 "lang": "en",
-"plot": "This enlightening series from Vox digs into a wide range of topics such as the rise of cryptocurrency, why diets fail, and the wild world of K-pop.",
-"rated": "TV-MA",
+"mc": "58",
+"plot": "As the gang return to Jumanji to rescue one of their own, they discover that nothing is as they expect. The players will have to brave parts unknown and unexplored in order to escape the world’s most dangerous game.",
+"rated": "PG-13",
+"rel_v": 1,
+"released": "2019-12-04",
+"rt": "71%",
+"runtime": 123,
+"tagline": "New places. New faces. Next level.",
+"tmdb": "movie/512200",
+"trailer": "https://www.youtube.com/watch?v=F6QaLsw8EWY",
+"us_rel": "2019-12-13",
+"v": 4,
+"writers": [
+"Scott Rosenberg",
+"Jeff Pinkner",
+"Jake Kasdan",
+"Chris Van Allsburg"
+]
+},
+"tt8328460": {
+"backdrop": "https://image.tmdb.org/t/p/w780/56YHtJezhk6y7SczrYz6pmmf9oU.jpg",
+"cast": [
+"Yu Jae-seok",
+"Park Min-young",
+"Sehun",
+"Kim Se-jeong",
+"Kim Jong-min",
+"Ahn Jae-wook",
+"Lee Kwang-soo",
+"Lee Seung-gi"
+],
+"country": "South Korea",
+"crew": [
+"Jo Hyo-jin"
+],
+"ep_runtime": 85,
+"episodes": {
+"1": 10,
+"2": 10,
+"3": 8
+},
+"fetched": "2026-12-28",
+"g": [
+"Comedy",
+"Mystery"
+],
+"keywords": [
+"detective",
+"whodunit",
+"variety show"
+],
+"lang": "ko",
+"original": "범인은 바로 너!",
+"plot": "Suspense, surprises and fun abound in this Korean variety game show featuring big personalities and even bigger mysteries in every episode.",
+"rated": "TV-14",
 "seasons": 3,
-"tmdb": "tv/79746",
-"trailer": "https://www.youtube.com/watch?v=LtCZJI_6np8",
+"tmdb": "tv/78798",
+"trailer": "https://www.youtube.com/watch?v=jXo79WdjGQw",
 "v": 4
 },
-"tt8225204": {
-"awards": "7 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/rT7DcPq4Fee6uStrl4t9Jv4iOnj.jpg",
+"tt8673610": {
+"awards": "4 wins & 12 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/aOQL8UYduNxDePbynZROLZ1nfsf.jpg",
 "cast": [
-"Chikahiro Kobayashi",
-"Haruka Shiraishi",
-"Takayuki Sugo",
-"Kentaro Ito",
-"Yoshimasa Hosoya",
-"Toshihiko Seki",
-"Jouji Nakata",
-"Kenjiro Tsuda"
+"Kana Hanazawa",
+"Tomoaki Maeno",
+"Mamiko Noto",
+"Kentaro Kumagai",
+"Daisuke Ono",
+"Junichi Yanagita",
+"Maria Naganawa",
+"Kikuko Inoue"
 ],
 "country": "Japan",
 "ep_runtime": 24,
 "episodes": {
-"1": 12,
-"2": 12,
-"3": 12,
-"4": 13,
-"5": 13
+"1": 13,
+"2": 8
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Action & Adventure",
 "Animation",
+"Action & Adventure",
 "Comedy"
 ],
 "keywords": [
-"survival",
+"medicine",
+"narration",
+"biology",
 "based on manga",
-"historical",
-"military",
-"seinen",
+"fighting",
+"educational",
+"episodic",
+"mutilation",
+"anatomy",
+"shounen",
 "anime",
-"meiji period",
-"hokkaido, japan",
-"ainu",
-"war",
-"adventure"
+"healthcare"
 ],
 "lang": "ja",
-"original": "ゴールデンカムイ",
-"plot": "A Russo-Japanese War veteran partners with an Ainu girl to find a treasure stolen from her people, but they’re not the only ones pursuing the gold.",
-"rated": "TV-MA",
-"seasons": 5,
-"tmdb": "tv/76757",
-"trailer": "https://www.youtube.com/watch?v=G2raRyN6kgY",
-"v": 4
-},
-"tt8634332": {
-"awards": "Won 1 Primetime Emmy. 4 wins & 38 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/vXPxMNfuapkRXBUhac3LAkuzSzc.jpg",
-"cast": [
-"Danny McBride",
-"Adam Devine",
-"Edi Patterson",
-"John Goodman",
-"Cassidy Freeman",
-"Tony Cavalero",
-"Tim Baltz",
-"Skyler Gisondo"
-],
-"country": "United States",
-"crew": [
-"Danny McBride"
-],
-"ep_runtime": 52,
-"episodes": {
-"1": 9,
-"2": 9,
-"3": 9,
-"4": 9
-},
-"fetched": "2026-12-21",
-"g": [
-"Comedy",
-"Drama"
-],
-"keywords": [
-"dysfunctional family",
-"religion",
-"scam",
-"evangelical christianity",
-"family conflict",
-"religious hypocrisy",
-"evangelist",
-"televangelist",
-"megachurch",
-"southern culture",
-"hilarious"
-],
-"lang": "en",
-"plot": "The story of a world-famous televangelist family with a history of deviance, greed and, yes, charitable work, all in the name of Jesus.",
-"rated": "TV-MA",
-"seasons": 4,
-"tagline": "Raising holy hell one last time.",
-"tmdb": "tv/82782",
-"trailer": "https://www.youtube.com/watch?v=D2m9sP3VqB0",
+"original": "はたらく細胞",
+"plot": "This is a story about you. A tale about the inside of your body... According to a new study, the human body consists of approximately 37 trillion cells. These cells are hard at work every day within a world that is your body. From the oxygen-carrying red blood cells to the bacteria-fighting white blood cells, get to know the unsung heroes and the drama that unfolds inside of you! It's the oddly relatable and interesting story that is the life of cells!",
+"rated": "TV-14",
+"seasons": 2,
+"tmdb": "tv/80671",
+"trailer": "https://www.youtube.com/watch?v=HMXWvvjAJek",
 "v": 4
 },
 "tt8695030": {
@@ -25512,6 +25364,54 @@
 "Paul Soter"
 ]
 },
+"tt8865016": {
+"awards": "36 wins & 5 nominations",
+"backdrop": "https://image.tmdb.org/t/p/w780/4YH2y43g2DBsxfuWW46xfiMNXG2.jpg",
+"cast": [
+"Wu Jinyan",
+"Nie Yuan",
+"Charmaine Sheh Sze-man",
+"Qin Lan",
+"Xu Kai",
+"Wang Yuanke",
+"Tan Zhuo",
+"Zhang Jiani"
+],
+"country": "China",
+"crew": [
+"Hui Kaidong",
+"Wen Deguang"
+],
+"ep_runtime": 45,
+"episodes": {
+"1": 70
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama"
+],
+"keywords": [
+"obsession",
+"concubine",
+"harem",
+"revenge",
+"romance",
+"maid",
+"older man younger woman relationship",
+"historical",
+"18th century",
+"palace intrigue",
+"costume drama",
+"manipulative"
+],
+"lang": "zh",
+"original": "延禧攻略",
+"plot": "The smart and witty Wei Yingluo enters the palace as a seamstress to find the truth behind her older sister’s death. Believing the imperial guard Fucha Fuheng to be her sister's killer, Yingluo purposely attracts the attention of his sister the Empress Fucha, and is successfully transferred to Changchun Palace as a maid. Over time, she learns that the Fucha siblings are honest and kind-hearted people, and also develops romantic affections for Fuheng.",
+"seasons": 1,
+"tmdb": "tv/81133",
+"trailer": "https://www.youtube.com/watch?v=WaBfoB2slns",
+"v": 4
+},
 "tt8910922": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/1cVt0Tm7erwYT5lyae9vUkPr4XY.jpg",
@@ -25562,47 +25462,59 @@
 "trailer": "https://www.youtube.com/watch?v=sMDb4ewturw",
 "v": 4
 },
-"tt9077540": {
-"awards": "3 wins & 1 nomination total",
-"backdrop": "https://image.tmdb.org/t/p/w780/wt60Q4doM2vrubiCsutwaeWncLL.jpg",
+"tt9054364": {
+"awards": "11 wins & 19 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/eJOy7YWAHgOS3V477sdTsq4v9jp.jpg",
 "cast": [
-"JoAnna Garcia Swisher",
-"Brooke Elliott",
-"Heather Headley",
-"Logan Allen",
-"Anneliese Judge",
-"Carson Rowland",
-"Justin Bruening",
-"Jamie Lynn Spears"
+"Tomoaki Maeno",
+"Takuya Eguchi",
+"Hochu Otsuka",
+"Asuna Tomari",
+"Chikahiro Kobayashi",
+"Jun Fukushima",
+"Rie Tanaka",
+"Rina Hidaka"
 ],
-"country": "United States",
+"country": "Japan",
 "crew": [
-"Sheryl J. Anderson"
+"Fuse"
 ],
-"ep_runtime": 46,
+"ep_runtime": 24,
 "episodes": {
-"1": 10,
-"2": 10,
-"3": 10,
-"4": 10,
-"5": 10
+"1": 24,
+"2": 24,
+"3": 24,
+"4": 24
 },
-"fetched": "2026-12-21",
+"fetched": "2026-12-28",
 "g": [
-"Drama"
+"Action & Adventure",
+"Animation",
+"Sci-Fi & Fantasy",
+"Comedy"
 ],
 "keywords": [
-"based on novel or book",
-"shepherd",
-"south carolina",
-"romance"
+"countryside",
+"elves",
+"monster",
+"underground",
+"swordplay",
+"magic",
+"fairy",
+"affectation",
+"slime",
+"reincarnation",
+"friendship",
+"afterlife"
 ],
-"lang": "en",
-"plot": "Lifelong friends Maddie, Helen and Dana Sue lift each other up as they juggle relationships, family and careers in the small Southern town of Serenity.",
-"rated": "TV-14",
-"seasons": 5,
-"tmdb": "tv/102904",
-"trailer": "https://www.youtube.com/watch?v=TEgrH93KLgY",
+"lang": "ja",
+"original": "転生したらスライムだった件",
+"plot": "Corporate worker Mikami Satoru is stabbed by a random killer, and is reborn to an alternate world. But he turns out to be reborn a slime! Thrown into this new world with the name Rimuru, he begins his quest to create a world that’s welcoming to all races.",
+"rated": "TV-MA",
+"seasons": 4,
+"tagline": "Ascend into your true form.",
+"tmdb": "tv/82684",
+"trailer": "https://www.youtube.com/watch?v=uOzwqb74K34",
 "v": 4
 },
 "tt9376612": {
@@ -25834,6 +25746,54 @@
 "Scott Adkins",
 "Stu Small"
 ]
+},
+"tt9674954": {
+"awards": "15 wins & 1 nomination total",
+"backdrop": "https://image.tmdb.org/t/p/w780/dMQmCThNrnlNd4bfC8iIce76bpr.jpg",
+"cast": [
+"Kim Nam-gil",
+"Lee Hanee",
+"Kim Sung-kyun",
+"Baek Ji-won",
+"Ko Kyu-pil",
+"Ahn Chang-hwan",
+"Jeon Seong-woo",
+"Go Joon"
+],
+"country": "South Korea",
+"crew": [
+"Park Jae-bum"
+],
+"ep_runtime": 35,
+"episodes": {
+"1": 40,
+"2": 12
+},
+"fetched": "2026-12-28",
+"g": [
+"Crime",
+"Comedy",
+"Drama"
+],
+"keywords": [
+"corruption",
+"detective",
+"politics",
+"police",
+"priest",
+"church",
+"prosecutor",
+"catholicism",
+"murder investigation",
+"excited"
+],
+"lang": "ko",
+"original": "열혈사제",
+"plot": "People commit variety of ugly crimes these days. However, they forgive themselves by giving testimony every week. They believe that they can repent just by having faith. But the truth is that they have faith to repeat the sins again and again without remorse. These people atone for their evil deeds just to feel comfortable and carefree. It is not about the victims who are suffering because of them. They say every people are equal before the religions. But it is time to discriminate people who only uses them for their interest. Screening if they are really good people, punishing if they deserve to be punished, and defending justice is needed for modern day religion. A priest with this sense of justice teams up with a detective and a prosecutor. They try to solve the mysterious death of an elderly priest and serve justice.",
+"seasons": 2,
+"tmdb": "tv/86830",
+"trailer": "https://www.youtube.com/watch?v=R-qk-Xqf-B0",
+"v": 4
 },
 "tt9806192": {
 "awards": "Nominated for 1 Oscar. 32 wins & 57 nominations total",
