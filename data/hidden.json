@@ -6076,7 +6076,8 @@
     "AMC+",
     "AMC"
    ],
-   "imdb": "tt0096061"
+   "imdb": "tt0096061",
+   "rating": 9.0
   },
   {
    "tmdb": "1621",
@@ -20921,7 +20922,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/1ZgnxaT3BKkKU3RIJnR024ZjP9S.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-26",
-   "imdb": "tt13017204"
+   "imdb": "tt13017204",
+   "rating": 7.0
   },
   {
    "tmdb": "561",
@@ -20934,7 +20936,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt0360486"
+   "imdb": "tt0360486",
+   "rating": 10.0
   },
   {
    "tmdb": "345887",
@@ -20949,7 +20952,8 @@
     "Paramount+",
     "YouTube TV"
    ],
-   "imdb": "tt3766354"
+   "imdb": "tt3766354",
+   "rating": 7.0
   },
   {
    "tmdb": "1481297",
@@ -21003,7 +21007,8 @@
     "TBS",
     "tru TV"
    ],
-   "imdb": "tt15239678"
+   "imdb": "tt15239678",
+   "rating": 8.0
   },
   {
    "tmdb": "929204",
@@ -21016,7 +21021,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt17163970"
+   "imdb": "tt17163970",
+   "rating": 9.0
   },
   {
    "tmdb": "49046",
@@ -21029,34 +21035,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1016150"
-  },
-  {
-   "tmdb": "1086967",
-   "title": "Making All Quiet on the Western Front",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/iBIWuD6FHhxjkgAd2ESH9dgYbgL.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-26",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt27531279"
-  },
-  {
-   "tmdb": "882598",
-   "title": "Smile",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/aPqcQwu4VGEewPhagWNncDbJ9Xp.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-26",
-   "s": [
-    "Netflix",
-    "Paramount+"
-   ],
-   "imdb": "tt15474916"
+   "imdb": "tt1016150",
+   "rating": 9.0
   },
   {
    "tmdb": "10390",
@@ -21082,7 +21062,8 @@
     "Hoopla",
     "Tubi"
    ],
-   "imdb": "tt2084970"
+   "imdb": "tt2084970",
+   "rating": 9.0
   },
   {
    "tmdb": "4959",
@@ -21096,7 +21077,8 @@
     "Sony Pictures Core",
     "Tubi"
    ],
-   "imdb": "tt0963178"
+   "imdb": "tt0963178",
+   "rating": 10.0
   },
   {
    "tmdb": "428078",
@@ -21106,7 +21088,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/gLhYg9NIvIPKVRTtvzCWnp1qJWG.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-26",
-   "imdb": "tt1571234"
+   "imdb": "tt1571234",
+   "rating": 7.0
   },
   {
    "tmdb": "49517",
@@ -21116,7 +21099,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/e0dZ7TapGY9HtJ9xk1TUHPEOccl.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-26",
-   "imdb": "tt1340800"
+   "imdb": "tt1340800",
+   "rating": 10.0
   },
   {
    "tmdb": "2617",
@@ -21130,7 +21114,8 @@
     "Netflix",
     "YouTube TV"
    ],
-   "imdb": "tt0095253"
+   "imdb": "tt0095253",
+   "rating": 10.0
   },
   {
    "tmdb": "10851",
@@ -21144,7 +21129,8 @@
     "Howdy",
     "Fawesome"
    ],
-   "imdb": "tt0365686"
+   "imdb": "tt0365686",
+   "rating": 9.0
   },
   {
    "tmdb": "22803",
@@ -21161,7 +21147,8 @@
     "Fandango at Home Free",
     "Tubi"
    ],
-   "imdb": "tt1197624"
+   "imdb": "tt1197624",
+   "rating": 9.0
   },
   {
    "tmdb": "346",
@@ -21194,7 +21181,8 @@
     "AMC+",
     "Sundance Now"
    ],
-   "imdb": "tt0210065"
+   "imdb": "tt0210065",
+   "rating": 7.0
   },
   {
    "tmdb": "471014",
@@ -21207,7 +21195,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt5723286"
+   "imdb": "tt5723286",
+   "rating": 6.0
   },
   {
    "tmdb": "22972",
@@ -21221,7 +21210,8 @@
     "Cinemax",
     "YouTube Free"
    ],
-   "imdb": "tt0947810"
+   "imdb": "tt0947810",
+   "rating": 6.0
   },
   {
    "tmdb": "161",
@@ -21238,22 +21228,8 @@
     "YouTube TV",
     "Starz"
    ],
-   "imdb": "tt0240772"
-  },
-  {
-   "tmdb": "913290",
-   "title": "Barbarian",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/idT5mnqPcJgSkvpDX7pJffBzdVH.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-26",
-   "s": [
-    "Hulu",
-    "fuboTV",
-    "FXNow"
-   ],
-   "imdb": "tt15791034"
+   "imdb": "tt0240772",
+   "rating": 8.0
   },
   {
    "tmdb": "36586",
@@ -21263,7 +21239,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/wAn6VYamKbnOtfyTZ6arVtkMzDv.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-26",
-   "imdb": "tt0187738"
+   "imdb": "tt0187738",
+   "rating": 9.0
   },
   {
    "tmdb": "442249",
@@ -21276,7 +21253,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt6133466"
+   "imdb": "tt6133466",
+   "rating": 7.0
   },
   {
    "tmdb": "509967",
@@ -21289,7 +21267,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8106534"
+   "imdb": "tt8106534",
+   "rating": 6.0
   },
   {
    "tmdb": "60308",
@@ -21303,17 +21282,8 @@
     "YouTube TV",
     "Tubi"
    ],
-   "imdb": "tt1210166"
-  },
-  {
-   "tmdb": "1300968",
-   "title": "The Hunger Games: Sunrise on the Reaping",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-26",
-   "imdb": "tt32558705"
+   "imdb": "tt1210166",
+   "rating": 7.0
   },
   {
    "tmdb": "9475",
@@ -21323,17 +21293,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/4adI7IaveWb7EidYXfLb3MK3CgO.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-26",
-   "imdb": "tt0105323"
-  },
-  {
-   "tmdb": "1437511",
-   "title": "How to Rob a Bank",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/ifYDZkr2qkHFz87TNVvlxajOxl5.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-26",
-   "imdb": "tt35866986"
+   "imdb": "tt0105323",
+   "rating": 6.0
   },
   {
    "tmdb": "1391409",
@@ -21413,7 +21374,8 @@
     "Paramount+",
     "Kanopy"
    ],
-   "imdb": "tt0421239"
+   "imdb": "tt0421239",
+   "rating": 6.0
   },
   {
    "tmdb": "924",
@@ -21426,7 +21388,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0363547"
+   "imdb": "tt0363547",
+   "rating": 7.0
   },
   {
    "tmdb": "752",
@@ -21440,7 +21403,8 @@
     "fuboTV",
     "Paramount+"
    ],
-   "imdb": "tt0434409"
+   "imdb": "tt0434409",
+   "rating": 9.0
   },
   {
    "tmdb": "1263256",
@@ -21453,7 +21417,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt31868189"
+   "imdb": "tt31868189",
+   "rating": 6.0
   },
   {
    "tmdb": "897087",
@@ -21476,20 +21441,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/gg7tlp45xqGWMra0sqQVPvybje2.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-27",
-   "imdb": "tt4094724"
-  },
-  {
-   "tmdb": "11778",
-   "title": "The Deer Hunter",
-   "type": "Movie",
-   "year": "1978",
-   "poster": "https://image.tmdb.org/t/p/w342/bbGtogDZOg09bm42KIpCXUXICkh.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt0077416"
+   "imdb": "tt4094724",
+   "rating": 8.0
   },
   {
    "tmdb": "1422",
@@ -21499,7 +21452,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/nT97ifVT2J1yMQmeq20Qblg61T.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-27",
-   "imdb": "tt0407887"
+   "imdb": "tt0407887",
+   "rating": 10.0
   },
   {
    "tmdb": "390043",
@@ -21512,7 +21466,8 @@
    "s": [
     "Lionsgate+"
    ],
-   "imdb": "tt1959563"
+   "imdb": "tt1959563",
+   "rating": 7.0
   },
   {
    "tmdb": "1517772",
@@ -21528,32 +21483,6 @@
    "imdb": "tt37674426"
   },
   {
-   "tmdb": "942058",
-   "title": "Tehran",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/gbz9Y1NwnlE2GxXmgWTKZC1fste.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt21818782"
-  },
-  {
-   "tmdb": "1495882",
-   "title": "Canelo Álvarez vs. Terence Crawford",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/cm0Dd5sQJgIR8R8rr6Pl30uOG1b.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt37302783"
-  },
-  {
    "tmdb": "522681",
    "title": "Escape Room",
    "type": "Movie",
@@ -21565,7 +21494,8 @@
     "YouTube TV",
     "Sony Pictures Core"
    ],
-   "imdb": "tt5886046"
+   "imdb": "tt5886046",
+   "rating": 7.0
   },
   {
    "tmdb": "1011477",
@@ -21578,7 +21508,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1674782"
+   "imdb": "tt1674782",
+   "rating": 6.0
   },
   {
    "tmdb": "8909",
@@ -21591,7 +21522,8 @@
    "s": [
     "Starz"
    ],
-   "imdb": "tt0493464"
+   "imdb": "tt0493464",
+   "rating": 7.0
   },
   {
    "tmdb": "809",
@@ -21620,7 +21552,8 @@
     "Lionsgate+",
     "Fawesome"
    ],
-   "imdb": "tt1189340"
+   "imdb": "tt1189340",
+   "rating": 6.0
   },
   {
    "tmdb": "1267319",
@@ -21633,7 +21566,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt33312131"
+   "imdb": "tt33312131",
+   "rating": 7.0
   },
   {
    "tmdb": "198663",
@@ -21646,17 +21580,8 @@
    "s": [
     "Tubi"
    ],
-   "imdb": "tt1790864"
-  },
-  {
-   "tmdb": "1729365",
-   "title": "Judex (Episode 10): Jacqueline’s Heart",
-   "type": "Movie",
-   "year": "1917",
-   "poster": "https://image.tmdb.org/t/p/w342/p7cMIUlVneINXFMEwhNvtVGIwyp.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "imdb": "tt2746774"
+   "imdb": "tt1790864",
+   "rating": 6.0
   },
   {
    "tmdb": "286217",
@@ -21671,7 +21596,8 @@
     "YouTube TV",
     "Tubi"
    ],
-   "imdb": "tt3659388"
+   "imdb": "tt3659388",
+   "rating": 10.0
   },
   {
    "tmdb": "1290879",
@@ -21684,7 +21610,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7130300"
+   "imdb": "tt7130300",
+   "rating": 5.0
   },
   {
    "tmdb": "2832",
@@ -21697,7 +21624,8 @@
    "s": [
     "Sony Pictures Core"
    ],
-   "imdb": "tt0309698"
+   "imdb": "tt0309698",
+   "rating": 7.0
   },
   {
    "tmdb": "3600",
@@ -21707,7 +21635,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/eg3d6hvTaOmW3lNErFfutBmWmAR.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-27",
-   "imdb": "tt0130018"
+   "imdb": "tt0130018",
+   "rating": 7.0
   },
   {
    "tmdb": "10528",
@@ -21720,7 +21649,8 @@
    "s": [
     "ViX Premium"
    ],
-   "imdb": "tt0988045"
+   "imdb": "tt0988045",
+   "rating": 9.0
   },
   {
    "tmdb": "1290159",
