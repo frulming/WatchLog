@@ -20483,6 +20483,63 @@
 "trailer": "https://www.youtube.com/watch?v=ir2zni8_tP4",
 "v": 4
 },
+"tt3697566": {
+"backdrop": "https://image.tmdb.org/t/p/w780/c1fDKwLbInSP6AzTFUtiajJ4uGv.jpg",
+"bo": {
+"at": "2026-12-28",
+"o": 1,
+"r": "2014-06-04",
+"u": 63063,
+"w": 4500000
+},
+"cast": [
+"Jang Dong-gun",
+"Kim Min-hee",
+"Brian Tee",
+"Kim Min-jae",
+"Jun Kim",
+"Kim Hee-won",
+"Jeon Bae-soo",
+"Byun Yo-han"
+],
+"country": "South Korea",
+"crew": [
+"Lee Jeong-beom"
+],
+"fetched": "2026-12-28",
+"g": [
+"Action",
+"Thriller",
+"Drama"
+],
+"keywords": [
+"hitman",
+"tragic past",
+"triad",
+"mourning",
+"gun violence",
+"contract killer",
+"elite squad",
+"unintentional kill",
+"violence"
+],
+"lang": "ko",
+"original": "우는 남자",
+"plot": "A hitman accidentally kills a little girl. Filled with regret, he wants to quit. But then to tie up loose ends, he is forced to go on another job, to kill the girl's mother.",
+"rated": "NR",
+"rel_v": 1,
+"released": "2014-06-04",
+"rt": "43%",
+"runtime": 117,
+"tagline": "His first mistake is his last chance for redemption.",
+"tmdb": "movie/265851",
+"trailer": "https://www.youtube.com/watch?v=ulv5ICaMo6Y",
+"us_rel": "2014-06-20",
+"v": 4,
+"writers": [
+"Lee Jeong-beom"
+]
+},
 "tt3698118": {
 "awards": "4 wins & 10 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/4wYe5gZ6HsNRVEVWHaqLxJLMxOd.jpg",
@@ -22635,6 +22692,63 @@
 "tmdb": "movie/1765072",
 "trailer": "https://www.youtube.com/watch?v=IEx8D1Wb__U",
 "v": 4
+},
+"tt4537986": {
+"backdrop": "https://image.tmdb.org/t/p/w780/75D2p6Sy7X1uFu3SWB8u7DUanEE.jpg",
+"bo": {
+"at": "2026-12-28",
+"b": 30000000,
+"o": 1,
+"r": "2017-11-19"
+},
+"cast": [
+"Zhang Hanyu",
+"Masaharu Fukuyama",
+"Qi Wei",
+"Ha Ji-won",
+"Angeles Woo",
+"Hitomi Miyauchi",
+"Hiroyuki Ikeuchi",
+"Jun Kunimura"
+],
+"country": "China",
+"crew": [
+"John Woo"
+],
+"fetched": "2026-12-28",
+"g": [
+"Action",
+"Crime",
+"Thriller"
+],
+"keywords": [
+"japan",
+"pharmaceutical industry",
+"osaka, japan",
+"lawyer",
+"handcuffed",
+"police investigation",
+"set up",
+"shoot out"
+],
+"lang": "zh",
+"mc": "68",
+"original": "追捕",
+"plot": "Accused of a murder he didn't commit, a prosecutor sets out on a mission to clear his name.",
+"rated": "18+",
+"rel_v": 1,
+"released": "2017-11-19",
+"rt": "69%",
+"runtime": 106,
+"tmdb": "movie/372782",
+"trailer": "https://www.youtube.com/watch?v=1RqQr-nUy18",
+"v": 4,
+"writers": [
+"John Woo",
+"Jukō Nishimura",
+"James Yuen Sai-sang",
+"Lip Wang-Fung"
+]
 },
 "tt4547056": {
 "awards": "Nominated for 1 BAFTA Award. 8 wins & 12 nominations total",
