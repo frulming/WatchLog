@@ -4612,6 +4612,49 @@ def backfill():
             f.write(text + "\n")
 
 
+SIM_SHARDS, PEOPLE_SHARDS = 64, 16
+
+
+def shard_of(key, n):
+    """Same little hash as shardOf() in index.html (djb2 over code points), so both sides pick the same file."""
+    h = 5381
+    for ch in key:
+        h = (h * 33 + ord(ch)) & 0xFFFFFFFF
+    return h % n
+
+
+def write_shards():
+    """data/sim-00.json … sim-63.json: every "More like this" list (main, Seen it and Leaving soon titles), split by
+    title so a details window fetches ~20 KB instead of a whole file. data/people-00.json … people-15.json: the same
+    for person pages. The whole files stay for the features that need all of them. Only changed pieces are rewritten."""
+    def write_set(prefix, n, merged):
+        parts = [{} for _ in range(n)]
+        for k, v in merged.items():
+            parts[shard_of(k, n)][k] = v
+        changed = 0
+        for i, part in enumerate(parts):
+            path = os.path.join(DATA, f"{prefix}-{i:02d}.json")
+            txt = json.dumps(part, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
+            try:
+                with open(path, encoding="utf-8") as f:
+                    if f.read() == txt:
+                        continue
+            except OSError:
+                pass
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(txt)
+            changed += 1
+        return changed
+    sims = {}
+    for path in (similar_path(SEEN_DETAILS_JSON), similar_path(EXTRA_JSON), SIMILAR_JSON):   # main list wins
+        sims.update(load_json(path) or {})
+    a = write_set("sim", SIM_SHARDS, sims) if sims else 0
+    ppl = load_json(PEOPLE_JSON) or {}
+    b = write_set("people", PEOPLE_SHARDS, ppl) if ppl else 0
+    if a or b:
+        print(f"Split files: {a} similar and {b} people piece(s) updated")
+
+
 if __name__ == "__main__":
     if "--backfill" in sys.argv:
         backfill()
@@ -4665,3 +4708,7 @@ if __name__ == "__main__":
         refresh_streaming()
     else:
         from_issue()
+    try:
+        write_shards()
+    except Exception as ex:                     # never fail a save over this
+        print(f"Split files skipped: {ex}")
