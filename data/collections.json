@@ -551,6 +551,30 @@
 }
 ]
 },
+"1544712": {
+"fetched": "2026-12-27",
+"name": "Chainsaw Man Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/crBfxNvvsQV3rATX12EuX4W9ECo.jpg",
+"title": "Chainsaw Man - The Movie: Reze Arc",
+"tmdb": "1218925",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/tLxORLqk6aL6OjflhWubGI0p4Px.jpg",
+"title": "Chainsaw Man - The Compilation Part 1",
+"tmdb": "1544513",
+"year": "2025"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/yEDAYX0GImqTIE9ReCbqieXHOMM.jpg",
+"title": "Chainsaw Man - The Compilation Part 2",
+"tmdb": "1544707",
+"year": "2025"
+}
+]
+},
 "1560779": {
 "fetched": "2026-12-07",
 "name": "Batman: Knightfall Collection",

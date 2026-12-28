@@ -16917,6 +16917,74 @@
 "Thomas Pynchon"
 ]
 },
+"tt30472557": {
+"awards": "3 wins & 18 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/gqTz24ZRsCP6AKjARmEivY7m0cK.jpg",
+"bo": {
+"at": "2026-12-27",
+"b": 4100000,
+"o": 1,
+"r": "2025-09-19",
+"u": 43438461,
+"w": 191400000
+},
+"cast": [
+"Kikunosuke Toya",
+"Shiori Izawa",
+"Tomori Kusunoki",
+"Reina Ueda",
+"Shogo Sakata",
+"Fairouz Ai",
+"Karin Takahashi",
+"Natsuki Hanae"
+],
+"collection": {
+"id": 1544712,
+"name": "Chainsaw Man Collection"
+},
+"country": "Japan",
+"crew": [
+"Tatsuya Yoshihara"
+],
+"fetched": "2026-12-27",
+"g": [
+"Animation",
+"Action",
+"Romance",
+"Fantasy"
+],
+"keywords": [
+"manipulation",
+"gore",
+"sequel",
+"tragedy",
+"loneliness",
+"chainsaw",
+"based on manga",
+"tragic romance",
+"shounen",
+"anime",
+"philosophical",
+"dark romance"
+],
+"lang": "ja",
+"mc": "71",
+"original": "劇場版 チェンソーマン レゼ篇",
+"plot": "In a world where devils are born from humanity’s fears, Denji has only ever dreamed of living a simple life, eating good food, finding happiness, and experiencing the warmth of being loved. Then, one rainy afternoon, fate leads him to Reze, a mysterious girl working at a small café. With her disarming smile, playful charm, and unexpected kindness, she offers Denji something he has rarely known—a glimpse of an ordinary life beyond bloodshed and chaos.",
+"rated": "R",
+"rel_v": 1,
+"released": "2025-09-19",
+"rt": "96%",
+"runtime": 100,
+"tagline": "A heart caught between the warmth of love and the blast of destruction.",
+"tmdb": "movie/1218925",
+"trailer": "https://www.youtube.com/watch?v=GJ1jrCnm-t8",
+"us_rel": "2025-10-24",
+"v": 4,
+"writers": [
+"Hiroshi Seko"
+]
+},
 "tt30825738": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/ysLlsAxwgNSxBWHCgTKJrmjxpRQ.jpg",
