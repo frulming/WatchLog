@@ -186,9 +186,9 @@
   .wrow .acts { display: flex; flex-direction: column; gap: 6px; }
   .fr-list { display: flex; flex-direction: column; gap: 0; }
   #franch .fr-row { display: block; border-top: 1px solid var(--border); padding-top: 12px; }
-  .fr-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+
   .fr-n { color: var(--text-secondary); font-size: 13px; }
-  .fr-bar { flex: 1; min-width: 80px; max-width: 200px; margin: 0; }
+
   .fr-add { padding: 4px 10px; font-size: 13px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ok-pill { color: var(--good); border-color: var(--good); }
   .fr-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
@@ -231,7 +231,7 @@
   .dz-win { position: absolute; top: 4px; right: 4px; font-size: 16px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
   .dz-h { font-size: 14px; margin: 14px 0 8px; } .dz-h small { color: var(--text-secondary); font-weight: 400; }
   .aw-bar { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; } .aw-bar .eprog-bar { flex: 0 1 240px; margin: 0; }
-  .dir-list { display: flex; flex-direction: column; }
+
   .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px 12px; margin-top: 8px; }
   .dir-card { display: flex; flex-direction: column; gap: 3px; background: none; border: 0; padding: 0; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; min-width: 0; }
   .dir-pic { position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; background: var(--border); box-shadow: 0 2px 8px rgba(0,0,0,.25); transition: transform .15s; }
@@ -240,28 +240,22 @@
   .dir-prog { position: absolute; left: 8px; right: 8px; bottom: 8px; height: 5px; border-radius: 3px; background: rgba(0,0,0,.55); overflow: hidden; }
   .dir-prog span { display: block; height: 100%; background: var(--series-1); }
   .dir-card b { font-size: 13.5px; line-height: 1.25; margin-top: 4px; } .dir-card small { color: var(--text-secondary); font-size: 12px; }
-  .dir-row { border-top: 1px solid var(--border); padding: 8px 0; }
-  .dir-top, .fr-top { cursor: pointer; user-select: none; }
-  .dir-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .dir-top .chev, .fr-top .chev { color: var(--text-secondary); font-size: 11px; transition: transform .15s; display: inline-block; width: 10px; }
-  .dir-row.open .chev, .fr-row.open .chev { transform: rotate(90deg); }
-  .dir-img, .dir-ph { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--border); flex: none; }
-  .dir-name { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--text-primary); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
-  .dir-row.open .dir-missed { margin: 10px 0 4px 20px; }
+
+
+
+   .fr-row.open .chev { transform: rotate(90deg); }
+
+
   .fold-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
   #franch .fr-row { padding: 0; } #franch .fr-row.open { padding-bottom: 10px; }
-  #franch .fr-top { display: grid; grid-template-columns: 14px 64px minmax(0, 1.4fr) 52px minmax(60px, 1fr) minmax(0, 220px); gap: 12px; align-items: center;
-                    min-height: 60px; margin: 0; padding: 6px 4px; border-radius: 8px; flex-wrap: nowrap; }
-  #franch .fr-top:hover { background: color-mix(in srgb, var(--text-primary) 4%, transparent); }
-  #franch .fr-top .chev { font-size: 13px; color: var(--text-secondary); }
-  .fr-stack { position: relative; height: 48px; display: block; }
-  .fr-stack img, .fr-stack .thumb { position: absolute; top: 0; width: 32px; height: 48px; object-fit: cover; border-radius: 4px; box-shadow: -3px 0 6px rgba(0,0,0,.45); background: var(--surface-0); }
-  .fr-stack img:nth-child(1), .fr-stack .thumb { left: 0; } .fr-stack img:nth-child(2) { left: 15px; } .fr-stack img:nth-child(3) { left: 30px; }
+
+
+
+
   .fr-name { font-size: 14.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #franch .fr-n { text-align: right; color: var(--text-primary); font-variant-numeric: tabular-nums; font-size: 13px; }
-  #franch .fr-bar { max-width: none; height: 6px; }
-  .fr-next { min-width: 0; display: flex; justify-content: flex-end; }
-  #franch .fr-add, .fr-cut { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+
+  #franch .fr-add { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
   .frc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; margin-top: 10px; }
   .frc { display: flex; flex-direction: column; gap: 5px; background: none; border: 0; padding: 0; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; min-width: 0; }
   .frc b { font-size: 13.5px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -292,12 +286,7 @@
   .fr-done-head[aria-expanded="true"] .chev { transform: rotate(90deg); }
   .fr-done-act { margin-left: auto; color: var(--series-1); font-size: 13px; font-weight: 600; }
   .fr-done { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; } .fr-done-head h3 { margin: 0; font-size: 14px; }
-  @media (max-width: 640px) {
-    #franch .fr-top { grid-template-columns: 12px 52px minmax(0, 1fr) 40px; row-gap: 6px; }
-    #franch .fr-bar { grid-column: 3 / 5; } #franch .fr-next { grid-column: 3 / 5; justify-content: flex-start; }
-  }
-  .dir-missed { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 110px)); gap: 10px; }
-  @media (max-width: 640px) { .dir-row { grid-template-columns: 1fr; } }
+
   .fix-list { display: flex; flex-direction: column; }
   .dt-rate { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px; border: 1px solid var(--border); border-radius: 8px; vertical-align: middle; }
   .dt-rate .hs-stars { font-size: 20px; }
@@ -585,9 +574,7 @@
   @keyframes skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
   @media (prefers-reduced-motion: reduce) { .skel i, .skel b { animation: none; } }
   .skel-rows td { padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-  .sk-p, .sk-b { display: block; border-radius: 6px; background: linear-gradient(90deg, var(--border) 0%, color-mix(in srgb, var(--border) 40%, transparent) 50%, var(--border) 100%); background-size: 200% 100%; animation: skel 1.2s ease-in-out 8; }
-  .sk-p { width: 34px; height: 50px; } .sk-b { height: 11px; width: 220px; max-width: 40vw; } .sk-b.s { width: 120px; margin-top: 7px; height: 9px; } .sk-b.xs { width: 60px; }
-  @media (prefers-reduced-motion: reduce) { .sk-p, .sk-b { animation: none; } }
+
   /* Same row look for Leaving soon, the Jellyfin queue and Fix-ups */
   .go-row { min-height: 84px; padding: 8px 6px; border-radius: 8px; }
   .go-row:hover { background: color-mix(in srgb, var(--text-primary) 4%, transparent); }
@@ -740,10 +727,9 @@
   .up { color: #3fae5a; } .down { color: #e0645a; }
   .watching-pill { border-color: var(--series-1); color: var(--series-1); font-weight: 600; }
   .suggest { margin: 0 0 16px; padding: 14px 0 6px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .suggest-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-  .suggest-head h3 { font-size: 14px; margin: 0; }
-  .suggest-head .link { margin-left: auto; }
-  .suggest-row { display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; }
+
+
+
   .sg { display: flex; flex-direction: column; gap: 6px; scroll-snap-align: start; font-size: 13.5px; }
   .suggest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 26px 18px; }
   .sg .pbtn { width: 100%; }
@@ -754,14 +740,14 @@
   .tab-n:empty { display: none; }
   .tab-n.urgent, .tab[aria-selected="true"] .tab-n.urgent { background: var(--bad); color: #fff; }
   .sg-empty { color: var(--text-secondary); padding: 8px 0 16px; font-size: 13.5px; }
-  .cw-strip { display: flex; gap: 12px; overflow-x: auto; padding: 10px 2px 4px; scrollbar-width: thin; align-items: flex-start; }
+
   .cw-mini { flex: none; width: 78px; border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
   .cw-mini img, .cw-mini .wph { width: 78px; aspect-ratio: 2 / 3; height: auto; border-radius: 6px; object-fit: cover; display: block; }
   .cw-mini .wph { display: flex; align-items: center; justify-content: center; font-size: 10px; padding: 4px; background: var(--surface-2); text-align: center; }
   .cw-mini b { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cw-mini small { font-size: 11px; color: var(--series-1); }
   .cw-mini:hover img { outline: 2px solid var(--series-1); outline-offset: 1px; }
-  .cw-more { align-self: center; white-space: nowrap; }
+
   #unrated, #seenit, #notint { scroll-margin-top: 70px; }
   .svc-more { border: 0; background: none; padding: 2px 4px; font: inherit; font-size: 12px; color: var(--series-1); cursor: pointer; vertical-align: middle; }
   .svc-more:hover { text-decoration: underline; }
@@ -935,12 +921,10 @@
   .hero-stat:hover { transform: translateY(-1px); border-color: var(--series-1); }
   .hero-stat b { display: block; font-size: 18px; line-height: 1.2; color: var(--series-1); }
   .hero.has-bd .hero-stat b { color: color-mix(in srgb, var(--series-1) 70%, #fff); }
-  .hero-acc { position: absolute; top: 10px; right: 12px; z-index: 2; display: flex; gap: 6px; align-items: center; }
-  .hero-acc span { font-size: 11px; opacity: .75; margin-right: 2px; }
-  .hero.has-bd .hero-acc span { color: #fff; }
-  .hero-acc button { width: 16px; height: 16px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
-  .hero-acc button[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
-  @media (max-width: 640px) { .hero-acc span { display: none; } .hero-in { padding: 34px 14px 14px; } .hero-txt h2 { font-size: 19px; } .hero-stat { padding: 5px 9px; } .hero-stat b { font-size: 16px; } }
+
+
+
+  @media (max-width: 640px) { .hero-in { padding: 34px 14px 14px; } .hero-txt h2 { font-size: 19px; } .hero-stat { padding: 5px 9px; } .hero-stat b { font-size: 16px; } }
   .ltile, .sg { position: relative; }
   .pz-seg { margin-left: 6px; } .pz-seg[hidden] { display: none; }
   .pz-seg .tab { padding: 4px 9px; min-width: 0; }
@@ -948,7 +932,7 @@
   body.pz-S .lgrid-items { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px 8px; }
   body.pz-S .lgrid-items .ltile > :not(.pbtn):not(.pm-dots):not(.lcheck):not(.lsel) { display: none; }
   body.pz-S .suggest-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px 10px; }
-  body.pz-S .suggest-grid .sg > :not(.pbtn):not(.pm-dots):not(.lsel):not(.pk-mark) { display: none; }
+
   body.pz-S .unr-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px 8px; }
   body.pz-S .unr-grid .unr-tile > b, body.pz-S .unr-grid .unr-tile > small { display: none; }
   body.pz-L .lgrid-items { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px 18px; }
@@ -998,6 +982,9 @@
   .cw-bd b { position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 1; color: #fff; font-size: 14px; text-shadow: 0 1px 3px #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cw-bd .cw-s { position: absolute; top: 8px; left: 8px; z-index: 1; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.6); border-radius: 5px; padding: 1px 6px; }
   .cw-meta { padding: 8px 10px 10px; font-size: 12px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px; }
+  #upd-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2147483000; display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px 8px 16px; border-radius: 12px; background: var(--surface-1, #1f1f1f); border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(0,0,0,.35); font-size: 14px; }
+  #upd-bar .btn { padding: 6px 12px; }
   .tw-added { font-size: 11.5px; color: var(--text-secondary); }
   .wf { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--text-secondary) 18%, transparent); }
   .wf-h { font-weight: 600; color: var(--text-primary); font-size: 12px; }
@@ -1232,7 +1219,7 @@
   #listcard.posters #m-sort { display: block; flex: none; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); }
   #list-grid { margin-top: 4px; }
   .ltile small b { color: var(--text-primary); font-weight: 600; }
-  .lcheck.wbadge-s { background: rgba(0,0,0,.75); font-size: 11px; width: auto; height: auto; padding: 3px 6px; border-radius: 5px; left: auto; right: 6px; top: auto; bottom: 6px; position: absolute; }
+
   .tl-lists { display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow: auto; margin-bottom: 8px; }
   @media (max-width: 760px) {
     .lgrid { grid-template-columns: 1fr; }
@@ -1242,7 +1229,6 @@
     .lprog .lbar { width: 110px; }
   }
 
-
   /* Dialog */
   dialog { width: min(480px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border); border-radius: 14px;
            background: var(--surface-1); color: var(--text-primary); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
@@ -1251,7 +1237,7 @@
   .dlg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .dlg-head h2 { font-size: 18px; margin: 0; }
   .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-  .field label, .field .lbl { font-size: 13px; font-weight: 600; }
+  .field label { font-size: 13px; font-weight: 600; }
   .hint { font-weight: 400; color: var(--text-secondary); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .field input, .field select { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-0); color: var(--text-primary); width: 100%; }
@@ -1599,7 +1585,7 @@
   .card-head { margin-bottom: var(--gap-m); align-items: center; }
   .note, .still-sum, .tiny { font-size: 12.5px; }
   .dt-where h3, .dt-sim h3, .tm-lbl, .set-sec h4, .rv h4 { font-size: 11.5px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--text-secondary); }
-  .rep-card, .pu-t, .tw-extra, .f-panel, .go-row, .ch-list li, .fr-row, .sv-card, .ms-card { border-radius: var(--sub-r); }
+  .rep-card, .pu-t, .tw-extra, .f-panel, .go-row, .ch-list li, .fr-row, .ms-card { border-radius: var(--sub-r); }
   .rep-card, .pu-t { border: 1px solid var(--border); background: var(--surface-1); }
   .rep-row .btn, .pu-m .btn, .ch-list .btn, .go-acts .btn, .dt-acts .btn, .unr-links .btn { min-height: 30px; padding: 5px 12px; font-size: 13px; border-radius: 8px; }
   .chip { min-height: 30px; }
@@ -1713,7 +1699,6 @@
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px);
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 0 22px rgba(0,0,0,.45); border-radius: 3px; }
-  .vhs-stk { display: none; }
   /* VHS tape: slides out of the box on hover (long-press on a phone); built on first hover only */
   .vt { display: none; }
   body.vhs-covers .vt { display: block; position: absolute; top: 3%; bottom: 3%; left: 5%; width: 80%; z-index: 0; pointer-events: none; border-radius: 4px;
@@ -1807,7 +1792,6 @@
   .wx-fx.snow i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.75); animation-name: wxs; }
   @keyframes wxr { to { transform: translateY(110vh); } } @keyframes wxs { to { transform: translate(40px, 110vh); } }
 
-
   /* Service logo badge (bottom-left of posters): where it streams (To Watch, Discover, Leaving…) or where you watched it (Movies / TV) */
   .svc-b { position: absolute; left: 6px; bottom: 6px; z-index: 2; display: flex; gap: 3px; align-items: center; pointer-events: none; }
   .svc-b img, .svc-b .sb-l { width: 18px; height: 18px; border-radius: 4px; display: block; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5); background: #222; }
@@ -1834,7 +1818,6 @@
   body.pz-L .svc-b img, body.pz-L .svc-b .sb-l { width: 22px; height: 22px; border-radius: 5px; } body.pz-L .svc-b .sb-more { height: 22px; line-height: 22px; font-size: 11px; }
   .inf-prod { position: relative; } .inf-prod .svc-b { left: 6px; bottom: auto; top: calc(74px * 1.5 - 20px); }
   .inf-prod .svc-b img, .inf-prod .svc-b .sb-l { width: 18px; height: 18px; aspect-ratio: auto; border: 0; border-radius: 4px; margin: 0; }
-
 
   /* CRT TV mode (Settings → CRT TV mode): scanlines, a curved dark rim, a faint color fringe, and the power-on line at load */
   body.crt::before { content: ""; position: fixed; inset: 0; z-index: 2147482500; pointer-events: none;
@@ -1880,7 +1863,6 @@
   .inf-x { position: absolute; left: 10px; top: 8px; background: none; border: 0; color: #fff; opacity: .7; font-size: 16px; cursor: pointer; }
   @media (max-width: 640px) { .inf-burst { width: 58px; height: 58px; font-size: 9px; right: 6px; top: 6px; } }
   @media (prefers-reduced-motion: reduce) { .inf-burst, .inf-call { animation: none; } }
-
 
   /* Rate them all (Unrated): full screen, one poster at a time, batched saves */
   #rateall { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0e0e10; color: #fff; }
@@ -1946,12 +1928,11 @@
   body.rental-case #detail .dt-sim h3 { color: #ccc; }
   @media (max-width: 760px) { body.rental-case #detail .dt { margin: 10px; } body.rental-case #detail .dt h2 { font-size: 23px; } }
 
-
   /* 8-bit mode (↑↑↓↓←→←→BA): pixel type, hard shadows, square corners, blocky posters. Reload or the code again to go back. */
   body.bit8 { --surface-0: #1d1a3a; --surface-1: #2a2556; --border: #000; --grid: #3a3470; --text-primary: #fff; --text-secondary: #b8b0ff; --series-1: #E24B4A; --series-1-hover: #ff6a5a; --accent-ink: #fff;
     background: #1d1a3a !important; color: #fff; }
   body.bit8 *:not(svg):not(svg *) { font-family: "VT323", ui-monospace, Menlo, monospace !important; border-radius: 0 !important; letter-spacing: 0 !important; font-size-adjust: .58; }
-  body.bit8 :is(h1, h2, .nav-tabs .tab, #view-tabs .tab, .tabs .tab) { font-family: "Press Start 2P", "VT323", monospace !important; font-size-adjust: none; }
+
   body.bit8 :is(h1, h2) { font-size: 13px !important; line-height: 1.6 !important; }
   body.bit8 :is(.card, .btn, .chip, .tab, button.pbtn, .ltile .pbtn, dialog) { box-shadow: 3px 3px 0 #000 !important; }
   body.bit8 img { image-rendering: pixelated; filter: url(#px8) saturate(1.4) contrast(1.1); }
@@ -2069,12 +2050,6 @@
   .vt-rt .stars { font-size: clamp(8px, .8vw, 11px); letter-spacing: 0; color: rgba(0,0,0,.22); }
   .vt-rt .stars { font-family: var(--font-sans, system-ui); } .vt-rt .stars i { color: #E8A00B; font-style: normal; }
   @media (prefers-reduced-motion: reduce) { body.vhs-covers .vt { transition: none; } body.vhs-covers .vt-reel { animation: none !important; } }
-  body.vhs-covers .vhs-stk { display: block; position: absolute; z-index: 3; pointer-events: none; font: 700 clamp(7px, .7vw, 10px)/1.15 var(--font-sans, system-ui); text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
-  body.vhs-covers .vhs-stk.price { right: 6%; top: 18%; background: #FAC775; color: #412402; padding: 3px 5px; border-radius: 2px; transform: rotate(6deg); }
-  body.vhs-covers .vhs-stk.kind, body.vhs-covers .vhs-stk.newr { left: 17%; bottom: 7%; background: #E24B4A; color: #fff; padding: 5px 6px; border-radius: 50% / 42%; transform: rotate(-8deg); }
-  body.vhs-covers .vhs-stk.newr { background: #378ADD; }
-  body.vhs-covers .vhs-stk.staff { left: 17%; bottom: 7%; background: #EF9F27; color: #412402; padding: 6px; border-radius: 50%; transform: rotate(-10deg); }
-  body.vhs-covers.pz-S .vhs-stk { display: none; }
 </style>
 <script>
   // Private: on the live site, a browser without the GitHub token sees only the "magic word" gate, not the log.
@@ -2790,9 +2765,9 @@ const REPO_OVERRIDE = "";      // e.g. "frulming/WatchLog" if the Add button can
 const LEGACY_YEAR = 2026;      // movies logged before dates were tracked count toward this year
 
 // ---------- Extras: rarely used features live in extras.js and load the first time you open one ----------
-// (This or that, the trailer feed, Channel surf.)
+// (This or that, the trailer feed, Channel surf, Import watch history, Letterboxd import/export.)
 // It's a plain script, so once it loads its functions replace the stand-ins below.
-const EXTRAS_V = "4";
+const EXTRAS_V = "5";
 let extrasP = null, extrasFails = 0;
 function needExtras() {
   return extrasP || (extrasP = new Promise((ok, no) => {
@@ -2811,7 +2786,7 @@ function lazyExtra(name) {
   return stand;
 }
 var startDuel = lazyExtra("startDuel"),
-  openFeed = lazyExtra("openFeed"),
+  openFeed = lazyExtra("openFeed"), openImport = lazyExtra("openImport"), openLetterboxd = lazyExtra("openLetterboxd"),
   openSurf = lazyExtra("openSurf");
 // ---------- Small helpers ----------
 const $ = s => document.querySelector(s);
@@ -3123,7 +3098,6 @@ const VIEWS = {
   },
 };
 // Seasons you're in the middle of. They belong to the current year until you finish them.
-const watchingNow = () => state.year === new Date().getFullYear() ? seasons.filter(i => i.state === "Watching") : [];
 const watchingPill = `<span class="pill watching-pill">Watching</span>`;
 const daySoFar = i => i.start ? daysBetween(i.start, parseISO(todayISO())) : null;
 function undatedNote(items) {
@@ -3802,17 +3776,6 @@ function personExtras(credits) {
 
 // ---------- VHS covers: poster walls dressed as 90s rental boxes (Settings → VHS covers) ----------
 const vhsOn = () => { try { return localStorage.getItem("watchlog-vhs") !== "0"; } catch { return true; } };
-function vhsStickers(i) {
-  if (!i) return `<span class="vhs-stk" hidden></span>`;
-  const yr = new Date().getFullYear(), isNew = +i.year >= yr;
-  const five = Number.isFinite(i.rating) && i.rating >= 10, h = hueOf(i.title);
-  const out = [];
-  out.push(`<span class="vhs-stk price">${isNew ? "NEW<br>1-NIGHT<br>$3.99" : "3-DAY<br>$2.99"}</span>`);
-  if (five) out.push(`<span class="vhs-stk staff">STAFF<br>PICK ★</span>`);
-  else if (isNew) out.push(`<span class="vhs-stk newr">NEW<br>RELEASE</span>`);
-  else if (h % 3 === 0) out.push(`<span class="vhs-stk kind">BE KIND<br>REWIND</span>`);
-  return out.join("");
-}
 function applyVhs() {
   document.body.classList.toggle("vhs-covers", vhsOn());
   const cb = $("#set-vhs"); if (cb) cb.checked = vhsOn();
@@ -8092,19 +8055,6 @@ function renderYears() {
   $("#year").innerHTML = [...years].sort((a, b) => b - a).map(y => `<option${y === state.year ? " selected" : ""}>${y}</option>`).join("");
 }
 
-function renderKPIs() {
-  const ym = movies.filter(i => i.countYear === state.year), ys = seasons.filter(i => i.countYear === state.year);
-  const rated = [...ym, ...ys].filter(i => Number.isFinite(i.rating));
-  const avg = rated.reduce((s, i) => s + i.rating, 0) / (rated.length || 1);
-  const done = ys.filter(i => i.state === "Finished").length, dropped = ys.length - done;
-  const k = [
-    ["Movies", fmt(ym.length)],
-    [`TV seasons finished${dropped ? ` <span style="opacity:.75">(+${dropped} dropped)</span>` : ""}`, fmt(done)],
-    ["Watching now", fmt(seasons.filter(i => i.state === "Watching").length + moviesWatching.length)],
-    ["Average rating", rated.length ? avg.toFixed(1) : "–"],
-  ];
-  $("#kpis").innerHTML = k.map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
-}
 
 function progressBar(i) {
   const p = i.kind === "season" ? seasonProgress(i) : null;
@@ -8532,7 +8482,7 @@ async function loadDataNow() {
   if (text === lastText && (movies.length || seasons.length)) return lastText;
   // New data: the extra files loaded on demand (details for Franchise/Awards/Leaving titles, "More like this",
   // Jellyfin posters, Milestones) may be newer too, so fetch them again the next time they're needed.
-  if (lastText && !fromLate) { epState = ""; extraState = ""; seenDState = ""; whereState = ""; simState = ""; simMore = {}; ppState = ""; milesState = ""; altPosters = null; }
+  if (lastText && !fromLate) { shardCache.clear(); simAsked.clear(); peopleOne = {}; epState = ""; extraState = ""; seenDState = ""; whereState = ""; simState = ""; simMore = {}; ppState = ""; milesState = ""; altPosters = null; }
   arrivals = table(at).map(get => ({
     kind: "arrival", title: get("title"), type: get("type") === "TV" ? "TV" : "Movie", year: get("year"), imdb: get("imdb id"), tmdb: get("tmdb id"),
     poster: get("poster"), streaming: [...new Set(get("services").split(";").map(x => canonService(x)).filter(Boolean))],
@@ -9315,6 +9265,33 @@ function loadSimilar(src = "main") {
   })();
 }
 // Which similar file a title's "More like this" lives in.
+// Split files: data/sim-00…63.json and data/people-00…15.json hold the same lists cut into small pieces by title or
+// name (same hash as shard_of in watchlog.py), so a details or person window fetches ~20 KB instead of a whole file.
+// Until the daily refresh has made them (a piece answers "not found"), the whole files are used as before.
+const shardOf = (k, n) => { let h = 5381; for (const ch of String(k)) h = (Math.imul(h, 33) + ch.codePointAt(0)) >>> 0; return h % n; };
+const shardCache = new Map();
+function loadShard(prefix, n, key) {
+  const u = `data/${prefix}-${String(shardOf(key, n)).padStart(2, "0")}.json`;
+  if (!shardCache.has(u)) shardCache.set(u, fetchText(u).then(t => t ? JSON.parse(t) : null).catch(() => null));
+  return shardCache.get(u);
+}
+const simAsked = new Set();
+function simFor(i) {
+  const again = () => { if (detailDlg.open && lastDetail === i) openDetail(i); };
+  const { logs, listed, sugg } = related(i), keys = [...new Set([i, ...logs, listed, sugg].filter(Boolean).map(detailKey).filter(Boolean))];
+  const todo = keys.filter(k => !simAsked.has(k) && !simData[k]);
+  if (!todo.length || detailOf(i).similar) return;
+  todo.forEach(k => simAsked.add(k));
+  Promise.all(todo.map(k => loadShard("sim", 64, k))).then(parts => {
+    let found = false, missing = false;
+    parts.forEach((part, n) => { if (!part) missing = true; else if (part[todo[n]]) { simData[todo[n]] = simData[todo[n]] || part[todo[n]]; found = true; } });
+    if (found) return again();
+    if (missing) {                                     // no split files yet: the whole files, as before
+      if (!simState) loadSimilar().then(again);
+      const src = simSrc(i); if (src !== "main" && !simMore[src]) loadSimilar(src).then(again);
+    }
+  });
+}
 function simSrc(i) { const k = detailKey(i); return !k || details[k] ? "main" : extraDetails[k] ? "extra" : seenDetails[k] ? "seen" : "main"; }
 // data/where.json: where each title with saved details streams ("movie/123" → services, JustWatch link, checked).
 let whereData = {}, whereState = "", whereP = null;
@@ -9575,13 +9552,6 @@ const pcPut = (url, c) => { pcGet()[url] = c || ""; clearTimeout(pcSaveT); pcSav
   try { const k = Object.keys(pcStore); if (k.length > 4000) k.slice(0, k.length - 4000).forEach(x => delete pcStore[x]); localStorage.setItem(PC_KEY, JSON.stringify(pcStore)); } catch {} }, 800); };
 // Known color right away ("r, g, b"), "" if the poster had none, undefined if not worked out yet.
 const pcKnown = url => pcGet()[url];
-// Work out many posters' colors a few at a time; onEach(url, color) as each arrives.
-function pcFill(urls, onEach) {
-  const todo = [...new Set(urls.filter(u => u && pcKnown(u) === undefined))];
-  let at = 0;
-  const next = () => { if (at >= todo.length) return; const u = todo[at++]; posterTint(u).then(c => { onEach && onEach(u, c); next(); }); };
-  for (let k = 0; k < Math.min(6, todo.length); k++) next();
-}
 function posterTint(url) {
   if (!url) return Promise.resolve(null);
   if (tintCache.has(url)) return tintCache.get(url);
@@ -9655,8 +9625,7 @@ function openDetail(i, fromStep) {
   if (!fromStep && detailCtx) { const cur = detailCtx.refs[detailCtx.at]; if (!cur || cur[0] !== i.kind || String(cur[1]) !== String(ctxRef(i))) detailCtx = null; }
   lastDetail = i;
   if (needExtra(i) && extraState !== "loading") loadExtraDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
-  if (!simState) loadSimilar().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
-  { const src = simSrc(i), d0 = detailOf(i); if (src !== "main" && !simMore[src] && !d0.similar) loadSimilar(src).then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); }); }
+  simFor(i);
   if (!whereState) loadWhere().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   if (needSeenDetails(i) && seenDState !== "loading") loadSeenDetails().then(() => { if (detailDlg.open && lastDetail === i) openDetail(i); });
   const { tv, logs, listed, sugg } = related(i);
@@ -10466,11 +10435,6 @@ function itemForKey(k) {
   const tm = k.match(/^tmdb:(movie|tv):(\d+)$/);
   return { kind: "listitem", title: e.t, year: e.y, type: e.ty === "TV" ? "TV" : "Movie", imdb: /^tt\d+$/.test(k) ? k : "", tmdb: tm ? tm[2] : "", poster: "" };
 }
-function posterFor(i) {
-  if (posterOk(i.poster)) return i.poster;
-  const { logs, listed, sugg } = related(i), hit = [...logs, listed, sugg].find(y => y && posterOk(y.poster));
-  return hit ? hit.poster : "";
-}
 // Overview: a slim row linking to everything you've liked (hidden until you like something).
 function renderFavs() {
   const el = $("#favs"), n = likesData.liked.length;
@@ -10486,7 +10450,7 @@ function renderFavs() {
 
 // ---------- People pages ----------
 // data/people.json (loaded the first time you open someone): filmographies for the people you watch most.
-let peopleData = null;
+let peopleData = null, peopleOne = {};          // peopleOne: people loaded one at a time from data/people-NN.json
 async function loadPeople() {
   if (peopleData) return peopleData;
   try { peopleData = JSON.parse(await fetchText("data/people.json")) || {}; } catch { peopleData = {}; }
@@ -10523,11 +10487,14 @@ async function openPerson(name) {
   $("#ps-body").innerHTML = skeletonGrid(12);
   $("#ps-name").textContent = name;
   if (!personDlg.open) personDlg.showModal();
-  await loadPeople();
+  if (!peopleData && !peopleOne[name]) {
+    const part = await loadShard("people", 16, name);
+    if (part && part[name]) peopleOne[name] = part[name]; else if (!part) await loadPeople();   // no split files yet
+  }
   renderPerson();
 }
 function renderPerson() {
-  const { name, filter } = personState, p = (peopleData || {})[name], body = $("#ps-body");
+  const { name, filter } = personState, p = (peopleData && peopleData[name]) || peopleOne[name], body = $("#ps-body");
   const role = p ? ({ Directing: "Director", Writing: "Writer", Acting: "Actor" })[p.dept] || "" : "";
   const mine = localTitlesWith(name);
   const credits = p && p.credits && p.credits.length ? p.credits : null;
@@ -10648,120 +10615,8 @@ async function addToWatchQuick(i, opts) {
     ["Notes", ""], ["IMDb Link", /^tt\d+$/.test(i.imdb || "") ? i.imdb : ""], ["Priority", "none"], ...(i.tmdb ? [["TMDB ID", String(i.tmdb)]] : [])], `${i.title} (to your list)`, opts);
 }
 
-// ---------- Import watch history (Netflix and similar) ----------
-// Reads a "Title,Date" history file, groups episodes into seasons, and offers to (a) add dates to log entries that have
-// none (only when the date is in the year the entry already counts toward, so your 2026 stays as you logged it) and
-// (b) put everything you haven't logged on Seen it. Nothing is saved until Import.
-const impDlg = $("#imp");
-let impPlan = null;
-function impDate(raw, dmy) {
-  raw = (raw || "").trim();
-  let m = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if (m) return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
-  m = raw.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})$/);
-  if (!m) return "";
-  let [, a, b, y] = m; y = y.length === 2 ? `20${y}` : y;
-  const [mo, d] = dmy ? [b, a] : [a, b];
-  return +mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31 ? `${y}-${pad(+mo)}-${pad(+d)}` : "";
-}
-function readHistory(text) {
-  const rows = table(text).map(r => ({ title: r("title") || r("name") || r("show") || r("movie"), date: r("date") || r("watched") || r("watched date") || r("start time") }))
-    .filter(r => r.title && r.date && !/\b(trailer|teaser|clip|recap)\b/i.test(r.title));
-  const dmy = rows.some(r => { const m = r.date.match(/^(\d{1,2})[\/.]/); return m && +m[1] > 12; });
-  const prefix = new Map();
-  rows.forEach(r => { const p = r.title.split(": "); if (p.length >= 2) prefix.set(p[0], (prefix.get(p[0]) || 0) + 1); });
-  const loggedShows = new Set(seasons.map(s => normTitle(s.title)));
-  const shows = new Map(), films = new Map();
-  for (const r of rows) {
-    const date = impDate(r.date, dmy); if (!date) continue;
-    const parts = r.title.split(": ");
-    const si = parts.findIndex((p, n) => n > 0 && /^(season|series|part|volume|vol\.|book|chapter)\s+\d+$/i.test(p.trim()) || n > 0 && /^(limited series|miniseries|collection)$/i.test(p.trim()));
-    let show = null, season = 1;
-    if (si > 0) { show = parts.slice(0, si).join(": "); season = parseInt((parts[si].match(/\d+/) || ["1"])[0], 10); }
-    else if (parts.length >= 2 && (prefix.get(parts[0]) >= 3 || loggedShows.has(normTitle(parts[0])))) show = parts[0];   // episodes share the show's name ("Mission: Impossible" alone is a movie)
-    if (show) {
-      const k = `${normTitle(show)}|${season}`, e = shows.get(k) || { title: show, season, first: date, last: date, eps: 0 };
-      e.eps++; if (date < e.first) e.first = date; if (date > e.last) e.last = date; shows.set(k, e);
-    } else {
-      const k = normTitle(r.title), e = films.get(k) || { title: r.title, dates: [] };
-      e.dates.push(date); films.set(k, e);
-    }
-  }
-  const hl = hiddenLists(), seenTitles = new Set([...hl.seen, ...hl.dismissed].map(e => `${e.type === "TV" ? "TV" : "Movie"}|${normTitle(e.title)}`));
-  const plan = { dates: [], seen: [], already: 0, rows: rows.length, seasons: shows.size, films: films.size };
-  for (const f of films.values()) {
-    const logs = movies.filter(m => normTitle(m.title) === normTitle(f.title));
-    if (logs.length) {
-      const undated = logs.find(m => !m.date), inYear = undated && f.dates.filter(d => +d.slice(0, 4) === undated.countYear).sort().pop();
-      if (inYear) plan.dates.push({ k: "movie", title: f.title, date: inYear, label: `${f.title} → ${fmtDate(parseISO(inYear), true)}` });
-      else plan.already++;
-    } else if (!seenTitles.has(`Movie|${normTitle(f.title)}`)) plan.seen.push({ title: f.title, type: "Movie", last: f.dates.sort().pop() });
-    else plan.already++;
-  }
-  const seenShow = new Set(), showSeasons = new Map();
-  for (const e of shows.values()) { const k = normTitle(e.title); if (!showSeasons.has(k)) showSeasons.set(k, new Set()); showSeasons.get(k).add(+e.season || 1); }
-  plan.seasonUpd = [];
-  for (const [k, set] of showSeasons) {          // shows already on Seen it: note which seasons the history has
-    const h = hl.seen.find(x => x.type === "TV" && normTitle(x.title) === k);
-    if (h) { const have = new Set(h.seasons || []), add = [...set].filter(n => !have.has(n)); if (add.length) plan.seasonUpd.push({ title: h.title, tmdb: String(h.tmdb), seasons: [...set].sort((a, b) => a - b) }); }
-  }
-  for (const e of shows.values()) {
-    const logs = seasons.filter(s => normTitle(s.title) === normTitle(e.title));
-    const same = logs.find(s => String(s.season) === String(e.season));
-    if (same) {
-      if (same.state === "Finished" && !same.finish) plan.dates.push({ k: "season", title: e.title, season: e.season, start: same.start ? "" : e.first, end: e.last, label: `${e.title} S${e.season} → finished ${fmtDate(parseISO(e.last), true)}` });
-      else plan.already++;
-    } else if (logs.length) plan.already++;                                  // you log this show; that season just isn't in it
-    else if (!seenShow.has(normTitle(e.title)) && !seenTitles.has(`TV|${normTitle(e.title)}`)) { seenShow.add(normTitle(e.title)); plan.seen.push({ title: e.title, type: "TV", last: e.last, seasons: [...showSeasons.get(normTitle(e.title))].sort((a, b) => a - b) }); }
-    else plan.already++;
-  }
-  return plan;
-}
-function renderImport() {
-  const p = impPlan, box = $("#imp-preview");
-  if (!p) { box.innerHTML = ""; return; }
-  if (!p.rows) { box.innerHTML = `<p class="tiny">No rows with a title and a date were found in that file.</p>`; return; }
-  const list = (arr, f) => `<details class="imp-more"><summary>Review</summary><ul>${arr.slice(0, 400).map(x => `<li>${f(x)}</li>`).join("")}${arr.length > 400 ? `<li>…and ${arr.length - 400} more</li>` : ""}</ul></details>`;
-  box.innerHTML = `<p class="tiny">${fmt(p.rows)} rows · ${fmt(p.films)} movies and ${fmt(p.seasons)} seasons after grouping episodes.</p>
-    <div class="imp-opts">
-      <label class="imp-opt"><input type="checkbox" id="imp-dates"${p.dates.length ? " checked" : " disabled"}><span><b>Add dates to ${fmt(p.dates.length)} log ${p.dates.length === 1 ? "entry" : "entries"}</b>
-        <small>They're in your log without a date. Only dates in the year each one already counts toward, so ${LEGACY_YEAR} stays as you logged it.</small></span></label>
-      ${p.dates.length ? list(p.dates, x => esc(x.label)) : ""}
-      <label class="imp-opt"><input type="checkbox" id="imp-seen"${p.seen.length ? " checked" : " disabled"}><span><b>Mark ${plural(p.seen.length, "title")} as Seen it</b>
-        <small>Not in your log: watched before you kept it. Each is matched on TMDB when it saves; you can rate them on your Seen it list after.</small></span></label>
-      ${p.seen.length ? list(p.seen, x => `${esc(x.title)} <small>${x.type === "TV" ? "TV · " : ""}${esc(x.last.slice(0, 4))}</small>`) : ""}
-      ${p.seasonUpd.length ? `<label class="imp-opt"><input type="checkbox" id="imp-ss" checked><span><b>Note the seasons you saw for ${plural(p.seasonUpd.length, "show")} already on Seen it</b>
-        <small>So they show "Seen S1–2 of 5" and come up under Pick up where you left off.</small></span></label>
-      ${list(p.seasonUpd, x => `${esc(x.title)} <small>S${x.seasons.join(", S")}</small>`)}` : ""}
-      <p class="tiny">${plural(p.already, "title")} already in your log or lists ${p.already === 1 ? "is" : "are"} left alone${p.seasonUpd.length ? " (apart from the seasons above)" : ""}.</p>
-    </div>
-    <div class="actions"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn primary" type="button" id="imp-go"${p.dates.length || p.seen.length || p.seasonUpd.length ? "" : " disabled"}>Import</button></div>`;
-  box.querySelector("[data-close]").onclick = () => impDlg.close();
-  $("#imp-go").onclick = async () => {
-    if (!getToken()) { impDlg.close(); openDlg(addForm); return; }
-    const useDates = $("#imp-dates").checked && p.dates.length, useSeen = $("#imp-seen").checked && p.seen.length;
-    const useSs = !!$("#imp-ss") && $("#imp-ss").checked && p.seasonUpd.length;
-    if (!useDates && !useSeen && !useSs) return;
-    const go = $("#imp-go"); go.disabled = true; go.textContent = "Sending…";
-    // Big histories go in parts (GitHub issues have a size limit); each part saves on its own.
-    const parts = [];
-    if (useDates) for (const b of sizeBatches(p.dates.map(({ label, ...x }) => x), 300)) parts.push({ dates: b, seen: [] });
-    if (useSeen) for (const b of sizeBatches(p.seen.map(x => ({ title: x.title, type: x.type, year: x.last.slice(0, 4), ...(x.seasons ? { seasons: x.seasons } : {}) })), IMPORT_SEEN_MAX)) parts.push({ dates: [], seen: b });
-    if (useSs) for (const b of sizeBatches(p.seasonUpd, 500)) parts.push({ dates: [], seen: [], seasons: b });
-    try {
-      const jobs = parts.map((part, n) => ({ title: `Import history: part ${n + 1} of ${parts.length}`, fields: [["Source", "Netflix"], ["Items", JSON.stringify(part)]],
-        desc: `importing history (${n + 1}/${parts.length}: ${part.dates.length ? plural(part.dates.length, "date") : part.seen.length ? plural(part.seen.length, "Seen it title") : `seasons for ${plural(part.seasons.length, "show")}`})` }));
-      const r = await pacedIssues(jobs, $("#imp-msg"), "part");
-      impDlg.close();
-      alertBox(r.stopped ? `Stopped after ${r.sent} of ${r.total} parts. Import the same file again later: what's already saved is skipped.`
-        : `Import sent in ${plural(parts.length, "part")}. Seen it titles are matched on TMDB as they save; anything that can't be matched is listed on its GitHub issue.`, true);
-    } catch (ex) { go.disabled = false; go.textContent = "Import"; alertBox(`Couldn't send the import: ${esc(ex.message)}`); }
-  };
-}
-$("#imp-link").onclick = () => { impPlan = null; $("#imp-file").value = ""; renderImport(); impDlg.showModal(); };
-$("#imp-file").onchange = async e => { const f = e.target.files[0]; if (!f) return; impPlan = readHistory(await f.text()); renderImport(); };
-impDlg.addEventListener("click", e => { if (e.target === impDlg) impDlg.close(); });
-
+// ---------- Import watch history (lives in extras.js) ----------
+$("#imp-link").onclick = () => openImport();
 // ---------- Paced saves for big imports ----------
 // Each save is a GitHub issue. A burst of them in a few seconds (especially from a new account) can look like spam to
 // GitHub's automatic checks, so imports send one batch, wait IMPORT_GAP, then the next, with a countdown and Cancel.
@@ -10794,66 +10649,12 @@ const sizeBatches = (items, maxN, maxChars = 50000) => { const out = []; let cur
   for (const x of items) { const n = JSON.stringify(x).length + 1; if (cur.length && (size + n > maxChars || cur.length >= maxN)) { out.push(cur); cur = []; size = 0; } cur.push(x); size += n; }
   if (cur.length) out.push(cur); return out; };
 
-// ---------- Letterboxd import / export ----------
-const lbxDlg = $("#lbx");
-let lbxParsed = null;
+// ---------- Letterboxd import / export (the window lives in extras.js; these helpers are shared) ----------
 function csvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }
 function download(name, rows) {
   const blob = new Blob(["﻿" + rows.map(r => r.map(csvCell).join(",")).join("\n")], { type: "text/csv" });
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-}
-function exportDiary() {
-  const iso = d => d ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : "";
-  const rows = [["Title", "Year", "imdbID", "WatchedDate", "Rating", "Rewatch", "Review"]];
-  [...movies].sort((a, b) => (a.date || 0) - (b.date || 0)).forEach(m => rows.push([m.title, m.year || "", /^tt\d+$/.test(m.imdb) ? m.imdb : "", iso(m.date),
-    Number.isFinite(m.rating) ? halves(m.rating) / 2 : "", m.status === "Rewatch" ? "Yes" : "", m.note || ""]));
-  download(`watchlog-letterboxd-diary-${todayISO()}.csv`, rows);
-}
-function exportWatchlist() {
-  const rows = [["Title", "Year", "imdbID", "tmdbID"]];
-  towatch.filter(t => t.type === "Movie").forEach(t => rows.push([t.title, t.year || "", /^tt\d+$/.test(t.imdb) ? t.imdb : "", t.tmdb || ""]));
-  download(`watchlog-letterboxd-watchlist-${todayISO()}.csv`, rows);
-}
-async function readLetterboxd(files) {
-  const out = { diary: [], watchlist: [], dupes: 0, skippedTv: 0 };
-  const sheets = {};
-  for (const f of files) {
-    const text = await f.text(), rows = table(text);
-    const name = f.name.toLowerCase().replace(/\.csv$/, "").replace(/.*[\/\\]/, "");
-    const hdr = (text.split(/\r?\n/)[0] || "").toLowerCase();
-    const kind = /watchlist/.test(name) ? "watchlist" : /review/.test(name) || hdr.includes(",review") ? "reviews" : /diary/.test(name) ? "diary"
-      : /rating/.test(name) ? "ratings" : /watched/.test(name) ? "watched" : hdr.includes("watched date") ? "diary" : "";
-    if (kind) sheets[kind] = (sheets[kind] || []).concat(rows);
-  }
-  const key = (t, y) => `${normTitle(t)}|${y}`;
-  const rated = new Map((sheets.ratings || []).map(g => [key(g("name"), g("year")), g("rating")]));
-  const reviews = new Map((sheets.reviews || []).map(g => [key(g("name"), g("year")) + "|" + (g("watched date") || g("date")), g("review")]));
-  const inLog = new Set(movies.map(m => key(m.title, m.year) + "|" + (m.date ? `${m.date.getFullYear()}-${pad(m.date.getMonth() + 1)}-${pad(m.date.getDate())}` : "")));
-  const inLogAny = new Set(movies.map(m => key(m.title, m.year)));
-  const diaryKeys = new Set();
-  for (const g of sheets.diary || []) {
-    const t = g("name"), y = g("year"), d = g("watched date") || g("date");
-    if (!t) continue;
-    diaryKeys.add(key(t, y));
-    if (inLog.has(key(t, y) + "|" + d)) { out.dupes++; continue; }
-    inLog.add(key(t, y) + "|" + d);
-    out.diary.push({ t, y, d, r: g("rating"), rw: g("rewatch"), n: (reviews.get(key(t, y) + "|" + d) || "").slice(0, 500) });
-  }
-  for (const g of sheets.watched || []) {
-    const t = g("name"), y = g("year");
-    if (!t || diaryKeys.has(key(t, y))) continue;
-    if (inLogAny.has(key(t, y))) { out.dupes++; continue; }
-    out.diary.push({ t, y, d: "", r: rated.get(key(t, y)) || "", rw: "", n: "" });
-  }
-  const onList = new Set(towatch.map(t => normTitle(t.title)));
-  for (const g of sheets.watchlist || []) {
-    const t = g("name"), y = g("year");
-    if (!t) continue;
-    if (onList.has(normTitle(t))) { out.dupes++; continue; }
-    out.watchlist.push({ t, y });
-  }
-  return out;
 }
 function batches(items) {        // GitHub issues hold up to 65,536 characters
   const out = []; let cur = [], size = 0;
@@ -10863,45 +10664,7 @@ function batches(items) {        // GitHub issues hold up to 65,536 characters
   if (cur.length) out.push(cur);
   return out;
 }
-function openLetterboxd() {
-  lbxParsed = null;
-  $("#lbx-files").value = ""; $("#lbx-preview").innerHTML = ""; $("#lbx-go").hidden = true; err($("#lbx-msg"), "");
-  $("#lbx-import").hidden = !slug;
-  lbxDlg.showModal();
-}
-lbxDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => lbxDlg.close());
-lbxDlg.addEventListener("click", e => { if (e.target === lbxDlg) lbxDlg.close(); });
-$("#lbx-export-diary").onclick = exportDiary;
-$("#lbx-export-watchlist").onclick = exportWatchlist;
-$("#lbx-files").onchange = async e => {
-  const files = [...e.target.files];
-  if (!files.length) return;
-  if (files.some(f => /\.zip$/i.test(f.name))) return err($("#lbx-msg"), "Unzip the Letterboxd export first (double-click it), then pick the CSV files inside.");
-  err($("#lbx-msg"), "");
-  lbxParsed = await readLetterboxd(files);
-  const p = lbxParsed;
-  $("#lbx-preview").innerHTML = `<ul class="lbx-sum">
-      <li><b>${fmt(p.diary.length)}</b> movie${p.diary.length === 1 ? "" : "s"} to add to your log${p.diary.filter(x => !x.d).length ? ` (${fmt(p.diary.filter(x => !x.d).length)} without a watch date)` : ""}</li>
-      <li><b>${fmt(p.watchlist.length)}</b> to add to To Watch</li>
-      ${p.dupes ? `<li class="tiny">${fmt(p.dupes)} already in WatchLog, skipped</li>` : ""}</ul>
-    ${!p.diary.length && !p.watchlist.length ? `<p class="tiny">Nothing new to import. Pick <b>diary.csv</b>, <b>watched.csv</b>, <b>ratings.csv</b>, <b>reviews.csv</b> and/or <b>watchlist.csv</b> from your export.</p>` : ""}`;
-  $("#lbx-go").hidden = !(p.diary.length || p.watchlist.length);
-};
-$("#lbx-go").onclick = async () => {
-  if (!getToken()) { lbxDlg.close(); openDlg(addForm); return; }
-  const btn = $("#lbx-go"), p = lbxParsed; btn.disabled = true;
-  try {
-    const raw = [...batches(p.diary).map(b => ["diary", b]), ...batches(p.watchlist).map(b => ["watchlist", b])];
-    const jobs = raw.map(([kind, items], n) => ({ title: `Import Letterboxd: ${kind} ${n + 1} of ${raw.length}`, fields: [["Kind", kind], ["Items", JSON.stringify(items).replace(/#/g, "")]],
-      desc: `Letterboxd ${kind} (${plural(items.length, "title")})` }));
-    const r = await pacedIssues(jobs, $("#lbx-msg"), "batch");
-    lbxDlg.close();
-    alertBox(r.stopped ? `Stopped after ${r.sent} of ${r.total} batches. Import the same files again later: what's already in WatchLog is skipped.`
-      : `Importing from Letterboxd in ${jobs.length === 1 ? "1 batch" : `${jobs.length} batches`}. It takes a few minutes; details like posters and genres fill in over the next day.`, true);
-  } catch (ex) { handleGhError(ex, $("#lbx-msg")); } finally { btn.disabled = false; }
-};
-$("#lbx-link").onclick = openLetterboxd;
-
+$("#lbx-link").onclick = () => openLetterboxd();
 // ---------- Star picker (add / finish / edit forms) ----------
 // Writes the rating (out of 10) into the hidden number field the forms already read. Tap the left half of a star for ½;
 // tap the same rating again (or Clear) to remove it. Arrow keys work too.
@@ -11379,7 +11142,16 @@ $("#refresh-btn").onclick = e => refreshData(e.currentTarget);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && Date.now() - lastLoad > 60000 && !document.querySelector("dialog[open]")) refreshData();
 });
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  // The page opens from the cache; when the service worker finds a newer copy online it says so here.
+  navigator.serviceWorker.onmessage = e => {
+    if (!e.data || e.data.type !== "watchlog-updated" || $("#upd-bar")) return;
+    document.body.insertAdjacentHTML("beforeend", `<div id="upd-bar" role="status">New version of WatchLog ready <button class="btn" type="button" id="upd-go">Reload</button><button class="x" type="button" id="upd-x" aria-label="Later">✕</button></div>`);
+    $("#upd-go").onclick = () => location.reload();
+    $("#upd-x").onclick = () => $("#upd-bar").remove();
+  };
+}
 
 // ---------- Poster mosaic background ----------
 // Posters from the year you're viewing (topped up with other years if it's a short list), in a fixed order

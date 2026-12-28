@@ -1,51 +1,5 @@
 // WatchLog extras: features you open now and then, loaded the first time you use one (see needExtras in index.html).
 // Uses the page's own helpers and data. Upload it next to index.html (both repos) whenever it changes.
-// ===== Your year, Wrapped (moved from index.html) =====
-function wrapCards(y) {
-  const ym = movies.filter(i => i.countYear === y && i.state !== "Watching"), ys = seasons.filter(i => i.countYear === y && i.state === "Finished");
-  const all = [...ym, ...ys], h = hoursFor(y), hrs = Math.round(h.total / 60), cards = [];
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const posters = list => list.filter(i => posterOk(i.poster)).slice(0, 5).map(i => `<img src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">`).join("");
-  cards.push({ bg: "#26215C", html: `<p>In ${y} you spent</p><h1>${fmt(hrs)} hours</h1><p>watching. That's ${Math.round(hrs / 24 * 10) / 10} full days${h.unknown ? `, not counting ${h.unknown} without a runtime` : ""}.</p>` });
-  cards.push({ bg: "#04342C", html: `<p>You logged</p><h1>${plural(ym.length, "movie")}</h1><p>and ${plural(ys.length, "season")} of TV.</p><div class="wr-ps">${posters([...ym].sort((a, b) => (b.date || 0) - (a.date || 0)))}</div>` });
-  const byM = Array.from({ length: 12 }, () => []);
-  for (const i of all) if (i.date && i.date.getFullYear() === y) byM[i.date.getMonth()].push(i);
-  const bm = byM.reduce((b, l, k) => l.length > byM[b].length ? k : b, 0);
-  if (byM[bm].length) cards.push({ bg: "#4A1B0C", html: `<p>Your biggest month</p><h1>${MONTHS[bm]}</h1><p>${plural(byM[bm].length, "title")} · ${Math.round(h.months[bm].m / 60 + h.months[bm].s / 60)} hours</p><div class="wr-ps">${posters(byM[bm])}</div>` });
-  const dc = countBy(ym.flatMap(i => i.directors || []), d => d), td = [...dc].sort((a, b) => b[1] - a[1])[0];
-  if (td && td[1] >= 2) cards.push({ bg: "#042C53", html: `<p>Your director of the year</p><h1>${esc(td[0])}</h1><p>${plural(td[1], "movie")}: ${ym.filter(i => (i.directors || []).includes(td[0])).slice(0, 4).map(i => esc(i.title)).join(", ")}</p>` });
-  const gc = countBy(all.flatMap(i => i.genres || []), g => g), tg = [...gc].sort((a, b) => b[1] - a[1])[0];
-  if (tg) cards.push({ bg: "#3C3489", html: `<p>Your top genre</p><h1>${esc(tg[0])}</h1><p>${Math.round(tg[1] / all.length * 100)}% of everything you watched</p>` });
-  const diff = ym.map(i => ({ i, im: +(detailOf(i).imdbRating || i.imdbRating || 0) })).filter(x => x.im && Number.isFinite(x.i.rating)).map(x => ({ ...x, d: x.i.rating - x.im })).sort((a, b) => b.d - a.d)[0];
-  if (diff && diff.d >= 1) cards.push({ bg: "#72243E", html: `<p>You loved it more than everyone</p><h1>${esc(diff.i.title)}</h1><p>You: ${esc(starsText(diff.i.rating))} · IMDb: ${diff.im.toFixed(1)}</p><div class="wr-ps">${posters([diff.i])}</div>` });
-  const sc = countBy(all.map(i => (i.on || "").trim()).filter(o => o && !/^unsure$/i.test(o)), o => o), ts = [...sc].sort((a, b) => b[1] - a[1])[0];
-  if (ts) cards.push({ bg: "#173404", html: `<p>Your go-to</p><h1>${esc(ts[0])}</h1><p>${plural(ts[1], "title")} watched there</p>` });
-  const tc = topCurrent("movies", y);
-  const top = (tc.saved && tc.list.length >= 4 ? tc.list : all.filter(i => Number.isFinite(i.rating) && i.status !== "Rewatch").sort((a, b) => b.rating - a.rating || (b.date || 0) - (a.date || 0))).slice(0, 4);
-  cards.push({ bg: "#2C2C2C", html: `<p>Your ${y} in four</p><div class="wr-top">${top.map(i => `<figure>${posterOk(i.poster) ? `<img src="${esc(i.poster)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}<figcaption>${esc(i.title)}</figcaption></figure>`).join("")}</div><p class="wr-foot">${fmt(hrs)} hours · ${plural(all.length, "title")} · WatchLog</p>` });
-  return cards;
-}
-const WR_MS = 5500;
-function openWrapped(y) {
-  const d = $("#wrapped"), cards = wrapCards(y);
-  let at = 0, t = null, held = false;
-  $("#wr-bars").innerHTML = cards.map(() => `<span><i></i></span>`).join("");
-  const show = n => {
-    at = Math.max(0, Math.min(cards.length - 1, n)); clearTimeout(t);
-    $("#wr-card").style.background = cards[at].bg; $("#wr-card").innerHTML = `<div class="wr-in">${cards[at].html}</div>`;
-    [...$("#wr-bars").children].forEach((b, k) => { b.className = k < at ? "done" : k === at ? "now" : ""; });
-    const bar = $("#wr-bars").children[at].firstElementChild; bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
-    if (at < cards.length - 1) t = setTimeout(() => { if (!held) show(at + 1); }, WR_MS);
-  };
-  d.querySelector(".wr-nav.next").onclick = () => at < cards.length - 1 ? show(at + 1) : d.close();
-  d.querySelector(".wr-nav.prev").onclick = () => show(at - 1);
-  d.querySelector("[data-wrclose]").onclick = () => d.close();
-  d.onkeydown = e => { if (e.key === "ArrowRight") show(at + 1); else if (e.key === "ArrowLeft") show(at - 1); };
-  d.onpointerdown = () => { held = true; d.classList.add("held"); clearTimeout(t); };
-  d.onpointerup = d.onpointercancel = () => { if (!held) return; held = false; d.classList.remove("held"); if (at < cards.length - 1) t = setTimeout(() => show(at + 1), WR_MS / 2); };
-  d.addEventListener("close", () => clearTimeout(t), { once: true });
-  d.showModal(); show(0);
-}
 // ===== This or that (moved from index.html) =====
 // ---------- This or that: settle ties in your Top 10 by picking the better of two ----------
 // Only titles that could make your top 10 are compared, and only against others with the same stars (your stars
@@ -108,158 +62,6 @@ function startDuel(kind, y) {
   };
   d.showModal(); run();
 }
-// ===== Video store (moved from index.html) =====
-// ---------- Walkable video store (Overview): aisles are your top genres, the clerk knows your stats ----------
-const vsDlg = $("#vstore");
-const VS_W = 640, VS_H = 420, VS_SPEED = 2.4;
-let vs = null;                                         // built each time the store opens
-function vsData() {
-  const seenK = new Set(), titles = [];
-  for (const i of [...movies, ...seasons]) { const k = likeKey(i); if (!seenK.has(k)) { seenK.add(k); titles.push(i); } }
-  const by = new Map();
-  titles.forEach(i => { const dd = detailOf(i), g = (dd.genres || dd.g || i.genres || [])[0]; if (!g) return; if (!by.has(g)) by.set(g, []); by.get(g).push(i); });
-  const genres = [...by].sort((a, b) => b[1].length - a[1].length).slice(0, 6)
-    .map(([g, list]) => ({ g, list: list.sort((a, b) => (Number.isFinite(b.rating) ? b.rating : -1) - (Number.isFinite(a.rating) ? a.rating : -1) || (b.date || 0) - (a.date || 0)) }));
-  const recent = [...movies, ...seasons].filter(i => i.date && posterOk(i.poster)).sort((a, b) => b.date - a.date).slice(0, 8);
-  return { titles, genres, recent };
-}
-function vsLines(d) {
-  const yr = new Date().getFullYear(), ys = [...movies.filter(m => m.countYear === yr && m.state !== "Watching"), ...seasons.filter(s => s.countYear === yr && s.state === "Finished")];
-  const hrs = Math.round(ys.reduce((t, i) => t + (+titleMins(i) || 0), 0) / 60);
-  const cnt = (arr, f) => { const c = new Map(); arr.forEach(i => { const k = f(i); if (k) c.set(k, (c.get(k) || 0) + 1); }); return [...c].sort((a, b) => b[1] - a[1])[0]; };
-  const svc = cnt(ys, i => i.on && !/theat|cinema/i.test(i.on) ? i.on : ""), th = ys.filter(i => /theat|cinema/i.test(i.on || "")).length;
-  const best = ys.filter(i => Number.isFinite(i.rating)).sort((a, b) => b.rating - a.rating)[0];
-  const old = towatch.filter(i => i.added).sort((a, b) => a.added - b.added)[0];
-  const L = [`Welcome back! You've rented ${fmt(ys.length)} this year. That's ${fmt(hrs)} hours on the couch.`];
-  if (d.genres[0]) L.push(`${d.genres[0].g} is your aisle. ${fmt(d.genres[0].list.length)} of them on the shelf.`);
-  if (svc) L.push(`Most of your rentals came from ${svc[0]}. ${fmt(svc[1])} so far this year.`);
-  if (th) L.push(`You went to the theater ${th} time${th === 1 ? "" : "s"} this year. We won't tell.`);
-  if (best) L.push(`Staff pick? You gave ${best.title} ${starsText(best.rating)}.`);
-  if (old) L.push(`${old.title} has been on your To Watch list since ${fmtDate(old.added, true)}. Just saying.`);
-  L.push("Be kind, rewind!");
-  return L;
-}
-function vsBuild() {
-  const d = vsData();
-  const slots = [[40, 120], [350, 120], [40, 210], [350, 210], [40, 300], [350, 300]];
-  const aisles = d.genres.map((g, k) => ({ ...g, x: slots[k][0], y: slots[k][1], w: 250, h: 30 }));
-  const counter = { x: VS_W - 26 - 120, y: VS_H - 30 - 40, w: 120, h: 40 };
-  const solids = [{ x: 0, y: 0, w: VS_W, h: 60 }, ...aisles, counter];
-  const map = vsDlg.querySelector(".vs-map");
-  map.innerHTML = `<div class="vs-wall"><div class="vs-logo">WATCHLOG VIDEO<small>${fmt(d.titles.length)} TITLES · OPEN LATE</small></div>
-      <div class="vs-new" style="font:700 9px ui-monospace,monospace;color:#FAC775">${d.recent.map(i => `<i style="background-image:url('${esc(i.poster).replace(/'/g, "%27")}')" title="${esc(i.title)}"></i>`).join("")}</div></div>
-    ${aisles.map((a, k) => `<div class="vs-aisle" data-ai="${k}" style="left:${a.x}px;top:${a.y}px;width:${a.w}px">${a.list.slice(0, 30).map(i => {
-      const c = posterOk(i.poster) ? pcKnown(i.poster) : ""; return `<i style="background:${c ? `rgb(${c})` : `hsl(${hueOf(i.title)} 40% 38%)`}"></i>`; }).join("")}</div>
-      <div class="vs-sign" style="left:${a.x}px;top:${a.y}px">${esc(a.g.toUpperCase())} · ${a.list.length}</div>`).join("")}
-    <div class="vs-counter"></div><div class="vs-ppl vs-clerk"></div><div class="vs-door"></div>
-    <div class="vs-ppl vs-me"></div>`;
-  if (!aisles.length) map.insertAdjacentHTML("beforeend", `<div class="vs-bub" style="left:200px;top:180px">The shelves are empty! Log a few things and come back.</div>`);
-  vsDlg.querySelector(".vs-hint").textContent = matchMedia("(hover: none)").matches ? "Tap a shelf or the counter, or walk with the pad" : "Arrow keys or WASD to walk · walk up to a shelf or the counter";
-  vs = { d, aisles, counter, solids, x: VS_W / 2 - 7, y: VS_H - 40, keys: new Set(), raf: 0, near: null, lines: vsLines(d), line: 0, target: null };
-  vsFit(); vsDraw();
-}
-function vsFit() {
-  const wrap = vsDlg.querySelector(".vs-wrap"), map = vsDlg.querySelector(".vs-map");
-  const s = Math.min((wrap.clientWidth - 24) / VS_W, (wrap.clientHeight - 24) / VS_H, 2);
-  map.style.transform = `scale(${Math.max(.4, s)})`;
-}
-const vsHit = (x, y, r, pad = 0) => x + 14 > r.x - pad && x < r.x + r.w + pad && y + 16 > r.y - pad && y < r.y + r.h + pad;
-function vsDraw() {
-  const me = vsDlg.querySelector(".vs-me"); me.style.left = vs.x + "px"; me.style.top = vs.y + "px";
-  let near = null;
-  vs.aisles.forEach((a, k) => { const n = vsHit(vs.x, vs.y, a, 14); vsDlg.querySelector(`.vs-aisle[data-ai="${k}"]`).classList.toggle("near", n); if (n) near = { kind: "aisle", k }; });
-  const nc = vsHit(vs.x, vs.y, vs.counter, 16); vsDlg.querySelector(".vs-counter").classList.toggle("near", nc); if (nc) near = { kind: "clerk" };
-  const was = vs.near && JSON.stringify(vs.near); vs.near = near;
-  if (was !== (near && JSON.stringify(near))) {
-    const h = vsDlg.querySelector(".vs-hint");
-    const touch = matchMedia("(hover: none)").matches;
-    h.textContent = !near ? (touch ? "Tap a shelf or the counter, or walk with the pad" : "Arrow keys or WASD to walk · walk up to a shelf or the counter")
-      : near.kind === "clerk" ? `${touch ? "A" : "Enter"}: talk to the clerk` : `${touch ? "A" : "Enter"}: browse ${vs.aisles[near.k].g}`;
-    if (!near || near.kind !== "clerk") vsDlg.querySelector(".vs-map .vs-bub.talk")?.remove();
-  }
-}
-function vsStep() {
-  if (!vsDlg.open) return;
-  let dx = 0, dy = 0; const k = vs.keys;
-  if (k.has("left")) dx -= 1; if (k.has("right")) dx += 1; if (k.has("up")) dy -= 1; if (k.has("down")) dy += 1;
-  if (vs.target && vs.target0 && vs.near && vs.near.kind === vs.target0.kind && vs.near.k === vs.target0.k) {   // reached what was tapped
-    const t = vs.target0; vs.target = vs.target0 = null; vs.path = []; vsUse(t);
-  }
-  if (vs.target && ++vs.tSteps > 900) { vs.target = vs.target0 = null; vs.path = []; }          // give up on a spot it can't reach
-  if (!dx && !dy && vs.target) {                       // tap-to-walk: head for the spot, stop when close or blocked
-    const tx = vs.target.x - vs.x, ty = vs.target.y - vs.y, dist = Math.hypot(tx, ty);
-    if (dist < 3) {
-      if (vs.path && vs.path.length) vs.target = vs.path.shift();       // next leg of the route
-      else { vs.target = null; if (vs.target0) { const t = vs.target0; vs.target0 = null; vsUse(t); } }
-    } else { dx = tx / dist; dy = ty / dist; }
-  }
-  const moving = !!(dx || dy);
-  if (moving) {
-    const n = Math.hypot(dx, dy) || 1, sx = dx / n * VS_SPEED, sy = dy / n * VS_SPEED;
-    const nx = Math.max(4, Math.min(VS_W - 18, vs.x + sx)), ny = Math.max(4, Math.min(VS_H - 20, vs.y + sy));
-    let moved = false;
-    if (!vs.solids.some(r => vsHit(nx, vs.y, r))) { vs.x = nx; moved = true; }
-    if (!vs.solids.some(r => vsHit(vs.x, ny, r))) { vs.y = ny; moved = true; }
-    if (!moved && vs.target) { vs.target = null; if (vs.target0) { const t = vs.target0; vs.target0 = null; vsUse(t); } }
-    vsDraw();
-  }
-  vsDlg.querySelector(".vs-me").classList.toggle("walk", moving);
-  vs.raf = requestAnimationFrame(vsStep);
-}
-function vsUse(t) {
-  const n = t || vs.near; if (!n) return;
-  if (n.kind === "clerk") {
-    const map = vsDlg.querySelector(".vs-map"); map.querySelector(".vs-bub.talk")?.remove();
-    map.insertAdjacentHTML("beforeend", `<div class="vs-bub talk" style="right:24px;bottom:104px">${esc(vs.lines[vs.line % vs.lines.length])}</div>`);
-    vs.line++;
-  } else vsShelf(n.k);
-}
-function vsShelf(k) {
-  const a = vs.aisles[k], sh = vsDlg.querySelector(".vs-shelf");
-  sh.innerHTML = `<div class="vs-sh-h"><b>${esc(a.g.toUpperCase())}</b><span>${a.list.length} title${a.list.length === 1 ? "" : "s"} · best rated first</span><button type="button" data-vsback>← Back to the store</button></div>
-    <div class="vs-sh-g">${a.list.map(i => `<button type="button" class="vs-tape" ${openAttrs(i)} title="${esc(i.title)}">${posterOk(i.poster) ? `<img src="${esc(wallImg(i.poster))}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer">` : `<span class="ph">${esc(i.title)}</span>`}${Number.isFinite(i.rating) ? `<span class="st">${esc(starsText(i.rating))}</span>` : ""}</button>`).join("")}</div>`;
-  sh.hidden = false; vs.keys.clear();
-  sh.querySelector("[data-vsback]").onclick = vsCloseShelf; sh.querySelector("[data-vsback]").focus();
-}
-function vsCloseShelf() { const sh = vsDlg.querySelector(".vs-shelf"); sh.hidden = true; sh.innerHTML = ""; vsDlg.querySelector(".vs-map").focus?.(); }
-function openStore() {
-  vsDlg.showModal(); vsDlg.querySelector(".vs-shelf").hidden = true;
-  vsBuild();
-  cancelAnimationFrame(vs.raf); vs.raf = requestAnimationFrame(vsStep);
-}
-const VS_KEYS = { ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right", ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down" };
-document.addEventListener("keydown", e => {
-  if (!vsDlg.open || !vs || e.metaKey || e.ctrlKey || e.altKey) return;
-  if ([...document.querySelectorAll("dialog[open]")].some(x => x !== vsDlg)) return;          // details open on top
-  const shelf = !vsDlg.querySelector(".vs-shelf").hidden;
-  if (e.key === "Escape" && shelf) { e.preventDefault(); vsCloseShelf(); return; }
-  if (shelf) return;
-  if (VS_KEYS[e.key]) { e.preventDefault(); vs.keys.add(VS_KEYS[e.key]); vs.target = vs.target0 = null; vs.path = []; }
-  else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vsUse(); }
-});
-document.addEventListener("keyup", e => { if (vs && VS_KEYS[e.key]) vs.keys.delete(VS_KEYS[e.key]); });
-vsDlg.querySelector(".vs-map").addEventListener("click", e => {       // tap or click: walk there; tapping a shelf or the counter walks up and opens it
-  const map = vsDlg.querySelector(".vs-map"), r = map.getBoundingClientRect(), s = r.width / VS_W;
-  let x = (e.clientX - r.left) / s - 7, y = (e.clientY - r.top) / s - 8;
-  const ai = e.target.closest(".vs-aisle, .vs-sign"), ct = e.target.closest(".vs-counter, .vs-clerk");
-  if (ai) { const k = ai.classList.contains("vs-sign") ? [...map.querySelectorAll(".vs-sign")].indexOf(ai) : +ai.dataset.ai, a = vs.aisles[k];
-    x = Math.max(a.x, Math.min(a.x + a.w - 14, x)); y = a.y + a.h + 6; vs.target0 = { kind: "aisle", k }; }
-  else if (ct) { x = vs.counter.x - 4; y = vs.counter.y + 10; vs.target0 = { kind: "clerk" }; }
-  else vs.target0 = null;
-  const end = { x: Math.max(4, Math.min(VS_W - 18, x)), y: Math.max(62, Math.min(VS_H - 20, y)) }, mid = VS_W / 2 - 7;
-  // route: out to the center aisle, along it to the right row, then across (the shelves sit either side of it)
-  const legs = Math.abs(end.y - vs.y) < 6 ? [end] : [{ x: mid, y: vs.y }, { x: mid, y: end.y }, end];
-  vs.target = legs.shift(); vs.path = legs; vs.tSteps = 0;
-});
-vsDlg.querySelectorAll(".vs-pad [data-dir]").forEach(b => {
-  const d = b.dataset.dir, on = e => { e.preventDefault(); vs && vs.keys.add(d); if (vs) vs.target = null; }, off = () => vs && vs.keys.delete(d);
-  b.addEventListener("pointerdown", on); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, off));
-});
-vsDlg.querySelector(".vs-pad .a").onclick = () => vsUse();
-vsDlg.querySelector(".vs-x").onclick = () => vsDlg.close();
-vsDlg.addEventListener("close", () => { if (vs) cancelAnimationFrame(vs.raf); vs = null; });
-addEventListener("resize", () => { if (vsDlg.open && vs) vsFit(); });
-vsDlg.addEventListener("cancel", e => { if (!vsDlg.querySelector(".vs-shelf").hidden) { e.preventDefault(); vsCloseShelf(); } });
 // ===== Trailer feed (moved from index.html) =====
 const fdDlg = $("#tfeed"); let fd = { list: [], i: 0 };
 // ===== Trailer feed (moved from index.html) =====
@@ -349,3 +151,210 @@ csDlg.addEventListener("keydown", e => {
   csDlg.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
   csDlg.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) csGo(dx < 0 ? 1 : -1); });
 })();
+// ===== Import watch history (moved from index.html) =====
+// Reads a "Title,Date" history file, groups episodes into seasons, and offers to (a) add dates to log entries that have
+// none (only when the date is in the year the entry already counts toward, so your 2026 stays as you logged it) and
+// (b) put everything you haven't logged on Seen it. Nothing is saved until Import.
+const impDlg = $("#imp");
+let impPlan = null;
+function impDate(raw, dmy) {
+  raw = (raw || "").trim();
+  let m = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+  m = raw.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})$/);
+  if (!m) return "";
+  let [, a, b, y] = m; y = y.length === 2 ? `20${y}` : y;
+  const [mo, d] = dmy ? [b, a] : [a, b];
+  return +mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31 ? `${y}-${pad(+mo)}-${pad(+d)}` : "";
+}
+function readHistory(text) {
+  const rows = table(text).map(r => ({ title: r("title") || r("name") || r("show") || r("movie"), date: r("date") || r("watched") || r("watched date") || r("start time") }))
+    .filter(r => r.title && r.date && !/\b(trailer|teaser|clip|recap)\b/i.test(r.title));
+  const dmy = rows.some(r => { const m = r.date.match(/^(\d{1,2})[\/.]/); return m && +m[1] > 12; });
+  const prefix = new Map();
+  rows.forEach(r => { const p = r.title.split(": "); if (p.length >= 2) prefix.set(p[0], (prefix.get(p[0]) || 0) + 1); });
+  const loggedShows = new Set(seasons.map(s => normTitle(s.title)));
+  const shows = new Map(), films = new Map();
+  for (const r of rows) {
+    const date = impDate(r.date, dmy); if (!date) continue;
+    const parts = r.title.split(": ");
+    const si = parts.findIndex((p, n) => n > 0 && /^(season|series|part|volume|vol\.|book|chapter)\s+\d+$/i.test(p.trim()) || n > 0 && /^(limited series|miniseries|collection)$/i.test(p.trim()));
+    let show = null, season = 1;
+    if (si > 0) { show = parts.slice(0, si).join(": "); season = parseInt((parts[si].match(/\d+/) || ["1"])[0], 10); }
+    else if (parts.length >= 2 && (prefix.get(parts[0]) >= 3 || loggedShows.has(normTitle(parts[0])))) show = parts[0];   // episodes share the show's name ("Mission: Impossible" alone is a movie)
+    if (show) {
+      const k = `${normTitle(show)}|${season}`, e = shows.get(k) || { title: show, season, first: date, last: date, eps: 0 };
+      e.eps++; if (date < e.first) e.first = date; if (date > e.last) e.last = date; shows.set(k, e);
+    } else {
+      const k = normTitle(r.title), e = films.get(k) || { title: r.title, dates: [] };
+      e.dates.push(date); films.set(k, e);
+    }
+  }
+  const hl = hiddenLists(), seenTitles = new Set([...hl.seen, ...hl.dismissed].map(e => `${e.type === "TV" ? "TV" : "Movie"}|${normTitle(e.title)}`));
+  const plan = { dates: [], seen: [], already: 0, rows: rows.length, seasons: shows.size, films: films.size };
+  for (const f of films.values()) {
+    const logs = movies.filter(m => normTitle(m.title) === normTitle(f.title));
+    if (logs.length) {
+      const undated = logs.find(m => !m.date), inYear = undated && f.dates.filter(d => +d.slice(0, 4) === undated.countYear).sort().pop();
+      if (inYear) plan.dates.push({ k: "movie", title: f.title, date: inYear, label: `${f.title} → ${fmtDate(parseISO(inYear), true)}` });
+      else plan.already++;
+    } else if (!seenTitles.has(`Movie|${normTitle(f.title)}`)) plan.seen.push({ title: f.title, type: "Movie", last: f.dates.sort().pop() });
+    else plan.already++;
+  }
+  const seenShow = new Set(), showSeasons = new Map();
+  for (const e of shows.values()) { const k = normTitle(e.title); if (!showSeasons.has(k)) showSeasons.set(k, new Set()); showSeasons.get(k).add(+e.season || 1); }
+  plan.seasonUpd = [];
+  for (const [k, set] of showSeasons) {          // shows already on Seen it: note which seasons the history has
+    const h = hl.seen.find(x => x.type === "TV" && normTitle(x.title) === k);
+    if (h) { const have = new Set(h.seasons || []), add = [...set].filter(n => !have.has(n)); if (add.length) plan.seasonUpd.push({ title: h.title, tmdb: String(h.tmdb), seasons: [...set].sort((a, b) => a - b) }); }
+  }
+  for (const e of shows.values()) {
+    const logs = seasons.filter(s => normTitle(s.title) === normTitle(e.title));
+    const same = logs.find(s => String(s.season) === String(e.season));
+    if (same) {
+      if (same.state === "Finished" && !same.finish) plan.dates.push({ k: "season", title: e.title, season: e.season, start: same.start ? "" : e.first, end: e.last, label: `${e.title} S${e.season} → finished ${fmtDate(parseISO(e.last), true)}` });
+      else plan.already++;
+    } else if (logs.length) plan.already++;                                  // you log this show; that season just isn't in it
+    else if (!seenShow.has(normTitle(e.title)) && !seenTitles.has(`TV|${normTitle(e.title)}`)) { seenShow.add(normTitle(e.title)); plan.seen.push({ title: e.title, type: "TV", last: e.last, seasons: [...showSeasons.get(normTitle(e.title))].sort((a, b) => a - b) }); }
+    else plan.already++;
+  }
+  return plan;
+}
+function renderImport() {
+  const p = impPlan, box = $("#imp-preview");
+  if (!p) { box.innerHTML = ""; return; }
+  if (!p.rows) { box.innerHTML = `<p class="tiny">No rows with a title and a date were found in that file.</p>`; return; }
+  const list = (arr, f) => `<details class="imp-more"><summary>Review</summary><ul>${arr.slice(0, 400).map(x => `<li>${f(x)}</li>`).join("")}${arr.length > 400 ? `<li>…and ${arr.length - 400} more</li>` : ""}</ul></details>`;
+  box.innerHTML = `<p class="tiny">${fmt(p.rows)} rows · ${fmt(p.films)} movies and ${fmt(p.seasons)} seasons after grouping episodes.</p>
+    <div class="imp-opts">
+      <label class="imp-opt"><input type="checkbox" id="imp-dates"${p.dates.length ? " checked" : " disabled"}><span><b>Add dates to ${fmt(p.dates.length)} log ${p.dates.length === 1 ? "entry" : "entries"}</b>
+        <small>They're in your log without a date. Only dates in the year each one already counts toward, so ${LEGACY_YEAR} stays as you logged it.</small></span></label>
+      ${p.dates.length ? list(p.dates, x => esc(x.label)) : ""}
+      <label class="imp-opt"><input type="checkbox" id="imp-seen"${p.seen.length ? " checked" : " disabled"}><span><b>Mark ${plural(p.seen.length, "title")} as Seen it</b>
+        <small>Not in your log: watched before you kept it. Each is matched on TMDB when it saves; you can rate them on your Seen it list after.</small></span></label>
+      ${p.seen.length ? list(p.seen, x => `${esc(x.title)} <small>${x.type === "TV" ? "TV · " : ""}${esc(x.last.slice(0, 4))}</small>`) : ""}
+      ${p.seasonUpd.length ? `<label class="imp-opt"><input type="checkbox" id="imp-ss" checked><span><b>Note the seasons you saw for ${plural(p.seasonUpd.length, "show")} already on Seen it</b>
+        <small>So they show "Seen S1–2 of 5" and come up under Pick up where you left off.</small></span></label>
+      ${list(p.seasonUpd, x => `${esc(x.title)} <small>S${x.seasons.join(", S")}</small>`)}` : ""}
+      <p class="tiny">${plural(p.already, "title")} already in your log or lists ${p.already === 1 ? "is" : "are"} left alone${p.seasonUpd.length ? " (apart from the seasons above)" : ""}.</p>
+    </div>
+    <div class="actions"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn primary" type="button" id="imp-go"${p.dates.length || p.seen.length || p.seasonUpd.length ? "" : " disabled"}>Import</button></div>`;
+  box.querySelector("[data-close]").onclick = () => impDlg.close();
+  $("#imp-go").onclick = async () => {
+    if (!getToken()) { impDlg.close(); openDlg(addForm); return; }
+    const useDates = $("#imp-dates").checked && p.dates.length, useSeen = $("#imp-seen").checked && p.seen.length;
+    const useSs = !!$("#imp-ss") && $("#imp-ss").checked && p.seasonUpd.length;
+    if (!useDates && !useSeen && !useSs) return;
+    const go = $("#imp-go"); go.disabled = true; go.textContent = "Sending…";
+    // Big histories go in parts (GitHub issues have a size limit); each part saves on its own.
+    const parts = [];
+    if (useDates) for (const b of sizeBatches(p.dates.map(({ label, ...x }) => x), 300)) parts.push({ dates: b, seen: [] });
+    if (useSeen) for (const b of sizeBatches(p.seen.map(x => ({ title: x.title, type: x.type, year: x.last.slice(0, 4), ...(x.seasons ? { seasons: x.seasons } : {}) })), IMPORT_SEEN_MAX)) parts.push({ dates: [], seen: b });
+    if (useSs) for (const b of sizeBatches(p.seasonUpd, 500)) parts.push({ dates: [], seen: [], seasons: b });
+    try {
+      const jobs = parts.map((part, n) => ({ title: `Import history: part ${n + 1} of ${parts.length}`, fields: [["Source", "Netflix"], ["Items", JSON.stringify(part)]],
+        desc: `importing history (${n + 1}/${parts.length}: ${part.dates.length ? plural(part.dates.length, "date") : part.seen.length ? plural(part.seen.length, "Seen it title") : `seasons for ${plural(part.seasons.length, "show")}`})` }));
+      const r = await pacedIssues(jobs, $("#imp-msg"), "part");
+      impDlg.close();
+      alertBox(r.stopped ? `Stopped after ${r.sent} of ${r.total} parts. Import the same file again later: what's already saved is skipped.`
+        : `Import sent in ${plural(parts.length, "part")}. Seen it titles are matched on TMDB as they save; anything that can't be matched is listed on its GitHub issue.`, true);
+    } catch (ex) { go.disabled = false; go.textContent = "Import"; alertBox(`Couldn't send the import: ${esc(ex.message)}`); }
+  };
+}
+function openImport() { impPlan = null; $("#imp-file").value = ""; renderImport(); impDlg.showModal(); }
+$("#imp-file").onchange = async e => { const f = e.target.files[0]; if (!f) return; impPlan = readHistory(await f.text()); renderImport(); };
+impDlg.addEventListener("click", e => { if (e.target === impDlg) impDlg.close(); });
+
+// ===== Letterboxd import / export (moved from index.html; csvCell, download and batches stay there) =====
+const lbxDlg = $("#lbx");
+let lbxParsed = null;
+function exportDiary() {
+  const iso = d => d ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : "";
+  const rows = [["Title", "Year", "imdbID", "WatchedDate", "Rating", "Rewatch", "Review"]];
+  [...movies].sort((a, b) => (a.date || 0) - (b.date || 0)).forEach(m => rows.push([m.title, m.year || "", /^tt\d+$/.test(m.imdb) ? m.imdb : "", iso(m.date),
+    Number.isFinite(m.rating) ? halves(m.rating) / 2 : "", m.status === "Rewatch" ? "Yes" : "", m.note || ""]));
+  download(`watchlog-letterboxd-diary-${todayISO()}.csv`, rows);
+}
+function exportWatchlist() {
+  const rows = [["Title", "Year", "imdbID", "tmdbID"]];
+  towatch.filter(t => t.type === "Movie").forEach(t => rows.push([t.title, t.year || "", /^tt\d+$/.test(t.imdb) ? t.imdb : "", t.tmdb || ""]));
+  download(`watchlog-letterboxd-watchlist-${todayISO()}.csv`, rows);
+}
+async function readLetterboxd(files) {
+  const out = { diary: [], watchlist: [], dupes: 0, skippedTv: 0 };
+  const sheets = {};
+  for (const f of files) {
+    const text = await f.text(), rows = table(text);
+    const name = f.name.toLowerCase().replace(/\.csv$/, "").replace(/.*[\/\\]/, "");
+    const hdr = (text.split(/\r?\n/)[0] || "").toLowerCase();
+    const kind = /watchlist/.test(name) ? "watchlist" : /review/.test(name) || hdr.includes(",review") ? "reviews" : /diary/.test(name) ? "diary"
+      : /rating/.test(name) ? "ratings" : /watched/.test(name) ? "watched" : hdr.includes("watched date") ? "diary" : "";
+    if (kind) sheets[kind] = (sheets[kind] || []).concat(rows);
+  }
+  const key = (t, y) => `${normTitle(t)}|${y}`;
+  const rated = new Map((sheets.ratings || []).map(g => [key(g("name"), g("year")), g("rating")]));
+  const reviews = new Map((sheets.reviews || []).map(g => [key(g("name"), g("year")) + "|" + (g("watched date") || g("date")), g("review")]));
+  const inLog = new Set(movies.map(m => key(m.title, m.year) + "|" + (m.date ? `${m.date.getFullYear()}-${pad(m.date.getMonth() + 1)}-${pad(m.date.getDate())}` : "")));
+  const inLogAny = new Set(movies.map(m => key(m.title, m.year)));
+  const diaryKeys = new Set();
+  for (const g of sheets.diary || []) {
+    const t = g("name"), y = g("year"), d = g("watched date") || g("date");
+    if (!t) continue;
+    diaryKeys.add(key(t, y));
+    if (inLog.has(key(t, y) + "|" + d)) { out.dupes++; continue; }
+    inLog.add(key(t, y) + "|" + d);
+    out.diary.push({ t, y, d, r: g("rating"), rw: g("rewatch"), n: (reviews.get(key(t, y) + "|" + d) || "").slice(0, 500) });
+  }
+  for (const g of sheets.watched || []) {
+    const t = g("name"), y = g("year");
+    if (!t || diaryKeys.has(key(t, y))) continue;
+    if (inLogAny.has(key(t, y))) { out.dupes++; continue; }
+    out.diary.push({ t, y, d: "", r: rated.get(key(t, y)) || "", rw: "", n: "" });
+  }
+  const onList = new Set(towatch.map(t => normTitle(t.title)));
+  for (const g of sheets.watchlist || []) {
+    const t = g("name"), y = g("year");
+    if (!t) continue;
+    if (onList.has(normTitle(t))) { out.dupes++; continue; }
+    out.watchlist.push({ t, y });
+  }
+  return out;
+}
+function openLetterboxd() {
+  lbxParsed = null;
+  $("#lbx-files").value = ""; $("#lbx-preview").innerHTML = ""; $("#lbx-go").hidden = true; err($("#lbx-msg"), "");
+  $("#lbx-import").hidden = !slug;
+  lbxDlg.showModal();
+}
+lbxDlg.querySelectorAll("[data-close]").forEach(b => b.onclick = () => lbxDlg.close());
+lbxDlg.addEventListener("click", e => { if (e.target === lbxDlg) lbxDlg.close(); });
+$("#lbx-export-diary").onclick = exportDiary;
+$("#lbx-export-watchlist").onclick = exportWatchlist;
+$("#lbx-files").onchange = async e => {
+  const files = [...e.target.files];
+  if (!files.length) return;
+  if (files.some(f => /\.zip$/i.test(f.name))) return err($("#lbx-msg"), "Unzip the Letterboxd export first (double-click it), then pick the CSV files inside.");
+  err($("#lbx-msg"), "");
+  lbxParsed = await readLetterboxd(files);
+  const p = lbxParsed;
+  $("#lbx-preview").innerHTML = `<ul class="lbx-sum">
+      <li><b>${fmt(p.diary.length)}</b> movie${p.diary.length === 1 ? "" : "s"} to add to your log${p.diary.filter(x => !x.d).length ? ` (${fmt(p.diary.filter(x => !x.d).length)} without a watch date)` : ""}</li>
+      <li><b>${fmt(p.watchlist.length)}</b> to add to To Watch</li>
+      ${p.dupes ? `<li class="tiny">${fmt(p.dupes)} already in WatchLog, skipped</li>` : ""}</ul>
+    ${!p.diary.length && !p.watchlist.length ? `<p class="tiny">Nothing new to import. Pick <b>diary.csv</b>, <b>watched.csv</b>, <b>ratings.csv</b>, <b>reviews.csv</b> and/or <b>watchlist.csv</b> from your export.</p>` : ""}`;
+  $("#lbx-go").hidden = !(p.diary.length || p.watchlist.length);
+};
+$("#lbx-go").onclick = async () => {
+  if (!getToken()) { lbxDlg.close(); openDlg(addForm); return; }
+  const btn = $("#lbx-go"), p = lbxParsed; btn.disabled = true;
+  try {
+    const raw = [...batches(p.diary).map(b => ["diary", b]), ...batches(p.watchlist).map(b => ["watchlist", b])];
+    const jobs = raw.map(([kind, items], n) => ({ title: `Import Letterboxd: ${kind} ${n + 1} of ${raw.length}`, fields: [["Kind", kind], ["Items", JSON.stringify(items).replace(/#/g, "")]],
+      desc: `Letterboxd ${kind} (${plural(items.length, "title")})` }));
+    const r = await pacedIssues(jobs, $("#lbx-msg"), "batch");
+    lbxDlg.close();
+    alertBox(r.stopped ? `Stopped after ${r.sent} of ${r.total} batches. Import the same files again later: what's already in WatchLog is skipped.`
+      : `Importing from Letterboxd in ${jobs.length === 1 ? "1 batch" : `${jobs.length} batches`}. It takes a few minutes; details like posters and genres fill in over the next day.`, true);
+  } catch (ex) { handleGhError(ex, $("#lbx-msg")); } finally { btn.disabled = false; }
+};
+
