@@ -12429,6 +12429,51 @@
 "tmdb": "tv/30810",
 "v": 4
 },
+"tt15101670": {
+"backdrop": "https://image.tmdb.org/t/p/w780/rqe08XkUdAHxirI8HjyW5qocz0L.jpg",
+"cast": [
+"Ryoko Yonekura",
+"Go Ayano",
+"Ryusei Yokohama",
+"Shinobu Terajima",
+"Hidetaka Yoshioka",
+"Masato Hagiwara",
+"Yusuke Santamaria",
+"Tetsushi Tanaka"
+],
+"country": "Japan",
+"ep_runtime": 50,
+"episodes": {
+"1": 6
+},
+"fetched": "2026-12-28",
+"g": [
+"Drama",
+"Crime"
+],
+"keywords": [
+"corruption",
+"journalist",
+"based on novel or book",
+"journalism",
+"media",
+"reporter",
+"tokyo, japan",
+"government conspiracy",
+"government corruption",
+"power struggle",
+"investigative journalism",
+"whistleblower"
+],
+"lang": "ja",
+"original": "新聞記者",
+"plot": "A journalist known as the maverick of news media defiantly chases the truth in this series adaptation of the hit movie of the same name.",
+"rated": "TV-14",
+"seasons": 1,
+"tmdb": "tv/137967",
+"trailer": "https://www.youtube.com/watch?v=vjWIfXgxCmw",
+"v": 4
+},
 "tt1527788": {
 "awards": "19 wins & 18 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/uEqrGVBELVFaNVMOE4ExjLCMV3j.jpg",
