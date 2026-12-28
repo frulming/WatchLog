@@ -22322,20 +22322,8 @@
     "YouTube TV",
     "Lionsgate+"
    ],
-   "imdb": "tt1259528"
-  },
-  {
-   "tmdb": "1677550",
-   "title": "KillTonyMania",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/kpIrnIzKE3DfSVEGGc71kWFiKx8.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt41973417"
+   "imdb": "tt1259528",
+   "rating": 10.0
   },
   {
    "tmdb": "347375",
@@ -22350,7 +22338,8 @@
     "Howdy",
     "Tubi"
    ],
-   "imdb": "tt4560436"
+   "imdb": "tt4560436",
+   "rating": 7.0
   },
   {
    "tmdb": "493529",
@@ -22364,7 +22353,8 @@
     "Netflix",
     "Paramount+"
    ],
-   "imdb": "tt2906216"
+   "imdb": "tt2906216",
+   "rating": 9.0
   },
   {
    "tmdb": "59859",
@@ -22377,7 +22367,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1650554"
+   "imdb": "tt1650554",
+   "rating": 8.0
   },
   {
    "tmdb": "937220",
@@ -22393,7 +22384,8 @@
     "Hoopla",
     "The Roku Channel"
    ],
-   "imdb": "tt14308636"
+   "imdb": "tt14308636",
+   "rating": 10.0
   },
   {
    "tmdb": "799583",
@@ -22407,7 +22399,8 @@
     "Netflix",
     "YouTube TV"
    ],
-   "imdb": "tt5177120"
+   "imdb": "tt5177120",
+   "rating": 9.0
   },
   {
    "tmdb": "799876",
@@ -22421,7 +22414,8 @@
     "Peacock",
     "Fandango at Home Free"
    ],
-   "imdb": "tt14114802"
+   "imdb": "tt14114802",
+   "rating": 8.0
   },
   {
    "tmdb": "381288",
@@ -22434,7 +22428,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt4972582"
+   "imdb": "tt4972582",
+   "rating": 9.0
   },
   {
    "tmdb": "762441",
@@ -22450,7 +22445,8 @@
     "MGM+",
     "Paramount+"
    ],
-   "imdb": "tt13433802"
+   "imdb": "tt13433802",
+   "rating": 7.0
   },
   {
    "tmdb": "207932",
@@ -22464,7 +22460,8 @@
     "Netflix",
     "MovieSphere+"
    ],
-   "imdb": "tt3062096"
+   "imdb": "tt3062096",
+   "rating": 6.0
   },
   {
    "tmdb": "13448",
@@ -22479,7 +22476,8 @@
     "Sony Pictures Core",
     "YouTube Free"
    ],
-   "imdb": "tt0808151"
+   "imdb": "tt0808151",
+   "rating": 7.0
   },
   {
    "tmdb": "2501",
@@ -22492,7 +22490,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0258463"
+   "imdb": "tt0258463",
+   "rating": 9.0
   },
   {
    "tmdb": "435",
@@ -22505,7 +22504,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0319262"
+   "imdb": "tt0319262",
+   "rating": 8.0
   },
   {
    "tmdb": "49849",
@@ -22518,7 +22518,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt0409847"
+   "imdb": "tt0409847",
+   "rating": 7.0
   },
   {
    "tmdb": "591",
@@ -22535,7 +22536,8 @@
     "Starz",
     "Sony Pictures Core"
    ],
-   "imdb": "tt0382625"
+   "imdb": "tt0382625",
+   "rating": 9.0
   },
   {
    "tmdb": "564",
@@ -22545,7 +22547,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/yhIsVvcUm7QxzLfT6HW2wLf5ajY.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-27",
-   "imdb": "tt0120616"
+   "imdb": "tt0120616",
+   "rating": 10.0
   },
   {
    "tmdb": "1487",
@@ -22560,7 +22563,8 @@
     "Hoopla",
     "Xumo Play"
    ],
-   "imdb": "tt0167190"
+   "imdb": "tt0167190",
+   "rating": 10.0
   },
   {
    "tmdb": "846422",
@@ -22573,7 +22577,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt14961624"
+   "imdb": "tt14961624",
+   "rating": 6.0
   },
   {
    "tmdb": "522627",
@@ -22586,23 +22591,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8367814"
-  },
-  {
-   "tmdb": "160704",
-   "title": "The Berlin File",
-   "type": "Movie",
-   "year": "2013",
-   "poster": "https://image.tmdb.org/t/p/w342/bX8OXtPoxbJWcHszHmYQGhLtTmm.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix",
-    "Rakuten Viki",
-    "The Roku Channel",
-    "Tubi"
-   ],
-   "imdb": "tt2357377"
+   "imdb": "tt8367814",
+   "rating": 10.0
   },
   {
    "tmdb": "530915",
@@ -22615,7 +22605,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt8579674"
+   "imdb": "tt8579674",
+   "rating": 10.0
   },
   {
    "tmdb": "274857",
@@ -22628,7 +22619,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1972591"
+   "imdb": "tt1972591",
+   "rating": 7.0
   },
   {
    "tmdb": "49040",
@@ -22642,7 +22634,8 @@
     "Netflix",
     "Starz"
    ],
-   "imdb": "tt1194173"
+   "imdb": "tt1194173",
+   "rating": 6.0
   },
   {
    "tmdb": "1050266",
@@ -22655,20 +22648,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt23747062"
-  },
-  {
-   "tmdb": "1630423",
-   "title": "My Dearest Assassin",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/ul4dQcA68mtSx8J56N5gEcaCCtP.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt39749979"
+   "imdb": "tt23747062",
+   "rating": 7.0
   },
   {
    "tmdb": "273481",
@@ -23265,36 +23246,6 @@
    "imdb": "tt0319343"
   },
   {
-   "tmdb": "4604",
-   "title": "Smallville",
-   "type": "TV",
-   "year": "2001",
-   "poster": "https://image.tmdb.org/t/p/w342/pUhJGETy2sec4vEkiqJ9eGeIywc.jpg",
-   "date": "2026-12-09",
-   "of": 10,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-27",
-   "s": [
-    "Hulu"
-   ],
-   "imdb": "tt0279600"
-  },
-  {
-   "tmdb": "38472",
-   "title": "Marvel's Jessica Jones",
-   "type": "TV",
-   "year": "2015",
-   "poster": "https://image.tmdb.org/t/p/w342/oxnWofiE9fHOgUfs9NJa6nG6NTR.jpg",
-   "date": "2026-12-09",
-   "of": 3,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-27",
-   "s": [
-    "Disney+"
-   ],
-   "imdb": "tt2357547"
-  },
-  {
    "tmdb": "68812",
    "title": "The Iceman",
    "type": "Movie",
@@ -23318,7 +23269,8 @@
     "Tubi",
     "Amazon MX Player"
    ],
-   "imdb": "tt1491044"
+   "imdb": "tt1491044",
+   "rating": 6.0
   },
   {
    "tmdb": "554972",
@@ -23355,7 +23307,8 @@
     "Starz",
     "YouTube Free"
    ],
-   "imdb": "tt0251160"
+   "imdb": "tt0251160",
+   "rating": 8.0
   },
   {
    "tmdb": "157336",
@@ -23370,7 +23323,8 @@
     "Paramount+",
     "MGM+"
    ],
-   "imdb": "tt0816692"
+   "imdb": "tt0816692",
+   "rating": 9.0
   },
   {
    "tmdb": "13387",
@@ -23385,7 +23339,8 @@
     "MovieSphere+",
     "Plex"
    ],
-   "imdb": "tt1129442"
+   "imdb": "tt1129442",
+   "rating": 6.0
   },
   {
    "tmdb": "559581",
@@ -23414,7 +23369,8 @@
     "Hulu",
     "Peacock"
    ],
-   "imdb": "tt0496424"
+   "imdb": "tt0496424",
+   "rating": 7.0
   },
   {
    "tmdb": "524",
@@ -23444,7 +23400,8 @@
     "MGM+",
     "Philo"
    ],
-   "imdb": "tt0119468"
+   "imdb": "tt0119468",
+   "rating": 8.0
   },
   {
    "tmdb": "11808",
@@ -23592,7 +23549,8 @@
    "s": [
     "Hulu"
    ],
-   "imdb": "tt0285403"
+   "imdb": "tt0285403",
+   "rating": 7.0
   },
   {
    "tmdb": "615",
@@ -23610,7 +23568,8 @@
     "YouTube TV",
     "FXNow"
    ],
-   "imdb": "tt0149460"
+   "imdb": "tt0149460",
+   "rating": 9.0
   },
   {
    "tmdb": "8592",
@@ -23625,7 +23584,8 @@
    "s": [
     "Peacock"
    ],
-   "imdb": "tt1266020"
+   "imdb": "tt1266020",
+   "rating": 9.0
   },
   {
    "tmdb": "2426",
@@ -23641,7 +23601,8 @@
     "Hulu",
     "Tubi"
    ],
-   "imdb": "tt0162065"
+   "imdb": "tt0162065",
+   "rating": 7.0
   },
   {
    "tmdb": "15804",
@@ -23656,7 +23617,8 @@
    "s": [
     "HBO Max"
    ],
-   "imdb": "tt1213218"
+   "imdb": "tt1213218",
+   "rating": 7.0
   },
   {
    "tmdb": "160",
@@ -23672,39 +23634,6 @@
     "Paramount+"
    ],
    "imdb": "tt0131613"
-  },
-  {
-   "tmdb": "2384",
-   "title": "Knight Rider",
-   "type": "TV",
-   "year": "1982",
-   "poster": "https://image.tmdb.org/t/p/w342/t57NXzTrwp5rnPXiaX4BThrDxt1.jpg",
-   "date": "2026-12-08",
-   "of": 4,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-27",
-   "s": [
-    "The Roku Channel",
-    "Tubi"
-   ],
-   "imdb": "tt0083437"
-  },
-  {
-   "tmdb": "13943",
-   "title": "Beavis and Butt-Head",
-   "type": "TV",
-   "year": "1993",
-   "poster": "https://image.tmdb.org/t/p/w342/8BwmD9hMsfUHTAAsVephjJS8pIF.jpg",
-   "date": "2026-12-08",
-   "of": 8,
-   "of_d": "2026-12-16",
-   "s_d": "2026-12-27",
-   "s": [
-    "Paramount+",
-    "Hoopla",
-    "Pluto TV"
-   ],
-   "imdb": "tt0105950"
   },
   {
    "tmdb": "32726",
@@ -23724,7 +23653,8 @@
     "Adult Swim",
     "FOX One"
    ],
-   "imdb": "tt1561755"
+   "imdb": "tt1561755",
+   "rating": 8.0
   },
   {
    "tmdb": "4068",
@@ -23757,7 +23687,8 @@
     "YouTube TV",
     "FXNow"
    ],
-   "imdb": "tt0472954"
+   "imdb": "tt0472954",
+   "rating": 7.0
   },
   {
    "tmdb": "2190",
@@ -23775,7 +23706,8 @@
     "Philo",
     "HBO Max"
    ],
-   "imdb": "tt0121955"
+   "imdb": "tt0121955",
+   "rating": 9.0
   },
   {
    "tmdb": "2122",
