@@ -13387,7 +13387,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt7374948"
+   "imdb": "tt7374948",
+   "rating": 7.0
   },
   {
    "tmdb": "365942",
@@ -13403,7 +13404,8 @@
     "Fandango at Home Free",
     "Sling TV"
    ],
-   "imdb": "tt3922818"
+   "imdb": "tt3922818",
+   "rating": 6.0
   },
   {
    "tmdb": "74387",
@@ -13487,27 +13489,6 @@
    ],
    "imdb": "tt1291150",
    "rating": 5.0
-  },
-  {
-   "tmdb": "570352",
-   "title": "Agatha and the Truth of Murder",
-   "type": "Movie",
-   "year": "2018",
-   "poster": "https://image.tmdb.org/t/p/w342/c9RzNEpejLkEBVH7cGNekpec8hS.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-25",
-   "s": [
-    "Amazon Prime Video",
-    "Britbox",
-    "PBS",
-    "BritBox",
-    "PBS Masterpiece",
-    "WETA+",
-    "Kanopy",
-    "Hoopla",
-    "KQED"
-   ],
-   "imdb": "tt9381998"
   },
   {
    "tmdb": "11321",
@@ -17479,7 +17460,8 @@
    "poster": "https://image.tmdb.org/t/p/w342/bVO1r90diKfFLzvZ5D3qK6Z558O.jpg",
    "date": "2026-12-14",
    "s_d": "2026-12-26",
-   "imdb": "tt0296572"
+   "imdb": "tt0296572",
+   "rating": 6.0
   },
   {
    "tmdb": "638974",
@@ -20956,19 +20938,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "1481297",
-   "title": "Welcome, Now Get Lost",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/7gOWGgk0v06KIjSUqGz3n5OBIsl.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-26",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt35804779"
-  },
-  {
    "tmdb": "581392",
    "title": "Peninsula",
    "type": "Movie",
@@ -20990,7 +20959,8 @@
     "Fawesome",
     "Tubi"
    ],
-   "imdb": "tt8850222"
+   "imdb": "tt8850222",
+   "rating": 6.0
   },
   {
    "tmdb": "693134",
@@ -21037,16 +21007,6 @@
    ],
    "imdb": "tt1016150",
    "rating": 9.0
-  },
-  {
-   "tmdb": "10390",
-   "title": "For Love of the Game",
-   "type": "Movie",
-   "year": "1999",
-   "poster": "https://image.tmdb.org/t/p/w342/vkeKxoSXE1qMArcFNTNBBH8TjKZ.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-26",
-   "imdb": "tt0126916"
   },
   {
    "tmdb": "205596",
@@ -21149,24 +21109,6 @@
    ],
    "imdb": "tt1197624",
    "rating": 9.0
-  },
-  {
-   "tmdb": "346",
-   "title": "Seven Samurai",
-   "type": "Movie",
-   "year": "1954",
-   "poster": "https://image.tmdb.org/t/p/w342/lOMGc8bnSwQhS4XyE1S99uH8NXf.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-26",
-   "s": [
-    "HBO Max",
-    "Criterion Channel",
-    "Kanopy",
-    "Shout! Factory TV",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt0047478"
   },
   {
    "tmdb": "10394",
@@ -21307,46 +21249,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt18224682"
-  },
-  {
-   "tmdb": "829557",
-   "title": "365 Days: This Day",
-   "type": "Movie",
-   "year": "2022",
-   "poster": "https://image.tmdb.org/t/p/w342/7qU0SOVcQ8BTJLodcAlulUAG16C.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt12996154"
-  },
-  {
-   "tmdb": "1168709",
-   "title": "Einstein and the Bomb",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/hWRKHXKfu2WJGICdVpKZ0jEKsbp.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt28756876"
-  },
-  {
-   "tmdb": "1444067",
-   "title": "Katie Taylor vs. Amanda Serrano 3",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/p3o2XqxBcFwvIckJq5TJLDizKy2.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt32133849"
+   "imdb": "tt18224682",
+   "rating": 7.0
   },
   {
    "tmdb": "1429744",
@@ -21359,7 +21263,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt35669009"
+   "imdb": "tt35669009",
+   "nr": 1
   },
   {
    "tmdb": "11460",
@@ -21421,19 +21326,6 @@
    "rating": 6.0
   },
   {
-   "tmdb": "897087",
-   "title": "Freelance",
-   "type": "Movie",
-   "year": "2023",
-   "poster": "https://image.tmdb.org/t/p/w342/7Bd4EUOqQDKZXA6Od5gkfzRNb0.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Hulu"
-   ],
-   "imdb": "tt15744298"
-  },
-  {
    "tmdb": "316727",
    "title": "The Purge: Election Year",
    "type": "Movie",
@@ -21468,19 +21360,6 @@
    ],
    "imdb": "tt1959563",
    "rating": 7.0
-  },
-  {
-   "tmdb": "1517772",
-   "title": "Unknown Number: The High School Catfish",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/nu3LtgefE2lsgYw1hxHZFoBXk9U.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt37674426"
   },
   {
    "tmdb": "522681",
@@ -21538,7 +21417,8 @@
     "fuboTV",
     "Peacock"
    ],
-   "imdb": "tt0298148"
+   "imdb": "tt0298148",
+   "rating": 7.0
   },
   {
    "tmdb": "50348",
@@ -21822,7 +21702,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt1493274"
+   "imdb": "tt1493274",
+   "rating": 7.0
   },
   {
    "tmdb": "107",
@@ -21970,20 +21851,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "331482",
-   "title": "Little Women",
-   "type": "Movie",
-   "year": "2019",
-   "poster": "https://image.tmdb.org/t/p/w342/yn5ihODtZ7ofn8pDYfxCmxh8AXI.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Hulu",
-    "YouTube TV"
-   ],
-   "imdb": "tt3281548"
-  },
-  {
    "tmdb": "594",
    "title": "The Terminal",
    "type": "Movie",
@@ -22040,19 +21907,6 @@
    "s_d": "2026-12-27",
    "imdb": "tt0112281",
    "rating": 9.0
-  },
-  {
-   "tmdb": "1005985",
-   "title": "Organ Child",
-   "type": "Movie",
-   "year": "2025",
-   "poster": "https://image.tmdb.org/t/p/w342/bqKind6aQbKnfqDEBRMHrqrQhmU.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt36593616"
   },
   {
    "tmdb": "9954",
@@ -22186,19 +22040,6 @@
    "rating": 9.0
   },
   {
-   "tmdb": "409421",
-   "title": "BLAME!",
-   "type": "Movie",
-   "year": "2017",
-   "poster": "https://image.tmdb.org/t/p/w342/t8OJk3vIQDyAaCaRWPXRJubPNsT.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt6574146"
-  },
-  {
    "tmdb": "1684246",
    "title": "Untold UK: Vinnie Jones",
    "type": "Movie",
@@ -22209,7 +22050,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt41801288"
+   "imdb": "tt41801288",
+   "rating": 9.0
   },
   {
    "tmdb": "661374",
@@ -22236,33 +22078,8 @@
    "s": [
     "YouTube Free"
    ],
-   "imdb": "tt0134847"
-  },
-  {
-   "tmdb": "1115395",
-   "title": "Colors of Evil: Red",
-   "type": "Movie",
-   "year": "2024",
-   "poster": "https://image.tmdb.org/t/p/w342/5NAdIXaF2AhewMFMqFvbxZmDC3M.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt27578157"
-  },
-  {
-   "tmdb": "1710203",
-   "title": "Tony Hinchcliffe: Man of the People",
-   "type": "Movie",
-   "year": "2026",
-   "poster": "https://image.tmdb.org/t/p/w342/btK2kz5XgoMdvJfOw2axKj4P5ja.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-27",
-   "s": [
-    "Netflix"
-   ],
-   "imdb": "tt43339083"
+   "imdb": "tt0134847",
+   "rating": 6.0
   },
   {
    "tmdb": "1598785",
@@ -23293,7 +23110,8 @@
     "Tubi",
     "Amasian TV"
    ],
-   "imdb": "tt9225192"
+   "imdb": "tt9225192",
+   "rating": 8.0
   },
   {
    "tmdb": "8470",
@@ -23353,7 +23171,8 @@
    "s": [
     "Netflix"
    ],
-   "imdb": "tt9203694"
+   "imdb": "tt9203694",
+   "rating": 6.0
   },
   {
    "tmdb": "4608",
@@ -23633,7 +23452,8 @@
    "s": [
     "Paramount+"
    ],
-   "imdb": "tt0131613"
+   "imdb": "tt0131613",
+   "rating": 6.0
   },
   {
    "tmdb": "32726",
@@ -23669,7 +23489,8 @@
    "s": [
     "Amazon Prime Video"
    ],
-   "imdb": "tt0058812"
+   "imdb": "tt0058812",
+   "rating": 7.0
   },
   {
    "tmdb": "2710",
@@ -23725,7 +23546,8 @@
     "YouTube TV",
     "FXNow"
    ],
-   "imdb": "tt0118375"
+   "imdb": "tt0118375",
+   "rating": 8.0
   },
   {
    "tmdb": "1421",
@@ -23742,7 +23564,8 @@
     "Peacock",
     "YouTube TV"
    ],
-   "imdb": "tt1442437"
+   "imdb": "tt1442437",
+   "rating": 8.0
   }
  ],
  "dismissed": [
