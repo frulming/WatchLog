@@ -11414,25 +11414,6 @@
    "rating": 7.0
   },
   {
-   "tmdb": "389627",
-   "title": "Nerdland",
-   "type": "Movie",
-   "year": "2016",
-   "poster": "https://image.tmdb.org/t/p/w342/lBzgtwaSWHdcuqvXpfkqGPq7uvr.jpg",
-   "date": "2026-12-14",
-   "s_d": "2026-12-25",
-   "s": [
-    "Amazon Prime Video",
-    "Kanopy",
-    "Hoopla",
-    "The Roku Channel",
-    "Pluto TV",
-    "Plex",
-    "Tubi"
-   ],
-   "imdb": "tt5574372"
-  },
-  {
    "tmdb": "9798",
    "title": "Enemy of the State",
    "type": "Movie",

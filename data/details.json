@@ -23266,6 +23266,50 @@
 "Ryan Reynolds"
 ]
 },
+"tt5574372": {
+"backdrop": "https://image.tmdb.org/t/p/w780/zjnptz75h96mrl66LeNBz1Hv3zr.jpg",
+"bo": {
+"at": "2026-12-28",
+"o": 1,
+"r": "2016-12-06"
+},
+"cast": [
+"Paul Rudd",
+"Patton Oswalt",
+"Hannibal Buress",
+"Riki Lindhome",
+"Kate Micucci",
+"Mike Judge",
+"Reid Scott",
+"Molly Shannon"
+],
+"country": "United States",
+"crew": [
+"Chris Prynoski"
+],
+"fetched": "2026-12-28",
+"g": [
+"Animation",
+"Comedy"
+],
+"keywords": [
+"adult animation"
+],
+"lang": "en",
+"mc": "46",
+"plot": "Aspiring actor John and wannabe screenwriter Elliot are slacker best friends who have seen their dreams of stardom fizzle. With their 30th birthdays looming, they set out on a mission to become famous in the 24/7, celebrity-obsessed world. Through it all, our disheartened duo inadvertently become key witnesses in a high profile crime that sets the news cycle on fire, making them household names... but only if they can survive the infamy and worldwide shame.",
+"rated": "NR",
+"rel_v": 1,
+"released": "2016-12-06",
+"rt": "21%",
+"runtime": 83,
+"tmdb": "movie/389627",
+"trailer": "https://www.youtube.com/watch?v=EK51f2kqWiQ",
+"v": 4,
+"writers": [
+"Andrew Kevin Walker"
+]
+},
 "tt5574490": {
 "awards": "1 win & 4 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/eQJwfyMqSra10ck8HOoiCrbQR32.jpg",
