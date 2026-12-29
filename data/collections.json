@@ -839,6 +839,42 @@
 }
 ]
 },
+"2326": {
+"fetched": "2026-12-29",
+"name": "Underworld Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/zsnQ41UZ3jo1wEeemF0eA9cAIU0.jpg",
+"title": "Underworld",
+"tmdb": "277",
+"year": "2003"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/4yoynvNuQtK3g5RfCuaQMvujSoL.jpg",
+"title": "Underworld: Evolution",
+"tmdb": "834",
+"year": "2006"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/yW9gF7rGn8EoV8B8rxOx1xjxVZf.jpg",
+"title": "Underworld: Rise of the Lycans",
+"tmdb": "12437",
+"year": "2009"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/jN0uuc8U6M3sTg9zEaliJV60Stf.jpg",
+"title": "Underworld: Awakening",
+"tmdb": "52520",
+"year": "2012"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/v1ciDCWMG47gdT4kMyjyQbnLQQn.jpg",
+"title": "Underworld: Blood Wars",
+"tmdb": "346672",
+"year": "2016"
+}
+]
+},
 "25410": {
 "fetched": "2026-12-07",
 "name": "The Art of War Collection",

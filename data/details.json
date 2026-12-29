@@ -7407,6 +7407,73 @@
 "trailer": "https://www.youtube.com/watch?v=3V8BXsR9T4c",
 "v": 4
 },
+"tt0320691": {
+"awards": "1 win & 10 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/pvVkWJZYsUoCgnvpkd62pgnet7r.jpg",
+"bo": {
+"at": "2026-12-29",
+"b": 22000000,
+"o": 1,
+"r": "2003-09-19",
+"u": 51970690,
+"w": 95708457
+},
+"cast": [
+"Kate Beckinsale",
+"Scott Speedman",
+"Michael Sheen",
+"Shane Brolly",
+"Bill Nighy",
+"Erwin Leder",
+"Sophia Myles",
+"Robbie Gee"
+],
+"collection": {
+"id": 2326,
+"name": "Underworld Collection"
+},
+"country": "United States",
+"crew": [
+"Len Wiseman"
+],
+"fetched": "2026-12-29",
+"g": [
+"Fantasy",
+"Action",
+"Thriller"
+],
+"keywords": [
+"budapest, hungary",
+"love of one's life",
+"vampire",
+"subway",
+"hostility",
+"bite",
+"descendant",
+"hybrid",
+"rivalry",
+"shootout",
+"werewolf",
+"gothic"
+],
+"lang": "en",
+"mc": "42",
+"plot": "Vampires and werewolves have waged a nocturnal war against each other for centuries. But all bets are off when a female vampire warrior named Selene, who's famous for her strength and werewolf-hunting prowess, becomes smitten with a peace-loving male werewolf, Michael, who wants to end the war.",
+"rated": "R",
+"rel_v": 1,
+"released": "2003-09-19",
+"rt": "31%",
+"runtime": 122,
+"tagline": "An immortal battle for supremacy.",
+"tmdb": "movie/277",
+"trailer": "https://www.youtube.com/watch?v=gvzQGXGFD14",
+"v": 4,
+"writers": [
+"Danny McBride",
+"Kevin Grevioux",
+"Len Wiseman"
+]
+},
 "tt0320808": {
 "awards": "8 wins & 8 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/yvi2WGSFbFK0PKL8WsXpTSgryc8.jpg",
@@ -19585,7 +19652,7 @@
 "tt34382912": {
 "backdrop": "https://image.tmdb.org/t/p/w780/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
 "bo": {
-"at": "2026-12-22",
+"at": "2026-12-29",
 "o": 1,
 "r": "2026-12-04"
 },
@@ -21361,7 +21428,7 @@
 "tt38807532": {
 "backdrop": "https://image.tmdb.org/t/p/w780/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
 "bo": {
-"at": "2026-12-22",
+"at": "2026-12-29",
 "o": 1,
 "r": "2026-12-15"
 },
@@ -21758,7 +21825,7 @@
 "tt39396318": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
 "bo": {
-"at": "2026-12-28",
+"at": "2026-12-29",
 "r": "2026-12-10"
 },
 "cast": [
@@ -23090,7 +23157,7 @@
 "tt53366682": {
 "backdrop": "https://image.tmdb.org/t/p/w780/hAbNBOPFQN6eIw4HVIWNdWVU0wC.jpg",
 "bo": {
-"at": "2026-12-28",
+"at": "2026-12-29",
 "b": 55821,
 "r": "2026-12-05"
 },
