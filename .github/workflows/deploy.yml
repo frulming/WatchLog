@@ -29,6 +29,15 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html extras.js _site/
+          cp app.js _site/ 2>/dev/null || true        # the page's code (older pages had it inside index.html)
+          # Version tags from the files' contents, so browsers (and the offline cache) pick up a changed file right away
+          # and keep using their copy otherwise: extras.js's goes into app.js, then app.js's into index.html.
+          ex=$(sha1sum extras.js | cut -c1-12)
+          if [ -f _site/app.js ]; then
+            sed -i "s/const EXTRAS_V = \"[^\"]*\"/const EXTRAS_V = \"$ex\"/" _site/app.js
+            ap=$(sha1sum _site/app.js | cut -c1-12)
+            sed -i "s/app\.js?v=[A-Za-z0-9]*/app.js?v=$ap/" _site/index.html
+          fi
           cp manifest.webmanifest sw.js return-tapes.gif hasta-la-vista.mp4 magic-word.gif icon-*.png apple-touch-icon.png favicon.ico favicon-*.png _site/ 2>/dev/null || true
           cp data/*.csv _site/data/
           cp data/*.json _site/data/ 2>/dev/null || true   # settings.json, details.json
