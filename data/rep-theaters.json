@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "theaters": {
   "Music Box": {
    "url": "https://www.musicboxtheatre.com/",
@@ -17,8 +17,32 @@
    "url": "https://docfilms.org/",
    "ok": true,
    "pages": 2,
-   "found": 0
+   "found": 2
   }
  },
- "shows": []
+ "shows": [
+  {
+   "title": "It's a Wonderful Life",
+   "year": "1946",
+   "theater": "Doc Films",
+   "date": "2027-01-07",
+   "time": "7:00 PM",
+   "url": "https://docfilms.org/",
+   "why": "on your To Watch",
+   "tmdb": "1585",
+   "imdb": "tt0038650",
+   "poster": "https://image.tmdb.org/t/p/w342/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg"
+  },
+  {
+   "title": "You Can See Everything",
+   "year": "2026",
+   "theater": "Doc Films",
+   "date": "2027-01-09",
+   "time": "6:00 PM",
+   "url": "https://docfilms.org/",
+   "why": "you gave it 4.5★",
+   "imdb": "tt45368240",
+   "poster": "https://m.media-amazon.com/images/M/MV5BMDkwNGRiNjYtZTQ4MC00MWFhLWI3MjYtNzk1MDY2ZTNiY2Q4XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg"
+  }
+ ]
 }

@@ -1459,6 +1459,55 @@
 "John Hubley"
 ]
 },
+"tt0078610": {
+"awards": "Nominated for 3 Primetime Emmys. 6 wins & 18 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/nxqRVJ3QP76CZBaunWl42hQVK0.jpg",
+"cast": [
+"Lisa Whelchel",
+"Kim Fields",
+"Mindy Cohn",
+"Nancy McKeon",
+"Charlotte Rae",
+"Mackenzie Astin",
+"Cloris Leachman",
+"Pamela Adlon"
+],
+"country": "United States",
+"crew": [
+"Dick Clair",
+"Norman Lear",
+"Jenna McMahon"
+],
+"ep_runtime": 30,
+"episodes": {
+"1": 13,
+"2": 16,
+"3": 24,
+"4": 24,
+"5": 26,
+"6": 26,
+"7": 24,
+"8": 24,
+"9": 24
+},
+"fetched": "2026-12-30",
+"g": [
+"Drama",
+"Comedy"
+],
+"keywords": [
+"boarding school",
+"wealthy",
+"sitcom"
+],
+"lang": "en",
+"plot": "Mrs. Edna Garrett, housemother and dietitian at the Eastland School, teaches a group of girls in her charge how to solve those problems that every teenager has to face.",
+"rated": "TV-PG",
+"seasons": 9,
+"tagline": "You take the good, you take the bad...",
+"tmdb": "tv/1803",
+"v": 4
+},
 "tt0079367": {
 "awards": "1 win & 1 nomination total",
 "backdrop": "https://image.tmdb.org/t/p/w780/64LLt5zPhoW7IXAQxRG7L1OnpOV.jpg",
@@ -2456,6 +2505,68 @@
 "writers": [
 "Joel Coen",
 "Ethan Coen"
+]
+},
+"tt0094737": {
+"awards": "Nominated for 2 Oscars. 12 wins & 15 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/bi9ihIMB9DoXs7odkS5oKkHoK2o.jpg",
+"bo": {
+"at": "2026-12-30",
+"b": 18000000,
+"o": 1,
+"r": "1988-06-03",
+"u": 115227281,
+"w": 151927281
+},
+"cast": [
+"Tom Hanks",
+"Elizabeth Perkins",
+"Robert Loggia",
+"John Heard",
+"Jared Rushton",
+"Jon Lovitz",
+"David Moscow",
+"Mercedes Ruehl"
+],
+"country": "United States",
+"crew": [
+"Penny Marshall"
+],
+"fetched": "2026-12-30",
+"g": [
+"Comedy",
+"Fantasy",
+"Drama"
+],
+"keywords": [
+"coming of age",
+"best friend",
+"co-workers relationship",
+"body swap",
+"magic realism",
+"bronx, new york city",
+"nostalgic",
+"pinball machine",
+"toy maker",
+"job promotion",
+"homesick",
+"new toy"
+],
+"lang": "en",
+"mc": "73",
+"plot": "When a young boy makes a wish at a carnival machine to be big, he wakes up the following morning to find that it has been granted and his body has grown older overnight, but he is still the same 13-year-old boy inside. Now he must learn how to cope with the unfamiliar world of grown-ups, including getting a job and having his first romantic encounter with a woman.",
+"rated": "PG",
+"rel_v": 1,
+"released": "1988-06-03",
+"rt": "97%",
+"runtime": 104,
+"tagline": "Have you ever had a really big secret?",
+"tmdb": "movie/2280",
+"trailer": "https://www.youtube.com/watch?v=YM8zgY7sG_g",
+"v": 4,
+"writers": [
+"Anne Spielberg",
+"Gary Ross"
 ]
 },
 "tt0096061": {
@@ -3907,46 +4018,6 @@
 "writers": [
 "William Mastrosimone"
 ]
-},
-"tt0112084": {
-"awards": "Nominated for 4 Primetime Emmys. 1 win & 6 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/pv8m2DVZewCU6BIC2oqPiZFgep2.jpg",
-"cast": [
-"Bob Odenkirk",
-"David Cross",
-"Jill Talley",
-"Brian Posehn",
-"Tom Kenny",
-"Jay Johnston",
-"John Ennis",
-"Paul F. Tompkins"
-],
-"crew": [
-"David Cross",
-"Bob Odenkirk"
-],
-"ep_runtime": 30,
-"episodes": {
-"1": 4,
-"2": 6,
-"3": 10,
-"4": 10
-},
-"fetched": "2026-12-16",
-"g": [
-"Comedy"
-],
-"keywords": [
-"drugs",
-"sketch comedy",
-"dorky"
-],
-"lang": "en",
-"plot": "A sketch comedy series starring and hosted by Bob Odenkirk and David Cross. The pair introduce most episodes as heightened versions of themselves before transitioning to a mixture of live sketches and pre-taped segments.",
-"rated": "TV-MA",
-"seasons": 4,
-"tmdb": "tv/610",
-"v": 4
 },
 "tt0112159": {
 "awards": "1 nomination total",
@@ -7517,63 +7588,6 @@
 "trailer": "https://www.youtube.com/watch?v=zm9hb03dvaw",
 "v": 4
 },
-"tt0327785": {
-"awards": "1 win & 3 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/zGLQmrmIB56kMZPnzqReIOBay1B.jpg",
-"bo": {
-"at": "2026-12-23",
-"b": 30000000,
-"o": 1,
-"r": "2024-09-12",
-"u": 5404378,
-"w": 5928351
-},
-"cast": [
-"Dave Bautista",
-"Sofia Boutella",
-"Terry Crews",
-"Pom Klementieff",
-"Daniel Bernhardt",
-"Scott Adkins",
-"Andrew Galloway",
-"Marko Zaror"
-],
-"country": "United States",
-"crew": [
-"J.J. Perry"
-],
-"fetched": "2026-12-23",
-"g": [
-"Action",
-"Comedy",
-"Thriller"
-],
-"keywords": [
-"based on novel or book",
-"hitman",
-"terminal illness",
-"action comedy",
-"comedy thriller"
-],
-"lang": "en",
-"mc": "36",
-"plot": "When top hitman Joe Flood is diagnosed with a terminal illness, he decides to take matters into his own hands – by taking a hit out on himself. But when the very hitmen he hired also target his ex-girlfriend, he must fend off an army of assassin colleagues and win back the love of his life before it's too late.",
-"rated": "R",
-"rel_v": 1,
-"released": "2024-09-12",
-"rt": "46%",
-"runtime": 106,
-"tagline": "Winning is all in the execution.",
-"tmdb": "movie/507241",
-"trailer": "https://www.youtube.com/watch?v=reQVL41DRmM",
-"us_rel": "2024-09-13",
-"v": 4,
-"writers": [
-"Jay Bonansinga",
-"James Coyne",
-"Rand Ravich"
-]
-},
 "tt0328733": {
 "backdrop": "https://image.tmdb.org/t/p/w780/9feA6Kd1G456nq2XrDqpDQpFlcG.jpg",
 "cast": [
@@ -8724,48 +8738,6 @@
 "trailer": "https://www.youtube.com/watch?v=NcC5VCE2Its",
 "v": 4
 },
-"tt0830298": {
-"backdrop": "https://image.tmdb.org/t/p/w780/q0bLjLCBZGhnMcRprx2gWRGdlrp.jpg",
-"cast": [
-"Hiro Kanagawa",
-"Lara Gilchrist",
-"Christopher Jacot",
-"Brian Dobson",
-"Sam Vincent",
-"Paul Dobson",
-"Sunita Prasad",
-"Michael Dobson"
-],
-"country": "France",
-"crew": [
-"Craig Kyle",
-"Christopher L. Yost"
-],
-"ep_runtime": 20,
-"episodes": {
-"1": 26
-},
-"fetched": "2026-12-23",
-"g": [
-"Animation",
-"Action & Adventure",
-"Sci-Fi & Fantasy",
-"Family"
-],
-"keywords": [
-"superhero",
-"based on comic",
-"family",
-"super power",
-"superhero team"
-],
-"lang": "en",
-"plot": "Mr. Fantastic, the Invisible Woman, the Human Torch, and the Thing battle some of their greatest foes, including Doctor Doom, Ronan the Accuser, the Multiple Man, and Mole Man.",
-"rated": "TV-Y7",
-"seasons": 1,
-"tmdb": "tv/132",
-"v": 4
-},
 "tt0830515": {
 "awards": "Nominated for 2 BAFTA Awards. 4 wins & 32 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/uGs5Z7dMguf7kxWubGFcp9EhKcy.jpg",
@@ -9774,6 +9746,50 @@
 "rated": "TV-14",
 "seasons": 19,
 "tmdb": "tv/12939",
+"v": 4
+},
+"tt10862280": {
+"awards": "1 win & 5 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/7CvmnHAVxhDbYE7jPp0PbKunqqs.jpg",
+"cast": [
+"Jakari Fraser",
+"Audrey Bennett",
+"Benjamin Valic",
+"Lily Sanfelippo",
+"Alkaio Thiele",
+"Carter Young",
+"JP Karliak",
+"Kelly Ohanian"
+],
+"country": "Canada",
+"ep_runtime": 12,
+"episodes": {
+"1": 50,
+"2": 58,
+"3": 60,
+"4": 38,
+"5": 22
+},
+"fetched": "2026-12-30",
+"g": [
+"Animation",
+"Kids",
+"Sci-Fi & Fantasy",
+"Action & Adventure"
+],
+"keywords": [
+"based on comic",
+"super power",
+"superhero team",
+"3d animation"
+],
+"lang": "en",
+"plot": "Follow Peter Parker, Gwen Stacy and Miles Morales and their adventures as the young heroes team up with Hulk, Ms. Marvel and Black Panther to defeat foes like Rhino, Doc Ock and Green Goblin and learn that teamwork is the best way to save the day.",
+"rated": "TV-Y",
+"seasons": 5,
+"tagline": "Glow webs glow.",
+"tmdb": "tv/127635",
+"trailer": "https://www.youtube.com/watch?v=mzuAyY8WzWA",
 "v": 4
 },
 "tt10872600": {
@@ -12133,57 +12149,6 @@
 "Chris Appelhans"
 ]
 },
-"tt14270702": {
-"backdrop": "https://image.tmdb.org/t/p/w780/hjyqNFHx5wIO8dqaRi0v2ix1wiR.jpg",
-"bo": {
-"at": "2026-12-23",
-"o": 1,
-"r": "2023-06-22"
-},
-"cast": [
-"Nikolaj Coster-Waldau",
-"Maika Monroe",
-"Karl Glusman",
-"January Jones",
-"Jamie Foxx",
-"Paul Johansson",
-"David Thornton",
-"Ethan Suplee"
-],
-"country": "Mexico",
-"crew": [
-"Nick Cassavetes"
-],
-"fetched": "2026-12-23",
-"g": [
-"Thriller",
-"Action",
-"Crime",
-"Horror"
-],
-"keywords": [
-"based on novel or book",
-"cult",
-"satanist"
-],
-"lang": "en",
-"mc": "31",
-"plot": "Vice detective Bob Hightower finds his ex-wife murdered and daughter kidnapped by a cult. Frustrated by the botched official investigations, he quits the force and infiltrates the cult to hunt down the leader with the help of the cult’s only female victim escapee, Case Hardin.",
-"rated": "NR",
-"rel_v": 1,
-"released": "2023-06-22",
-"rt": "24%",
-"runtime": 155,
-"tagline": "Say your prayers.",
-"tmdb": "movie/808396",
-"trailer": "https://www.youtube.com/watch?v=7VBB5ZcfI28",
-"us_rel": "2023-06-23",
-"v": 4,
-"writers": [
-"Boston Teran",
-"Nick Cassavetes"
-]
-},
 "tt14614892": {
 "awards": "2 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/uR0FopHrAjDlG5q6PZB07a1JOva.jpg",
@@ -13961,63 +13926,6 @@
 "trailer": "https://www.youtube.com/watch?v=ayLq7BKjQZU",
 "v": 4
 },
-"tt18108824": {
-"awards": "1 win & 3 nominations total",
-"backdrop": "https://image.tmdb.org/t/p/w780/ctepmnTOnVKRLQXX4VdD2AsJFnv.jpg",
-"bo": {
-"at": "2026-12-23",
-"o": 1,
-"r": "2025-03-28",
-"u": 3941217,
-"w": 4139459
-},
-"cast": [
-"Naomi Watts",
-"Bill Murray",
-"Ann Dowd",
-"Constance Wu",
-"Sarah Pidgeon",
-"Carla Gugino",
-"Noma Dumezweni",
-"Felix Solis"
-],
-"country": "United States",
-"crew": [
-"David Siegel",
-"Scott McGehee"
-],
-"fetched": "2026-12-23",
-"g": [
-"Comedy",
-"Drama"
-],
-"keywords": [
-"new york city",
-"suicide",
-"based on novel or book",
-"mentor",
-"writer",
-"dog",
-"death of friend",
-"informative"
-],
-"lang": "en",
-"mc": "70",
-"plot": "New York City writer Iris finds her comfortable, solitary life thrown into disarray after her closest friend and mentor bequeaths her a Great Dane named Apollo. The huge dog immediately creates practical problems for Iris, from furniture destruction to eviction notices, as well as more existential ones. Yet as Iris finds herself unexpectedly bonding with Apollo, she begins to come to terms with her past, and her own creative inner life.",
-"rated": "R",
-"rel_v": 1,
-"released": "2025-03-28",
-"rt": "84%",
-"runtime": 119,
-"tmdb": "movie/1186563",
-"trailer": "https://www.youtube.com/watch?v=K2Df2g0Gl6o",
-"v": 4,
-"writers": [
-"Scott McGehee",
-"Sigrid Nunez",
-"David Siegel"
-]
-},
 "tt18224594": {
 "backdrop": "https://image.tmdb.org/t/p/w780/rACaCUxa8WAxkqdpZl0vGqBmIJg.jpg",
 "cast": [
@@ -14935,6 +14843,54 @@
 "Mark Waid"
 ]
 },
+"tt2085910": {
+"awards": "2 wins & 16 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/pYxLP0MWvhMG1Sx852N2PT8F3zf.jpg",
+"bo": {
+"at": "2026-12-30",
+"o": 1,
+"r": "2012-10-26",
+"u": 296359,
+"w": 259765
+},
+"cast": [
+"Bill Blakemore",
+"Geoffrey Cocks",
+"Juli Kearns",
+"John Fell Ryan",
+"Jay Weidner"
+],
+"country": "United States",
+"crew": [
+"Rodney Ascher"
+],
+"fetched": "2026-12-30",
+"g": [
+"Documentary"
+],
+"keywords": [
+"conspiracy theory",
+"filmmaking",
+"cinema history",
+"intense"
+],
+"lang": "en",
+"mc": "80",
+"plot": "A subjective documentary that explores various theories about hidden meanings in Stanley Kubrick's classic film The Shining. Five very different points of view are illuminated through voice over, film clips, animation and dramatic reenactments.",
+"rated": "NR",
+"rel_v": 1,
+"released": "2012-10-26",
+"rt": "94%",
+"runtime": 103,
+"tagline": "Some movies stay with you forever... and ever... and ever.",
+"tmdb": "movie/84330",
+"trailer": "https://www.youtube.com/watch?v=hXgVb1E_zxQ",
+"us_rel": "2013-03-29",
+"v": 4,
+"writers": [
+"Rodney Ascher"
+]
+},
 "tt20969586": {
 "awards": "4 wins & 30 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/rthMuZfFv4fqEU4JVbgSW9wQ8rs.jpg",
@@ -15538,7 +15494,7 @@
 "tt23053766": {
 "backdrop": "https://image.tmdb.org/t/p/w780/3fM1ybpCaJb9u3blvXita3SF3Cu.jpg",
 "bo": {
-"at": "2026-12-23",
+"at": "2026-12-30",
 "b": 51809,
 "o": 1,
 "r": "2026-09-12"
@@ -20316,7 +20272,7 @@
 "awards": "2 wins & 5 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
 "bo": {
-"at": "2026-12-23",
+"at": "2026-12-30",
 "b": 200000000,
 "o": 1,
 "r": "2026-11-24",
@@ -21867,7 +21823,7 @@
 "tt39396318": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
 "bo": {
-"at": "2026-12-29",
+"at": "2026-12-30",
 "r": "2026-12-10"
 },
 "cast": [
@@ -22396,6 +22352,62 @@
 "tmdb": "tv/323579",
 "trailer": "https://www.youtube.com/watch?v=GPTxmEf81Xs",
 "v": 4
+},
+"tt4372240": {
+"awards": "1 win & 7 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/4WGqXK1FHXKWlDXNkYlhWJmj6ME.jpg",
+"bo": {
+"at": "2026-12-30",
+"o": 1,
+"r": "2017-10-13",
+"u": 37664
+},
+"cast": [
+"Emilie Germain",
+"Osgood Perkins",
+"Peter Bogdanovich",
+"Guillermo del Toro",
+"Eli Roth",
+"Jamie Lee Curtis",
+"Aaron Moorhead",
+"Elijah Wood"
+],
+"country": "France",
+"crew": [
+"Alexandre O. Philippe"
+],
+"fetched": "2026-12-30",
+"g": [
+"Documentary"
+],
+"keywords": [
+"movie business",
+"behind the scenes",
+"crime scene",
+"special effects",
+"violent death",
+"filmmaking",
+"making of",
+"editing",
+"documentary filmmaking",
+"psycho",
+"cinema history",
+"cinema performance"
+],
+"lang": "en",
+"mc": "74",
+"plot": "The most famous murder scene in movie history comprises 78 camera settings and 52 cuts: the shower scene in Alfred Hitchcock's Psycho. 78/52 tells the story of the man behind the curtain and his greatest obsession.",
+"rel_v": 1,
+"released": "2017-10-13",
+"rt": "88%",
+"runtime": 91,
+"tagline": "78 shots & 52 cuts that changed cinema forever",
+"tmdb": "movie/359749",
+"trailer": "https://www.youtube.com/watch?v=rNHwKKdirxo",
+"v": 4,
+"writers": [
+"Alexandre O. Philippe"
+]
 },
 "tt4384306": {
 "awards": "7 wins & 18 nominations total",
@@ -23199,7 +23211,7 @@
 "tt53366682": {
 "backdrop": "https://image.tmdb.org/t/p/w780/hAbNBOPFQN6eIw4HVIWNdWVU0wC.jpg",
 "bo": {
-"at": "2026-12-29",
+"at": "2026-12-30",
 "b": 55821,
 "r": "2026-12-05"
 },
