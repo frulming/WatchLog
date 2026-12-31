@@ -13241,7 +13241,7 @@
 "tt16360004": {
 "backdrop": "https://image.tmdb.org/t/p/w780/7tT2w75p69nll5PvALpWFCYx5dU.jpg",
 "bo": {
-"at": "2026-12-24",
+"at": "2026-12-31",
 "b": 125000000,
 "o": 1,
 "r": "2027-06-16"
@@ -15447,7 +15447,7 @@
 "tt22408968": {
 "backdrop": "https://image.tmdb.org/t/p/w780/9XZh1a1XbZYP6mHnIooYgzHFbtC.jpg",
 "bo": {
-"at": "2026-12-24",
+"at": "2026-12-31",
 "o": 1,
 "r": "2027-10-13"
 },
@@ -16274,7 +16274,7 @@
 "tt27706987": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bi09GxFu3SezbZI35IRi9XOuxaK.jpg",
 "bo": {
-"at": "2026-12-24",
+"at": "2026-12-31",
 "o": 1,
 "r": "2027-01-13"
 },
@@ -16590,7 +16590,7 @@
 "tt28069611": {
 "backdrop": "https://image.tmdb.org/t/p/w780/oVjiUAsIQ4WZ9W6p7ElnXneoho3.jpg",
 "bo": {
-"at": "2026-12-24",
+"at": "2026-12-31",
 "b": 226500000,
 "o": 1,
 "r": "2027-05-26"
@@ -20029,10 +20029,12 @@
 "tt35514120": {
 "backdrop": "https://image.tmdb.org/t/p/w780/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
 "bo": {
-"at": "2026-12-24",
-"b": 25000000,
+"at": "2026-12-31",
+"b": 50000000,
 "o": 1,
-"r": "2026-12-24"
+"r": "2026-12-24",
+"u": 20051890,
+"w": 26385040
 },
 "cast": [
 "Aaron Taylor-Johnson",
@@ -21016,7 +21018,7 @@
 "tt37833661": {
 "backdrop": "https://image.tmdb.org/t/p/w780/lX2TpAZxdIus6cnMCDBOrs96NBY.jpg",
 "bo": {
-"at": "2026-12-24",
+"at": "2026-12-31",
 "b": 330000000,
 "o": 1,
 "r": "2027-07-07"
@@ -21823,7 +21825,7 @@
 "tt39396318": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
 "bo": {
-"at": "2026-12-30",
+"at": "2026-12-31",
 "r": "2026-12-10"
 },
 "cast": [
@@ -23211,7 +23213,7 @@
 "tt53366682": {
 "backdrop": "https://image.tmdb.org/t/p/w780/hAbNBOPFQN6eIw4HVIWNdWVU0wC.jpg",
 "bo": {
-"at": "2026-12-30",
+"at": "2026-12-31",
 "b": 55821,
 "r": "2026-12-05"
 },
