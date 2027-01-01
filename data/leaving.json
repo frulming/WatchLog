@@ -17,7 +17,8 @@
  ],
  "requests": 40,
  "usage": {
-  "2026-12": 40
+  "2026-12": 1000,
+  "2027-01": 1
  },
  "notes": [
   "expiring paramount: HTTP 429 {\"message\":\"You have exceeded the MONTHLY quota for API Request on your current plan, BASIC. Upgrade your plan at https:\\/\\/rapidapi.com\\/movie-of-the-night-movie-of-the-night-default\\/api\\/streaming-",
@@ -5977,5 +5978,6 @@
    "rating": 0
   }
  ],
- "arriving": []
+ "arriving": [],
+ "blocked_until": "2027-01-04"
 }
