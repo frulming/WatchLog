@@ -25171,6 +25171,57 @@
 "Magali Pouzol"
 ]
 },
+"tt7057496": {
+"backdrop": "https://image.tmdb.org/t/p/w780/tGFII2hY0O0qXPAPGE1fBDOONQJ.jpg",
+"bo": {
+"at": "2027-01-01",
+"o": 1,
+"r": "2017-11-29",
+"w": 9968972
+},
+"cast": [
+"Kang Ha-neul",
+"Kim Moo-yul",
+"Moon Sung-keun",
+"Na Young-hee",
+"Nam Myung-ryeol",
+"Lee Na-ra",
+"Jeong Taek-hyeon",
+"Jung Chan-bi"
+],
+"country": "South Korea",
+"crew": [
+"Chang Hang-jun"
+],
+"fetched": "2027-01-01",
+"g": [
+"Thriller",
+"Mystery",
+"Crime"
+],
+"keywords": [
+"hypnosis",
+"revenge",
+"murder",
+"brother brother relationship",
+"malicious",
+"critical"
+],
+"lang": "ko",
+"original": "기억의 밤",
+"plot": "When his abducted brother returns, seemingly a different man with no memory of the past 19 days, Jin-seok chases after the truth behind the mysterious kidnapping.",
+"rated": "TV-MA",
+"rel_v": 1,
+"released": "2017-11-29",
+"runtime": 108,
+"tagline": "Locked. Erased. Controlled. Isolated. Blurred.",
+"tmdb": "movie/488623",
+"trailer": "https://www.youtube.com/watch?v=i5fAD6PqBMQ",
+"v": 4,
+"writers": [
+"Chang Hang-jun"
+]
+},
 "tt7131622": {
 "awards": "Won 2 Oscars. 148 wins & 378 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/kKTPv9LKKs5L3oO1y5FNObxAPWI.jpg",
