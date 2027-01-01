@@ -1566,6 +1566,73 @@
 "Michael Elias"
 ]
 },
+"tt0080391": {
+"awards": "1 nomination total",
+"backdrop": "https://image.tmdb.org/t/p/w780/n8jSLMc8zT2p1rELAUyRCc3VN7B.jpg",
+"bo": {
+"at": "2026-12-31",
+"b": 100420,
+"o": 1,
+"r": "1978-10-04",
+"w": 567000
+},
+"cast": [
+"David Miller",
+"George Wilson",
+"Sharon Taylor",
+"J. Stephen Peace",
+"Ernie Meyers",
+"Eric Christmas",
+"Jack Riley",
+"Nigel Barber"
+],
+"collection": {
+"id": 47983,
+"name": "Killer Tomatoes! Collection"
+},
+"country": "United States",
+"crew": [
+"John De Bello"
+],
+"fetched": "2026-12-31",
+"g": [
+"Comedy",
+"Horror",
+"Science Fiction"
+],
+"keywords": [
+"mutation",
+"aggression",
+"musical",
+"parody",
+"tomato",
+"mad scientist",
+"vegetable",
+"spoof",
+"b movie",
+"campy",
+"killer plant",
+"so bad it’s good"
+],
+"lang": "en",
+"mc": "9",
+"plot": "After a wave of reports of mysterious attacks involving people and pets being eaten by the traditionally docile fruit, a special government task force is set up to investigate the violent fruit and put a stop to their murderous spree.",
+"rated": "PG",
+"rel_v": 1,
+"released": "1978-10-04",
+"rt": "27%",
+"runtime": 87,
+"tagline": "A new musical-comedy-horror show!",
+"tmdb": "movie/2182",
+"trailer": "https://www.youtube.com/watch?v=zvYKOX5XMpI",
+"v": 4,
+"writers": [
+"John De Bello",
+"Rick Rockwell",
+"J. Stephen Peace",
+"Costa Dillon"
+]
+},
 "tt0080661": {
 "awards": "1 win & 10 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/8UZfEjAlFq1iUiAkHMkJViq4ZO0.jpg",
@@ -2447,6 +2514,68 @@
 "writers": [
 "Jeff Rothberg",
 "Joe Menosky"
+]
+},
+"tt0093779": {
+"awards": "Nominated for 1 Oscar. 8 wins & 15 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/onACwa3TjpeaY7EVHSZZbeNkd2q.jpg",
+"bo": {
+"at": "2026-12-31",
+"b": 16000000,
+"o": 1,
+"r": "1987-09-25",
+"u": 30857814,
+"w": 30900000
+},
+"cast": [
+"Cary Elwes",
+"Robin Wright",
+"Mandy Patinkin",
+"Chris Sarandon",
+"Christopher Guest",
+"Wallace Shawn",
+"André Roussimoff",
+"Fred Savage"
+],
+"country": "United States",
+"crew": [
+"Rob Reiner"
+],
+"fetched": "2026-12-31",
+"g": [
+"Fantasy",
+"Comedy",
+"Romance",
+"Adventure"
+],
+"keywords": [
+"dreams",
+"based on novel or book",
+"narration",
+"wrestling",
+"miracle",
+"sword fight",
+"revenge",
+"boat chase",
+"pirate",
+"wedding",
+"swashbuckler",
+"evil prince"
+],
+"lang": "en",
+"mc": "78",
+"plot": "In this enchantingly cracked fairy tale, the beautiful Princess Buttercup and the dashing Westley must overcome staggering odds to find happiness amid six-fingered swordsmen, murderous princes, Sicilians and rodents of unusual size. But even death can't stop these true lovebirds from triumphing.",
+"rated": "PG",
+"rel_v": 1,
+"released": "1987-09-25",
+"rt": "93%",
+"runtime": 99,
+"tagline": "It's as real as the feelings you feel.",
+"tmdb": "movie/2493",
+"trailer": "https://www.youtube.com/watch?v=KmXptjknRa8",
+"v": 4,
+"writers": [
+"William Goldman"
 ]
 },
 "tt0093822": {
@@ -6163,6 +6292,60 @@
 "Jason Friedberg"
 ]
 },
+"tt0180093": {
+"awards": "Nominated for 1 Oscar. 37 wins & 69 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/7tZt3PA948fvSTFx0699YF44Tdt.jpg",
+"bo": {
+"at": "2026-12-31",
+"b": 4500000,
+"o": 1,
+"r": "2000-10-06",
+"u": 3635482,
+"w": 7390108
+},
+"cast": [
+"Ellen Burstyn",
+"Jared Leto",
+"Jennifer Connelly",
+"Marlon Wayans",
+"Christopher McDonald",
+"Louise Lasser",
+"Marcia Jean Kurtz",
+"Janet Sarno"
+],
+"country": "United States",
+"crew": [
+"Darren Aronofsky"
+],
+"fetched": "2026-12-31",
+"g": [
+"Drama"
+],
+"keywords": [
+"isolation",
+"drug addiction",
+"hallucination",
+"tragedy",
+"psychological drama",
+"dramatic"
+],
+"lang": "en",
+"mc": "71",
+"plot": "The drug-induced utopias of four Coney Island residents are shattered when their addictions run deep.",
+"rated": "NC-17",
+"rel_v": 1,
+"released": "2000-10-06",
+"rt": "81%",
+"runtime": 102,
+"tagline": "A look into addiction and how it overcomes the mind and body.",
+"tmdb": "movie/641",
+"trailer": "https://www.youtube.com/watch?v=NEKjZSTo0Uk",
+"v": 4,
+"writers": [
+"Darren Aronofsky",
+"Hubert Selby Jr."
+]
+},
 "tt0181836": {
 "backdrop": "https://image.tmdb.org/t/p/w780/ifXKFWQWKO7B3Mz3L0Qn3kEVcF2.jpg",
 "bo": {
@@ -7634,6 +7817,69 @@
 "trailer": "https://www.youtube.com/watch?v=PvylPqGGXcA",
 "v": 4
 },
+"tt0328832": {
+"awards": "2 wins & 4 nominations",
+"backdrop": "https://image.tmdb.org/t/p/w780/7a4WHNllmX5ZGR0MfYJDPhV69eM.jpg",
+"bo": {
+"at": "2026-12-31",
+"b": 5000000,
+"o": 1,
+"r": "2003-05-09",
+"w": 68000000
+},
+"cast": [
+"Keanu Reeves",
+"Carrie-Anne Moss",
+"Clayton Watson",
+"Pamela Adlon",
+"Melinda Clarke",
+"John DiMaggio",
+"Kevin Michael Richardson",
+"Tom Kenny"
+],
+"country": "Japan",
+"crew": [
+"Koji Morimoto",
+"Peter Chung",
+"Shinichiro Watanabe"
+],
+"fetched": "2026-12-31",
+"g": [
+"Animation",
+"Science Fiction"
+],
+"keywords": [
+"martial arts",
+"artificial intelligence (a.i.)",
+"hacker",
+"virtual reality",
+"dystopia",
+"post-apocalyptic future",
+"anthology",
+"cyberpunk",
+"adult animation",
+"multiple storylines",
+"alternative reality",
+"matrix"
+],
+"lang": "en",
+"plot": "Straight from the creators of the groundbreaking Matrix trilogy, this collection of short animated films from the world's leading anime directors fuses computer graphics and Japanese anime to provide the background of the Matrix universe and the conflict between man and machines. The shorts include Final Flight of the Osiris, The Second Renaissance, Kid's Story, Program, World Record, Beyond, A Detective Story and Matriculated.",
+"rated": "NR",
+"rel_v": 1,
+"released": "2003-05-09",
+"rt": "86%",
+"runtime": 102,
+"tagline": "Free your mind.",
+"tmdb": "movie/55931",
+"trailer": "https://www.youtube.com/watch?v=94fPVqJqBGA",
+"v": 4,
+"writers": [
+"Shinichiro Watanabe",
+"Koji Morimoto",
+"Yoshiaki Kawajiri",
+"Peter Chung"
+]
+},
 "tt0331953": {
 "backdrop": "https://image.tmdb.org/t/p/w780/6Mh45I2bE4uEjy19Jk45THEmLd0.jpg",
 "bo": {
@@ -8477,6 +8723,68 @@
 "Frank Spotnitz"
 ]
 },
+"tt0443706": {
+"awards": "3 wins & 71 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/3zCPI4JFc54xvLaJ71oI2KoP3az.jpg",
+"bo": {
+"at": "2026-12-31",
+"b": 65000000,
+"o": 1,
+"r": "2007-03-02",
+"u": 33080084,
+"w": 84785914
+},
+"cast": [
+"Jake Gyllenhaal",
+"Mark Ruffalo",
+"Anthony Edwards",
+"Robert Downey Jr.",
+"Chloë Sevigny",
+"Elias Koteas",
+"John Carroll Lynch",
+"Brian Cox"
+],
+"country": "United States",
+"crew": [
+"David Fincher"
+],
+"fetched": "2026-12-31",
+"g": [
+"Crime",
+"Mystery",
+"Thriller"
+],
+"keywords": [
+"newspaper",
+"journalist",
+"california",
+"based on novel or book",
+"police",
+"san francisco, california",
+"killing",
+"detective",
+"1970s",
+"investigation",
+"victim",
+"code"
+],
+"lang": "en",
+"mc": "79",
+"plot": "Police conduct a manhunt for the Zodiac Killer, a serial killer who terrorized the San Francisco Bay Area during the late 1960s and early 1970s, taunting police with letters, bloodstained clothing, and ciphers mailed to newspapers.",
+"rated": "R",
+"rel_v": 1,
+"released": "2007-03-02",
+"rt": "90%",
+"runtime": 157,
+"tagline": "There's more than one way to lose your life to a killer.",
+"tmdb": "movie/1949",
+"trailer": "https://www.youtube.com/watch?v=yNncHPl1UXg",
+"v": 4,
+"writers": [
+"James Vanderbilt",
+"Robert Graysmith"
+]
+},
 "tt0453556": {
 "awards": "3 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/lzDf3xaKAB2AtXWxcHHdh0CmqjL.jpg",
@@ -8582,6 +8890,70 @@
 "tmdb": "tv/4285",
 "trailer": "https://www.youtube.com/watch?v=nvhe8a2dEh8",
 "v": 4
+},
+"tt0460791": {
+"awards": "4 wins & 11 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/vNrXoT45xscHY6AN4IGf44vHxVJ.jpg",
+"bo": {
+"at": "2026-12-31",
+"b": 30000000,
+"o": 1,
+"r": "2008-01-03",
+"u": 2581421,
+"w": 3984390
+},
+"cast": [
+"Lee Pace",
+"Catinca Untaru",
+"Justine Waddell",
+"Daniel Caltagirone",
+"Marcus Wesley",
+"Robin Smith",
+"Jeetu Verma",
+"Kim Uylenbroek"
+],
+"country": "United States",
+"crew": [
+"Tarsem Singh"
+],
+"fetched": "2026-12-31",
+"g": [
+"Adventure",
+"Fantasy",
+"Drama"
+],
+"keywords": [
+"suicide attempt",
+"stuntman",
+"remake",
+"morphine",
+"hospital",
+"patient",
+"bandit",
+"filmmaking",
+"storytelling",
+"1920s",
+"grim",
+"old hollywood"
+],
+"lang": "en",
+"mc": "64",
+"plot": "In a hospital on the outskirts of 1920s Los Angeles, an injured stuntman begins to tell a fellow patient, a little girl with a broken arm, a fantastic story about 5 mythical heroes. Thanks to his fractured state of mind and her vivid imagination, the line between fiction and reality starts to blur as the tale advances.",
+"rated": "R",
+"rel_v": 1,
+"released": "2008-01-03",
+"rt": "65%",
+"runtime": 117,
+"tagline": "A little blessing in disguise.",
+"tmdb": "movie/14784",
+"trailer": "https://www.youtube.com/watch?v=sDs4Mwme-DM",
+"us_rel": "2008-05-30",
+"v": 4,
+"writers": [
+"Dan Gilroy",
+"Tarsem Singh",
+"Nico Soultanakis"
+]
 },
 "tt0493334": {
 "backdrop": "https://image.tmdb.org/t/p/w780/1cKV1MXj1D9NJBXS1zlmkEYqGgY.jpg",
@@ -16143,6 +16515,68 @@
 "tmdb": "tv/47640",
 "trailer": "https://www.youtube.com/watch?v=GGdlKM8tFaw",
 "v": 4
+},
+"tt26657236": {
+"awards": "16 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/QNE9Ihuas4duMHJYGQgAcuRtXz.jpg",
+"bo": {
+"at": "2026-12-31",
+"b": 10000000,
+"o": 1,
+"r": "2026-05-27",
+"u": 197523513,
+"w": 400383733
+},
+"cast": [
+"Chiwetel Ejiofor",
+"Renate Reinsve",
+"Finn Bennett",
+"Lukita Maxwell",
+"Mark Duplass",
+"Avan Jogia",
+"Robert Bobroczkyi",
+"Ember Ambrose"
+],
+"country": "United States",
+"crew": [
+"Kane Parsons"
+],
+"fetched": "2026-12-31",
+"g": [
+"Horror",
+"Mystery",
+"Science Fiction"
+],
+"keywords": [
+"california",
+"monster",
+"therapist",
+"surrealism",
+"childhood trauma",
+"alcoholism",
+"found footage",
+"1990s",
+"other dimension",
+"based on web series",
+"psychological",
+"liminal"
+],
+"lang": "en",
+"mc": "76",
+"plot": "A strange doorway appears in the basement of a furniture showroom.",
+"rated": "R",
+"rel_v": 1,
+"released": "2026-05-27",
+"rt": "85%",
+"runtime": 111,
+"tagline": "See how far it goes.",
+"tmdb": "movie/1083381",
+"trailer": "https://www.youtube.com/watch?v=0HjdiohVOik",
+"us_rel": "2026-05-29",
+"v": 4,
+"writers": [
+"Will Soodik"
+]
 },
 "tt27047903": {
 "backdrop": "https://image.tmdb.org/t/p/w780/3eUyLEF5M0ky3h6KJsWiWzaakB8.jpg",
