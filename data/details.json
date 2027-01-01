@@ -11560,6 +11560,69 @@
 "trailer": "https://www.youtube.com/watch?v=VpO6APNqY1c",
 "v": 4
 },
+"tt1255953": {
+"awards": "Nominated for 1 Oscar. 41 wins & 20 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/f3ATwil5vmUeTsogBaMEKbBYBth.jpg",
+"bo": {
+"at": "2027-01-01",
+"b": 6800000,
+"o": 1,
+"r": "2010-09-17",
+"u": 2071334,
+"w": 6788659
+},
+"cast": [
+"Lubna Azabal",
+"Mélissa Désormeaux-Poulin",
+"Maxim Gaudette",
+"Rémy Girard",
+"Allen Altman",
+"Abdelghafour Elaaziz",
+"Dominique Briand",
+"Frédéric Paquet"
+],
+"country": "Canada",
+"crew": [
+"Denis Villeneuve"
+],
+"fetched": "2027-01-01",
+"g": [
+"Drama",
+"War",
+"Mystery"
+],
+"keywords": [
+"middle east",
+"militia",
+"orphanage",
+"family secrets",
+"massacre",
+"twins",
+"will",
+"dark secret",
+"domineering",
+"search for truth",
+"lebanese civil war",
+"dark history"
+],
+"lang": "fr",
+"mc": "80",
+"plot": "A mother's last wishes send twins Jeanne and Simon on a journey to Middle East in search of their tangled roots. Adapted from Wajdi Mouawad's acclaimed play, Incendies tells the powerful and moving tale of two young adults' voyage to the core of deep-rooted hatred, never-ending wars and enduring love.",
+"rated": "R",
+"rel_v": 1,
+"released": "2010-09-17",
+"rt": "91%",
+"runtime": 131,
+"tagline": "Two letters. One for the brother. One for the father.",
+"tmdb": "movie/46738",
+"trailer": "https://www.youtube.com/watch?v=XJ69WnwvZhE",
+"us_rel": "2011-04-22",
+"v": 4,
+"writers": [
+"Valérie Beaugrand-Champagne",
+"Denis Villeneuve"
+]
+},
 "tt12593682": {
 "awards": "2 wins & 21 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/y2Ca1neKke2mGPMaHzlCNDVZqsK.jpg",
