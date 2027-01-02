@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "536437",
+   "title": "Hypnotic",
+   "type": "Movie",
+   "year": "2023",
+   "poster": "https://image.tmdb.org/t/p/w342/3IhGkkalwXguTlceGSl8XUJZOVI.jpg",
+   "date": "2027-01-02",
+   "rating": 2.0
+  },
+  {
    "tmdb": "63266",
    "title": "Justice League: Gods and Monsters Chronicles",
    "type": "TV",
