@@ -263,6 +263,24 @@
 }
 ]
 },
+"1285493": {
+"fetched": "2027-01-02",
+"name": "It Came from Outer Space Collection",
+"parts": [
+{
+"poster": "https://image.tmdb.org/t/p/w342/zPXff8iRma28YQFApfzuWadZXzP.jpg",
+"title": "It Came from Outer Space",
+"tmdb": "19483",
+"year": "1953"
+},
+{
+"poster": "https://image.tmdb.org/t/p/w342/fNd0HxEAqQyXVWqRYiks3aCSIvy.jpg",
+"title": "It Came from Outer Space II",
+"tmdb": "212306",
+"year": "1995"
+}
+]
+},
 "133352": {
 "fetched": "2026-12-07",
 "name": "Resident Evil (Animated) Collection",

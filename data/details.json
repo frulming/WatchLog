@@ -157,6 +157,69 @@
 "John Grant"
 ]
 },
+"tt0045920": {
+"awards": "1 win & 4 nominations total",
+"backdrop": "https://image.tmdb.org/t/p/w780/gViGkoDcSzD068r04Vdo6jF0oGM.jpg",
+"bo": {
+"at": "2027-01-02",
+"b": 800000,
+"o": 1,
+"r": "1953-06-05",
+"w": 1600000
+},
+"cast": [
+"Richard Carlson",
+"Barbara Rush",
+"Charles Drake",
+"Joe Sawyer",
+"Russell Johnson",
+"Kathleen Hughes",
+"Dave Willock",
+"Alan Dexter"
+],
+"collection": {
+"id": 1285493,
+"name": "It Came from Outer Space Collection"
+},
+"country": "United States",
+"crew": [
+"Jack Arnold"
+],
+"fetched": "2027-01-02",
+"g": [
+"Science Fiction",
+"Horror"
+],
+"keywords": [
+"spacecraft",
+"small town",
+"arizona",
+"alien life-form",
+"meteorite",
+"astronomer",
+"black and white",
+"school teacher",
+"angry mob",
+"crash landing",
+"xenophobia",
+"small town sheriff"
+],
+"lang": "en",
+"mc": "68",
+"plot": "Author and amateur astronomer John Putnam and schoolteacher Ellen Fields witness an enormous meteorite come down near a small town in Arizona. Putnam becomes a local object of scorn when, after examining the object up close, he announces that it is a spacecraft, and that it is inhabited...",
+"rel_v": 1,
+"released": "1953-06-05",
+"rt": "79%",
+"runtime": 80,
+"tagline": "Fantastic sights leap out at you!",
+"tmdb": "movie/19483",
+"trailer": "https://www.youtube.com/watch?v=YJY4zGfQ_vo",
+"v": 4,
+"writers": [
+"Harry Essex",
+"Ray Bradbury"
+]
+},
 "tt0052520": {
 "awards": "Won 3 Primetime Emmys. 12 wins & 14 nominations total",
 "backdrop": "https://image.tmdb.org/t/p/w780/zAgcM7zwWAVOIT9dMMzQx7e4vdX.jpg",
@@ -22380,7 +22443,7 @@
 "tt39396318": {
 "backdrop": "https://image.tmdb.org/t/p/w780/bVH15dCOu7C0Z6nOWWyUVBIkB6e.jpg",
 "bo": {
-"at": "2027-01-01",
+"at": "2027-01-02",
 "r": "2026-12-10"
 },
 "cast": [
@@ -23768,7 +23831,7 @@
 "tt53366682": {
 "backdrop": "https://image.tmdb.org/t/p/w780/hAbNBOPFQN6eIw4HVIWNdWVU0wC.jpg",
 "bo": {
-"at": "2027-01-01",
+"at": "2027-01-02",
 "b": 55821,
 "r": "2026-12-05"
 },
