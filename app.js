@@ -3289,9 +3289,10 @@ function renderDepartures() {
       <button class="tab" role="tab" data-dpall="1" aria-selected="${dpAll}">Everything<span class="tab-n">${all.length}</span></button></div>
       <span class="note">Worth catching: on your To Watch list or rated 7+ on TMDB. Tap a row for details.</span></div>
     <div class="dp-board" role="table" aria-label="Leaving your services">
-      <div class="dp-row dp-h" role="row"><span>Leaves</span><span>Title</span><span class="dp-svc">Service</span><span>Status</span></div>
+      <div class="dp-row dp-h" role="row"><span>Leaves</span><span aria-hidden="true"></span><span>Title</span><span class="dp-svc">Service</span><span>Status</span></div>
       ${shown.map(i => { const [cls, txt] = status(i); return `<button type="button" class="dp-row" role="row" ${openAttrs(i)}>
         <span class="dp-flap" data-flap="${esc(md(i.date))}">${esc(md(i.date))}</span>
+        <span class="dp-ty" title="${i.type === "TV" ? "TV show" : "Movie"}" aria-label="${i.type === "TV" ? "TV show" : "Movie"}">${i.type === "TV" ? "📺" : "🎬"}</span>
         <span class="dp-flap" data-flap="${esc(i.title)}">${esc(i.title)}</span>
         <span class="dp-svc">${esc(i.service)}${onToWatch(i) ? `<span class="dp-mine">ON YOUR LIST</span>` : ""}</span>
         <span class="dp-st ${cls}">${txt}</span></button>`; }).join("")}

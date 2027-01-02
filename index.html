@@ -1981,7 +1981,7 @@
 
   /* Departures board (Lists): split-flap rows of what's leaving your services */
   .dp-board { background: #121212; border-radius: 10px; padding: 10px 12px; overflow-x: auto; }
-  .dp-row { display: grid; grid-template-columns: 82px minmax(160px, 1fr) 130px 96px; gap: 10px; align-items: center; padding: 6px 4px; border-top: 1px solid #262626; width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; color: #ddd; text-align: left; font: inherit; cursor: pointer; }
+  .dp-row { display: grid; grid-template-columns: 82px 22px minmax(160px, 1fr) 130px 96px; gap: 10px; align-items: center; padding: 6px 4px; border-top: 1px solid #262626; width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; color: #ddd; text-align: left; font: inherit; cursor: pointer; }
   .dp-row:hover { background: #1c1c1c; } .dp-row.dp-h { cursor: default; border-top: 0; color: #8a8a8a; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; } .dp-row.dp-h:hover { background: none; }
   .dp-flap { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: #f2c94c; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dp-flap span { display: inline-block; background: #1f1f1f; border-radius: 2px; padding: 1px 0; min-width: .72em; text-align: center; margin-right: 1px; box-shadow: inset 0 -1px 0 #000, inset 0 50% 0 rgba(255,255,255,.02); }
@@ -1989,7 +1989,8 @@
   .dp-st { font-size: 12px; font-weight: 600; } .dp-st.final { color: #ff6b5e; } .dp-st.board { color: #f2a93b; } .dp-st.ok { color: #7fbf7f; }
   .dp-mine { font-size: 10px; color: #f2c94c; border: 1px solid #5a4a18; border-radius: 3px; padding: 0 4px; margin-left: 6px; vertical-align: 1px; font-family: inherit; letter-spacing: 0; }
   .dp-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; }
-  @media (max-width: 640px) { .dp-row { grid-template-columns: 62px minmax(120px, 1fr) 80px; } .dp-row .dp-svc { display: none; } }
+  .dp-ty { font-size: 14px; text-align: center; line-height: 1; }
+  @media (max-width: 640px) { .dp-row { grid-template-columns: 62px 20px minmax(120px, 1fr) 80px; } .dp-row .dp-svc { display: none; } }
   /* Rewatch pick (To Watch): one gentle suggestion a week */
   #tw-rw { margin: 12px 0 0; }
   .rw-card { display: flex; gap: 14px; align-items: center; border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: 12px; padding: 12px 14px; }
