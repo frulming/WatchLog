@@ -1,6 +1,15 @@
 {
  "seen": [
   {
+   "tmdb": "1878",
+   "title": "Fear and Loathing in Las Vegas",
+   "type": "Movie",
+   "year": "1998",
+   "poster": "https://image.tmdb.org/t/p/w342/tisNLcMkxryU2zxhi0PiyDFqhm0.jpg",
+   "date": "2027-01-02",
+   "rating": 9.0
+  },
+  {
    "tmdb": "10054",
    "title": "Spy Kids",
    "type": "Movie",
